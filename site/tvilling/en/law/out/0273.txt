@@ -1,0 +1,320 @@
+@@ 0 § 10-1
+# Joint pension scheme for group undertakings
+(1) Several undertakings in the same group may establish a joint pension scheme if together they meet the minimum requirements in § 2-3. An undertaking in the group may also join a pension scheme that has been established by one or more other group undertakings.
+(2) The Financial Supervisory Authority may consent to other undertakings that have a correspondingly close connection with each other having a joint pension scheme.
+@@ 1 § 10-2
+# Division into groups
+(1) The employees of each of the undertakings shall constitute a separate group within the pension scheme. In cases of doubt, the Financial Supervisory Authority decides which group an employee shall belong to.
+(2) The provisions of chapters 4 to 7 and 9 apply in relation to the members of each group. A separate contribution plan may be laid down for each group.
+(3) The provisions of the first and second paragraphs do not prevent a joint contribution plan from being laid down for all members of the pension scheme.
+@@ 2 § 10-3
+# Payments to the pension scheme, etc.
+(1) Annual contributions, premiums and other payments to the pension scheme shall be apportioned between the undertakings on the basis of the amounts needed to secure the rights of the members included in each group.
+(2) None of the undertakings may be charged with a larger share of the payments than that laid down in the first paragraph.
+(3) Returns and surpluses, as well as other income and costs connected with the pension scheme, shall be apportioned between the groups in accordance with the rules in force.
+@@ 3 § 10-4
+# Joint funds, etc.
+(1) The pension scheme may have a joint arrangement for the management of the pension capital in accordance with the rules in §§ 3-2 to 3-4. The pension scheme may have a joint contribution fund.
+(2) The rules in § 10-3 apply correspondingly to the use of a joint contribution fund.
+(3) Accounts shall be kept for assets under joint management that ensure that the provisions of § 10-3 are complied with.
+@@ 4 § 10-5
+# Cessation of the group relationship
+(1) If a group undertaking is sold or the group relationship ceases in another way, the undertaking and its group of members shall be separated from the joint pension scheme. The same applies correspondingly if a connection as mentioned in § 10-1 second paragraph ceases.
+(2) On separation, the part of the assets of the joint pension scheme that relates to the undertaking's group shall be allocated to the undertaking. If the undertaking has been sold or the group relationship has ceased in another way, the contribution fund may be exempted from apportionment if the undertaking's group of employees with membership constitutes less than one third of the employees who are members of the joint pension scheme.
+(3) If insurance as mentioned in § 2-4 has been taken out for the group of the separated undertaking, provisions connected with such insurance shall also be apportioned, unless the undertaking's group of employees with membership constitutes less than one third of the employees who are members of the joint pension scheme.
+(4) If the members of the undertaking's group are to be secured a pension in a new pension scheme in another institution, the allocated assets shall be transferred to the institution pursuant to § 8-5. Otherwise, the pension scheme shall be wound up in accordance with the rules in this Act.
+@@ 5 § 11-1
+# Scope
+(1) The provisions of this chapter apply to mergers of undertakings when at least one of the undertakings has a pension scheme pursuant to this Act at the time of the merger. This applies even if undertakings covered by the merger have a pension scheme pursuant to the Company Pensions Act.
+(2) The provisions of this chapter do not prevent the merged undertaking from having parallel pension schemes.
+@@ 6 § 11-2
+# Establishment of a new pension scheme pursuant to this Act
+(1) If the undertaking is to have a pension scheme pursuant to this Act after the merger, a new pension scheme must be established. Pension capital and contribution funds connected with previous schemes are transferred to the new scheme.
+(2) If the contribution plan for the new scheme lays down lower contributions than the contribution plan for a previous scheme, the previous contribution plan may be continued for those who are members of the previous scheme at the time of the merger.
+(3) If an undertaking taking part in the merger has a pension scheme pursuant to the Company Pensions Act or the Occupational Pensions Act, the previous scheme may be continued for those who are members of the scheme at the time of the merger.
+(4) Continuation pursuant to the second or third paragraph may only take place if all previous contribution plans or company pension schemes are continued.
+@@ 7 § 11-3
+# Undertaking that is to have a company pension scheme or an occupational pension scheme
+(1) If the undertaking is to have a pension scheme pursuant to the Company Pensions Act or the Occupational Pensions Act after the merger, the rules in the Company Pensions Act chapter 13 or the Occupational Pensions Act chapter 10, respectively, apply.
+(2) If an undertaking covered by the merger has a pension scheme pursuant to this Act, the pension scheme shall be converted in accordance with the rules in § 14-1.
+@@ 8 § 11-4
+# Continuation of a previous pension scheme
+(1) If the new undertaking is not to have its own pension scheme pursuant to this Act or pursuant to the Company Pensions Act, the pension scheme of an undertaking covered by the merger may be continued for those who are members of the scheme at the time of the merger. § 11-2 fourth paragraph applies correspondingly.
+(2) A pension scheme that is not continued shall cease and be wound up in accordance with the rules in this Act or in the Company Pensions Act.
+@@ 9 § 12-1
+# Division of undertakings
+(1) If an undertaking is divided into two or more new undertakings, the pension scheme shall be divided in the same way, unless the pension scheme is continued as a joint pension scheme for the new undertakings in accordance with the rules in chapter 10. The members who are to be transferred to each of the undertakings shall be regarded as a separate group.
+(2) The pension capital connected with the pension scheme shall be apportioned between the members on the basis of the accrued pension capital pursuant to § 3-5 for each member. Returns up to the time of the division of the undertaking shall have been added to the pension capital before the apportionment. The contribution fund shall be apportioned and transferred to the pension schemes of the new undertakings on the basis of the contribution for each member in the year of the division.
+(3) Each of the new undertakings shall use assets allocated to the undertaking and its group of members to secure the members a corresponding pension scheme. If an undertaking is established by the division and thereafter merged with another undertaking, the rules in chapter 11 apply.
+(4) Members of the pension scheme who are not to be transferred to the new undertakings shall be secured a right to pension capital in accordance with the rules in chapter 6. If part of the undertaking's activity is wound up in connection with the division, § 12-3 applies correspondingly.
+(5) If the undertaking being divided has a pension scheme in a pension fund, the pension fund shall be wound up pursuant to § 13-3 fourth paragraph, nevertheless such that equity is divided and allocated to each of the new undertakings on the basis of the accrued pension capital for each undertaking's group of members.
+@@ 10 § 12-2
+# Separation of part of the undertaking
+(1) If part of the undertaking is separated into an undertaking of its own, and some of the members of the pension scheme are to be transferred to the new undertaking, § 12-1 first to fourth paragraphs apply correspondingly. If less than one third of the employees who are members of the undertaking's pension scheme are to be transferred to the new undertaking, the contribution fund may be exempted from apportionment.
+(2) If an activity in the undertaking is separated and transferred to another undertaking, and some of the members of the undertaking's pension scheme are to be transferred to this undertaking, the first paragraph applies correspondingly. If this undertaking has its own pension scheme, the rules in chapter 11 apply correspondingly. Otherwise, the rules in § 11-4 or chapter 6 apply.
+@@ 11 § 12-3
+# Winding up of an activity in the undertaking
+(1) If an activity in the undertaking is separated and wound up, the assets connected with the pension scheme shall be apportioned between the group of members who must leave and the group remaining in the undertaking, in accordance with the rules in § 12-1 second paragraph. If less than two thirds of the employees who are members of the undertaking's pension scheme must leave the undertaking, the contribution fund shall be exempted from apportionment.
+(2) Assets allotted to the group that is to leave the undertaking are used in accordance with the rules in § 13-3 first to third paragraphs.
+(3) This section applies correspondingly if the activity of the undertaking is reduced in the course of two years in such a way that it must be equated with the winding up of an activity. In cases of doubt, the Financial Supervisory Authority decides whether this is the case.
+@@ 12 § 13-1
+# Cessation of the pension scheme
+(1) The undertaking may decide that the pension scheme shall cease. Before a decision is made, the question of cessation shall be submitted to the steering group and the board of the pension fund.
+(2) The pension scheme shall cease when a decision is made that the activity of the undertaking shall be wound up. The same applies when it follows from a provision of this Act that the pension scheme shall cease.
+(3) If the undertaking stops paying contributions to the pension scheme, and there are no assets in the contribution fund to cover the contributions, the scheme shall cease.
+@@ 13 § 13-2
+# Winding up of the undertaking
+(1) If the undertaking is to be wound up because its activity is transferred to another undertaking, the rules in chapter 11 apply correspondingly as far as appropriate if at least two thirds of the employees who are members of the undertaking's pension scheme are transferred to the other undertaking at the same time. Members who are not transferred shall be secured a right to pension capital in accordance with the rules in chapter 6.
+(2) If less than two thirds of the employees who are members of the undertaking's pension scheme are to be transferred to the other undertaking, the pension scheme shall cease and be wound up in accordance with the rules in § 13-3.
+@@ 14 § 13-3
+# Winding up of the pension scheme
+(1) When the pension scheme ceases, the pension capital connected with the scheme shall be apportioned between the members on the basis of the accrued pension capital pursuant to § 3-5 for each member. Returns up to the time of cessation shall have been added to the pension capital before the apportionment.
+(2) The contribution fund is apportioned between the members on the basis of the contribution for each member in the year of cessation. Nevertheless, no one shall be allotted more from the contribution fund than is needed to secure continued payment of contributions for up to 5 years or, where applicable, a shorter period until the retirement pension is drawn from the pension scheme on reaching the age of 67. The remainder of the contribution fund is returned to the undertaking.
+(3) The rules in chapter 6 apply correspondingly. Assets allotted to a member from the contribution fund are added to the accrued pension capital.
+(4) When a pension fund is wound up, the equity according to the final accounts shall be used as laid down in the articles of association. Otherwise, the equity may, with the consent of the Financial Supervisory Authority, be paid out to the undertaking.
+@@ 15 § 14-1
+# Conversion to a company pension scheme
+(1) An undertaking that wishes to establish a pension scheme pursuant to the Company Pensions Act instead of a pension scheme pursuant to this Act shall wind up the pension scheme in accordance with the rules in chapter 13. The contribution fund connected with the pension scheme shall nevertheless be transferred as a premium fund for the new pension scheme.
+(2) It may be laid down in the rules of the new pension scheme that accrued pension capital is used as a premium reserve for the members' retirement pension rights in the new pension scheme. The Company Pensions Act §§ 4-11 second and third paragraphs, 4-12 and 4-13 apply correspondingly. The provision in this paragraph does not apply when the pension scheme has been established with investment choice for the pension capital.
+(3) The second paragraph does not apply to employees who on account of age do not have a right under the rules of the scheme to become members of the company pension scheme, or who otherwise do not have a right to become members of the company pension scheme pursuant to the rules in the Company Pensions Act chapter 3, unless otherwise laid down in the rules of the scheme. The defined contribution pension scheme is continued for such employees.
+(4) If the administration reserve of the pension scheme is not sufficient to cover the costs connected with the issue of pension capital certificates on conversion pursuant to this section, the remaining costs shall first be covered by assets in the contribution fund and thereafter by payment from the undertaking if the assets in the contribution fund are not sufficient.
+@@ 16 § 14-2
+# Pensions in payment
+Conversion in accordance with the rules in § 14-1 has no effect on the rights of persons who are being paid a pension.
+@@ 17 § 14-3
+# Conversion to an occupational pension scheme
+On conversion of a pension scheme pursuant to this Act to a pension scheme pursuant to the Occupational Pensions Act, §§ 14-1 first, second and fourth paragraphs and 14-2 apply correspondingly as far as appropriate.
+@@ 18 § 15-1
+# Commencement.
+The Act enters into force from the time the King decides.
+@@ 19 heading
+Chapter I. Purpose, scope and definitions
+@@ 20 heading
+Chapter II. Prohibitions and requirements
+@@ 21 heading
+Chapter III. Final provisions
+@@ 22 § 1
+# Purpose
+The purpose of the Act is to contribute to ensuring that cosmetics, body care products and other products covered by the Act are safe for the health of humans and animals.
+The Act shall also promote consumer interests, honesty, animal welfare, ethics, the environment, food safety and quality.
+@@ 23 § 2
+# Material scope
+The Act covers all matters in connection with the development, production, import, processing, distribution, export and placing on the market of
+a. cosmetics and body care products, which are all substances or mixtures of substances intended to come into contact with the body surface of humans, the teeth or the mucous membranes of the oral or nasal cavity in order exclusively or mainly to clean or perfume these parts of the body, change their appearance, affect body odours, protect them or keep them in good condition
+b. cosmetics and body care products for animals, which are all substances or mixtures of substances intended to come into contact with the body surface of animals, the teeth or the mucous membranes of the oral or nasal cavity in order exclusively or mainly to clean or perfume these parts of the body, change their appearance, affect body odours, protect them or keep them in good condition
+c. body care products closely related to medicinal products, which are all substances or mixtures of substances intended to come into contact with the body surface of humans or animals, the teeth or the mucous membranes of the oral or nasal cavity in order exclusively or mainly to prevent, relieve or treat health complaints that are not caused by disease
+d. tattoo products, which are all substances or mixtures of substances intended to be introduced into the skin of humans or animals in order to achieve permanent or long-lasting patterns, drawings, lines, areas or colours on the skin, including tattoo ink and permanent make-up
+e. injection products, which are all substances or mixtures of substances intended to be introduced into the skin of humans or animals in order to change the appearance of the skin in ways other than those mentioned in letter d.
+The Act also covers all matters in connection with the production of materials and articles that are intended to come into contact with or may have an effect on the products, cf. § 4 letter a.
+The Act does not cover substances, mixtures of substances or equipment that come under the Act on medicinal products, etc. or the Medical Devices Act. The Act does not cover foodstuffs that come under the Act on food production and food safety, etc.
+@@ 24 § 3
+# Territorial scope
+The Act applies to Norwegian land and sea territory, Norwegian aircraft and vessels and installations on the Norwegian continental shelf.
+The King may issue regulations on the application of the Act in Svalbard, in Jan Mayen, in the dependencies, in the Norwegian economic zone and on foreign-registered ships in scheduled service to Norwegian ports. The King may lay down special rules having regard to local conditions.
+@@ 25 § 4
+# Definitions
+In this Act, the following terms mean
+a. product: cosmetics and body care products, cosmetics and body care products for animals, body care products closely related to medicinal products, tattoo products and injection products
+b. enterprise: private or public undertakings or private individuals carrying out an activity mentioned in § 2 first paragraph, except for activity with a private and non-commercial purpose
+c. placing on the market: possession with a view to sale, offering for sale, distribution, the sale itself and all other forms of transfer, with or without consideration.
+@@ 26 § 5
+# Prohibition of products that are not safe for health
+It is prohibited to develop, produce, import, process, distribute, export and place on the market products that, in normal use or use that may reasonably be envisaged, are not safe for the health of humans or animals.
+The Ministry may issue further regulations on when products shall be regarded as not safe for the health of humans or animals.
+@@ 27 § 6
+# Duty to obtain approval
+The Ministry may issue regulations on a duty to obtain approval and a duty to notify for particular types of products.
+@@ 28 § 7
+# Labelling, presentation and advertising
+Labelling and presentation of, advertising for and other marketing of products shall be correct, give the recipient sufficient information and not be liable to mislead.
+The Ministry may issue further regulations on the duty pursuant to the first paragraph, for example regulations on health claims and voluntary labelling schemes.
+The Ministry may issue regulations on a duty to document the claims used in the marketing of a product, and on requirements for this type of documentation.
+@@ 29 § 8
+# Production, content, composition and quality
+The Ministry may in regulations set requirements for the production, the ingredients and the other content, the composition and the quality of products and of materials and articles that are intended to come into contact with or may have an effect on products.
+@@ 30 § 9
+# Testing on animals
+The Ministry may issue regulations prohibiting the development, production, import, processing, export and placing on the market of products that have been tested on animals, or that contain one or more ingredients that have been tested on animals.
+@@ 31 § 10
+# Antibiotic resistance genes
+The Ministry may issue regulations prohibiting products that contain genes from processed genetically modified material where the genes code for antibiotic resistance.
+@@ 32 § 11
+# Establishment, design and operation
+The location, design and operation of activities connected with products shall be hygienically sound.
+The Ministry may in regulations set supplementary requirements for the establishment, location, design and operation of activities in enterprises connected with products, for example requirements concerning notification, registration, approval and lapse of approval, and concerning the health and hygiene of the staff.
+@@ 33 § 12
+# Duty to comply and systematic control measures
+The enterprise shall ensure that provisions laid down in or pursuant to this Act are complied with. The Ministry may issue regulations on who is responsible in the enterprise, and on a duty to give notification of this to the supervisory body.
+The Ministry may issue regulations on a duty to establish and carry out systematic control measures.
+The Ministry may issue regulations on the professional competence of the staff.
+@@ 34 § 13
+# Access to premises, duty to assist, etc.
+The enterprise shall give the supervisory body unhindered access to any place or premises where activity covered by the Act takes place, so that the supervisory body can make necessary investigations. Foreign inspectors may take part in inspections, etc. when it is necessary in order to fulfil Norway's international obligations.
+The enterprise shall, free of charge, make necessary premises, fixtures, labour and tools available for the exercise of supervision and otherwise provide assistance and facilitate supervision.
+The Ministry may issue further regulations on access to premises, the duty to assist, sampling, etc.
+@@ 35 § 14
+# Duty to notify and to provide information
+The enterprise shall immediately notify the supervisory body in the event of suspicion of products that are not safe for the health of humans or animals.
+The enterprise shall, when the supervisory body so requires, give or submit free of charge necessary information, sample material and results of analyses carried out. The supervisory body may decide how the information shall be given, including as regards form, level of detail, etc.
+The Ministry may issue further regulations on a duty to provide information and a duty to report for health personnel and others.
+The Ministry may issue further regulations on a duty to publish results of supervision carried out.
+@@ 36 § 15
+# Documentation, etc.
+The Ministry may issue regulations on documentation, for example set requirements concerning the issue of and a duty to obtain and keep documentation and a duty to enclose attestations, certificates or other documentation during transport and placing on the market.
+@@ 37 § 16
+# Supervision and decisions
+The supervisory body carries out supervision and may make necessary decisions to prohibit the development, production, import, processing, distribution, export and placing on the market of products, and on seizure, destruction and closure of the enterprise.
+The supervisory body may order the person responsible for the enterprise to cover actual costs in connection with seizure, destruction and closure of the enterprise.
+If the orders are not complied with, if it is not known who is responsible, or if it is necessary to have measures carried out quickly, the supervisory body may itself carry out measures mentioned in the first paragraph. Measures may be carried out at the expense of the person responsible. Amounts owed are grounds for enforcement of an execution lien.
+The supervisory body may, if important public interests so indicate, or out of regard for Norway's international obligations, lay down, amend or repeal time-limited regulations without prior consultation and promulgate regulations in a special manner.
+Public authorities have a duty, on request from the supervisory body, to give necessary information notwithstanding the duty of confidentiality. The police, the customs service, the coast guard and municipalities shall on request provide assistance to the supervisory body.
+The Ministry decides which administrative body shall be the supervisory body pursuant to the Act.
+@@ 38 § 16a
+# Responsibility of the supervisory body in the event of suspicion that products are not safe for health
+In the event of suspicion that cosmetics, body care products and other products covered by the Act are not safe for the health of humans or animals, the supervisory body shall contribute to preventing or limiting the extent of damage to health.
+In the event of suspicion that a danger to the health of humans or animals may arise as a result of products covered by the Act, the supervisory body shall on its own initiative give relevant information to the general public.
+@@ 39 § 17
+# Personal data register
+To ensure that provisions laid down in or pursuant to this Act are complied with, the supervisory body may establish personal data registers containing necessary information about enterprises it supervises.
+To ensure that the provisions of this Act are complied with, the supervisory body may obtain information for registers as mentioned in the first paragraph, including information from existing registers.
+The Ministry may issue regulations on more detailed rules for such registers, including requirements for confidentiality and disclosure of information.
+@@ 40 § 17a
+# Processing of personal data
+The supervisory body may process personal data, including personal data mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to perform tasks pursuant to this Act.
+The Ministry may issue regulations on the processing, including on the purpose of the processing, responsibility as controller, what kinds of personal data may be processed, whom personal data may be processed about, the use of automated decisions, the possibility of further processing, disclosure, registration and access to registers.
+@@ 41 § 18
+# Levies and fees
+The Ministry may in regulations order enterprises to pay fees to cover costs of supervision, control and special services, for example the issue of attestations and approvals pursuant to this Act.
+The Ministry may in regulations order enterprises to pay a levy to cover costs of supervision and control pursuant to this Act that are not covered by fees pursuant to the first paragraph.
+The Ministry may issue further provisions on the calculation, collection and payment of the levies and fees.
+In the event of late payment of fees, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on late payment, etc.
+Fees are grounds for enforcement of an execution lien.
+@@ 42 § 19
+# Exemption
+The Ministry may in special cases grant exemption from the provisions laid down in or pursuant to this Act, provided that this does not conflict with Norway's international obligations.
+@@ 43 § 20
+# Coercive fine
+An enterprise that does not meet the time limit for complying with an order issued pursuant to this Act may be ordered by the supervisory body to pay a coercive fine in the form of a single fine or a continuous daily fine.
+A coercive fine may be laid down already in connection with the issue of the order, when it is necessary that the time limit be met.
+An order to pay a coercive fine is grounds for enforcement of an execution lien.
+The Ministry may issue further provisions on the setting and calculation of coercive fines.
+@@ 44 § 21
+# Penalties
+Intentional or negligent breach of provisions or decisions laid down in or made pursuant to this Act is punished by fines or imprisonment for up to one year or both.
+@@ 45 § 22
+# Implementation and transitional rules
+This Act applies from the time the King lays down.
+The Act of 19 May 1933 no. 3 on supervision of cosmetics and body care products, etc. is repealed from the same time. Regulations or individual decisions issued pursuant to the repealed Act apply until they are repealed.
+@@ 46 heading
+The Labour and Welfare Service
+@@ 47 heading
+Joint local offices of the Labour and Welfare Service and the municipalities
+@@ 48 § 1
+# Purpose
+The purpose of the Act is to facilitate an effective labour and welfare administration, adapted to the needs of the individual and of working life and based on a comprehensive and coordinated application of the Labour Market Act, the National Insurance Act, the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration and other Acts administered by the labour and welfare administration. The labour and welfare administration shall meet each individual with respect, contribute to social and economic security and promote transition to work and active occupation.
+@@ 49 § 2
+# The labour and welfare administration
+The labour and welfare administration consists of the Labour and Welfare Service and those parts of the municipality's services that are included in the joint local offices, see § 13.
+@@ 50 § 3
+# The Labour and Welfare Service
+The Directorate of Labour and Welfare heads the activities of the Labour and Welfare Service. The Director of Labour and Welfare is in charge of the day-to-day management of the Directorate.
+The Service shall be represented in the places the Directorate decides, nevertheless such that the representation at local level shall be in accordance with § 13, cf. § 14.
+The Directorate is the controller for the Service's processing of personal data, cf. the General Data Protection Regulation Article 4 no. 7. The Ministry may issue regulations that further regulate the responsibility as controller in the labour and welfare administration.
+@@ 51 § 4
+# Main tasks of the Labour and Welfare Service
+The Labour and Welfare Service is responsible for the implementation of labour market, national insurance and pension policy.
+The Service shall administer the Labour Market Act, the National Insurance Act, with the exception of chapter 5, and other Acts where tasks have been assigned to the Service, and ensure the right benefit to the individual. The Service shall make it possible for everyone to gain knowledge of rights and duties under national and international social security law. The Service is responsible for following up and controlling services, benefits and payments.
+The Service shall encourage the individual benefit recipient to engage in work activity where this is possible, and give advice and guidance to employers and employees in order to prevent sickness absence and exclusion from working life. The Service shall furthermore assist jobseekers in getting a job, assist employers in obtaining labour, prevent and mitigate the harmful effects of unemployment and obtain information about the labour market.
+The Service runs an employment service free of charge.
+The Ministry may assign the Service other tasks than those that follow from this section.
+The Ministry may issue regulations that in special cases transfer the responsibility for labour market measures to individual municipalities. In such cases, the provisions of the Act concerning the Service apply correspondingly to the municipality. The Ministry may in the regulations lay down further rules on organisation, governance and the relationship between state and municipal responsibility in such cases.
+@@ 52 § 4a
+# Processing of personal data
+The Labour and Welfare Service may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to exercise authority or perform other tasks pursuant to the Acts that the Service administers.
+The Labour and Welfare Service may make decisions based solely on automated processing of personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10. The processing must safeguard the party's right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+The Ministry may issue regulations on the processing, including on the purpose of the processing, responsibility as controller, what types of personal data may be processed, whom personal data may be processed about, the use of automated decisions, the keeping of registers and access to registers.
+@@ 53 § 5
+# Delegation of authority
+The Directorate of Labour and Welfare may delegate its authority to subordinate bodies in the Labour and Welfare Service.
+@@ 54 § 6
+# User participation
+The Labour and Welfare Service shall ensure that representatives of the users are given the opportunity to express their views in connection with the planning, implementation and evaluation of the Service's services.
+@@ 55 § 7
+# Duty of confidentiality
+Anyone who performs a service or work for the Labour and Welfare Service pursuant to this Act has a duty of confidentiality pursuant to the Public Administration Act §§ 13 to 13 e and 13 g. The duty of confidentiality also applies to place of birth, date of birth, personal identity number, citizenship, marital status, occupation, place of residence and place of work. Exceptions from the duty of confidentiality may only be made when this follows from the provisions of the second to fourth paragraphs or from other provisions laid down in or pursuant to an Act.
+Information about a person may be used in connection with job placement or the implementation of labour market measures.
+Information may only be given to other administrative bodies pursuant to the Public Administration Act § 13 b first paragraph no. 6 when it is necessary to promote the tasks of the Labour and Welfare Service or to prevent someone from wrongfully being paid public funds or withholding funds from payment to the public authorities.
+The duty of confidentiality pursuant to the first paragraph does not prevent necessary information from being given to the Collection Authority in connection with claims that it collects on behalf of the Labour and Welfare Service. The Ministry may in regulations lay down in what manner the information shall be given.
+@@ 56 § 7a
+# Access to information from the National Population Register
+The Labour and Welfare Service shall, notwithstanding the duty of confidentiality, have access to information in the National Population Register that is necessary to perform the tasks pursuant to this Act, including among other things the administration and calculation of benefits, and guidance and follow-up of users. The Service shall also have access to the information in the register in connection with studies and the production of statistics in the areas the Service administers and qualification benefit pursuant to the Social Services Act.
+@@ 57 § 8
+# Mutual assistance between the Labour and Welfare Service and the social services
+The Labour and Welfare Service shall give the social services assistance in cases concerning the individual user.
+The Service shall in its work be attentive to circumstances that ought to lead to measures on the part of the social services, and shall on its own initiative give the social services information about such circumstances. Information may only be given with the consent of the user or with authority in an Act.
+Information about cases concerning support, cases concerning benefits and employment relationships may be given notwithstanding the duty of confidentiality.
+The rules in this section apply correspondingly to the Service's right and duty to give information to the municipality for use in cases concerning introduction benefit pursuant to the Integration Act.
+The social services have a duty to give information and assistance and to issue statements to the Service notwithstanding the duty of confidentiality, cf. the Labour Market Act § 19 and the National Insurance Act § 21-5.
+@@ 58 § 9
+# The state's position as a party
+The Directorate of Labour and Welfare acts on behalf of the state in legal actions where the subject matter of the dispute arises from decisions pursuant to the Acts administered by the Labour and Welfare Service. The same applies in other legal actions connected with the activities of the Service. The Ministry may act on behalf of the state in individual cases.
+@@ 59 § 10
+# Emergency preparedness in the Labour and Welfare Service
+The Directorate of Labour and Welfare is responsible for the preparation of emergency preparedness plans to ensure that the activities of the Service are maintained in the event of a crisis in peacetime or war. The plans shall contain requirements for operational reliability for recruitment assistance and the processing of claims for benefits and payment. The Directorate shall ensure that there are routines for the storage of materials and equipment, and routines for exercises and training of personnel. Agreements with suppliers of goods and services to the Labour and Welfare Service shall contain requirements for ability to deliver and information security in such situations.
+The Labour and Welfare Service shall assist in handling changes in the need for labour for prioritised enterprises in the event of crises in peacetime or war. This includes, among other things, the placement of registered unemployed persons and volunteers who report to the Service. The Directorate of Labour and Welfare may carry out emergency preparedness planning in cooperation with staffing undertakings and others who hire out labour. The Ministry may in regulations issue further provisions on priority and the placement of labour.
+@@ 60 § 11
+# Orders to serve in the event of a crisis in peacetime and wartime
+In situations as mentioned in the National Insurance Act § 25-17 first and second paragraphs, cf. fifth paragraph, the Directorate of Labour and Welfare may order employees of the Labour and Welfare Service to perform work at other bodies in the Service.
+Orders to serve in the social services and the municipal health and care services pursuant to the Act of 23 June 2000 no. 56 on health and social preparedness § 4-1 may also include employees of the Service. With the consent of the Ministry of Labour, the Ministry of Health and Care Services may order employees of the Service to serve in the health and social services administration pursuant to the Act of 23 June 2000 no. 56 on health and social preparedness § 4-1.
+@@ 61 § 12
+# Regulations
+The Ministry may issue regulations on the bodies of the Labour and Welfare Service and their activities, including provisions on separate committees, councils and boards.
+The King may issue regulations on the implementation of the provisions of §§ 10 and 11.
+@@ 62 § 13
+# Joint local offices
+The Labour and Welfare Service and the municipalities shall have joint local offices that cover all municipalities.
+The office shall attend to tasks for the Service and the municipality's tasks pursuant to the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration. The Service and the municipality may agree that other municipal services shall also be included in the office.
+The office shall, as far as is possible and reasonable, be designed on the basis of the principle of universal design.
+@@ 63 § 14
+# Cooperation and division of tasks
+The office shall be established by agreement between the Labour and Welfare Service and the municipality. The agreement shall contain provisions on the location and design, organisation and operation of the office, which municipal services shall be included in the office, and how the office shall interact with representatives of the office's users and the municipality's other services.
+The agreement may contain provisions on performing tasks within each other's areas of authority. The Ministry may issue regulations on the framework for such provisions, including that a manager employed by the municipality shall have the right to exercise the same authority as a manager employed by the state would have had in cases concerning appointment, notice of dismissal, suspension, summary dismissal and the imposition of disciplinary sanctions.
+If the municipality delegates its authority to an intermunicipal body or a host municipality, the agreement may be entered into with this body or the host municipality.
+The Ministry may issue regulations on the resolution of disputes between the Service and the municipalities.
+@@ 64 § 14a
+# Assessment of the need for assistance in keeping or obtaining work and the right to an activity plan
+Everyone who contacts the office and who wishes or needs assistance in order to get into work has the right to have their need for assistance assessed. Users who need a more extensive assessment of their need for assistance have the right to a work capability assessment. The user shall receive a written assessment of
+a. their possibilities of getting into work
+b. what kind of work shall be the goal
+c. the need for assistance in order to get into work
+d. whether, and if so how much, the capability for work is reduced
+e. what type of assistance may be relevant for the user
+Decisions pursuant to the first paragraph may be appealed to the immediately superior body or to the body that the Directorate of Labour and Welfare decides.
+Users who have been found to have a need for assistance have the right to take part in the preparation of a specific plan for how they are to get into work (activity plan). Nevertheless, activity plans shall not be prepared for persons who have a right to a qualification programme pursuant to the Act on social services in the labour and welfare administration.
+The Labour and Welfare Service is responsible for the assessments being carried out and for the activity plans being prepared. For users who are at the same time entitled to an individual plan pursuant to § 15, the labour and welfare administration shall make arrangements for the activity plan and the individual plan to be coordinated as far as possible.
+The Ministry may in regulations lay down that certain groups shall be exempted from the right to work capability assessments and further rules on the content of the work capability assessment.
+@@ 65 § 15
+# Cooperation with the user and individual plan
+Anyone who contacts the office has the right to information about the services and benefits of the labour and welfare administration.
+The office shall as early as possible clarify the user's overall needs. The services offered shall as far as possible be designed in cooperation with the user.
+A person who needs long-term and coordinated services has the right to have an individual plan prepared. The plan shall be drawn up in cooperation with the user. The office shall cooperate with other service providers on the plan in order to contribute to comprehensive services for the person concerned.
+The King in Council may in regulations issue further provisions on whom the right to an individual plan applies to pursuant to the third paragraph, and on the content of individual plans.
+@@ 66 § 15a
+# Cooperation with other public bodies and service providers
+The office shall cooperate with other public bodies and service providers if cooperation is necessary in order to give the user comprehensive and coordinated services.
+The office shall, in addition to following up individual users, cooperate with other public bodies and service providers, so that the office and the other service providers can attend to their tasks pursuant to Acts and regulations.
+Service providers means municipal, county authority and state service providers, private service providers that perform tasks on behalf of such service providers, kindergartens that receive grants pursuant to the Kindergarten Act § 19 and schools that receive state grants pursuant to the Private Schools Act § 6-1.
+@@ 67 § 16
+# Processing of personal data at the joint local office and sharing of information with the contact centre service of the Labour and Welfare Service
+The duty of confidentiality pursuant to this Act or pursuant to the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration does not prevent information from being available to other employees within the office to the extent needed for an appropriate organisation of work and archives, including for use in guidance in other cases. Nor does the duty of confidentiality prevent key information about individual municipal benefit cases from being available to employees of the contact centre service of the Labour and Welfare Service.
+@@ 68 § 17
+# Commencement
+The Act enters into force from the time the King decides.
+@@ 69 § 18
+# Transitional provisions
+Until the Labour and Welfare Service has entered into an agreement with the individual municipality pursuant to §§ 13 and 14 and joint local offices have been established, the provisions of this Act, including the amendments to the Labour Market Act, the National Insurance Act and other Acts that follow from § 19, apply only as far as appropriate.
+The Ministry may in regulations lay down further transitional rules.
+@@ 70 § 19
+# Amendments to other Acts
+From the time the Act enters into force, the Act of 17 June 2005 no. 61 on the interim organisation of a new labour and welfare service is repealed.
+From the same time, the following amendments are made to other Acts: – – –

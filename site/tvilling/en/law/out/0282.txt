@@ -1,0 +1,329 @@
+@@ 0 § 5-7
+# Winding up of securities funds
+(1) The winding up of a securities fund requires authorisation from Finanstilsynet. Reasons shall be given for an application for authorisation to wind up. Conditions may be set for the authorisation that complement or supplement the provisions of this section.
+(2) All unit holders shall be given information about the winding up after Finanstilsynet has given authorisation. The information shall at least include the following:
+1. the reasons for the winding up,
+2. the consequences for the unit holders,
+3. costs,
+4. the planned date by which the winding up is to be completed, including the time when the unit holders are to be paid the value of their units.
+(3) The fund and the unit holders shall not be charged costs in connection with the winding up.
+(4) The management company shall ensure that a winding-up settlement is prepared for the fund, and that this is audited.
+(5) The management company shall ensure that an independent approved auditor, after the winding up has been completed, confirms that the fund and the unit holders have not been charged costs in connection with the winding up. The fund's auditor shall be regarded as independent under the first sentence. The auditor's confirmation shall be available to unit holders and supervisory authorities.
+(6) In cases where a securities fund transfers net assets to another existing or newly established fund and is to be wound up at the time when remaining liabilities have been covered, the provisions of §§ 5-2 to 5-6 apply correspondingly.
+(7) The Ministry may in regulations issue further rules on how winding up shall take place.
+@@ 1 § 6-1
+# General provisions on the investment area
+(1) The assets of a securities fund may, in accordance with the further provisions of this chapter, be placed as deposits in a credit institution and in the following financial instruments:
+1. transferable securities as specified in § 1-2 first paragraph no. 8,
+2. securities fund units,
+3. money market instruments,
+4. derivatives in accordance with further rules laid down by the Ministry in regulations.
+(2) A securities fund may, irrespective of the investment alternatives in this section, hold liquid assets.
+(3) The Ministry may issue further rules on placement in financial instruments.
+@@ 2 § 6-2
+# Securities fund units
+(1) The assets of the securities fund may be placed in securities fund units provided that the securities fund in which the placement is made may, under its fund rules, invest a maximum of 10 per cent of the fund's assets in securities fund units.
+(2) Placements in securities funds that are not UCITS may in total amount to up to 30 per cent of the fund's assets if the following conditions are met:
+1. the securities fund and its management are subject to adequate supervision in the home country, and satisfactory cooperation on supervision has been established between the supervisory authorities in the home country and Finanstilsynet,
+2. the interests of the unit holders are protected at least on a par with those of unit holders in UCITS,
+3. reports are made twice a year on the activities of the securities funds in which investments are made.
+(3) The Ministry may in regulations issue further rules on placement in securities funds established in countries outside the EEA.
+@@ 3 § 6-3
+# Money market instruments
+(1) The assets of the securities fund may be placed in money market instruments that are normally traded on the money market, are liquid and can be valued at any time.
+@@ 4 § 6-4
+# Deposits in credit institutions
+(1) The assets of the securities fund may be placed as deposits in a credit institution if:
+1. repayment of the deposit can be demanded within a time limit of a maximum of 12 months, and
+2. the credit institution has its registered office in an EEA State, or the credit institution has its registered office in a third country and is subject to adequate supervision.
+@@ 5 § 6-5
+# Liquidity requirements
+(1) The assets of the securities fund may be placed in financial instruments that:
+1. are admitted to official listing or are traded on a regulated market in an EEA State, including a Norwegian regulated market, as defined in Directive 2014/65/EU art. 4 no. 1 point 21 and the Securities Trading Act § 2-7 fourth paragraph,
+2. are traded on another regulated market in an EEA State which operates regularly and is open to the public,
+3. are admitted to official listing on a stock exchange in a country outside the EEA or are traded in such a country on another regulated market which operates regularly and is open to the public, if the stock exchange and market are specified in the fund rules, or
+4. are newly issued, if it is a condition of the issue that application is made for admission to trading on a stock exchange or market as mentioned in no. 1 to 3. Admission to trading must take place no later than one year after the expiry of the subscription period.
+(2) The assets of the securities fund may be placed in money market instruments that are traded on a market other than those specified in the first paragraph no. 1 to 3 if the issue or the issuer of the instrument is regulated for the purpose of protecting investors and savings, and the instruments are:
+1. issued or guaranteed by an EEA State, the regional or local public authorities of an EEA State, the central bank of an EEA State, the European Central Bank, the European Union, the European Investment Bank, a third country, a constituent state of a federal state or by a public international organisation in which EEA States participate,
+2. issued by a company whose securities are traded on regulated markets mentioned in the first paragraph no. 1 to 3,
+3. issued or guaranteed by an institution which is subject to supervision in accordance with EEA rules, or which is subject to other adequate supervision, or
+4. issued by another issuer following approval by the supervisory authority in accordance with EEA rules corresponding to Directive 2009/65/EC art. 50 (1) letter h fourth indent.
+(3) Up to ten per cent of the assets of a securities fund may be placed in financial instruments other than those mentioned in the first and second paragraphs.
+(4) The first to third paragraphs do not prevent the assets of a securities fund from being placed in securities fund units.
+(5) The assets of the securities fund may be placed in derivatives that are traded on a market other than those specified in the first paragraph no. 1 to 4 in accordance with regulations laid down by the Ministry.
+@@ 6 § 6-6
+# Placement limits – the fund's assets
+(1) The securities fund's holding of financial instruments shall have a composition that provides an appropriate spread of the risk of loss.
+(2) The securities fund's placements in financial instruments may not, in respect of the same issuer, exceed:
+1. 5 per cent of the fund's assets,
+2. 10 per cent of the fund's assets if the total value of such placements as mentioned in this point does not exceed 40 per cent of the fund's assets,
+3. 35 per cent of the fund's assets where transferable securities or money market instruments are issued or guaranteed by an EEA State, the local public authorities of an EEA State, a third country or by a public international organisation in which an EEA State participates, or
+4. 25 per cent of the fund's assets where the financial instruments are covered bonds under the Financial Institutions Act §§ 11-5 to 11-15 or corresponding bonds as mentioned in Directive (EU) 2019/2162 art. 3 (1) issued by an undertaking domiciled in an EEA State. The limit applies correspondingly to covered bonds issued before 8 July 2022 under the rules of the Financial Institutions Act that applied at the time of issue, or under corresponding rules in another EEA State. If the fund places more than 5 per cent of its assets in bonds as mentioned in the first and second sentences, issued by the same undertaking, the total placement in such bonds may not exceed 80 per cent of the fund's assets.
+(3) The securities fund's placements in securities fund units belonging to one securities fund may not amount to more than 20 per cent of the fund's assets.
+(4) Alternatively, a securities fund's placements in deposits with one credit institution may not amount to more than 20 per cent of the fund's assets.
+@@ 7 § 6-7
+# Exceptions and clarifications – placement limits
+(1) A securities fund may, within 20 per cent of the fund's assets, apply the following placement limits simultaneously in respect of the same issuer:
+1. § 6-6 second paragraph no. 1 or 2,
+2. § 6-6 fourth paragraph on deposits in a credit institution and
+3. rules laid down in regulations on counterparty risk for unlisted derivatives.
+(2) Companies within the same group, as defined in the Accounting Act § 1-3 or in accordance with recognised international accounting rules, are deemed to be the same issuer as regards the placement limits in this section, §§ 6-6 and 6-8. Placements in accordance with § 6-6 second paragraph no. 1 to 2 may nevertheless amount to up to 20 per cent of the fund's assets if the financial instruments are issued by different companies in the same group.
+(3) With the authorisation of Finanstilsynet, up to 100 per cent of a securities fund's assets may be placed in transferable securities or money market instruments as mentioned in § 6-6 second paragraph no. 3. Such authorisation may only be given if Finanstilsynet considers that the unit holders are given protection corresponding to the protection unit holders have when investing in securities funds that place a fund's assets in accordance with § 6-6 second paragraph no. 3. The following conditions must be met for such authorisation to be given:
+1. The securities fund's placements must comprise at least six different issues, and placements from one and the same issue must not exceed 30 per cent of the securities fund's total assets.
+2. The fund rules, prospectus and sales material shall include information that the securities fund has authorisation as referred to in this paragraph. It shall in addition be stated which countries, local public authorities or international public organisations have issued or guaranteed the transferable securities or money market instruments.
+(4) The placement limits in § 6-6 second paragraph, § 6-8 and the third paragraph of this section do not apply to subscription in issues pursuant to pre-emptive rights for financial instruments that the securities fund owns.
+(5) A securities fund may, within 35 per cent of the fund's assets, apply the placement limits in § 6-6 second and fourth paragraphs and rules on counterparty risk for unlisted derivatives laid down in regulations pursuant to § 6-1 simultaneously in respect of the same issuer, but such that placements under the first paragraph may not exceed 20 per cent of the fund's assets.
+@@ 8 § 6-8
+# Exceptions from placement limits for index funds
+(1) A securities fund's placements in shares and bonds issued by the same issuer may amount to up to 20 per cent of the fund's assets when the following conditions are met:
+1. it is stated in the fund rules that the investments are to replicate the composition of a particular share or bond index,
+2. the composition of the index is sufficiently diversified,
+3. the index represents a relevant basis of comparison for the market to which the index refers,
+4. the index is published in a satisfactory manner.
+(2) The limit laid down in the first paragraph may be raised to 35 per cent from one issuer when this is necessary in view of special market conditions.
+@@ 9 § 6-9
+# Placement limits – ownership share in the issuer
+(1) The securities fund's placements may not exceed:
+1. 10 per cent of the share capital or the voting capital of one company,
+2. 10 per cent of the bonds or 10 per cent of the money market instruments from the same issuer unless the bonds or money market instruments are issued or guaranteed by an EEA State, the local public authorities of an EEA State, a third country or by a public international organisation in which EEA States participate,
+3. 25 per cent of the units in one securities fund.
+(2) Securities funds managed by the same management company may not together own so large a share of the voting capital of one company that the management company can exercise significant influence over the management of the company.
+@@ 10 § 6-10
+# Borrowing
+(1) The management company may not raise loans on behalf of a securities fund, incur surety or guarantee obligations for the fund or provide the assets of the securities fund as security. The management company may not sell financial instruments that the fund does not own, unless the Ministry issues further rules on this in regulations.
+(2) The provision in the first paragraph does not prevent the management company, on behalf of the securities fund, from raising short-term loans for up to ten per cent of the fund's assets and providing the fund's assets as security for the performance of derivative contracts and contracts entered into in order to achieve efficient portfolio management.
+(3) The Ministry may issue further rules on the provision of security under the second paragraph.
+@@ 11 § 6-11
+# Portfolio management techniques
+The Ministry may in regulations issue rules on the use of portfolio management techniques.
+@@ 12 § 6-12
+# Funds in one fund
+(1) A UCITS (feeder fund) may, irrespective of § 6-9 first paragraph no. 3, be given authorisation by Finanstilsynet to place at least 85 per cent of its assets in units in another UCITS (master fund) established in an EEA State. Any remaining assets shall be placed in:
+1. liquid assets, or
+2. financial derivatives for hedging purposes, in accordance with further rules laid down by the Ministry in regulations.
+(2) The Ministry may lay down further rules on the feeder fund's placements.
+@@ 13 § 6-13
+# Application
+(1) An application for authorisation under § 6-12 shall be accompanied by:
+1. fund rules, key information and prospectus for both funds,
+2. the agreement between the funds or internal rules of business conduct,
+3. the agreement between the funds' depositaries and the funds' auditors,
+4. information in the event of conversion into a feeder fund and change to a new master fund.
+(2) If the master fund is established in another EEA State, the application shall be accompanied by confirmation from the authorities of the State in question that the master fund meets rules in its home country corresponding to § 6-15 first paragraph no. 2 and 3.
+(3) Authorisation shall be given within 15 working days after a complete application has been received. Authorisation shall only be given where the requirements in §§ 6-12 to 6-21 for the feeder fund, its depositary and auditor and the master fund are met.
+@@ 14 § 6-14
+# Conversion into a feeder fund and change of master fund
+(1) If a securities fund is converted into a feeder fund, or a feeder fund changes master fund, the unit holders shall have the right to redemption of their units free of charge. No later than 30 days before the change is implemented, the unit holders shall be given information about:
+1. the authorities' approval that the fund may invest in such a master fund,
+2. key information for the feeder fund and the master fund,
+3. the time when investments in the master fund start, or when the investment will exceed the limit specified in § 6-6 third paragraph,
+4. the right to redemption free of charge within 30 days.
+(2) The information mentioned in the first paragraph shall be given in the official language of the EEA States where the fund is marketed, or another language approved by the authorities of the host country.
+(3) The Ministry may in regulations issue further rules on how the information to the unit holders shall be given. The Ministry may also issue further rules for valuation and auditing and the depositary's tasks in cases where the feeder fund transfers all or part of its portfolio to the master fund in return for the issue of units.
+@@ 15 § 6-15
+# Master funds
+(1) A master fund means a UCITS that:
+1. has at least one unit holder that is a feeder fund,
+2. is not itself a feeder fund, and
+3. does not own units in a feeder fund.
+(2) If a master fund has at least two unit holders that are feeder funds, the master fund is exempt from the requirement in § 1-2 first paragraph that a securities fund shall receive capital contributions from an indefinite group of persons. A master fund that only has one or more feeder funds as unit holders in another EEA State is exempt from the requirement in § 9-2 to give notification of the marketing of securities funds.
+(3) The master fund may not demand subscription or redemption fees from the feeder fund.
+(4) The master fund shall inform Finanstilsynet of which feeder funds invest in the fund.
+(5) The master fund shall ensure that information to which the feeder fund, its management company, public authorities and the depositary and auditor of the feeder fund are entitled is available in due time.
+@@ 16 § 6-16
+# Feeder funds
+(1) The feeder fund shall monitor the activity of the master fund on the basis of information received from the management company of the master fund, the depositary and the auditor.
+(2) Investors have the right to receive from the feeder fund, free of charge, a copy of the master fund's prospectus, annual report and half-yearly report.
+(3) The feeder fund shall give its depositary the information about the master fund that is necessary for the depositary to be able to fulfil its obligations.
+(4) All remuneration received from the master fund shall accrue to the feeder fund.
+(5) The feeder fund shall send the master fund's prospectus, key information and annual and half-yearly reports to Finanstilsynet when the master fund is established in another EEA State.
+@@ 17 § 6-17
+# Prospectus and reports etc. for feeder funds
+(1) The prospectus for a feeder fund shall, in addition to the information mentioned in § 8-2, contain information as laid down by the Ministry in regulations.
+(2) The annual report for the feeder fund shall give information about total costs and remuneration in the feeder fund and the master fund. The annual and half-yearly reports for the feeder fund shall state where corresponding reports for the master fund can be obtained.
+(3) Sales material for the feeder fund shall state that the fund places its assets in a master fund.
+@@ 18 § 6-18
+# Relationship between the feeder fund and the master fund
+(1) The master fund has a duty to give the feeder fund documents and information that are necessary for the feeder fund to be able to fulfil its duties under this Act and its regulations. The feeder fund shall have an agreement with the master fund that ensures this. The agreement shall apply from the time when the feeder fund's investment in the master fund will exceed the limit specified in § 6-6 third paragraph.
+(2) Where the funds are managed by the same company, the agreement may be replaced by internal procedures.
+(3) The funds shall by appropriate measures coordinate the time of calculation and publication of the unit value.
+(4) The feeder fund may temporarily suspend the right of redemption or stop the issue of units to the same extent as the master fund does so. The conditions in § 4-12 seventh paragraph do not apply in such a case.
+(5) The Ministry may issue regulations on the agreement, internal rules of business conduct and coordination measures under the third paragraph.
+@@ 19 § 6-19
+# Auditor
+(1) If the funds do not have the same auditor, the auditors shall enter into an agreement on the exchange of information to ensure that they can both fulfil their obligations, including coordination of auditor's reports under the second and third paragraphs. The agreement shall apply from the time when the feeder fund makes investments in the master fund.
+(2) The auditor shall, in the auditor's report for the feeder fund, take into consideration the auditor's report for the master fund. If the funds have different financial years, the master fund's auditor shall prepare an ad hoc report on the balance sheet date of the feeder fund.
+(3) The auditor's report for the feeder fund shall discuss irregularities that have been raised in the auditor's report for the master fund, and the feeder fund's auditor shall give an opinion on the significance of this for the feeder fund.
+(4) Compliance with the duties imposed on the auditor under this chapter shall not be regarded as a breach of a duty of confidentiality under an Act, regulations or an agreement, and shall not entail liability for the auditor or anyone acting on the auditor's behalf.
+(5) The Ministry may in regulations issue further rules on the content of the agreement between the auditors.
+@@ 20 § 6-20
+# Depositary
+(1) If the funds do not have the same depositary, the depositaries shall enter into an agreement on the exchange of information to ensure that they can both fulfil their obligations. The agreement shall apply from the time when the feeder fund makes investments in the master fund.
+(2) The depositary of the master fund shall give the master fund's home country authority and the management company and depositary of the feeder fund information about matters concerning the master fund that may have negative consequences for the feeder fund.
+(3) Compliance with the duties imposed on the depositary under this chapter shall not be regarded as a breach of a duty of confidentiality under an Act, regulations or an agreement, and shall not entail liability for the depositary or anyone acting on the depositary's behalf.
+(4) The Ministry may in regulations issue further rules on the content of the agreement between the depositaries and on which matters the depositary of the master fund shall give information about under the second paragraph.
+@@ 21 § 6-21
+# Winding up and merger of master funds
+(1) If the master fund is wound up, the feeder fund shall be wound up unless Finanstilsynet approves that the investment is transferred to another master fund or approves that the feeder fund is converted into a UCITS that is not a feeder fund.
+(2) The provision in the first paragraph applies correspondingly in the event of a merger of the master fund. In such cases Finanstilsynet may in addition approve that the placement is continued in the merged fund.
+(3) The winding up of a master fund may be carried out at the earliest three months after the master fund has informed its unit holders and the feeder fund's home country authority of the winding-up decision.
+(4) The merger of a master fund may be carried out at the earliest 60 days after the master fund has given information corresponding to that specified in § 5-4 to its unit holders and the feeder fund's home country authority.
+(5) The provisions of the first and fourth paragraphs apply correspondingly if a master fund established in another EEA State is divided. In that case Finanstilsynet may in addition approve that the placement is continued in the divided fund.
+(6) The Ministry may in regulations issue further rules on the supervisory authority's approval in connection with winding up and merger of the master fund and any division of a foreign master fund. The Ministry may also issue further rules on the winding up of feeder funds under this section, including rules that depart from § 5-7.
+@@ 22 § 7-1
+# National funds that are not special funds
+(1) Finanstilsynet may give consent for securities funds that are not UCITS funds to depart from the following provisions of the Act:
+1. the placement rules in chapter 6 with the exception of §§ 6-1, 6-4, 6-8, 6-10 and 6-11, and
+2. the provisions on subscription and redemption in § 4-9 first paragraph and § 4-12 first paragraph.
+(2) It shall be stated in the fund rules which statutory provisions have been departed from, and in what way.
+(3) Securities funds with consent to depart from the Act's general placement provisions shall be designated as securities funds with a special placement strategy. The prospectus shall specify the departures that have been made from the Act's general placement provisions.
+(4) Securities funds that have consent to issue units during a limited period shall be designated as securities funds with limited entry. Securities funds that have consent to redeem units during a limited period shall be designated as securities funds with limited exit. Securities funds that have consent to both limitations shall be designated as securities funds with limited entry and exit. The prospectus shall give a separate account of the arrangement with a limited subscription or redemption period. Information shall be given about the subscription or redemption period, what the purpose of the arrangement is, and what the arrangement entails for the unit holders.
+(5) Securities funds that have limitations laid down in their fund rules with regard to who may subscribe for units in the fund shall be designated as securities funds with a limited group of contributors. The prospectus shall give a separate account of the limitation. Information shall be given about what the purpose of the limitation is and who may subscribe for units in the fund.
+(6) Consent under this section may not be given to UCITS that have been given authorisation under § 4-1.
+(7) The Ministry may in regulations issue further rules on and exceptions from requirements for key information in §§ 8-3 and 8-4.
+@@ 23 § 7-2
+# Special funds
+(1) Special funds are securities funds that are designated as special funds in confirmed fund rules. § 4-3 applies correspondingly to special funds.
+(2) Special funds and the management of special funds are exempt from the provisions of § 4-6 third paragraph, § 4-8, § 4-9 first paragraph, §§ 6-2, 6-3, 6-5, 6-6 and 6-10. The management company may nevertheless not incur surety or guarantee obligations for the fund. Finanstilsynet may consent to special funds departing from the provision in § 6-9.
+(3) The assets of a special fund may only be placed in securities fund units if the fund and its management are subject to adequate supervision in the home country, and satisfactory cooperation on supervision has been established between the supervisory authorities in the management company's home country and Norway.
+@@ 24 § 7-3
+# Information requirements for special funds
+(1) The fund rules of special funds shall specify the fund's investment area, strategy, risk limits and method for managing risk for the fund. The Ministry may in regulations lay down further requirements for how the fund rules shall be drawn up in order to satisfy the requirements in the first sentence. The Ministry may in regulations require that additional information about risk and the management of risk shall be stated in the fund rules of special funds.
+(2) The management company of securities funds shall immediately give notification of breaches of provisions in the fund rules as mentioned in the first paragraph, and shall within a reasonable time give a written account of the matter to Finanstilsynet.
+(3) For special funds the management company shall calculate and announce the unit value at the times when the fund is open for the issue or redemption of units, and each time the management fee is calculated in connection with a final charge. The management company shall moreover calculate and announce the unit value as often as is necessary to exercise proper control that the fund's risk is adhered to, and at least every six months. If the fund's risk structure so indicates, Finanstilsynet may require that the calculation and announcement of the unit value shall take place more frequently. The Ministry may in regulations lay down further requirements for the calculation and announcement of the unit value of special funds.
+(4) Special funds that may limit the issue of units shall be designated as special funds with limited entry. Special funds that may limit the redemption of units during periods shall be designated as special funds with limited exit. Special funds that may limit both the issue and redemption of units during periods shall be designated as special funds with limited entry and exit. Special funds that have limitations laid down in their fund rules with regard to who may subscribe for units shall be designated as special funds with a limited group of contributors.
+(5) The Ministry may in regulations issue further rules on and exceptions from requirements for key information in §§ 8-3 and 8-4.
+@@ 25 § 7-4
+# Management of risk in special funds
+(1) The system for managing risk as mentioned in § 2-12 shall make possible an accurate and independent assessment of the value of the fund's assets.
+(2) The management company of special funds shall at least every six months prepare a report describing the relationship between the fund's risk profile, cf. § 7-3 first paragraph, and the risk the fund has actually incurred in the reporting period. The report shall be sent to all unit holders, the depositary and Finanstilsynet.
+(3) The Ministry may in regulations issue further rules on requirements for a risk management system and report as mentioned.
+@@ 26 § 7-5
+# Redemption of units in special funds
+(1) Special funds may in the fund rules limit the right of redemption beyond what follows from § 4-12. The fund must be open for redemption at least once every calendar year. Finanstilsynet may give consent for special funds to depart from the provision in the second sentence.
+@@ 27 § 7-6
+# Special provisions on depositaries for special funds
+(1) The depositary shall check the management company's calculation of the management fee.
+(2) The Ministry may in regulations issue further rules on the depositary's tasks under this section.
+@@ 28 § 7-7
+# Sale and marketing of special funds
+(1) When special funds and corresponding foreign arrangements (foreign special funds) are marketed to non-professional investors, it shall be clearly stated that the product concerned is a special fund.
+(2) Finanstilsynet may in special cases prohibit a manager from marketing and selling special funds to non-professional investors. The Ministry may issue further rules on such a prohibition in regulations.
+(3) The Ministry may in regulations issue further rules on the sale and marketing of special funds, including to whom special funds may be offered.
+@@ 29 § 8-1
+# Annual accounts, directors' report and half-yearly report
+(1) The management company shall for each securities fund publish:
+1. an annual report with annual accounts and directors' report within four months from the end of the financial year,
+2. one half-yearly report within two months after the expiry of the reporting period.
+(2) If a securities fund is divided into different unit classes, the content of the reports shall be adapted to this.
+(3) The half-yearly report shall at least contain information about:
+1. the fund's financial instruments, stating the issuer, number, nominal value, value of each individual item, the stock exchanges or markets on which the financial instruments are traded, and stating the cost price of financial instruments purchased,
+2. bank deposits,
+3. debt incumbent on the fund,
+4. the number of units issued,
+5. the value of a unit less the redemption fee,
+6. the time to which the information under points 1 to 5 relates,
+7. total obligations resulting from the securities fund's transactions carried out in the reporting period,
+8. the return in the reporting period, and the return in each of the last five years,
+9. other matters that must be assumed to be of interest to the unit holders, and that are necessary for assessing the development and status of the securities fund.
+10. the management fee,
+(4) The annual report and half-yearly report shall, at the request of an investor, be available free of charge as laid down in the prospectus and key information. An investor may ask for a copy of the documents free of charge.
+(5) The Ministry may in regulations issue further rules on requirements for additional information in the annual report and half-yearly report.
+@@ 30 § 8-1a
+# Duty to provide information to life insurance undertakings and pension undertakings
+(1) The management company shall annually give information to life insurance undertakings and pension undertakings about investments in shares admitted to trading on a regulated market situated or operating in the EEA which it manages on behalf of such undertakings. The information may be included in the annual report for the securities fund it manages, cf. § 8-1.
+(2) The management company is not obliged to give information as mentioned in the first paragraph if the information is already available to the undertakings.
+(3) The Ministry may in regulations lay down rules on the content, preparation and publication of information as mentioned in the first paragraph.
+@@ 31 § 8-2
+# Prospectus
+(1) The management company shall publish a prospectus for each securities fund it manages. The prospectus shall contain the information required to be able to make a well-founded assessment of the fund and the risk associated with investment in the fund. The prospectus shall contain a clear and comprehensible explanation of the fund's risk profile. The fund rules shall be attached to the prospectus.
+(2) The prospectus shall be given to an investor free of charge on request. The prospectus may be given to the investor on a durable medium or through a website. The investor has the right to a copy of the prospectus free of charge.
+(3) The prospectus shall be updated in the event of changes of significance.
+(4) The prospectus for securities funds established in Norway shall be sent to Finanstilsynet before subscription is invited. The same applies to changes in the prospectus.
+(5) The board of the management company is responsible for ensuring that the prospectus meets the requirements that follow from Acts and regulations. The board shall issue a declaration that the information in the prospectus is, as far as the board is aware, in accordance with the facts and that there are no omissions of such a nature that they may alter the import of the prospectus.
+(6) The Ministry may in regulations lay down further rules on the content and communication of the prospectus.
+@@ 32 § 8-3
+# Requirement for key information
+(1) A management company shall prepare key information for each fund it manages. Key information shall make it possible for an investor to make an investment decision on an informed basis.
+(2) For funds that are marketed or sold to non-professional investors as defined in the PRIIPs Act, the rules of the PRIIPs Act and its regulations apply. For other funds the key information shall contain the following, unless otherwise provided in regulations:
+1. identification of the fund and the supervisory authority for the fund,
+2. a brief description of the investment mandate,
+3. a presentation of historical return or expected return,
+4. information about costs and associated fees,
+5. the risk and return profile, including guidance and warnings about risk associated with investment in the fund,
+6. a statement of where and how the prospectus, annual report and half-yearly report are available, in what language the documents are drawn up and that these documents are available free of charge,
+7. information that key information does not alone give grounds for liability, unless the information is misleading, inaccurate or inconsistent in relation to information in the prospectus,
+8. a statement that information about the management company's remuneration scheme is available on the management company's website, and that a paper copy of the information will be sent to an investor free of charge on request.
+(3) Material matters in the information shall be kept up to date. An updated version of the key information shall be available on the management company's website.
+(4) The Ministry may in regulations issue further rules on the content of key information, format and presentation. The Ministry may in regulations also make exceptions from rules on key information in this Act and its regulations when the management company of the fund complies with the requirements for a key information document under the PRIIPs Act and its regulations.
+@@ 33 § 8-4
+# Duty to give key information
+(1) The management company and anyone acting on the company's behalf and under the company's responsibility shall give investors key information before subscription for units. Key information may be given on a durable medium or through a website. The investor has the right to a copy of the information free of charge.
+(2) Key information for securities funds established in Norway shall be sent to Finanstilsynet before subscription is invited. The same applies to changes in the information.
+(3) Others who, pursuant to this Act or another Act, have the right to sell or give advice to investors concerning investments in securities funds also have a duty to give key information to their customers. The management company has a duty, on request, to give key information to others who sell or give advice concerning securities funds, and to suppliers of products in which securities funds are included.
+(4) The Ministry may in regulations issue further rules on the conditions for giving key information on a durable medium other than paper or through a website that is not a durable medium.
+@@ 34 § 8-5
+# Language
+(1) Particulars and information that are to be given to investors or authorities under provisions in or pursuant to this Act shall be given in Norwegian unless the Ministry in regulations or Finanstilsynet by individual decision provides otherwise.
+@@ 35 § 8-6
+# Duty to report to a central database
+(1) The Ministry may in regulations lay down rules on the duty of management companies to give information about securities funds to an information scheme for financial services.
+@@ 36 § 8-7
+# Information about unit holdings etc.
+(1) The unit holders shall periodically receive information about their holding of units in the fund. The Ministry may in regulations issue further rules on such information.
+@@ 37 § 8-8
+# Guidelines for active share ownership
+(1) The management company shall have guidelines for active ownership in shares admitted to trading on a regulated market situated or operating in the EEA, or give an explanation of why the company does not have such guidelines.
+(2) The guidelines or the explanation shall be publicly available free of charge on the company's website. If the company does not have its own website, the guidelines or the explanation shall be kept available on another website.
+(3) The management company shall annually publish how the guidelines have been implemented.
+(4) The Ministry may issue regulations on the guidelines for active ownership.
+@@ 38 § 9-1
+# Sale and redemption of securities fund units
+(1) In addition to management companies, the sale of newly issued units and the redemption of units may be undertaken by credit institutions, insurance companies and investment firms with authorisation to provide services as mentioned in the Securities Trading Act § 2-1 first paragraph no. 2.
+@@ 39 § 9-2
+# Marketing of Norwegian UCITS in another EEA State
+(1) A management company that wishes to market Norwegian UCITS in another EEA State shall give Finanstilsynet notification of this. The latest version of the fund rules, prospectus and key information shall be attached to the notification, in addition to the fund's latest annual report and any half-yearly report. The attachments shall be prepared in a language permitted in the host country. The notification shall contain information about the facilities to be offered in the States where the fund is to be marketed, cf. § 9-3 third and fourth paragraphs, and the information necessary to be able to collect fees, including an invoicing address.
+(2) Finanstilsynet shall no later than ten working days after a complete notification has been received send this and a confirmation that the fund is a UCITS to the competent authorities of the host country. Finanstilsynet shall immediately notify the management company of the transmission. The management company may start the marketing from this time.
+(3) The management company shall keep updated and translated documents as mentioned in the first paragraph electronically available.
+(4) The management company shall give Finanstilsynet and the competent authority of the host country notification of changes in the documents at least one month before the changes are implemented, and state where the documents are electronically available. Changes in how the fund is marketed, or changes concerning unit classes, may not be implemented until the competent authority of the host country has received written notification of this from the management company. If the change means that the Act is not complied with, Finanstilsynet shall within 15 working days from receipt of a complete notification inform the management company that the change may not be put into effect, and inform the authority of the host country. If the change is nevertheless implemented, Finanstilsynet shall take necessary measures, including, if necessary, prohibiting marketing of the fund, and without undue delay inform the host country of the measures.
+(5) The Ministry may in regulations issue supplementary rules on notification and confirmation as mentioned in this section. In the case of marketing under this section, § 8-5 does not apply. The Ministry may in regulations issue further rules on the language in which the notification and confirmation may be drawn up.
+@@ 40 § 9-3
+# Marketing of foreign UCITS in Norway
+(1) UCITS established in another EEA State may be marketed in Norway after the competent authority of the fund's home country has sent Finanstilsynet notification of marketing. The notification shall be accompanied by a confirmation that the fund is a UCITS, and the latest version of the fund rules, prospectus, key information, latest annual report and any half-yearly report.
+(2) The fund shall give notification to Finanstilsynet of changes in documents as mentioned in the first paragraph, and shall at the same time state where the documents are electronically available. The fund shall in addition give written notification to Finanstilsynet before changes are implemented in how the fund is marketed or concerning unit classes.
+(3) The fund shall have facilities that ensure that subscriptions, payments to the unit holders, redemptions and any repurchase of units can be made in accordance with this Act and the fund rules, prospectus, key information, periodic reports and other information from the fund. The arrangements shall function as a contact point for Finanstilsynet.
+(4) Investors shall be given information about how subscriptions can be made, and how redemption claims, and any claims for repurchase of units, will be paid. The fund shall further ensure that investors receive information about the prospectus, key information, annual and interim reports, announcement of prices and any other periodic information. This information shall, together with marketing documentation, be available to the investors, including as copies.
+(5) It shall be possible to submit customer complaints in Norwegian and to have them dealt with in accordance with the arrangements the manager has established in accordance with the rules of the home country. The unit holders shall be given good information about the right to complain.
+(6) The sale of units in the securities fund and the offering of other services in Norway must take place directly from the head office of the manager of the securities fund, through a representative office in Norway or through a management company with authorisation under §§ 2-1, 3-3 or 3-4, a credit institution with the right to carry on financing activity in Norway, an insurance company with the right to carry on insurance activity in Norway or an investment firm with the right to provide investment services in Norway. If the services are offered by third parties, this shall follow from a written agreement which specifies which services are not performed by the fund, and which ensures that the third party receives all relevant information and documents.
+(7) In the case of marketing under this section, § 8-5 does not apply. The Ministry may in regulations issue further rules on the language in which the notification, confirmation and other documents with subsequent changes may be drawn up. In addition, further rules may be laid down on a duty to provide information beyond what follows from this section.
+(8) The exception in the seventh paragraph does not apply to facilities. These shall be offered in Norwegian and be set out on a durable medium. The facilities may be offered electronically.
+@@ 41 § 9-4
+# Marketing of foreign securities funds that are not UCITS
+(1) Foreign securities funds that are not covered by EEA rules corresponding to Council Directive 2009/65/EC may be marketed to non-professional investors in Norway with authorisation from Finanstilsynet. Such authorisation may be given if:
+1. the manager of the securities fund has sent such information to the supervisory authority as the Ministry lays down in regulations or as the supervisory authority requires,
+2. satisfactory cooperation on supervision has been established between the supervisory authorities in the management company's home country and Norway,
+3. the securities fund and its management are subject to adequate supervision in the home country,
+4. the securities fund and its management meet the requirements that apply to carrying on the activity in the home country, and these requirements give investors in Norway protection at least on a par with the protection they have when investing in national funds,
+5. the requirements for facilities that follow from § 9-3 third and fourth paragraphs are met, and
+6. the sale in Norway of units in the securities fund takes place through a management company with authorisation under §§ 2-1, 3-3 or 3-4, a credit institution with the right to carry on financing activity in Norway, an insurance company with the right to carry on insurance activity in Norway, an investment firm with the right to provide investment services in Norway or a manager of alternative investment funds that has authorisation to manage corresponding funds in the home State.
+(2) Finanstilsynet may set conditions for authorisation under the first paragraph to ensure the protection of investors in Norway. Conditions may be set on a duty to give information to investors and authorities and on how the sale of units in Norway shall take place.
+(3) Finanstilsynet may withdraw authorisation under the first paragraph if
+1. the requirements in the first paragraph no. 4, 5 or 6 are no longer met,
+2. conditions for the authorisation have been breached,
+3. rules laid down pursuant to § 9-5 have not been complied with, or
+4. requirements in § 8-5 on language have not been complied with.
+@@ 42 § 9-5
+# Authority to issue regulations
+(1) The Ministry may in regulations issue further rules on what is regarded as sale and marketing, and on how sale and marketing in Norway shall take place.
+@@ 43 § 9-5a
+# Cessation of marketing of foreign UCITS in Norway
+(1) On cessation of the marketing of foreign UCITS in Norway, including of a unit class, an offer of redemption free of charge shall be made to all unit holders in Norway. The offer must be publicly available for a minimum of 30 working days, and be given to all unit holders whose identity is known, either directly or through third parties. Information about the discontinuation of the marketing must be made publicly known in a suitable manner, including by the use of electronic communication.
+(2) The information to be given under the first paragraph shall be given in Norwegian and clearly state the consequences for the unit holders of remaining invested in the fund.
+(3) Direct and indirect offers of investment in the fund shall cease no later than at the time when notification of cessation of marketing is sent from the competent authority of the fund's home country to Finanstilsynet. Agreements with third parties on the distribution of securities fund units shall have been amended or terminated no later than at the same time.
+(4) After deregistration, remaining unit holders in the fund shall receive information as specified in chapter 8 of the Act and its regulations.
+@@ 44 § 9-6
+# Notification of deregistration of marketing of Norwegian UCITS in another EEA State
+(1) Cessation of the marketing of Norwegian UCITS, including of a unit class, in another EEA State shall be notified to Finanstilsynet. The notification shall contain information showing that requirements corresponding to those that follow from § 9-5 a first, second and third paragraphs are met.
+(2) Finanstilsynet shall within 15 working days from receipt of a complete notification send the notification to the competent authority of the States where the marketing is to cease. Finanstilsynet shall without undue delay inform the management company that the notification of cessation of marketing has been forwarded.
+(3) Direct and indirect offers of investment in the fund shall cease in the country in question no later than at the time when Finanstilsynet sends the notification of cessation under the second paragraph. Agreements with third parties on the distribution of securities fund units shall have been amended or terminated no later than at the same time.
+(4) The management company shall ensure that any remaining unit holders and Finanstilsynet receive the information required under Articles 68 to 82 and Article 94 of Directive 2009/65/EC.

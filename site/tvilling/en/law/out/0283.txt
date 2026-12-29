@@ -1,0 +1,146 @@
+@@ 0 § 10-1
+# Duty to have a depositary, etc.
+(1) The management company shall designate one depositary for each fund it manages.
+(2) The agreement with the depositary shall be in writing. The Ministry may in regulations lay down rules on the content of the agreement.
+(3) A change of depositary requires a permit from Finanstilsynet.
+@@ 1 § 10-2
+# Requirements for the depositary
+(1) The depositary shall be a credit institution with its registered office in an EEA state and established in Norway.
+(2) Finanstilsynet may consent to a credit institution established in Norway with its registered office outside the EEA being a depositary if the institution is subject to satisfactory supervision and regulation in its home country.
+(3) The Ministry may in regulations lay down further rules on requirements for depositaries, approval of the management of the depositary function and on a duty for the undertaking to notify Finanstilsynet of changes in the management. The Ministry may in regulations also provide that senior employees shall present an ordinary police certificate under the Police Databases Act § 40 in connection with approval of the management of the depositary function.
+@@ 2 § 10-3
+# Tasks of the depositary
+(1) The depositary shall verify the securities fund's cash flows, that payments from unit holders in connection with subscriptions for units have been received, and that all cash has been booked in accounts opened in the name of the fund or in the name of the management company or the depositary on behalf of the fund. Accounts shall be opened with a central bank, a credit institution with a permit under the Financial Institutions Act § 2-7, § 2-8 or Directive 2013/36/EU or a corresponding undertaking in a state outside the EEA subject to regulation and supervision for the protection of client money.
+(2) The depositary shall verify that dispositions concerning the fund, including trading for the fund, subscription and redemption, take place in accordance with statute, regulations and the fund rules.
+(3) The depositary shall verify that the unit value is calculated in accordance with statute, regulations and the fund rules.
+(4) The depositary shall comply with instructions from the management company, unless these are contrary to statute, regulations or the fund rules. If the depositary considers that an instruction from the management company is contrary to statute, regulations or the fund rules, and the matter is not rectified within a reasonable time, the depositary shall notify Finanstilsynet of this.
+(5) The depositary shall verify that transactions for the fund are carried out within ordinary settlement deadlines.
+(6) The depositary shall verify that dividends or other returns on the fund's assets are applied in accordance with statute, regulations and the fund rules.
+(7) Financial instruments that can be registered in a securities account, and financial instruments that can be physically delivered, shall be held in custody by the depositary on behalf of the fund. For the fund's other assets, the depositary shall, on the basis of information from the management company or other external sources, verify and keep an up-to-date record showing that the fund is the owner of the assets.
+(8) Fund assets shall be held separately from the depositary's assets and shall at all times be capable of being identified as belonging to the fund. In the event of the insolvency of the depositary or the depositary's contractor, fund assets held in custody shall not be distributed or realised for the benefit of the creditors of the depositary or the contractor.
+(9) The depositary shall regularly give the management company a comprehensive overview of all the fund's assets.
+(10) Fund assets held in custody by the depositary may not be reused, unless reuse is permitted under rules laid down by the Ministry in regulations.
+(11) The Ministry may in regulations lay down further rules on depositaries, including on the tasks of the depositary.
+@@ 3 § 10-4
+# The depositary's right to outsource tasks
+(1) The depositary may not engage another undertaking to be in charge of the performance of tasks as mentioned in § 10-3 first to sixth paragraphs.
+(2) The Ministry may in regulations lay down rules on the depositary's right to outsource tasks other than those mentioned in the first paragraph.
+(3) The use of a contractor does not affect the depositary's liability under § 10-6.
+@@ 4 § 10-5
+# Good business practice and conflicts of interest
+(1) The depositary shall act honestly, fairly, professionally, independently and in the interest of the fund and its unit holders.
+(2) The function of depositary shall be performed independently of tasks that may entail conflicts of interest between the fund, its unit holders, the management company and the depositary. Potential conflicts of interest shall be adequately identified, managed and monitored and disclosed to the fund's unit holders.
+(3) The Ministry may in regulations lay down further rules on good business practice and conflicts of interest.
+@@ 5 § 10-6
+# The depositary's liability in damages
+(1) The depositary is liable to the securities fund and its unit holders for the loss of financial instruments held in custody under § 10-3 seventh paragraph first sentence by the depositary or the depositary's contractor, unless the loss is due to circumstances beyond the depositary's control which the depositary could not reasonably be expected to avoid or to overcome the consequences of.
+(2) In the event of a loss as mentioned in the first paragraph, the depositary shall without undue delay transfer a financial instrument of an identical type, or an amount corresponding to the value of the instrument, to the fund or to the management company on behalf of the fund.
+(3) The depositary is liable to the fund and its unit holders for any other loss resulting from the depositary having negligently or intentionally failed to perform its duties under statute or regulations.
+(4) The depositary may not limit or exclude its liability in damages by agreement. Agreements contrary to the first sentence are invalid.
+(5) The depositary's liability in damages to national funds and their unit holders, including special funds, is governed by the Act of 20 June 2014 no. 28 on the management of alternative investment funds § 5-4 and associated regulations.
+(6) The Ministry may in regulations lay down further rules on the depositary's liability in damages.
+@@ 6 § 11-1
+# Compensation
+(1) A management company is liable for losses inflicted on the fund through neglect in the conduct of business.
+@@ 7 § 11-2
+# Supervision
+(1) Finanstilsynet supervises compliance with the provisions of this Act.
+@@ 8 § 11-3
+# Duty to provide information
+(1) Management companies shall give Finanstilsynet the information that is required about matters concerning the company's activities. The same applies correspondingly to the tied agents of management companies and to depositaries as regards the activities under this Act. Finanstilsynet may convene the board of management companies and depositaries and has the right to be represented at election meetings and unit holders' meetings as mentioned in §§ 2-6 and 4-17.
+(2) If there is a risk that a management company for securities funds will not be able to meet the capital requirements laid down, or other circumstances arise that may entail a high risk connected with the operation of the company, the company shall immediately notify Finanstilsynet of this.
+@@ 9 § 11-4
+# Orders for rectification
+(1) Finanstilsynet may give a management company an order for rectification if the company has not complied with its duties under provisions in statute or regulations, or has acted contrary to licence conditions. The same applies if the company's bodies have not complied with the company's articles of association or the fund rules, or its own internal guidelines laid down under provisions in statute or regulations. Orders may also be given to prevent future conduct that would be contrary to the first and second sentences.
+(2) Finanstilsynet may give a management company an order for rectification if the company's management or board does not continuously meet the requirements for good repute and experience.
+(3) The first and second paragraphs apply correspondingly if Finanstilsynet is informed by supervisory authorities in another EEA state that a Norwegian management company has contravened rules that apply to the undertaking's activities in the country in question. Finanstilsynet shall in that event inform the authority in question of which orders are given.
+(4) If a shareholder has not given notification to Finanstilsynet under § 2-5 or has acquired shares contrary to these provisions, Finanstilsynet may order that the voting rights attached to the shares may not be exercised.
+@@ 10 § 11-5
+# Withdrawal and lapse of permit
+(1) The management company's permit to carry on activities lapses if the management company becomes subject to bankruptcy proceedings or public composition proceedings.
+(2) Finanstilsynet may wholly or partly withdraw the permit if the management company:
+1. does not make use of the permit within twelve months, expressly renounces the permit or has ceased to carry on activities for more than six months,
+2. has obtained the permit by means of incorrect information or other irregularities,
+3. no longer meets the conditions that were set for the permit,
+4. commits serious or systematic contraventions of the rules of funds that it manages, or of provisions laid down in or pursuant to statute,
+5. is guilty of misconduct that gives reason to fear that a continuation of the activities may harm public interests, or
+6. does not comply with orders given pursuant to § 11-4.
+(3) When the permit lapses or is withdrawn, the activities requiring a licence shall be wound up. Finanstilsynet exercises supervision during the winding-up period and may give orders on how the winding up is to be carried out. The Ministry may lay down supplementary regulations on the winding up.
+(4) If the permit of a management company that carries on activities in another EEA state lapses or is withdrawn, the supervisory authorities in the host state shall be informed.
+@@ 11 § 11-5a
+# Appointment of an administrator
+(1) If the management company does not comply with an order given under § 11-5 third paragraph second sentence, and it is considered necessary in order to safeguard the interests of the investors, Finanstilsynet may appoint one or more administrators to ensure a proper winding up of the activities requiring a licence. The same applies if Finanstilsynet has reason to believe that the undertaking will not comply with an order given under § 11-5 third paragraph second sentence, and the risk that the clients will suffer substantial losses is significantly greater if the appointment has to wait. The assignment shall apply until the activities requiring a licence have been wound up, or until Finanstilsynet brings it to an end. The administrator shall have the qualifications necessary to perform the assignment and shall not have conflicts of interest.
+(2) The administrator's tasks and authority are determined by Finanstilsynet in the individual case and may include the tasks of the general manager and the board. It may be laid down that decisions in particular matters may not be made without the consent of the administrator or approval from Finanstilsynet.
+(3) If the administrator is wholly or partly to take over the tasks and authority of the board, Finanstilsynet shall notify the Register of Business Enterprises that an administrator has been appointed, and who this is. The notification shall also state which of the board's tasks and what authority the administrator has taken over. The notification shall be announced by the Register of Business Enterprises.
+(4) The administrator shall regularly give Finanstilsynet a report on the performance of the assignment. The administrator is not liable for damage caused during the performance of the assignment, unless the damage is due to the administrator's own intent or gross negligence.
+(5) The costs of the administrator shall be covered by the management company.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 12 § 11-6
+# Administrative fine
+(1) Finanstilsynet may impose an administrative fine for contravention of:
+1. § 1-3 first sentence, § 2-1, § 2-5, §§ 2-9 to 2-12, § 2-15, § 3-1, § 4-1 first paragraph, §§ 6-1 to 6-11, § 7-7, chapter 8, § 9-2, §§ 10-1 to 10-3 or regulations issued pursuant to the said provisions, or conditions in permits granted pursuant to the said provisions.
+2. the Money Market Funds Regulation Articles 6, 9 to 21, 23 to 34 and 36.
+3. Regulation (EU) 2019/1156 on cross-border distribution of funds Article 4.
+4. the SFTR, cf. the Securities Trading Act § 17A-1, Articles 13 and 14, or supplementary regulations to these.
+(2) Finanstilsynet may also impose an administrative fine if the undertaking has obtained a permit under this Act by means of incorrect information or other irregularities.
+(3) Complicity in a contravention as mentioned in the first and second paragraphs may be sanctioned in the same way.
+(4) Natural persons may only have an administrative fine imposed on them for intentional or negligent contraventions.
+(5) Undertakings may have an administrative fine imposed on them when the undertaking or someone who has acted on behalf of the undertaking has committed a contravention as mentioned in the first or second paragraph.
+(6) For undertakings, an administrative fine may be set of up to 42 million kroner, or up to 10 per cent of the total annual turnover according to the last approved annual accounts. For a parent undertaking or a subsidiary of a parent undertaking that is required to prepare consolidated accounts under Directive 2013/34/EU, it is the total annual turnover, or corresponding income under relevant accounting directives, according to the last available consolidated annual accounts approved by the management of the ultimate parent undertaking, that shall be regarded as total annual turnover under the first sentence.
+(7) For natural persons, an administrative fine may be set of up to 42 million kroner.
+(8) The administrative fine may be set at up to twice the profit gained or loss avoided as a result of the contravention, if this gives a higher fine than the calculation under the sixth and seventh paragraphs.
+(9) The right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The time limit is interrupted by Finanstilsynet giving advance notice of or making a decision on an administrative fine.
+(10) The Ministry may lay down regulations on interest in the event of late payment of an administrative fine.
+@@ 13 § 11-6a
+# Factors in the imposition of an administrative fine
+In deciding whether an administrative fine shall be imposed, and in determining its amount, account may be taken of:
+1. the gravity and duration of the contravention
+2. the degree of fault of the offender
+3. the financial strength of the offender, in particular total turnover or annual income
+4. profit gained or loss avoided
+5. losses inflicted on third parties as a result of the contravention
+6. willingness to cooperate with the authorities
+7. previous contraventions
+8. circumstances as mentioned in the Public Administration Act § 46 second paragraph
+9. other relevant circumstances.
+@@ 14 § 11-7
+# Penalties
+Any person who grossly or repeatedly, intentionally or negligently, contravenes § 1-3 first sentence, § 2-1 first paragraph, § 2-4, § 2-7 fifth paragraph, § 2-9, § 2-15, § 3-1, § 3-2, § 4-1 first paragraph, § 4-6, § 4-7, § 6-1 to § 6-9, § 6-10 first paragraph, § 6-11, § 8-2, § 8-3, § 8-4, § 10-3, § 11-3, § 11-4 first, second or fourth paragraph, § 12-1 or § 12-2, the SFTR, cf. the Securities Trading Act § 17A-1, Article 14, or regulations issued pursuant to the said provisions, or conditions in permits granted pursuant to the said provisions, shall be punished by fines or imprisonment for up to 1 year.
+@@ 15 § 11-8
+# Finanstilsynet's duty of confidentiality regarding whistleblowing and sanctions, etc.
+(1) Any person who performs work or services for Finanstilsynet or the Ministry has a duty of confidentiality towards unauthorised persons regarding information concerning measures and sanctions connected with contravention of rules in this Act or regulations pursuant to the Act, for as long as publication of the information may cause serious disturbance in the financial markets or inflict disproportionately great harm on the parties concerned. The Public Administration Act §§ 13, 13 b to 13 e and 13 g do not apply to information as mentioned in the first sentence.
+(2) Any person who performs work or services for Finanstilsynet or the Ministry has a duty of confidentiality towards unauthorised persons regarding the identity of persons who have given reports, tip-offs or similar information about contraventions of the Act and associated regulations, and regarding other information that may make the identity known, unless use of the information is necessary as part of further investigations of the contravention or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies towards the parties to the case and their representatives.
+@@ 16 § 11-9
+# Prohibition on holding a management function
+(1) If board members, contractors or employees of undertakings with a permit to carry on activities covered by this Act have contravened or been complicit in the contravention of provisions laid down in or pursuant to this Act, the Act on the management of alternative investment funds, or the SFTR, cf. the Securities Trading Act § 17A-1, Articles 13 and 14, Finanstilsynet may make a decision that the person concerned may not hold a management function in an undertaking that must have a permit to carry on activities under this Act or the Act on the management of alternative investment funds, if the contravention or the complicity in it means that the person concerned must be regarded as unfit to hold a management function in an undertaking that must have a permit to carry on activities under this Act or the Act on the management of alternative investment funds.
+(2) A decision under the first paragraph may be made for a period of up to five years.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 17 § 12-1
+# Duty to provide information
+(1) Finanstilsynet may, for statistical purposes, order foreign management companies that carry on activities in accordance with § 3-3 to submit reports on their activities.
+(2) Finanstilsynet may require from foreign management companies the information that is considered necessary to verify that the rules that apply to the activities in Norway are complied with.
+@@ 18 § 12-2
+# Orders for rectification, etc.
+(1) Finanstilsynet may give management companies that carry on activities in accordance with § 3-3 an order for rectification, including cessation of activities in Norway, if the activities are carried on contrary to statute or regulations. Finanstilsynet may take measures to prevent new contraventions if orders are not complied with.
+(2) Before an order is given, the supervisory authorities in the management company's home country shall be notified and given the opportunity to take measures to bring the unlawful situation to an end.
+(3) If it is necessary to protect the interests of the unit holders and others who receive services from the management company, Finanstilsynet may take necessary measures without such notification as mentioned in the second paragraph.
+(4) If the permit of a management company established in another EEA state is withdrawn, Finanstilsynet shall take measures to prevent the company from continuing to carry on activities in Norway.
+(5) If Finanstilsynet gives an order for the cessation of the management of a Norwegian securities fund, or the management company's permit is withdrawn under the fourth paragraph, securities funds that the company manages in Norway shall be wound up or transferred to another management company.
+@@ 19 § 12-3
+# Supervision of the marketing of foreign UCITS
+(1) Finanstilsynet may give securities funds that are marketed in accordance with § 9-3 an order for rectification if the marketing is carried out contrary to § 9-3 third to eighth paragraphs or § 9-5 a.
+(2) Finanstilsynet may take necessary measures to protect investors in Norway, including preventing future marketing if rules in the securities fund's home country are not followed. Before measures are taken, the securities fund's home country authority shall be notified.
+@@ 20 § 12-4
+# Supervisory cooperation
+(1) The competent authorities in an EEA state may request Finanstilsynet to cooperate on the exercise of supervision in Norway if this is necessary for the control or enforcement of the competent authorities. Finanstilsynet may carry out the supervision itself, or allow the authorities of the other country to carry out the supervision.
+(2) After giving prior notice to Finanstilsynet, the competent authorities in the management company's home country may, in cooperation with Finanstilsynet, carry out on-site inspection at a branch established in accordance with § 3-3.
+(3) The second paragraph does not prevent Finanstilsynet from carrying out the on-site inspection that is considered necessary to verify that the rules that apply to the branch's activities in Norway are complied with.
+(4) The Ministry may lay down further rules on supervisory cooperation and the exchange of information between authorities.
+@@ 21 § 13-1
+# Commencement
+(1) The Act applies from the time decided by the King.
+(2) The King may bring the individual provisions into force at different times.
+(3) The Ministry may lay down transitional provisions.
+@@ 22 § 13-2
+# Amendments to other Acts
+(1) From the time the Act applies, the following amendments are made to other Acts: – – –

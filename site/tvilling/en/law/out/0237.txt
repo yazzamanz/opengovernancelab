@@ -1,0 +1,365 @@
+@@ 0 heading
+Chapter I. General provisions
+@@ 1 heading
+Chapter II. Free legal advice.
+@@ 2 heading
+Chapter III. Free legal representation.
+@@ 3 heading
+Chapter IV. Exemption from court fees.
+@@ 4 heading
+Chapter V. Rules on appeals, etc.
+@@ 5 heading
+Chapter VI. Commencement.
+@@ 6 § 1
+# Purpose of the Act.
+Free legal aid under this Act is a social support scheme whose purpose is to ensure necessary legal assistance for persons who do not themselves have the financial means to attend to a need for legal aid of great importance to their person and welfare.
+Free legal aid under this Act is paid for in full or in part by the State and is given as free legal advice, free legal representation or exemption from court fees, cf. chapters II, III and IV.
+@@ 7 § 2
+# Who may give free legal aid. Duty of lawyers to inform about the scheme.
+Free legal aid in the form of free legal advice and free legal representation is given by a lawyer in private practice or by a public law office.
+Practising lawyers and others who may provide free legal aid under this Act have a duty to inform clients of the possibility of applying for free legal aid in cases where they may conceivably be entitled to such assistance.
+The Ministry may by regulations or in individual cases consent to free legal aid being given by persons other than lawyers.
+In connection with free legal aid that has been granted, or in order to establish whether legal assistance in such form is necessary, expenses for other expert assistance may be covered.
+@@ 8 § 3
+# Remuneration for assistance.
+The King lays down rules on remuneration for assistance under this Act.
+For work that is paid for by the public authorities, no further remuneration may be demanded or received from the client.
+In cases before the courts, the public authorities do not pay additional expenses resulting from the choice of a lawyer with an office outside the judicial district. In other cases, the public authorities do not pay additional expenses resulting from the choice of a lawyer or legal aid provider outside the reasonable vicinity of the legal aid recipient's place of residence or place of stay.
+The Ministry may in regulations issue rules on exceptions from the third paragraph.
+@@ 9 § 4
+# Who may receive free legal aid. What assistance may be covered.
+Free legal aid is given to natural persons. When special reasons so indicate, free legal aid may also be given to non-profit associations.
+The legal aid must concern an assignment that it is natural for a lawyer in this country to carry out. Legal aid as mentioned in chapter III Free legal representation may nevertheless be given only for cases that are dealt with by a Norwegian court or administrative body. Exceptionally, free legal advice may be granted for assistance before a foreign court or administrative body under the rules in § 12.
+@@ 10 § 5
+# Subsidiary nature of the Act.
+Free legal aid does not include assistance that is covered by other schemes or that may be compensated in another way, including through:
+- appointment of defence counsel or counsel for the aggrieved party in criminal cases under the Criminal Procedure Act,
+- private insurance that includes legal aid,
+- § 36 of the Public Administration Act on the covering of case costs,
+- established public service and advice offices and dispute resolution bodies,
+- the duty of the public authorities to provide information and guidance, cf. among others § 11 of the Public Administration Act,
+- membership of societies and associations,
+- private or public legal aid schemes in other countries.
+Application may be made under this Act for the covering of expenses beyond what may be covered or compensated by other schemes.
+@@ 11 § 6
+# Subsequent granting of free legal aid.
+Free legal aid may also be given after the case or the problem at hand for which free legal aid is applied for has been concluded.
+@@ 12 § 7
+# Supplementary provisions.
+The Ministry may in regulations set an upper limit for the number of hours of free legal aid that may be granted.
+The Ministry issues further provisions on the implementation and supplementing of the Act.
+The Ministry may initiate special legal aid measures for groups with special needs.
+@@ 13 § 8
+# Reimbursement of the public authorities' expenses. Power to withdraw a grant of free legal aid.
+If a person's financial position is substantially improved through assistance given under this Act, the public body that has granted free legal aid shall demand reimbursement of the public authorities' expenses in connection with the legal aid, unless special circumstances make this unreasonable. If a lawyer or legal aid provider has granted free legal aid, the Ministry shall demand reimbursement. The claim is a basis for enforcement by attachment.
+Claims as mentioned in the first paragraph are collected by the Collection Authority unless the Ministry decides otherwise.
+A grant of assistance under this Act that is made after a means test may be withdrawn if incomplete or incorrect information has been given about the applicant's financial situation, or if the applicant's financial situation is substantially improved before the legal aid is concluded.
+Fees paid out that are demanded reimbursed following a decision pursuant to this section are a basis for enforcement by attachment. § 8 second paragraph applies correspondingly.
+@@ 14 § 9
+# Payment of own contribution
+A recipient of free legal aid in means-tested cases shall pay an own contribution towards the expenses of assistance under this Act. The expenses towards which the own contribution is to be paid shall include the lawyer's fee and remuneration for the lawyer's necessary travel expenses and absence due to travel. The own contribution is calculated according to the public fee rate and shall increase with the total lawyer's expenses in the case. The own contribution is set on the basis of the applicant's ability to pay under § 11 second and third paragraphs and § 16 second and third paragraphs. Persons whose ability to pay does not exceed one times the National Insurance basic amount shall not pay an own contribution.
+The own contribution shall be collected by the State. The State's claim for payment of the own contribution is a basis for enforcement by attachment.
+The Ministry issues regulations on the calculation of the own contribution. In this connection the Ministry may also issue rules on the collection of the own contribution.
+@@ 15 § 10
+# Scope of the rules.
+Free legal aid that is not covered by § 15 is given as free legal advice, including proceedings before the conciliation board, the land consolidation court and arbitration cases.
+@@ 16 § 11
+# Conditions for free legal advice
+An application for free legal advice may be granted without a means test in the following cases:
+1. for a foreign national who is entitled to free legal aid under § 92 first, second and seventh paragraphs and § 126 sixth and seventh paragraphs of the Immigration Act, or for a person who is entitled to free legal aid under § 27 seventh paragraph first, third or fourth sentence of the Nationality Act.
+2. a. for a person who is a party to a case where the child welfare service has made a decision as mentioned in § 4-2 first and second paragraphs and § 4-4 first paragraph of the Child Welfare Act, but where the decision is not followed by the child welfare service starting preparations for a case to be dealt with by the Child Welfare and Health Board under chapter 14 of the Child Welfare Act.
+b. for a person who is a party to a case where the child welfare service has started preparations for a case to be dealt with by the Child Welfare and Health Board under chapter 14 of the Child Welfare Act, but where the case is nevertheless not sent to the Board.
+3. for a person charged who brings a claim for compensation for wrongful prosecution under chapter 31 of the Criminal Procedure Act.
+4. to victims of violence in a compensation case against the perpetrator.
+5. to a person who has been subjected to an act as mentioned in § 107 a first paragraph letter a or b of the Criminal Procedure Act, in order to assess matters of importance for reporting the offence.
+6. to a person who is subjected to forced marriage or an attempt at such as mentioned in § 253 of the Penal Code, cf. § 16 of the Penal Code, but where the case has not been reported and the necessary assistance is of the same kind as mentioned in § 107 c of the Criminal Procedure Act or other relevant assistance.
+7. for patients in cases before the county governor concerning examination and treatment without their own consent under § 4-4 of the Mental Health Care Act.
+8. to young persons who are considering appealing or who appeal under § 22 e of the National Mediation Service Act.
+9. for inmates who are or have been completely excluded from the company of others under § 17 or § 37 of the Execution of Sentences Act for more than one continuous period of 24 hours, and who are considering appealing or who appeal against the decision. For inmates under the age of 18 it is not a condition that the exclusion exceeds one period of 24 hours.
+10. for inmates who are or have been placed in a security cell or restraint bed under § 38 of the Execution of Sentences Act, and who are considering appealing or who appeal against the decision.
+An application for free legal advice may be granted to a person whose ability to pay does not exceed five times the National Insurance basic amount, in the following cases:
+1. in cases under Part II of the Marriage Act or chapters 5, 6 and 7 of the Children Act, including cases concerning enforcement and interim measures.
+2. in cases under the Act of 4 July 1991 no. 45 on the right to the common home and household goods when a joint household ends.
+3. for the injured person or surviving dependant in a case concerning compensation for personal injury or loss of a provider.
+4. for a tenant in a case under § 13-2 third paragraph letter c of the Enforcement Act when the case concerns the tenant's home.
+5. for an employee in a case under the Working Environment Act concerning whether an employment relationship exists or concerning compensation in connection with the ending of an employment relationship.
+6. in appeal cases under § 21-12 of the National Insurance Act.
+In the calculation of the ability to pay under the second paragraph, gross income, net wealth, and deductions for the support of children shall be included. Spouses and others who live together with shared finances shall be assessed jointly.
+In other cases, free legal advice may exceptionally be granted if the financial condition under the second and third paragraphs is met and special reasons so indicate. In the assessment of whether special reasons so indicate, weight may be given, among other things, to the nature of the case, including whether the case, viewed objectively, affects the applicant to a particularly strong degree, and the consequences of a possible loss of rights for the applicant, the applicant's ability to safeguard his or her legal interests in the case, the balance of power between the parties and whether the case raises a matter of principle.
+The Ministry issues regulations on the financial condition and its calculation. In this connection the Ministry may also issue rules on the financial condition for persons who are resident abroad and who apply for free legal aid with a means test.
+@@ 17 § 12
+# Free legal advice before a foreign court or administrative body.
+An application for free legal advice may be granted in full or in part to a person who meets the financial condition in § 11 second and third paragraphs, in the following cases:
+1. for a person who is a party to a case that has been taken up for consideration by the European Court of Human Rights,
+2. for a person whose child has been unlawfully abducted from Norway, cf. Article 3 of the Child Abduction Convention of 25 October 1980. The same applies to a person whose child has been unlawfully abducted from Norway and the police have registered a child as missing or a criminal case concerning child abduction has been opened.
+In other cases before a foreign court or administrative body, free legal advice may exceptionally be granted in full or in part if the financial condition in § 11 second and third paragraphs is met and special reasons so indicate.
+Free legal advice under the first paragraph is not granted if it is unreasonable for the public authorities to pay for the assistance.
+@@ 18 § 13
+# Who decides applications for free legal advice.
+Applications for free legal advice are decided by the Ministry.
+The Ministry may in regulations issue provisions on the power of lawyers themselves to grant free legal advice in cases as mentioned in § 11 first and second paragraphs.
+The Ministry may issue regulations on the processing of personal data in connection with the processing of applications for free legal advice, including that applications for free legal advice may be decided by automated processing.
+@@ 19 § 14
+# What free legal advice may include.
+Free legal advice includes necessary expenses for advice and assistance from a lawyer in connection with a problem at hand.
+The Ministry may consent to the applicant's own substantial and necessary expenses in connection with free legal advice being covered in full or in part, including expenses for medical or other expert assistance. When special reasons exist and medical or other expert assistance is necessary in order to establish whether there is a need for free legal aid, the Ministry may consent to free legal advice covering substantial and necessary expenses for such expert help.
+On separate application, the Ministry may extend free legal advice to cover assistance in making the authorities aware of general circumstances that may underlie the applicant's problem at hand, and in proposing amendments to and improvements of statutory rules or administrative practice.
+The Ministry sets the remuneration for assistance under this section.
+@@ 20 § 15
+# Scope of the rules.
+Free legal aid in civil cases before the ordinary courts (except the conciliation board) and the special courts, and in administrative cases under § 17, is given as free legal representation or exemption from court fees, cf. chapter IV. The courts mentioned in § 2 of the Courts of Justice Act, and labour courts, are regarded as special courts.
+@@ 21 § 16
+# Conditions for free legal representation.
+Free legal representation is granted without a means test in cases as mentioned in § 11 first paragraph nos. 4 and 6, and in the following cases:
+1. for the person liable for military service in cases concerning exemption from service in the Armed Forces on grounds of conviction under chapter 4 of the Defence Act.
+2. for the person against whom a coercive measure is directed in cases concerning review of administrative decisions on coercion in the health and social services sector under chapter 36 of the Dispute Act,
+3. for the private party in cases where legal action has been recommended by the Parliamentary Ombud,
+4. for a foreign national in cases as mentioned in § 92 third and fourth paragraphs and § 129 second paragraph of the Immigration Act, or for a person who is entitled to free legal representation under § 27 seventh paragraph second or third sentence of the Nationality Act,
+5. to a person who is a party to a case concerning guardianship when the State bears all costs of the case under § 76 first paragraph of the Guardianship Act.
+6. to a person for whom a lawyer is appointed pursuant to § 61 first paragraph no. 5 of the Children Act,
+7. to a person who is the defendant in a case as mentioned in § 11 first paragraph no. 4.
+An application for free legal representation may be granted to a person whose ability to pay does not exceed five times the National Insurance basic amount, in the following cases:
+1. cases under chapters 5, 6, 7 and 8 of the Children Act, including cases concerning enforcement and interim measures,
+2. cases under the Marriage Act with the exception of cases under Part II and § 91 of the Act,
+3. cases as mentioned in § 11 second paragraph nos. 3 and 5,
+4. cases under Article 3 of the Child Abduction Convention of 25 October 1980 for a person whose child has been unlawfully abducted to Norway,
+5. cases under § 9-8 of the Tenancy Act if the tenant has succeeded before the Rent Disputes Tribunal and the landlord brings legal action, and under § 13-2 third paragraph letter c of the Enforcement Act for a tenant when the case concerns the tenant's home,
+6. cases where the private party has succeeded before the National Insurance Court, and the State brings legal action.
+In the calculation of the ability to pay under the second paragraph, gross income, net wealth, and deductions for the support of children shall be included. Spouses and others who live together with shared finances shall be assessed jointly.
+In other cases, free legal representation may exceptionally be granted if the financial condition under the second and third paragraphs is met and special reasons so indicate. In the assessment of whether special reasons so indicate, weight may be given, among other things, to the nature of the case, including whether the case, viewed objectively, affects the applicant to a particularly strong degree and the consequences of a possible loss of rights for the applicant, the applicant's ability to safeguard his or her legal interests in the case, the balance of power between the parties and whether the case raises a matter of principle.
+Free legal representation under the second paragraph is not granted if it is unreasonable for the public authorities to pay for the assistance.
+The Ministry issues regulations on the financial condition and its calculation. In this connection the Ministry may also issue rules on the financial condition for persons who are resident abroad and who apply for free legal aid with a means test.
+@@ 22 § 17
+# Free legal representation before certain administrative bodies.
+Free legal representation may be granted in appeal cases under the Act of 16 December 1966 no. 9 on appeals to the National Insurance Court if the financial condition in § 16 second and third paragraphs is met.
+Free legal representation under the first paragraph is not given if it is unreasonable for the public authorities to pay for the assistance.
+Free legal representation is granted without a means test in the following cases:
+1. In cases to be dealt with by the Child Welfare and Health Board under the Health and Care Services Act.
+2. cases to be dealt with by the Child Welfare and Health Board under chapter 14 of the Child Welfare Act.
+3. cases before the supervisory commission under § 6-4 of the Act of 2 July 1999 no. 62 on the establishment and provision of mental health care (Mental Health Care Act).
+4. cases to be dealt with under chapter 5 of the Act of 5 August 1994 no. 55 on protection against communicable diseases.
+@@ 23 § 18
+# Extended power of the Supreme Court to grant free legal representation.
+When a civil case has been referred for hearing in the Supreme Court, the Court may make a grant of free legal representation even if a party does not meet the financial conditions in § 16, if it finds this reasonable in view of the interest of the case as a matter of principle. If special reasons exist, the Court may grant free legal representation to others than natural persons.
+@@ 24 § 19
+# Who may grant free legal representation.
+Free legal representation under § 16 first paragraph and § 17 is granted on its own initiative by the court or the administrative body that is dealing with the case. In other cases, an application for free legal representation is decided by the Ministry.
+The Ministry may in regulations assign the power of decision in cases as mentioned in § 16 to others than those laid down in the first paragraph, and in this connection decide that the court that is dealing with the case, or the party's lawyer, shall be able to grant free legal representation.
+The Ministry may issue regulations on the processing of personal data in connection with the processing of applications for free legal representation, including that applications for free legal representation may be decided by automated processing.
+@@ 25 § 20
+# Appointment of counsel in matrimonial and family cases.
+In matrimonial and family cases under § 16 second paragraph, cf. § 11 second paragraph no. 1, the court may, if it finds it necessary, appoint counsel for a defendant who has failed to appear or has not submitted a defence during the preparation of the case, or has failed to appear at the main hearing. Appointment may take place even if the defendant does not meet the financial conditions in § 16. The defendant has a duty to reimburse the public authorities' outlay for counsel. The amount is a basis for enforcement by attachment.
+@@ 26 § 21
+# Appointment of counsel.
+In accordance with a grant of free legal representation, the court or administrative body concerned appoints counsel for the party. In the appointment of counsel, the party's wish shall be decisive.
+@@ 27 § 22
+# What free legal representation includes.
+Free legal representation includes full or partial covering of counsel's fee. In addition, fees and incidental expenses of the case are covered under the provisions on exemption from court fees in chapter IV. The court that is dealing with the case decides whether a grant of free legal representation shall also include procedural steps before another court.
+The court or the administrative body that is dealing with the case may consent to the parties' own substantial and necessary expenses in connection with the case being covered in full or in part. The same applies to the parties' expenses for assistance from experts who have not been appointed by the court.
+A grant of free legal representation also includes the hearing of the case in higher courts if an independent appeal has been brought only by the opposing party, and the party who has free legal representation has succeeded in full or in part in the preceding instance.
+When free legal representation has been granted to victims of violence in a compensation case against the perpetrator or for the private party in a case where legal action has been recommended by the Parliamentary Ombud, it shall also cover liability for the opposing party's case costs.
+On separate application to the Ministry, the grant may be extended to cover assistance in making the authorities aware of general circumstances that may underlie the case, and in proposing amendments to and improvements of statutory rules or administrative practice.
+The court or the administrative body that is dealing with the case sets the remuneration of counsel and any experts.
+@@ 28 § 23
+# Case costs to the public authorities.
+If a party who has free legal aid wins the case, case costs under chapter 20 of the Dispute Act shall, where applicable, be awarded to the public authorities to the extent necessary to cover the expenses of the free legal aid. This nevertheless does not apply to free legal aid that has been granted to the parties pursuant to § 16 first paragraph, cf. § 11 first paragraph no. 4.
+Where there is reason to do so, the court may consent to a party who has free legal aid petitioning for the case to be discontinued as settled without submitting a claim for case costs to the public authorities.
+@@ 29 § 24
+# What exemption from court fees includes.
+Exemption from court fees includes processing fees and incidental expenses for the court or the administrative body to which the grant applies, under the Act of 17 December 1982 no. 86 on court fees, the Act of 21 July 1916 no. 2 on remuneration of witnesses and experts, etc. and the Act of 14 August 1918 no. 2 on extracts in civil disputes and criminal cases.
+The Ministry issues further provisions on the fees and incidental expenses from which exemption may be given.
+@@ 30 § 25
+# Conditions for exemption, etc.
+Exemption from court fees may be given as part of a grant of free legal representation under § 22 according to the same rules as apply to such a grant.
+A person who is not entitled to free legal representation may be given exemption from court fees if the financial condition in § 16 second and third paragraphs is met. Exemption is given by the one who has the power to make a grant of free legal representation in the case.
+An application for exemption from court fees may be refused when it is not reasonable for the public authorities to give such support.
+@@ 31 § 26
+# Administrative appeal.
+Decisions under this Act, except the decisions mentioned in § 27, may be appealed to the Ministry under the rules in the Public Administration Act. The Ministry may decide to what extent the Public Administration Act shall apply to the processing by the courts and the National Insurance Court of cases under this Act.
+The Ministry's decisions under this Act may not be appealed.
+@@ 32 § 27
+# Judicial appeal
+Decisions under this Act that have been made by a court may be appealed to a superior court. Decisions made by the Labour Court may not be appealed. Decisions made by the National Insurance Court may be appealed to Borgarting Court of Appeal.
+The rules in the Dispute Act and the Courts of Justice Act apply to appeals under the first paragraph unless otherwise follows from this section.
+For a person who has been notified of the decision, the time limit for giving notice of appeal is one month from the day on which the person concerned received the notification. For others the time limit is one month from the day on which the person concerned obtained or should have obtained knowledge of the decision, but nevertheless not beyond three months from the time the decision was made.
+The court shall prepare the case for the appeal court and give such an account of the case as is necessary for the appeal court.
+For the covering of case costs by the public authorities, § 36 first paragraph and third paragraph first and second sentences of the Public Administration Act applies correspondingly.
+@@ 33 § 28
+# Obtaining of personal data
+Public bodies that process applications for legal aid may, notwithstanding any duty of confidentiality, obtain from the National Population Register and the Tax Administration information about the applicant and the applicant's spouse or cohabitant that is necessary to assess whether the conditions for legal aid are met or have been met in earlier periods. The bodies shall also have access to information for analysis and the production of statistics.
+@@ 34 § 29
+# Commencement and amendments to other Acts.
+This Act enters into force from the time decided by the King.
+From the time the Act enters into force, the following amendments are made to the Acts mentioned below: – – –
+@@ 35 heading
+Transitional provisions.
+@@ 36 heading
+Commencement. Repeal of and amendments to existing Acts.
+@@ 37 heading
+Civil disputes.
+@@ 38 heading
+A. The conciliation boards.
+@@ 39 heading
+B. The district courts, the courts of appeal and the Supreme Court.
+@@ 40 heading
+Judicial assessments, etc.
+@@ 41 heading
+Enforcement and interim measures.
+@@ 42 heading
+Administration of estates and bankruptcy proceedings, etc.
+@@ 43 heading
+Official registration of title, other registration, etc.
+@@ 44 heading
+Registration of business names.
+@@ 45 heading
+Service of documents and protest of bills of exchange.
+@@ 46 § 1
+Fees under provisions laid down in or pursuant to this Act accrue to the State unless otherwise decided.
+The fee is calculated on the basis of a basic fee called the court fee. The court fee is set by the Ministry in regulations.
+@@ 47 § 2
+The fee is paid by the person who has petitioned for the proceeding. A person who has petitioned for a particular proceeding must also pay for other proceedings subject to a fee that necessarily follow with the proceeding petitioned for.
+The person who has petitioned for the proceeding or the procedural step concerned also covers all expenses for lay judges, members of the assessment panel, experts, witnesses, translations, special investigations and other incidental expenses. This nevertheless does not apply to expenses where it is specifically laid down that the expense is covered by the public authorities. When the court has found translations to and from Sami necessary, the expenses are covered by the State. Incidental expenses that must be seen as a consequence of the case being of importance as a matter of principle to one of the parties may be ordered to be paid by that party. Remuneration of a judicial mediator and assistant that is set under § 8-4 third paragraph of the Dispute Act is covered in equal shares by the parties.
+If a proceeding is petitioned for by a person or authority on behalf of another, both become liable for the fee. If the State has petitioned for a proceeding on behalf of someone, the State may demand reimbursement from that person unless otherwise follows from statute.
+The King may by regulations make such exceptions from the rules in this section as follow from an agreement with a foreign state.
+@@ 48 § 3
+Fees and incidental expenses that are not covered by the fee are paid in advance unless otherwise decided. If the amount cannot be determined beforehand, an advance is paid that is as large as the official concerned finds sufficient.
+The Ministry may by regulations decide that payment for certain proceedings or payment from certain groups of requesting parties may be taken in arrears.
+Claims for payment from others than the State, a county authority or a municipality are a basis for enforcement by attachment.
+Claims as mentioned in the first paragraph are collected by the Collection Authority unless the Ministry decides otherwise.
+The provision in § 2 fourth paragraph applies correspondingly.
+If a sufficient advance has not been paid when a declaration of a procedural step is submitted, the court shall set a short time limit for the payment. If payment is not made before the expiry of this time limit, the declaration shall be dismissed unless the rules in § 5 apply. If payment is made before the expiry of the time limit, the fact that payment took place only afterwards has no bearing on the assessment of the question of when the declaration was submitted.
+In the event of failure to pay for a procedural step that is to be paid for by a party under § 2 second paragraph fifth sentence, the procedural step may nevertheless be taken. § 5 second paragraph third sentence applies correspondingly.
+@@ 49 § 4
+The liability to pay a fee for civil disputes, judicial assessments, enforcement and interim measures arises when the case has been entered in the case list and, for review by a higher instance, on entry in that instance's case list. In the case of registration of title, the endorsement of the certificate of registration is decisive for the liability to pay a fee. For the administration of estates, the special rules in chapter 5 apply.
+@@ 50 § 5
+When a party has applied for free legal representation or exemption from court fees under the Act of 13 June 1980 no. 35 on free legal aid, deferment of the payment of the fee should be given until the application has been decided. In that case, security for the fee shall not be required either.
+If a party who has petitioned for a procedural step has been given deferment under the first paragraph or such deferment can be expected, the court shall allow the procedural step concerned to be taken. In other cases, the court may allow a procedural step to be taken if the party who has petitioned for it cannot pay immediately, and it would be to the detriment or substantial inconvenience of the party if the procedural step were not taken. If the procedural step requires disbursements, the money may be advanced by the public authorities.
+When a procedural step has been taken with deferment, the court shall set a time limit for the payment. Until payment has been made, or the time limit has expired, the court shall take only such steps in the case as it finds necessary. If payment is not made before the expiry of the time limit, a default decision is given under § 16-9 or § 16-10 of the Dispute Act.
+@@ 51 § 5a
+Decisions under this Act or under provisions laid down pursuant to this Act may be appealed or complained against in the following manner:
+1. Decisions concerning proceedings as mentioned in chapters 2, 3, 4 and 5 before a court may be appealed to a superior court under the rules that apply to appeals in connection with the proceeding. Decisions made by the Labour Court may not be appealed.
+2. – – –
+3. Decisions concerning proceedings as mentioned in chapter 4 and § 25 before the enforcement officer or before a special enforcement authority may be complained against to the district court under the rules in § 5-16 of the Enforcement Act. A complaint may be made against the decision even if the enforcement has been concluded. The time limit for complaints is one month.
+4. Decisions under § 27 a may be appealed under the rules that apply to appeals against decisions in the course of the proceeding concerned.
+@@ 52 § 5b
+An appeal or complaint under § 5 a does not have suspensive effect.
+No fee is paid for an appeal or complaint under § 5 a. For an appeal against a court's decision on an appeal or a complaint under § 5 a, 6 times the court fee is paid.
+The lower instance shall prepare the case for the higher instance and give such an account of the case as is necessary for the higher instance.
+For the covering of case costs by the public authorities, § 36 first paragraph and third paragraph first and second sentences of the Public Administration Act applies correspondingly.
+@@ 53 § 6
+The Ministry may issue regulations to supplement and implement the Act, including provisions on collection, accounting and control.
+@@ 54 § 6a
+In cases where the fee for a procedural step ends in decimals, the fee shall be rounded down to the nearest krone.
+@@ 55 § 7
+For the processing of a case before the conciliation board, 1.54 times the court fee is paid even if the conciliation complaint is later withdrawn or dismissed. If the same case is brought before the conciliation board again after having been dealt with by an out-of-court disputes tribunal as referred to in § 6-2 second paragraph letter c of the Dispute Act, no new fee is paid.
+If a conciliation complaint is withdrawn before an order to submit a reply or a summons has been sent to the respondent, no fee is incurred. A fee that has been paid is refunded.
+If a conciliation complaint is dismissed because of failure to pay the fee, no fee is incurred.
+For the processing of a petition for reinstatement under § 6-14 fourth paragraph of the Dispute Act, half a court fee is paid.
+@@ 56 § 8
+5 times the court fee shall be paid for legal action, including the transfer of a dispute to the form of legal action, before a district court (initial fee). If the main hearing lasts more than one day, 3 times the court fee per day up to and including day five and thereafter 4 times the court fee per day is incurred in addition. For the hearing of an appeal case that is allowed to proceed, 24 times the court fee is paid before a court of appeal and before the Supreme Court. If the main hearing lasts more than one day, 3 times the court fee per day up to and including day five and thereafter 4 times the court fee per day is incurred in addition. If the appeal is decided without an appeal hearing being held, half of the full initial fee is paid.
+An initial fee is paid as for a separate case when the defendant has brought in claims for adjudication, and for recourse actions. In appeal proceedings a corresponding rule applies. For a new hearing after a petition for reinstatement against a default decision or for reopening has been allowed, payment is also made as for a separate case.
+If a decision in a case has been set aside and sent for further processing by the appeal instance, no new fee is paid for the processing.
+If the legal action or the appeal is dismissed, refused leave to proceed or discontinued, 2 times the court fee is paid. If the legal action or the appeal is dismissed because of failure to pay the fee, no fee is paid.
+In cases where the case is withdrawn or a settlement is reached no later than 4 weeks before the main hearing, 2 times the court fee is paid. If the case is withdrawn or a settlement is reached at a later time or during the main hearing, or a default judgment is given, half of the full fee is paid. For the calculation of the 4-week time limit, the rules in § 146 second paragraph of the Courts of Justice Act apply correspondingly.
+The fifth paragraph applies correspondingly if judgment is given on the basis of the agreement of the parties.
+For the hearing of appeals against orders and procedural decisions and petitions for reopening, 6 times the court fee is paid. If the appeal is dismissed, refused leave to proceed or discontinued, 2 times the court fee is paid. If an appeal is dismissed because of failure to pay the fee, no fee is paid. For an appeal to the district court against procedural decisions of the conciliation board, 2 times the court fee is paid. For an appeal against decisions refusing free legal representation under § 27 of the Act on free legal aid, no fee is paid.
+For cases that are dealt with under chapter 10 of the Dispute Act, 3.5 times the court fee is paid. In the case of an appeal against such a judgment, the first paragraph applies, but in such a way that only 4 times the court fee is paid if the court of appeal sets aside the judgment under § 29-12 second paragraph of the Dispute Act.
+When the case has first been dealt with by the conciliation board, the payment under the first paragraph first sentence and under the eighth paragraph is reduced by the court fee.
+@@ 57 § 9
+For the processing of a case for the cancellation of a lost document, 0.8 times the court fee is paid. Necessary expenses for public notice are covered by the State. If the case is concluded without public notice having been inserted, half of the full fee is paid.
+@@ 58 § 10
+For the processing of the following cases no fee is paid, nor any payment for lay judges in those cases where the court must sit with lay judges:
+1. a case concerning paternity,
+2. a case concerning the dissolution of an adoptive relationship,
+3. a case concerning separation or divorce or the annulment of a marriage,
+4. a case concerning the residence of children, right of access or parental responsibility,
+5. a case concerning maintenance for children or for a spouse or former spouse,
+6. a case between spouses, divorced persons, cohabitants or former cohabitants concerning the dissolution of community of property, the division of property, pension, right of use of movable property and real property and concerning similar financial matters,
+7. a case concerning deprivation of legal capacity under the Guardianship Act,
+8. – – –
+9. a case brought by an insured person against the Directorate of Labour and Welfare or otherwise pursuant to pension or national insurance legislation,
+10. a case against an employer, when the case concerns a service or employment relationship and is brought by an employee,
+11. a case that under the Act on labour disputes is dealt with by the district court,
+12. a case under chapter 36 of the Dispute Act concerning administrative decisions on coercion in the health and social services sector, cf. also § 16 first paragraph no. 2 of the Act on free legal aid.
+13. a letter of request from a foreign authority,
+14. a case concerning the lease of a home under the rules in the Tenancy Act and rights to a share in a housing cooperative,
+15. a case that is dealt with under § 42 of the Defence Act,
+16. a case under § 129 second paragraph of the Immigration Act, cf. also § 16 first paragraph no. 4 of the Act on free legal aid.
+17. a case under § 27 third paragraph second and third sentences of the Nationality Act, cf. also § 16 first paragraph no. 4 of the Act of 13 June 1980 no. 35 on free legal aid.
+The court should give exemption from court fees to a person who has counsel for the aggrieved party under § 107 e of the Criminal Procedure Act and defence counsel under § 100 third paragraph in cases that are dealt with under § 434 seventh paragraph and § 435 of the Criminal Procedure Act.
+@@ 59 § 11
+For the conduct of judicial assessments and valuations that are presided over by a judge of the ordinary courts or a judge of the land consolidation court, 5 times the court fee is paid for each day or part of a day that the assessment lasts. In the calculation of the fee, days when only the members of the assessment panel are assembled for inspection or valuation are not included.
+If the case is withdrawn or otherwise concluded before the first court sitting has been held, 2 times the court fee is paid.
+For reassessments and revaluations, the same fee rules apply as for judicial assessments and valuations.
+@@ 60 § 12
+If an assessment proceeding is held on the petition of both parties, only one fee is paid.
+If expropriation valuations are held in consecutive order for the same works with the same presiding assessor, a fee is paid as for one proceeding, even if the valuations are held as several proceedings.
+All surveys and assessments of ship and cargo occasioned by the same average and held in the same district are regarded as one proceeding in the calculation of the fee.
+@@ 61 § 13
+For valuations in the administration of estates where the judge does not preside over and take part in the valuation, the court fee is paid.
+@@ 62 § 14
+For a petition for attachment, 0.69 times the court fee is paid. No fee is paid for a petition for attachment for maintenance contributions etc. and for a coercive fine under § 65 of the Children Act or when a municipality submits a decision on attachment of earnings to the enforcement officer under § 2-17 of the Enforcement Act. No fee is paid under the first sentence when a new petition for attachment is submitted for the first time for a claim that has been established in a judgment, order or in-court settlement after proceedings before the conciliation board under § 7-7 of the Enforcement Act unless the original attachment case was continued under § 7-7 third paragraph of the Enforcement Act.
+On a petition for a forced sale under chapter 8 of the Enforcement Act, 1.25 times the court fee is paid and in addition 2.2 times the court fee when a decision to carry out the forced sale is made.
+On a petition for return under chapter 9 of the Enforcement Act, 1.25 times the court fee is paid and in addition 2.2 times the court fee when the return is carried out.
+On a petition for enforced satisfaction under chapter 10 of the Enforcement Act, 2.1 times the court fee is paid and in addition the court fee when enforced satisfaction is carried out. On a petition for enforced satisfaction under chapter 10 division III Enforced satisfaction from monetary claims of the Enforcement Act, 0.4 times the court fee is nevertheless paid.
+On a petition for enforced satisfaction under chapters 11 and 12 of the Enforcement Act, 1.1 times the court fee is paid and in addition 6.3 times the court fee when a decision to carry out the enforced satisfaction is made.
+On a petition to the district court for enforcement under chapter 13 of the Enforcement Act, 2.1 times the court fee is paid and 2 times the court fee when enforcement is carried out.
+On a petition to the enforcement officer for delivery under chapter 13 of the Enforcement Act, 1.2 times the court fee is paid. On a petition to the enforcement officer for eviction under chapter 13 of the Enforcement Act, 1.25 times the court fee is paid and in addition 1.35 times the court fee when enforcement is carried out.
+For a petition for enforcement other than that mentioned in the first to seventh paragraphs, 2.1 times the court fee is paid.
+The fee under the first to eighth paragraphs shall be paid even if the petition is later withdrawn or dismissed.
+The fee also includes incidental expenses. This nevertheless does not apply to:
+1. expenses for the moving and storage of movable property on eviction from real property.
+2. incidental expenses of enforced satisfaction under §§ 10-13 and 10-14 of the Enforcement Act.
+Fees under this section are collected in arrears. Where a forced sale is carried out, the enforcement authority or the assistant sees to the payment of the fee. On a petition for attachment under § 7-2 letter f of the Enforcement Act, the enforcement officer may in special cases require that the fee under the first paragraph first sentence be paid in advance.
+@@ 63 § 15
+For a complaint to the district court, the court fee is paid. The liability to pay the fee arises at the earliest when the enforcement authority has sent the complaint to the district court. A fee is also paid for a complaint to the district court against decisions on set-off and settlement of accounts. If the complaint is transferred for hearing in the form of legal action, only a fee under § 8 first paragraph second sentence is paid.
+For a petition to the district court for interim measures, 2.5 times the court fee is paid. The fee also includes the implementation.
+No fee is paid for:
+1. An interim decision under § 92 of the Marriage Act on the right to maintenance.
+2. A case that is dealt with by the district court under the Act of 8 July 1988 no. 72 on recognition and enforcement of foreign decisions concerning parental responsibility etc. and on the return of children.
+@@ 64 § 16
+For the administration of estates by the district court, a fee is paid at the following rates:
+1. For a bankruptcy estate opened by the district court, 4.35 times the court fee is paid. For the estate of a deceased person opened by the district court, 18 times the court fee is paid, or where applicable a fee under § 18 third paragraph. For the opening of public administration under chapter 18 of the Marriage Act or § 3 a of the Joint Households Act, 10.5 times the court fee is paid, or where applicable a fee under § 18 third paragraph. For compulsory winding-up under § 16-14, cf. § 16-18, of the Limited Liability Companies Act, § 16-14, cf. § 16-18, of the Public Limited Liability Companies Act and § 140, cf. § 144, of the Cooperatives Act that is opened by the district court, 3.2 times the court fee is paid.
+2. For an estate under debt negotiations, 5 times the court fee is paid. If the debtor's estate is taken under bankruptcy proceedings in connection with the discontinuance of the debt negotiations, a fee under no. 1 is paid instead.
+3. For a preparatory court sitting under the Inheritance Act, the Marriage Act or the Joint Households Act, 2 times the court fee is paid. If the district court opens administration of the estate, a fee under no. 1 is paid instead.
+4. For summary administration under the rules in § 141 second paragraph of the Inheritance Act, no fee is paid.
+@@ 65 § 17
+If an estate is taken over for private administration outside the district court without a registration proceeding or a meeting of the estate having been held, no fee is paid under § 16 no. 1. If a notice to creditors has been inserted, 2.2 times the court fee is nevertheless paid. If a petition for debt negotiations is refused by the court or withdrawn, 3 times the court fee is paid. If a petition for bankruptcy proceedings is refused by the court or withdrawn, 1.5 times the court fee is paid. An employee who, because of failure to pay wages etc., has petitioned for bankruptcy to be opened against his or her employer is exempt from the liability to pay the fee. The court may nevertheless impose 3 times the court fee when it finds that the employee has submitted a bankruptcy petition with the intention of harming the employer, or when the petition is otherwise without objective grounds.
+Statutory public notices that are inserted by the court or on behalf of the court are covered by the State.
+@@ 66 § 18
+If more than three court sittings (meetings of the estate) are held during the administration of an estate, 5 times the court fee is paid in addition for each court sitting beyond the third. In bankruptcy estates, an addition is paid only for each court sitting beyond the fifth after the opening.
+If the administration of the estate of a deceased person is discontinued or the estate is handed back, half of the full fee is paid. The same applies on discontinuance of the administration of the estate or handing back under §§ 106 and 107 of the Marriage Act, cf. § 3 a of the Joint Households Act. If the administration of an estate under compulsory winding-up is discontinued or the estate is handed back, 2.9 times the court fee is paid. If the administration of an estate under compulsory dissolution is discontinued or the estate is handed back, 2.75 times the court fee is paid. If the administration of a bankruptcy estate is discontinued or the estate is handed back, 4 times the court fee is paid.
+If an administrator of the estate has been appointed in an estate under § 134 second paragraph of the Inheritance Act, § 100 of the Marriage Act or § 3 a of the Joint Households Act, half of the full fee is paid provided that the appointment has not been revoked under § 157 of the Inheritance Act, cf. § 100 first paragraph second sentence of the Marriage Act and § 3 a second sentence of the Joint Households Act.
+@@ 67 § 19
+If the administration of the estate entails liability to pay a fee under § 16 no. 1, no separate fee is paid for ordinary registration and sealing.
+Otherwise 2 times the court fee is paid for each day spent on registration and sealing.
+@@ 68 § 20
+For a petition from an heir for the issue of a notice to creditors under § 93 of the Inheritance Act, 2.2 times the court fee is paid. If the estate is later taken under administration by the district court, the fee for the administration of the estate is reduced by 2.2 times the court fee.
+@@ 69 § 23a
+For an appeal against decisions on registration of title and other registration under the Land Registration Act, the Housing Cooperatives Act and the Power Line Register Act, 6 times the court fee is paid.
+@@ 70 § 25
+The public authorities cover the costs of service by a process server when such service is necessary under the legislation or petitioned for by a public authority. For service of a demand for payment under § 63 of the Bankruptcy Act, 0.5 times the court fee is nevertheless paid. For service by a process server in cases other than those mentioned in the first, cf. second sentence, half of the court fee is paid. A fee is paid for each person on whom the document is to be served.
+For protest of a bill of exchange, cheque or payment order, half of the court fee is paid for each person against whom protest is made.
+@@ 71 § 26
+For a petition to the district court under § 13 fourth paragraph of the Arbitration Act, the court fee is paid.
+For a petition to the district court under § 15 second paragraph, § 16 first paragraph, § 18 fourth paragraph, 30 second paragraph and § 39 third paragraph of the Arbitration Act, 2 times the court fee is paid. In the case of an oral hearing, 3 times the court fee per day is incurred in addition.
+For a petition to the district court under § 30 first paragraph of the Arbitration Act, the court fee is paid. In the case of the taking of evidence at a sitting of the district court, 3 times the court fee per day is incurred in addition.
+@@ 72 § 27
+Transcripts, printouts and copies of documents in court proceedings shall be given free of charge. The Ministry may nevertheless issue regulations on fees for transcripts, printouts and copies. The Ministry may also issue regulations on fees for documents made available in machine-readable form.
+@@ 73 § 27a
+For the following special appeals, 6 times the court fee is paid:
+1. an appeal under § 27 of the Legal Aid Act or under provisions that refer to § 27 of the Legal Aid Act.
+2. an appeal against decisions in the course of notarial acts.
+@@ 74 § 27b
+For a complaint to the district court in cases under the Debt Settlement Act, the court fee is paid.
+For a sale under the rules of the Enforcement Act pursuant to § 4-6 of the Debt Settlement Act, no fee is paid.
+@@ 75 § 27c
+For the safekeeping of a will by a court pursuant to § 63 of the Inheritance Act, 0.8 times the court fee is paid.
+@@ 76 § 28
+If any Act refers to a statutory provision that is replaced by a provision in this Act, the reference shall be regarded as applying to the latter.
+Rules issued by the King or a ministry pursuant to any statutory provision that is superseded by a corresponding provision in this Act continue to apply in so far as they do not conflict with rules laid down in or pursuant to this Act.
+For proceedings petitioned for or begun before the commencement of this Act, a fee is paid under the provisions of the legislation hitherto in force.
+@@ 77 § 29
+This Act enters into force from the time decided by the King. From the same time, the Act of 18 December 1959 no. 11 on payment for court proceedings (sportelloven) is repealed.
+@@ 78 § 30
+From the commencement of the Act, the following amendments are made to other Acts: – – –

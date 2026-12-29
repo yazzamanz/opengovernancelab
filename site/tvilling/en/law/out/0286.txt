@@ -1,0 +1,394 @@
+@@ 0 heading
+Part One. Introductory provisions
+@@ 1 heading
+Scope of the Act, definitions, etc.
+@@ 2 heading
+Part Two. The right to inherit
+@@ 3 heading
+Right of inheritance of relatives
+@@ 4 heading
+International inheritance law
+@@ 5 heading
+Right of inheritance of spouses
+@@ 6 heading
+Right of inheritance of cohabitants
+@@ 7 heading
+Right of spouses to an undivided estate
+@@ 8 heading
+Right of cohabitants to an undivided estate
+@@ 9 heading
+Inheritance under a will
+@@ 10 heading
+I. Making of a will
+@@ 11 heading
+II. Revocation and alteration of a will. Inheritance pact
+@@ 12 heading
+III. Compulsory share of heirs of the body, etc.
+@@ 13 heading
+IV. Interpretation of wills
+@@ 14 heading
+V. Joint wills and mutual wills
+@@ 15 heading
+VI. Deposit and production of wills, etc.
+@@ 16 heading
+Various provisions on the right to inherit by law or under a will
+@@ 17 heading
+Agreements on inheritance
+@@ 18 heading
+Distribution of the assets when the deceased has no heirs
+@@ 19 heading
+Part Three. Administration of the estates of deceased persons
+@@ 20 heading
+The probate authority. Jurisdiction and general procedural rules
+@@ 21 heading
+The period from the death until the form of administration has been chosen
+@@ 22 heading
+Estates that are not to be administered
+@@ 23 heading
+Common provisions for private and public administration
+@@ 24 heading
+I. General provisions on administration
+@@ 25 heading
+II. Preclusive notice – announcement of a time limit for creditors to submit their claims
+@@ 26 heading
+III. The heirs' right to take over assets in the administration. Valuation and settlement
+@@ 27 heading
+IV. When the deceased leaves a spouse or cohabitant
+@@ 28 heading
+Private administration
+@@ 29 heading
+Public administration
+@@ 30 heading
+I. Opening of public administration
+@@ 31 heading
+II. Conduct of the public administration. Tasks of the probate authority
+@@ 32 heading
+III. Special provisions on administration with an estate administrator
+@@ 33 heading
+IV. Conclusion of the administration. Estate accounts and distribution from the estate
+@@ 34 heading
+V. Disputes in public administration
+@@ 35 heading
+VI. Special rules for estates whose assets are not sufficient to meet all the obligations of the deceased
+@@ 36 heading
+Part Four. Final provisions
+@@ 37 heading
+Commencement rules and transitional rules. Amendments to other Acts
+@@ 38 § 1
+# What the Act applies to
+The Act applies to the distribution of inheritance by law or under a will, the right of spouses and cohabitants to remain in possession of an undivided estate, and agreements on inheritance (Part Two of the Act).
+The Act also applies to the handling of deaths and the administration of the estates of deceased persons, including division of the spouses' assets after the death of one spouse and division of an undivided estate (Part Three of the Act).
+@@ 39 § 2
+# Definitions
+Heir means a person who by law or under a will has a right to inherit from the deceased.
+Heir of the body means the deceased's children and the descendants of the child or children.
+Cohabitant means a person over 18 years of age who lives together with another person over 18 years of age in a marriage-like relationship. The persons are regarded as cohabitants even if they live apart for a time because of education, work, illness, a stay in an institution or similar. Two persons who cannot contract a marriage under the Marriage Act § 3 are not regarded as cohabitants. Nor are the persons regarded as cohabitants if one of them is married to or cohabiting with another person.
+@@ 40 § 3
+# How inheritance is distributed. Administration
+The deceased's relatives and any spouse or cohabitant have a right to inherit by law under the rules in chapters 2 to 4. The deceased may, within the limits of the Act, lay down a distribution of the inheritance other than that which follows from the Act by making a will under the rules in chapter 7. If the deceased has no heirs as mentioned in the first or second sentence, the inheritance passes to voluntary activities for the benefit of children and young people under the rules in chapter 10.
+When a person has died, his or her estate shall be administered under the rules in chapters 12 to 17 unless the spouse or the cohabitant takes over the estate undivided under the rules in chapter 5 or 6.
+@@ 41 § 4
+# First class of heirs
+The closest heirs by kinship are the deceased's heirs of the body.
+The inheritance is divided equally between the deceased's children, unless otherwise provided by special statutory rules. If a child is dead, that child's part of the inheritance passes to the child's heirs of the body with an equal share to each branch. More distant heirs of the body inherit in the same way. If a child is dead and leaves no heirs of the body, that child's part of the inheritance passes to the other children or their heirs of the body with an equal share to each branch.
+If the deceased leaves a spouse or a cohabitant with a right of inheritance, the rules in chapters 3 to 6 apply.
+The right of the heirs of the body to inherit when the deceased has made a will is governed by the rules in §§ 50 to 56.
+@@ 42 § 5
+# Second class of heirs
+If the deceased has no heirs of the body, the inheritance passes to the parents.
+The parents inherit equally. If a parent is dead, that parent's part of the inheritance passes to his or her heirs of the body with an equal share to each branch.
+If one of the parents is dead without leaving heirs of the body, the whole inheritance passes to the other parent or to his or her heirs of the body with an equal share to each branch. If the deceased dies before reaching the age of 25, half of the inheritance nevertheless passes to the grandparents on the dead parent's side or to their heirs of the body in accordance with § 6 if the parents were neither married to nor cohabiting with each other when the first of them died, or if circumstances as mentioned in § 11 existed. If no such heirs are alive either, the rules in the first sentence apply.
+If the deceased leaves a spouse or a cohabitant with a right of inheritance, the rules in chapters 3 to 6 apply.
+@@ 43 § 6
+# Third class of heirs
+If the deceased has no heirs by kinship as mentioned in §§ 4 and 5, the inheritance passes to the grandparents or to their heirs of the body, so that the rules in § 5 second paragraph apply correspondingly. Heirs of the body of the grandparents who are more distant than their grandchildren nevertheless have no right of inheritance by law.
+If one of the grandparents is dead, and no children or grandchildren are alive, the inheritance that would otherwise have fallen to him or her passes to the other grandparent on the same side or to that grandparent's children or grandchildren. If there are no heirs on the one side, the whole inheritance passes to the heirs on the other side.
+If the deceased leaves a spouse or a cohabitant with a right of inheritance, the rules in chapters 3 to 6 apply.
+@@ 44 § 7
+# When parenthood gives a basis for a right of inheritance
+A right of inheritance under this chapter applies only to parenthood that follows from the rules in the Children Act, the Adoption Act or another Act.
+The father and the father's family do not inherit from the child if the child was conceived as a result of an act that is a violation of a provision in the Penal Code §§ 291, 294, 295, 296, 299, 302, 312 or 314 and of which the father has been convicted. The first sentence also applies if the judgment is to the effect that the father cannot be punished because of the conditions in the Penal Code § 20.
+@@ 45 § 8
+# The spouse's right of inheritance when the deceased leaves heirs of the body
+The spouse has a right to one quarter of the inheritance when the deceased leaves heirs of the body, but the spouse has in any event a right to a minimum inheritance of four times the National Insurance basic amount at the time the inheritance falls.
+If the right to a minimum inheritance leads to the spouse inheriting everything, the heirs of the body nevertheless have the same rights as heirs have under the rules in §§ 92, 93, 104, 108 and 121. §§ 105 to 107 apply correspondingly. An heir of the body may demand a valuation for the division of property under § 106 also of assets that the spouse is to take over, if there is reason to believe that the valuation may be of significance for the right of inheritance of the heir of the body.
+@@ 46 § 9
+# The spouse's right of inheritance when the deceased leaves no heirs of the body
+The spouse has a right to half of the inheritance when the deceased's closest heirs by kinship are the parents or their descendants, but the spouse has in any event a right to a minimum inheritance of six times the National Insurance basic amount at the time the inheritance falls.
+The spouse inherits everything when the deceased leaves neither heirs of the body nor heirs by kinship as mentioned in the first paragraph.
+@@ 47 § 10
+# Restriction of the spouse's right of inheritance by will
+The spouse's right to inherit under §§ 8 and 9 may be limited by will only if he or she gained knowledge of the will before the deceased's death. The condition that the spouse must have gained knowledge of the will does not apply if it was impossible or unreasonably difficult to notify the spouse of the will.
+An amount corresponding to six times the National Insurance basic amount at the time the inheritance falls may not be taken from the spouse by will. If the deceased leaves heirs of the body, the limit under the first sentence is four times the National Insurance basic amount.
+@@ 48 § 11
+# Cessation of the spouse's right of inheritance on separation and divorce
+The spouse has no right to inherit under §§ 8 or 9 if one of the spouses had petitioned for separation or submitted a writ of summons claiming divorce before the deceased died, and the petition or the writ of summons was received by the county governor or the court before the death.
+@@ 49 § 12
+# Right of inheritance for cohabitants with children together
+A person who was the deceased's cohabitant at the time of death and who has, has had or is expecting a child with the deceased has a right to an inheritance of four times the National Insurance basic amount at the time the inheritance falls. This applies even if the deceased leaves heirs of the body. § 8 second paragraph applies correspondingly.
+The cohabitant's right to inherit under the first paragraph may be limited by will only if he or she gained knowledge of the will before the deceased's death. The condition that the cohabitant must have gained knowledge of the will does not apply if it was impossible or unreasonably difficult to notify the cohabitant of the will.
+@@ 50 § 13
+# Right of inheritance under a will for cohabitants who have cohabited for at least five years
+The deceased may lay down in a will that the person with whom he or she has cohabited for the last five years before the death shall have a right to inherit up to four times the National Insurance basic amount at the time the inheritance falls, regardless of the compulsory share of the heirs of the body under § 50.
+@@ 51 § 14
+# The right to an undivided estate
+When one spouse dies, the surviving spouse has a right to take over the marital property undivided in relation to the other heirs by law of the first deceased.
+The survivor has a right to remain in possession of an undivided estate with separate property if this has been provided in a marriage settlement under the Marriage Act § 43 or by a donor or testator, or if the heirs consent. If the survivor exercises this right, his or her own separate property is also included in the undivided estate unless otherwise provided in a marriage settlement, the deceased's will or an agreement with the heirs, or if separate property has been stipulated by a donor or testator. For an heir who is a minor or has been deprived of legal capacity in financial matters, both the guardian and the county governor must consent to an undivided estate under the first sentence and an agreement under the second sentence.
+Conditions may be set for consent under the second paragraph.
+If the deceased or the survivor is already in possession of an undivided estate when the deceased dies, the first undivided estate must be divided before an undivided estate can be established after the deceased.
+§ 11 on the cessation of inheritance rights in connection with separation and divorce applies correspondingly.
+If the survivor has been deprived of legal capacity in financial matters, it is the guardian who, with the consent of the county governor, petitions for an undivided estate.
+@@ 52 § 15
+# Undivided estate with a separate heir of the body
+The surviving spouse has a right to an undivided estate with the deceased's separate heir of the body (a child of only the deceased or an heir of the body of such a child) only if this heir consents. If the separate heir of the body is a minor or has been deprived of legal capacity in financial matters, consent is required from both the guardian and the county governor.
+Conditions may be set for consent under the first paragraph.
+@@ 53 § 16
+# The right to an undivided estate when some of the heirs may claim their inheritance
+Even if some heirs may claim their inheritance, the surviving spouse does not lose the right to an undivided estate with other heirs.
+@@ 54 § 17
+# Restriction of the spouse's right to an undivided estate by will
+The spouse's right to an undivided estate under this chapter may be limited by will only if he or she gained knowledge of the will before the deceased's death. The condition that the spouse must have gained knowledge of the will does not apply if it was impossible or unreasonably difficult to notify the spouse of the will.
+@@ 55 § 18
+# Personal circumstances that deprive the spouse of the right to an undivided estate
+The surviving spouse has no right to an undivided estate if it is shown to be probable that his or her debt obligations will make it more difficult to obtain payment of claims against the deceased spouse, or that these obligations will substantially reduce the inheritance of the deceased's heirs. The same applies if the surviving spouse has in a blameworthy manner inflicted a considerable financial loss on, or exposed to such a loss, himself or herself or others, and therefore cannot be expected to manage the undivided estate in a responsible manner.
+@@ 56 § 19
+# Time limit for notification of an undivided estate
+A spouse who wishes to exercise the right to an undivided estate shall, within 60 days after the death, send notification to the district court under the rules in § 96.
+@@ 57 § 20
+# The spouse's liability for the deceased's obligations
+By taking over the estate undivided, the surviving spouse becomes liable for the deceased's obligations. The spouse may issue a preclusive notice under §§ 100 to 103. § 116 fifth paragraph applies correspondingly.
+@@ 58 § 21
+# Assets included in the undivided estate after the estate has been taken over undivided
+Everything that the surviving spouse becomes the owner of is included in the undivided estate. This nevertheless does not apply to assets that are to be the survivor's separate property under a marriage settlement between the spouses, or that a donor or testator has decided shall be separate property, cf. the Marriage Act § 48. If the survivor has taken over the deceased's separate property undivided under § 14 second paragraph, the rules there apply correspondingly.
+If the survivor receives a gift, an inheritance or a payment under a life insurance policy, this is not included in the undivided estate if division is demanded within three months after the gift, the inheritance or the payment was received.
+@@ 59 § 22
+# The right of disposal over the undivided estate
+The surviving spouse has, during his or her lifetime, an owner's right of disposal over everything that belongs to the undivided estate, with the exceptions that follow from law, will or agreement.
+By will, the survivor may dispose of a share of the undivided estate that corresponds to what the survivor's own heirs are to have when the survivor dies, cf. § 29, and in so far as this does not conflict with the rules on the compulsory share of the heirs of the body.
+@@ 60 § 23
+# Right to make gifts from the undivided estate
+The surviving spouse may not without the consent of the heirs make gifts that are disproportionate to the assets of the undivided estate. This also applies to sales with an element of gift.
+If the survivor has made a gift from the undivided estate and the recipient understood or ought to have understood that the gift was made in contravention of the rules in the first paragraph, each of the heirs may demand that the gift be set aside by the recipient returning the value of the gift. The claim must be brought by legal action within one year after the heir gained knowledge of the gift.
+If setting aside is demanded while the undivided estate is under public administration, the claim may be decided by the district court in accordance with § 168 first paragraph letter f. The claim must have been sent to the district court within one year after the heir gained knowledge of the gift.
+@@ 61 § 24
+# Right to make an inheritance settlement from the undivided estate
+The surviving spouse may make a full or partial inheritance settlement from the undivided estate to an heir only if all the heirs receive an equally large part of their inheritance or have given consent. If an heir is a minor or has been deprived of legal capacity in financial matters, consent is required from both the guardian and the county governor.
+If an heir has received an inheritance settlement in contravention of the first paragraph, and none of the other heirs demands that it be set aside under § 23, each of them may demand a corresponding settlement. Such a claim may also be made on a later division of the undivided estate. If the survivor is not willing to make such a settlement, the heirs may demand that the undivided estate be divided.
+@@ 62 § 25
+# The heirs' right to demand the securing of evidence outside legal proceedings
+An heir may petition for the securing of evidence outside legal proceedings under the rules in the Dispute Act chapter 28 also in cases where there is reason to believe that the surviving spouse has disposed of the undivided estate in contravention of the rules in §§ 23 or 24 or in a manner covered by § 28 second paragraph.
+@@ 63 § 26
+# Who inherits on division of the undivided estate
+The heirs of the first deceased inherit in an undivided estate only if they are alive when the surviving spouse dies, when public administration is demanded in writing, when a private administration is commenced, or when the undivided estate is otherwise to be divided.
+If the undivided estate is based on the consent of an heir, this heir inherits even if he or she is not alive at the time mentioned in the first paragraph. In that case this heir's share of the inheritance shall be distributed according to who were this heir's heirs at the time the heir died.
+If the survivor has been in possession of an undivided estate with the heirs of the first deceased in a class of heirs that has later died out, the inheritance does not pass on to a more distant class of heirs.
+@@ 64 § 27
+# Lapse of the right to an undivided estate if the survivor marries or becomes a cohabitant
+The right to an undivided estate lapses if the survivor marries, cf. the Marriage Act § 8.
+An heir may demand division of the undivided estate if the survivor has had a cohabitant for at least two years or has, has had or is expecting a child with the cohabitant.
+@@ 65 § 28
+# The right to demand division of the undivided estate
+The surviving spouse may at any time divide the undivided estate wholly or partly with all the heirs, cf. § 24.
+An heir may demand division of the undivided estate if the survivor disposes of it in such a blameworthy manner that it is substantially reduced or is in danger of being so.
+If the guardian and the county governor have consented to an undivided estate on behalf of an heir of the body under § 15 first paragraph second sentence, the heir of the body may demand division for himself or herself when he or she has come of age.
+If the survivor or the heir is a minor or has been deprived of legal capacity in financial matters, it is the guardian who, with the consent of the county governor, makes the demand for division.
+@@ 66 § 29
+# Division of the undivided estate
+On division after the death of the surviving spouse, the undivided estate shall be divided equally between the heirs of the first deceased and the heirs of the survivor unless otherwise provided.
+On division while the surviving spouse is alive, he or she is entitled to inherit under §§ 8 or 9. The surviving spouse may also keep outside the division assets as mentioned in the Marriage Act § 61.
+If the surviving spouse has taken over separate property in an undivided estate under a marriage settlement, the undivided estate shall be divided on the basis of the ratio between the values of the spouses' separate properties at the time the undivided estate was established, unless a more equal distribution is provided for in the marriage settlement, cf. the Marriage Act § 43 third paragraph. If in such cases there is also marital property, the undivided estate shall be divided on the basis of the ratio between the values of the spouses' separate properties, with the addition of the half that each of them is to have of the marital property. If the survivor has taken over separate property in an undivided estate with the consent of the heirs, the division shall take place in this way unless otherwise agreed.
+If a partial inheritance settlement has been made after the first deceased or the survivor, account shall be taken of this in calculating the ratio of shares on which the division is based.
+If the survivor leaves neither heirs by law nor heirs under a will, the whole inheritance after the survivor passes to the heirs of the first deceased, so that possible heirs under §§ 5 and 6 are also included.
+@@ 67 § 30
+# The heirs' claim for compensation on division of the undivided estate
+If the undivided estate has been substantially reduced because the surviving spouse has mismanaged his or her finances, misused his or her right to dispose of the undivided estate or otherwise acted improperly, the heirs of the first deceased may claim compensation from the undivided estate or, where it is not sufficient, from the survivor's assets outside the undivided estate.
+If the undivided estate has been substantially reduced because the survivor has used part of it to increase or acquire assets that may be kept outside the undivided estate on division, the heirs may claim compensation under the first paragraph.
+If on the division there is not enough for compensation under the first and second paragraphs, the remainder may not be claimed later.
+@@ 68 § 31
+# What is included in the undivided estate when it is to be divided
+Everything that the surviving spouse owns belongs to the undivided estate when it is to be divided, unless otherwise shown to be probable.
+@@ 69 § 32
+# The right to an undivided estate
+A person who was the deceased's cohabitant at the time of death and who has, has had or is expecting a child with the deceased has, in relation to the deceased's other heirs by law, a right to take over the following of the deceased's assets undivided:
+a. joint home and household goods
+b. car and holiday home with household goods that served for the joint use of the cohabitants.
+The cohabitant may in the same way also take over other assets undivided if this is laid down in a will or the heirs consent. § 14 second and third paragraphs apply correspondingly.
+The cohabitant has a right to an undivided estate with the deceased's separate heir of the body only if this heir consents. § 15 applies correspondingly.
+If the deceased or the surviving cohabitant is already in possession of an undivided estate when the deceased dies, the first undivided estate must be divided before an undivided estate can be established after the deceased.
+§ 14 sixth paragraph and §§ 16 and 18 apply correspondingly.
+@@ 70 § 33
+# Restriction of the cohabitant's right to an undivided estate by will
+A cohabitant's right to an undivided estate under this chapter may be limited by will only if he or she gained knowledge of the will before the deceased's death. The condition that the cohabitant must have gained knowledge of the will does not apply if it was impossible or unreasonably difficult to notify the cohabitant of the will.
+@@ 71 § 34
+# Time limit for notification of an undivided estate
+A cohabitant who wishes to exercise the right to an undivided estate shall, within 60 days after the death, send notification to the district court under the rules in § 96.
+@@ 72 § 35
+# The cohabitant's liability for the deceased's obligations, etc.
+By taking over the estate undivided, the cohabitant becomes liable for the deceased's obligations. The cohabitant may issue a preclusive notice under §§ 100 to 103. § 116 fifth paragraph applies correspondingly.
+@@ 73 § 36
+# Assets included in the undivided estate
+Everything that the cohabitant is or becomes the owner of that naturally belongs together with the assets he or she has taken over undivided is included in the undivided estate. § 21 second paragraph applies correspondingly.
+@@ 74 § 37
+# The right of disposal over the undivided estate
+The surviving cohabitant has, during his or her lifetime, an owner's right of disposal over everything that belongs to the undivided estate, with the exceptions that follow from law, will or agreement.
+By will, the survivor may dispose of a share of the undivided estate that corresponds to what the survivor's own heirs are to have when the survivor dies, cf. § 39, and in so far as this does not conflict with the rules on the compulsory share of the heirs of the body.
+§§ 23 and 24 apply correspondingly to the right to make gifts and inheritance settlements from the undivided estate.
+The heirs may petition for the securing of evidence outside legal proceedings under the rules in § 25.
+@@ 75 § 38
+# Lapse of the right to an undivided estate if the survivor marries or becomes a cohabitant
+The right to an undivided estate lapses if the surviving cohabitant marries, cf. the Marriage Act § 8.
+An heir may demand division of the undivided estate if the survivor has had a cohabitant for at least two years or has, has had or is expecting a child with the new cohabitant.
+@@ 76 § 39
+# Division of the undivided estate
+The surviving cohabitant may at any time divide the undivided estate wholly or partly with all the heirs, cf. § 37 third paragraph and § 24. § 28 second and third paragraphs apply correspondingly to the heirs' right to demand division. If the cohabitant or the heir is a minor or has been deprived of legal capacity in financial matters, it is the guardian who, with the consent of the county governor, makes the demand for division under the first and second sentences.
+On division after the death of the surviving cohabitant, the undivided estate shall be divided between the heirs of the first deceased and the heirs of the survivor on the basis of the ratio between the values of the cohabitants' assets in the undivided estate when the undivided estate was established. On division while the surviving cohabitant is alive, he or she is entitled to inherit under §§ 12 or 13.
+§ 26, § 29 fourth and fifth paragraphs and § 30 apply correspondingly.
+@@ 77 § 40
+# Dispositions on death
+A person leaving an inheritance may, within the limits of the Act, decide by will who shall inherit from him or her.
+A disposition on death must appear from a will in order to be valid. An agreement or gift that neither had nor was intended to have reality for the deceased in his or her lifetime is regarded as a disposition on death. This applies, among other things, to a gift from a donor who is soon to die and who knows it.
+Exceptions from the second paragraph may follow from a special statutory provision.
+@@ 78 § 41
+# Testamentary capacity
+A person who has reached the age of 18 may make a will. A will made by someone who is under 18 years of age is valid only if it has been confirmed by the King.
+A testamentary disposition is invalid if the testator, because of mental disorder, dementia, intoxication or other mental impairment, did not at the time of making the will have the ability to understand or assess the disposition.
+@@ 79 § 42
+# Requirements as to form
+A will shall be in writing. The testator shall sign the document. Two witnesses shall attest the signature by the testator signing the document or acknowledging the signature while the witnesses are present together or separately. The witnesses shall know that the document is to be a will, and they shall sign the document while the testator is present.
+The witnesses shall have reached the age of 18, be qualified under the rules in § 44 and not be in a condition as mentioned in § 41 second paragraph.
+If the rules in the first and second paragraphs have not been complied with, the will is invalid.
+The will should be dated.
+The King may in regulations issue rules that wills may be made digitally, and on the requirements that must in that case be met for such wills to be valid. In the regulations, exceptions may be made from the first and third paragraphs.
+@@ 80 § 43
+# Endorsement on the will concerning requirements as to form, etc.
+The witnesses to the will should, in an endorsement on the will, state whether the rules in § 42 have been complied with, whether the testator made the will of his or her own free will, and whether the testator was of sound mind. The endorsement should be dated, and the witnesses should give their dates of birth. The endorsement shall be regarded as sufficient proof of the matters it covers unless special circumstances give reason to doubt it.
+@@ 81 § 44
+# Invalidity of testamentary dispositions in favour of a witness to the will, etc.
+A disposition in the will in favour of one of the witnesses to the will is invalid. The same applies to a disposition in favour of the following persons who are close to the witness:
+a. the spouse or cohabitant
+b. the children of the spouse or cohabitant
+c. a relative in the direct ascending or descending line or a sibling
+d. the spouse or cohabitant of a relative in the direct ascending or descending line.
+A disposition in the will in favour of someone by whom the witness is employed at the time the will is made is invalid. A function as board member and the like in a company, association, foundation or public institution is also regarded as employment. The disposition is nevertheless valid when the connection has probably not been of significance for the content of the will.
+A person may be a witness to the will even if he or she is appointed as executor of the will, cf. § 99.
+@@ 82 § 45
+# Invalidity because of exploitation of the testator, etc.
+A testamentary disposition is invalid if it has been brought about by coercion, fraud or other improper influence, for example by abuse of the testator's state of weakness, dependent position or lack of judgement.
+A testamentary disposition is also invalid if it provides for use or destruction that obviously has no sensible purpose.
+@@ 83 § 46
+# Emergency will
+If dangerous illness or another emergency prevents someone from making a will under § 42, he or she may nevertheless make a valid will by making it orally before two witnesses who are present together. The witnesses should immediately set out the will in writing and write on the will what prevented the making of a will under § 42.
+If it is impossible for the testator to make a will with witnesses, the testator may nevertheless make a valid will by a document that he or she signs alone.
+A will under the first or second paragraph is no longer valid when the testator, for three months after the will was made, has not been prevented from following the rules in § 42.
+@@ 84 § 47
+# Revocation and alteration of a will
+A testator may revoke or alter his or her will unless otherwise provided in the Act.
+@@ 85 § 48
+# Requirements as to form for revocation or alteration of a will
+The testator may wholly or partly revoke the will or alter it by following the rules in §§ 41 to 46. The requirement of confirmation in § 41 first paragraph second sentence nevertheless does not apply when someone who is under 18 years of age wishes to revoke the will.
+The whole will may in addition be revoked by being destroyed or crossed out in such a way that it appears probable that it is no longer intended to apply. In that case the whole will must be destroyed or crossed out.
+A revocation or an alteration that does not meet the conditions in the first or second paragraph is invalid.
+@@ 86 § 49
+# Inheritance pact
+A testator may by an inheritance pact bind himself or herself not to make, alter or revoke a will.
+An inheritance pact is made under the rules in §§ 41 to 46. If someone who is under guardianship wishes to make an inheritance pact, the consent of the county governor is also required to the extent that the inheritance pact concerns assets over which the person does not himself or herself have the right of disposal.
+@@ 87 § 50
+# Compulsory share of heirs of the body
+Two thirds of the deceased's assets are the compulsory share of the heirs of the body. The compulsory share is nevertheless never greater than 15 times the National Insurance basic amount at the time the inheritance falls to each of the deceased's children or to each child's line.
+The deceased may dispose of the compulsory share by will only if there is special authority for this in law or the heirs of the body consent. If an heir of the body is a minor or has been deprived of legal capacity in financial matters, consent is required from both the guardian and the county governor.
+@@ 88 § 51
+# The testator's decision on which assets the compulsory share is to comprise
+The deceased may decide by will that an heir of the body shall have the compulsory share paid in cash.
+The deceased may by will give an heir of the body the right to have the inheritance distributed as a specific asset, even if the asset is worth more than the heir's part of the inheritance, provided that the heir of the body pays the excess to the estate. Such a right may not interfere with the rights of the spouse or cohabitant under §§ 113 and 114 of this Act or the Joint Households Act § 2.
+@@ 89 § 52
+# The testator's decision on the property regime for the compulsory share
+The deceased may decide by will that an arrangement as mentioned in the Marriage Act §§ 42 and 43 shall apply to the compulsory share of the heir of the body.
+@@ 90 § 53
+# The testator's decision on the right of the heir of the body to dispose of the compulsory share
+When it must be regarded as being in the best interests of the heir of the body, the deceased may by will lay down limitations on the right of the heir of the body to dispose of the compulsory share until the heir of the body reaches the age of 25. The return on the inheritance in any event accrues to the heir of the body.
+Unless otherwise provided by the will, the inheritance shall be managed under the rules in the Guardianship Act chapter 7. The heir of the body acquires full right of disposal over the inheritance from the age of 25, unless the deceased has laid down an earlier time.
+The heir's right of disposal and the creditors' right to satisfaction shall be limited as mentioned in the Creditors' Recovery Act § 3-2, unless otherwise laid down in the will. If the right of disposal is not limited as mentioned in the Creditors' Recovery Act § 3-2, the creditors' right to satisfaction is limited only under the Creditors' Recovery Act § 3-1. If the assets are managed as assets under guardianship, it may be laid down that no trustee shall be appointed.
+A provision in a will on a limited right of disposal may be revoked or altered under the rules in the Foundations Act. If a trustee or guardian has been appointed, it is the trustee or guardian who represents the heir in such a case.
+If only a part of the inheritance is a compulsory share, the rules in the second to fourth paragraphs nevertheless apply to the whole inheritance, unless otherwise provided by the will.
+@@ 91 § 54
+# The testator's decision on the further succession to the compulsory share in certain cases
+The deceased may decide by will how the compulsory share received by an heir of the body shall be distributed in the event that the heir of the body dies before reaching the age of 18. Such a provision ceases to have effect when the heir of the body reaches the age of 18, or if the heir of the body before this time makes a will or has a child.
+The deceased may decide by will how the compulsory share received by an heir of the body shall be distributed on the death of the heir of the body if the heir of the body is presumed to lack testamentary capacity, and this cannot be expected to be temporary. Such a provision does not apply if the heir of the body at death leaves a spouse, a cohabitant with a right of inheritance or his or her own heirs of the body. Nor does such a provision apply if the heir of the body has himself or herself made a valid will, or if the heir of the body at his or her death no longer lacked testamentary capacity.
+@@ 92 § 55
+# The testator's decision to disinherit an heir of the body
+The deceased may decide by will that an heir of the body shall not take a compulsory share if the heir of the body has incurred criminal liability for an offence with a maximum penalty of imprisonment for one year or more against the deceased, the deceased's spouse or cohabitant, the deceased's relatives in the direct ascending or descending line or the deceased's siblings or their heirs of the body. Such a will applies only when it has been confirmed by the King.
+If an heir of the body is disinherited under the rules in the first paragraph, the inheritance shall pass as if the heir of the body had died before the inheritance fell.
+@@ 93 § 56
+# Distribution to children who were still being supported when the deceased died
+Children of the deceased whom the deceased was still supporting when he or she died have a right to a sum from the estate to secure subsistence and education, etc., if this is reasonable in the circumstances.
+The right under the first paragraph may not be limited by will. The provisions in §§ 52 to 55 nevertheless apply correspondingly. The right shall be satisfied from the estate before other inheritance. The right may be satisfied from the compulsory share only in so far as the assets of the estate are not otherwise sufficient.
+@@ 94 § 57
+# Interpretation of wills
+The will shall be interpreted in accordance with what the testator meant.
+If the will, because of a clerical error or other error, has been given a content other than what the testator meant when making it, the will shall apply as the testator meant, when this can be established.
+@@ 95 § 58
+# Supplementary rules of interpretation
+When there is no reason to believe that the testator meant otherwise, these rules shall apply:
+a. If the inheritance is not sufficient, the person who under the will is to inherit a specific thing shall take precedence over the person who is to inherit a sum of money.
+b. If an heir under the will dies before the testator or for other reasons cannot receive the inheritance, the heirs of the body of the heir under the will take the place of the heir under the will.
+c. If someone has named his or her spouse or cohabitant as heir under the will, and the relationship ended before the testator died, the testamentary disposition lapses.
+d. A person who under the will is to inherit a specific thing may not claim compensation for encumbrances that rest on the thing. Nor may the heir claim money if the thing is not found in the estate.
+e. If there is more than one will by the testator, all of them apply, unless a later will revokes or conflicts with something previously decided. If the estate is not sufficient, more recent dispositions shall take precedence over older ones.
+@@ 96 § 59
+# Failure of assumptions
+If the testator was unaware of or had an incorrect understanding of circumstances that were decisive for a testamentary disposition, or if circumstances that were decisive for a testamentary disposition have changed after the will was made, the will shall apply as the testator would have meant with the correct knowledge, when this can be established. The rule of interpretation in the first sentence nevertheless does not apply if the testator later became aware of the correct or new circumstance and could have altered or revoked the will under § 48.
+@@ 97 § 60
+# Joint wills and mutual wills
+The provisions in §§ 61 and 62 apply when two or more persons have made a will in the same document (joint will), and when two or more persons have made a will in favour of each other (mutual will).
+@@ 98 § 61
+# Revocation and alteration of joint wills and mutual wills
+A revocation or an alteration of a joint will or mutual will is valid only if the other testator has gained knowledge of the revocation or the alteration before the deceased's death. The revocation or the alteration is nevertheless valid if it was impossible or unreasonably difficult to notify the other testator, or if the latter, as a result of the revocation or the alteration, obtains at least as good a right to inherit as that which followed from the will.
+If a joint will or mutual will says something about the distribution of the inheritance when both testators are dead, the following rules apply to the survivor's right to alter the will when he or she has taken over the inheritance under the will:
+a. The surviving testator may alter only what has been decided on inheritance for the survivor's own heirs by law or for someone who has been, or must be presumed to have been, named as heir at the special wish of the survivor. The first sentence does not apply if there is reason to believe that the testators intended to give the survivor a narrower or wider right to alter the will.
+b. If the survivor without the will would have inherited everything from the first deceased under the rules in § 9 second paragraph, the survivor may alter the will unless otherwise clearly appears from the will.
+@@ 99 § 62
+# Supplementary rules of interpretation for joint wills and mutual wills
+If the surviving testator has taken over the inheritance under a joint will or mutual will, the following rules apply if the testators do not leave heirs of the body, and there is no reason to believe that the testators meant otherwise when the will was made:
+a. The surviving testator has, during his or her lifetime, an owner's right of disposal over all the assets even if the will gives the heirs of the first deceased a right of inheritance. The survivor may at any time make a full or partial inheritance settlement to one or more of the heirs.
+b. If the will decides something about a right of inheritance for the heirs of the first deceased, but not about the more detailed distribution between the heirs of the first deceased and the heirs of the survivor, then in the administration after the survivor has died, one half of the combined assets shall pass to the heirs of the first deceased and the other half shall pass to the heirs of the survivor.
+c. If the will does not decide anything about the distribution of the inheritance after the survivor's death, he or she has an owner's right of disposal over all the assets also by will. If the survivor has not decided otherwise by will, half of the combined assets pass to the heirs of the first deceased under §§ 5 and 6, unless the survivor at the time of death has remarried or has a cohabitant with a right of inheritance by law.
+@@ 100 § 63
+# Deposit and registration of wills with the district court
+The testator may deliver the will, in the original, for deposit and registration with any district court. The testator shall on delivery state his or her name and national identity number. The will may be delivered in a sealed envelope, and the testator may demand that it be kept in that way. The testator may have the will returned by appearing in person at any district court. The will may also be returned in another satisfactory manner if there is no doubt that the return takes place in accordance with the testator's wishes.
+The court shall not give information to anyone other than the testator that it has a will on deposit. If the testator is under guardianship, the county governor nevertheless has a right to be informed that the district court has a will on deposit, but information may not be given about the content. The county governor may inform the guardian that there is a will if this may be of significance for the guardian's performance of the guardianship assignment.
+Deposit and registration as mentioned in the first paragraph are of no significance for the validity of the will. If the testator revokes or alters a will that has been delivered for deposit, the district court should be notified of this.
+The court shall ensure that a will that has been delivered for deposit is produced when the testator is dead. If someone through no fault of his or her own suffers a loss because a will that has been delivered for deposit is not produced, the person concerned may claim compensation from the State. Compensation may be given only:
+a. if an error has been made in the registration, so that the will is not found, or
+b. if the court fails to produce a will even though it knows or ought to know that the testator is dead and that the will has been delivered for deposit.
+The Ministry may in regulations issue further rules on the delivery, registration, deposit, handing over and production of wills and may in the regulations make exceptions from the rules in this section.
+@@ 101 § 64
+# Lost will
+If it can be shown to be probable that the testator has left a valid will, but this will cannot be found after the testator's death, it shall apply if the content can be ascertained. The will shall nevertheless not be applied if it has most probably been revoked.
+@@ 102 § 65
+# Time limits for claiming inheritance under a will or for contesting a will
+A right under a will may be asserted only if at least one of the heirs under the will has notified the district court in writing of his or her claim to inherit. Notice must be given within six months after the heir under the will learned of the testator's death and the content of the will. Notice is not necessary when the district court or at least one of those who would otherwise have had the part of the inheritance that is disposed of by the will has learned of the will in another way before the time limit under the second sentence has expired for all the heirs under the will.
+If an heir is to assert that a testamentary disposition is invalid, at least one of the heirs must have notified the district court of the assertion in writing within six months after the person concerned learned that the testator was dead, what the disposition provided, and why the disposition might be invalid. An assertion that a testamentary disposition is invalid may also be made if all the heirs under the will have been notified of the assertion in writing within the time limit under the first sentence.
+@@ 103 § 66
+# When inheritance falls and conditions for inheriting
+All inheritance shall be regarded as having fallen on the death of the deceased, unless otherwise provided in the Act or in a will.
+Only a person who is alive at the death of the deceased, and a person who at the death of the deceased has been conceived and is later born alive, has a right to inherit by law or under a will.
+@@ 104 § 67
+# Unknown order of death and deaths immediately after one another as a result of the same event
+If an heir is dead and it is uncertain whether the heir survived the deceased, the heir shall be regarded as not having survived the deceased. If it is later established that the heir lived longest, his or her heirs may, within the limitation period in § 71, claim the inheritance from those who have received it, under the rules in § 70.
+If an heir and a deceased die immediately after one another as a result of the same event, the heir shall in any event be regarded as not having survived the deceased.
+@@ 105 § 68
+# Absent heir
+If it is uncertain whether an heir is alive and thus not certain that he or she has survived the deceased, the heir shall be regarded as not having survived the deceased. If it is later established that the heir has survived the deceased, the heir or – if the heir is dead – his or her heirs may, within the limitation period in § 71, claim the inheritance from those who have received it, under the rules in § 70. If the heir has by order been regarded as dead under the Missing Persons Act §§ 8 or 9, the time limit in § 18 of the same Act applies if this time limit expires before the limitation period in § 71.
+If an heir has disappeared after the inheritance fell or is absent without a known place of residence, inheritance for the heir shall be set aside in the settlement of the estate under the rules in §§ 125 and 146.
+@@ 106 § 69
+# Heir passed over
+If an heir has wrongly been passed over in the administration of the estate or has received too small a part of the inheritance, the heir may within the limitation period in § 71 claim the inheritance from those who have received it, under the rules in § 70.
+@@ 107 § 70
+# Claims for the return of inheritance under §§ 67, 68 or 69
+If a claim is made under §§ 67, 68 or 69, the heirs who have received too much inheritance are liable in the same proportion as their share of the inheritance. Heirs who knew or ought to have known that someone had been passed over are jointly and severally liable. If the claim concerns a specific thing on the basis of a will and is directed against the heir who has taken over the thing, this heir may demand that the loss be distributed among the other heirs as well.
+If the claim concerns inheritance that has been disposed of or consumed, the heir against whom the claim is directed is liable for the value of the inheritance at the time of disposal or consumption, but not for more than an equally good thing of the same kind is worth at the time the claim is made. The claim may be reduced or lapse when, in view of the heir's circumstances or the situation otherwise, it would be unreasonable if he or she were to answer in full for assets that are no longer retained. The heir is not liable for inheritance that has been lost without the heir being at fault. The heirs who have received too much inheritance are not liable for the return on the inheritance from the time before the claim is made.
+If a thing has been disposed of, the person who has taken over the thing shall deliver it to the rightful heir under the rules in the second paragraph if he or she was not in good faith on taking it over.
+@@ 108 § 71
+# Limitation of the right of inheritance
+The right to claim inheritance becomes time-barred when it has not been asserted within ten years after the deceased died. Limitation is prevented by notifying the district court of the claim to inherit, by demanding public administration if administration of the estate has not previously been concluded, or by bringing legal action against those who will otherwise receive or have received the inheritance. Nor does the claim to inherit become time-barred if these heirs have approved the claim before the time limit has expired.
+A claim to inherit does not become time-barred as long as the deceased's estate is under public administration. If the estate has been taken over by the deceased's spouse or cohabitant under the rules on undivided estates, the limitation period runs only from the death of the spouse or cohabitant. If the undivided estate is divided before the surviving spouse or cohabitant is dead, the time limit runs from the conclusion of the division if the heir knew of the division. If it follows from the deceased's will that the heir cannot assert the claim to inherit at the deceased's death, the time limit runs only from the time when the claim could have been asserted.

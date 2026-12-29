@@ -1,0 +1,133 @@
+@@ 0 heading
+Chapter I. What the Act applies to. Definition.
+@@ 1 heading
+Chapter II. Compensation for which the motor insurer shall be liable.
+@@ 2 heading
+Chapter III. Personal liability. Right of recourse.
+@@ 3 heading
+Chapter IV. Motor liability insurance.
+@@ 4 heading
+Chapter V. Penalties. Administrative sanctions. When the Act enters into force and amendments to other Acts.
+@@ 5 § 1
+# (what the Act applies to).
+This Act applies to compensation for damage which motor vehicles cause to persons or property and likewise to insurance against such damage.
+@@ 6 § 2
+# (damage not covered by the Act)
+Damage is not covered by the Act in cases where the damage
+a. results from the motor vehicle being used for something other than driving, or
+b. is caused while the vehicle is properly parked away from a street, road or other place where the public may travel, or
+c. is caused while the vehicle is taking part in organised training or competition driving on a closed track or in another cordoned-off area, and insurance has been taken out in accordance with the rules that apply to such driving, or
+d. is nuclear damage covered by the Act on nuclear energy activities, chapter III on compensation and insurance.
+@@ 7 § 3
+# (what is meant by motor vehicle).
+In this Act, motor vehicle means a vehicle which is propelled by an engine and is made or intended to be driven on the ground, thus also a trolleybus, but not a vehicle which runs on rails.
+An aircraft or hovercraft is not a motor vehicle, nor is a vehicle which is so made that it can be steered only by persons on foot.
+Trailers and other attachments to a motor vehicle are regarded as a part of the vehicle when they are driven in connection with the vehicle or are otherwise attached to it. If a trailer causes or suffers damage in other cases, it is regarded as a separate motor vehicle provided that it is registered under the Road Traffic Act or shall be registered or have its own registration plates.
+The King may decide that none or only some of the Act shall apply to specifically named motor vehicles when he considers that the vehicles themselves, or the use of them, pose a particularly small danger in road traffic. The rules in § 8 on collisions etc. nevertheless apply to damage which affects such a vehicle or persons or goods in it.
+@@ 8 § 4
+# (the basis for compensation).
+If a motor vehicle causes damage, the injured party is entitled to compensation from the insurance company with which the vehicle is insured under chapter IV, even if no one is to blame for the damage. Redress for non-economic damage nevertheless falls under the insurance company's liability only when the person who caused the damage meets the conditions for liability under the Act of 13 June 1969 no. 26 on compensatory damages § 3-5.
+@@ 9 § 5
+# (damage for which compensation may not be claimed)
+Compensation may not be claimed under this Act for damage to the motor vehicle itself with its accessories, nor for damage to goods carried by the vehicle, except for clothing and other ordinary personal effects which persons are wearing or have with them on the journey as travel luggage, and which are damaged in connection with persons or a vehicle suffering damage.
+Nor may compensation be claimed under this Act for damage which a person suffers to his own property while he is driving the motor vehicle or the trailer or other attachments to them, except for clothing and other ordinary personal effects which persons are wearing or have with them on the journey as travel luggage, and which are damaged in connection with persons or a vehicle suffering damage.
+@@ 10 § 6
+# (how the compensation is determined).
+The compensation is determined under the ordinary rules on compensation unless otherwise stated.
+In addition to compensation, interest shall also be paid under the Act on interest on overdue payments etc. § 3. Notification of the damage to the insurance company is regarded as a demand for payment, cf. nevertheless the Compensatory Damages Act § 3-2 a eleventh paragraph on interest on compensation to children for loss of income.
+@@ 11 § 7
+# (when the injured party has contributed to the damage).
+If the injured party has contributed to the damage intentionally or through negligence, the court may reduce the claim for compensation or let it lapse entirely, except when only little blame can be attached to the injured party. The decision shall be guided by the conduct on each side and the circumstances otherwise.
+If a motor vehicle causes damage while it is standing still and the damage is not caused while the vehicle is being started or stopped, the court may reduce the claim for compensation or let it lapse entirely, even when only little blame can be attached to the injured party.
+The injured party may not receive compensation unless there are special reasons for it, if he of his own free will drove or allowed himself to be driven in the vehicle that caused the damage even though he knew that the vehicle had been taken from its rightful holder by a crime.
+An injured driver who drove the vehicle that caused the damage may not receive compensation unless there are special reasons for it if he knew or must have known that
+a. the vehicle was being used in connection with a crime, or
+b. he was under the influence of alcohol or other intoxicating or anaesthetising substances. The special rule here nevertheless does not apply to the extent that it must be assumed that the damage would have occurred even if the driver had not been under the influence as mentioned. If the driver had a higher concentration of alcohol in the blood than 0.5 per mille or an amount of alcohol in the body that may lead to such a high concentration of alcohol in the blood, or a higher concentration of alcohol in the exhaled breath than 0.25 milligrams per litre of air, he is in all cases regarded as being under the influence of alcohol for the purposes of the rule here.
+@@ 12 § 8
+# (collisions etc.).
+Damage which a motor vehicle causes to another motor vehicle or a rail vehicle or to persons or goods in such vehicles is covered by the motor liability insurance of the vehicle only when the damage results from the fact
+a. that the owner, the user or the driver or someone else who was in the vehicle did not behave responsibly, or
+b. that the vehicle was not in order or failed, or
+c. that the vehicle was otherwise driven, parked or handled in such a way that it came into conflict with the applicable traffic rules.
+If there were also on the injured party's side such circumstances as are mentioned in the first paragraph, the court decides whether compensation shall be paid under the first paragraph and, if so, how large the sum shall be. The decision shall be guided by the conduct on each side and the circumstances otherwise.
+@@ 13 § 9
+# (limit of liability for damage to property)
+When property is damaged, the compensation may be up to NOK 100,000,000 for what is damaged in the same event. If more than one vehicle caused the damage, those who are liable for each vehicle are liable for the whole sum.
+If the damage to the property is greater than NOK 100,000,000, and more than one person has suffered damage, the sum is divided between them according to the size of each claim for compensation. Claims for compensation must be submitted to the insurer or, where applicable, the State or the municipality or municipal institution concerned, cf. § 16, no later than one month after the damage was caused. An injured party who submits his claim after that time and after the compensation to other injured parties has been paid may claim his due only from what remains of the sum of liability (the sum insured).
+In addition to compensation as mentioned in this section, interest under § 6 and legal costs shall be paid.
+@@ 14 § 10
+# (motor vehicle which is not insured or not known)
+When a motor vehicle which should have been insured, but is not, causes damage to persons or property, the insurance companies that are approved or registered under § 17 letter a shall bear the damage jointly as if the vehicle had been lawfully insured with them. The same applies when a motor vehicle which is not insured is used unlawfully. The first and second sentences nevertheless do not apply if the injured party of his own free will has taken a place in the motor vehicle that caused the damage, even though the injured party knew that it was not lawfully insured.
+If a motor vehicle has caused damage to persons, real property or animals, but no one is able to say which vehicle it was, the insurance companies that are approved or registered under § 17 first paragraph letter a shall bear the damage jointly as if the vehicle had been lawfully insured with them. The first sentence applies correspondingly to damage to property other than real property and animals, but only when more than insignificant personal injury has also been caused in the event. In the assessment of whether more than insignificant personal injury has been caused, weight shall be given to how great and lasting the injury is.
+@@ 15 § 10a
+# (compensation in the event of insolvency etc.)
+@@ 16 § 11
+# (liability of owner, user, etc.).
+When the person who owns or uses a motor vehicle or is in the vehicle is liable under the ordinary rules on compensation for damage covered by this Act, the court may reduce the claim under the rule on reduction in the Act of 13 June 1969 no. 26 on compensatory damages § 5-2.
+The rules in § 8 on how the liability for damage after collisions etc. shall be divided also apply to those mentioned in the first paragraph, when such a person is liable for the damage.
+The motor insurer (or the person who is liable under § 16) shall bear all compensation in accordance with the rules in chapter II to the extent that he cannot recover the outlay from the person liable.
+@@ 17 § 12
+# (right of recourse for the insurer)
+The sum which an insurer must pay for an insured motor vehicle under this Act, he may reclaim from the person who owns or uses the vehicle or was in it and who
+a. caused the damage intentionally or through gross negligence, or
+b. had taken control of the vehicle by a crime or contributed to the vehicle being used even though he knew that it had been taken from its rightful holder by a crime, or
+c. had himself brought about that he was under the influence of alcohol or other intoxicating or anaesthetising substances while he drove the vehicle and caused damage, or contributed to the vehicle being used even though he knew or must have known that the driver was under the influence. This claim lapses to the extent that it must be assumed that the damage would have occurred even if the driver had not been under the influence as mentioned. The rule in § 7 fourth paragraph letter b third sentence applies correspondingly.
+No one may insure himself against recourse claims under this section. An agreement to that effect is not valid.
+An insurer may not waive a right of recourse which he has under this section. A reservation of such a right of recourse to a greater extent than is stated here in the Act is not valid unless it is compatible with the rules in the Insurance Contracts Act. A reservation of such a right of recourse on the ground that a person liable has caused the damage through negligence is valid only in those cases where the negligence is gross. The court may reduce the recourse claim under the rule on reduction in the Act of 13 June 1969 no. 26 on compensatory damages § 5-2.
+@@ 18 § 13
+# (right of recourse when the motor vehicle should have been insured, but is not).
+The insurance companies that have paid compensation under § 10 first paragraph may, whether or not anyone is liable for the damage under the ordinary rules on compensation, recover the outlay from the person who failed to insure the motor vehicle, or from the person who drove or used it when the damage was caused, even though he knew or must have known that the vehicle was not lawfully insured. If the motor vehicle is used unlawfully, the user is liable instead of the owner. If it would have an unreasonable effect were the whole claim to be paid, and the conduct is excusable, the court may reduce the claim.
+If someone else is liable for damage which a motor vehicle causes, the rules in § 12 apply correspondingly.
+@@ 19 § 15
+# (motor vehicles shall be insured)
+A motor vehicle which is registered or should have been registered or have registration plates under the Road Traffic Act shall be covered by the owner with motor liability insurance for all damage covered by chapter II. Any other motor vehicle shall be covered by the owner with motor liability insurance if he lets the vehicle be used, handled or parked in such a way that claims for compensation under this Act may arise.
+@@ 20 § 16
+# (who does not need to take out insurance).
+A motor vehicle belonging to the Norwegian State does not need to be insured under this Act.
+When the Ministry consents, a motor vehicle belonging to a foreign state or an international organisation does not need to be insured under this Act either.
+In special cases the Ministry may also consent to a municipality or a municipal institution refraining from insuring its motor vehicles under this Act, either some kinds of motor vehicles or all kinds.
+When a motor vehicle is uninsured under this section, and the vehicle causes damage, the State, or the municipality or the municipal institution concerned, has the same liability as an insurer has under lawful insurance and, unless otherwise agreed, the same right as an insurer to recover its outlays from others who are liable.
+@@ 21 § 17
+# (provisions on insurance etc.)
+The Ministry may issue further provisions on motor liability insurance, including on
+a. approval or registration of insurance companies,
+b. requirements for insurance companies, insurance contracts etc.,
+c. a duty for insurance companies to be members of an association of insurance companies (Trafikkforsikringsforeningen, the Norwegian Motor Insurers' Bureau) and on the activities of the association,
+d. the extent to which insurance shall apply to damage which a motor vehicle causes abroad, and on payment of compensation for such damage,
+e. insurance for foreign motor vehicles which are used temporarily here in the realm,
+f. payment of compensation under § 10, and on how such compensation shall be divided among the insurance companies,
+g. that a motor vehicle which is not required to be insured shall be regarded as uninsured under the rules in the Automobile Liability Act § 10, and on a right of recourse for the insurance companies that have paid compensation for such damage,
+h. insurance for motor vehicles which are brought into the realm without being registered here,
+i. that all or some kinds of unregistered motor vehicles shall carry lawful proof of insurance when they are driven or parked on a street, road or other place where the public may travel.
+The Ministry may further issue more detailed provisions on the establishment and operation of an information centre and a compensation body in accordance with the obligations the State has undertaken through the EEA Agreement. To the extent that the Ministry finds it expedient, tasks in connection with this may be assigned to the Norwegian Motor Insurers' Bureau.
+@@ 22 § 17a
+# (charge to the Norwegian Motor Insurers' Bureau)
+If a motor vehicle is not insured under § 15 first sentence, the owner shall pay a charge to the Norwegian Motor Insurers' Bureau. On a change of owner, the new owner shall pay the charge even if the insurance from the previous owner applies under the Insurance Contracts Act § 7-2.
+The Norwegian Motor Insurers' Bureau may on application waive the charge in whole or in part if a breach of the duty to take out motor liability insurance must be regarded as excusable as a result of circumstances beyond the control of the person responsible.
+The charge shall correspond to the highest premium for motor liability insurance in Norway with a supplement which the Ministry may determine by regulations.
+The Norwegian Motor Insurers' Bureau imposes and collects the charge.
+The Public Administration Act does not apply to decisions on the charge.
+The Ministry may issue further provisions on the determination and implementation of the charge, including on case processing, the duration and the size of the charge, and on the right to appeal against a decision in a case concerning the charge or concerning waiver of the charge.
+@@ 23 § 18
+# (recovery of insurance premium and own-risk amount).
+Premiums for motor liability insurance under this Act may be recovered by distraint.
+The same applies to a charge under § 17 a and an own-risk amount in accordance with publicly approved insurance terms.
+@@ 24 § 19
+# (when an insurance contract ceases to apply and various other matters; relationship to the Insurance Contracts Act).
+If an insurance contract ceases to apply, the Norwegian Motor Insurers' Bureau shall notify the motor vehicle register of this. Registration plates may be withdrawn without further notice under more detailed provisions issued by the Ministry. In the provisions the Ministry may also decide that registration plates which have been withdrawn shall not be handed back until a special fee has been paid.
+In a payment notice or notice of termination to the policyholder, the insurer shall make him aware of what consequences it may have under the first paragraph of this section or under § 20 first paragraph letters a and b if he does not pay or hand in registration plates and the vehicle registration certificate on his own initiative.
+The insurer is liable for all consequences of an event causing damage which occurs in the insurance period, thus also for those which come to light after the insurance period has ended.
+The rules in the Insurance Contracts Act apply to motor liability insurance under this Act, unless otherwise stated here in the Act or follows from the context. Between insurer and policyholder, motor liability insurance shall be regarded as liability insurance even if the policyholder is not himself liable. The rules on limitation in the Insurance Contracts Act § 8-5 and § 8-6 first, second and fourth paragraphs do not apply to compensation or recourse claims under this Act.
+@@ 25 § 20
+# (penalties)
+If anyone
+a. uses or drives a motor vehicle even though he knows or must know that the vehicle is not lawfully insured, or
+b. fails to comply with orders on proof of insurance, issued pursuant to § 17 first paragraph letter i, he is punished by a fine.
+@@ 26 § 21
+# (administrative sanctions).
+The King designates one or more bodies which shall see to it that insurance companies, claims representatives, the information centre and the compensation body fulfil their duties under Acts and regulations that implement Directive 2009/103/EC.
+The body shall have the power to issue orders for rectification in the event of breaches of Acts and regulations mentioned in the first paragraph. If an order under the first sentence is not complied with, the body may decide that the persons or the institution that shall comply with the order shall pay a daily running fine until the matter has been rectified. The order imposing the fine is a basis for enforcement by attachment. The King may lay down further provisions in regulations.
+@@ 27 § 22
+# (when the Act enters into force).
+The King decides when the Act shall enter into force.
+– – –

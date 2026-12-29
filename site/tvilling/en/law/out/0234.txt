@@ -1,0 +1,199 @@
+@@ 0 heading
+Chapter 1. The registration authorities.
+@@ 1 heading
+Chapter 2. The procedure for registration.
+@@ 2 heading
+Chapter 3. Registration concerning real property.
+@@ 3 heading
+Chapter 4. Registration not concerning real property.
+@@ 4 heading
+Chapter 5. Miscellaneous provisions.
+@@ 5 § 1
+Registration of documents concerning real property is the responsibility of one or more registrars under the Norwegian Mapping Authority. Registration of documents concerning shares in housing cooperatives under the Housing Cooperatives Act chapter 6 is the responsibility of one or more registrars under the Norwegian Mapping Authority. A registrar as mentioned in the first and second sentences must hold a law degree qualifying for judicial office or equivalent.
+Registration of other documents is carried out at the National Register of Rights in Movable Property (the Register of Movable Property). The provisions of § 34 apply to such registration. The register is kept by the official whom the King designates.
+The registrar may delegate his authority to other officials in accordance with further provisions issued by the Ministry.
+@@ 6 § 2
+As regards impartiality, the rules in the Public Administration Act § 6 first to third paragraphs apply, nevertheless such that in cases as mentioned in the first paragraph the registrar or other officials need not stand down if the case does not give rise to doubt and no public or private interests indicate that he should stand down.
+Regardless of whether a ground for disqualification as mentioned in the Public Administration Act § 6 first to third paragraphs exists, the registrar or the official concerned may do what is necessary to prevent anyone from suffering a loss of rights.
+The registrar himself decides whether he or an official is disqualified. If the registrar finds reason to do so, he may submit the question to the court of appeal for decision. If an official assumes that a ground for disqualification exists in his case, he shall notify the registrar.
+@@ 7 § 3
+Decisions of the registrar may be appealed by anyone who has a legal interest.
+The rules in the Dispute Act and the Courts of Justice Act apply to appeals under the first paragraph unless otherwise provided by § 10. The appeal lies to the court of appeal in the appellate district where the registrar has his seat, and is dealt with under the rules on appeals against orders and procedural decisions. The rules in the Dispute Act § 29-3 on limitations on the grounds of appeal do not apply.
+@@ 8 § 4
+The registrar shall keep a registration register for real property, the Land Register.
+The Land Register may be kept as an electronic register.
+@@ 9 § 5
+Registration takes place by the document being recorded in the Land Register.
+@@ 10 § 6
+Anyone who requests that something be registered shall send the document to the registration authority. The document may be sent electronically in the form and by the procedure decided by the Ministry. Requirements of written form in statute or agreement do not prevent such electronic submission. In the case of electronic submission of a document, a satisfactory method shall be used which authenticates the sender and ensures the integrity of the message. The Ministry lays down by regulations which requirements apply to electronic communication in connection with registration, including rules on signing, witness attestation, authentication, integrity, use of electronic certificates and confidentiality, and rules setting requirements for products, services and standards that are necessary for such communication, and rules on liability in damages for certificate issuers.
+The Ministry may by regulations lay down requirements on the submission of a duplicate of the document to be registered, that the duplicate shall be certified, who may give such certification and how the duplicate shall be stored.
+@@ 11 § 7
+A document for which registration is requested shall be recorded when it is received. The Ministry lays down by regulations a time of day for when a document that has not been submitted electronically shall be regarded as recorded under this Act. Until it has been decided that the conditions for recording are met, it shall be apparent that the recording is not final.
+If it is obvious that the document cannot be registered, it may, without being recorded, be returned to the person who has requested registration. He shall at the same time be informed of why the document cannot be registered, and that it has not been recorded. He shall likewise be informed that the document will be recorded if this is requested. If such a request is made, the document is recorded from the time the request is received, cf. the first paragraph.
+If the conditions for registration are met, the document shall be finally recorded in the relevant registration register within two weeks of the time of recording.
+If the conditions are not met, registration of the document shall be refused. The decision is made on the basis of the document itself and the other documents and evidence available. When the registrar finds reason to do so, he may himself obtain information.
+The Ministry may decide that information or certificates which it finds necessary for the purposes of the registrar's checks shall be given in a prescribed manner. The Ministry may also issue regulations on duplicates of supporting documents.
+@@ 12 § 8
+Registration of a document may be refused when it is illegible or unclear so that it is doubtful how it shall be entered in the Land Register.
+@@ 13 § 9
+If registration of a document is refused, a note of this is made in the Land Register. The person who has requested the registration shall immediately be notified of the refusal and the reason for it, and of the right to appeal and the time limit for doing so. The notification is sent electronically to the electronic address given by the sender, or by registered letter to the sender's postal address if the case was received on paper. If there are others whom the case directly concerns, such notification shall be given to them at the same time.
+Notification as mentioned in the first paragraph shall also be given in other cases where someone has requested a registration act and the registrar's decision has not been in their favour.
+@@ 14 § 10
+For a person who has received notification under § 9, the time limit for appeal is one month from the day on which the notification was sent. For others, the time limit is one month from the day on which the person concerned obtained or ought to have obtained knowledge of the decision, cf. nevertheless §§ 10 a and 10 b.
+As regards failure to observe the time limit for appeal, the Public Administration Act § 31 applies correspondingly, cf. nevertheless §§ 10 a and 10 b.
+The registrar shall prepare the case for the appellate court and give such an account of the case as is necessary for the appellate court.
+As regards the covering of case costs by the public authorities, the Public Administration Act § 36 first paragraph and third paragraph first and second sentences apply correspondingly.
+@@ 15 § 10a
+If an appeal against the refusal to register a document is lodged after the expiry of the time limit under § 10 first paragraph first sentence, the appeal may not be allowed if this may cause loss to anyone who in good faith has had a document recorded after the document whose registration was refused was recorded.
+If the later recorded document is a mortgage bond that follows the rules for negotiable debt instruments, an appeal may likewise not be allowed if this may cause loss to anyone who in good faith has acquired the bond after the expiry of the time limit in § 10 first paragraph first sentence. The holder of such a mortgage bond which has been recorded after the document to which the appeal relates is obliged, when ordered by the registrar, to hand in the bond for endorsement concerning the appeal or for safekeeping during the case. The registrar may prohibit the holder from disposing of the bond before an endorsement has been made or the appeal has been finally decided. The appeal may not be allowed unless the bond has been endorsed or is kept by the registrar or in another satisfactory manner.
+@@ 16 § 10b
+An appeal against the registration of a mortgage bond that follows the rules for negotiable debt instruments may not be allowed if the bond has been acquired by someone in good faith after the expiry of the time limit in § 10 first paragraph first sentence.
+The holder of the bond is obliged, when ordered by the registrar, to hand it in for endorsement concerning the appeal or for safekeeping during the case. § 10 a second paragraph third and fourth sentences apply correspondingly.
+@@ 17 § 11
+For every document that has been registered, the registrar issues a certificate of the registration and a certified transcript of the Land Register for the register unit concerned.
+The Ministry may issue further regulations on what notes the certificates shall contain and in what manner they shall be issued.
+The Ministry may issue regulations on notice to the right holder when the creation of rights or the deletion of a document is registered on the register unit.
+@@ 18 § 12
+Unless otherwise provided by statute, a document may be recorded in the Land Register only when its purpose is to create, alter, transfer, encumber, acknowledge or terminate a right which has real property as its object.
+@@ 19 § 12a
+When a cadastral survey is to be carried out under the Cadastre Act, a document that gives registered title to a right of ownership or a ground lease may not be registered unless notice for registration of the creation of the cadastral unit is recorded in the Land Register at the latest at the same time.
+A document that gives registered title to a cadastral unit may not be registered unless it is apparent from the cadastre that such registration may take place for the unit concerned. If the document expresses a transfer of title as part of inheritance, division of an estate or enforcement, or concerns a condominium unit or a ground lease for a period of 10 years or less, it is sufficient that the unit has been entered in the cadastre. A document that alters boundaries of a cadastral unit may not be registered before the alteration has been entered in the cadastre, except when otherwise decided by the court.
+A document whose purpose is to create or transfer any right that is affected by the prohibition on division in the Land Act may not be registered unless the Ministry has consented to the division.
+@@ 20 § 12b
+A fee shall be paid for registration, recording or noting in the Land Register. The Ministry shall issue regulations on the amount of the fee and on how payment is to be made. The Ministry may lay down exemptions from the duty to pay a fee.
+The fee shall be paid by the person who has requested the registration act. A person who has requested a particular registration act must also pay for other registration acts subject to a fee which necessarily accompany the act requested.
+If a registration act has been requested by a person or an authority on behalf of another, both become liable for the fee. In the case of registration of deeds of conveyance and other documents connected with the sale of real property, agents who assist the contracting parties with tasks as mentioned in the Act of 29 June 2007 no. 73 on estate agency § 6-9 first paragraph no. 1, 2 or 4 are also liable for the fee regardless of whether the agent has requested the registration act. If the State has requested a registration act on behalf of someone, the State may claim reimbursement from that person unless otherwise provided by statute.
+Claims for payment from parties other than the State, a county authority or a municipality are grounds for enforcement by attachment. Claims as mentioned in the first sentence are collected by the State Collection Authority unless the Ministry decides otherwise.
+Fee decisions concerning registration, recording and noting may be appealed under the rules that apply to review of registration decisions in the registration act. An appeal does not have suspensive effect. The lower instance shall prepare the case for the higher instance and give such an account of the case as is necessary for the higher instance. As regards the covering of case costs by the public authorities, the Public Administration Act § 36 first paragraph and third paragraph first and second sentences apply correspondingly.
+The Ministry may by regulations decide that payment shall be made for access to services for transcripts of, electronic searches in and bulk extracts from the Land Register. The Ministry may by regulations decide the prices for the services and issue rules on how payment is to be made.
+@@ 21 § 13
+If the document expresses a legal transaction, it may not be recorded in the Land Register unless the issuer has registered title or the consent of the holder of the registered title.
+A deed of forced sale may not be recorded if the holder of the registered title, at the time when the decision on forced sale was recorded, was not a defendant in the forced sale or had not been notified of the sale under the Enforcement Act § 11-8 first paragraph. A declaration of transfer to a mortgagee under the Bankruptcy Act § 117c may be recorded only if the bankruptcy debtor was the holder of the registered title at the time when the opening of bankruptcy was recorded.
+A deed of conveyance issued in the division of an estate may not be recorded if the person whose assets are being divided lacks registered title.
+Where not provided by statute, a judgment may not be recorded unless it is binding on a person who has registered title.
+Documents concerning legal transactions that require consent or the permission of the district court under the Marriage Act may be recorded only when consent or final permission has been given.
+A document concerning the common rights and duties of the unit owners in a condominium may be noted in the Land Register if it has been signed in accordance with the Condominium Act § 60 first paragraph or by the holders of the registered title to all the units.
+@@ 22 § 14
+Registered title as owner is held only by the person whom the Land Register designates as owner or who proves that the right of disposal has passed to him on the owner's death.
+For a document to give registered title with respect to the right of ownership, it must either express an unconditional acquisition of ownership, or there must be registered proof that, or it must be a matter of common knowledge that, the condition on which the acquisition has been made dependent has been fulfilled.
+Corresponding rules apply to registered title with respect to other rights.
+@@ 23 § 15
+A person who has registered title to a property also has registered title to its individual parts, including buildings that have been or are erected on the property, unless the Land Register designates another person as entitled to these.
+If a lease of part of the property has been recorded in the Land Register and the land covered by the lease is, pursuant to provisions issued by the Ministry, treated as a separate property and has its own folio in the Land Register, the person who has registered title to the lease is also regarded as having registered title as owner of buildings on the leased land.
+@@ 24 § 16
+If there are defects in the issuer's title, the registrar may, instead of refusing registration of the document, set a time limit for having the defect remedied, if he has reason to believe that this will be done within a reasonable time. The document shall then be provisionally noted in the Land Register with the necessary note. If the defect is not remedied before the expiry of the time limit, registration of the document shall be refused.
+@@ 25 § 17
+For a deed of conveyance or mortgage document that has not been issued by a public authority to be capable of being recorded in the Land Register, the signature must be certified in accordance with regulations issued by the Ministry. It shall be expressly certified that the signature was written or acknowledged in the presence of the person concerned, and declared whether the issuer is over 18 years of age. This also applies to the giving of consent as mentioned in § 13 first and fifth paragraphs.
+@@ 26 § 18
+If the registrar becomes aware that an entry in the Land Register is incorrect, or that an error has been made in another way, he shall correct the error. If anyone has received incorrect information because of the error, the registrar shall as far as possible give him notification of the correction by registered letter or in another satisfactory manner.
+The Ministry may lay down regulations on correction of a document that transfers the title to real property, and on payment of a registration fee for such correction. The first paragraph second sentence applies correspondingly.
+A person who considers that the content of the Land Register is incorrect and detrimental to his right may request registration of his claim for correction when he shows on a balance of probabilities that he has the right or provides such security as the registrar decides. If he does not prove his claim within a time limit set by the registrar, what has been registered shall be deleted.
+@@ 27 § 19
+When an action brought before a district court or a higher court concerns a right over real property, the court dealing with the case may by order decide that the writ of summons or an extract of it may be registered.
+If the case is discontinued or the judgment goes against the claimant or the interim measure is set aside, what has been registered shall be deleted as soon as the decision is final and enforceable.
+@@ 28 § 20
+When a document has been recorded, the acquisition of rights expressed by the document takes priority, in the event of conflict, over acquisitions of rights that have not been recorded at the same time or earlier.
+Acquisitions of rights that have been recorded at the same time rank equally.
+Attachments and arrests take priority over other acquisitions of rights recorded on the same day. If several attachments have been recorded on the same day, the oldest takes priority.
+@@ 29 § 21
+An older acquisition of a right takes priority, notwithstanding § 20, over a more recent one if the latter was created by a legal transaction and the acquirer, when his right was recorded, knew or ought to have known of the older right.
+For statutory rights other than charges, registration has no significance, unless otherwise specially provided. The same applies to acquisition of rights by prescription.
+The creation of a right by way of a reservation on disposal or other transfer of property takes priority, notwithstanding § 20, over acquisitions of rights derived from the new owner, provided that the reservation either is apparent from the new owner's title document or is recorded no later than the same day as this. As regards priority for a charge securing a loan for acquisition by forced sale, the Enforcement Act § 11-33 second paragraph second sentence and § 11-51 fourth paragraph third sentence apply correspondingly.
+@@ 30 § 22
+The provisions of § 20 do not apply:
+1. To the transfer of a charge, when the charge has been recorded on a basis other than electronic submission,
+2. To the pledging by delivery of a mortgage bond that follows the rules for negotiable debt instruments and the pledging of a charge linked to a redemption instrument that is not a negotiable debt instrument, and to attachment of a charge linked to such documents.
+3. To the creation and transfer of a right of use when the use has commenced and the right has been created for at most 3 months or may be terminated on at most three months' notice or as of the usual moving day with customary notice.
+@@ 31 § 23
+For a right created by agreement to be effective against bankruptcy, the creation of the right must, outside the cases mentioned in § 21 third paragraph and § 22, have been recorded no later than the day before the opening of bankruptcy. If negotiations on a compulsory composition have been opened during immediately preceding debt negotiations, cf. the Act on creditors' right to satisfaction of claims § 1-4 sixth paragraph, the creation of the right must have been recorded no later than the day before the opening of negotiations on a compulsory composition. When the creation of the right has been effected with the consent of the debt negotiation committee, its validity against the bankruptcy estate is nevertheless not dependent on registration.
+For a right created by agreement to be effective in a compulsory composition, the creation of the right must, outside the cases mentioned in § 21 third paragraph and § 22, have been recorded no later than the day before the opening of negotiations on a compulsory composition.
+@@ 32 § 24
+When registration is later refused of a document that has not been finally recorded, it is to be regarded, in the application of §§ 20 and 23, as if it had not been recorded.
+@@ 33 § 25
+If a document has been finally recorded in the Land Register in an incorrect manner or has not been finally recorded two weeks after it was recorded in the Land Register, it may be decided by judgment that the document shall rank behind a later registered acquisition of a right by agreement. The conditions for this are
+a. that the acquirer of the later registered right was in good faith when the document was recorded,
+b. that the acquirer, if his right were to rank behind, would be caused loss through no fault of his own because he has relied on the Land Register, and
+c. that the loss for the acquirer would be substantially greater than for the other party if the latter's right had to yield, or that it would lead to substantial disruption of later registered legal relationships if the registered but incorrectly recorded right were to take priority.
+@@ 34 § 27
+Against a person who has registered a right which he has acquired by agreement with the holder of the registered title, and who was in good faith when the document was recorded, the objection that the registered title is due to an invalid document may not be invoked. The same applies when rent or charges have been paid in good faith to the person entitled under the document, or notice of termination or a similar act has been effected towards that person.
+These provisions do not, however, apply when the document is false or forged or is invalid because of minority or has been brought about by duress as mentioned in the Contracts Act of 31 May 1918 § 28.
+If a registered title document or other document is invalid without this being apparent from the Land Register, and the invalidity later ceases, registration of the right thus created is unnecessary, as the right is regarded as registered at the same time as the invalidity ceased.
+@@ 35 § 28
+If a registered encumbrance is not to rest on the property for ever, the effect of the registration mentioned in §§ 20 and 23 lapses when 30 years have passed since the encumbrance was registered and it has not been registered anew before the said time limit expires.
+For mortgage documents in favour of public institutions, endowments or foundations, however, this does not apply provided that, before the expiry of the time limit, notice is registered from the board that the mortgage encumbrance has not been redeemed.
+To interrupt the time limit in the first paragraph, the new registration must contain an express repetition of the original creation of the right. An increase of the amount in a mortgage document is regarded as an express repetition of the creation of the right.
+@@ 36 § 29
+If a document is made for a fixed time or for someone's lifetime, § 28 does not apply.
+If a minimum period is expressly laid down, the effect of the registration does not in any case lapse until 3 years after the expiry of the minimum period.
+For mortgage documents, the effect of the registration in no case lapses until at least 5 years have passed since the day on which the debt in its entirety, according to the content of the document, either should have been paid or on which it could at the earliest have been called in by the creditor.
+@@ 37 § 30
+For a charge created by attachment, the effect of the registration lapses 5 years after the attachment was registered. For assignments in the division of an estate the same applies when a charge has been given for debt. For arrests and interim measures, the effect of registration lapses 2 years after the arrest or measure, or an order for extension, was registered.
+The provisions of the first paragraph do not apply if the right is registered anew before the said time limit has expired. From this and every later new registration, a new time limit runs of the same length as the first, calculated from the latest registration.
+As regards interruption of a time limit, the rules in § 28 last paragraph apply.
+@@ 38 § 31
+When the effect of the registration has lapsed, the registrar shall delete the encumbrance on his own initiative.
+The same applies when it has obviously ceased.
+In the event of incorrect deletion, § 25 applies correspondingly.
+@@ 39 § 32
+An encumbrance shall be deleted from the Land Register when proof is registered that it has lapsed or that the person entitled consents to this.
+For a mortgage bond that follows the rules for negotiable debt instruments, or a charge linked to a redemption instrument that is not a negotiable debt instrument, to be capable of deletion under the provision in the first paragraph, a receipt or consent must, when not otherwise provided by statute, be written on the document, or the document must be handed in to the registrar for endorsement concerning the deletion. This nevertheless does not apply when a reservation has been made in the document that it may not be transferred. Nor does this apply when the person entitled according to the Land Register is a bank that has a licence as a bank under the Financial Institutions Act § 2-7, a bank with a branch in Norway and its head office in another EEA state that has the right to carry on activity as a bank in Norway under the Financial Institutions Act § 5-2, or an institution as mentioned in the Financial Institutions Act § 1-6 first paragraph, and the bank or institution asks for deletion without presenting the original document. In such cases the bank or institution is liable for any loss that may arise as a result of the document neither being destroyed nor being endorsed to the effect that it has been deleted from the Land Register.
+An encumbrance that has lapsed on forced sale or sale under the Bankruptcy Act § 117a shall, notwithstanding the provision in the second paragraph first sentence, be deleted when a deed of conveyance is recorded showing that the encumbrance has lapsed. A mortgage encumbrance that has lapsed through a compulsory composition shall, notwithstanding the provision in the second paragraph first sentence, be deleted when a confirmation order under the Bankruptcy Act § 52, cf. § 53, is recorded showing that the encumbrance has lapsed.
+If the proof for which registration is requested is not sufficient for the encumbrance to be deleted, registration shall be refused.
+For part repayment, postponement of priority or other dispositions that limit the extent or value of a registered encumbrance, the first to fourth paragraphs apply correspondingly.
+@@ 40 § 32a
+If it is impossible or involves disproportionate difficulties to obtain the necessary receipt or consent for deletion of a mortgage bond or indemnity mortgage, the registrar may, when the document is handed in and it is shown on a balance of probabilities that the encumbrance has lapsed or does not exist, at the request of the holder of the title publish a call to possible right holders to come forward within two months. If no one comes forward, the encumbrance is deleted.
+Otherwise, any encumbrance may be deleted after such a call when it is over 20 years old and it is probable that it has ceased.
+In the event of incorrect deletion, § 25 applies correspondingly.
+@@ 41 § 32b
+When a mining claim on Svalbard ceases, the Commissioner of Mines shall send a petition for deletion of the claim for registration. If a charge on the claim has been registered, the Commissioner of Mines shall, at least four weeks before the petition for deletion is made, send written notice to the chargee. The notice shall draw attention to the fact that deletion of the claim with the encumbrances resting on it will be requested unless it is documented within two weeks that the claim has not ceased.
+Notice may be omitted if the chargee has neither a known place of residence nor a known agent with a known place of residence who can receive notice on behalf of the chargee. If deletion has not been requested within one year after notice was sent, a petition for deletion may not be made until four weeks after the chargee has received new notice.
+@@ 42 § 34
+Documents not mentioned in § 12 may be recorded in the Register of Movable Property, but only provided that the registration is given legal effect by statute, or registration is required by statute. New registration may be carried out, but is not necessary if the item changes owner.
+The rules in §§ 2 and 3 and chapter 2 apply correspondingly as far as appropriate and unless otherwise provided by regulations issued pursuant to § 38.
+The rules in §§ 20, 21 and 23-32 a apply correspondingly. The time limit in § 28 first paragraph shall nevertheless be 20 years for charges under the Mortgages and Pledges Act § 3-4, § 3-8 to 3-11, § 3-17 third paragraph and § 4-10.
+A fee shall be paid for registration, recording or noting in the Register of Movable Property. The Ministry issues rules on the amount of the fees and the form of collection.
+The Ministry also issues rules on how information in the Register of Movable Property shall be made available, and may decide that a fee shall be paid for the services.
+@@ 43 § 34a
+For attachment charges, recording in the Register of Movable Property gives legal protection only when this follows from the Mortgages and Pledges Act chapter 5. The Ministry may by regulations issue rules on deletion from the register of attachment charges that do not obtain legal protection by the recording.
+The Ministry may issue regulations on what information shall be included in the register when attachments of earnings and decisions that there is nothing to attach are to be recorded in the Register of Movable Property under the Debt Collection by the State Act § 35 or the Enforcement Act § 7-23.
+Information on attachments of earnings and decisions that there is nothing to attach may be given only to lawyers, financial institutions, debt collection agencies, undertakings that carry on credit information activity under the Credit Information Act, and public authorities with a duty of confidentiality under the Public Administration Act or another Act. The information may be given out only in writing.
+The Register of Movable Property shall delete the recording of an attachment of earnings when it is so informed by the State Collection Authority. Recordings of decisions that there is nothing to attach shall be deleted three years after the decision was made. The Ministry may by regulations issue rules on the more precise time of the deletion.
+@@ 44 § 35
+When anyone suffers loss through no fault of their own because of a registration error, he is entitled to compensation from the State provided that the loss is due to
+a. his having relied on a registration certificate,
+b. a document not having been registered or having been registered too late,
+c. a document having to rank, under § 25, behind a later registered document,
+d. a document as mentioned in § 27 second paragraph having been registered and someone in good faith having had recorded a right which he has acquired by agreement in reliance on the registered document being valid.
+@@ 45 § 36
+In this Act, mortgage document means any document that expresses a charge created by agreement.
+@@ 46 § 37
+As regards the calculation of time limits under this Act, the rules in the Courts of Justice Act apply.
+When a time limit is to be calculated from the registration of a document, the time limit is calculated from the day on which the document was recorded.
+@@ 47 § 38
+The Ministry may issue further regulations on how the Land Register and the Register of Movable Property shall be organised and kept, and on the procedure for registration otherwise. In the same way, regulations may be issued on how documents shall be drawn up in order to be capable of registration, including on approval of forms for particular types of document and on the use of approved forms.
+The Ministry may by regulations issue further rules on the disclosure and other processing of the information in the Land Register, including on enterprises' access to, sale of and other processing of such information.
+The Ministry may also issue the regulations it otherwise finds necessary for the implementation of the Act, including on how the public shall have access to the information in the registers.
+@@ 48 § 38a
+When a cadastral unit recorded in the Land Register belongs to someone who does not have registered title, the person who exercises the owner's right of disposal and who declares in writing that he is the owner may obtain registered title if he shows on a balance of probabilities that he, alone or together with his predecessor in title, has been the owner for at least 20 years. If the registrar finds that these conditions are met, he publishes a call to possible owners to come forward within a time limit which is set at no less than one month. If no one comes forward, the registrar issues a declaration of title, which is registered as a title document.
+@@ 49 § 38b
+For a cadastral unit acquired for road or railway purposes which is owned by the State, a state enterprise, a county authority or a municipality, the authority concerned may obtain registered title as owner when the authority concerned declares that it is the owner. This applies correspondingly when such land has been acquired by transfer of area.
+If the registrar finds that the conditions are met, he creates a folio in the Land Register and registers the declaration under the first paragraph as a title document.
+The Ministry may issue further rules on the declaration under the first paragraph.
+@@ 50 § 38c
+To obtain registered title to a cadastral unit created pursuant to the Cadastre Act § 9 first paragraph letter d, the person who claims to be the owner must show this on a balance of probabilities and declare in writing that he is the owner. If the registrar finds that these conditions are met, he publishes a call to possible owners to come forward within a time limit which is set at no less than one month. If no one comes forward, the registrar issues a declaration of title, which is registered as a title document.
+@@ 51 § 38d
+The National Population Register authority shall, notwithstanding any duty of confidentiality, provide the information that is necessary for the performance of tasks under this Act.
+@@ 52 § 39
+The following transitional provisions shall apply:
+1. – – –
+2. For attachments and other measures as mentioned in § 30, cf. § 34, the legislation on deletion hitherto in force applies provided that the measure was registered before the commencement of this Act. If the measure is registered anew after this time, the said provisions apply. The provisions of §§ 13 and 17 do not apply to documents drawn up before the commencement of this Act.
+3. – – –
+4. The King may decide that certain of the rules on the procedure for registration shall not apply until further notice, either for the whole Realm or for certain official districts.
+@@ 53 § 40
+The following statutory provisions are repealed: – – –
+@@ 54 § 41
+The following amendments are made to other Acts: – – –
+@@ 55 § 42
+When an Act refers to a provision that is repealed by this Act, the reference shall apply to the corresponding provision of this Act.
+@@ 56 § 43
+This Act enters into force on 1 January 1936.

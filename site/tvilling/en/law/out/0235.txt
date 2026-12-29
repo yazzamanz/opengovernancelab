@@ -1,0 +1,373 @@
+@@ 0 heading
+Supervision and sanctions for breaches of the rules
+@@ 1 heading
+Duties to provide information and to report
+@@ 2 heading
+Registration and supervision scheme for the sale of tobacco products and tobacco surrogates
+@@ 3 heading
+Licence for the import, export and production of tobacco products, etc.
+@@ 4 heading
+Tracking system for and security marking of tobacco products
+@@ 5 heading
+Sale of tobacco products, etc.
+@@ 6 heading
+Prohibition of advertising, etc.
+@@ 7 heading
+Special prohibitions of tobacco use, etc.
+@@ 8 heading
+Labelling and design of tobacco products, etc.
+@@ 9 heading
+Electronic cigarettes, herbal products for smoking and new tobacco products
+@@ 10 § 1
+# Purpose
+The purpose of this Act is to limit the damage to health caused by the use of tobacco products by reducing consumption and, in the long term, contributing to achieving a tobacco-free society. The Act further regulates measures to prevent children and young people from starting to use tobacco products, to encourage those who already use tobacco products to stop, and to protect the population against exposure to tobacco smoke.
+@@ 11 § 2
+# Definitions
+In this Act, tobacco means tobacco leaves and other natural, processed or unprocessed parts of the tobacco plant, including expanded and reconstituted tobacco.
+In this Act, tobacco products means products that can be smoked, inhaled through the nose, sucked or chewed, provided that they consist wholly or partly of tobacco.
+In this Act, tobacco accessories means products which, according to their purpose, are mainly used in connection with tobacco products and tobacco surrogates.
+In this Act, tobacco surrogate means a product which in its manner of use corresponds to tobacco products, but which does not contain tobacco.
+In this Act, cigarette means rolled tobacco that can be used by means of combustion, and which is further defined in Article 2 no. 10 of Directive 2014/40/EU of the European Parliament and of the Council.
+In this Act, electronic cigarette means tobacco surrogates that can be used for the intake of vapour through a mouthpiece, or parts of such a product, including a cartridge, a tank and the device without cartridge or tank. Electronic cigarettes may be disposable or refillable.
+In this Act, refill container means a container holding liquid that can be used to refill an electronic cigarette.
+In this Act, herbal product for smoking means a tobacco surrogate based on plants, herbs or fruit, which can be consumed by means of a combustion process.
+In this Act, tobacco imitation means products which in their design closely resemble tobacco products or tobacco accessories, but which do not contain tobacco or a tobacco surrogate.
+In this Act, nicotine products means any product that contains nicotine and that is intended for consumption by inhalation, chewing, absorption or in solutions, or that is taken in by other means, with the exception of tobacco products, cf. the second paragraph.
+In this Act, sale means the transfer of tobacco products to a consumer for consideration.
+In this Act, wholesale means the transfer of tobacco products for consideration that is not covered by the eighth paragraph.
+In this Act, cross-border distance sale means a sale where the consumer, at the time of ordering the product from a retail outlet, is in a country other than the one in which the retail outlet is established.
+In this Act, specialist shop means a physical outlet that mainly sells tobacco products, tobacco surrogates or tobacco accessories.
+Characterising flavour means a prominent smell or taste of something other than tobacco, resulting from an additive or a combination of additives, for example fruit, spice, herbs, alcohol, confectionery, menthol or vanilla, which is noticeable before or during the use of the tobacco product.
+The Ministry may issue regulations on which products are to be regarded as tobacco products, tobacco surrogates, tobacco imitations, tobacco accessories, electronic cigarettes and refill containers, and more detailed criteria for what is meant by specialist shop. In cases of doubt, the Ministry may decide the questions with binding effect.
+@@ 12 § 3
+# Scope
+The Act applies to the import, export, production, marketing, design and use of tobacco products, tobacco accessories, tobacco surrogates, tobacco imitations, new categories of tobacco and nicotine products and equipment for tobacco production.
+The Act, with the exception of § 28 a, does not apply to electronic cigarettes, refill containers or other nicotine products that are covered by the Medicines Act or the Medical Devices Act.
+The Act applies to Norway, including Svalbard and Jan Mayen. The King may by regulations decide that parts of the Act shall not apply to Svalbard and Jan Mayen, and may lay down special rules having regard to local conditions.
+The Act applies to offshore petroleum activities to the extent that such activities are covered by the Working Environment Act § 1-3.
+@@ 13 § 4
+# Duty to register for the sale of tobacco products, etc. to consumers.
+The sale of tobacco products, tobacco surrogates and refill containers to consumers without registration with the Norwegian Directorate of Health is prohibited. Each individual enterprise shall register all of its points of sale for these products.
+The duty to be registered applies both to permanent points of sale and to points of sale that sell for parts of the year or on a single occasion.
+It is only permitted to sell to consumers tobacco products, tobacco surrogates and refill containers that have been lawfully produced, imported or purchased from registered wholesalers.
+The Ministry may by regulations lay down further provisions on the duties in the first, second and third paragraphs, including on what information is to be registered, deletion of registration, limitations on registration and exceptions from the duty to register.
+@@ 14 § 5
+# Internal control
+The point of sale shall establish internal control for compliance with the provisions of §§ 4, 17 to 24, 30 to 33, 34 a, 34 d and 42. It shall be possible to document the internal control to the supervisory authorities.
+The Ministry may by regulations lay down further provisions on the internal control.
+@@ 15 § 6
+# Duty to register for the wholesale of tobacco products, etc.
+The wholesale of tobacco products, tobacco surrogates and refill containers without registration with the Norwegian Directorate of Health is prohibited.
+The wholesale of such products may only be made to registered points of sale and wholesalers.
+The Ministry may by regulations lay down further provisions on the duties in the first and second paragraphs, including on what information is to be registered, deletion of registration, limitations on registration and exceptions from the duty to register.
+@@ 16 § 7
+# Charges
+The municipality may demand an annual supervision charge from points of sale to cover its costs of supervisory tasks under § 35 second paragraph.
+The Governor of Svalbard or, where relevant, the Longyearbyen Community Council may demand an annual supervision charge from points of sale to cover its costs of supervisory tasks under § 35 third paragraph.
+The Ministry may issue regulations on rates for and payment of the charges under this provision.
+@@ 17 § 8
+# Duty to hold a licence
+The import, export and production of tobacco products and equipment for tobacco production without a licence is prohibited. A licence is granted to the legal entity that has the financial interest in and the responsibility for the enterprise.
+Private individuals may without a licence import tobacco products for personal use as travellers' goods.
+The Ministry may by regulations lay down further provisions on the import, export and production of tobacco products and production equipment.
+@@ 18 § 9
+# Requirements for the licence application
+The applicant shall, together with the licence application, submit an exhaustive and extended police certificate for persons mentioned in § 11, cf. the Police Databases Act § 41. The certificate is limited to cover contraventions of the Tobacco Control Act, the Alcohol Act, the Trade Marks Act, the Designs Act, the Movement of Goods Act, the Customs Duty Act and tax, duty and accounting legislation, as well as contraventions of the Penal Code 1902 chapters 24, 25, 26, 27 and 31 and the Penal Code 2005 chapters 27, 30 and 31.
+The Ministry may by regulations lay down further provisions on what requirements are to be set for the application, including what documentation is to be submitted.
+@@ 19 § 10
+# Rules of procedure
+A licence under § 8 is granted by the Norwegian Directorate of Health.
+The Norwegian Directorate of Health shall decide on the licence application as quickly as possible and at the latest within four months for applications for a licence for production and export, and at the latest within 30 days for applications for a licence for import. The time limit may be extended once if the complexity of the case makes it necessary. Reasons shall be given for the extension of the time limit, and the applicant shall be notified of it before the original time limit has expired. A licence is not deemed to have been granted even if the processing time has expired.
+The Norwegian Directorate of Health may order the applicant to document the information that is necessary in order to decide whether the requirement in § 11 is met.
+Before the application is decided, a statement shall be obtained from the customs and tax authorities.
+A renewed check of conduct may be carried out in accordance with the Police Databases Act § 43.
+The Ministry may by regulations lay down further rules of procedure. The Ministry may by regulations also lay down supplementary provisions on the documentation requirement in the third paragraph.
+@@ 20 § 11
+# Requirements as to conduct
+The licence holder and persons who have significant influence over the enterprise must have shown irreproachable conduct with regard to the legislation mentioned in § 9 first paragraph.
+A person who owns a significant part of the enterprise or of a company that operates the enterprise, who receives a significant part of its profits, or who by virtue of his or her position as a manager has significant influence over it, is always deemed to have significant influence over the enterprise.
+In the assessment of whether a person has significant influence over the enterprise, account may also be taken of the influence over the enterprise of persons closely related to that person. Closely related persons means:
+a. a spouse or a person with whom the person concerned lives in a relationship akin to marriage,
+b. relatives in the direct ascending or descending line, and siblings
+c. the spouse of, or a person living in a relationship akin to marriage with, a person mentioned in letter b.
+The Ministry may by regulations lay down further provisions on the content and documentation of the requirements as to conduct.
+@@ 21 § 12
+# Transfer, death and bankruptcy
+The licence lapses upon transfer of the enterprise. The same applies upon transfer of all or a dominant proportion of the shares or units in a company that owns such an enterprise. The enterprise may nevertheless continue under the previous licence for up to three months, provided that the licensing authority has been notified of this and a new licence is applied for within 30 days after the transfer. If an application for a new licence has not been finally decided by the Norwegian Directorate of Health within the processing time limit in § 10 second paragraph, the Norwegian Directorate of Health may give permission for operations to continue under the previous licence for up to one further month.
+The licence lapses upon the death of the licence holder. The estate may nevertheless continue the enterprise under the previous licence for three months after the death if the licensing authority is notified of it, or within the same time limit transfer tobacco products to licence holders under this Act.
+The licence lapses upon the bankruptcy of the licence holder.
+The Ministry may by regulations lay down further provisions on the lapse of a licence.
+@@ 22 § 13
+# Duty to provide information and to notify
+The customs and tax authorities have a duty, notwithstanding the duty of confidentiality, to provide the information that the Norwegian Directorate of Health considers necessary for the processing of licence cases.
+If the customs or tax authorities uncover circumstances that may be assumed to be of significant importance to the question of a licence, they have a duty, on their own initiative and notwithstanding the duty of confidentiality, to inform the Norwegian Directorate of Health of this.
+The Norwegian Directorate of Health may, notwithstanding the duty of confidentiality, obtain information from the National Population Register when this is necessary in order to process and supervise licence cases.
+The Ministry may by regulations lay down further provisions on the duty to provide information and to notify.
+@@ 23 § 14
+# The licence holder's duty to give notice
+The licence holder shall give the authorities advance notice of
+a. a change in the company's physical location or significant changes that are relevant to the activity for which the licence has been granted
+b. any acquisition or any disposal of production equipment
+The Ministry may by regulations lay down further provisions on the duty to give notice, and make exceptions from it.
+@@ 24 § 15
+# Fees and charges
+The Norwegian Directorate of Health may require that an application fee be paid in advance for the processing of an application for a licence under § 8.
+Licence holders shall pay an annual charge to cover the costs of the development and operation of the licence register, the licensing scheme, the tracking system and the security marking, as well as supervisory tasks pursuant to the provisions of chapters 3 and 3A. The sector charge shall also cover the Norwegian Directorate of Health's costs of supervision of wholesalers and points of sale under § 35 and of the operation and administration of the register of wholesalers and points of sale, cf. § 35 a.
+Fees and charges pursuant to this provision are grounds for enforcement by attachment.
+The Ministry may by regulations lay down further provisions on rates for and payment of fees and charges under this section.
+@@ 25 § 16
+# Destruction of production equipment
+Producers of tobacco products shall ensure that the destruction of production equipment, or parts of such equipment, takes place under the surveillance of the Norwegian Directorate of Health.
+The Ministry may by regulations lay down further provisions on such destruction.
+@@ 26 § 16a
+# Internal control
+Licence holders shall establish internal control for compliance with the obligations in chapters 3 and 3A. It shall be possible to document the internal control to the supervisory authorities.
+The Ministry may by regulations lay down further provisions on internal control.
+@@ 27 § 16b
+# Customer due diligence, market monitoring and reporting
+Licence holders have a duty to
+a. carry out due diligence on other traders before and during the customer relationship, including satisfying themselves that those subject to the duty to hold a licence have a licence and that those subject to the duty to register are registered,
+b. monitor sales to their own trade customers to ensure that the quantity of products placed on the market is in accordance with the demand for this product, and
+c. report to the Norwegian Directorate of Health where there is suspicion that a trade customer has contravened the provisions of this Act.
+The Ministry may by regulations lay down further provisions on customer due diligence, market monitoring and reporting.
+@@ 28 § 16c
+# Bookkeeping requirements
+Transactions entered in the books by licence holders pursuant to the Bookkeeping Act shall on request be made available to the authority responsible for the tracking system and the licensing scheme.
+Producers of tobacco products shall enter transactions in the books in such a way that it is possible to account for the purchase of all ingredients used in the production of the tobacco products.
+The Ministry may by regulations lay down further provisions on the requirement for bookkeeping and reporting.
+@@ 29 § 16d
+# Requirement for a unique identification mark
+It is prohibited to bring into Norway, sell or move from a production facility unit packets or larger units of tobacco products that do not bear a unique identification mark.
+The Ministry may by regulations lay down further provisions on the identification mark, including what information is to be linked to it.
+@@ 30 § 16e
+# Requirement for data storage with an independent third party
+Producers and importers of tobacco products have a duty to enter into an agreement with an independent third party on data storage of information that is to be linked to the identification mark under § 16 d. The party responsible for data storage must be approved by the EFTA Surveillance Authority. It shall not be possible for stored information to be altered or deleted by operators involved in the supply chain for tobacco products.
+The data storage facility shall be physically located in the EEA.
+Producers of tobacco products shall propose an external auditor who shall monitor the activities of the third party. The proposed auditor shall be approved by the EFTA Surveillance Authority.
+The Ministry may by regulations lay down further provisions on the tracking system, including data storage and reporting, data storage facilities and the requirement of independence.
+@@ 31 § 16f
+# Access to information in data storage facilities
+Producers, importers and exporters have a duty to ensure that the independent auditor mentioned in § 16 e, the responsible national authorities in the EEA countries, the EFTA Surveillance Authority and the European Commission have access to information stored in a data storage facility as mentioned in § 16 e.
+The Ministry may by regulations lay down further provisions on access to and processing of information stored in a data storage facility as mentioned in § 16 e.
+@@ 32 § 16g
+# Requirement for registration of unit packets
+All unit packets shall be registered at each link in the supply chain and at each movement.
+Producers of tobacco products shall make the necessary equipment for registration available to all operators subject to the duty to register.
+The Ministry may issue regulations on which operators are covered by the duty to register, how registration is to take place and the requirements for registration equipment. The Ministry may issue regulations on exceptions from the provisions of this section.
+@@ 33 § 16h
+# Requirement for a security mark
+It is prohibited to bring into Norway, sell or move from a production facility unit packets of tobacco products that are not marked with a security mark. The prohibition does not apply to private individuals' import of tobacco products for personal use.
+The Ministry may issue regulations on further requirements for the security mark, including technical requirements and requirements for regular replacement, and make exceptions from them.
+@@ 34 § 17
+# Age limits
+It is prohibited to sell or hand over tobacco products, tobacco accessories, tobacco surrogates or tobacco imitations to persons under 18 years of age. It is also prohibited for persons under 18 years of age to import such products. If there is doubt about the person's age, sale and import may only take place if the person documents that he or she has reached the age of 18.
+The sale of tobacco products to consumers may only be carried out by persons over 18 years of age. The same applies to the sale of tobacco imitations, tobacco surrogates and tobacco accessories. This nevertheless does not apply if a person over 18 years of age has daily supervision of the sale.
+The Ministry may by regulations make exceptions from the age limits laid down in the first and second paragraphs, and lay down provisions on the age limit for the import of tobacco products, tobacco surrogates, tobacco imitations and tobacco accessories.
+@@ 35 § 18
+# Prohibition of self-service
+Self-service of tobacco products, tobacco surrogates and refill containers at outlets for consumers is prohibited.
+The prohibition in the first paragraph does not apply in specialist shops and outlets for duty-free sales at airports.
+@@ 36 § 19
+# Prohibition of sale from self-service vending machines
+The sale of tobacco products, tobacco surrogates and refill containers from self-service vending machines is prohibited. The prohibition does not cover solutions where the customer collects products from a vending machine with a prepaid vending machine card.
+Vending machine cards may not bear trade marks or company marks or other distinguishing signs for the products, only a neutral written indication of the brand name of the product in question.
+Vending machines may not bear trade marks or company marks or other distinguishing signs, only a neutral, written indication that the device is a vending machine for tobacco products, tobacco surrogates or refill containers.
+The Ministry may issue regulations on the implementation and supplementing of these provisions.
+@@ 37 § 20
+# Prohibition of free distribution
+Any form of free distribution of tobacco products to consumers by a natural or legal person carrying on business activity is prohibited. The same applies correspondingly to tobacco imitations, tobacco surrogates and refill containers.
+@@ 38 § 21
+# Prohibition of sale at a discount
+It is prohibited to give a special discount on the sale of tobacco products, tobacco surrogates and refill containers to consumers.
+@@ 39 § 21a
+# Registration scheme for domestic distance sales
+@@ 40 § 21b
+# Prohibition of cross-border distance sales
+It is prohibited to carry on cross-border distance sales of tobacco products, electronic cigarettes and refill containers to or from Norway.
+The Ministry may by regulations extend the prohibition in the first paragraph to apply to other tobacco surrogates and nicotine products as well as tobacco imitations and tobacco accessories. The Ministry may by regulations also lay down further provisions on cross-border distance sales of such products, including quantity limits.
+The Ministry may issue regulations on the detailed content of the prohibition in the first paragraph and make exceptions from it.
+@@ 41 § 22
+# Prohibition of advertising
+All forms of advertising of tobacco products are prohibited.
+Tobacco products may not be included in the advertising of other goods or services.
+A mark that is mainly known as a mark for a tobacco product may not be used in the advertising of other goods or services, as long as the mark in question is used in connection with a tobacco product.
+Tobacco products may not be launched by means of trade marks that are known as, or in use as, marks for other goods or services.
+This provision applies correspondingly to tobacco surrogates, tobacco imitations and tobacco accessories.
+The Ministry may issue regulations on the implementation and supplementing of these provisions, and make exceptions from them.
+@@ 42 § 23
+# Prohibition of sponsorship
+All forms of tobacco sponsorship are prohibited.
+In this Act, tobacco sponsorship means any form of public or private contribution to an event, an enterprise or a person with the intention or the direct or indirect effect of promoting the sale of tobacco products, tobacco surrogates or refill containers.
+@@ 43 § 24
+# Prohibition of visible display at outlets
+Visible display of tobacco products at outlets is prohibited. The same applies correspondingly to tobacco accessories, tobacco imitations, tobacco surrogates and vending machine cards that give the customer access to collect such products from a vending machine.
+The prohibition in the first paragraph does not apply to specialist shops.
+Neutral information may be given at outlets about price, and about which products are sold there.
+The Ministry may issue regulations on the implementation and supplementing of these provisions and make exceptions from them.
+@@ 44 § 25
+# Prohibition of smoking in premises and means of transport
+In premises and means of transport to which the public has access, the air shall be smoke-free. The same applies in meeting rooms, work premises and premises where food or drink is served. Outdoor entrance areas to health institutions and public enterprises shall be smoke-free.
+Smoking may nevertheless be permitted in the following premises:
+a. Residential rooms in institutions that replace the resident's home. The institution has a duty to offer smoke-free rooms to those who so wish. This exception does not apply to institutions where mainly persons under 18 years of age live.
+b. In specially designated common rooms in institutions that replace the residents' homes and on installations for use in offshore petroleum activities. Corresponding smoke-free common rooms must be offered, and these may not be smaller or of a poorer standard than premises where smoking is permitted. On the same conditions, an employer may permit smoking in specially designated rooms when the nature of the enterprise prevents the employees from leaving the work premises during working hours. This exception does not apply to institutions where mainly persons under 18 years of age live.
+c. In up to half of the guest rooms in hotels and other accommodation establishments. The smoke-free guest rooms may not be smaller or of a poorer standard than guest rooms where smoking is permitted.
+The owner, the operator or the person who has the use of or is responsible for the premises, the area or the means of transport has a duty to ensure that the rules laid down in or pursuant to these provisions are complied with. Clear signs shall indicate that smoking is prohibited in places where there may be doubt about this, and at the entrance to all places where food or drink is served. To ensure compliance with the prohibition of smoking in places where food or drink is served and the prohibitions of tobacco use in kindergartens and schools, cf. §§ 26 and 27, such places shall carry out internal control and establish an internal control system. It shall be possible to document the internal control to the supervisory authorities.
+A person who, despite a warning from the owner or the person who operates or is responsible for the premises, the area or the means of transport, or a representative of that person, contravenes a provision laid down in or pursuant to this section may be expelled from the premises, the area or the means of transport.
+The King may by regulations lay down further rules on the implementation and supplementing of these provisions, including on what is regarded as premises within the meaning of the Tobacco Control Act, in particular with regard to outdoor serving areas, on a duty to notify the supervisory authorities and on criteria for when the exceptions in the second paragraph may apply, and may make exceptions from them. The King may by regulations also lay down further provisions on requirements for smoke-free buffer zones at entrance areas to health institutions, public enterprises and premises where food or drink is served.
+@@ 45 § 26
+# Prohibition of tobacco in kindergartens
+Tobacco use is prohibited in the premises and outdoor areas of kindergartens.
+The provisions of § 25 third and fourth paragraphs apply correspondingly.
+The Ministry may by regulations lay down further rules on the implementation and supplementing of these provisions and may make exceptions from them.
+@@ 46 § 27
+# Prohibition of tobacco at schools and during school hours
+Tobacco use is prohibited in the premises and outdoor areas of primary and lower secondary schools and upper secondary schools.
+Pupils at primary and lower secondary schools and upper secondary schools shall be tobacco-free during school hours.
+The provisions of § 25 third and fourth paragraphs apply correspondingly.
+The Ministry may by regulations lay down further rules on the implementation and supplementing of these provisions and may make exceptions from them.
+@@ 47 § 28
+# Protection of children against passive smoking
+Children have the right to a smoke-free environment. The person who is responsible for children shall contribute to the fulfilment of this right.
+It is prohibited to smoke
+a. in outdoor areas that have been prepared for or adapted to use for sport. The areas shall be smoke-free also when they are used for purposes other than sporting activity.
+b. in an area, prepared or natural, to which the public has access and which has been arranged for children's play (playground).
+c. in private vehicles with children under 18 years of age present.
+The prohibition in the second paragraph letter c does not apply to the living quarters of the vehicle when they are used as a residence, or to vehicles without a roof.
+The provisions of § 25 third and fourth paragraphs apply correspondingly to areas covered by § 28 second paragraph letter a or b.
+The Ministry may issue regulations on requirements for smoke-free buffer zones or delimitation of the areas regulated in the second paragraph letters a and b.
+@@ 48 § 28a
+# Products covered by the prohibitions of smoking
+The provisions on prohibition of smoking in this chapter apply to the use of tobacco products, electronic cigarettes and herbal products intended for smoking or inhalation after vaporisation, atomisation or heating.
+The same applies correspondingly to the use of other products which in their manner of use correspond to smoking or vaporisation, but which do not contain tobacco.
+The provisions on prohibition of tobacco in §§ 26 and 27 cover the use of products mentioned in the first and second paragraphs of this provision.
+The Ministry may by regulations specify which products and which use are to be covered by the prohibitions in this chapter, and make exceptions.
+@@ 49 § 29
+# Supervision of the prohibitions of tobacco
+The municipality shall supervise compliance with the rules in and pursuant to §§ 25, 26 first paragraph, § 27 first and second paragraphs, § 28 second paragraph letters a and b and § 28 a. In the case of work premises, supervision is carried out by the Norwegian Labour Inspection Authority.
+The rules concerning the activities of the municipality and the Norwegian Labour Inspection Authority as supervisory bodies under, respectively, the Public Health Act § 7 a and chapter 3 and the Working Environment Act §§ 18-4 to 18-8 apply correspondingly to supervision under this section.
+The police shall supervise compliance with the rules in § 28 second paragraph letter c.
+The Norwegian Ocean Industry Authority supervises compliance with the rules in and pursuant to §§ 25 and 28 a within the area of responsibility that the Authority has in the petroleum activities under the Working Environment Act. The maritime authorities supervise compliance with the rules in and pursuant to §§ 25 and 28 a on ships and on vessels and installations otherwise. In their supervisory authority, the said authorities may use the same means as they have under the rules in force on health conditions and the working environment on ships and installations in the petroleum activities.
+The Defence Staff supervises compliance with the rules in and pursuant to §§ 25 and 28 a on the vessels of the Norwegian Armed Forces.
+The Governor of Svalbard supervises compliance with the rules in and pursuant to §§ 25, 26, 27, 28 second paragraph letters a and b and § 28 a on Svalbard. The Governor of Svalbard may leave it to the Longyearbyen Community Council to carry out supervision for Longyearbyen.
+The supervisory authority may in special cases grant exemption from rules laid down in or pursuant to §§ 25 and 28 second paragraph letters a and b and set conditions for any exemption. At workplaces with a working environment committee, a statement from the committee shall be enclosed with the application. At workplaces without a working environment committee, a statement from the safety representative shall be enclosed.
+The King may lay down further rules on the implementation and supplementing of these provisions and may make exceptions from them.
+@@ 50 § 30
+# Standardised design of packaging and products
+It is prohibited to bring into Norway or sell tobacco packaging and tobacco products that do not have a standardised design according to further provisions laid down by the Ministry in regulations. The standardisation may for example apply to colour, shape, appearance, material and labelling, including the use of trade marks, logos and other elements linked to branding.
+The Ministry may by regulations lay down requirements for corresponding standardisation of tobacco accessories and tobacco surrogates, and make exceptions for individual product categories. The Ministry may by regulations set limits on which types of outlets may sell products that have been granted an exception from the standardisation requirement.
+@@ 51 § 30a
+# Health warning and product presentation
+It is prohibited to bring into Norway or sell tobacco products, electronic cigarettes and refill containers, and herbal products for smoking, that are not labelled with a health warning.
+It is prohibited to bring into Norway or sell tobacco products, herbal products for smoking, electronic cigarettes or refill containers labelled with elements, including text, names, trade marks, symbols, illustrations or other signs, that
+a. promote or encourage use by giving a misleading impression of the product's characteristics, health effects, risks or emissions,
+b. contain information about the quantity of nicotine, tar or carbon monoxide,
+c. give the impression that a particular product is less harmful to health than others or has vitalising, energising, healing, rejuvenating, natural or organic properties or other health or lifestyle benefits,
+d. refer to taste, smell or other additives or the absence of these,
+e. resemble a foodstuff or cosmetics or
+f. give the impression that a product has environmental or economic advantages.
+The provisions of the first paragraph do not apply to nicotine-free disposable electronic cigarettes and nicotine-free refill containers. The prohibition of information about nicotine content in the second paragraph letter b does not apply to electronic cigarettes and refill containers. The second paragraph letter d and letter f do not apply to herbal products for smoking, but it may nevertheless not be stated that the product is free of additives or flavourings.
+The Ministry may by regulations lay down further provisions to supplement and implement the requirements in the first and second paragraphs, and make exceptions from them.
+@@ 52 § 31
+# Prohibition of products for concealing the health warnings
+It is prohibited to bring into Norway or sell cases, boxes, covers, wrappings and any other product intended wholly or partly to conceal or obscure the health warnings in § 30 a first paragraph.
+@@ 53 § 32
+# Content of tobacco products
+It is prohibited to import or sell cigarettes, roll-your-own tobacco and heated tobacco products with a characterising flavour. The Ministry may by regulations lay down supplementary provisions, including on the procedure for assessing whether a product is to be regarded as having a characterising flavour, and make exceptions from the prohibition.
+The Ministry may issue regulations on the content of tobacco products and tobacco surrogates, including prohibition of certain types of additives, maximum limits for content and emissions, and on methods for and control of emission measurements. The same applies correspondingly to the components of tobacco products, including filters, paper, capsules, etc.
+The Ministry may by regulations set fees for the authorities' work on and control of ingredients and emission measurements.
+@@ 54 § 32a
+# Prohibition of characterising flavour in electronic cigarettes, etc.
+It is prohibited to import or sell electronic cigarettes and refill containers with a characterising flavour. The same applies to separate containers of flavourings for use in electronic cigarettes.
+The prohibition in the first paragraph applies correspondingly to equipment used in connection with electronic cigarettes or refill containers that makes it possible to change their smell or taste.
+The Ministry may by regulations lay down supplementary provisions on the prohibitions in the first and second paragraphs, make exceptions from them, set limit values for the content of additives or combinations of additives that give a characterising flavour, and set fees for the authorities' work on and control of the prohibitions. The Ministry may by regulations also lay down a list of which flavour additives are permitted.
+@@ 55 § 33
+# Minimum size of packaging of tobacco products
+The Ministry may issue regulations on the minimum weight and minimum number of tobacco products per unit packet that may be sold at retail.
+@@ 56 § 34
+# Consumer testing
+Any form of testing of tobacco products, tobacco surrogates and refill containers, and of packaging, by means of consumers is prohibited.
+@@ 57 § 34a
+# Registration, quality and safety of electronic cigarettes, etc.
+@@ 58 § 34b
+# Harmful and undesirable effects of electronic cigarettes, etc.
+@@ 59 § 34c
+# Market monitoring of electronic cigarettes, etc.
+@@ 60 § 34d
+# Approval scheme for new tobacco and nicotine products
+It is prohibited to bring into Norway, sell or hand over to others new tobacco or nicotine products unless the product has been approved by the Directorate.
+New tobacco and nicotine products means products that have been placed on the market after 19 May 2014 and that do not fall within the following categories: cigarettes, roll-your-own tobacco, pipe tobacco, waterpipe tobacco, cigars, cigarillos, chewing tobacco, nasal tobacco or snus.
+The Norwegian Directorate of Health shall decide on an application for approval of a new product at the latest within six months. The product is not deemed to have been approved even if the processing time has expired.
+The Ministry may by regulations lay down further provisions on conditions for approval, necessary documentation, requirements for investigations, reporting duties and fees for approval.
+@@ 61 § 35
+# Supervisory responsibility
+The Norwegian Directorate of Health supervises compliance with §§ 4, 5, 6, 8, 11, 12, 14 to 24, 30 to 34 d, 36 b, 36 c, 41 and 42 and regulations issued pursuant to these provisions.
+The municipality supervises compliance by registered points of sale of tobacco products and tobacco surrogates to consumers with §§ 4, 5, 17 to 24, 30 to 33, 34 a, 34 d, 36 b and 42 and regulations issued pursuant to these provisions.
+The Governor of Svalbard carries out supervision under the third paragraph on Svalbard. The Governor of Svalbard may delegate the task to the Longyearbyen Community Council.
+The supervisory authorities may at any time demand access to the premises and accounts of those subject to the duty to register and of licence holders, including demanding to receive necessary information on accounts and operations from licence holders. Licence holders have a duty, without compensation or consideration, to hand over necessary product samples to the supervisory authority.
+The supervisory authority may otherwise carry out such examination and inspection as it finds necessary to perform its tasks under the Act, including demanding the handing over of and seizing documents, objects, product samples or other items, and issues the orders and makes the decisions that are necessary for carrying out the supervision.
+The Ministry may by regulations lay down further provisions on supervision and on the exercise of the supervision, including that supervision of certain types of points of sale shall be carried out by the Norwegian Directorate of Health.
+@@ 62 § 35a
+# Tobacco register
+The Norwegian Directorate of Health administers registers of points of sale, wholesalers, importers, exporters and producers of tobacco products, cf. §§ 4, 6 and 8. The same applies correspondingly to points of sale of tobacco surrogates and refill containers.
+The Ministry may by regulations lay down further provisions on the administration of the registers, including on the rectification and erasure of information.
+@@ 63 § 36
+# Rectification and coercive fine
+If the supervisory authority finds that any of the provisions mentioned in § 35 have been contravened, it may order rectification of the matter. A time limit for the rectification shall be set at the same time. The supervisory authority may obtain written confirmation from the offender that the unlawful situation has ceased.
+The Norwegian Directorate of Health may make a decision under the first paragraph first sentence with temporary effect if there are reasonable grounds to assume that there is a contravention of provisions that the Norwegian Directorate of Health supervises under § 35, and there is a risk of serious harm to the interests of consumers.
+A decision with temporary effect shall apply for a specific period that may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions in the second paragraph are met.
+At the same time as an order for rectification is issued, a coercive fine may be set. The fine runs from the time the time limit for rectification is exceeded, and may be set in the form of a single fine or a daily fine. The fine accrues to the state.
+If the supervisory authority, upon uncovering a contravention of provisions mentioned in § 35, finds particular reason to believe that new breaches will be committed that cannot be stopped under the first and second paragraphs, it may set in advance that a fine will run from the time a new contravention begins. Such a coercive fine may be set for up to one year.
+The Ministry may issue regulations on the setting, calculation and collection of coercive fines.
+@@ 64 § 36b
+# Sales ban
+If the municipality finds that a point of sale has contravened provisions of §§ 4, 5, 17 to 24, 30 to 33, 34 a, 34 d and 42 or provisions laid down pursuant to these, it may make a decision prohibiting the sale of tobacco products, tobacco surrogates and refill containers.
+The Norwegian Directorate of Health may make a decision prohibiting the wholesale of tobacco products, tobacco surrogates and refill containers in the event of contravention of the provisions mentioned in § 35.
+The Governor of Svalbard may make decisions under the first paragraph on Svalbard. The Governor of Svalbard may delegate to the Longyearbyen Community Council the making of decisions under this provision for Longyearbyen.
+The Ministry may by regulations lay down further provisions on sales bans, including on the procedure and on standardised sanctions for different types of contraventions.
+@@ 65 § 36c
+# Withdrawal of a licence
+The Norwegian Directorate of Health may withdraw a licence if the conditions in § 11 are no longer met, or if the licence holder does not fulfil its duties under this Act or provisions laid down pursuant to it.
+A licence may be withdrawn if it has not been used during the last year.
+The Ministry may by regulations lay down further provisions on the delimitation and supplementing of the power of withdrawal.
+@@ 66 § 36d
+# Order for the removal of digital online content, etc.
+If a contravention of provisions that the Norwegian Directorate of Health supervises under § 35 entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the contravention, the court may, on petition from the Norwegian Directorate of Health and according to the rules in the Marketing Control Act §§ 43 a to 43 c, order
+a. a hosting service provider or an owner of an online interface to remove content on the interface or to include a clear warning that consumers see when they access the online interface,
+b. an internet service provider to restrict access to an online interface,
+c. a hosting service provider to remove, disable or restrict access to an online interface,
+d. a registry for top-level domains or a domain registrar to delete, suspend or re-register a fully qualified domain name to the Norwegian Directorate of Health.
+In the assessment of whether an order is to be issued, account shall be taken of, among other things, freedom of information and expression, the interests of consumers, the interests of the defendant and the possibilities for less intrusive measures.
+@@ 67 § 37
+# Revocation of registration and approval, and prohibition of marketing
+The supervisory authorities may refuse registration or approval under §§ 21 a, 34 a and 34 d, or withdraw it if the enterprise or the product does not meet the requirements in this Act or provisions laid down pursuant to it.
+The supervisory authorities may impose a prohibition of marketing for individual products or product batches, if they have reason to assume that these do not meet the provisions of the Act or provisions laid down pursuant to this Act.
+The Ministry may by regulations lay down further provisions to implement and supplement the first and second paragraphs.
+@@ 68 § 37a
+# Appeal
+Individual decisions made by the Norwegian Directorate of Health under § 36 on the basis of contraventions of §§ 20, 21, 22, 23, 30, 30 a, 31 and 33 or provisions laid down pursuant to these may be appealed to the Market Council. In the proceedings before the Market Council, the rules of procedure laid down in or pursuant to the Marketing Control Act apply as far as appropriate.
+Individual decisions made by the municipality under §§ 36, 36 a and 36 b may be appealed to the county governor.
+Individual decisions made by the Governor of Svalbard under §§ 36, 36 a and 36 b may be appealed to the Ministry. If the Governor of Svalbard has delegated authority to the Longyearbyen Community Council, the Governor of Svalbard is the appeals body for the Community Council's decisions.
+@@ 69 § 38
+# Duties to provide information and to report, etc.
+Everyone has a duty, when ordered by the supervisory authority, to provide the information that is necessary to prevent damage to health caused by the use of tobacco products, tobacco surrogates and refill containers or to carry out tasks under the Act.
+Producers and importers of tobacco products shall report to the Norwegian Directorate of Health on the content and emissions of tobacco products, and on sales volumes. They shall also submit all market and consumer surveys relating to ingredients and emissions, and summaries of market surveys in connection with the launch of new products. The same applies in the event of significant changes.
+Producers and importers of herbal products for smoking shall report to the Directorate on the ingredients of the products. The same applies when the composition of the ingredients in a product is changed.
+The Norwegian Directorate of Health may require that the person who manufactures or imports tobacco products shall present a representative sample of the product or initiate investigations that are necessary to assess the characteristics and effects of the product. The costs of such investigations are borne by the manufacturer or importer concerned. The Norwegian Directorate of Health may decide that the costs shall be covered wholly or partly by public funds.
+The Norwegian Directorate of Health may itself initiate such investigations, and may order the manufacturer or importer to bear the costs of the investigation. The costs are grounds for enforcement by attachment.
+The Ministry may by regulations lay down further provisions on the implementation of the reporting duty in the second and third paragraphs, including a duty to carry out studies and prepare reports, and make exceptions from the reporting duty.
+The Ministry may by regulations order producers and importers to pay fees and charges for the authorities' work on the receipt, storage, handling, analysis and publication of the information referred to in the second, third and sixth paragraphs.
+@@ 70 § 38a
+# Relationship to the duty of confidentiality that follows from statute, order or agreement
+The duty of confidentiality that follows from statute, order or agreement does not preclude the duty to provide information, or the right to carry out examination and inspection, under §§ 35 and 38. This nevertheless does not apply to information, documents, objects, product samples or other items covered by the duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117 to 120, with the exception of § 118 first paragraph first sentence. When there are reasonable grounds for suspicion of contravention of the Tobacco Control Act §§ 22 to 24, and special considerations make it necessary, a provider of access to an electronic communications network or service may be ordered to provide information on a contractually based secret telephone number or other subscription information, as well as an electronic communications address, even if the information is covered by the Criminal Procedure Act § 118 first paragraph second sentence.
+@@ 71 § 39
+# Information for statistical purposes, etc.
+The Ministry may issue regulations on a duty for supervisory authorities, and any enterprise or person involved in the production, import, distribution or retail sale of tobacco products or related products, to provide information for statistical purposes.
+@@ 72 § 40
+# Duty to provide information on importers of tobacco products, etc.
+Norwegian Customs and the Norwegian Tax Administration shall, notwithstanding any statutory duty of confidentiality, at the request of the Norwegian Directorate of Health provide the information that is necessary for the Directorate to be able to keep an overview of who carries on the import of tobacco products, tobacco imitations, tobacco surrogates and refill containers, including information on the quantity and type of products.
+@@ 73 § 40a
+# Disclosure of information
+Information received pursuant to §§ 34 a, 34 c, 34 d and 38 may, notwithstanding any statutory duty of confidentiality, be disclosed to the EFTA Surveillance Authority, the European Commission and relevant authorities in other EEA countries.
+Information received pursuant to chapters 3 and 3A may, notwithstanding any statutory duty of confidentiality, be disclosed to the responsible authorities of the parties to the protocol against illicit trade in tobacco products and to the secretariat of the tobacco convention.
+Information received pursuant to chapters 3 and 3A may, notwithstanding any statutory duty of confidentiality, be exchanged between the Norwegian Directorate of Health, the police, the customs authorities and the tax authorities.
+The Ministry may by regulations lay down further provisions on the disclosure of information mentioned in the first to third paragraphs.

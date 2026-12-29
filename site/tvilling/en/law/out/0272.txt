@@ -1,0 +1,342 @@
+@@ 0 heading
+Group relationships
+@@ 1 heading
+Amendment of a pension scheme
+@@ 2 heading
+Commencement. Amendments to other Acts
+@@ 3 heading
+Establishment of a pension scheme
+@@ 4 heading
+I. Defined contribution pension schemes
+@@ 5 heading
+The retirement pension capital
+@@ 6 heading
+The contribution plan
+@@ 7 heading
+Cessation of membership. Pension capital certificates
+@@ 8 heading
+Use of pension capital for retirement pension
+@@ 9 heading
+The assets of the pension scheme
+@@ 10 heading
+Contribution fund
+@@ 11 § 1-1
+# Scope
+(1) The Act applies to defined contribution pension schemes and to undertakings that have or establish such a pension scheme.
+(2) The Act also applies to Svalbard, cf. the Act of 17 July 1925 no. 11 on Svalbard § 2 second paragraph.
+@@ 12 § 1-2
+# Definitions
+In this Act, the following terms mean:
+a. Children: the member's children, including stepchildren and foster children.
+b. The National Insurance basic amount (G): the basic amount in the National Insurance scheme applicable at any given time.
+c. Undertaking: a limited liability company, public limited liability company, general partnership, sole proprietorship and any other legal person that has an employee in its service.
+d. Company pension: a pension scheme in an employment relationship subject to the Act of 24 March 2000 no. 16 on company pensions or the Regulations of 28 June 1968 no. 3 on private occupational pension schemes.
+e. Freelancer: a person who performs work or assignments outside an employment relationship for pay or other remuneration, without being self-employed.
+f. The Paid-up Policy Register: the register referred to in the Act of 24 March 2000 no. 16 on company pensions § 4-14.
+g. Contribution plan: the part of the scheme rules that lays down the contributions to be made in order to secure a retirement pension for the members.
+h. Institution: an institution, and a branch of an institution, that is covered by § 2-2.
+i. Group: a group as referred to in the Limited Liability Companies Act § 1-3 and the Public Limited Liability Companies Act § 1-3, nevertheless such that the parent company does not have to be a limited liability company or a public limited liability company.
+j. Pay: Taxable employment income, calculated personal income and remuneration to a participant for work performed in a partnership assessed at participant level.
+k. Members: the employer and those employees who fulfil the admission conditions in the rules of the pension scheme. An employee who has become disabled while he was in the service of the undertaking, and for whom contributions are paid under insurance of contribution exemption in the event of disability, is also regarded as a member.
+l. Pension capital: contributions made in accordance with the contribution plan with the addition of returns credited, as well as contributions credited under insurance of contribution exemption in the event of disability. Pension capital in a life insurance company or pension fund also includes, where applicable, a share of the buffer fund.
+m. Pension capital certificate: a contract between the institution and a member who has left a defined contribution pension scheme, which states the member's right to accrued pension capital under the scheme rules.
+n. Pension scheme: a pension scheme established in accordance with the rules in this Act.
+o. The scheme rules: all rules and conditions for the pension scheme and the members' rights that are laid down in an agreement between the undertaking and an institution, together with the associated contribution plan.
+p. Cohabitant: a person with whom the member
+1. has a shared home and children in common, or
+2. lives in a relationship resembling marriage or partnership, when it is proved that the relationship has existed without interruption for the last five years before the death, and there are no circumstances that would have prevented a lawful marriage or partnership from being entered into.
+q. Benefit plan: the part of the scheme rules that lays down benefits to members who wholly or partly lose their earning capacity, or benefits to children and other survivors on the member's death.
+@@ 13 § 1-3
+# Regulations
+The King may lay down more detailed rules to supplement and implement the provisions of this Act.
+@@ 14 § 2-1
+# Pension scheme for retirement pension
+(1) An undertaking may establish a pension scheme in accordance with the rules in this Act in order to secure for the employees of the undertaking a retirement pension in addition to the benefits paid at any given time under the Act on national insurance.
+(2) The right to a retirement pension shall be secured by annual contributions in accordance with the contribution plan laid down in the scheme rules. The members' pension capital shall be managed in the institution where the undertaking has established the pension scheme. The individual member may nevertheless choose to have his or her previously accrued pension capital and accrual in the current employment relationship managed in another institution under the rules in § 3-7.
+(3) Pension capital may only be disposed of and used as laid down in this Act.
+@@ 15 § 2-2
+# Requirements for the institution
+A pension scheme under this Act may be established by agreement with
+a. an institution that has a permit from Norwegian authorities to carry on activities in Norway as a bank, life insurance company, pension fund, defined contribution pension undertaking or management company for securities funds,
+b. a credit institution, life insurance company, pension undertaking or management company for securities funds that is domiciled in another state within the EEA and that is entitled to carry on activities in Norway corresponding to those mentioned in letter a.
+@@ 16 § 2-3
+# Minimum requirements for the pension scheme
+(1) An undertaking may establish a pension scheme under this Act if the undertaking has:
+a. at least two persons in the undertaking who both have working hours and pay that amount to 75 per cent or more of a full-time position,
+b. at least one employee without an ownership interest in the undertaking who has working hours and pay in the undertaking that amount to 75 per cent or more of a full-time position, or
+c. persons in the undertaking who each have working hours and pay that amount to 20 per cent or more of a full-time position, and who together perform work corresponding to at least two full-time equivalents.
+(2) An undertaking that is not covered by the first paragraph may establish a pension scheme for a self-employed person, for a personal participant in partnerships assessed at participant level or for an employed owner of a limited liability company or public limited liability company. The same applies to a freelancer. The annual contribution to a scheme as mentioned in the first and second sentences may not exceed 7 per cent of the person's total calculated personal income from business activity, remuneration to a participant for work performed in partnerships assessed at participant level, or pay up to 12 G. If an undertaking as mentioned in the first sentence establishes a pension scheme, the provisions of chapter 4 on membership for employees and of chapter 5 on contributions for employees apply correspondingly as far as appropriate.
+(3) If at the end of a calendar year the undertaking does not fulfil the conditions in the first paragraph, and the undertaking does not again fulfil the conditions in the course of a calendar year either, the pension scheme shall cease and be wound up under the rules in chapter 13 or be continued under the rules in the second paragraph. A pension scheme under the second paragraph shall cease and be wound up under the rules in chapter 13 if for a period of six months it does not fulfil the conditions in the second paragraph.
+@@ 17 § 2-4
+# Disability benefits. Benefits to survivors
+(1) Undertakings that have a retirement pension scheme under § 2-1 may, under the Occupational Pensions Act, take out separate insurance that may provide a disability pension to members who wholly or partly lose their earning capacity. The undertaking may further, under the Company Pensions Act, take out separate insurance that may provide benefits to children and other survivors of members who die.
+(2) The undertaking shall take out insurance that in the event of disability gives a right to contribution exemption in accordance with the actual degree of disability, corresponding to contribution exemption under the Occupational Pensions Act § 2-1 second paragraph. The insurance shall cover all members who have not reached the age of 67, and it shall provide contribution exemption in accordance with the actual degree of disability until the member has reached the age of 67. The total accrual of the right to a retirement pension on the basis of earned income and contribution exemption shall not at any time exceed accrual corresponding to 100 per cent of a full-time position.
+(3) The first and second paragraphs apply correspondingly to undertakings and freelancers covered by § 2-3 second paragraph. Insurance that provides contribution exemption in the retirement pension scheme under § 2-3 second paragraph may nevertheless not give a right to contributions that exceed the contribution limit in § 2-3 second paragraph.
+@@ 18 § 2-5
+# Requirements for the scheme rules
+(1) The scheme rules shall lay down the rules on membership, the members' rights in the pension scheme, the contribution plan and the management of the pension capital.
+(2) The scheme rules shall lay down whether the pension capital linked to a pension capital certificate shall, in the payment period:
+a. be managed in a savings agreement with an institution as mentioned in § 2-2, or
+b. be converted into pension insurance based on mortality assumptions in a life insurance company or in a pension fund that fulfils the requirements in the Act on company pensions § 2-2 second paragraph.
+(3) If the undertaking has taken out separate insurance for disability benefits and benefits to survivors under § 2-4, the scheme rules shall contain the benefit plan.
+(4) The rules of the pension scheme shall in their entirety be in accordance with the provisions of this Act and associated regulations.
+@@ 19 § 2-6
+# Steering group
+(1) Undertakings that have a pension scheme covering 15 or more members or have a pension scheme with collective investment choice shall set up a steering group for the pension scheme of at least three persons. At least one of the persons shall be elected by and from among the members.
+(2) The steering group shall give its opinion in matters concerning the management and practice of the pension scheme. The scheme rules shall be considered by the steering group before they are adopted or amended.
+@@ 20 § 2-7
+# Information to the employees
+(1) The undertaking shall give the employees a written overview of the rules of the pension scheme. Emphasis shall be placed on giving the employees a good picture of the members' rights, the pension contributions and what retirement pension these may be expected to provide. The same applies to information on insurance that will provide disability benefits or benefits to survivors.
+(2) Before the member is admitted to the pension scheme and throughout the period of membership, the undertaking shall give the member information on the investment choice that has been made for the pension scheme, including on risk, expected return and costs. In addition, before admission to the pension scheme and throughout the period of membership, the members shall be given sufficient information to enable them to make well-founded investment choices. Among other things, information shall be given on the significance of the time remaining until the drawing of a retirement pension. When the member has few years left until the drawing of a pension, the undertaking shall give information on risk-reducing measures. At the request of the member, the institution shall give advice on the composition of the investment portfolio.
+(3) Before transfer of the member's pension capital certificate to the undertaking's pension scheme under the rules in § 3-6, the undertaking shall inform the member in writing:
+a. that the transfer will be carried out unless the member opts out of it within the time limit in § 3-6,
+b. which pension capital certificates will be transferred, the size of the assets and the institution in which they are managed,
+c. of the effects of the transfer for the member, including on costs and possible investment choices for the part of the assets that relates to previously accrued pension capital,
+d. that the member will receive information on his or her costs, investment choices etc. linked to the pension capital certificates from the institutions that manage them,
+e. that the member is entitled to enter into an agreement with an institution of his or her own choice under § 3-7,
+f. of the right to move the assets linked to previously accrued pension capital under § 3-6 fourth paragraph.
+(4) The undertaking shall give the employees written information on amendments of significance to the scheme rules. Requirements for writing under this Act do not prevent the use of electronic communication.
+(5) Information and advice to an employee from the undertaking or the institution may be sent or made available to the employee by means of electronic communication, provided that this is done in a satisfactory manner and that the employee has not opted out of such communication. When electronic communication is used for the first time, the employee shall be given clear information on the possibility of opting out of such communication and on the legal effects of the choice. Electronic messages are deemed to have been received when they have come to the employee's knowledge. The undertaking or the institution must make sure in a proper manner that the employee has gained knowledge of the message.
+(6) The Ministry may lay down more detailed rules in regulations on what information shall be given by the institution or undertaking in connection with the scheme.
+@@ 21 § 2-8
+# Tax matters
+(1) It shall be stated in the rules of the pension scheme, contribution receipts and notifications to the tax authorities that the documents concern a pension scheme under this Act.
+(2) Contribution receipts and notifications to the tax authorities shall contain itemised information on the payments the undertaking has made, including allocations to the contribution fund.
+(3) If the year's contribution has been paid by transfer from the contribution fund, this shall be stated separately. The same applies to the return to the undertaking of assets in the contribution fund.
+(4) The institution and the undertaking are responsible for ensuring that information as mentioned in this section is correct. The same applies to an institution that manages a contribution fund.
+@@ 22 § 2-9
+# Supervision
+(1) The Financial Supervisory Authority supervises pension schemes under this Act.
+(2) If the Financial Supervisory Authority finds that a pension scheme is, or is managed, in contravention of an Act or regulations, the Financial Supervisory Authority may order the institution and the undertaking to rectify the matter within a set time limit. The Act on company pensions § 2-7 fourth and fifth paragraphs apply correspondingly.
+@@ 23 § 2-10
+# Right to have parallel pension schemes
+(1) An undertaking with a pension scheme under this Act may at the same time have a defined benefit or single-premium company pension scheme and a pension scheme under the Occupational Pensions Act (parallel pension schemes).
+(2) The following applies to undertakings that have parallel pension schemes under the first paragraph:
+a. no employee may be a member of more than one of the schemes at the same time,
+b. the rules of the schemes shall be drawn up so that the retirement pension benefits are in reasonable proportion to each other and so that unreasonable differential treatment of groups of employees is avoided,
+c. the right to benefits in the event of disability and to survivors shall be drawn up in the same way in the pension schemes.
+(3) The provisions of the second paragraph apply correspondingly on amendment of the rules of one or more of the pension schemes.
+@@ 24 § 2-12
+# Moving of membership
+(1) The scheme rules shall contain provisions on the cases in which an employee may move his or her membership to one of the other pension schemes.
+(2) An employee shall in all cases have the right to move membership in the event of a material amendment of the contribution or benefit plan or of the scheme rules otherwise in one of the pension schemes, if the amendment is of significance for future rights in the scheme.
+(3) On the moving of membership, the provisions on cessation of membership apply correspondingly.
+@@ 25 § 2-13
+# Right to have combined pension schemes
+An undertaking that has a defined benefit retirement pension scheme under the Company Pensions Act or an occupational pension scheme under the Occupational Pensions Act may supplement this with a pension scheme under this Act in accordance with the provisions issued pursuant to the Company Pensions Act § 2-12 or the Occupational Pensions Act § 2-9.
+@@ 26 § 3-1
+# Management of the pension capital
+The pension capital linked to the pension scheme may be managed
+a. as a collective scheme in accordance with the rules on joint capital management that apply to the institution where the scheme is established, under the rules in § 3-2, or
+b. as a scheme with collective investment choice under the rules in § 3-2 a.
+c. as a scheme with a separate retirement pension account for each employee and with investment choice for the individual account for each member under the rules in § 3-3.
+@@ 27 § 3-2
+# Ordinary management of the pension capital
+(1) If it is agreed that the pension scheme is established as a collective scheme where the institution has responsibility for management, the pension capital shall in its entirety be managed in accordance with the rules on capital management that apply to the institution where the scheme is established.
+(2) The King may lay down a maximum rate of return for how large a part of the return achieved on the pension capital in a year is added to the pension capital under the scheme rules. The King may also lay down that a specified part of the year's return shall be added to the pension capital. Returns that are not added to the pension capital shall be credited to the contribution fund.
+@@ 28 § 3-2a
+# Collective investment portfolio
+(1) If it is laid down in the scheme rules that the pension capital linked to the pension scheme shall be managed as a collective investment portfolio, the undertaking shall enter into an agreement with the institution on how the portfolio shall be composed and what right the undertaking shall have to change the composition. Before the undertaking does this, the steering group shall be given an opportunity to give its opinion.
+(2) Returns and losses from the management of the investment portfolio shall be allocated annually to the pension capital and distributed among the members according to accrued pension capital.
+(3) It may be laid down in the scheme rules that the members' pension capital shall be managed in different investment portfolios or in the same one. The separation shall in that case be made on the basis of the member's age, so that the pension capital for members with few years left until the right to draw a pension is managed in a particularly secure manner.
+@@ 29 § 3-3
+# Investment choice for an individual pension account
+(1) If a separate retirement pension account has been established for each employee in the pension scheme, it may, in accordance with a provision in the scheme rules, also be agreed that each pension account shall be allocated a separate investment portfolio. The account holder shall have the right to change the investment portfolio.
+(2) The return on the investment portfolio shall be credited to the pension account each year. The account holder bears the risk that the value of the investment portfolio is reduced, when not otherwise laid down in the scheme rules or by agreement with the institution.
+(3) Pension capital linked to an individual pension account may only be moved to another institution under the rules in §§ 3-7 or 8-5.
+@@ 30 § 3-4
+# Requirements for an investment portfolio
+(1) An investment portfolio may consist of
+a. units in securities funds,
+b. units in a separate investment portfolio, and
+c. cash and equivalent liquid assets.
+(2) A separate investment portfolio is composed by the institution in accordance with the guidelines for capital management in life insurance companies and pension undertakings.
+(3) On a change in the composition of an investment portfolio, the market value of the assets shall be used as the basis for the settlement.
+(4) Assets in the individual investment portfolio shall be registered so that it is clear at all times which assets are included in the portfolio.
+(5) If the institution attaches a guaranteed return to an investment portfolio, the institution shall demand separate remuneration to cover the guarantee risk.
+@@ 31 § 3-5
+# Accrued pension capital
+(1) A member of a scheme with ordinary management of the pension capital has at all times a pension capital corresponding to the sum of the contributions paid for the member and a proportionate share of the return credited to the pension scheme during the period of membership. If the scheme is established in a life insurance company or pension fund, a share of the buffer fund is also included where applicable.
+(2) A member of a pension scheme that manages the pension capital with investment choice has at all times accrued a pension capital equal to the sum of the contributions paid for the member with additions and deductions for the member's returns and losses. If the scheme is established in a life insurance company or pension fund, a share of the buffer fund is also included where applicable.
+(3) Amendments to the contribution plan do not affect the size of accrued pension capital at the time of the amendment.
+@@ 32 § 3-6
+# Individual pension account with the employer
+(1) The member's pension capital certificate from another defined contribution pension scheme or from an individual pension savings agreement under the Act on Individual Pension Schemes shall be transferred to the member's pension account in the employer's pension scheme if this is managed pursuant to §§ 3-2a or 3-3. The member may opt out of such transfer. The member may also choose management by another institution under § 3-7. If the member has not opted out within three months after information has been received under § 2-7, the transfer is carried out in accordance with the time limit laid down by the Ministry in regulations. The member may bring forward the time limit of three months by giving active consent to transfer to the employer's pension scheme. The Ministry may in regulations issue more detailed rules that the member's opt-out from the transfer of pension assets or choice of management by another institution shall also apply to future employment relationships.
+(2) Costs of managing previously accrued pension capital are covered by the member. The undertaking covers the costs of managing the pension capital the member has accrued in the employment relationship. A different distribution of the management costs for previously accrued pension capital may be agreed. The undertaking covers the costs of administering the scheme.
+(3) The institution that manages the employer's pension scheme shall obtain information on which pension capital certificates the member has, the size of the assets and which institution manages them. The institution shall also ask the institution that manages the pension capital certificate to make information on costs, investment choices etc. linked to the pension capital certificate available to the employee. The institution that manages the pension capital certificate is obliged to hand over information under the first and second sentences.
+(4) The member may move the part of the assets that relates to previously accrued pension capital to another institution.
+(5) If the member has several employers with a scheme as mentioned in the first paragraph, the pension capital certificates shall be transferred to the scheme where the member's accrued pension capital is largest.
+(6) The Ministry may issue more detailed rules in regulations on the transfer of pension assets under this provision.
+@@ 33 § 3-7
+# Individual pension account with an institution of the member's own choice
+(1) A member of a pension scheme that is managed pursuant to §§ 3-2a or 3-3 may enter into an agreement with an institution of his or her own choice that this institution shall manage the member's previously accrued pension capital and accrual in the current employment relationship.
+(2) Before an agreement is entered into, the institution shall identify the member's needs and wishes regarding risk and inform the member of the risk he or she is assuming. The institution shall give information on all costs linked to the agreement and on any tying of the pension capital during the agreement period. Before an agreement is entered into and throughout the agreement period, the institution shall give advice on the composition of the investment portfolio adapted to, among other things, the time remaining until the drawing of a retirement pension. When the member has few years left until the drawing of a retirement pension, the institution shall give advice on risk-reducing measures. A written summary of the information and advice that the institution has given under this paragraph shall be sent to the member. § 3-4 applies correspondingly to the institution with which the member enters into an agreement.
+(3) Costs of managing the assets and administering the agreement are covered by the member. The Ministry may issue more detailed rules in regulations on standardised compensation from undertaking to member for the costs of managing the pension capital the member has accrued in the employment relationship.
+(4) The institution of the member's own choice is obliged, on request from the institution that manages the employer's pension scheme, to give information on the size of the pension capital the member has accrued in the employment relationship.
+(5) The Ministry may issue more detailed rules in regulations on the transfer of pension assets under this provision, including on the time limit for transfer of the member's previously accrued pension capital to the institution.
+@@ 34 § 4-1
+# General rules on membership
+(1) Employees of the undertaking may be admitted to the pension scheme.
+(2) The pension scheme may also include the employer and another person who must be regarded as proprietor of the undertaking. The provisions of § 4-2 apply correspondingly. The Financial Supervisory Authority may issue more detailed rules on which persons shall be covered by this paragraph.
+(3) Persons who are not compulsory members of the National Insurance scheme with membership that includes the accrual of pension rights may be members of the pension scheme under rules in regulations laid down by the King.
+@@ 35 § 4-2
+# Who shall be a member
+(1) The pension scheme shall include all employees of the undertaking who have reached the age of 13, unless otherwise laid down in this Act or in regulations laid down by the King. It may be laid down in the scheme rules that employees who have reached the age of 75 shall not be admitted as members.
+(2) An employee who is engaged by the undertaking and who fulfils the other conditions for membership of the pension scheme is admitted as a member when the employee has received total pay from the undertaking of an amount corresponding to reportable pay in the a-melding (employer's report), unless otherwise provided by regulations laid down by the Ministry. In the rules of the pension scheme, a lower or no minimum pay requirement may be laid down for admission to the pension scheme. If the pension scheme has no minimum pay requirement, the employee shall be admitted as a member from the first working day in the undertaking.
+@@ 36 § 4-3
+# Employees on leave
+(1) An employee who is on leave for a set period and who is expected to resume work in the undertaking after the end of the leave shall be a member of the pension scheme during the period of leave.
+(2) The provisions of the first paragraph may be departed from for leave under an agreement by laying down in the scheme rules:
+a. special rules on the accrual of pension while the leave lasts, or
+b. that the membership shall cease from the time the leave begins.
+The same applies to leave under an Act if the employee is a member of another pension scheme during the period of leave.
+(3) The scheme rules may lay down that employees who are laid off as a result of cutbacks in operations etc. shall be members of the pension scheme.
+@@ 37 § 4-4
+# Drawing of pension in combination with continued work
+Employees who combine drawing a pension from the pension scheme with a full-time or part-time position in the undertaking retain their membership of the pension scheme and are entitled to continued payment of contributions and of premiums for insurance of contribution exemption in the event of disability. The premium for contribution exemption is nevertheless only paid until the age of 67 is reached.
+@@ 38 § 5-1
+# General rules
+(1) The contribution plan is laid down by the undertaking in accordance with rules issued in or pursuant to this Act. The contribution plan shall apply to all employees covered by the pension scheme.
+(2) The undertaking shall each year pay contributions for the members of the pension scheme in accordance with what is laid down in the contribution plan. If the contribution plan contains provisions on this, the contributions in a particular year may be set 25 per cent higher or lower than what is otherwise laid down in the contribution plan.
+(3) It may be laid down in the contribution plan that the members shall pay contributions to the pension scheme under § 5-6.
+(4) The contribution plan may be amended under the rules on amendment of the scheme rules.
+@@ 39 § 5-2
+# The principle of proportionality
+(1) The contribution plan shall be laid down so that the pension contributions do not constitute a larger part of pay for the higher paid than for the lower paid. It may nevertheless be laid down that contributions as a share of pay for each member may be calculated on the basis of a percentage rate for pay up to 12 G and an additional contribution as a percentage of pay for pay between 7.1 and 12 G.
+(2) If it is laid down in the rules of the scheme that the pension capital shall at the start of the payment period be converted into pension insurance under § 2-5 second paragraph letter b, account shall be taken, in applying the provisions of the first paragraph, of the fact that mortality differs for women and men.
+(3) Contributions for a member in a part-time position shall constitute a proportionate part of the contribution if the member had had a full-time position.
+@@ 40 § 5-3
+# Size of the contributions
+(1) Contributions for the members may be laid down as
+a. a specified amount per member irrespective of pay,
+b. a specified percentage of the member's pay,
+c. a specified percentage of a pay basis calculated under rules laid down in the scheme rules,
+d. an amount for each member calculated on the basis of different percentage rates for the member's pay basis for, respectively, pay up to 7.1 G and the parts of the pay that lie between 7.1 and 12 G.
+(2) If it is laid down in the rules of the scheme that the pension capital shall at the start of the payment period be converted into pension insurance under § 2-5 second paragraph letter b, a higher amount or a higher percentage rate shall, in applying the rules in the first paragraph, be laid down for women than for men, so that the annual pension the contributions are expected to provide is independent of the member's sex. The King may issue more detailed rules on the calculation of such higher amounts or percentage rates.
+@@ 41 § 5-4
+# Contribution limits
+(1) The King may lay down more detailed rules that the contributions in a year shall not exceed a set amount for each member or a set percentage of the member's pay. Different percentage rates may be laid down for the member's pay up to 12 G and for additional contributions for pay between 7.1 and 12 G.
+(2) In calculating contributions under the contribution plan, higher amounts or percentage rates may not be used than those laid down at any given time by the King under this section.
+@@ 42 § 5-5
+# Calculation of pay
+(1) In applying the rules in §§ 5-2 to 5-4, a member's pay shall be taken to be the pay the member receives from the undertaking in the course of the contribution year. Pay above 12 G shall be disregarded.
+(2) It may be laid down in the contribution plan that
+a. for all members' pay, remuneration for overtime, taxable benefits in kind and expense allowances or other variable or temporary supplements shall be disregarded,
+b. the last year's pay shall be used as the basis,
+c. a standardised pay basis shall be used for one or more groups of members, unless this gives a materially different result than if each individual member's pay is used as the basis,
+d. a share of the pay of up to 10 per cent shall be disregarded, unless the contribution plan contains a provision as mentioned in letter a.
+@@ 43 § 5-6
+# Contributions from the members
+The annual contribution the members of the pension scheme shall pay under the contribution plan may not, for each member, be set higher than 4 per cent of the member's pay calculated under § 5-5. The contribution from a member shall not exceed the contribution the undertaking pays for that member under the contribution plan. It shall be laid down in the contribution plan how contributions from the members shall be paid.
+@@ 44 § 6-1
+# Cessation of membership
+(1) An employee who leaves the undertaking ceases to be a member of the pension scheme. This does not apply to an employee who has left the undertaking as a result of disability while he was in the service of the undertaking, and who has accrual under insurance for contribution exemption.
+(2) On cessation of membership, the member retains his or her right to the pension capital accrued at the time of leaving.
+(3) Accrued pension capital may not be paid to the member other than as benefits under § 7-4.
+@@ 45 § 6-2
+# Certificate of accrued pension capital etc.
+(1) When the membership of an employee ceases, the institution shall ensure that a certificate of accrued pension capital under § 3-5 is issued (pension capital certificate). The pension capital certificate constitutes a separate legal relationship between the institution and the person to whom the document is issued. The provisions of this Act apply to pension capital certificates as far as appropriate. The pension capital certificate may be issued electronically if the employee expressly accepts this.
+(2) An institution that issues a pension capital certificate shall transfer accrued pension capital to a separate retirement pension account that is managed in accordance with what is laid down in the scheme rules, unless otherwise agreed between the account holder and the institution in accordance with § 3-3 first and second paragraphs.
+(3) The institution covers the costs of issuing a pension capital certificate. The holder of a pension capital certificate covers administrative costs and management costs. If the pension capital certificate is to be managed under the rules in § 3-2, an administration reserve shall be attached to the pension capital certificate to cover costs up to the age of 67.
+(4) Foreign nationals who have been resident in Norway for less than three years on cessation of the membership, and who thereafter settle abroad, may use accrued pension capital to secure a right to a pension in a foreign pension institution that is not covered by § 1-1 second paragraph.
+(5) Pension capital certificates issued under the rules in this Act shall be registered in the Paid-up Policy Register.
+@@ 46 § 6-3
+# Moving of pension capital
+(1) Pension capital under a pension capital certificate may be transferred to an individual pension account with a new employer under § 3-6 or with an institution of the holder's own choice under § 3-7. The institution shall give the holder information on the rules for such transfer.
+(2) On transfer of the pension capital to another defined contribution pension scheme, accrued pension capital under § 3-5 shall be increased by the amount transferred.
+@@ 47 § 6-4
+# Merging of pension capital certificates
+(1) The employee may demand that pension capital linked to several accounts in the same institution be merged and that a new pension capital certificate be issued by the institution. This also applies after moving under § 6-3. The institution shall give the holder information on the right to merge pension capital certificates and the procedure for this.
+(2) The King may issue more detailed rules on the merging of pension capital certificates.
+@@ 48 § 6-5
+# Continued pension saving
+(1) An employee who, after the membership has ceased, is not a member of another defined contribution or company pension scheme has the right to continue to pay annual contributions to a retirement pension account established under §§ 6-2 to 6-4.
+(2) The institution shall, in a written notification or in another proper manner, give an employee who ceases to be a member information on the right to continue to pay annual contributions under the first paragraph. The employee must make use of this right within six months after the membership has ceased.
+(3) Annual contributions may not exceed the amount, adjusted for the development in the National Insurance basic amount, that was paid to the retirement pension account in the last year the employee was a member of the pension scheme.
+@@ 49 § 7-1
+# Age on drawing a retirement pension
+(1) A retirement pension may be drawn at the earliest on reaching the age of 62. The King may lay down rules on the drawing of a retirement pension before reaching the age of 62 for positions that:
+a. involve unusual physical or mental strain for the employees, or
+b. require the employees to have particular physical or mental qualities for the work to be performed satisfactorily in a proper manner.
+(2) It may not be made a condition in the scheme rules that a retirement pension may or must only be drawn at the same time as a retirement pension is drawn from the National Insurance scheme. Nor may it be made a condition that the employee does not have a full-time or part-time position in the undertaking or with another employer.
+@@ 50 § 7-2
+# Drawing of a retirement pension
+(1) A member or holder of a pension capital certificate issued under § 6-2 shall give the pension institution notification stating from what time a retirement pension shall be paid. It is permitted to draw less than a full retirement pension. A retirement pension will in any case be paid on reaching the age of 75, unless the member or the holder of the pension capital certificate gives separate notification that a pension shall not be paid.
+(2) Employees who combine drawing a retirement pension from the pension scheme with a full-time or part-time position in the undertaking receive a pension capital certificate only for the part of the pension capital that is to be drawn.
+(3) The degree of drawing of the pension capital may nevertheless not be less than what is necessary for the annual retirement pension to amount to about 20 per cent of the National Insurance basic amount. The degree of drawing may be changed on reaching the age of 67 and thereafter at times laid down in the scheme rules. The holder of a pension capital certificate may in any case, at any time after drawing has begun, change the degree of drawing to full drawing of the pension.
+(4) Contributions paid for the member after the drawing of a pension are added to the pension capital. The same applies to returns credited to the member's pension capital. After a change in the degree of drawing under the second paragraph, the annual pension benefit shall be recalculated.
+(5) For a member who receives a disability pension and is to draw a retirement pension, the Company Pensions Act § 5-7 b fourth paragraph applies correspondingly.
+@@ 51 § 7-3
+# Management of pension capital certificates with a right to an immediately commencing retirement pension
+(1) The holder of a pension capital certificate with a right to an immediately commencing retirement pension may demand that the pension capital certificate be merged with another pension capital certificate that gives a right to an immediately commencing retirement pension, provided that the pension capital certificates are managed by the same institution. On merging, the institution shall issue a pension capital certificate for the total pension capital. The holder may also choose to use pension capital linked to a pension capital certificate with a right to an immediately commencing retirement pension as a single premium for a supplement to the retirement pension benefit under an individual pension insurance agreement under the Act on Individual Pension Schemes or a paid-up policy derived from a defined benefit occupational pension scheme under the Company Pensions Act, if the institution concerned consents.
+(2) A member or holder of a pension capital certificate shall, irrespective of what is decided in the scheme rules under § 2-5 second paragraph, in the notification of drawing of a retirement pension choose whether the pension capital linked to the pension capital certificate shall, in the payment period:
+a. be managed through a pension savings agreement in an institution as mentioned in § 2-2, or
+b. be converted into a pension insurance agreement based on mortality assumptions in a life insurance company or in a pension fund that fulfils the requirements in the Act on company pensions § 2-2 second paragraph.
+@@ 52 § 7-4
+# Payment of a retirement pension
+(1) A retirement pension shall be paid for a set number of years from the drawing of the pension and at least until the age of 77 is reached, but not in any case for less than 10 years. A member or holder of a pension capital certificate may demand that the retirement pension be paid for a longer period. Both the institution and a member or holder of a pension capital certificate may nevertheless demand that the payment period be reduced to the number of whole years necessary for the total annual retirement pension to amount to about 20 per cent of the National Insurance basic amount.
+(2) A pension insurance agreement may nevertheless give a right to lifelong retirement pension benefits.
+(3) If the retirement pension is guaranteed by the institution, the pension benefit may not be reduced until after 10 years. If the institution does not guarantee the retirement pension, the pension in any one year shall not constitute a larger share of the pension capital than that year constitutes of the remaining payment period. In calculating the remaining payment period, the starting point shall be that the pension is to run until at least the age of 77 is reached and in all cases for at least 10 years.
+@@ 53 § 7-5
+# Actuarial recalculation of pension insurance
+(1) If the time of payment, the size of the pension benefit, the payment period or the time of cessation is changed, a retirement pension under a pension insurance agreement shall be recalculated on an actuarial basis according to the basis of calculation at the time of the change. Such changes may not be made after the age of 75 is reached.
+(2) A pension insurance agreement under § 7-3 second paragraph letter b may not later be converted into a pension savings agreement. It may not be demanded that a pension insurance agreement with a right to lifelong retirement pension benefits be converted into a pension insurance agreement with another specified time of cessation.
+@@ 54 § 7-6
+# Duty to provide information on pension benefits etc.
+(1) In the course of the year in which an employee reaches the age of 61, the pension institution shall give the person concerned information on the calculated annual pension benefit on drawing a pension from each of the years from reaching the age of 62 to 67, respectively with and without continued accrual of retirement pension until the age of 67 is reached. Information shall also be given on the right to pension accrual when working after reaching the age of 67.
+(2) Information shall at the same time be given on the right to choose whether the pension capital linked to a pension capital certificate shall, in the payment period, be managed as a savings agreement or converted into insurance, and the significance of this.
+(3) The first and second paragraphs apply correspondingly when the pension institution receives notification of the drawing of a pension under § 7-2 before the age of 67 is reached.
+(4) Information under this provision shall be given in writing, and in a clear and easily understandable manner.
+(5) The King may issue more detailed rules on the duty to provide information for pension institutions.
+@@ 55 § 7-7
+# Remaining pension capital on death
+(1) When a member or holder of a pension capital certificate dies, the pension capital, with the exception of pension capital that has been converted into a pension insurance agreement, shall be used for a children's pension for the children the member at his or her death supported or was obliged to support and a pension for a spouse, cohabitant or registered partner in accordance with the rules in the second to fifth paragraphs.
+(2) A children's pension is paid under the rules in § 7-4. The pension shall cease when the child reaches the age of 21.
+(3) If the pension capital is larger than what is needed to secure for each child an annual pension under the second paragraph of 1 G, the remaining capital is used to give a spouse, cohabitant or registered partner a pension for at least 10 years. The provision in § 7-4 third paragraph second sentence and the provisions in the Act on company pensions §§ 7-3 and 7-8 second and third paragraphs apply correspondingly to a survivor's pension under this provision.
+(4) If the pension capital exceeds what is needed to give the children a pension under this section, and no one has a right to a pension under the third paragraph, the remaining pension capital is paid as a lump sum to the estate of the deceased.
+(5) If a surviving spouse, registered partner or cohabitant who is given a pension under the rules in the third paragraph also has a right to a pension under insurance taken out under § 2-4 first paragraph, the rules on earnings testing in the Act on company pensions §§ 7-5 and 7-6 apply. In that case, a pension under the rules in the third paragraph is regarded as earned income.
+@@ 56 § 8-1
+# Assets linked to the pension scheme
+(1) The assets of the pension scheme comprise the pension capital at any given time and the contribution fund. If the pension scheme is established in a life insurance company or pension fund, the buffer fund allocated to the pension scheme is also included.
+(2) If the pension scheme is established with investment choice for the pension capital, the first paragraph applies correspondingly in relation to the assets linked to all the members included in the pension scheme.
+(3) Pension capital linked to pension capital certificates issued under §§ 6-2 and 7-2 is not included in the assets of the pension scheme.
+@@ 57 § 8-2
+# Control over the assets of the pension scheme
+(1) The assets of the pension scheme shall be disposed of in accordance with rules issued in or pursuant to this Act.
+(2) The assets may not be used to pay benefits to employees who are not members of the pension scheme.
+@@ 58 § 8-3
+# Relationship to the undertaking etc.
+(1) The assets of the pension scheme shall be kept separate from the assets of the undertaking.
+(2) The assets are not liable for the obligations of the undertaking. The assets may not, by charging or in any other way, be used to cover the creditors of the undertaking or the members.
+(3) Assets in the contribution fund may nevertheless be returned to the undertaking under the rules in § 9-4.
+@@ 59 § 8-4
+# Capital management
+(1) The assets of the pension scheme shall be managed in accordance with the rules on capital management applicable at any given time, in so far as not otherwise provided by rules on the management of a separate investment portfolio laid down in or in accordance with §§ 3-2 to 3-4.
+(2) The interest rate on loans to the undertaking or members shall be set equal to the normal market rate for corresponding loans. The loan terms shall allow the interest rate to be changed in accordance with developments in the interest rate market.
+(3) The return and surplus on assets in the contribution fund shall be credited annually to the contribution fund. It may be laid down that assets in the contribution fund shall be managed as a separate investment portfolio in accordance with § 3-4. The undertaking shall have the right to change the investment portfolio that is allocated to the contribution fund.
+@@ 60 § 8-5
+# Moving of the pension scheme etc.
+The assets of the pension scheme may be moved to another institution as mentioned in § 2-2 under the rules otherwise in force. Before the undertaking does this, the steering group shall be given an opportunity to give its opinion.
+@@ 61 § 9-1
+# Contribution fund for the pension scheme
+(1) The undertaking shall have a contribution fund for the pension scheme. This applies even if the pension scheme has a separate retirement pension account for each employee.
+(2) Assets in the contribution fund established by the same undertaking shall be regarded as one fund linked to all pension schemes the undertaking has established or joined.
+@@ 62 § 9-2
+# Assets in the contribution fund
+The following shall be credited to the contribution fund:
+a. all allocations to the contribution fund that are covered by the Taxation Act § 6-46
+b. returns on the assets in the contribution fund under § 8-4 third paragraph
+c. returns on the pension capital in accordance with § 3-2 second paragraph
+d. excess contributions paid in advance for members who leave the undertaking in the course of the year.
+@@ 63 § 9-3
+# Use of assets in the contribution fund
+(1) The contribution fund may be used to cover:
+a. the year's contributions under the contribution plan for the pension scheme
+b. premiums for insurance of contribution exemption in the event of disability and disability pension under the rules in the Company Pensions Act § 6-1.
+c. costs under § 14-1 fourth paragraph.
+(2) The undertaking may not use assets in the contribution fund for purposes as mentioned in the first paragraph letters b and c, unless the contribution fund will still be sufficient to ensure that obligations as mentioned in the first paragraph letter a are covered for the current and the next year.
+(3) If a pension fund has lost its regulatory capital, assets in the contribution fund may also be used to cover missing pension capital.
+@@ 64 § 9-4
+# Transfer to the undertaking
+(1) If at the end of the year the contribution fund is larger than six times the average of the year's contributions under the contribution plan and the corresponding contributions for the two preceding years, the undertaking shall ensure that the excess amount is transferred to the undertaking.
+(2) The undertaking may decide that assets in the contribution fund that exceed half of the limit under the first paragraph shall be transferred to the undertaking. Before this is done, the steering group shall be given an opportunity to give its opinion.

@@ -1,0 +1,176 @@
+@@ 0 heading
+Purpose, scope and main rules
+@@ 1 heading
+The Data Governance Regulation
+@@ 2 heading
+How data shall be made available
+@@ 3 heading
+The right to charge for making data available for re-use and prohibition of exclusive arrangements
+@@ 4 heading
+Case processing and appeal in decisions on whether data shall be made available for re-use, etc.
+@@ 5 § 1
+# Purpose
+The Act shall promote the re-use of data from the public sector, contribute to research, innovation and the development of products and services, and promote openness in the public sector through simplified access to information.
+@@ 6 § 2
+# Scope of the Act
+The Act applies to
+a. the state, the county authorities and the municipalities
+b. other legal entities in cases where they make individual decisions or issue regulations
+c. independent legal entities that are covered by the Freedom of Information Act
+d. other legal entities that are covered by the EEA Agreement Annex XI no. 5k (Directive (EU) 2019/1024) (the Open Data Directive).
+The first sentence letters c and d do not apply to legal entities that carry on business in direct competition with, or on the same terms as, private parties. The King may issue regulations providing that the Act shall not apply to educational institutions, cultural institutions and particular enterprises that are covered by the first paragraph letters a and c, or to certain data held by such enterprises.
+The Act applies to data that can be made available to the public, from enterprises mentioned in the first paragraph, and to research data under § 12. The first sentence does not apply to activity as mentioned in § 10.
+For enterprises that are covered by the EEA Agreement Annex XI no. 5ka (Regulation (EU) 2022/868 on European data governance), the provisions in chapter 2 apply specifically to protected data as stated in Article 3 of the Regulation.
+The Act does not apply to data that may be harmful to critical infrastructure, a danger to national security, or that may be exempted from public access out of defence considerations.
+The Act applies in Svalbard and Jan Mayen. The King may issue regulations on the application of the Act in Svalbard and Jan Mayen that supplement or depart from the rules in the Act.
+@@ 7 § 3
+# Definitions
+In this Act, the following terms mean:
+a. data: any representation of acts, facts or information and any compilation of such acts, facts or information, including in the form of sound or image recordings or audiovisual recordings
+b. re-use: use of data from enterprises covered by this Act and of research data for any purpose, except such enterprises' use of data received from another enterprise solely as part of the performance of tasks of public authority or public administration.
+@@ 8 § 4
+# Right to request that data be made available for re-use
+Anyone may request that data covered by this Act be made available for re-use. The first sentence does not apply to research data under § 12.
+@@ 9 § 5
+# Use of data covered by this Act
+Data under this Act may be used for any purpose unless other legislation or the right of a third party prevents it.
+Public bodies that are covered by § 2 first paragraph letter a shall not use their right as database producer under Directive 96/9/EC Article 7 no. 1 to prevent or restrict re-use beyond what follows from this Act.
+@@ 10 § 6
+# Implementation of the Data Governance Regulation
+Regulation (EU) 2022/868 on European data governance (the Data Governance Regulation), as incorporated in the EEA Agreement Annex XI no. 5ka, applies as law. The Regulation applies with the adaptations that follow from Annex XI, Protocol 1 to the Agreement and the Agreement otherwise.
+The King may issue regulations on amendments to the Regulation in accordance with legal acts that are adopted by the European Commission and incorporated in the EEA Agreement.
+@@ 11 § 7
+# Supervisory authorities under the Act
+The King may issue regulations on who is the supervisory authority for data intermediation services under Article 13 of the Data Governance Regulation and for the registration of data altruism organisations under Article 23 of the Data Governance Regulation, and on who is the appeals body for appeals against the authority's decisions.
+@@ 12 § 8
+# Regulations on appeals against decisions on re-use and on sanctions and payment under the Regulation
+The King may issue regulations on the right to appeal against, and the appeals body for, decisions on re-use under Article 9 of the Data Governance Regulation and on sanctions and payment under Articles 6, 14, 28 and 34 of the Data Governance Regulation.
+@@ 13 § 9
+# Requirements for formats and language versions when data are made available
+When enterprises covered by the Act make data available, this shall be done in all existing formats and language versions and together with associated metadata. The data shall be made available electronically if possible. The King may issue regulations on when and how data shall be made available electronically and when the right to an electronic copy does not apply. The duty under the first sentence does not cover formats that are used only for storage or other internal use, or that are otherwise unsuitable for being made available.
+If it is possible and appropriate, making data available under the first paragraph shall be done in a digital format that is open, machine-readable, findable, accessible and re-usable and in accordance with established open standards. Data and metadata about data that have been made available to the public shall be registered in a national data catalogue.
+When making data available under the first paragraph, the enterprises are not obliged to maintain data or make changes or adaptations to the data if this requires a disproportionate amount of work.
+@@ 14 § 10
+# Requirements for the publication of metadata
+Enterprises covered by this Act shall, if it is possible and appropriate and does not entail a disproportionate amount of work, maintain and publish in a national data catalogue metadata on digital data that the enterprise manages. The requirement in the first sentence applies regardless of whether the data can be made available to the public or are protected data as defined in Article 3 of the Data Governance Regulation. The King may issue regulations on metadata and the national data catalogue, including requirements as to which metadata shall be published, and from which enterprises.
+The first paragraph does not apply to research data under § 12.
+@@ 15 § 11
+# Making dynamic data available
+When digital data that are updated frequently or in real time in order to be current (dynamic data) are to be made available for re-use, this shall be done immediately after the data have been collected or produced. The data shall be made available through a suitable digital interface that gives continuous access and, where relevant, by bulk download. If the requirement in the first sentence entails a disproportionate amount of work, dynamic data shall be made available within a reasonable time frame or with any temporary technical restrictions that do not unduly impede the exploitation of their economic and social potential.
+@@ 16 § 12
+# Research data
+Publicly funded digital data that have been collected or produced as part of scientific research, other than scientific publications, and that have been made public through an institutional or subject-based data repository by researchers, research-performing institutions or research-funding institutions, shall be capable of being re-used. The use shall be free of charge.
+@@ 17 § 13
+# Standard licences
+Conditions for the re-use of data that have been made available to the public may be set only when the conditions are laid down in an open standard licence and are objective, non-discriminatory, proportionate and in the public interest.
+Standard licences shall be available in digital format and be capable of being processed electronically. The King may issue regulations providing that particular types of data shall be licensed under an open standard licence and on the use of standard licences, technical requirements and standards for making data available.
+@@ 18 § 14
+# Duty to make high-value datasets available
+Bodies that are covered by the Open Data Directive shall make high-value datasets available to the public as further laid down in implementing acts adopted under Article 14 of the Open Data Directive. The King may issue regulations on high-value datasets and on which datasets are of high value.
+@@ 19 § 15
+# Regulations on making particular data available
+The King may issue regulations providing that specifically stated data from enterprises that are covered by this Act shall be made available for re-use, including technical requirements as to how the data shall be made available.
+@@ 20 § 16
+# Main rule on re-use free of charge and the right to charge
+Payment for making data available for re-use may be charged only if there is legal authority for it in an Act or regulations. Such payment may cover only costs incurred in the reproduction, provision and dissemination of data, the anonymisation of personal data and measures to protect commercially confidential information.
+The first paragraph does not apply to enterprises that have a revenue requirement, libraries, museums or archives. Such enterprises may set charges that cover costs of the collection, production, storage and dissemination of the data, together with a reasonable return on the investments. Libraries, museums and archives may in addition charge for the costs of preservation and rights clearance. The total income from making data available for, and permitting, re-use in the relevant accounting period shall not exceed the said costs in the second and third sentences with the addition of costs of the anonymisation of personal data and measures to protect commercially confidential information. The charges shall be calculated in accordance with the accounting principles that apply to the enterprises concerned.
+Making high-value datasets available for re-use shall be free of charge.
+The King may issue regulations on payment for re-use, exceptions from the first and third paragraphs, publication of a list of public bodies that have a revenue requirement under the second paragraph, requirements for the publication of charges and the right to appeal if the charges are not published.
+@@ 21 § 17
+# Prohibition of discrimination and exclusive arrangements
+Enterprises covered by this Act shall not grant any exclusive right to data or in other ways discriminate in respect of requests for and access to data.
+The prohibition in the first paragraph does not prevent exclusive agreements or other arrangements that involve discrimination from being entered into if this is necessary in order to provide a service in the public interest. Agreements on exclusive rights under the first sentence shall be reviewed at least every three years and be published on the internet no later than two months before they enter into force.
+The King may issue regulations on the right to agree on exclusive rights or other arrangements as mentioned in the second paragraph, including on time limits under the Open Data Directive.
+@@ 22 § 18
+# Requests to make data available for re-use
+Requests to make data available for re-use may be made in writing or orally.
+An enterprise that receives a request to make data available for re-use shall assess the request specifically and on an independent basis. The request shall be decided without undue delay.
+@@ 23 § 19
+# Refusal and grounds
+A refusal of a request to make data available for re-use shall be in writing and always refer to the section that provides the basis for the refusal, and to the paragraph, sentence, letter or number in the section that has been used. The same applies if the refusal is based on regulations. The refusal shall also give information on the right to appeal and on the time limit for appeal.
+@@ 24 § 20
+# Appeal
+Decisions concerning requests to make data available for re-use under this Act may be appealed to the administrative body that is immediately superior to the administrative body that made the decision. Decisions to make data available for re-use may not be appealed. The county governor is the appeals body for decisions by municipal or county authority bodies. The Freedom of Information Act § 32 first paragraph sixth sentence, second, third and fourth paragraphs apply correspondingly.
+The King may issue regulations on which bodies shall be the appeals body for decisions made by state bodies, or decisions by legal entities that are covered by § 2 first paragraph letters b to d.
+@@ 25 § 21
+# Commencement
+The Act applies from the time determined by the King. The King may bring the various provisions into force at different times.
+@@ 26 § 22
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts:
+1. The following amendments are made to the Act of 9 May 2003 no. 31 on the right to environmental information and participation in public decision-making processes relating to the environment:
+§ 6 shall read:
+§ 6. Payment
+Payment may not be charged for environmental information that someone has a right to be given under this Act, unless otherwise provided in regulations laid down under this Act, the Freedom of Information Act or the Data Governance Act.
+§ 13 second paragraph fifth sentence shall read:
+The King may issue regulations providing that the provisions in the first paragraph second sentence and the second paragraph third and fourth sentences of this section shall not apply to certain enterprises or types of enterprises that are not covered by the EEA Agreement Annex XI no. 5k (Directive (EU) 2019/1024) on open data and the re-use of public sector information.
+2. The following amendments are made to the Act of 19 May 2006 no. 16 on the right of access to documents held by public authorities and public undertakings:
+§ 2 seventh paragraph is repealed.
+§ 6 third paragraph is repealed.
+§ 7 shall read:
+§ 7. Use of information to which access is given under this Act
+Information to which access has been given under this Act may be used for any purpose whatsoever unless other legislation or the right of a third party prevents it.
+§ 8 shall read:
+§ 8. Main rule on access free of charge
+The body may charge for access under this Act only if it has legal authority in regulations under the second paragraph or under the Data Governance Act.
+The King may issue regulations on payment for transcripts, printouts or copies. The charges shall be such that the total income does not exceed the actual costs of copying and sending out documents.
+§ 30 shall read:
+§ 30. How the body shall give access
+The body determines, having regard to proper case processing, how a document shall be made known. A paper copy or electronic copy of the document may be requested. In the case of enterprises that are covered by the Data Governance Act, and of other enterprises where this has been laid down by the King in regulations, the right to a copy applies to all existing formats and language versions. The right to a copy does not apply to formats or versions of a document that is available to the public.
+The King may issue regulations on how an electronic copy shall be given and on exceptions from the right to an electronic copy, among other things that the right shall not apply to documents to which a third party has intellectual property rights, or to documents where this is required for technical archiving reasons, including documents under Directive (EU) 2019/1024.
+@@ 27 § kapI
+# I
+The following amendments are made to the Act of 29 June 1990 no. 50 on the generation, conversion, transmission, trading, distribution and use of energy, etc.:
+The heading of § 7-2 shall read:
+(Duty to carry out a cost-benefit analysis of the possibilities of utilising surplus heat)
+§ 7-2 first and second paragraphs shall read:
+A project developer shall carry out a cost-benefit analysis of the possibilities of utilising surplus heat when planning, and in the event of substantial upgrading of, the following installations:
+a. thermal power plants
+b. industrial installations
+c. district heating networks and district cooling networks
+d. energy production installations that are planned to be connected to an existing district heating or district cooling network
+e. data centres
+f. other installations that will have a high need for supplied energy.
+The Ministry may issue regulations on which project developers and installations are covered by the first paragraph, including which threshold values shall result in installations being covered by the first paragraph.
+§ 7-3 first paragraph letter c to new letter f shall read:
+c. operating an industrial installation in such a way that the surplus heat is used to meet an economically justified demand, including its own heat needs
+d. utilising surplus heat from nearby installations and data centres when district heating or district cooling networks are planned to be constructed, or installations for energy production in existing district heating or district cooling networks are planned to be constructed or substantially upgraded
+e. operating data centres as mentioned in § 7-2 first paragraph letter e and installations as mentioned in § 7-2 first paragraph letter f in such a way that the surplus heat is used to meet an economically justified demand, including their own heat needs
+f. utilising surplus heat from nearby installations and data centres when industrial installations and other installations with heat needs are planned to be constructed or substantially upgraded.
+§ 7-4 second paragraph shall read:
+Installations as mentioned in § 7-2 first paragraph may not be built or substantially upgraded without the surplus heat being utilised, if the cost-benefit analysis shows that the benefits of this are greater than the costs.
+§ 7-4 new third paragraph shall read:
+The Ministry may, upon application, make an individual decision on exemption from the requirement in the second paragraph.
+The heading of § 8-4 shall read:
+(Buildings with heating and air-conditioning systems)
+§ 8-4 new third paragraph shall read:
+The owner of a building with a high need for heating or cooling shall install an automatic control system for heating and air-conditioning systems, where this is technically and economically feasible. The Ministry may issue regulations on which buildings are covered by the duty to install such a control system, and on the content of the requirement.
+@@ 28 § kapII
+# II
+The Act applies from the time determined by the King. The King may bring different provisions into force at different times.
+@@ 29 § kapI
+# I
+The following amendments are made to the Act of 13 June 1969 no. 26 on compensatory damages:
+§ 3-2 a third paragraph first to fourth sentences shall read:
+Loss of income after the year in which the injured party reaches the age of 21 is compensated with 63.4 G and is assessed in that year. If the assessment nevertheless first takes place in a later year, the compensation is set at 64 G. To the extent that it is shown to be probable that the compensation will be placed as a bank deposit under the Guardianship Act § 51 first paragraph, loss of income as mentioned in the first and second sentences is compensated with 77.2 G and 77.3 G respectively. If the injured party's incapacity for work is lower than 100 per cent, the compensation under the first, second and third sentences is reduced proportionately.
+The third paragraph current fourth to eighth sentences become the fifth to ninth sentences.
+§ 3-2 a seventh paragraph shall read:
+7. In addition to compensation under the second and third paragraphs or under the sixth paragraph, loss of the value of work in the home is compensated with
+a. 5 G in the event of permanent loss of the ability to perform a substantial part of heavier housework, or
+b. 10 G in the event of permanent loss of the ability to perform a substantial part of lighter housework as well.
+To the extent that it is shown to be probable that the compensation will be placed as a bank deposit under the Guardianship Act § 51 first paragraph, loss as mentioned in the first sentence letter a is compensated with 6.5 G and loss as mentioned in the first sentence letter b with 13 G.
+§ 3-2 a new thirteenth paragraph shall read:
+13. In regulations issued by the King under this section, special rules of assessment may be laid down for cases where it is probable that the compensation will be placed as a bank deposit under the Guardianship Act § 51 first paragraph.
+@@ 30 § kapII
+# II
+1. The Act applies from the time determined by the King.
+2. The amendments to the Compensatory Damages Act § 3-2 a third and seventh paragraphs apply to cases where the event giving rise to liability takes place after the Act has entered into force. The amendments also apply to cases where the event giving rise to liability took place before the Act entered into force, if the settlement of the compensation for loss of income or the compensation for loss of capacity for housework has not been fully concluded at the commencement of the Act. The settlement is regarded as concluded when the parties have reached agreement, a final and enforceable decision has been made, or the payment obligation has been settled under the Compensatory Damages Act § 3-2 a third paragraph current sixth (new seventh) sentence.
+3. The Ministry may issue transitional provisions. In the transitional provisions, exceptions may be made from the rules in no. 2.
+@@ 31 § kapI
+# I
+The following amendments are made to the Act of 4 August 1995 no. 53 on the police:
+§ 6 fifth paragraph shall read:
+The police shall as a general rule be armed with firearms while on duty. The National Police Directorate shall issue further provisions on the extent of the arming, including on types of duty and assignments that may be carried out unarmed.
+@@ 32 § kapII
+# II
+The Act applies from the time determined by the King.

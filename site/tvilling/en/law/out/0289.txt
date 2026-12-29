@@ -1,0 +1,303 @@
+@@ 0 heading
+Chapter 2 Electricity support
+@@ 1 heading
+Chapter 3 Scheme for securing the electricity price (Norgespris)
+@@ 2 heading
+Chapter 4 Scheme for securing the district heating price (Norgespris) and electricity support for district heating
+@@ 3 heading
+Chapter 5 Other provisions
+@@ 4 § 1
+# Purpose of the Act
+The purpose of the Act is to establish schemes for financial support and predictable electricity and district heating prices for household and holiday home consumption. The Act continues electricity support for household customers and establishes electricity support for household customers who use district heating, as well as a scheme for securing the electricity and district heating price for household and holiday home customers.
+@@ 5 § 2
+# Scope
+The Act applies in Norwegian land territory.
+@@ 6 § 3
+# Administration of the schemes – electricity
+The Norwegian Energy Regulatory Authority shall calculate and publish support rates, be in charge of the transfer of support and price hedging amounts to and from the grid companies, and supervise the schemes for electricity.
+The grid companies shall calculate support amounts for grid customers entitled to support after the support rates have been set by the Norwegian Energy Regulatory Authority, and pay out the support.
+The grid companies shall calculate price hedging amounts for grid customers who take part in the scheme for securing the electricity price, and collect or pay out the net price hedging amount. Price hedging amount means the difference between the spot price per hour in the bidding zone and the reference price, multiplied by the grid customer's settled consumption.
+Electricity suppliers that carry out pass-through invoicing of grid customers shall ensure that support amounts and net price hedging amounts set by the grid company accrue to the grid customer on invoicing.
+The Ministry may in regulations lay down further provisions on the administration of the schemes for electricity, including on the processing of personal data.
+@@ 7 § 4
+# Administration of the schemes – district heating
+The Norwegian Water Resources and Energy Directorate shall calculate and publish support rates and supervise the schemes for district heating.
+The Ministry may designate an entity that shall be in charge of the transfer of support and price hedging amounts to and from the district heating company.
+The district heating company shall calculate support amounts and pay out support to district heating customers entitled to support after the support rates have been set by the Norwegian Water Resources and Energy Directorate.
+The district heating company shall calculate price hedging amounts for district heating customers who take part in the scheme for securing the district heating price, and collect or pay out the price hedging amount. Price hedging amount for district heating means the difference between the monthly average elspot price in the bidding zone and the reference price, multiplied by the district heating customer's settled consumption.
+The district heating company shall ensure that the support amount or price hedging amount accrues to the district heating customer on invoicing.
+The Ministry may in regulations lay down further provisions on the administration of the schemes for district heating, including on the processing of personal data.
+@@ 8 § 5
+# Right to electricity support
+Grid customers who have household consumption are entitled to electricity support under the scheme.
+The Ministry may issue regulations with further provisions on who is entitled to electricity support, and on extension of the scheme to grid customers who carry on agricultural activity.
+In the event of disagreement between a grid company and a grid customer on the right to be covered by the scheme, the grid customer may bring the matter before the Norwegian Energy Regulatory Authority for decision. The Norwegian Energy Regulatory Authority decides the matter by individual decision. The Ministry may issue regulations on appeals to the Energy Appeals Board.
+@@ 9 § 6
+# Calculation of electricity support
+The Norwegian Energy Regulatory Authority shall calculate and publish support rates.
+The grid companies shall calculate support rates for each individual grid customer continuously and automatically. The support rates are calculated hour by hour according to the elspot price in the bidding zone where the grid customer is connected, less the threshold value, which shall then be multiplied by the support percentage. The calculation shall take value added tax into account.
+In connection with invoicing, the grid company shall calculate support for each individual grid customer entitled to support on the basis of support rates and hourly consumption.
+The Ministry sets the support percentage and threshold value in regulations.
+The Ministry may issue further regulations on the calculation of support, including on the setting and application of consumption caps and on the calculation of support for grid customers without hourly metering. The Ministry may in regulations set a lower limit for when electricity support is paid out.
+@@ 10 § 7
+# Payment of electricity support
+The support shall be deducted from the invoiced grid tariff from the grid company. If the grid tariff is invoiced separately and the support exceeds the grid tariff, the excess amount shall be paid out to the grid customer no later than the due date of the invoice.
+In the case of pass-through invoicing, the electricity supplier shall ensure that payment to the grid customer takes place by deduction on the invoice. If the support amount exceeds the grid tariff, the grid company shall transfer the excess amount to the electricity supplier.
+Information on consumption and support amounts shall appear on the invoice from the electricity supplier that carries out pass-through invoicing, or from the grid company. The grid customer shall be informed that support rates hour by hour are published by the Norwegian Energy Regulatory Authority.
+For grid companies with a duty to supply under the Energy Act § 3-3, the first and third paragraphs apply correspondingly.
+@@ 11 § 8
+# Scheme for securing the electricity price
+At the request of the grid customer, the grid company shall offer participation in the scheme for securing the electricity price. Grid customers who have household or holiday home consumption may take part in the scheme. The grid customer's metering point is bound for the rest of the price period if the grid customer chooses to enter into an agreement on securing the electricity price. The grid customer loses the right to electricity support for the same period as the grid customer takes part in the scheme for securing the electricity price.
+The grid company shall calculate the price hedging amount per hour for a grid customer mentioned in the first paragraph, based on metered electricity consumption and the reference price, in the following way:
+a. In hours of consumption with an elspot price above the reference price, the customer shall receive a grant equal to the elspot price less the reference price. The calculation shall take value added tax into account.
+b. In hours of consumption with an elspot price below the reference price, the customer shall pay an amount equal to the reference price less the elspot price. The calculation shall take value added tax into account.
+The elspot price shall be the hourly price in the bidding zone to which the customer belongs. The grid company shall collect or pay out the net price hedging amount per month. The calculation shall be made in arrears for each month or if the grid customer terminates the grid agreement.
+The Ministry sets the reference price in regulations. The setting of the reference price in the individual year shall take as its starting point the price outlook for electricity going forward. The price setting shall at the same time ensure that the purpose of the scheme is to secure predictable and stable electricity prices on the basis of the actual historical development of power prices. The reference price set in the scheme is valid for 12 months unless otherwise provided in regulations.
+In the event of disagreement between a grid company and a grid customer on the right to be covered by the scheme, the grid customer may bring the matter before the Norwegian Energy Regulatory Authority for decision. The Norwegian Energy Regulatory Authority decides the matter by individual decision. The Ministry may issue regulations on appeals to the Energy Appeals Board.
+The Ministry may issue regulations on the scheme, including on who is covered, invoicing, binding period, cancellation, payment and consumption caps, and administration of the scheme.
+@@ 12 § 9
+# Implementation of the scheme for securing the electricity price
+The grid customer must consent to participation in the scheme for securing the electricity price under § 8.
+The grid companies shall calculate price hedging amounts for grid customers who take part in the scheme for securing the electricity price, and collect or pay out the net price hedging amount under § 8. The net price hedging amount paid out from the grid company to the grid customers shall be refunded by the Norwegian Energy Regulatory Authority. The net price hedging amount owed by the grid customers to the grid company shall be transferred to the Norwegian Energy Regulatory Authority. In the event of default on a price hedging amount owed, the grid company may pursue the claim against the grid customer.
+On the start-up of new grid installations or on the takeover of an installation, the calculation under § 8 may be made for a shorter period than one month.
+For grid companies with a duty to supply under the Energy Act § 3-3, the first and second paragraphs apply correspondingly.
+The Ministry may issue regulations on the grid companies' administration of the scheme.
+@@ 13 § 10
+# Choice of technical solution in implementing the scheme for securing the electricity price
+The Norwegian Energy Regulatory Authority may decide which technical solution the grid companies and the party responsible for settlement shall use for implementing the scheme for securing the electricity price.
+@@ 14 § 11
+# Relationship to other rules
+An agreement on securing the electricity price is not a consumer purchase under the Consumer Purchases Act.
+@@ 15 § 12
+# Right to electricity support for district heating customers
+District heating customers who have household consumption and are customers of district heating plants with a licence under the Energy Act § 5-1 are entitled to electricity support under the scheme.
+The Ministry may issue regulations with further provisions on who is entitled to support.
+In the event of disagreement between the district heating company and the district heating customer on the right to be covered by the scheme, the district heating customer may bring the matter before the Norwegian Water Resources and Energy Directorate for decision. The Norwegian Water Resources and Energy Directorate decides the matter by individual decision. The decision may be appealed to the Ministry.
+@@ 16 § 13
+# Calculation of electricity support for district heating customers
+The Norwegian Water Resources and Energy Directorate shall calculate and publish the average monthly elspot price for each bidding zone (basis for support). The price shall be calculated as an arithmetic average of all hourly prices.
+The Norwegian Water Resources and Energy Directorate shall calculate and publish support rates each month. The support rates are calculated monthly as the basis for support less the threshold value, multiplied by the support percentage.
+In connection with invoicing, the district heating company shall calculate support for each individual district heating customer entitled to support on the basis of support rates and metered monthly district heating consumption. The calculation shall take value added tax into account.
+The Ministry may issue further regulations on the calculation of support, including on the setting and application of consumption caps and requirements for metering. The Ministry may in regulations set a lower limit for when electricity support is paid out.
+@@ 17 § 14
+# Payment of electricity support
+Electricity support shall be paid out monthly. The support shall be deducted on the invoice from the district heating company.
+Information on consumption and support amounts shall appear on the invoice from the district heating company. The district heating customer shall be informed that support rates are published by the Norwegian Water Resources and Energy Directorate.
+@@ 18 § 15
+# Scheme for securing the district heating price
+At the request of the district heating customer, the district heating company shall offer customers of district heating plants with a licence under the Energy Act § 5-1 and who have household or holiday home consumption, participation in the scheme for securing the district heating price. The district heating customer's energy meter is bound for the rest of the price period if the district heating customer chooses to enter into an agreement on securing the district heating price. Energy meter means the meter located at the point where the district heating company calculates the customer's district heating consumption that forms the basis for invoicing. The district heating customer loses the right to electricity support for district heating for the same period as the district heating customer takes part in the scheme for securing the district heating price.
+The district heating company shall calculate the price hedging amount per month for a district heating customer mentioned in the first paragraph, based on metered district heating consumption and the reference price, in the following way:
+a. In a month of consumption with an elspot price above the reference price, the customer shall receive a grant equal to the elspot price less the reference price. The calculation shall take value added tax into account.
+b. In a month of consumption with an elspot price below the reference price, the customer shall pay an amount equal to the reference price less the elspot price. The calculation shall take value added tax into account.
+The elspot price shall be the average monthly price in the bidding zone to which the customer belongs.
+The district heating company shall collect or pay out the price hedging amount per month. The calculation shall be made in arrears for each month or if the district heating customer terminates the district heating agreement.
+In the event of disagreement between a district heating customer and a district heating company on the right to be covered by the scheme, the district heating customer may bring the matter before the Norwegian Water Resources and Energy Directorate for decision. The Norwegian Water Resources and Energy Directorate decides the matter by individual decision. The decision may be appealed to the Ministry.
+The Ministry may issue regulations on the scheme, including on who is covered, invoicing, metering, binding period, payment and consumption caps, and administration of the scheme.
+@@ 19 § 16
+# Implementation of the scheme for securing the district heating price
+The district heating customer must consent in order to take part in the scheme for securing the district heating price under § 15.
+The district heating company shall calculate price hedging amounts for district heating customers who take part in the scheme for securing the district heating price, and collect or pay out the price hedging amount under § 15. The price hedging amount shall be shown as an addition or deduction on the invoice from the district heating company. A price hedging amount paid out from a district heating company to a district heating customer shall be refunded by the entity designated by the Ministry. A price hedging amount owed by a district heating customer to a district heating company shall be transferred to the entity designated by the Ministry.
+The district heating company shall report customer information, monthly consumption and price hedging amounts to the entity designated by the Ministry.
+The Ministry may issue regulations on the district heating companies' administration of the scheme.
+@@ 20 § 17
+# Choice of technical solution in implementing the scheme for securing the district heating price
+The entity designated by the Ministry may decide which technical solution the district heating companies shall use for implementing the scheme for securing the district heating price.
+@@ 21 § 18
+# Requirements for metering and invoicing
+The district heating company shall meter and invoice the district heating customers on a monthly basis.
+@@ 22 § 19
+# Household customers of district heating plants without a licence (local heating)
+The Ministry may issue regulations with further provisions on the design of rights and duties for district heating plants without a licence and customers of such plants who have household consumption.
+@@ 23 § 20
+# Relationship to other rules
+An agreement on securing the district heating price is not a consumer purchase under the Consumer Purchases Act.
+@@ 24 § 21
+# Requirement for separate accounting
+The district heating companies have a duty to keep separate project accounts and separate bank accounts for the administration of the scheme for securing the district heating price and the electricity support scheme. The district heating companies shall each year present confirmation from an auditor that separate project accounts have been kept and that separate bank accounts have been used.
+@@ 25 § 22
+# Consideration of the power situation
+The Ministry may issue regulations on the termination and adjustment of the schemes out of consideration for the power situation.
+@@ 26 § 23
+# Reporting, control and supervision
+The grid companies shall each month, without undue delay, send the Norwegian Energy Regulatory Authority an overview of payments of support for both schemes and payments received from the grid customers under § 9. The district heating companies shall each month, without undue delay, send the entity designated by the Ministry an overview of payments of support for both schemes and payments received from the district heating customers under § 15.
+The Norwegian Energy Regulatory Authority may issue the orders that are necessary for the implementation of provisions laid down in or pursuant to this Act in connection with electricity. Correspondingly, the Norwegian Water Resources and Energy Directorate may issue orders that are necessary for the implementation of provisions laid down in or pursuant to this Act in connection with district heating.
+The Norwegian Energy Regulatory Authority supervises both schemes for electricity. The Norwegian Water Resources and Energy Directorate supervises both schemes for district heating.
+@@ 27 § 24
+# Obtaining information
+The Norwegian Energy Regulatory Authority may order grid companies, electricity suppliers and Elhub AS, notwithstanding any duty of confidentiality, to provide information that is necessary for the setting of support or price hedging amounts under this Act and the control thereof.
+The Norwegian Water Resources and Energy Directorate may order district heating companies, notwithstanding any duty of confidentiality, to provide information that is necessary for the setting of support or price hedging amounts under this Act or the control thereof. On the same conditions as in the first sentence, the entity designated by the Ministry may order district heating companies to provide information for the control of support or price hedging amounts. Notwithstanding any duty of confidentiality, the entity designated by the Ministry shall on request share information obtained with the Norwegian Water Resources and Energy Directorate.
+Housing companies have a duty to provide the information that is necessary for the implementation of the schemes. The Ministry may lay down housing companies' duty to provide information in regulations.
+@@ 28 § 25
+# Repayment of support or price hedging amounts wrongly paid out
+If, in connection with electricity, support has been wrongly paid out or a price hedging amount wrongly calculated for a grid customer, the Norwegian Energy Regulatory Authority may make a decision demanding repayment of the incorrect amount. The Ministry may issue regulations on appeals to the Energy Appeals Board.
+The Norwegian Water Resources and Energy Directorate may, on the same conditions as in the first paragraph, make a decision demanding repayment of the amount wrongly paid out for district heating. The decision may be appealed to the Ministry.
+A claim for repayment may be waived in whole or in part by the Norwegian Energy Regulatory Authority and the Norwegian Water Resources and Energy Directorate within their areas of responsibility.
+A claim for repayment under the first and second paragraphs falls due for payment three weeks after the claim has been sent to the debtor.
+The Ministry may issue regulations on repayment of support or price hedging amounts wrongly paid out, including on repayment to the grid company or the district heating company without a decision having been made under the first paragraph.
+@@ 29 § 26
+# Coercive fine
+In the event of a breach of this Act or of provisions or orders issued pursuant to the Act, the Norwegian Energy Regulatory Authority may impose a coercive fine under the rules in the Public Administration Act § 51 for breaches of provisions concerning the securing of the electricity price and electricity support.
+In the event of a breach of this Act or of provisions or orders issued pursuant to the Act, the Norwegian Water Resources and Energy Directorate may impose a coercive fine under the rules in the Public Administration Act § 51 for breaches of provisions concerning the securing of the district heating price and electricity support for district heating.
+A coercive fine may be imposed when a breach of the Act or of a decision pursuant to the Act has been discovered. The coercive fine begins to run if the person responsible fails to meet the time limit set for rectifying the matter.
+A coercive fine constitutes grounds for enforcement by attachment.
+@@ 30 § 27
+# Regulations
+The Ministry may issue regulations supplementing this Act.
+@@ 31 § 28
+# Duration
+Rules laid down in or pursuant to the Act remain in force until 31 December 2029.
+@@ 32 § 29
+# Commencement
+The Act applies from the time the King decides. From the same time, the temporary Act of 22 December 2021 no. 170 on support for households as a result of extraordinary electricity costs is repealed. The King may bring the individual provisions into force at different times.
+@@ 33 heading
+Chapter I. On access and passage, etc.
+@@ 34 heading
+Chapter II. On the exercise of the right of access and passage and restrictions on the right of access and passage, etc.
+@@ 35 heading
+Chapter III. On the administration of outdoor recreation. Relationship to the Public Administration Act.
+@@ 36 heading
+Chapter V. On compulsory measures, appraisal, etc.
+@@ 37 heading
+Chapter VI. On sanctions for breaches, etc.
+@@ 38 § 1
+# (Purpose of the Act)
+The purpose of this Act is to protect the natural basis for outdoor recreation and to safeguard the public's right of access to and passage through the countryside, the right to spend time there, etc., so that the opportunity to engage in outdoor recreation as a healthy, enjoyable and environmentally friendly leisure activity is preserved and promoted.
+@@ 39 § 1a
+# (What is meant by cultivated land and uncultivated land.)
+In this Act, cultivated land or land equivalent to cultivated land means farmyards, house plots, tilled land, hay meadows and cultivated pasture, and similar areas where access by the public would unduly interfere with the owner or user. Untilled, smaller plots of land that lie within tilled land or hay meadows or are fenced in together with such an area are also regarded as equivalent to cultivated land. The same applies to areas for industrial or other special purposes where access by the public would unduly interfere with the owner, user or others.
+In this Act, uncultivated land means untilled land which under the preceding paragraph is not regarded as equivalent to cultivated land.
+@@ 40 § 2
+# (Access and passage on uncultivated land.)
+On uncultivated land, any person may travel on foot all year round, when this is done considerately and with due care.
+The same applies to travel with a riding horse or packhorse, sledge, pedal cycle or the like on roads or paths on uncultivated land and everywhere on uncultivated land in the mountains, provided that the municipality, with the consent of the owner or user, has not prohibited such travel on specified stretches.
+Motor traffic on uncultivated land is also governed by the Act on motor traffic on uncultivated land and in watercourses.
+@@ 41 § 3
+# (Access and passage on cultivated land.)
+On cultivated land, any person may travel on foot during the time when the ground is frozen or covered with snow, but not in the period from 30 April to 14 October. This right of access nevertheless does not apply in farmyards or on house plots, in enclosed gardens or parks and other areas enclosed for a special purpose where access by the public in winter would unduly interfere with the owner or user.
+The owner or user may – regardless of enclosure – prohibit passage across gardens, plantations, autumn-sown fields and newly established leys also when the ground is frozen or covered with snow, provided that the passage is liable to cause appreciable damage.
+The county governor may, for the individual county or parts of it, decide that the period during which access to cultivated land shall be unconditionally prohibited under the first paragraph shall be set shorter or longer than from 30 April to 14 October.
+@@ 42 § 3a
+# (Passage on roads or paths on cultivated land)
+Passage on cultivated land leading to uncultivated land,
+a. on foot on a road or path,
+b. on a road or constructed path with a riding horse or packhorse, pedal cycle, sledge or the like, with the exception of organised activity such as cycle races and riding club activity,
+is permitted all year round, if the passage can take place without passing through a farmyard or across a house plot or without otherwise unduly interfering with or causing inconvenience to the owner or user.
+The municipality may, with the consent of the owner or user of the property, issue regulations prohibiting passage that is permitted under the first paragraph.
+The owner or user may prohibit passage that is permitted under the first paragraph, if the passage is liable to cause appreciable damage.
+@@ 43 § 4
+# (Travel by motor vehicle and horse-drawn vehicle.)
+Unless otherwise provided, the owner of a private road may prohibit travel by horse-drawn vehicle or motor vehicle (including cycles with an auxiliary engine) and the parking of motor vehicles on or along the road.
+Beside a public road it is permitted to park on uncultivated land, provided that this does not cause appreciable damage or inconvenience.
+@@ 44 § 5
+# (The public's right to harvest)
+During passage on uncultivated land, the public may harvest wild nuts to be eaten on the spot and pick and take away wild flowers, plants, berries and wild fungi, as well as roots of wild herbs, when this is done considerately and with due care.
+For cloudberries on cloudberry land in Nordland, Troms and Finnmark, the first paragraph applies only when the owner or user has not expressly prohibited picking. Regardless of such an express prohibition, the public may always pick cloudberries that are eaten on the spot.
+@@ 45 § 6
+# (Travel on the sea and in watercourses.)
+On the sea, travel by boat is free for any person. Travel on the ice-covered sea is also free for any person.
+Travel on lakes and rivers (open or ice-covered watercourses) is governed by the rules in the Act of 24 November 2000 no. 82 on watercourses and groundwater and the Act of 10 June 1977 no. 82 on motor traffic on uncultivated land and in watercourses.
+@@ 46 § 7
+# (Landing and mooring of boats.)
+During passage, any person has the right to pull a boat ashore for a short time on a stretch of shore on uncultivated land. It is not permitted to use a quay or jetty without the consent of the owner or user. Other mooring devices (rings, bolts, etc.) on uncultivated land may not be used if the owner or user has prohibited this. The owner or user may nevertheless not oppose the use of such mooring devices for a short time when the use can take place without undue interference with the owner or user.
+@@ 47 § 8
+# (Bathing.)
+Any person has the right to bathe in the sea or in a watercourse from a shore on uncultivated land or from a boat when this is done at a reasonable distance from an inhabited house (cabin) and without undue interference with or inconvenience to others.
+@@ 48 § 9
+# (Picnicking and camping.)
+A place for picnicking, sunbathing, staying overnight or the like may not be taken on cultivated land without the consent of the owner or user.
+On uncultivated land, a place as mentioned in the preceding paragraph may not be taken so as to unduly interfere with or cause inconvenience to others. Picnicking or camping may not take place when it may cause appreciable damage to young forest or forest regeneration areas. A tent may not be pitched so close to an inhabited house (cabin) that it disturbs the peace of the occupants, and in any event not closer than 150 metres. The rules on distance from buildings nevertheless do not apply in an area that has been specially prepared for camping. The Ministry may issue regulations permitting camping closer than 150 metres from an inhabited house (cabin) in areas near the coast.
+Camping or other stays are not permitted for more than 2 days at a time without the consent of the owner or user. Consent to a longer stay is nevertheless not needed in the high mountains or in an area far from buildings, unless it must be expected that the stay may cause appreciable damage or inconvenience.
+For the period immediately before and during the wild reindeer hunt, the Ministry may, in a specified high mountain area, prohibit or regulate the pitching of tents that may cause inconvenience to the wild reindeer hunt.
+Camping and passage must take place at the person's own risk as regards damage that animals may cause to persons, tents and other belongings.
+@@ 49 § 10
+# (Outdoor meetings, etc.)
+An outdoor meeting, sports event (e.g. a ski race or orienteering race) and similar gathering that may cause appreciable damage or inconvenience may not be held without the consent of the owner or user of the land where an area is cordoned off, where assembly, start or finish takes place, or where crowds of people must otherwise be expected.
+A course for a ski race, cross-country race or the like must be laid out so that damage to forest regeneration and young forest and damage to fences are avoided as far as possible.
+@@ 50 § 11
+# (Conduct during access and the owner's right to turn people away.)
+Any person who passes over or stays on another person's land, or on the sea off it, shall act considerately and carefully so as not to cause damage or inconvenience to the owner, user or others, or cause damage to the environment. He has a duty to make sure that he does not leave the place in a condition that may be unsightly or lead to damage or inconvenience for anyone.
+The owner or user of the land has the right to turn away people who act inconsiderately or who by improper conduct expose the property or legitimate interests to damage or inconvenience.
+@@ 51 § 12
+# (Compensation for damage and inconvenience.)
+For damage and inconvenience that a person causes during passage over or a stay on another person's land, the general rules on compensation apply.
+@@ 52 § 13
+# (Unlawful barriers or prohibition signs)
+The owner or user of land may not, by a barrier or in any other way, hinder passage, stays, bathing or harvesting that is permitted in this Act, unless this serves his legitimate interests and does not unduly interfere with the public's exercise of the right of public access.
+Without specific legal authority it is not permitted to put up signs or in any other way announce a prohibition against passage, stays, bathing or harvesting that is permitted in this Act.
+A barrier, sign or announcement that is contrary to this section may be required to be removed under § 40.
+@@ 53 § 14
+# (Charge for access to an outdoor recreation area)
+The right of access and passage under this Act does not prevent the owner or user, with a licence from the municipality, from being able to demand a reasonable charge for access to a bathing beach, campsite or other developed outdoor recreation area, but the charge must not be disproportionate to the measures the owner or user has carried out in the area for the benefit of those engaging in outdoor recreation. Conditions may be set for such a licence.
+@@ 54 § 15
+# (Regulation of access in certain outdoor recreation areas)
+To regulate access in an area with a large number of visitors, the municipality may, with the consent of the owner or user, lay down rules of conduct which any person who passes through the area has a duty to follow. The rules shall in particular aim to maintain peace and order, protect animal and plant life and promote health measures and sanitary conditions.
+@@ 55 § 16
+# (Closure of particularly exposed area)
+If a property is particularly exposed to access by the public, the municipality may, with the consent of the owner or user, decide on full or partial closure of the property, when the access causes appreciable damage to it or is a substantial hindrance to the use that the owner or user makes or wishes to make of it.
+Closure is laid down for a specific period, not exceeding 5 years at a time.
+@@ 56 § 18
+# (Demand for compulsory purchase of particularly exposed area)
+The owner of land as mentioned in § 16 may demand that the municipality in which the property is situated purchase the area that is particularly exposed to access by the public when no decision on closure is made, or closure is not sufficient to protect the area.
+If the matter is not settled amicably, the owner may demand that it be decided by appraisal under the rules in the Appraisal Procedure Act chapter 2, but in such a way that the municipality shall compensate the owner's appraisal costs when the appraisal court does not find that an exception should be made because the person claiming compensation has refused a reasonable offer of settlement or has demanded an appraisal without reasonable grounds. The appraisal court decides whether the conditions for the purchase are met, the extent of the purchase and the amount of the compensation.
+@@ 57 § 19
+# (Relationship to other Acts)
+The exercise of the right of public access under this Act applies with the limitations that follow from other legislation or from regulations issued pursuant to statute.
+@@ 58 § 20
+# (Opinion on questions of doubt)
+If there is doubt or disagreement about
+a. whether a plot of land shall be regarded as cultivated land or uncultivated land under this Act, or
+b. what distance a picnic site or campsite, etc. under § 9 shall have from an inhabited house, or whether it must be expected that picnicking or camping, etc. under § 9 third paragraph may cause appreciable damage or inconvenience, or
+c. whether a barrier, or other obstacle, a sign or an announcement is lawful (cf. § 13),
+the landowner, the user or an interested outdoor recreation association may demand an opinion on this from the municipality.
+@@ 59 § 21
+# (Outdoor recreation bodies)
+In the administration of outdoor recreation under this Act there are the following bodies:
+1. The Ministry
+2. The Directorate
+3. The county governor
+4. The county authority
+5. The municipality.
+@@ 60 § 22
+# (Tasks of the outdoor recreation bodies)
+The individual bodies under § 21 shall carry out the tasks directly assigned to them under the Act, and otherwise have a general responsibility for promoting the public's outdoor recreation interests.
+The municipality, the county authority and the county governor shall work to promote outdoor recreation purposes within their area. The Ministry may in regulations assign the county authority responsibility for specified tasks to promote and facilitate outdoor recreation.
+The municipality and the county authority have the right to appear, appeal and, where relevant, bring legal action to safeguard the interests of the public in all matters of interest to outdoor recreation. The county governor may appear, appeal and, where relevant, bring legal action on behalf of the state to safeguard the interests of the public in all matters of interest to outdoor recreation.
+@@ 61 § 23
+# (Regulations)
+The Ministry may issue further regulations to supplement and implement the Act.
+@@ 62 § 24
+# (Relationship to the Public Administration Act, including on announcement and appeal)
+Unless otherwise provided, the Public Administration Act applies to the processing of matters under this Act.
+For the processing of matters under §§ 14, 18 first paragraph, 35 first, second and third paragraphs and 40 first, second and third paragraphs, the rules on individual decisions in chapters IV, V and VI of the Public Administration Act apply. The municipality's decisions may be appealed to the county governor. The county authority's decisions may be appealed to the Norwegian Environment Agency.
+For the processing of matters under §§ 2 second paragraph, 3 third paragraph, 3 a second paragraph, 9 fourth paragraph, 15, 16 and 34, the rules on regulations in chapter VII of the Public Administration Act apply.
+The municipality ensures that decisions under §§ 2 second paragraph, 3 third paragraph, 3 a second paragraph, 15 and 16 are immediately announced in one or more newspapers that are commonly read in the locality, and if necessary by a notice posted on the property or in another way.
+The municipality's decisions under §§ 2 second paragraph, 3 a second paragraph, 15 and 16 may be brought before the Ministry by the owner or user of the land to which the decision applies, by the county governor, by another municipality that has an interest in the right of access not being restricted in this way, by the county authority or by an interested outdoor recreation association. The county governor's decisions under § 3 third paragraph may be brought before the Ministry by the owner or user of the land to which the decision applies, by the municipality where the land is situated, by another municipality that has an interest in the right of access not being restricted in this way, by the county authority or by an interested outdoor recreation association.
+@@ 63 § 34
+# (Outdoor recreation land.)
+With the consent of the Storting, the King may decide that areas of the state's land are to be set aside as outdoor recreation land.
+The King issues further rules on the public's rights in areas that the state has set aside as outdoor recreation land or in another way reserved for the benefit of outdoor recreation.
+@@ 64 § 35
+# (Measures and permission for interventions to facilitate passage on uncultivated land)
+The municipality may mark routes and walking trails on uncultivated land with cairns and other markings, and it may in specific places build footbridges or bridges and carry out other measures to facilitate passage along routes and walking trails on uncultivated land.
+The municipality may give organisations whose purpose is to promote travel and outdoor recreation the right to mark routes and walking trails on uncultivated land with cairns and other markings.
+The Ministry may give regional organisations whose purpose is to promote travel and outdoor recreation a right as mentioned in the first paragraph for routes and walking trails that affect several municipalities.
+The right to mark routes and walking trails on uncultivated land with cairns and other markings may be exercised without prior appraisal. The same applies to the right to build footbridges or bridges and carry out other measures to facilitate passage along routes and walking trails on uncultivated land if the municipality or the Ministry so decides in the individual case.
+If the exercise of authority causes damage, the owner (or the user) may demand that the question of compensation be decided by appraisal. In matters under the first and second paragraphs the municipality shall, and in matters under the third paragraph the Ministry shall, compensate the owner's (or the user's) appraisal costs when the appraisal court does not find that an exception should be made because the person claiming compensation has refused a reasonable offer of settlement or has demanded an appraisal without reasonable grounds. The appraisal is conducted by the land consolidation court.
+When routes are to be marked, the owner (or the user) shall be notified in good time before the marking is carried out. If he opposes marking under the first or second paragraph, the municipality decides whether and, if so, in what way marking shall be permitted. Correspondingly, the Ministry decides for marking under the third paragraph.
+@@ 65 § 39
+# (Penalties.)
+Any person who intentionally or negligently contravenes rules laid down in or pursuant to this Act is punished by fines in so far as the matter is not covered by a stricter penal provision.
+@@ 66 § 40
+# (Stopping of work, removal of unlawful structures, coercive fine, etc.)
+If any building, fencing or other work is begun contrary to a prohibition or order issued pursuant to this Act, the municipality may demand that the work be stopped.
+A fully or partly erected structure, barrier or other installation, sign or announcement that is contrary to a prohibition or order issued in or pursuant to the Act may be required by the outdoor recreation bodies mentioned in § 21 to be removed at the expense of the person at fault.
+The municipality or the Ministry may impose a coercive fine if barriers or signs that hinder lawful passage, bathing, stays or harvesting are not removed after an order from the outdoor recreation bodies mentioned in § 21. The coercive fine may be set at the same time as the order for removal and in that case runs from when the time limit for removal is exceeded. Where a coercive fine is not set at the same time as the order, separate advance notice of the coercive fine shall be given. It may be decided that the coercive fine shall run for as long as the unlawful situation lasts, as a lump sum, or as a combination of a running fine and a lump sum. The coercive fine is imposed on the person responsible for the breach, and accrues to the municipality.
+If necessary, the assistance of the police may be required for the implementation of measures under this section.
+@@ 67 § 41
+# (Commencement of the Act and repeal of other Acts.)
+This Act enters into force on 1 July 1957.
+From the same time, the following statutory provisions are repealed:
+1. Act of 16 May 1860 on the protection of land § 39.
+2. Act of 25 June 1937 on the surrender of stretches of shore for passage and bathing, etc.
+3. Temporary Act of 4 June 1954 on a building prohibition, etc. for stretches of shore.
+Prohibitions imposed under the temporary Act of 4 June 1954 on a building prohibition, etc. for stretches of shore shall – regardless of any time limitation – continue to stand in accordance with the rules in this Act, but not beyond 10 years counted from the county executive committee's decision on the prohibition.

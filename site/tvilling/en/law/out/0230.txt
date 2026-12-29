@@ -1,0 +1,314 @@
+@@ 0 heading
+Chapter 11 Amendment without an appeal and time limits for amendment
+@@ 1 heading
+Chapter 12 Administrative sanctions, penalties and legal proceedings
+@@ 2 heading
+Chapter 13 Commencement, transitional provisions and amendments to other Acts
+@@ 3 heading
+Chapter 2 Duty to calculate customs duty
+@@ 4 heading
+Chapter 3 Rates and basis of calculation for customs duty
+@@ 5 heading
+Chapter 4 Origin
+@@ 6 heading
+Chapter 5 Reduction of the rate of customs duty for agricultural goods
+@@ 7 heading
+Chapter 6 Exemption from customs duty
+@@ 8 heading
+Chapter 7 Refund of customs duty on re-exportation
+@@ 9 heading
+Chapter 8 Special administrative rules
+@@ 10 heading
+Chapter 9 Duty to provide information, determination and calculation of customs duty
+@@ 11 § 1-1
+# Scope of the Act
+(1) The Act applies to the duty to calculate customs duty for goods that are imported into the customs territory, and to the determination of customs duty.
+(2) The Act applies in the customs territory. The customs territory is the Norwegian mainland and territorial waters, but not Svalbard, Jan Mayen and the Norwegian dependencies.
+@@ 12 § 1-2
+# Definitions
+In this Act, the following terms mean:
+a. declarant: the person who submits a declaration in their own name, or the person on whose behalf the declaration is submitted
+b. declaration: a notification that goods are to be placed under a particular customs procedure
+c. importation: that goods are brought into the customs territory
+d. exportation: that goods are brought out of the customs territory
+e. goods: everything that is covered by the regulations on the classification of goods.
+@@ 13 § 1-3
+# Cooperation with another state
+Chapter 9 of the Movement of Goods Act on cooperation with another state applies correspondingly to cooperation on the enforcement of provisions on the determination and control of customs duty.
+@@ 14 § 2-1
+# When customs duty shall be calculated
+(1) Customs duty shall be calculated when goods are released for free circulation under the Movement of Goods Act § 4-1. If goods, on release for free circulation, are wholly or partly exempt from customs duty on condition that the goods are to be used in a particular way, customs duty shall be calculated if the condition concerning use is not fulfilled.
+(2) For goods that have been imported under a procedure under the Movement of Goods Act §§ 4-2 to 4-8, customs duty shall be calculated if the conditions for use of the procedure are not fulfilled.
+(3) Customs duty shall be calculated in the event of a breach of duties under chapter 2 of the Movement of Goods Act that results in goods not being cleared through customs.
+@@ 15 § 2-2
+# Determination of the relevant time
+(1) Customs duty under § 2-1 first paragraph first sentence shall be calculated in accordance with the rules and rates that apply at the time when the customs authorities accept the declaration under the Movement of Goods Act § 3-4. For customs duty that is to be calculated under § 2-1 first paragraph second sentence, the time of the breach of the condition concerning use shall be applied.
+(2) Customs duty under § 2-1 second paragraph shall, in the event of a breach of conditions for procedures under the Movement of Goods Act §§ 4-2 to 4-5, be calculated in accordance with the rules and rates that applied when the breach of the conditions began. For breaches of conditions for procedures under the Movement of Goods Act §§ 4-6 to 4-8, customs duty shall be calculated in accordance with the rules and rates that applied when the customs authorities accepted the declaration. The customs duty shall nevertheless not be lower than it would have been if the goods had been disposed of in a lawful manner.
+(3) Customs duty under § 2-1 third paragraph shall be calculated in accordance with the rules and rates that applied at the time of importation.
+(4) If goods are placed under the temporary importation procedure under the Movement of Goods Act § 4-6, and the goods are later declared for the procedure of release for free circulation, customs duty shall be calculated in accordance with the rules and rates that applied when the declaration for temporary importation was accepted. The first sentence applies correspondingly on release for free circulation of goods or a part of goods placed under the procedure of inward processing of industrial goods under the Movement of Goods Act § 4-7, and of residual products that arise while goods are placed under the procedure of inward processing of agricultural goods under the Movement of Goods Act § 4-8.
+@@ 16 § 2-3
+# Who is liable for customs duty
+(1) The person who submits a customs duty return under § 9-2 is liable for customs duty.
+(2) The person who is responsible for fulfilling the conditions for importing goods under a procedure under the Movement of Goods Act §§ 4-2 to 4-8 is liable for customs duty in the event of a breach of the conditions for the procedure.
+(3) For customs duty under § 2-1 third paragraph, the person who is responsible for fulfilling the duties is liable for customs duty.
+@@ 17 § 2-4
+# Shared liability for customs duty
+(1) A customs representative who, on submission of a customs duty return under § 9-2, has contributed to the provision of information that results in customs duty not being correctly determined, is jointly liable for customs duty if the person concerned knew or ought to have known that the information was incorrect or incomplete.
+(2) Any person who has contributed to non-compliance with conditions as mentioned in § 2-1 second paragraph, and duties as mentioned in § 2-1 third paragraph, is jointly liable for customs duty if the person concerned knew or ought to have known that conditions or duties have not been fulfilled. The same applies to any person who has acquired or stored the goods. For a person who has acquired or stored the goods, knowledge is assessed as at the time of receipt of the goods.
+(3) Any person who has used a customs representative who has submitted a customs duty return in its own name, cf. § 8-9 first paragraph third sentence, is jointly liable for customs duty.
+(4) The Ministry may issue regulations providing that the shipping company is jointly liable for customs duty on the importation of provisions contrary to the conditions for exemption.
+@@ 18 § 2-5
+# Joint and several liability for customs duty
+If more than one person has a duty to calculate customs duty for the same goods, they are jointly and severally liable for the customs duty.
+@@ 19 § 2-6
+# Person liable for customs duty on acquisition of goods with reduced customs duty on condition of end use
+Any person who acquires goods that have been imported with reduced customs duty under § 5-3 on condition that the goods are used in a particular way, becomes liable for customs duty in the event of a breach of the condition.
+@@ 20 § 2-7
+# Customs duty for goods sent under an international agreement on simplifications in the cross-border movement of goods
+(1) For goods which, under an international agreement on simplifications in the cross-border movement of goods to which Norway has acceded, are permitted to be imported without use of the procedure of release for free circulation, the guarantor has a duty to pay customs duty if the goods are disposed of contrary to the permit.
+(2) The guarantor's liability under the first paragraph applies without regard to the other provisions on liability for customs duty in this chapter.
+(3) The Ministry may issue regulations on which agreements are covered by this section.
+@@ 21 § 3-1
+# Rates of customs duty – the customs tariff
+(1) The following rates are laid down in the Storting's resolution on customs duty:
+a. the ordinary rate of customs duty for goods
+b. the preferential rate of customs duty for goods originating in countries with which Norway has a free trade agreement
+c. the preferential rate of customs duty for goods originating in developing countries to which Norway unilaterally grants preferential tariff treatment (GSP).
+(2) The King may lay down a special rate of customs duty under chapter 13 of the Movement of Goods Act on trade measures.
+(3) The Ministry may issue regulations on publication of the rates in the regulations on the classification of goods (the customs tariff), laid down under the Movement of Goods Act § 6-1. The Ministry may issue regulations on conditions for using the preferential rates of customs duty under the first paragraph letters b and c, including on a safeguard mechanism for cases where the preference system triggers substantial market disturbances under the first paragraph letter c.
+@@ 22 § 3-2
+# Reduction of rates of customs duty during the budget year
+In order to facilitate the importation of agricultural goods as a supplement to Norwegian production, and to meet the needs of consumers and the food industry, the Ministry may reduce the ordinary rates of customs duty provided that an agreement with a foreign state or international organisation does not prevent this. Reduction of rates of customs duty shall safeguard the sales base for Norwegian production of agricultural goods and prevent undesirable market disturbances. Reduction takes place under chapter 5.
+@@ 23 § 3-3
+# Basis of calculation for customs duty
+(1) When customs duty is to be calculated on the basis of weight, the actual net weight of the goods shall be used, unless it follows from the customs tariff that the packaging of the goods shall be included in the basis.
+(2) When customs duty is to be calculated on the basis of volume, the actual volume of the goods shall be used.
+(3) When customs duty is to be calculated on the basis of number, the actual number of units shall be used.
+(4) When customs duty is to be calculated on the basis of value, the value shall be determined under the Movement of Goods Act §§ 6-2 et seq. on customs value.
+(5) The Ministry may issue regulations on the basis of calculation for customs duty.
+@@ 24 § 3-4
+# Basis of calculation for goods that are re-imported after processing or repair etc. (outward processing)
+(1) If goods that have previously been released for free circulation or are of Norwegian origin are re-imported after having been processed, repaired or used in the manufacture of other goods outside the country, the basis of calculation shall be determined as follows:
+a. If customs duty is to be calculated on the basis of value, customs duty is paid on the cost of having the goods repaired or processed, plus the transport cost.
+b. If customs duty is to be calculated on the basis of weight, volume or number of items, customs duty is calculated at eight per cent of the basis of calculation mentioned in letter a.
+c. If repair or processing has been carried out without consideration, the basis of calculation is set at zero.
+(2) The conditions for calculation under the first paragraph are that
+a. the goods are re-imported within one year of the exportation
+b. the re-importation is carried out by the same natural or legal person that exported the goods
+c. customs duty has not been refunded on the exportation and
+d. any claim for a refund of customs duty is waived.
+(3) For agricultural goods that are re-imported after processing abroad, customs duty is calculated in accordance with provisions laid down by the Ministry in regulations.
+(4) The Ministry may issue regulations on the basis of calculation for goods that are re-imported under the provisions of this section, including on the power to grant exemption from the conditions, and providing that such goods may on certain conditions be imported without customs duty.
+@@ 25 § 3-5
+# Reduction of the basis of calculation when the goods are damaged or spoiled
+If the goods have deteriorated as a result of damage or spoilage before the goods have been released for the procedure of release for free circulation, the basis of calculation is reduced in proportion to the reduction in value that the damage or spoilage has caused.
+@@ 26 § 4-1
+# Preferential origin
+(1) The origin of goods is determined in accordance with the free trade agreement that is invoked, or in accordance with the Generalised System of Preferences for developing countries (GSP).
+(2) The origin of the goods shall be documented by proof of origin in accordance with the relevant free trade agreement, or in accordance with the Generalised System of Preferences for developing countries (GSP).
+(3) The Ministry may issue regulations on requirements and conditions for preferential origin.
+@@ 27 § 4-2
+# Non-preferential origin
+(1) Non-preferential origin means determination of the country of origin on a basis other than a free trade agreement or a unilateral preference scheme.
+(2) Rules on non-preferential origin apply to most-favoured-nation treatment under Article I of the General Agreement on Tariffs and Trade and to the implementation of trade measures under chapter 13 of the Movement of Goods Act.
+(3) The Ministry may issue regulations on requirements and conditions for non-preferential origin.
+@@ 28 § 5-1
+# Reduction of the rate of customs duty for agricultural goods
+(1) The Ministry may reduce the rates of customs duty for agricultural goods under § 3-1 first paragraph letters b and c and § 3-2 by general reduction under § 5-2, individual reduction under § 5-3 or the establishment of tariff quotas where quota shares are allocated by auction or in another way under § 5-4.
+(2) The Ministry shall in a suitable manner publish administrative decisions made during the budget year on general changes to the rates of customs duty laid down by the Storting. The same applies to the allocation of tariff quota shares by auction under § 5-4. Publication in the Norwegian Law Gazette (Norsk Lovtidend) under the Public Administration Act § 38 may be omitted for such announcements.
+@@ 29 § 5-2
+# General reduction of rates of customs duty for agricultural goods
+(1) The Ministry may make a decision on a general reduction of the rate of customs duty for a particular agricultural product, without quantitative restrictions and for a specified period limited to the end of the budget year concerned. The Ministry may make a decision with effect beyond the budget year, subject to the customs tariff not being changed.
+(2) The Ministry may publish in advance a decision on a change to a rate of customs duty under this section. The announcement shall state the time of implementation of the decision.
+(3) The Ministry may issue regulations on general reduction of the rate of customs duty, including on case processing, the duty to provide information, control, administrative sanctions, period of validity and publication of decisions.
+@@ 30 § 5-3
+# Individual reduction of rates of customs duty for agricultural goods and processed agricultural goods on application
+(1) The Ministry may make an individual decision to reduce the rate of customs duty on a specified quantity of a particular agricultural product or processed agricultural product, within a specified period. The decision shall be directed at one or more particular natural or legal persons who have applied for this.
+(2) The Ministry may make an individual decision without a limit on quantity when this is considered appropriate. The Ministry may also make an individual decision with effect beyond the budget year, subject to the customs tariff not being changed.
+(3) The Ministry may issue regulations on reduction of the rate of customs duty, including on case processing, the duty to provide information, control, administrative sanctions and period of validity. The Ministry may also issue regulations on the method of submission of applications.
+@@ 31 § 5-4
+# Allocation of tariff quota shares for agricultural goods by auction or in another way
+(1) The Ministry may establish tariff quotas on the basis of an agreement with a foreign state or organisation or on its own initiative. A tariff quota means a fixed quantity of a product that is permitted to be imported at a reduced rate of customs duty, within a specified period. A tariff quota share means a right to import a certain quantity of a product within a tariff quota.
+(2) Tariff quota shares shall be allocated by auction if the Ministry considers that market conditions are suitable for this, and an agreement with a foreign state or organisation does not prevent it.
+(3) An auction of tariff quota shares shall be announced in good time before the auction is held. The announcement shall give information on the time limit for registering for the auction, the time of the opening and closing of the auction and how the tariff quota shares are to be distributed among the successful bidders. No information shall be given on who is taking part in the bidding rounds. Immediately after the close of the auction, information shall be given on the number of bidders, the highest bid and who the successful bidders were.
+(4) A tariff quota share bought at auction may be transferred.
+(5) The Ministry may issue regulations on the allocation of tariff quota shares, including on case processing, the duty to provide information, control, administrative sanctions, period of validity and advance approval of bidders and on the transfer of quota shares. The Ministry may also issue regulations on the allocation of tariff quotas in a way other than by auction.
+@@ 32 § 6-1
+# Exemption from customs duty resulting from exceptions from the duty to submit a declaration under the Movement of Goods Act § 4-1
+Customs duty shall not be calculated on the importation of goods covered by exceptions from the duty to submit a declaration for the procedure of release for free circulation under the Movement of Goods Act § 4-1 third paragraph.
+@@ 33 § 6-2
+# Exemption from customs duty for goods that are exempt from the calculation of value added tax
+The Ministry may in regulations decide that customs duty shall not be calculated on the importation of goods covered by an exemption from the calculation of value added tax under the Value Added Tax Act §§ 7-3 to 7-5.
+@@ 34 § 6-3
+# Exemption from customs duty for meat from a person's own hunting
+(1) Customs duty shall not be calculated for meat from a person's own hunting for use in their own household.
+(2) The Ministry may issue regulations on the conditions for and the scope of the exemption.
+@@ 35 § 6-4
+# Other exemptions from customs duty
+(1) Customs duty shall not be calculated on the importation of
+a. goods that have been manufactured in this country or have previously been imported under the procedure of release for free circulation under the Movement of Goods Act § 4-1 and that are re-imported in an unaltered state, if customs duty has not been refunded on the exportation
+b. agricultural goods for technical use
+c. goods for teaching and scientific use at universities, university colleges and the Norwegian Meteorological Institute and its stations
+d. goods of an educational, scientific and cultural nature
+e. ground equipment, teaching materials, flight simulators and parts for these
+f. aircraft and equipment and parts for these.
+(2) Goods covered by an exemption under the first paragraph letters b to d may only be used by an entitled user and may not be transferred to others.
+(3) The Ministry may issue regulations on the conditions for and the scope of exemptions.
+@@ 36 § 7-1
+# Refund of customs duty on re-exportation of goods used in repair or processing
+(1) Customs duty may be refunded for goods that a trader has previously imported under the procedure of release for free circulation, if the goods are used as raw materials, auxiliary materials or semi-finished products in business activity in connection with the enterprise's manufacture, repair or processing of finished goods, and the finished goods
+a. are exported under the exportation procedure under the Movement of Goods Act § 5-9
+b. are declared for the customs warehousing procedure under the Movement of Goods Act § 4-4, when the goods are intended for such exportation as is mentioned in this section or
+c. are exported for use outside the customs territory as stated in § 7-2 first paragraph letters b and c.
+(2) The refund shall correspond to the customs duty that has been paid for the goods used as mentioned in the first paragraph. Customs duty may also be refunded for wastage if the wastage cannot be utilised for other purposes. Customs duty may also be refunded where goods other than those documented as imported have been used, if the goods are of the same kind as those imported.
+(3) The Ministry may issue regulations on refund of customs duty on re-exportation of goods, including on further conditions for refund.
+@@ 37 § 7-2
+# Refund of customs duty on re-exportation of goods in an unaltered state etc.
+(1) Customs duty may be refunded for goods that have been imported under the procedure of release for free circulation, if the goods are re-exported in an unaltered and unused state under the exportation customs procedure
+a. in connection with sale to a buyer outside the customs territory
+b. for use or sale on board a vessel or aircraft if such goods and quantities could have been supplied without a duty to pay customs duty or
+c. for use in connection with exploration for and exploitation of subsea natural resources in sea areas outside the customs territory if such goods and quantities could have been supplied without a duty to pay customs duty.
+(2) Customs duty may also be refunded when the goods are declared for the customs warehousing procedure under the Movement of Goods Act § 4-4, and the goods are intended for exportation as mentioned in this section.
+(3) The Ministry may issue regulations on refund of customs duty on re-exportation, including on further conditions for refund.
+@@ 38 § 7-3
+# Partial refund of customs duty
+(1) Customs duty may be partially refunded on re-exportation of railway rolling stock and spare parts for such stock that have been imported for temporary use, and that cannot be declared for the temporary importation procedure under the Movement of Goods Act § 4-6. Customs duty shall be refunded with a deduction of two per cent for each month or part of a month counted from the time when the goods were imported.
+(2) Customs duty may be partially refunded on re-exportation of goods that have been imported temporarily for hire or loan, or that foreign undertakings, institutions or persons have imported and used in connection with an assignment in the customs territory, and the goods could not be declared for the temporary importation procedure under the Movement of Goods Act § 4-6. Customs duty shall be refunded with a deduction of five per cent for each month or part of a month counted from the time when the goods were imported.
+(3) The Ministry may issue regulations on partial refund of customs duty, including on further conditions for refund.
+@@ 39 § 7-4
+# Refund in the event of errors or special grounds
+(1) Customs duty may be refunded for goods that are re-exported because they have been sent by mistake, ordered by mistake, delivered too late or are not in accordance with the order. Customs duty may also be refunded if there are special grounds.
+(2) The Ministry may issue regulations on refund, including on further conditions for refund.
+@@ 40 § 7-5
+# General provisions on refund of customs duty
+(1) Refund of customs duty is conditional on the imported goods being exported under the exportation procedure under the Movement of Goods Act § 5-9 or declared for the customs warehousing procedure under the Movement of Goods Act § 4-4 within two years of the importation. The customs authorities may in special cases extend the time limits.
+(2) The customs authorities may permit the goods to be destroyed under the control of or by agreement with the customs authorities instead of being re-exported. The person who requests destruction must bear the costs of the destruction.
+(3) The Ministry may issue regulations on the right to a refund, including on the power to extend the time limit, set a minimum amount for refund and waive the condition that the goods must be exported under chapter 5 of the Movement of Goods Act or declared for the customs warehousing procedure under the Movement of Goods Act § 4-4.
+@@ 41 § 8-1
+# Duty of confidentiality
+(1) Any person who holds or has held an office, position or assignment connected with the customs authorities shall prevent unauthorised persons from gaining access to or knowledge of what the person concerned has learned in their work about any person's assets or income or other financial, business or personal circumstances. The duty of confidentiality does not prevent the information in a case from being made known to the parties to the case or their representatives. Any person who takes up an office, position or assignment shall give a written declaration that they are aware of and will comply with the duty of confidentiality.
+(2) The duty of confidentiality does not cover state aid subject to registration under the Act of 4 March 2022 no. 7 on national procedural rules in cases concerning state aid (State Aid Procedure Act) § 7 first paragraph.
+(3) Exchange of information with a foreign state or to an organisation mandated by the United Nations (UN) that Norway has accepted as a public authority is not covered by this provision.
+(4) The Ministry may, notwithstanding the duty of confidentiality under the first paragraph, approve that information is given for research purposes in accordance with the Public Administration Act § 13 d.
+(5) The Public Administration Act §§ 13, 13 b, 13 c and 13 e do not apply as supplementary provisions to the duty of confidentiality under this section.
+@@ 42 § 8-2
+# Disclosure of information to public authorities
+(1) The duty of confidentiality under § 8-1 first paragraph first sentence does not prevent information from being disclosed to other public authorities if this is necessary in order to perform the recipient body's tasks under statute, or to prevent activity from being carried on in an unjustifiable manner.
+(2) The disclosure must not be disproportionate in view of the disadvantages it entails in the form of interference with privacy and the risk of information of competitive significance going astray.
+(3) The Ministry may issue regulations on the disclosure of information to other public authorities in their interest, among other things on to whom information shall be disclosed, what information may be disclosed, what criteria shall be given weight in the assessment of whether the disclosure is proportionate and providing that it shall in certain cases always be possible to disclose information.
+@@ 43 § 8-3
+# Transferred duty of confidentiality
+If information is given in cases as mentioned in § 8-1 first paragraph second sentence or fourth paragraph or § 8-2 to a person who is not personally subject to a duty of confidentiality under another Act, the duty of confidentiality under § 8-1 applies correspondingly to the person who receives the information. The person who gives the information shall at the same time draw attention to this. The information may nevertheless be used for the purpose that was the reason for its being given.
+@@ 44 § 8-5
+# Compilation of personal data and automated decisions
+(1) When it is necessary for the control of customs duty, the customs authorities may compile personal data that have been obtained, including health data as mentioned in Article 9 no. 1 of the General Data Protection Regulation and personal data as mentioned in Article 10 of the General Data Protection Regulation. The power to compile covers profiling as mentioned in Article 4 no. 4 of the General Data Protection Regulation. The degree of personal identification shall not be greater than is necessary for the purpose.
+(2) The customs authorities may make decisions involving personal data that are based solely on automated processing, if the party's right to proper case processing is safeguarded. The data subject has a right to manual review of the decision.
+(3) The Ministry may issue regulations on the conditions for profiling under Article 4 no. 4 of the General Data Protection Regulation and on the use of automated decisions.
+@@ 45 § 8-8
+# Obtaining of documentation by the Office of the Auditor General
+The Office of the Auditor General may require the person who has a duty to provide information to present documents and declarations that document information transferred electronically to the customs authorities.
+@@ 46 § 8-9
+# Customs representative
+(1) Any person who has rights or duties in relation to the customs authorities has a right to be assisted or represented by a customs representative. The customs representative acts on behalf of the person represented and in the name of the person represented. A person who submits a customs duty return under § 9-2 in their own name, but on behalf of another natural or legal person, is also a customs representative.
+(2) The customs representative shall inform the customs authorities that the representative is acting on behalf of the person represented. If the customs representative submits a customs duty return in their own name, but is acting on behalf of another natural or legal person, the representative shall give information on this.
+(3) The customs authorities may require the customs representative to show on the balance of probabilities that the representative is acting on behalf of the person represented. If this cannot be shown on the balance of probabilities, the representative is considered to be acting in their own name and on their own behalf.
+(4) The Ministry may issue regulations on the customs representative's duty to provide information under the second paragraph and on exceptions from the duty.
+@@ 47 § 9-1
+# General duty to provide information
+Any person who submits a customs duty return under § 9-2 shall give correct and complete information. The person concerned shall act with care and in good faith so that the liability for customs duty is clarified and fulfilled in due time, and shall notify the customs authorities of any errors.
+@@ 48 § 9-2
+# Customs duty return
+(1) A customs duty return shall be submitted by the declarant when goods are declared for the procedure of release for free circulation under the Movement of Goods Act § 4-1. The return shall be given as part of the declaration and contain all information that is of significance for the determination of customs duty.
+(2) The Ministry may issue regulations on the content of the customs duty return.
+@@ 49 § 9-3
+# Determination and calculation of customs duty
+The person who submits a customs duty return under § 9-2 determines the basis for customs duty on submission of the return, and calculates customs duty on the basis determined.
+@@ 50 § 9-4
+# Amendment of a person's own determination
+(1) A person who has submitted a customs duty return under § 9-2, and a person who may become liable for customs duty under § 2-6, may amend information in previously submitted returns by submitting an amendment return. This nevertheless does not apply to a basis that has been determined by the customs authorities, or in areas where the authorities have given notice that the determination is under control.
+(2) An amendment return as mentioned in the first paragraph must have reached the customs authorities no later than three years after the return under § 9-2 was submitted.
+(3) The Ministry may issue regulations on the content and method of submission of the amendment return.
+@@ 51 § 10-1
+# Control information from persons liable for customs duty etc. and third parties
+(1) Any person who is or may become liable for customs duty under §§ 2-3, 2-4 and 2-6 shall, at the request of the customs authorities, give information that may be of significance for that person's duty to calculate customs duty and for the control of this. The duty to provide information under the first sentence takes precedence over any duty of confidentiality imposed on the person concerned by statute or otherwise. Information that concerns the security of the realm may nevertheless only be required to be presented with the consent of the King.
+(2) With the exception of natural persons who do not carry on business activity, any person shall, at the request of the customs authorities, give information that may be of significance for the control of any person's duty to calculate customs duty. Information for the targeting of controls may only be obtained when there are special grounds.
+(3) The provisions of the Movement of Goods Act §§ 8-10 and 8-11 on how the information may be documented apply correspondingly to the disclosure of information under this section.
+@@ 52 § 10-2
+# Control at the premises of the person who has a duty to provide information
+(1) The customs authorities may carry out a control at the premises of a person who is to give information under § 10-1 first and second paragraphs. The person who has a duty to provide information does not have a duty to give access for a control in their private home, unless the person concerned carries on business activity from the home.
+(2) The provisions of the Movement of Goods Act § 8-13 on the conduct of controls apply correspondingly to controls under this section.
+@@ 53 § 10-3
+# Control information from public authorities
+(1) Public authorities, institutions and officials have a duty, at the request of the customs authorities, to give information that may be of significance for the control of customs duty. To the extent necessary, the information shall be given in the form of a transcript of records, copies of documents etc.
+(2) Notwithstanding any duty of confidentiality, the tax authorities, the National Population Register authority and the agricultural authorities shall give information of significance for the customs authorities' control of customs duty.
+@@ 54 § 10-4
+# Bookkeeping orders
+(1) The customs authorities may order persons with a bookkeeping obligation who are covered by § 10-2 to fulfil their duty to arrange the bookkeeping, specification, documentation and storage of accounting information in accordance with rules laid down in or under the Bookkeeping Act.
+(2) A bookkeeping order is directed to the board of the company, cooperative, association, institution or organisation and is sent to each member. A time limit for compliance shall be set. The time limit shall be at least four weeks and no longer than one year.
+@@ 55 § 10-5
+# Appeal against a bookkeeping order
+(1) A person who receives a bookkeeping order under § 10-4 may appeal against the order.
+(2) An appeal, which may be oral, must be made immediately when the person the order concerns is present, and otherwise within three days.
+(3) The person who has given the order shall either reverse it or as soon as possible submit the appeal to the immediately superior administrative body for decision.
+(4) The order shall be complied with even if the appeal has not been decided, unless the person who gave the order grants a postponement. A postponement should be granted if the person who gave the order finds that the appeal raises reasonable doubt about the lawfulness of the order.
+@@ 56 § 11-1
+# Amendment by the customs authorities of the determination of customs duty etc.
+(1) The customs authorities may amend any determination of customs duty when the determination is incorrect. The rules apply correspondingly if there is no determination of customs duty under § 9-3.
+(2) Before the determination is taken up for amendment, the customs authorities shall assess whether there is reason to do so having regard to, among other things, circumstances connected with the person who is to calculate customs duty, the time that has passed, the significance of the question and how well the case is elucidated.
+(3) The customs authorities shall take up the determination for amendment when the amendment follows from or is presupposed in the outcome of legal proceedings.
+@@ 57 § 11-2
+# Time limits for amendment of the determination of customs duty etc.
+(1) The time limit for taking up cases for amendment under § 11-1 is five years from the end of the calendar year in which the ordinary time limit for carrying out the determination under § 9-3 expired.
+(2) The time limit is ten years if the person liable for customs duty is ordered to pay an aggravated surcharge or is reported for a breach of the Penal Code §§ 378 to 380. A decision on amendment made under the ten-year time limit lapses if the decision on the aggravated surcharge is set aside or the report does not lead to a criminal sanction for a breach of the said provisions. The time limit is also ten years in cases where a surcharge is not imposed because the conditions in § 12-4 letter b are fulfilled.
+(3) Unless there is new information in the case, a case concerning amendment of the basis for customs duty in a decision under § 11-1 must be taken up no later than four months after the time of the decision if the amendment is to the disadvantage of the person liable or jointly liable for customs duty. The case must in any event be taken up within the time limits in the first and second paragraphs.
+@@ 58 § 11-3
+# Exceptions from the time limits for taking up the determination of customs duty etc. for amendment
+The time limits in § 11-2 do not prevent the determination from being taken up for amendment
+a. when the amendment follows from, or is presupposed in, the outcome of legal proceedings
+b. as a result of the opinion of the Storting's Ombud for Scrutiny of the Public Administration, in a case to which a person liable or jointly liable for customs duty is a party.
+@@ 59 § 11-4
+# Reduction of customs duty
+The customs authorities may make an individual decision on reduction of customs duty if cases or situations arise that had not been considered when the Storting's resolution on customs duty was adopted, and the customs duty in the individual case has an unintended and clearly unreasonable effect.
+@@ 60 § 12-1
+# Coercive fine
+(1) In order to compel the submission of information that there is a duty to provide, the customs authorities may impose on a person who has a duty to give information under § 10-1 a daily coercive fine when the information is not given within the time limits set. The same applies when there are obvious deficiencies in the information that has been given. A coercive fine may also be imposed on a person who does not comply with a bookkeeping order under § 10-4 within the time limit set.
+(2) The total coercive fine under the first paragraph first and second sentences may not exceed 50 times the court fee, cf. the Court Fees Act § 1 second paragraph.
+(3) A coercive fine under the first paragraph third sentence shall amount to one court fee per day. In special cases the coercive fine may be set lower or higher, but not higher than ten court fees per day. The total coercive fine may not exceed one million kroner.
+(4) For decisions on a coercive fine, advance notice under the Public Administration Act § 16 may be omitted. In the notification of a decision on a coercive fine, the customs authorities shall give information on which duties are not considered to have been fulfilled, the time limit after which the coercive fine begins to run and the amount of the coercive fine.
+@@ 61 § 12-2
+# Administrative fine
+(1) The customs authorities may impose an administrative fine on a person who does not cooperate in a control under § 10-2.
+(2) An administrative fine may amount to up to 50 times the court fee, cf. the Court Fees Act § 1 second paragraph.
+(3) An administrative fine is not imposed if compliance was impossible owing to circumstances that were not attributable to the person responsible.
+(4) The Ministry may issue regulations on the setting of the amount of administrative fines.
+@@ 62 § 12-3
+# Surcharge
+(1) A surcharge is imposed on a person liable for customs duty who gives incorrect or incomplete information to the customs authorities or fails to give information that there is a duty to provide, when the failure to provide information or the breach of duty may lead to duty advantages.
+(2) The surcharge is calculated at 20 per cent of the duty advantage that has been or could have been obtained.
+(3) A surcharge is not imposed when the conduct of the person liable for customs duty must be considered excusable.
+(4) A surcharge may be determined at the same time as the customs duty on which it is to be calculated, or by a later separate determination. The time limits in §§ 11-2 and 11-3 apply correspondingly.
+@@ 63 § 12-4
+# Exceptions from the surcharge
+(1) A surcharge is not determined
+a. when the incorrect or incomplete information is due to obvious errors of calculation or writing
+b. when the person liable for customs duty voluntarily corrects or supplements information that has been given or relied on previously, so that the correct customs duty can be determined. This does not apply if the correction may be considered to have been prompted by control measures that have been or will be initiated, or by information that the customs authorities have received from others.
+c. when the person liable for customs duty is dead
+d. when the surcharge for the individual matter will be less than 1,000 kroner.
+(2) The customs authorities may refrain from imposing a surcharge when customs duty has been determined at rates that are significantly higher than is necessary to safeguard national needs for protection, and the customs duty is of such an amount that it is unreasonable to impose a surcharge.
+@@ 64 § 12-5
+# Aggravated surcharge
+(1) An aggravated surcharge is imposed on a person liable for customs duty who intentionally or with gross negligence gives the customs authorities incorrect or incomplete information, or fails to give information that there is a duty to provide, when the person concerned understands or ought to understand that this may lead to duty advantages. An aggravated surcharge may only be imposed in addition to a surcharge under § 12-3.
+(2) An aggravated surcharge may be determined in a separate decision at the same time as or after the determination of a surcharge under § 12-3. The provision in § 12-3 fourth paragraph second sentence applies correspondingly.
+(3) The aggravated surcharge is calculated at 20 or 40 per cent of the duty advantage that has been or could have been evaded.
+@@ 65 § 12-6
+# Penalty for failure to cooperate in a control
+Any person who fails to cooperate in a control under § 10-2 shall be punished by a fine or imprisonment for up to six months or both.
+@@ 66 § 12-7
+# Deferred implementation of a decision on a sanction
+(1) Decisions on a surcharge and decisions on an administrative fine shall not be implemented before the time limit for appeal has expired or the appeal has been decided.
+(2) If the person on whom a surcharge or administrative fine has been imposed wishes to have the validity of the decision reviewed by the courts, the decision shall, if the parties so request, not be implemented until after the time limit for legal proceedings has expired or a final court decision has been made.
+@@ 67 § 12-8
+# Time limit for legal proceedings against decisions of the customs authorities
+(1) Legal proceedings concerning an individual decision on the determination of customs duty must be brought within six months after the decision was sent to the person liable or jointly liable for customs duty. Reinstatement may be granted for failure to observe the time limit under the Dispute Act §§ 16-12 to 16-14.
+(2) The time limit for legal proceedings is interrupted if the disputed question is brought by complaint before the Storting's Ombud for Scrutiny of the Public Administration. A new time limit for legal proceedings of six months runs from when the Ombud's notification that the processing has been concluded has reached the person liable or jointly liable for customs duty, or from when that person is notified of the authorities' reply to the Ombud's request for renewed consideration. The time limit for legal proceedings under the first paragraph is nevertheless not interrupted if the complaint does not lead to a decision on the merits by the Ombud and this is due to intentional conduct on the part of the person liable or jointly liable for customs duty.
+(3) The time limit for legal proceedings in the first paragraph first sentence does not apply when legal proceedings are brought against the decision of the first instance under the Public Administration Act § 27 b second sentence.

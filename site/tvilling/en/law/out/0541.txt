@@ -1,0 +1,88 @@
+@@ 0 § kapI
+# I
+The following amendments are made to the Act of 19 June 2026 no. 41 on excise duties:
+New § 12-10 shall read:
+§ 12-10. Exemption from duty for fishing, sealing and whaling
+Mineral products for fishing, sealing and whaling are exempt from duty.
+New §§ 13-1 to 13-3 shall read:
+§ 13-1. Liability to duty
+Duty shall be calculated on petroleum that is burned and natural gas that is released into the air, and on CO 2 that is separated from petroleum and released into the air, in cases where the emission takes place on an installation used in connection with the extraction or transport of petroleum. This also includes mobile installations that are connected to the fixed installation by a gangway. Other mobile installations and the drilling of exploration wells are not covered by the duty.
+Duty shall be calculated for installations used in
+a. Norwegian internal waters, Norwegian territorial waters and on the continental shelf, cf. the Petroleum Act § 1-6 letter l
+b. adjacent sea areas outside the continental shelf to the extent that the extraction of petroleum is reserved for Norway by agreement with another state
+c. sea areas outside the continental shelf as regards Norwegian facilities for the transport of petroleum
+d. the realm as regards facilities covered by the Petroleum Taxation Act § 3 letter b third sentence.
+If the extraction takes place from petroleum deposits that extend across the median line towards another state, cf. second paragraph letter b, duty shall be calculated only on the quantities that correspond to the Norwegian licensees' ownership shares in the installation.
+The duty shall be calculated when the emission takes place.
+The Ministry may issue regulations on measurement and the duty to measure, including on equipment, procedure, corrections of measurement results and documentation.
+§ 13-2. Registration in the Excise Duty Register
+Operators for a production licence or a permit for the construction and operation of installations for the transport and utilisation of petroleum, which applies to the installation where petroleum is burned or natural gas is released, shall be registered in the Excise Duty Register.
+§ 13-3. Person liable to duty
+The duty shall be calculated by the person who is or shall be registered in the Excise Duty Register.
+The licensees under the production licence or the permit for the construction and operation of installations for the transport and utilisation of petroleum that applies to the installation where petroleum is burned, natural gas is released into the air and CO 2 is separated from petroleum and released into the air, are jointly and severally liable for the duty.
+@@ 1 § kapI
+# I
+In the Act of 7 May 2020 no. 37 on medical devices, § 1 first paragraph shall read:
+Regulation (EU) 2017/745 on medical devices, as incorporated in the EEA Agreement Annex II, chapter XXX no. 11, applies as law. The Regulation applies with the adaptations that follow from Annex II, Protocol 1 to the Agreement and the Agreement otherwise, and with the amendments that follow from
+- Regulation (EU) 2020/561
+- Regulation (EU) 2023/502
+- Regulation (EU) 2023/607
+- Regulation (EU) 2023/2197, as amended by
+- Regulation (EU) 2025/788
+- Regulation (EU) 2024/568
+- Regulation (EU) 2024/1860
+- Regulation (EU) 2025/1920
+@@ 2 § kapI
+# I
+In the Act of 17 December 1982 no. 86 on court fees, § 14 second paragraph shall read:
+For a petition for a forced sale under the Enforcement Act chapter 8, 1.04 times the court fee is payable, and in addition 2.2 times the court fee when a decision to carry out the forced sale is made.
+@@ 3 § kapII
+# II
+The Act applies from 1 January 2027.
+@@ 4 § kapI
+# I
+The following amendments are made to the Act of 24 April 2020 no. 31 on religious and life stance communities:
+New § 20 a shall read:
+§ 20 a. Duty of confidentiality
+Priests in the Church of Norway, priests and religious leaders in registered religious communities and persons with corresponding functions in registered life stance communities have a duty of confidentiality regarding information that has been confided to them in their position, and that is not generally known or generally available.
+The duty of confidentiality applies correspondingly to assistants who in their position have gained knowledge of confidences under the first paragraph. The person who has a duty of confidentiality under the first paragraph shall inform the assistant of the duty of confidentiality. Criminal liability under the Penal Code § 209 applies to the assistant only if such information has been given.
+If the registration of a religious or life stance community is withdrawn under the Religious Communities Act § 4 second or third paragraph, the duty of confidentiality applies to information that is confided for five years from when the registration ceased with final effect.
+The duty of confidentiality does not apply to the extent that the person who is entitled to confidentiality consents to the information being shared.
+The duty of confidentiality does not prevent notifying the child welfare service in situations as mentioned in the Child Welfare Act § 13-2 first paragraph letters a to e, or sharing the information with others as far as is necessary to avoid danger to life or health.
+@@ 5 § kapII
+# II
+In the Act of 20 May 2005 no. 28 on punishment, § 211 shall read:
+§ 211. Breach of the duty of confidentiality for certain professional groups
+A fine or imprisonment for up to 1 year shall be imposed on defence counsel in criminal cases, mediators in matrimonial cases, and their assistants, who without justification disclose, or fail to prevent others from gaining access to or knowledge of, secrets that have been confided to them or their superiors in connection with the position or the assignment.
+@@ 6 § kapIII
+# III
+In the Act of 22 May 1981 no. 25 on legal procedure in criminal cases, § 119 first paragraph shall read:
+Without the consent of the person who is entitled to secrecy, the court may not receive testimony from priests and others with a duty of confidentiality under the Religious Communities Act § 20 a first or third paragraph, lawyers, defence counsel in criminal cases, patent attorneys entered on the list mentioned in Article 134 no. 1 of the Convention on the Grant of European Patents of 5 October 1973, mediators in matrimonial cases, doctors, psychologists, pharmacists, midwives or nurses about anything that has been confided to them in their position.
+@@ 7 § kapIV
+# IV
+In the Act of 17 June 2005 no. 90 on mediation and procedure in civil disputes, § 22-5 first paragraph first sentence shall read:
+The court may not receive evidence from priests and others with a duty of confidentiality under the Religious Communities Act § 20 a first or third paragraph, lawyers, defence counsel in criminal cases, patent attorneys entered on the list mentioned in Article 134 no. 1 of the Convention on the Grant of European Patents of 5 October 1973, mediators in matrimonial cases, doctors, psychologists, pharmacists, midwives or nurses about anything that has been confided to them in their position.
+@@ 8 § kapV
+# V
+1. The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+2. The exception in the Religious Communities Act § 20 a fifth paragraph does not apply to secrets that were confided to priests in the Church of Norway, priests in registered religious communities and heads of registered religious communities who are religious leaders, before this Act entered into force. To secrets that were confided to heads of registered religious communities who are not religious leaders, before this Act entered into force, the Penal Code § 211 applies as it read before this Act entered into force. The King may issue further transitional provisions.
+@@ 9 § kapI
+# I
+The following amendments are made to the Act of 12 December 2003 no. 108 on compensation of value added tax for municipalities, county authorities etc.:
+§§ 9 and 10 are repealed.
+@@ 10 § kapII
+# II
+The Act enters into force on 1 January 2027 with effect for claims for compensation that are attributed to a period from and including this date.
+@@ 11 § kapI
+# I
+The following amendments are made to the Act of 19 June 2009 no. 58 on value added tax:
+§ 6-8 first and second paragraphs shall read:
+(1) The supply of passenger vehicles that use only electricity for propulsion, and where the electricity is supplied from a battery pack that can be charged from an external power source, is exempt from value added tax for consideration up to and including NOK 150,000.
+(2) The leasing of passenger vehicles that use only electricity for propulsion, and where the electricity is supplied from a battery pack that can be charged from an external power source, is exempt from value added tax if the leasing enterprise's cost price for the leased passenger vehicle is NOK 150,000 or lower. If the cost price is higher, value added tax shall be calculated on the rent multiplied by the cost price exceeding NOK 150,000 divided by the cost price. Leasing means the hiring out of a passenger vehicle where the rental period under a written agreement is at least 30 days.
+§ 6-28 sixth paragraph shall read:
+(6) The exemption does not apply to the transport of postal items from the VAT area that are franked with means of franking marked «Norge» or «Noreg», unless bulk mailings are concerned.
+@@ 12 § kapII
+# II
+The Act enters into force on 1 January 2027.
+For vehicles that are covered by § 6-8 second paragraph and that have been delivered to the lessee before 1 January 2027, the following transitional rule applies:
+The leasing of passenger vehicles is exempt from value added tax if the leasing enterprise's cost price for the leased passenger vehicle is NOK 300,000 or lower. If the cost price is higher, value added tax shall be calculated on the rent multiplied by the cost price exceeding NOK 300,000 divided by the cost price. This also applies if the leasing agreement is transferred to a new lessee.
