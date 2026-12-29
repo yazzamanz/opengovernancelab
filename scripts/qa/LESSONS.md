@@ -605,3 +605,9 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
   - For every new place layer from an outside register, run `people.without_people` over every string field of a real make, and count the hits.
   - The privacy scan must cover every new export folder.
 - **Also:** a tester's report quoted the names. Before posting any review, grep it for the hits and mask them. Leave the names out entirely, not only the person's part: a barnehage's own name identifies its sole owner.
+
+## 29 Dec 2026: a stacked PR merged into its parent branch, not main (P29h)
+- **What happened:** batch P29h tested main + #1202 + #1203 + #1204 as one tree. #1203 and #1204 still had their parent branches (claude/1153-parts-5 and parts-6) as base, so GitHub merged them there. Only #1202 reached main, and the script's last check caught it: "main's tree is not the tested tree".
+- **Check:** merge_batch.sh now refuses any PR whose base is not main.
+- **For stacks:** merge one part, have its builder point the next part at main, then merge that.
+- **To recover:** a PR from the top parent branch into main, whose merge tree equals the tested tree.

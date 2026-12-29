@@ -22,6 +22,7 @@ prev=$(git -C $REPO rev-parse origin/main)
 for item in "$@"; do
   IFS=: read -r n want review <<< "$item"
   [ -f "$review" ] || { echo "no review file for $n: $review"; exit 1; }
+  base=$(gh api $R/pulls/$n --jq .base.ref); [ "$base" = main ] || { echo "#$n has base $base, not main: a merge would not reach main (P29h, 29 Dec)"; exit 1; }
   git -C $REPO fetch -q origin "pull/$n/head:refs/qa/pr$n"
   [ "$(git -C $REPO rev-parse --short=7 refs/qa/pr$n)" = "$want" ] || { echo "head of $n moved"; exit 1; }
   out=$(git -C $REPO merge-tree --write-tree $prev refs/qa/pr$n) || { echo "$n does not merge cleanly onto the batch so far"; exit 1; }
@@ -45,10 +46,7 @@ for item in "$@"; do
   title="Merge pull request #$n from $label"
   if [ $i -lt $last ] || [ "${DEPLOY:-1}" = 0 ]; then title="$title [skip netlify]"; fi
   # Merge first, then say "merged": a review must never claim a merge that GitHub refused.
-  # The body is the PR's title. A merge that is meant to build must not carry "[skip netlify]" from that title either.
-  body=$(gh api $R/pulls/$n --jq .title)
-  case "$title" in *"[skip netlify]"*) ;; *) body=$(printf '%s' "$body" | sed 's/ *\[skip netlify\]//g');; esac
-  gh api -X PUT $R/pulls/$n/merge -f sha=$full -f merge_method=merge -f commit_title="$title" -f commit_message="$body" --jq '.sha[0:7]+" "+.message' || { echo "GitHub refused to merge #$n; stopped, no review posted for it"; exit 1; }
+  gh api -X PUT $R/pulls/$n/merge -f sha=$full -f merge_method=merge -f commit_title="$title" --jq '.sha[0:7]+" "+.message' || { echo "GitHub refused to merge #$n; stopped, no review posted for it"; exit 1; }
   gh api -X POST $R/pulls/$n/reviews -f commit_id=$full -f event=COMMENT -F body=@$review --jq .html_url
 done
 git -C $REPO fetch -q origin main
