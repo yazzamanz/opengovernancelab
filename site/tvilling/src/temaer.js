@@ -52,7 +52,7 @@ const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Annet"],
       "Egen drift, mill. kr",
       "Milliarder kroner",
       "Året før",
-      "ROBEK",
+      "{ROBEK}",
       "Årsverk",
     ],
     Demografi: ["Innbyggere 2026", "80 år og eldre i 2040", "Hvem er den for", "Kommuner", "Kan angå kommuner"],
@@ -79,7 +79,7 @@ function addAspects() {
       },
       ...o,
     }),
-    pc = (x) => (x >= 0 ? "+" : "−") + nf(Math.abs(x), 1) + " %";
+    pc = (x) => sg(x, 1) + " %";
   const users = new Map(),
     n0 = KOM.law.length;
   KOM.law.forEach((L) => L.forEach(([k]) => users.set(k, (users.get(k) || 0) + 1)));
@@ -508,7 +508,7 @@ function addAspects() {
     }),
   );
   put3({ ...old["Fylke eller by"], off: 0, wd: 150 });
-  put3({ ...old.ROBEK, wd: 110, tip: "Statens register over kommuner i økonomisk ubalanse" });
+  put3({ ...old[bY("{ROBEK}")], wd: 190, tip: ROBEKIS + " " + rbFrom() });
   put3(old["Første året"]);
   put3(old.Kilde);
   Q.cols.splice(0, Q.cols.length, ...N);

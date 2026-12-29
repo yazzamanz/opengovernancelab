@@ -4,7 +4,7 @@ let MIXED = "Claude Opus 5.6, Claude Fable 5.2 og Regel-IDE",
 /* The date and the models of one part of the data, as [when, model] for ``kib``. ``part`` is a file and a place in it, as ``ai`` in om.json names them. */
 const madeBy = (part, when, model) => {
   const R = (ABOUT?.ai || []).filter((r) => r.file + " " + r.part === part && r.written_on),
-    names = [...new Set(R.flatMap((r) => r.generated_by).map(modelName))].filter((n) => !/^program\b/.test(n)).sort();
+    names = [...new Set(R.flatMap((r) => r.generated_by || []).map(modelName))].filter((n) => !/^program\b/.test(n)).sort();
   if (!names.length) return [when, model];
   const last = R.map((r) => r.written_on)
     .sort()

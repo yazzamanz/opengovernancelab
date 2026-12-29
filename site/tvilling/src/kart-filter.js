@@ -274,7 +274,9 @@ OVER.unshift(
         "bhg",
         "Barnehager",
         UDIR,
-        (L) => nf(L.length) + " barnehager i landet. Sirklene er antall barn. Familiebarnehager vises uten navn og omtrent der de er.",
+        (L) =>
+          nf(L.length) +
+          " barnehager i landet. Sirklene er antall barn. Familiebarnehager og barnehager som én person eier, vises uten navn og omtrent der de er.",
         [],
       ],
       ["brann", "Brannstasjoner", DSBK, (L) => nf(L.length) + " stasjoner i landet.", []],
@@ -670,6 +672,7 @@ async function buildMany(C) {
       }
     }),
   );
+  const read = C.filter((c) => svcOf(komAt(c))).length; // the kommuner whose pages we have read
   for (const r of both.values()) {
     if (r.bill) continue;
     const n = r.at2.length;
@@ -677,7 +680,11 @@ async function buildMany(C) {
       r.kind === 1
         ? n
           ? "Funnet hos " + (n < 3 ? r.at2.join(" og ") : nf(n) + " av " + nf(C.length))
-          : "Ikke funnet"
+          : !read
+            ? "Ikke lest"
+            : read < C.length
+              ? "Ikke funnet hos de " + nf(read) + " vi har lest"
+              : "Ikke funnet"
         : r.own
           ? nf(r.own) + (r.own === 1 ? " egen forskrift" : " egne forskrifter")
           : "Gjelder alle";
@@ -696,11 +703,13 @@ async function buildMany(C) {
   B.sort = B.cols.findIndex((q) => q.h === "Skiller seg ut");
   const M = DATA.kom.m,
     sum = (f) => C.reduce((n, c) => n + (f(c) || 0), 0),
-    last = (o) => (o ? o[Object.keys(o).sort().pop()] : 0),
+    last = (o) => (o ? o[Object.keys(o).sort().pop()] : null),
+    has = C.filter((c) => last(M.local[c]) != null).length,
     nk = (k) => R.reduce((n, r) => n + (r.kind === k ? 1 : 0), 0);
   return Object.assign(B, {
     codes: C,
     rows: R,
+    noOwn: P.some((p) => p.noOwn),
     name: "I utvalget",
     title: nameOf(C),
     geo: B.geo.filter((k) => !k.startsWith("b-")),
@@ -714,7 +723,9 @@ async function buildMany(C) {
     kpis: () => [
       [nf(C.length), C.length === 1 ? "kommune" : "kommuner", null, "law"],
       [nf(sum((c) => KS.rows.find((r) => r.id === "k" + c)?.people)), "innbyggere", null, "svc"],
-      [nf(sum((c) => last(M.local[c]))), "lokale forskrifter", null, "reg"],
+      ...(has
+        ? [[nf(sum((c) => last(M.local[c]))), "lokale forskrifter" + (has < C.length ? " i " + nf(has) + " av dem" : ""), null, "reg"]]
+        : []),
       [nf(nk(1)), "tjenester kommuner gir", null, "in"],
       [nf(nk(5)), "skoler og barnehager", null, "guide"],
     ],

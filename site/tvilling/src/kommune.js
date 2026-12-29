@@ -271,7 +271,7 @@ function deskDraw() {
     so = standOut(M).slice(0, 6),
     T2 = KMD.t.map((_, k) => topic(k, c)),
     hv = KOM.law[i],
-    svN = new Set([...KOM.page[i], ...KOM.form[i]]).size,
+    svN = svcOf(i),
     own = new Map(hv),
     all = [...new Set(T2.flatMap((t) => t.com))].sort((a, b) => (own.get(b) || 0) - (own.get(a) || 0) || docRow(b).size - docRow(a).size),
     nyt = all.filter((d) =>
@@ -387,15 +387,22 @@ function deskDraw() {
           ? el(
               "ul",
               {},
-              el("li", {}, "Per innbygger: ", el("b", {}, nf(g[2]) + " kr")),
-              el("li", {}, "Endret av Stortinget: ", el("b", {}, (g[1] >= 0 ? "+" : "−") + nf(Math.abs(g[1] / 1000), 1) + " mill. kr")),
-              M.rb == null
+              el("li", {}, "Delt på innbyggerne i " + KS.now + ": ", el("b", {}, nf((g[0] * 1000) / r.people) + " kr")),
+              el(
+                "li",
+                {},
+                "Endret fra regjeringens forslag i oktober: ",
+                el("b", {}, g[1] == null ? "ikke oppgitt" : g[1] ? (g[1] > 0 ? "+" : "−") + krn(Math.abs(g[1]) * 1000) : "nei"),
+              ),
+              M.rb == null || !rbOn()
                 ? null // the register was not read: nothing is said
                 : el(
                     "li",
                     {},
-                    "ROBEK, registeret over kommuner i ubalanse: ",
-                    el("b", {}, M.rb ? "står på listen" : "står ikke på listen"),
+                    el("span", { title: ROBEKIS }, "ROBEK-listen per " + rbOn() + ": "),
+                    el("b", {}, M.rb ? "sto på listen" : "sto ikke på listen"),
+                    " ",
+                    rbLink(),
                   ),
               M.b
                 ? el(
@@ -419,7 +426,12 @@ function deskDraw() {
             el("b", {}, DATA.kom.m.local[c] ? nf(DATA.kom.m.local[c][Object.keys(DATA.kom.m.local[c]).sort().pop()]) : "–"),
             "lokale forskrifter",
           ),
-          el("button", { type: "button", class: "bigb", onclick: () => kindSet(1) }, el("b", {}, nf(svN)), "tjenester funnet"),
+          el(
+            "button",
+            { type: "button", class: "bigb", onclick: () => kindSet(1) },
+            el("b", {}, svN ? nf(svN) : "–"),
+            svN ? "tjenester funnet" : "Tjenestene er ikke lest",
+          ),
         ),
       ),
     ),
@@ -551,12 +563,9 @@ Object.assign(WT2, {
       } catch {
         KLINK = {};
       }
-    let lok = [];
-    try {
-      const L = (await getF("lok-" + x.c.slice(0, 2) + ".json"))[x.c] || [],
-        R = new Set(q.rules);
-      lok = L.filter((l) => l[3].some((b) => R.has(docOf(b[0]))));
-    } catch {}
+    const R = new Set(q.rules),
+      lok = (await readLok(x.c))?.filter((l) => l[3].some((b) => R.has(docOf(b[0])))),
+      read = svcOf(komAt(x.c)) > 0;
     const fig = (id) => figBox(id, M, T, x.c);
     return {
       r: null,
@@ -572,8 +581,8 @@ Object.assign(WT2, {
       ],
       facts: [
         ["Tall", nf(T.f.length)],
-        ["Tjenester funnet", nf(fnd.length) + " av " + nf(q.sv.length)],
-        ["Lokale forskrifter", nf(lok.length)],
+        ["Tjenester funnet", read ? nf(fnd.length) + " av " + nf(q.sv.length) : "Ikke lest"],
+        ["Lokale forskrifter", lok ? nf(lok.length) : "Ikke lest"],
         ["Regler bak", nf(q.rules.length)],
         ["Regler som endres", nf(q.com.length)],
       ],
@@ -591,8 +600,8 @@ Object.assign(WT2, {
           kilde: KMD.f[id].u.replace("{code}", x.c),
         })),
         utsikter: O.map((o) => ({ hva: KMD.o[o[0]][0], verdi: o[1], periode: o[2] })),
-        tjenester: q.sv.map((s) => ({ navn: s[0].name, funnet: s[1] || "ikke funnet" })),
-        lokale_forskrifter: lok.map((l) => l[0]),
+        tjenester: q.sv.map((s) => ({ navn: s[0].name, funnet: s[1] || (read ? "ikke funnet" : "ikke lest") })),
+        lokale_forskrifter: lok ? lok.map((l) => l[0]) : "ikke lest",
       },
       tabs: [
         [
@@ -663,7 +672,7 @@ Object.assign(WT2, {
             ),
           ],
         ],
-        q.sv.length
+        q.sv.length && read
           ? [
               "tj",
               "Tjenester",
@@ -695,8 +704,10 @@ Object.assign(WT2, {
           "Regler",
           q.rules.length,
           [
-            el("h3", {}, "Kommunens egne forskrifter (" + nf(lok.length) + ")"),
-            ulist(lok, (l) => [out("https://lovdata.no/dokument/" + l[2], l[0]), el("span", { class: "soft" }, " " + dn(l[1]))], 15),
+            el("h3", {}, "Kommunens egne forskrifter" + (lok ? " (" + nf(lok.length) + ")" : "")),
+            lok
+              ? ulist(lok, (l) => [out("https://lovdata.no/dokument/" + l[2], l[0]), el("span", { class: "soft" }, " " + dn(l[1]))], 15)
+              : notRead(),
             el(
               "div",
               { class: "aih" },
@@ -795,14 +806,11 @@ Object.assign(WT2, {
     const nm = komName(x.c),
       i = komAt(x.c);
     await getKm(x.c);
-    let L = [];
-    try {
-      L = (await getF("lok-" + x.c.slice(0, 2) + ".json"))[x.c] || [];
-    } catch {}
-    const own = new Map(KOM.law[i]),
+    const L = await readLok(x.c),
+      own = new Map(KOM.law[i]),
       T2 = KMD.t.map((_, k) => topic(k, x.c)),
       com = [...new Set(T2.flatMap((t) => t.com))].sort((a, b) => (own.get(b) || 0) - (own.get(a) || 0) || docRow(b).size - docRow(a).size),
-      old = [...L].sort((a, b) => (a[1] < b[1] ? -1 : 1));
+      old = [...(L || [])].sort((a, b) => (a[1] < b[1] ? -1 : 1));
     return {
       r: null,
       A,
@@ -811,19 +819,24 @@ Object.assign(WT2, {
       ai: ["", "KI har koblet reglene til kommunale tjenester. Forskriftene og det de bygger på, er fra Norsk Lovtidend.", WHEN, MIXED],
       go: [],
       facts: [
-        ["Lokale forskrifter", nf(L.length)],
+        ["Lokale forskrifter", L ? nf(L.length) : "Ikke lest"],
         ["Lover og forskrifter bak dem", nf(own.size)],
         ["Regler som endres", nf(com.length)],
       ],
-      raw: { kommune: nm, lokale_forskrifter: L.map((l) => ({ navn: l[0], dato: l[1], kilde: "https://lovdata.no/dokument/" + l[2] })) },
+      raw: {
+        kommune: nm,
+        lokale_forskrifter: L ? L.map((l) => ({ navn: l[0], dato: l[1], kilde: "https://lovdata.no/dokument/" + l[2] })) : "ikke lest",
+      },
       tabs: [
         [
           "lok",
           "Lokale forskrifter",
-          L.length,
+          L?.length || 0,
           [
             el("p", { class: "soft" }, "Kunngjort i Norsk Lovtidend, nyeste først. Noen kan være avløst av nyere."),
-            ulist(L, (l) => [out("https://lovdata.no/dokument/" + l[2], l[0]), el("span", { class: "soft" }, " " + dn(l[1]))], 60),
+            L
+              ? ulist(L, (l) => [out("https://lovdata.no/dokument/" + l[2], l[0]), el("span", { class: "soft" }, " " + dn(l[1]))], 60)
+              : notRead(),
           ],
         ],
         [
@@ -882,6 +895,17 @@ Object.assign(WT2, {
     };
   },
 });
+/* The services found at a kommune. None at all means that its pages were not read, and not that it has none. */
+const svcOf = (i) => new Set([...KOM.page[i], ...KOM.form[i]]).size;
+/* The kommune's own regulations: null when the file did not come, and that is not the same as none. */
+const readLok = async (c) => {
+  try {
+    return (await getF("lok-" + c.slice(0, 2) + ".json"))[c] || [];
+  } catch {
+    return null;
+  }
+};
+const notRead = () => el("p", {}, "Forskriftene kom ikke fram. Lukk vinduet og åpne det igjen for å prøve på nytt.");
 /* The figures in the left bar are the kommune's own when one is locked */
 function deskKpis() {
   const r = lockR(),
@@ -893,7 +917,7 @@ function deskKpis() {
     sp = KOM.fig.findIndex((f) => f[0] === "sparepenger"),
     v = KOM.v[sp]?.[i];
   return [
-    [nf(r.people), "innbyggere" + (P != null ? ", " + (P >= 0 ? "+" : "−") + nf(Math.abs(P), 1) + " % til 2040" : ""), null, "law"],
+    [nf(r.people), "innbyggere" + (P != null ? ", " + sg(P, 1) + " % til 2040" : ""), null, "law"],
     [
       nf(m.old[c]["2040"], 1) + " %",
       "er 80 år eller eldre i 2040, " + nf(m.old[c][Object.keys(m.old[c]).sort()[0]], 1) + " % i dag",
@@ -904,7 +928,7 @@ function deskKpis() {
     ],
     v != null ? [nf(v, 1) + " %", "i sparepenger, av inntektene i " + fdef("sparepenger")[7], null, "in"] : null,
     [L ? nf(L[Object.keys(L).sort().pop()]) : "–", "lokale forskrifter", null, "reg"],
-    [nf(new Set([...KOM.page[i], ...KOM.form[i]]).size), "tjenester vi har funnet", null, "guide"],
+    svcOf(i) ? [nf(svcOf(i)), "tjenester vi har funnet", null, "guide"] : null, // none at all: the pages were not read
   ].filter(Boolean); // a figure that is missing is left out, and is never a nought
 }
 const rowLink = (o) => {

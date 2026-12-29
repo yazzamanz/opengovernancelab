@@ -961,37 +961,36 @@ const WT2 = {
       tabs = [["det", "Detaljer", 0, whole]];
     if (r.level === "k") {
       WD ||= await getF("win.json");
-      let L = [];
-      try {
-        L = (await getF("lok-" + r.code.slice(0, 2) + ".json"))[r.code] || [];
-      } catch {}
+      const L = await readLok(r.code);
       const pg = WD.tj.flatMap((t, i) => t.pg.filter((p) => p[0] === r.name || r.name.startsWith(p[0] + " ")).map((p) => [i, ...p]));
       tabs.push(
         [
           "lokale",
           "Lokale forskrifter",
-          L.length,
+          L?.length || 0,
           [
             el("p", { class: "soft" }, "Nyeste først. Trykk for å lese dem hos Lovdata."),
-            ulist(
-              L,
-              (l) => [
-                out("https://lovdata.no/dokument/" + l[2], l[0]),
-                el("span", { class: "soft" }, " " + dn(l[1])),
-                l[3].length
-                  ? el(
-                      "span",
-                      { class: "soft" },
-                      ". Bygger på ",
-                      l[3].flatMap((b, z) => [
-                        z ? ", " : "",
-                        docOf(b[0]) != null ? wbtn(b[2] + " " + parN(b[1]), { t: "law", k: b[0] }) : b[2],
-                      ]),
-                    )
-                  : null,
-              ],
-              60,
-            ),
+            !L
+              ? notRead()
+              : ulist(
+                  L,
+                  (l) => [
+                    out("https://lovdata.no/dokument/" + l[2], l[0]),
+                    el("span", { class: "soft" }, " " + dn(l[1])),
+                    l[3].length
+                      ? el(
+                          "span",
+                          { class: "soft" },
+                          ". Bygger på ",
+                          l[3].flatMap((b, z) => [
+                            z ? ", " : "",
+                            docOf(b[0]) != null ? wbtn(b[2] + " " + parN(b[1]), { t: "law", k: b[0] }) : b[2],
+                          ]),
+                        )
+                      : null,
+                  ],
+                  60,
+                ),
           ],
         ],
         [

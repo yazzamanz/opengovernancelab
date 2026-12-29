@@ -320,7 +320,7 @@ function kommuneSurface() {
     name: r[1],
     fylke: r[2],
     people: r[3],
-    robek: r[4],
+    robek: rbOn() ? r[4] : null,
     level,
     kind: 0,
     dep: -1,
@@ -444,7 +444,7 @@ function kommuneSurface() {
             return v == null ? "–" : nf(v, 1) + " %";
           },
         },
-        { h: "ROBEK", off: 1, v: (r) => (r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei") },
+        { h: bY("{ROBEK}"), off: 1, v: (r) => (r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei") },
         { h: "Kilde", off: 1, v: () => m().src[0], l: () => m().src[1] },
       ],
       sort: 2,
@@ -461,7 +461,7 @@ function kommuneSurface() {
       facts: (r) => [
         [r.level === "k" ? "Fylke" : "By", r.fylke],
         ["Innbyggere", nf(r.people) + " i " + now],
-        ...(r.robek ? [["Økonomi", "Står på ROBEK-listen, statens register over kommuner i ubalanse"]] : []),
+        ...(r.robek ? [["Økonomi", el("span", {}, "Sto på ROBEK-listen " + rbOn() + ". " + ROBEKIS + " ", rbLink())]] : []),
         ...MEAS.filter((x) => x.level === r.level && x.part !== "Hva tjenestene koster" && x.part !== "fig")
           .map((x) => {
             const v = latest(r, x);
@@ -511,7 +511,9 @@ function kommuneSurface() {
             " kommuner hadde disposisjonsfond under 3 prosent av driftsinntektene i " +
             fund +
             ". " +
-            (L.some((r) => r.robek != null) ? nf(L.filter((r) => r.robek).length) + " av dem står på ROBEK-listen." : ""),
+            (L.some((r) => r.robek != null)
+              ? nf(L.filter((r) => r.robek).length) + " av dem sto på ROBEK-listen " + rbOn() + ". " + rbFrom()
+              : ""),
           read: "Med lite på bok kan én dårlig vinter eller én dyr sak gi kutt i tjenestene. Grensen på 3 prosent er KIs valg.",
           ask: "Se dem sammen med andelen eldre. Noen får begge problemene samtidig.",
         },

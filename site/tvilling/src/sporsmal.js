@@ -46,7 +46,7 @@ const QS = {
         "Eldre og omsorg, kr per innb.",
         "Årsverk i administrasjon",
         "Folketall til 2040",
-        "ROBEK",
+        "{ROBEK}",
         "Fylke eller by",
       ],
       act: ["okonomi", "admin"],
