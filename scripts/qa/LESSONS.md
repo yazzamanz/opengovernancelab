@@ -632,3 +632,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - `ogl_publish export` from main failed over portal-data-0da5af… and 19a693c4…: `no such column: x.at_once_names_effect` (#1182 merged 05:41). A tester must export over the release made from the same main, or add the column as NULL in a scratch copy and say so.
 - **Check:** before a tester exports, compare `portal_data.py key` on the tree with the release's key, and name the release used in the review.
 - A build without Regel-IDE input always fails «every service is in one field»: rusmiddelproblemer gets its field only via `part_of` from Regel-IDE's `covers` (servicesources.py:125). portal-data has Regel-IDE, so it passes there. Testers' partial builds must say when they leave Regel-IDE out.
+
+## 29 Dec: don't rerun the full suite locally when GitHub already ran it on the merged tree
+- #1213 waited about 25 minutes. QA's local full suite crawled at 2% while ten testers shared the machine.
+- When a PR's head already contains main, the merge commit's tree is the head's tree. GitHub's full suites on that head (packaged and editable) are then the gate on the exact merged tree.
+- **Check:** `git merge-base --is-ancestor origin/main HEAD` and green suites on the head are enough to merge one PR. Keep the local stacked run for batches, where the tree is new.
