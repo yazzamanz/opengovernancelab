@@ -38,7 +38,7 @@ const WT2 = {
       let c = -1,
         m = 0;
       for (const s of L.s) {
-        if (w && !(parN(s[0]) + " " + (s[1] || "") + " " + s[2]).toLowerCase().includes(lw)) continue;
+        if (w && !(parN(s[0]) + " " + (s[1] || "") + " " + s[2] + " " + noOf(s).join(" ")).toLowerCase().includes(lw)) continue;
         m++;
         if (s[4] !== c && s[4] != null) {
           c = s[4];
@@ -46,7 +46,7 @@ const WT2 = {
         }
         H.push(parBox(L, s, w));
       }
-      box.replaceChildren(...H);
+      box.replaceChildren(...[enBy(L.s.find((s) => s.no)), ...H].filter(Boolean));
       n.textContent = w
         ? nf(m) + " av " + nf(L.s.length) + " paragrafer"
         : nf(L.s.length) + (L.s.length === 1 ? " paragraf" : " paragrafer");

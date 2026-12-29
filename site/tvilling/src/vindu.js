@@ -27,8 +27,28 @@ const docOf = (k) => {
 const lawFile = async (k) => {
   WD ||= await getF("win.json");
   const n = WD.shard[k];
-  return n == null ? null : (await getF("t-" + n + ".json"))[k];
+  const L = n == null ? null : (await getF("t-" + n + ".json"))[k];
+  if (EN && L) await (L.en ||= inEnglish(L, k, n)); // once: the second who asks waits for the first
+  return L;
 };
+/* On the English page a law is shown in the words AI has given it, where there are any (e-*.json: {law: {s: {place: [title, text]}, c: {place: heading}}}). The law's own words are
+   kept in `no`: they are the ones that apply, they stand one press away, and what a program reads in a law is read there. */
+const noOf = (s) => s?.no || [s?.[1] || "", s?.[2] || ""];
+async function inEnglish(L, k, n) {
+  const T = (await getF("e-" + n + ".json").catch(() => null))?.[k];
+  if (!T) return;
+  for (const [j, [t, x]] of Object.entries(T.s || {}))
+    if (L.s[j]) {
+      L.s[j].no = [L.s[j][1], L.s[j][2]];
+      L.s[j][1] = t || L.s[j][1];
+      L.s[j][2] = x || L.s[j][2];
+    }
+  for (const [j, w] of Object.entries(T.c || {})) if (L.c[j]) L.c[j][1] = w;
+}
+const enBy = (s) =>
+  s?.no
+    ? el("small", { class: "enby" }, "Translated by AI (Claude Opus 5.6, December 2026). Not validated. The Norwegian text applies.")
+    : null;
 const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(n) ? "/%C2%A7" + encodeURIComponent(String(n)) : ""),
   parN = (n) =>
     n == null
@@ -68,6 +88,15 @@ function parBox(L, s, q, h = "h4") {
       out(ldUrl(L, s[0]), "Lovdata"),
     ),
     ...linesOf(s[2]).map((t) => el("p", {}, marked(t, q))),
+    s.no
+      ? el(
+          "details",
+          { class: "nors", lang: "nb", open: !!q && noOf(s)[1].includes(q.trim()) },
+          el("summary", { lang: "en" }, "The Norwegian text, the one that applies"),
+          s.no[0] ? el("b", {}, s.no[0]) : null,
+          ...linesOf(s.no[1]).map((t) => el("p", {}, marked(t, q))),
+        )
+      : null,
     s[7] ? el("p", { class: "soft" }, "Her er det et bilde eller en formel. Se den hos Lovdata.") : null,
     s[6].length
       ? el(

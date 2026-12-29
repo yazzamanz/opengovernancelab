@@ -50,6 +50,17 @@ if (EN) {
       n.childNodes.forEach(put);
     };
   put(document.body);
+  // The longer texts beside the laws stand in a file of their own. The page does not wait for them.
+  setTimeout(() =>
+    getF("e-data.json").then(
+      (more) => {
+        Object.assign(WORDS, more);
+        put(document.body);
+        if (A) paint();
+      },
+      () => {},
+    ),
+  );
   new MutationObserver((L) => {
     for (const m of L) m.type === "childList" ? m.addedNodes.forEach(put) : put(m.target);
   }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: AT });

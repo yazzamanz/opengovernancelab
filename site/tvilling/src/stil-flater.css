@@ -3007,3 +3007,17 @@ th .kim {
 html[lang="en"] #rail #qs.qn {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* A law in English, and the words that apply */
+.enby {
+  display: block;
+  margin: 6px 0;
+  color: var(--soft);
+}
+#reise .enby {
+  color: #b9cbe6;
+}
+.nors {
+  margin: 4px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+}
