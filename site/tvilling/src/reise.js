@@ -67,8 +67,14 @@ const rsign = (t, s = 48) => {
    kommune, "b1" the budget of a ministry, "o…" a post of the state's money, "e9" a possible error, "l3" a solution, "v0" a bill. ---- */
 let RG = null;
 const RDOC = new Map(); // the text of the laws that have been read, by document
-async function graph() {
-  if (RG) return RG;
+/* Made once. Two who ask at the same time wait for the same one: the second must not go on before the people are read */
+let GRAPH = null;
+const graph = () =>
+  (GRAPH ||= makeGraph().catch((e) => {
+    GRAPH = null;
+    throw e;
+  }));
+async function makeGraph() {
   WD ||= await getF("win.json");
   await getBud().catch(() => {});
   await readPeople().catch((e) => console.error(e));

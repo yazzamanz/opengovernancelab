@@ -577,6 +577,15 @@
 #rpp small {
   color: #b9cbe6;
 }
+/* In front of the building the numbers stand under the people themselves. Here is only who they are, on each side of the flag. */
+@media (min-width: 761px) {
+  #reise[data-style="rom"][data-out="1"] #rpp b {
+    display: none;
+  }
+  #reise[data-style="rom"][data-out="1"] #rpp button:nth-child(5) {
+    margin-left: auto;
+  }
+}
 .r4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

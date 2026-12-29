@@ -29,7 +29,7 @@ def test_one_who_comes_from_another_surface_gets_the_picture_of_this_one():
 
 
 def test_the_first_column_the_table_is_sorted_by_is_what_the_picture_shows():
-    shown = {"kommune": ("Kart", "80+ i 2026"), "tjenester": ("Område", "Regler"), "lover": ("Flater", "Står under"), "lovendringer": ("Departement", "Dag"), "skjemaer": ("Tid", "Timer i året"),
+    shown = {"kommune": ("Kart", "80+ i 2026"), "tjenester": ("Tusen mennesker", "Regler"), "lover": ("Rommene", "Står under"), "lovendringer": ("Departement", "Dag"), "skjemaer": ("Tid", "Timer i året"),
              "departement": ("Penger", "Budsjett {Y}")}
     for surface, (view, sort) in shown.items():
         first = _landing(surface)

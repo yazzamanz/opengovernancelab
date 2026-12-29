@@ -132,7 +132,7 @@ const QS = {
       t: "Hva må kommunen levere, og hva styrer det?",
       who: "Kommunalledelse",
       a: "Tabellen viser bare tjenester kommunen gir. De med flest regler bak seg står øverst, med loven, kostnaden og hvem som tar imot en klage.",
-      view: "Område",
+      view: "Tusen mennesker",
       kinds: ["Kommune", "Kommune og fylke"],
       sort: "Regler",
       cols: [
@@ -195,7 +195,7 @@ const QS = {
       t: "Hva og hvem blir berørt hvis en lov endres?",
       who: "Regelutvikling",
       a: "Bare lovene. De med mest under seg står øverst, med forskrifter, tjenester, brukere og kommuner som må følge etter.",
-      view: "Flater",
+      view: "Rommene",
       kinds: ["Lov"],
       sort: "Står under",
       cols: [
