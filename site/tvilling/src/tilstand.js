@@ -323,7 +323,7 @@ function open(id, clean) {
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
   impHome();
   const nav = NAV.find((n) => n[1].includes(partOf(A.id)));
-  if (nav && nav[1].length > 1 && !IMPS.includes(A.id)) (store.last ||= {})[nav[0]] = A.id;
+  if (nav && nav[1].length > 1 && !IMPS.includes(partOf(A.id))) (store.last ||= {})[nav[0]] = A.id;
   {
     const o = { ...flt("Forvaltningen") },
       one = (o.dep || []).length === 1;

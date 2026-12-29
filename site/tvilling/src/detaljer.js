@@ -1,5 +1,6 @@
 /* ---- Details: the same for a dot and for a row ---- */
 function choose(r) {
+  if (r.imp) return caseGo(r); // an improvement is a work surface of its own
   if ((A.id === "min" || A.alt) && innerWidth > 760) {
     if (sel === r && $("app").classList.contains("det")) {
       sel = null;
@@ -140,7 +141,9 @@ function body2(r, whole, A, A1) {
         el(
           "ul",
           {},
-          IMP.slice(0, whole ? 40 : 3).map((x) => el("li", {}, wbtn(x.name, x.spec))),
+          IMP.slice(0, whole ? 40 : 3).map((x) =>
+            el("li", {}, el("button", { type: "button", class: "lnk", onclick: () => caseGo(x) }, x.name)),
+          ),
         ),
       ),
     );

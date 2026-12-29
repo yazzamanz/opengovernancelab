@@ -1160,6 +1160,7 @@ async function route() {
       const o = await unpack64(h);
       if (o.i === "borgerreisen") await lifeReady();
       if (o.i === "forbedring" || o.i === "prototyper") await impReady();
+      if (o.i?.startsWith("sak-")) await caseReady(o.i);
       if (!A) open(o.i);
       putView(o);
     } catch {
@@ -1169,6 +1170,7 @@ async function route() {
   } else {
     if (h === "borgerreisen") await lifeReady();
     if (h === "forbedring" || h === "prototyper") await impReady();
+    if (h.startsWith("sak-") && !(await caseReady(h))) return void (location.hash = "forbedring");
     open(h);
   }
 }
@@ -2022,7 +2024,7 @@ const NAV = [
   ];
 let SIX = null,
   SM = null;
-const partOf = (id) => (id.startsWith("dep-") ? "departement" : id),
+const partOf = (id) => (id.startsWith("dep-") ? "departement" : id.startsWith("sak-") ? "forbedring" : id),
   slug = (n) =>
     n
       .toLowerCase()

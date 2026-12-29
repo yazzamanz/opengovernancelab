@@ -1146,7 +1146,8 @@ function draw(now) {
   if (isReise()) return lifeTick(now);
   benchDraw();
   galleryDraw();
-  if (isLkv() || isBench() || isGallery()) return;
+  caseDraw();
+  if (isLkv() || isBench() || isGallery() || isCase()) return;
   if (A.views[S.view][1] === "stack") xMoves = false;
   const dt = Math.min(60, now - (last || now)) / 1000;
   last = now;

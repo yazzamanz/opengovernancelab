@@ -24,6 +24,7 @@ const IMPK = [
     lab: ["Endring av regel", "reg"],
     demo: ["Tjeneste", "svc"],
     ide: ["Idé fra KI", "in"],
+    folk: ["Forslag fra deg", "guide"],
   },
   /* The surface one comes from is the way in */
   IMPWAY = {
@@ -229,6 +230,16 @@ function impRows() {
           fix: a.read || null,
           next: a.ask || "Politikerne må avgjøre det.",
         });
+  ownRows(put);
+  for (const r of R) impWeigh(r);
+  const seen = new Map();
+  [...R].sort((a, b) => b.w - a.w || b.rank - a.rank).forEach((r, i) => (r.place = i + 1));
+  for (const r of R) {
+    const k = caseKey(r),
+      n = (seen.get(k) || 0) + 1;
+    seen.set(k, n);
+    r.key = n > 1 ? k + "-" + n : k;
+  }
   return R;
 }
 const impRow = {
@@ -284,6 +295,15 @@ function impSurface() {
       [nf(rows.filter((r) => r.step === 2).length), "har ny lovtekst klar til å bli lest", null, "law"],
     ],
     cols: [
+      {
+        h: "Vekt",
+        n: 1,
+        ki: 1,
+        wd: 104,
+        v: (r) => r.w,
+        f: (r) => nf(r.w),
+        tip: "KIs vekting, fra 0 til 100: tid, overhead, feil i reglene og hvor vidt den når. Åpne en forbedring for å se hva den består av.",
+      },
       { h: "Type", v: (r) => IMPT[r.imp][0], wd: 158 },
       { h: "Modenhet", v: (r) => STEPS[r.step][0], wd: 140 },
       { h: "Forslaget", t: "text", wd: 300, v: (r) => r.fix || r.next },
@@ -322,7 +342,7 @@ function impSurface() {
       { h: "Neste steg", off: 1, t: "text", wd: 300, v: (r) => r.next },
       { h: "Digdir", off: 1, v: (r) => (r.sign ? "Arbeider med den" : null) },
     ],
-    sort: 4,
+    sort: 0,
     views: [
       ["Arbeidsbenk", "bench", ""],
       ["Type", "groups", "Hver prikk er en forbedring."],
@@ -394,13 +414,14 @@ function protoSurface() {
   };
 }
 /* The improvements rest on the ties of the journey, which are read when somebody asks for them */
-async function impReady() {
+async function impReady(again) {
   if (!A) open("tvillingen");
   await graph();
   const X = surf("forbedring");
-  if (!X || X.rows.length) return;
-  X.rows.push(...impRows());
-  surf("prototyper").rows.push(...X.rows.filter((r) => r.step >= 3));
+  if (!X || (X.rows.length && !again)) return;
+  IMPBY.clear();
+  X.rows.splice(0, X.rows.length, ...impRows());
+  surf("prototyper").rows.splice(0, 9e3, ...X.rows.filter((r) => r.step >= 3));
   for (const r of X.rows) {
     if (r.imp === "ide") continue; // an idea about a hundred rules says little of each of them
     for (const n of [
@@ -412,7 +433,7 @@ async function impReady() {
     ])
       IMPBY.has(n) ? IMPBY.get(n).push(r) : IMPBY.set(n, [r]);
   }
-  for (const L of IMPBY.values()) L.sort((a, b) => b.step - a.step || b.rank - a.rank);
+  for (const L of IMPBY.values()) L.sort((a, b) => a.place - b.place);
 }
 /* The first time a thing is looked at, its improvements are not read yet. They come into the panel when they are. */
 function impSoon() {
@@ -466,9 +487,9 @@ const impCard = (r) =>
       class: "ic1" + (sel === r ? " on" : ""),
       "data-r": r.id,
       style: "--c:var(--" + IMPT[r.imp][1] + ")",
-      onclick: () => choose(r),
+      onclick: () => caseGo(r),
     },
-    el("small", {}, IMPT[r.imp][0] + (r.sign ? " · Digdir" : "")),
+    el("small", {}, IMPT[r.imp][0] + (r.sign ? " · Digdir" : ""), el("i", { class: "iw", title: "KIs vekting, av 100" }, nf(r.w))),
     el("b", {}, r.name),
     el(
       "span",
@@ -511,13 +532,14 @@ function benchDraw() {
       "header",
       {},
       el("h3", {}, "Fra idé til vedtak"),
-      el("button", { type: "button", class: "btn", onclick: feedback }, "Foreslå en forbedring"),
+      el("span", { class: "soft" }, "Tallet er hvor tungt KI veier den, av 100."),
+      el("button", { type: "button", class: "btn", onclick: impOwn }, "Foreslå en forbedring"),
     ),
     el(
       "div",
       { class: "bcs" },
       STEPS.map(([w, say2], k) => {
-        const L = vis.filter((r) => r.step === k).toSorted((a, b) => b.rank - a.rank);
+        const L = vis.filter((r) => r.step === k).toSorted((a, b) => a.place - b.place);
         return el(
           "section",
           { class: "bc", "aria-label": w },
@@ -587,7 +609,7 @@ function galleryDraw() {
       "div",
       { class: "gcs" },
       vis
-        .toSorted((a, b) => b.step - a.step || b.rank - a.rank)
+        .toSorted((a, b) => b.step - a.step || a.place - b.place)
         .map((r) => {
           const b = r.liv0 != null ? burden(r.liv0) : null;
           return el(
@@ -595,7 +617,7 @@ function galleryDraw() {
             { class: "gc" + (sel === r ? " on" : ""), "data-r": r.id },
             el(
               "button",
-              { type: "button", class: "gm", onclick: () => choose(r) },
+              { type: "button", class: "gm", onclick: () => caseGo(r) },
               el("span", { class: "gs" }, r.liv0 != null ? nsign("h" + r.liv0, 26) : rsign("svc", 26)),
               el("small", {}, r.liv0 != null ? LIV[r.liv0].w + (r.sign ? " · Digdir" : "") : "Tjeneste"),
               el("b", {}, r.name),

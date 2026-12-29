@@ -479,7 +479,7 @@ function subRail() {
   const n = NAV.find((x) => x[1].includes(partOf(A.id))),
     B2 = $("sub"),
     has = !!surf("forbedring"),
-    imp = has && IMPS.includes(A.id),
+    imp = has && IMPS.includes(partOf(A.id)),
     btn = (id, on, go, [w, sign]) =>
       el(
         "button",
@@ -515,7 +515,7 @@ function subRail() {
           el(
             "div",
             { class: "seg in", role: "group", "aria-label": "Forbedre" },
-            IMPS.filter((id) => surf(id)).map((id) => btn(id, A.id === id, to(id), PARTI[id])),
+            IMPS.filter((id) => surf(id)).map((id) => btn(id, partOf(A.id) === id, to(id), PARTI[id])),
           ),
         ]
       : []),

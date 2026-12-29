@@ -14,7 +14,8 @@ from node_script import run_node
 SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 # file: the headings whose column AI filled ("ki") or a program found ("pr"), as they stand in the code, and how many times.
 AI = {
-    "forbedring.js": {'"Steg i året"': 1},
+    "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
+    "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
     "borger.js": {'"Livsfase"': 1, '"Lite fornøyd med livet"': 1},
     "flater.js": {'bY("Kroner i {Y}")': 1, '"Tjenester"': 1},
     "temaer.js": {'"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
@@ -110,7 +111,7 @@ YEARS = {
     "vindu.js": {'"forskrift/2013-10-15-1214"', '"forskrift/2020-06-22-2122"'},   # two regulations by their numbers
     # when AI wrote the questions on this page; and what is said of the data's own marks when om.json has none ("desember 2026", and in the files below)
     "forslag.js": {'"28. desember 2026"', '"desember 2026"', '"http://www.w3.org/2000/svg"'},   # when AI wrote it
-    "bilde-tabell.js": set(), "forbedring.js": set(),
+    "bilde-tabell.js": set(), "forbedring.js": set(), "forbedring-sak.js": {'"http://www.w3.org/2000/svg"'},
     "tabell.js": {'"1999-12-31"', '"Før 2000"'},   # a choice of period
     # the periods one can choose: of the model, the projection, the occupations and all paid work
     "tilstand.js": {
@@ -591,6 +592,7 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
+    "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
     "flere-valg.js": 3,
