@@ -1,5 +1,6 @@
 /* ---- Details: the same for a dot and for a row ---- */
 function choose(r) {
+  if (r.imp) return caseGo(r); // an improvement is a work surface of its own
   if ((A.id === "min" || A.alt) && innerWidth > 760) {
     if (sel === r && $("app").classList.contains("det")) {
       sel = null;
@@ -129,6 +130,22 @@ function body2(r, whole, A, A1) {
         ),
       ),
     );
+  const IMP = IMPROVE ? impOf(r) : [];
+  if (IMP.length)
+    H.push(
+      el(
+        "div",
+        { class: "aib in" },
+        el("div", { class: "aih" }, kib(), el("h3", {}, "Forbedringer (" + nf(IMP.length) + ")")),
+        el(
+          "ul",
+          {},
+          IMP.slice(0, whole ? 40 : 3).map((x) =>
+            el("li", {}, el("button", { type: "button", class: "lnk", onclick: () => caseGo(x) }, x.name)),
+          ),
+        ),
+      ),
+    );
   if (r.to)
     H.push(
       el(
@@ -176,6 +193,7 @@ function body2(r, whole, A, A1) {
               formid: "Se hele skjemaet",
               sol: "Se alt om løsningen",
               feil: "Se hele feilen",
+              forb: "Se hele saken",
             }[specOf(r).t] || "Se alle detaljer",
           ),
       r.links[1]

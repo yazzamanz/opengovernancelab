@@ -68,3 +68,80 @@ async function lifeGate() {
     .then(() => graph())
     .catch(() => {});
 }
+/* ---- The way in: "Forbedre" stands in the switch of five of the surfaces, and leads to the one workbench, seen from where one stands. The workbench has four parts: all the
+   improvements, the errors in the rules, the prototypes and Lovlab. They belong to the surface one came from, so that the switch at the top still shows where one is. ---- */
+const IMPWAY = {
+    borgerreisen: 0,
+    lover: 1,
+    lovendringer: 1,
+    stortinget: 1,
+    feil: 1,
+    lovlab: 1,
+    tjenester: 2,
+    skjemaer: 2,
+    losninger: 2,
+    departement: 3,
+    kommune: 4,
+    min: 4,
+  },
+  IMPS = ["forbedring", "feil", "prototyper", "lovlab"],
+  IMPHOMES = ["Borgerreisen", "Lovverk", "Tjenester", "Forvaltningen", "Kommune"];
+function impHome(name) {
+  const at = NAV.findIndex((n) => n[1].includes("forbedring")),
+    to = NAV.findIndex((n) => n[0] === (name || store.imph));
+  if (name) store.imph = name;
+  if (at < 0 || to < 0 || at === to) return;
+  NAV[at][1].splice(0, 99, ...NAV[at][1].filter((x) => !IMPS.includes(x)));
+  NAV[to][1].push(...IMPS);
+}
+function impGo() {
+  const way = A.dept ? null : IMPWAY[partOf(A.id)], // a ministry has a part in all of them
+    dep = A.dept ? A.name : null;
+  impHome(navN());
+  impGo.from = A.id;
+  addEventListener(
+    "hashchange",
+    () => {
+      const set = (n) => {
+        if (A.id !== "forbedring") return n < 300 && setTimeout(() => set(n + 1), 100);
+        S.cf = {};
+        S.kinds = way == null ? new Set(IMPK.map((_, i) => i)) : new Set([way]);
+        if (dep) S.cf.Departementer = { in: [dep] };
+        shown = 60;
+        apply();
+        aspBar();
+      };
+      set(0);
+    },
+    { once: true },
+  );
+  location.hash = "forbedring";
+}
+/* The workbench rests on the journey: the events, and the ties between the laws and the services. Both are fetched the first time somebody asks for them. */
+let IMPROVE = false,
+  iAsked = null;
+function improve() {
+  iAsked ||= journey()
+    .then(() => fetchPart("forbedre"))
+    .then(() => {
+      if (!surf("forbedring")) U.push(impSurface(), protoSurface());
+      IMPROVE = true;
+    })
+    .catch((e) => {
+      iAsked = null;
+      throw e;
+    });
+  return iAsked;
+}
+/* The way to one of its surfaces, or to one improvement. False when that is not there. */
+async function impGate(id) {
+  if (!A) open("tvillingen");
+  try {
+    await improve();
+    await impReady();
+    return !id.startsWith("sak-") || !!(await caseReady(id));
+  } catch {
+    return false;
+  }
+}
+const isImp = (id) => /^(forbedring$|prototyper$|sak-)/.test(id);

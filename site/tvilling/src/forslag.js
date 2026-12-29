@@ -92,6 +92,7 @@ function act() {
   const me = A.id === "kommune" ? lockR() : null,
     L = acts().filter((a) => !me || actOf(a).includes(me)),
     on = $("app").classList.contains("arr");
+  $("act").hidden = !!A.sak;
   $("hva").hidden = !on || !L.length;
   $("hvan").textContent = innerWidth < 761 ? "Hva nå?" : "Hva nå? " + L.length + " forslag fra KI";
   $("act").replaceChildren(

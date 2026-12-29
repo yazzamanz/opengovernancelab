@@ -2983,3 +2983,9 @@ th .kim {
 #app:has(#subk:not([hidden])) {
   --th: clamp(256px, 33vh, 366px);
 }
+/* The parts of "Forbedre", under the switch. Errors and Lovlab are here before the rest of it is */
+#sub .seg.in {
+  margin-top: 6px;
+  background: none;
+  border-style: dashed;
+}

@@ -25,7 +25,7 @@ PARTS = {p.name: p.read_text("utf-8") for p in (SITE / "src").iterdir()}
 
 def test_the_page_is_whole_and_asks_for_no_script_or_style():
     """Every part is included once (``served`` fails otherwise), and nothing is left for the browser to fetch but data."""
-    assert "<!-- include" not in PAGE and {re.sub(r"-[0-9a-f]{10}", "", name) for name in LATER} == {"parts/reise.css", "parts/reise.js"}
+    assert "<!-- include" not in PAGE and {re.sub(r"-[0-9a-f]{10}", "", name) for name in LATER} == {"parts/reise.css", "parts/reise.js", "parts/forbedre.css", "parts/forbedre.js"}
     assert not re.search(r'<script[^>]*\bsrc=|<link[^>]*\brel="stylesheet"', PAGE)
 
 

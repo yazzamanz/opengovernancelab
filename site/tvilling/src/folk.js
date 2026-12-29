@@ -1186,6 +1186,12 @@ function draw(now) {
   if (JOURNEY) {
     reiseDraw();
     lkvDraw();
+    if (IMPROVE) {
+      benchDraw();
+      galleryDraw();
+      caseDraw();
+      if (isBench() || isGallery() || isCase()) return;
+    }
     if (isReise()) return lifeTick(now);
     if (isLkv()) return;
   } else if (isJourney()) return journeyWait();
