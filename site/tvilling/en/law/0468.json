@@ -1,0 +1,127 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"af7bb66018cf": [
+"",
+"Access to and information on physical infrastructure"
+],
+"61d655e60141": [
+"",
+"Coordination of and information on building and construction works"
+],
+"bfd8e1587162": [
+"",
+"Physical infrastructure in buildings"
+],
+"f5cbcd3ae6ae": [
+"",
+"Dispute resolution and supervision etc."
+],
+"75f88f67db99": [
+"",
+"Central information service"
+],
+"8e35e8704729": [
+"Purpose",
+"The purpose of the Act is to contribute to the cost-effective establishment of high-speed networks for electronic communications by ensuring access to, and information on, passive physical infrastructure and building and construction works."
+],
+"2ecd94183ee9": [
+"Material scope",
+"The Act applies to access to physical infrastructure that is suitable for the deployment of high-speed networks for electronic communications. Such physical infrastructure comprises electronic communications networks, electricity networks, water and wastewater networks, infrastructure for heating and transport services, including railway and road networks, ports and airports. Access to the road ground is not covered, whereas access to any ducts in the road ground is covered. Lines or pipes for the conveyance of water supply and drinking water are not covered by the Act.\nThe Act applies to the coordination of building and construction works that are wholly or partly publicly financed. The Act also applies to the establishment of physical infrastructure for high-speed networks in buildings and to access to such infrastructure in buildings for broadband developers.\nIn the event of any conflict between the Electronic Communications Act and this Act, the Electronic Communications Act takes precedence."
+],
+"4aadad3a1535": [
+"Geographical scope",
+"The Act applies to Norwegian land and sea territory. The Act does not apply to Svalbard, Jan Mayen and the dependencies.\nThe King may lay down exceptions and special rules that follow from international agreements to which Norway is a party.\nThe King may issue regulations on the application of the Act to Svalbard and on the continental shelf, and may lay down special rules in consideration of local conditions."
+],
+"ef931da08080": [
+"Authority under the Act",
+"The authority under the Act is the Ministry. The Ministry may decide that other public bodies or private parties shall have authority in limited areas under the Act, when not otherwise provided."
+],
+"43ef6e5ea797": [
+"Definitions",
+"In the Act, the following definitions apply:\n1 Network operator: an enterprise that offers access to an electronic communications network used for a public electronic communications service, or that has the right of disposal over passive physical infrastructure intended to supply:\na. a service for the production, transport or distribution of gas, electricity and public lighting, heating and water, including the transport of wastewater, drainage systems and the removal of waste\nb. a transport service, including railways, roads, ports and airports\n2 Broadband developer: an enterprise that offers or plans to offer access to a high-speed network used for a public electronic communications service.\n3 Physical infrastructure: a passive element of a network that is suitable for accommodating other network elements without itself becoming an active element of the network, for example pipes, masts, cable ducts, culverts, inspection chambers, manholes, cabinets, buildings or entries to buildings, antenna installations, towers and poles. Cables for electronic communications, including dark fibre, and lines and pipes for the conveyance of water supply and drinking water are not covered.\n4 High-speed network: an electronic communications network that can deliver electronic communications services with a downstream speed of at least 30 Mbit/s.\n5 Major renovation works: building and construction works in or on a building that comprise all or substantial parts of the physical infrastructure in the building that is suitable for the deployment of an electronic communications network.\n6 Access point: a physical point inside or outside the building to which the broadband developer has access and to which the physical infrastructure in the building can be connected."
+],
+"2bee745b8a40": [
+"Duty of confidentiality",
+"A network operator and a broadband developer, and any person who performs work or services for them, have a duty to maintain confidentiality regarding information on the infrastructure or business affairs of other network operators or broadband developers of which the person concerned becomes aware through their activity. The duty of confidentiality also applies after the person concerned has ended the work or service.\nThe information may not be used in the person's own enterprise for anything other than contributing to the establishment of high-speed networks for electronic communications.\nA network operator and a broadband developer have a duty to implement proportionate measures to prevent unauthorised persons from becoming aware of the information.\nThe duty under the first and second paragraphs applies to any person who assists the dispute resolution body, cf. § 15."
+],
+"4233cfb465b2": [
+"Access to physical infrastructure",
+"A network operator shall meet any reasonable request from a broadband developer for access to physical infrastructure for the development of high-speed networks. The request shall be in writing and state the time frame for the development and which parts of the development the request concerns. A reply to the request shall be given within two months of receipt of a complete request.\nAccess under the first paragraph shall be given on fair and reasonable terms, including price terms.\nA refusal of access shall be based on objective, transparent and proportionate criteria, such as:\n1 technical suitability\n2 limitations of space\n3 safety and public health\n4 network security and integrity, including consideration for critical infrastructure\n5 risk of substantial interference with other services supplied over the same physical infrastructure\n6 an offer from the network operator of access to other suitable physical infrastructure, provided that this is offered on reasonable terms\nA refusal shall be reasoned in writing, and contain an assessment in accordance with the third paragraph. The request may be brought before the dispute resolution body for decision, cf. § 15, if the network operator refuses, or an agreement has not been entered into within two months of receipt of the request.\nThe Ministry may issue regulations on access to physical infrastructure and on terms for such access, including on price terms."
+],
+"e04c106aa713": [
+"Access to information on existing physical infrastructure",
+"A network operator shall, at the request of a broadband developer, give access to the following minimum set of information on existing physical infrastructure:\n1 location and route\n2 type of infrastructure and current use, and contact information\nThe request shall be in writing and specify the area where it is planned to establish a high-speed network.\nAccess to information on physical infrastructure under the first paragraph shall be given on proportionate, non-discriminatory and transparent terms and no later than ten working days from receipt of the request.\nA network operator may refuse to disclose information under the first paragraph if the network operator has already made the information publicly available in electronic format, the information is available through the central information service, cf. § 20, or the information falls within § 12.\nDisputes on access to information on existing physical infrastructure may be brought before the dispute resolution body for decision, cf. § 15.\nThe Ministry may issue regulations on what information access shall be given to, when it shall be given, and on exceptions from the duty to give access to information on physical infrastructure."
+],
+"c247cded11da": [
+"On-site survey",
+"A network operator shall meet any reasonable request from a broadband developer for an on-site survey of relevant parts of the physical infrastructure.\nThe request shall be in writing and state in more detail which elements of the physical infrastructure are planned to be used for the deployment of high-speed networks. The request shall be answered as soon as possible, and a survey that is granted shall take place no later than one month after the request has been received, unless otherwise agreed between the parties. The survey shall be carried out on terms that are proportionate, non-discriminatory and transparent. The duty to give access for a survey may be limited, cf. § 12.\nDisputes on surveys may be brought before the dispute resolution body for decision, cf. § 15.\nThe Ministry may issue regulations on surveys and on exceptions from the duty under the first paragraph."
+],
+"be4dac867849": [
+"Coordination of building and construction works",
+"A network operator that is responsible for the performance of building or construction works that are wholly or partly financed with public funds shall, on transparent and non-discriminatory terms, meet any reasonable request from a broadband developer for coordination of the building or construction works for the development of high-speed networks for electronic communications. The request for coordination shall be in writing.\nThe duty under the first paragraph does not apply if\n1 coordination will entail extra costs for the original project\n2 coordination will affect control over the coordination of the work\n3 a request for coordination has not been made as soon as possible and, in the case of works requiring an application, no later than one month before the network operator has sent the final application for approval of the building or construction work\n4 the exceptions in § 12 apply\nIf agreement is not reached on coordination of the building and construction works under the first paragraph, including on the apportionment of the total construction costs, within one month of the date of the request for coordination, the case may be brought before the dispute resolution body for decision, cf. § 15.\nThe Ministry may issue regulations on the coordination of building and construction works and exceptions from the duty under the first paragraph. This includes that the Ministry may issue regulations on the apportionment of costs."
+],
+"7000fa80320a": [
+"Information on planned building and construction works",
+"A network operator that has been granted or has applied for a permit for building and construction work, or that plans to apply for such a permit in the course of the next six months, shall on request give a broadband developer access to the following information on ongoing or planned building and construction works for the establishment of physical infrastructure:\n1 location and type of building or construction works\n2 which parts of physical infrastructure will be affected\n3 expected date for the start of building and construction works, and their duration\n4 contact information for the person responsible at the network operator\nThe information shall be given on proportionate, non-discriminatory and transparent terms, and within ten working days of receipt of the request.\nA network operator may refuse to disclose information under the first paragraph if the information is already publicly available in electronic format, or the information is available through the central information service. A network operator may deny or limit access to information when the exceptions in § 12 apply.\nA request under the first paragraph shall be in writing and state the geographical area where a high-speed network is planned to be established.\nDisputes on access to information on planned building and construction works may be brought before the dispute resolution body for decision, cf. § 15.\nThe Ministry may issue regulations on the duty to disclose information and on exceptions from this duty."
+],
+"2f0496cbfc5e": [
+"Exceptions from the duty to give information, coordination and access for on-site surveys",
+"The rules in §§ 10, 11 and 21 do not apply to works of limited economic value, size and duration, or when critical infrastructure is affected.\nAccess to information under §§ 8, 11 or 21 or for a survey under § 9 may be denied or limited where this is necessary in consideration of:\n1 network security and the integrity of the network\n2 national security interests\n3 safety and public health\n4 operating or business secrets\nA refusal or limitations in the information disclosed, or in the access for surveys, may be brought before the dispute resolution body pursuant to § 15."
+],
+"d3dff38db411": [
+"Establishment of physical infrastructure in buildings",
+"The developer of a building project shall ensure that all buildings that are to be erected, or that undergo major renovation works, and where end users are normally present, are prepared internally with physical infrastructure for the deployment of high-speed networks up to the network termination points, cf. the Electronic Communications Act § 1-5 no. 12.\nThe developer of a building project shall ensure that all buildings with several units of use or ownership that are to be erected, or that undergo major renovation works, have an access point.\nThe first and second paragraphs do not apply to holiday homes, church buildings, monuments, buildings of historical value, buildings designated as objects requiring protection and buildings where the costs of preparation for high-speed networks will be disproportionately high.\nThe Ministry may issue regulations on the establishment of infrastructure in buildings and make exceptions from the duty under the first and second paragraphs."
+],
+"cd85b048a526": [
+"Access to physical infrastructure in buildings",
+"All who own or have a right of use to an access point or physical infrastructure in buildings with several units of use or ownership shall meet any reasonable request from a broadband developer for access to such infrastructure. A request for access shall be in writing and state the access point or the physical infrastructure the request concerns. Access shall be given on non-discriminatory and reasonable terms, including price.\nThe duty under the first paragraph applies only if duplication of such infrastructure is not technically possible or economically efficient.\nA refusal of a request under the first paragraph shall be given in writing within two months after the request has been received. If the parties do not agree on access within two months of receipt of the request, the dispute may be brought before the dispute resolution body for decision pursuant to § 15.\nThe Ministry may issue regulations on access to the access point and to physical infrastructure in a building."
+],
+"7a25faf3c021": [
+"Dispute resolution body",
+"The dispute resolution body shall consider disputes in cases under §§ 7, 8, 9, 10, 11, 12 and 14. Disputes may be brought before the dispute resolution body by a party or another person with a legal interest in bringing a complaint.\nThe Norwegian Communications Authority is the dispute resolution body. The dispute resolution body may appoint an expert group that shall assist in the decision of disputes. The expert group shall normally have participants with technical, economic and legal expertise from the authorities for sectors affected by the project.\nA network operator has a duty to give the dispute resolution body, including the expert group, unhindered access to the enterprise and to premises with equipment, as well as information that is necessary to be able to decide disputes.\nThe dispute resolution body shall make a decision in cases under § 7 without undue delay and no later than four months after a complete request for consideration has been received. In cases under §§ 8, 9, 10, 11 and 14, a decision shall be made without undue delay and no later than two months after a complete request for consideration has been received. The time limits may be departed from only in special cases.\nAs long as a case is under consideration by the dispute resolution body, the case may not be brought before the district court.\nDecisions made by the dispute resolution body may not be appealed against, but may be reviewed by legal action before the district court. Legal action must be brought before the district court within two months after the decision has been served on the parties, cf. the Dispute Act § 9-2 fourth paragraph.\nThe Ministry may issue regulations on the organisation of and the rules of procedure for the dispute resolution body, and on the network operator's duty to assist in the dispute resolution."
+],
+"f51143c0166a": [
+"Supervision",
+"The Norwegian Communications Authority shall supervise that requirements laid down in or pursuant to the Act are met. The Norwegian Communications Authority may order a network operator to disclose information that is necessary for carrying out the supervision.\nThe Norwegian Communications Authority may use assistance from others in performing the supervision and may carry out inspections without prior notice.\nThe Ministry may issue regulations on supervision."
+],
+"692826f40083": [
+"Cooperation in on-site supervision",
+"A network operator has a duty to ensure that the Norwegian Communications Authority has unhindered access to physical infrastructure and premises with equipment connected with the duties under the Act. The duty also applies to a person who owns or has a right of use to physical infrastructure in a building.\nA person who has a duty under the first paragraph, or who performs assignments for the person to whom the duty is directed, shall make necessary documentation available to the authority and may be ordered to be present during the supervision."
+],
+"cb64f9916466": [
+"Orders for rectification and change etc.",
+"The Norwegian Communications Authority may by individual decision order the rectification or cessation of unlawful circumstances and lay down conditions that shall ensure compliance with requirements laid down in or pursuant to the Act. The Norwegian Communications Authority may, among other things, issue orders on the entering into of agreements between network operators, on terms of agreement and on access to the infrastructure."
+],
+"90b5b3b786b3": [
+"Coercive fine",
+"To ensure that requirements laid down in or pursuant to the Act are met, the Norwegian Communications Authority may make a decision on a coercive fine."
+],
+"9f938bd13829": [
+"Central information service",
+"The Norwegian Communications Authority shall be the central information service and shall make available information on:\n1 existing physical infrastructure\n2 planned and ongoing building and construction works\n3 application and permit procedures for building and construction works in the development of high-speed networks\nThe Norwegian Communications Authority shall ensure that the information in the information service is made available in electronic format in a clear manner, and shall ensure the protection of communications and data in the service.\nThe Norwegian Communications Authority may itself perform the tasks as central information service or contract the service out to an external service provider.\nThe Ministry may issue regulations on organisation, rules of procedure and time limits for the central information service."
+],
+"d21469901bc1": [
+"Duty to give information to the central information service",
+"A network operator shall give the central information service information on existing physical infrastructure, cf. § 8, and shall update the information within two months after changes in the physical infrastructure. The duty applies only to information on infrastructure that already exists in electronic format, and subject to the exceptions in § 12.\nA network operator shall without undue delay give information on planned and ongoing building and construction works to the central information service.\nA public body that on account of its activity has information on network operators' physical infrastructure as mentioned in § 8 first paragraph in electronic format shall give the information to the central information service in electronic format if this information is not already available through the central information service.\nThe Ministry may issue regulations on the duty to provide information to the central information service or exceptions from it."
+],
+"2ac321843c60": [
+"Fee and sector levy",
+"The Norwegian Communications Authority may demand a fee and sector levy from providers of electronic communications networks and services, cf. the Electronic Communications Act § 1-5, to cover the costs connected with the administration of this Act, supervision, the establishment and operation of the dispute resolution body, and the establishment and operation of the central information service.\nThe Ministry may issue regulations with further rules on the fee and sector levy."
+],
+"e4897c560db5": [
+"Collection of coercive fines, fees, sector levy etc.",
+"A final decision on a fee and sector levy under § 22 and a coercive fine under § 19 is a basis for enforcement by execution lien.\nThe collection of claims as mentioned in the first paragraph may be assigned to the Norwegian Collection Authority."
+],
+"a512f65e52e7": [
+"Rules of procedure",
+"When not otherwise provided, the Act on procedure in cases concerning the public administration (the Public Administration Act) applies to the consideration of cases under this Act."
+],
+"d38277c11b51": [
+"Amendments to other Acts",
+"From the commencement of the Act, the following amendments are made to other Acts:\n1. In the Act of 4 July 2003 no. 83 on electronic communications, § 4-4 second paragraph shall read: – – –\n2. In the Act of 21 June 1963 no. 23 on roads, § 32 second and new third paragraphs shall read: – – –"
+]
+}
+}

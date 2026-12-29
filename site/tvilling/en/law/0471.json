@@ -1,0 +1,251 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"37064d3ea758": [
+"Purpose of the Act",
+"The Act shall promote enterprises' respect for fundamental human rights and decent working conditions in connection with the production of goods and the provision of services, and ensure the general public access to information on how enterprises address adverse impacts on fundamental human rights and decent working conditions."
+],
+"ba97a1853cfc": [
+"Scope of the Act",
+"The Act applies to larger enterprises that are resident in Norway and that offer goods and services in or outside Norway. The Act also applies to larger foreign enterprises that offer goods and services in Norway and that are liable to tax to Norway under Norwegian domestic legislation.\nThe King may issue regulations providing that the Act shall apply in whole or in part to enterprises in Svalbard, Jan Mayen and the Norwegian dependencies."
+],
+"42a3c847cc10": [
+"Definitions",
+"a. Larger enterprises means enterprises that are undertakings of public interest under the Accounting Act § 1-6, or that on the balance sheet date exceed at least two of the following three thresholds:\n1. sales revenue: NOK 70 million\n2. balance sheet total: NOK 35 million\n3. average number of employees in the financial year: 50 full-time equivalents.\nParent companies shall be regarded as larger enterprises if the conditions are met for the parent company and subsidiaries viewed as a unit. When an undertaking on the balance sheet date exceeds or no longer exceeds the limits for at least two of the three thresholds for balance sheet total, sales revenue and average number of employees, this circumstance shall have effect on whether an undertaking is regarded as a larger enterprise only for the second of two consecutive financial years in which the circumstance has occurred.\nb. Fundamental human rights means the internationally recognised human rights that follow from, among others, the UN International Covenant on Economic, Social and Cultural Rights of 1966, the UN International Covenant on Civil and Political Rights of 1966 and the ILO's core conventions on fundamental rights and principles at work.\nc. Decent working conditions means work that safeguards fundamental human rights under letter b and health, safety and environment in the workplace, and that provides a living wage.\nd. Supply chain means any party in the chain of suppliers and sub-suppliers that supplies or produces goods, services or other input factors that form part of an enterprise's provision of services or production of goods from the raw material stage to a finished product.\ne. Business partner means any party that supplies goods or services directly to the enterprise, but that is not part of the supply chain.\nThe Ministry may issue regulations on what is regarded as fundamental human rights under the first paragraph letter b and decent working conditions under the first paragraph letter c. The Ministry may issue regulations on exceptions from larger enterprises under the first paragraph letter a."
+],
+"1ab2b745b5e3": [
+"Duty to carry out due diligence",
+"The enterprises shall carry out due diligence in accordance with the OECD Guidelines for Multinational Enterprises. Due diligence means to\na. embed responsibility in the enterprise's policies\nb. identify and assess actual and potential adverse impacts on fundamental human rights and decent working conditions that the enterprise has either caused or contributed to, or that are directly linked to the enterprise's business activities, products or services through supply chains or business partners\nc. implement suitable measures to cease, prevent or mitigate adverse impacts based on the enterprise's priorities and assessments under letter b\nd. track the implementation and results of measures under letter c\ne. communicate with affected stakeholders and rights-holders on how adverse impacts have been addressed under letters c and d\nf. provide for or cooperate in remediation and compensation where this is required.\nThe due diligence shall be carried out regularly and be in proportion to the size of the enterprise, the nature of the enterprise, the context in which the activity takes place, and the severity and likelihood of adverse impacts on fundamental human rights and decent working conditions.\nThe Ministry may issue regulations on the duty to carry out due diligence."
+],
+"52923cdcbe7b": [
+"Duty to give an account of due diligence",
+"The enterprises shall publish an account of the due diligence under § 4. The account shall at least contain\na. a general description of the enterprise's organisation, area of operations, policies and procedures for addressing actual and potential adverse impacts on fundamental human rights and decent working conditions\nb. information on actual adverse impacts and significant risks of adverse impacts that the enterprise has identified through its due diligence\nc. information on measures that the enterprise has implemented or plans to implement to cease actual adverse impacts or mitigate significant risks of adverse impacts, and the result or expected results of these measures.\n§ 6 second paragraph letters c and d, third and fourth paragraphs apply correspondingly to the duties under the first paragraph.\nThe account shall be made easily accessible on the enterprise's website, and may form part of the annual report, cf. the Accounting Act. The enterprises shall state in the annual report where the account is available.\nThe account shall be updated and published by 30 June each year and otherwise in the event of significant changes in the enterprise's risk assessments. It shall be signed in accordance with the rules in the Accounting Act § 3-5.\nThe Ministry may issue regulations on the duty to give an account of due diligence."
+],
+"6cd114bf90ca": [
+"Right to information",
+"Any person has, upon written request, the right to information from an enterprise on how the enterprise addresses actual and potential adverse impacts under § 4. This includes both general information and information relating to a specific product or service that the enterprise offers.\nA request for information may be refused if\na. the request does not provide a sufficient basis for identifying what the request concerns\nb. the request is clearly unreasonable\nc. the information requested concerns information on a person's personal circumstances\nd. the information requested concerns information on technical devices and procedures or other operational or business matters which it would be of competitive importance to keep secret in the interests of the party whom the information concerns.\nThe right to information on actual adverse impacts on fundamental human rights of which the enterprise is aware applies irrespective of the limitations in the second paragraph.\nThe right to information does not include information that is classified under the Security Act or protected under the Copyright Act.\nThe Ministry may issue regulations on the right to information and the enterprises' right to refuse a request for information."
+],
+"e039c0f7a015": [
+"The enterprises' processing of requests for information",
+"Information under § 6 shall be given in writing and be adequate and comprehensible.\nThe enterprise shall provide information within a reasonable time and no later than three weeks after the request for information is received. If the amount or type of information requested makes it disproportionately burdensome to answer the request for information within three weeks, the information shall be provided within two months after the request is received. The enterprise shall in that case, no later than three weeks after the request for information is received, inform the person requesting the information in writing of the extension of the time limit, the reasons for the extension, and when the information can be expected.\nIf the enterprise refuses a request for information, it shall inform of the legal basis for the refusal, the right to and time limit for demanding a more detailed statement of reasons for the refusal, and of the Consumer Authority as supervisory and guidance body.\nA person whose request for information is refused may, within three weeks from receipt of the refusal, demand a more detailed statement of reasons for the refusal. The statement of reasons shall be given in writing, as soon as possible and no later than three weeks after the demand for a more detailed statement of reasons was received.\nThe Ministry may issue regulations on the enterprises' processing of requests for information."
+],
+"123893a87568": [
+"Guidance",
+"The Consumer Authority shall, through general information, advice and guidance, work to ensure that the rules in the Act and decisions made pursuant to the Act are complied with. Otherwise, the rules on the duty to provide guidance in the Public Administration Act § 11 apply."
+],
+"0835c6e3376f": [
+"Control and enforcement",
+"The Consumer Authority supervises compliance with the provisions of the Act. The supervision is carried out with a view to promoting enterprises' respect for fundamental human rights and decent working conditions.\nThe Consumer Authority shall, on its own initiative or following a request from others, seek to influence the enterprises to comply with the Act, including by conducting negotiations with the enterprises or their organisations.\nIf the Consumer Authority finds that an enterprise is acting in contravention of the Act, the Consumer Authority may obtain written confirmation that the unlawful circumstance shall cease, or make a decision. The Market Council hears appeals against the Consumer Authority's decisions.\nOtherwise, the Marketing Control Act § 32, § 33, § 37 and regulations issued pursuant to § 38 apply correspondingly to control and enforcement under this Act."
+],
+"e97065fd719a": [
+"Duty to provide information",
+"Any person has a duty to give the Consumer Authority and the Market Council the information these authorities require in order to perform their functions under the Act. The information may be required to be given in writing or orally, within a fixed time limit. On the same conditions as mentioned in the first and second sentences, all types of information and carriers of such information may be required to be handed over.\nThe duty to provide information under the first paragraph applies irrespective of a duty of confidentiality. This nevertheless does not apply to a duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117 to 120, with the exception of § 118 first paragraph first sentence."
+],
+"b16b85a74c03": [
+"Decisions of the Consumer Authority and the Market Council",
+"The Consumer Authority and the Market Council may, if they find that intervention is called for by considerations as mentioned in § 9 first paragraph second sentence, make individual decisions on:\na. a prohibition or an order under § 12\nb. a coercive fine under § 13\nc. an administrative fine under § 14.\nA decision under letters a and b applies for five years unless otherwise stated in the decision. The decision may apply for a maximum of ten years. The decision may be renewed.\nDecisions under the first paragraph may also be directed at accessories.\nLegal proceedings concerning decisions of the Market Council or the Consumer Authority must be brought within six months from when the party received notification of the decision. The time limit is calculated under the rules in the Courts of Justice Act §§ 148 and 149. Reinstatement may be granted for failure to meet the time limit under the rules in the Dispute Act §§ 16-12 to 16-14."
+],
+"bfb0cadc96c8": [
+"Decisions on prohibitions and orders",
+"Prohibitions may be imposed and orders may be issued to ensure compliance with §§ 4 to 7."
+],
+"8b21879ad2fb": [
+"Decision on a coercive fine",
+"To ensure that confirmations or decisions under § 9 third paragraph and § 12 are complied with, a coercive fine may be set that must be paid if the confirmation or decision is not complied with.\nThe coercive fine may be set as a continuous fine or as a lump sum. In setting the coercive fine, weight shall be given to the consideration that it shall not be profitable to contravene the decision.\nTo ensure that orders under § 10 are complied with, a coercive fine may be set that shall be paid if the order is not complied with. The second paragraph first sentence applies correspondingly.\nA final decision on payment of a coercive fine is a basis for enforcement by execution lien.\nThe Ministry may issue regulations on the imposition of coercive fines."
+],
+"5fd09643d97c": [
+"Decision on an administrative fine",
+"In the event of repeated contraventions of §§ 5, 6 or 7, an administrative fine may be imposed, which shall be paid by the party at whom the decision is directed.\nAn undertaking may be given an administrative fine when the contravention has been committed by someone who has acted on behalf of the undertaking. Natural persons may be given an administrative fine for intentional or negligent contraventions.\nIn setting the amount of the fine, weight shall be given to the gravity, extent and effects of the contravention.\nThe administrative fine falls due for payment four weeks after the decision is made. A final decision on an administrative fine is a basis for enforcement by execution lien.\nThe Ministry may issue regulations on the determination of the amount of administrative fines."
+],
+"cee9e730ac88": [
+"Commencement",
+"The Act applies from the date decided by the King. The King may bring the individual provisions into force at different times."
+],
+"d86947a77ca8": [
+"Purpose of the Act",
+"The purpose of the Act is to establish a time-limited, short-term support scheme that helps undertakings avoid laying off or dismissing employees because of a fall in turnover resulting from certain national infection control measures introduced in December 2021 in response to the coronavirus pandemic."
+],
+"d1fc638abf82": [
+"Temporal scope",
+"The support scheme applies to the calendar months December 2021, January 2022 and February 2022. An employer may apply for support to cover wage costs for the individual employee, for each of the months. A separate application must be made for each of the support months."
+],
+"9dcbc16affa1": [
+"Svalbard",
+"The Ministry may issue regulations on the application of the Act to Svalbard and lay down special rules having regard to the local conditions."
+],
+"42d9b1fe1e18": [
+"Employers who may apply for support",
+"(1) The support scheme applies to sole proprietorships and companies.\n(2) The support scheme does not apply to an institution or organisation that is covered by the Taxation Act § 2-32."
+],
+"7f2d87e03ece": [
+"Requirements for the undertaking",
+"(1) The undertaking must have a fall in turnover of at least 20 per cent in the support months December 2021, January 2022 and February 2022, compared with the corresponding month two years earlier, or compared with the average monthly turnover for October and November 2021. The undertaking itself chooses which reference period is used to calculate the fall in turnover.\n(2) The undertaking must be able to show on the balance of probabilities that the fall in turnover is to a substantial degree due to national restrictions on its area of business, cf. the Covid-19 Regulations § 13 a and § 14 second paragraph letters b and c and third paragraph, as well as § 14 d and § 15. Lack of access to labour as a result of entry restrictions is not regarded as a consequence of the said restrictions.\n(3) The undertaking must have at least one employee, and at least one employee must have been paid wages in each of the months September, October and November 2021. The wages need not have been paid to the same employee. The wages must have been reported in the a-melding.\n(4) The undertaking may not have implemented full or partial lay-offs of employees from and including 1 December 2021 up to and including the end of the period for which support is applied for. The undertaking may nevertheless have brought all employees who were laid off after 30 November 2021 back to work no later than 23 December 2021. No support is given for the time employees were laid off beyond the period in which the employer is obliged to pay wages.\n(5) The undertaking must carry on lawful activity.\n(6) The undertaking must not be in bankruptcy proceedings, or be the subject of a decision on winding up or a decision on compulsory dissolution under the rules in chapter 16 of the Limited Liability Companies Act or the Public Limited Liability Companies Act.\n(7) The undertaking must be liable to tax to Norway, cf. the Taxation Act § 2-2 first paragraph, or the participants in the undertaking must be liable to tax to Norway for the company's income, cf. the Taxation Act § 2-2 third paragraph. The scheme also covers cases where the undertaking or the undertaking's owner is taxed in Norway for activity here under the Taxation Act § 2-3 first paragraph letter b.\n(8) The Ministry may issue regulations supplementing this section and lay down further conditions for receiving support. The Ministry may also issue further provisions on the calculation of the fall in turnover and on support to groups of companies."
+],
+"edfed442b6f3": [
+"Requirements for the employment relationship",
+"(1) The scheme applies to permanent employees who throughout the support month are employed in a full-time or part-time position or temporarily employed on fixed-term contracts with an agreed amount of work. The scheme also applies to apprentices. The employee must be registered with a percentage of full-time employment with effect from no later than 30 November 2021 for support in December, or 31 December 2021 for support in January and February. The employee must be registered with the same percentage of full-time employment throughout the support period. The percentage of full-time employment must be higher than zero.\n(2) The employment relationship must have a start date no later than 30 November 2021 for support in December, or 31 December 2021 for support in January and February 2022.\n(3) Support is not given for employees who were fully laid off as of 30 November 2021.\n(4) For employees who were partially laid off as of 30 November 2021, the undertaking may receive wage support for the working hours for which wages are paid, including wages in the period in which the employer is obliged to pay wages, provided that the degree of lay-off is not changed after 30 November 2021.\n(5) For employees who were laid off after 30 November 2021 and taken back to work no later than 23 December 2021, the undertaking may receive wage support for the working hours for which wages are paid, including wages in the period in which the employer is obliged to pay wages.\n(6) Support is not given for employees who are in a period of notice in the support month.\n(7) The Ministry may issue regulations supplementing this section. The Ministry may also issue provisions on requirements for the employees' activity in the support month."
+],
+"0ca10ef36db1": [
+"Calculation of support",
+"(1) Support is calculated in the following manner:\na. Maximum support is limited to NOK 40,000 per employee per support month. For apprentices, maximum support is limited to NOK 15,000 per employee per support month. Where the fall in turnover is lower than 100 per cent, the maximum support amount is reduced linearly to NOK 4,000 at a fall in turnover of 20 per cent. A fall in turnover lower than 20 per cent does not give a right to support.\nb. The amount under letter a shall be reduced by a calculated percentage of full-time employment. The percentage of full-time employment is calculated by dividing earned gross wages, excluding employer's National Insurance contributions, by the product of the employee's hourly wage and the number of hours per month in a full-time position. The percentage of full-time employment may not exceed 100 per cent.\nc. Maximum support calculated under this paragraph is limited per employee to 80 per cent of the sum of earned gross wages in the support month plus employer's National Insurance contributions, less estimated earned gross wages that are to be covered by reimbursements or grants from NAV plus employer's National Insurance contributions.\n(2) Total support to the undertaking calculated under the first paragraph is limited under the following rules in the order set out in this paragraph:\na. If the undertaking's basis for employer's National Insurance contributions, cf. the National Insurance Act § 23-2, plus employer's National Insurance contributions for the support month has fallen from the reference period, the total support is reduced under provisions laid down by the Ministry in regulations.\nb. Total support to the undertaking is limited to NOK 47 million per support month for December 2021 and January 2022. For February 2022, total support to the undertaking is limited to NOK 40 million. For groups of companies, the limits in the first and second sentences apply to the total support to the group.\nc. The support may not exceed the fall in turnover in Norwegian kroner.\nd. The undertaking's total support from public schemes for wage costs may not exceed the undertaking's total gross taxable wage payments plus employer's National Insurance contributions, for the support month. Any excess amount will be deducted under provisions laid down by the Ministry in regulations.\n(3) The Ministry may in regulations issue further provisions on the calculation of support and on what is regarded as earned gross wages."
+],
+"82a009ede3ba": [
+"General administrative rules",
+"(1) The Tax Administration Act applies as far as appropriate to the processing of cases under this Act, with the special procedural rules that follow from this Act. The Public Administration Act does not apply to the processing of cases under this Act, with the exception of the Public Administration Act chapter VII on regulations.\n(2) The Ministry may issue regulations on administrative rules that shall apply to the processing of cases under this Act, including to supplement and depart from the rules in the Tax Administration Act."
+],
+"27d0cebe7f34": [
+"Obtaining information",
+"(1) The grant authority may, notwithstanding any duty of confidentiality, obtain information by ordering public authorities and private legal entities to provide information that may be of significance for support under this Act and the control of it. The first sentence also applies to personal data.\n(2) The Ministry may issue regulations on the obtaining of information under the first paragraph, including on whom the grant authority may obtain information from, and which information may be obtained."
+],
+"47acad6fbea7": [
+"Publication of information",
+"(1) The grant authority may, notwithstanding any duty of confidentiality, make information on support, including the basis for calculation and the amount of the support, generally available on the internet. The information shall be given in searchable form as decided by the grant authority. The Freedom of Information Act does not apply to requests for access to such information.\n(2) The Ministry may in regulations issue further rules on the publication of information, including which information shall be made publicly available."
+],
+"a5ef6aaa11cd": [
+"Application for support",
+"(1) Support under this Act is given on application.\n(2) The Ministry may issue regulations on requirements for the application, including on how information shall be given, further conditions for the method of submission and format, which information the application shall contain, time limits and requirements for confirmation or control by an auditor or state-authorised accountant."
+],
+"943e34393c55": [
+"The applicant's duty to provide information",
+"(1) A person who applies for support under this Act shall give correct and complete information. The applicant shall act with due care and loyalty, and shall notify the grant authority of any errors. The applicant is obliged to give notice immediately of changes that may be of significance for the support, including changes in information given in the application.\n(2) The Ministry may issue regulations on confirmation and documentation of information from the applicant, on the duty to provide information for a person who has received support and on control. The provision in § 10 second paragraph applies correspondingly."
+],
+"cfc39177dadb": [
+"Decision on support",
+"The grant authority makes decisions on the determination of support under this Act. The grant authority may compile necessary information and make decisions based solely on automated processing of personal data."
+],
+"cd0cab6c3319": [
+"Administrative sanctions",
+"(1) An administrative sanction is imposed on a grant recipient who intentionally or with gross negligence gives the grant authority incorrect or incomplete information, or fails to give information that there is a duty to give, when the person concerned understands or ought to understand that this may lead to unwarranted financial advantages.\n(2) The time limit for imposing an administrative sanction is five years after the end of the period to which the decision on support applies.\n(3) An administrative sanction is calculated at 30 or 60 per cent of the support that the recipient has received without entitlement.\n(4) The Tax Administration Act §§ 14-8 to 14-11 apply correspondingly as far as appropriate.\n(5) The Ministry may issue regulations on administrative sanctions."
+],
+"4ac8d3084d57": [
+"Claims authority, etc.",
+"(1) Claims for repayment of incorrectly paid support and administrative sanctions are paid to and collected by the Collection Authority.\n(2) The Ministry may in regulations supplement and depart from rules on payment of support under this Act, including on claims for repayment and collection of support paid and administrative sanctions and on interest. The Ministry may also issue regulations on who is the claims authority."
+],
+"156f739b1cd5": [
+"Due date for payment of support",
+"Payment of support shall take place as soon as possible and no later than three weeks after a decision on payment of support has been made."
+],
+"63befe738eed": [
+"Repayment of incorrectly paid support",
+"If support has been paid in contravention of the provisions of this Act, or regulations issued pursuant to this Act, the incorrectly paid amount shall be repaid. A claim for repayment of support is a basis for enforcement by execution lien."
+],
+"870aa3c9ad94": [
+"Due date for claims for repayment and administrative sanction",
+"(1) A claim for repayment under § 19 falls due for payment three weeks after notice of the decision on repayment has been sent to the debtor.\n(2) Before payment of a grant takes place under § 18, a claim for repayment may nevertheless be set off against the amount to be paid, even if the repayment claim has not fallen due under the first paragraph.\n(3) Administrative sanctions imposed under § 15 fall due for payment three weeks after the time limit for appealing against the decision on determination of the claim has expired, or in the event of an appeal, three weeks after the appeal has been decided. If deferred implementation of a claim is granted under the Tax Administration Act § 14-10 second paragraph, the claim falls due for payment three weeks after the expiry of the time limit for bringing legal proceedings, or in the event of legal proceedings, three weeks after a final court decision has been made."
+],
+"2a54d6b057d5": [
+"Late payment interest",
+"(1) For repayment claims and administrative sanctions that are not paid by the due date under § 20, late payment interest is paid.\n(2) The interest rate corresponds to the interest rate applicable at any given time laid down in regulations pursuant to the Act of 17 December 1976 no. 100 on interest on late payments, etc. (Late Payment Interest Act) § 3 first paragraph first sentence. The interest is calculated from the due date under § 20 and until payment takes place. The Late Payment Interest Act § 2 second paragraph applies correspondingly."
+],
+"dbd5c5090b99": [
+"Interest compensation for late payment of support",
+"If support is paid later than the time limit laid down in § 18, interest compensation shall be paid from the due date and until payment takes place. Otherwise, § 21 second paragraph applies correspondingly."
+],
+"e44b580adeb0": [
+"Commencement of the Act, transitional provisions",
+"(1) The Act enters into force from the date decided by the King.\n(2) The Ministry may issue regulations on transitional provisions."
+],
+"ca3bd8ce7378": [
+"Tax exemption for US forces, US contractors and their employees and enterprises and organisations that provide military welfare services",
+"The provisions of the Supplementary Agreement between Norway and the USA on defence cooperation (Supplementary Defense Cooperation Agreement – SDCA) Article XVII no. 2 and 3, Article XXI point 3 and Article XXVI no. 2 second to fourth sentences apply as Norwegian law."
+],
+"d3b8298b2555": [
+"Possible exception from employment law rules for US contractors",
+"US contractors, as defined in the SDCA Article II no. 4, are exempt from the Working Environment Act, the General Application of Collective Agreements Act and the Holidays Act to the extent that provisions in or pursuant to these Acts are not compatible with the military needs of the US forces. US forces means US armed forces present on Norwegian territory, cf. the SDCA Article II no. 1 and 2."
+],
+"68328d8258ec": [
+"Legal claims",
+"Claims for compensation arising within the framework of the Agreement between the Parties to the North Atlantic Treaty regarding the Status of their Forces of 19 June 1951 (NATO SOFA) Article VIII no. 5 and the SDCA Article XV shall be decided on the basis of these provisions of the agreements, which apply as Norwegian law. The same applies to administrative sanctions within the framework of the SDCA."
+],
+"6082906c001e": [
+"Right of US forces to exercise authority to safeguard the security of their own forces, information and materiel",
+"(1) The SDCA Article VI no. 3 applies as Norwegian law.\n(2) The SDCA Article VI no. 3 is reproduced in a Norwegian version:\nIn accordance with Article VII no. 10 of the NATO SOFA and pursuant to no. 4 of this Article for civilian parts of agreed facilities and areas, US forces have the right to exercise necessary rights and authority within agreed facilities and areas for US forces' use, operation, defence of or control over agreed facilities and areas by taking appropriate and proportionate measures, including measures that are necessary to maintain or restore order and protect US forces, US contractors, Norwegian contractors and dependants.\n(3) The exercise of authority under the first paragraph will, on the military parts of agreed facilities and areas, and within the framework of the SDCA Article VI no. 3, among other things give US forces the right to lay down and enforce restrictions on access, equipment and conduct, and to take necessary and proportionate physical measures to defend forces, areas and materiel in the event of a physical attack against these.\n(4) The King lays down in regulations which areas constitute «agreed facilities and areas» under this agreement. The King may also issue further provisions in regulations on how the preparation of security plans under the SDCA Article VI no. 2 shall be organised and coordinated between relevant Norwegian authorities."
+],
+"5cfec33d015c": [
+"Purpose",
+"The purpose of this Act is to ensure the proper processing of personal data when it is necessary to process such data in order to implement voluntary measures in the field of children, upbringing and family decided by central government authorities."
+],
+"6b6869e91ff6": [
+"Geographical scope",
+"The King may issue regulations on the application of the Act in Svalbard, and may lay down special rules having regard to the local conditions."
+],
+"bfc8ac25222e": [
+"Regulations",
+"The Ministry may issue regulations providing that public bodies and private legal entities that perform tasks on behalf of the state, a county authority or a municipality may process personal data when such processing is necessary in order to implement measures in the field of children, upbringing and family decided by central government authorities. This also applies to the processing of data as mentioned in the General Data Protection Regulation Articles 9 and 10.\nRules may be issued in regulations on the processing of the data, including on the purpose of the processing, responsibility for the processing, which data may be processed, whom personal data may be processed about, measures to protect the data subject, requirements for the processing, the right to further processing, disclosure, storage, storage period, erasure and entry in registers and access to registers."
+],
+"8f0dd833a53e": [
+"Access to confidential information from the National Population Register",
+"Public bodies may, notwithstanding any duty of confidentiality, obtain information from the National Population Register that is necessary in order to implement measures decided by central government authorities in the field of children, upbringing and family.\nThe Ministry may issue regulations on which information may be obtained."
+],
+"76135ed6e792": [
+"Access to the National Population Register",
+"The King may issue regulations providing that the Norwegian Digitalisation Agency may, notwithstanding any duty of confidentiality, obtain and process information from the National Population Register, including information as mentioned in the General Data Protection Regulation Articles 9 and 10, that is necessary in order to perform the Agency's tasks, and on which tasks shall be capable of providing a basis for obtaining and processing information from the National Population Register."
+],
+"b76d873abf64": [
+"Application of the Act in Svalbard",
+"The King may issue regulations providing that the Act shall apply in whole or in part to Svalbard and that the Norwegian Digitalisation Agency may, notwithstanding any duty of confidentiality, obtain and process information as mentioned in § 1 from the population register for Svalbard."
+],
+"3025300e9e38": [
+"Purpose",
+"The purpose of the Act is to facilitate breadth, diversity and quality in the literature published in Norway, and to ensure that everyone in the country has good access to this literature.\nThe Act shall also\na. safeguard the interests of authors, translators, visual artists and readers\nb. facilitate a diversity of actors\nc. contribute to promoting freedom of expression and the dissemination of culture and knowledge\nd. contribute to strengthening the written culture for Bokmål, Nynorsk, the Sami languages and the national minority languages Kven, Romani and Romanes."
+],
+"8bc80738634d": [
+"Definitions",
+"In this Act the following definitions apply\na. book: a publication with an ISBN number within the scope of the Act that, irrespective of publication format, is made available to the public, for example various formats of a printed book, an e-book or a recorded parallel edition of a printed book or an e-book (audiobook)\nb. publisher: a natural or legal person that publishes books\nc. retailer: an enterprise that sells books to end customers, physically or digitally\nd. end customer: any person who buys or otherwise pays for access to books for purposes other than resale\ne. fixed price: a binding retail price to an end customer for a book."
+],
+"9d4593bab144": [
+"Substantive and geographical scope",
+"The Act applies to the sale of books that\na. are published in Bokmål, Nynorsk, Sami languages or the national minority languages Kven, Romani and Romanes, and\nb. are published by Norwegian publishers for sale through Norwegian retailers.\nThe Act does not apply to sales to end customers in another state.\nThe Act applies in Svalbard.\nThe Act applies to the sale of fiction, non-fiction, specialist books for the professional market and textbooks for higher education, irrespective of publication format.\nThe Act does not apply to the sale of school books for primary and lower secondary school and upper secondary school or the sale of second-hand books.\nThe Ministry may issue regulations providing that §§ 5, 6, 7 and 11 shall not apply in whole or in part to publishers and retailers if the provisions have unreasonably large negative consequences."
+],
+"2529165f0d31": [
+"Standard contracts",
+"Representatives of authors, illustrators and translators may cooperate on standard contracts with publishers or representatives of publishers. The standard contracts may contain provisions on royalty rates for authors and illustrators, commission rates for their agents and translators' fees.\nThe Ministry may issue regulations on special cases where a supplier is ordered to offer negotiated standard contracts to authors, illustrators and translators."
+],
+"a701c3172c56": [
+"Fixed price for books",
+"The publisher shall set a fixed price for sale to end customers for each publication format of a book. The fixed price applies to publishers and retailers for twelve months for each format from the first time the format of the book is published.\nThe publisher may extend the fixed price period by up to seven years for particularly resource-intensive publications, in return for offering its retailers a full right of return.\nIn the fixed price period under the first or second paragraph, e-books and digital audiobooks may only be sold by single-copy sale.\nThe Ministry may issue regulations on a fixed price for genuine new editions of a book after the fixed price period under the first or second paragraph has expired.\nThe Ministry issues regulations on conditions for quantity discounts to end customers, discounts to libraries and discounts on the simultaneous sale of various formats of the same book in the fixed price period."
+],
+"5014d72bb8e3": [
+"Duty to obtain and supply printed books and e-books",
+"A retailer that has the sale of printed books as its core activity shall, at the request of an end customer, obtain printed books that a publisher has made available in a distribution service for the sale of books.\nOn orders from a retailer, a publisher shall supply to the retailer the printed books and e-books that the publisher has made available for single-copy sale in a distribution service for the sale of books. The duty to supply printed books applies only in relation to retailers that have the sale of printed books as their core activity."
+],
+"456b06827e84": [
+"Duty to offer and supply digital audiobooks",
+"A retailer that offers digital audiobooks shall offer single-copy sale of all digital audiobooks that publishers have made available in a distribution service for the sale of books.\nA publisher shall supply digital audiobooks as mentioned in the first paragraph for single-copy sale to retailers that sell digital audiobooks.\nThe Ministry may issue regulations on the performance of the retailers' and publishers' duties under the first and second paragraphs."
+],
+"1a23a2014a75": [
+"Literature subscriptions",
+"Publishers may cooperate on offering retailers collective subscription schemes in which the retailers receive a discount when they undertake to receive a particular selection of books (literature subscription). The publishers shall design the literature subscriptions so that they contribute to the greatest possible extent to achieving the purpose of the Act.\nThe publishers shall offer the literature subscriptions on equal terms to all retailers that take out the same type of subscription.\nThe Ministry may issue regulations on discount rates and return terms for the literature subscriptions."
+],
+"5b38a12269a9": [
+"Cooperation on joint sales periods",
+"Publishers and retailers may cooperate on joint sales periods for books without a fixed price. In connection with the sales periods, a publisher may only set recommended retail prices for its books.\nThe cooperation may not involve restricting a retailer's right to hold sales outside the joint sales periods or restricting joint sales periods to certain campaigns."
+],
+"a746b4cbefef": [
+"Terms of payment, freight and delivery",
+"Publishers and retailers may cooperate on common standard terms for payment, freight and delivery in the sale of books.\nThe Ministry may issue regulations on which terms for payment, freight and delivery shall apply in the sale of books when not otherwise agreed and in the performance of the duties under §§ 6 and 7."
+],
+"5a8340d71c27": [
+"Prohibition against differential treatment",
+"In performing duties under this Act or agreements covered by the Act, publishers and retailers may not give each other particularly favourable terms based on ownership."
+],
+"f8d14f7f2679": [
+"Purchase discount",
+"For printed books with a fixed price under § 5 there shall be a maximum rate and a minimum rate for purchase discounts from publisher to retailer. The Ministry issues regulations on the size of these rates.\nThe first paragraph does not apply to specialist books for the professional market or textbooks for higher education.\nThe first paragraph does not prevent publishers and retailers from entering into agreements on sales promotion measures, as long as such measures contribute to achieving the purpose of the Act and are measurable.\nDiscounts for literature subscriptions under § 8 apply irrespective of the first paragraph.\nThe Ministry may issue regulations on purchase discounts for e-books and digital audiobooks."
+],
+"1b8cb14f74c0": [
+"Relationship to the Competition Act",
+"Within the scope of this Act, the provisions of the Act shall, in the event of conflict, take precedence over the provisions of the Competition Act."
+],
+"1c9cc3468521": [
+"Commencement and transitional rules",
+"The Act applies from the date decided by the King. The King may bring the individual provisions into force at different times.\nThe Ministry may issue regulations on transitional provisions for books that are covered by a fixed price under a book agreement in force at the time the Act begins to apply."
+],
+"3f40cf55ed8f": [
+"Amendments to other Acts",
+"From the time the Act begins to apply, the following amendments are made to the Act of 16 June 2017 no. 50 on the Equality and Anti-Discrimination Ombud and the Anti-Discrimination Tribunal: – – –"
+]
+}
+}

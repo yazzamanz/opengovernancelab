@@ -1,0 +1,123 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"50937358eae6": [
+"",
+"Chapter 1 Introductory provisions"
+],
+"aaa6199b6be6": [
+"",
+"Chapter 2 Official statistics"
+],
+"679f55f1cca3": [
+"",
+"Chapter 3 Collection and other processing of information for official statistics at Statistics Norway"
+],
+"01721fd0128c": [
+"",
+"Chapter 4 Tasks and management of Statistics Norway"
+],
+"da79eaa437b3": [
+"",
+"Chapter 5 Coercive fine"
+],
+"e883aa4c2868": [
+"",
+"Chapter 6 Final provisions"
+],
+"b3592ed98f50": [
+"Purpose",
+"The purpose of the Act is to promote the development, production and dissemination of official statistics that can contribute to general public knowledge and support analysis, research, decision-making and general public debate."
+],
+"eb336dd526f0": [
+"Territorial scope",
+"The Act applies to Svalbard. The King may issue regulations on the application of the Act to Svalbard, having regard to the local conditions. The King may issue regulations providing that the Act shall apply to Jan Mayen and the dependencies and to the Norwegian Economic Zone."
+],
+"2ee8a652dac4": [
+"Definitions",
+"In this Act, the following terms mean:\na. statistics: quantified information about a group or a phenomenon, which results from a compilation and processing of information about the individual units in the group or a sample of these units, or from systematic observation of the phenomenon\nb. official statistics: statistics covered by the national statistical programme referred to in § 4."
+],
+"f61cdf94a554": [
+"National statistical programme",
+"The King in Council shall adopt a multi-year, national programme for official statistics that is suited to fulfilling the purposes described in § 1. The programme shall state which statistical areas are to be covered and which public authorities are responsible for the statistics. The Ministry may issue regulations on the preparation of such a programme."
+],
+"40b38f0bb326": [
+"Requirements for official statistics",
+"(1) Official statistics shall be developed, produced and disseminated in a professionally independent, impartial, objective, reliable and cost-effective manner.\n(2) The development, production and dissemination of official statistics shall take place on the basis of uniform standards and harmonised methods. The statistics shall be relevant, accurate, timely, punctual, accessible and clear, comparable and coherent."
+],
+"7ff701ac9f94": [
+"Coordination of official statistics",
+"(1) Statistics Norway shall coordinate all development, production and dissemination of official statistics in Norway. Statistics Norway shall prepare an annual public report to the Ministry on the quality of official statistics.\n(2) The Ministry shall establish a committee for official statistics with members who mainly represent authorities responsible for official statistics. The committee shall be chaired by Statistics Norway. The Ministry may issue regulations on the establishment and activities of the committee.\n(3) Proposals for a statistical programme are prepared by Statistics Norway after consulting the Committee for Official Statistics. Users of statistics shall be consulted before the programme is adopted.\n(4) The statistical programme shall be implemented through annual work programmes at the responsible authorities.\n(5) Statistics Norway has the main responsibility for international statistical cooperation."
+],
+"df08920f6f0e": [
+"Statistical confidentiality in the dissemination of official statistics",
+"(1) Official statistics shall be disseminated in such a way that it is not possible, either directly or indirectly, to identify a statistical unit and thereby disclose individual information.\n(2) The first paragraph does not apply when exceptions follow from statistical obligations under the EEA Agreement.\n(3) Exceptions may be made from the first paragraph if the statistical unit is a public authority, and the protection of the public interest has been safeguarded. Exceptions may also be made from the first paragraph if the statistical unit has consented, or if the information is openly available."
+],
+"6535e10c379d": [
+"Duty of confidentiality",
+"(1) Any person who performs or has performed work or services for Statistics Norway shall prevent unauthorised persons from gaining knowledge of information about statistical units collected for official statistics.\n(2) A corresponding duty of confidentiality applies to any person who performs or has performed work or services for another public authority responsible for the development, production or dissemination of official statistics, with regard to information collected exclusively for this purpose.\n(3) The duty of confidentiality does not prevent information from being given to other authorities when such access follows from statistical obligations under the EEA Agreement.\n(4) The duty of confidentiality for information about personal matters ceases after 100 years. The duty of confidentiality for other information ceases after 60 years. Statistics Norway may in individual cases make exceptions from the first and second sentences if there are special grounds.\n(5) The Public Administration Act §§ 13 to 13 e do not apply to information collected for official statistics."
+],
+"c81caf7d5551": [
+"Information security",
+"(1) Public authorities that process information covered by the duty of confidentiality under § 8 shall implement technical and organisational measures to achieve a satisfactory level of security. This entails, among other things, ensuring adequate access control, logging and subsequent checks.\n(2) Directly identifying information shall be processed and stored separately from other information, unless this would be incompatible with the purpose of the processing or clearly unnecessary."
+],
+"d1fc6b7590f9": [
+"Duty to provide information",
+"(1) Any person shall, notwithstanding any duty of confidentiality and when so ordered by Statistics Norway, provide information that is necessary for the development, production or dissemination of official statistics. The duty applies to information about the person subject to the duty to provide information and other information which that person has at his or her disposal. A time limit may be set for providing information. A duty of confidentiality as referred to in the Criminal Procedure Act § 119 first and second paragraphs and the Dispute Act § 22-5 first paragraph takes precedence over the duty to provide information under the first sentence.\n(2) Statistics Norway may issue regulations on the duty to provide information and impose a duty to provide information in individual cases.\n(3) Disclosure of information under the first paragraph may be refused when an exception is required out of regard for national defence and security interests or the crime-fighting activities of the police.\n(4) Statistics Norway may determine in what manner the information shall be provided and what documentation shall accompany it. Payment may not be claimed for costs of fulfilling the duty to provide information.\n(5) Before Statistics Norway decides to impose a duty to provide information, there shall be an assessment of the benefit of obtaining the information, weighed against the costs for the person subject to the duty to provide information and how intrusive the processing is considered to be for the person to whom the information relates. The assessment shall be made public.\n(6) The Ministry may issue regulations on the duty to provide information under this provision, including on limitations of the duty to provide information."
+],
+"ed74360eea97": [
+"Duty to notify Statistics Norway",
+"(1) In order to support the quality of official statistics, Statistics Norway shall be consulted before public authorities establish, change or discontinue information systems in a way that may be of significance for the duty to provide information under § 10.\n(2) Statistics Norway may obtain additional information and put forward proposals on how the information systems should be designed in order to take account of statistical considerations."
+],
+"b770ead8f82c": [
+"Use of information",
+"Information obtained on a voluntary basis and under § 10 may be used by Statistics Norway for the development, production and dissemination of official statistics and for statistical results and analyses that Statistics Norway is required to prepare under another Act."
+],
+"bc644cc5af9b": [
+"Access to information for use for official statistics",
+"(1) Statistics Norway shall give other public authorities access to information to the extent necessary for the development, production or dissemination of official statistics. The information may not be used for other purposes, and it may only be made available to persons with an official need in connection with work on official statistics.\n(2) The Ministry may issue regulations on public authorities' access to information for use for official statistics."
+],
+"ec0998dd9539": [
+"Access to information for statistical results and analyses",
+"(1) Statistics Norway may give access to information for the preparation of statistical results and analyses, including research, when this does not entail disproportionate disadvantage to other interests.\n(2) The information shall not contain identification to a greater extent than is necessary for the purpose in question. The degree of identification must also be seen in connection with the risk of use contrary to the purpose and the general trust in Statistics Norway.\n(3) The information shall as a general rule not contain characteristics that directly identify persons or undertakings. Statistics Norway may in special cases make directly identifiable information available for compilation and other processing if this does not give cause for concern out of regard for the person to whom the information relates. Characteristics that directly identify persons or undertakings shall be erased as soon as the processing has been carried out.\n(4) Statistics Norway may set conditions for access to and use of information. Such conditions shall be proportionate and objective.\n(5) The duty of confidentiality under § 8 applies correspondingly to any person who is given access to information.\n(6) The Ministry may issue regulations on access to information. These may, among other things, cover what information access may be given to, who may be given access and the right to charge for such access."
+],
+"9591fda04eb5": [
+"Anonymous information for free use",
+"Statistics Norway may make available to others information about statistical units disseminated in such a way that the statistical unit cannot be identified, either directly or indirectly, when account is taken of all relevant means that might reasonably be thought to be used. The Freedom of Information Act does not apply to information under this provision."
+],
+"8047f859147d": [
+"Data processing on behalf of others",
+"Statistics Norway may process information on behalf of other public authorities."
+],
+"c0e221bac5f8": [
+"Tasks of Statistics Norway",
+"(1) Statistics Norway is the central authority for the development, production and dissemination of official statistics in Norway.\n(2) Statistics Norway shall also engage in research and analysis.\n(3) Statistics Norway may take on other tasks to the extent that these support the activities referred to in the first and second paragraphs."
+],
+"0d700f1d595b": [
+"Professional independence and management of Statistics Norway",
+"(1) Statistics Norway shall be professionally independent in the performance of its tasks under this Act.\n(2) Statistics Norway shall be headed by a director general who is appointed by the King in Council for a fixed term of six years, with the possibility of reappointment for one further term of up to six years."
+],
+"800dca75391a": [
+"The Council for Statistics Norway",
+"(1) A broadly composed and independent council for Statistics Norway shall be appointed. The Council shall give advice in any matter submitted to it by the director general, and it may also give advice to the director general on its own initiative.\n(2) The director general shall ask for advice in connection with the preparation of proposals for the national statistical programme, the annual work programme and in other important matters.\n(3) The Council shall submit an annual public report on the activities of Statistics Norway and may bring any matter before the Ministry.\n(4) The Ministry shall ask for the Council's views on the requirements for a new director general of Statistics Norway before the position is advertised. The Ministry may also ask for advice in other matters.\n(5) The Council for Statistics Norway shall have seven members, who are appointed by the King in Council for a term of four years. Members may be appointed for a total period of up to twelve years.\n(6) The Ministry may issue regulations on the Council for Statistics Norway."
+],
+"bf0d6e561f8b": [
+"Coercive fine",
+"(1) If any person who has a duty to provide information under this Act does not provide the information within a set time limit, Statistics Norway may impose a coercive fine until the information is handed over.\n(2) A coercive fine under the first paragraph constitutes grounds for enforcement of an attachment of assets.\n(3) The Ministry may issue regulations on the level and determination of the coercive fine."
+],
+"2b7776cc5ca8": [
+"Implementation of EEA legal acts on European statistics",
+"The Ministry may issue regulations that are necessary to fulfil Norway's statistical obligations under the EEA Agreement."
+],
+"04b3af9cccf0": [
+"Commencement and transitional provisions",
+"(1) The Act enters into force from the time the King decides. From the same time, the Act of 16 June 1989 no. 54 on official statistics and Statistics Norway is repealed. The King may bring the various provisions of the Act into force at different times.\n(2) The Ministry may issue transitional provisions."
+],
+"aa446cd6f075": [
+"Amendments to other Acts",
+"From the time the Act enters into force, the following amendments are made to other Acts: – – –"
+]
+}
+}

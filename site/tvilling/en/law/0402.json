@@ -1,0 +1,347 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"12c41285deeb": [
+"",
+"Chapter 1. General provisions."
+],
+"092d83259ccb": [
+"",
+"Chapter 2. Contractual charges on real property."
+],
+"8830634b9ab2": [
+"",
+"Chapter 3. Contractual charges on movable property."
+],
+"9a2377459b2f": [
+"",
+"Charges on operating equipment."
+],
+"966af27802d8": [
+"",
+"Charges on inventory."
+],
+"6a1c7578aa49": [
+"",
+"Purchase-money charges."
+],
+"6050e9f36a57": [
+"",
+"Chapter 4. Contractual charges on securities, financial instruments registered in a central securities depository, shares, simple monetary claims, patents, trade marks and plant breeders' rights, etc."
+],
+"dbf7bee5bf28": [
+"",
+"Simple monetary claims."
+],
+"c1e1f6ba5100": [
+"",
+"Patents, trade marks and plant breeders' rights."
+],
+"ad4ff14afa03": [
+"",
+"Chapter 5. Execution charges."
+],
+"6a1b6ce4e59c": [
+"",
+"Chapter 6. Statutory charges."
+],
+"a9291b7b1ebc": [
+"",
+"Chapter 7. Commencement, transitional provisions, repeal and amendments of other Acts."
+],
+"f0b03ea9f1d2": [
+"Definitions.",
+"(1) A charge means a special right to seek satisfaction of a claim (the secured claim) in one or more specific assets (the charged property).\n(2) A non-possessory charge means a charge where the owner is not deprived of control of the charged property.\n(3) A possessory pledge means a charge where the owner is deprived of control of the charged property.\n(4) An asset-based register means the land register, a ship register (including the Norwegian International Ship Register), an aircraft register and similar registers of rights arranged according to the assets to which the right relates. Securities registers and the motor vehicle register of the Register of Movable Property are not regarded as asset-based registers.\n(5) The Register of Movable Property means the National Register of Rights in Movable Property."
+],
+"60b015b438c8": [
+"Derogation. Relationship to other legislation.",
+"(1) The rules in this Act may be derogated from by agreement unless otherwise provided or apparent from the context.\n(2) A charge may be validly created by agreement only where this is authorised in this Act or in another statutory provision.\n(3) This Act yields to provisions on charges in other Acts.\n(4) The fact that a charge obtains legal protection under this Act does not prevent the acquisition of rights under the Act of 2 June 1978 no. 37 on the acquisition of movable property in good faith, unless otherwise expressly provided by statute."
+],
+"536774710805": [
+"The right to create charges.",
+"(1) A charge may not validly be attached collectively to everything that a person owns or comes to own.\n(2) When a right cannot be transferred, or can be transferred only on certain conditions, the same restriction applies with regard to the right to charge it.\n(3) A charge on an undivided share may be created only when the charge covers all the rights that the owner concerned has in the asset."
+],
+"6212c287c8bd": [
+"Specification of the secured claim.",
+"(1) A charge obtains legal protection only when a specific amount or a maximum amount has been fixed for the secured claim, unless otherwise provided by this Act. This does not, nevertheless, prevent legal protection for additional claims as mentioned in § 1-5.\n(2) The amount shall be stated in Norwegian currency or in a foreign currency that is ordinarily quoted on an exchange in Norway."
+],
+"d0d2640e556b": [
+"Charge for additional claims.",
+"Unless otherwise provided by the basis on which the charge was created, the charge also covers the following additional claims:\na. costs of recovering the secured claim,\nb. interest that has accrued later than two years before a chargee petitions for enforced satisfaction, provided that satisfaction is carried out, or later than two years before debt negotiations are opened under the Bankruptcy Act or the Debt Settlement Act, or bankruptcy proceedings are opened in respect of the owner.\nc. payments under a real burden that have fallen due later than two years before the time stated in letter b,\nd. premiums for fire insurance and other ordinary property damage insurance for the period later than one year before the time stated in letter b, when the chargee has paid the premium for the owner, and\ne. necessary expenses for the preservation and supervision of the charged property, when the chargee has covered such expenses during bankruptcy proceedings by agreement with the trustee in bankruptcy.\nThe charge under the first paragraph letter b for interest accrued later than two years before debt negotiations under the Debt Settlement Act were opened in respect of the owner subsists for up to two years after the debt settlement period has expired. If the chargee petitions for enforced satisfaction during the debt settlement period, or after a debt settlement has been set aside, the charge covers both interest accrued later than two years before the debt negotiations were opened, and interest accrued later than two years before the petition for enforced satisfaction, provided that satisfaction is carried out."
+],
+"4906f47dd277": [
+"Proceeds of the charged property.",
+"(1) In the case of a non-possessory charge, the owner is entitled to the proceeds of the charged property.\n(2) A person who has a charge on securities, financial instruments registered in a securities register, redemption documents, shares or simple monetary claims may demand and receive interest, dividends and instalments that fall due while the charge subsists. The chargee may use the amounts received to cover interest due on the secured claim and parts of the principal that are due. The owner may demand that any surplus amount be paid out by the chargee. If the charged document or claim is to be redeemed, the chargee may receive and retain the redemption sum to the extent that this is necessary to secure also the parts of the secured claim that are not yet due. A charge on shares also covers bonus shares (free shares).\n(3) In the case of attachment by the enforcement authority of securities, redemption documents or simple monetary claims, instalments and interest shall be paid to the enforcement authority. Both the execution creditor and the execution debtor may do what is needed to keep the claim in force. The first sentence applies correspondingly to full payment of the claim.\n(4) The second paragraph makes no change to the Act of 16 June 1989 no. 69 on insurance contracts § 15-8 first paragraph third sentence."
+],
+"776befea9378": [
+"Right of use, duty to maintain and insure.",
+"(1) In the case of a non-possessory charge, the owner is entitled to use the charged property in the ordinary manner unless otherwise agreed, or provided in respect of attachment or otherwise pursuant to statute.\n(2) In the case of a non-possessory charge, the chargor is obliged to ensure proper care and maintenance of the charged property, so that the chargee's security is not reduced.\n(3) If movable property subject to a possessory pledge has been handed over to the chargee, the chargee is obliged to ensure such supervision and care of the charged property as the circumstances require. The chargee is not entitled to use the charged property for his own purposes unless such a right of use has been agreed or follows from another legal basis.\n(4) In the case of a contractual charge on real property, operating equipment or inventory, the chargor is obliged to keep the charged property insured against fire and other property damage to the extent that this is customary."
+],
+"4a2239061cd6": [
+"Risk of and liability for loss of or damage to the charged property.",
+"(1) If the charged property is lost or damaged by an accidental event, the owner bears his own loss and the chargee bears the loss of security.\n(2) The owner and the chargee are liable in compensation to each other only where this follows from general rules on compensation or a particular legal basis."
+],
+"36c40a601946": [
+"Falling due.",
+"(1) In addition to the ordinary due date, the chargee may demand that the secured claim be paid\na. when the duty to pay interest and instalments is materially breached,\nb. when the charged property is sold by enforced sale,\nc. when debt negotiations or bankruptcy proceedings are opened in respect of the debtor or the owner of the charged property,\nd. when the owner or the chargor materially abuses his right of disposal over the charged property or otherwise materially neglects his duties under § 1-7,\ne. when the charged property is lost or damaged by an accidental event, and this results in the security being materially diminished.\n(2) A demand for payment under the first paragraph letter c does not give a right to claim interest on late payment.\n(3) Before payment may be demanded under the rules in the first paragraph letter d or e, the chargee shall give the owner and the chargor notice with a reasonable time limit to remedy the matter, if there is no danger in waiting."
+],
+"ed12f3646358": [
+"Transfer and charging of a charge.",
+"(1) In relation to the owner, the chargee is entitled to transfer the charge and to sub-charge it, unless otherwise agreed or apparent from the circumstances.\n(2) If the claim to be secured cannot be transferred, the same applies to the charge.\n(3) The transferee or the sub-chargee does not obtain a greater right in relation to the owner of the charged property than the chargee himself had, unless otherwise provided by the rules on the acquisition of rights in good faith."
+],
+"25d83c899c29": [
+"Transfer of the charged property, etc.",
+"(1) A charge does not prevent the charged property from being transferred, provided that it does not follow otherwise from an agreement. Separate transfer of parts of a charged object or of accessories may take place only with the consent of the chargee, unless such transfer is clearly of no significance for the chargee's security. The provisions in the first and second sentences apply correspondingly to voluntary creation of rights other than transfer.\n(2) As regards the right to transfer operating equipment and inventory charged as they are at any given time, §§ 3-7 and 3-13 apply. The provisions apply correspondingly to execution charges and statutory charges on such assets. As regards the transfer of movable property subject to a purchase-money charge, § 3-16 applies.\n(3) In the case of a non-possessory charge on other movable property that is not registered in an asset-based register, the movable property may not be transferred without the consent of the chargee. The same applies to voluntary dispositions other than transfer, except the creation of further non-possessory charges. In the case of attachment by the enforcement authority, consent may instead be given by the enforcement authority.\n(4) A charge on real property that is acquired by the state, a state enterprise, a county authority or a municipality for road or railway purposes lapses on the acquisition. The provision in the first paragraph second sentence applies correspondingly also to the acquisition of an entire charged object. If the remaining property does not provide full security, the authority concerned shall ensure that the chargee receives his share of the purchase price before the owner."
+],
+"186879909b53": [
+"Joint charges.",
+"(1) When two or more independent assets belonging to the same owner or to different owners are charged as security for the same secured claim, the chargee is entitled to look to whichever charged object or objects he wishes for the entire secured claim, unless otherwise agreed.\n(2) If the chargee has obtained satisfaction from one of the charged objects for a larger part of the secured claim than that which, under the legal relationship between the parties, should fall on this object, other chargees with a charge on the object, or where applicable also the owner, are entitled to be subrogated to the charge on the other charged objects for the excess part."
+],
+"16eaf85747be": [
+"Relationship between several charges.",
+"When two or more persons have a charge on the same asset, the right that was attached first takes priority, unless otherwise agreed or provided by the rules on legal protection."
+],
+"d075c710f1ef": [
+"Buying out.",
+"(1) When a chargee has taken steps to recover the secured claim by notice of or petition for enforced satisfaction in the charged property, other chargees may demand to be allowed to buy him out by giving him full settlement.\n(2) A person who has a lower-ranking charge or right of retention over an asset that is not registered in an asset-based register may, when the claim is in default, demand that a chargee with better priority be bought out by giving him full settlement.\n(3) If several persons wish to buy out, the one with the best priority takes precedence. A lower-ranking chargee may not demand to buy out a higher-ranking chargee who wishes to buy him out instead.\n(4) If none of the chargees wishes to buy out, the owner of the charged property may demand to be allowed to do so when he is not the principal debtor for the secured claim."
+],
+"24eef0898884": [
+"Reduction of residual claim after completed sale for satisfaction.",
+"If, in the course of recovering the secured claim, a chargee has bought the charged property at a price that did not give full satisfaction, and the chargee later seeks to recover the residual claim from the owner of the charged property or others who are liable for the claim, the residual claim may be reduced to the extent that it is shown that the purchase price was clearly disproportionate to the value of the charged property at the time of sale."
+],
+"625e2654f5ca": [
+"Calculation of time limits.",
+"When calculating time limits under this Act, the rules in the Courts of Justice Act §§ 146, 148 and 149 apply correspondingly."
+],
+"92b3bd1f7ea1": [
+"Use of electronic communication",
+"Requirements in or pursuant to this Act that notice, notification, confirmation, consent or the like shall be given in writing do not prevent the use of electronic communication."
+],
+"28c6dde6b36a": [
+"What may be charged.",
+"(1) Ownership of real property, a registered special right in real property, and an undivided share in such rights may be charged.\n(2) A physical part of real property or a ground lease right to such a part may not be charged separately until the authority concerned has given the necessary consent to partition or ground lease."
+],
+"7c690d4fd932": [
+"What a charge on real property covers.",
+"(1) Unless otherwise agreed, a charge on real property covers\na. the land,\nb. buildings and other structures and installations on the land that the chargor owns or that he or a later owner has erected there, and\nc. accessories and rights as mentioned in the Sale of Real Property Act §§ 3-4 to 3-6.\n(2) – – –"
+],
+"0ba94d112aae": [
+"What a charge on a ground lease right to land and buildings, etc. on the land covers.",
+"(1) A charge on a ground lease right to land and buildings, etc. on the land shall cover\na. all rights that the chargor has under the ground lease agreement, and\nb. buildings and other structures and installations on the land that the chargor owns or that he or a later ground lessee has erected there.\n(2) § 2-2 first paragraph letter c applies correspondingly.\n(3) Otherwise, the Act of 20 December 1996 no. 106 on ground leases § 18 first paragraph second sentence and third paragraph applies."
+],
+"0bbc7a006a5e": [
+"Charging of an owner-occupied unit.",
+"(1) A charge on an owner-occupied unit shall cover:\na. the unit in a building to which the chargor has ownership or an exclusive right of use, and\nb. the associated co-ownership share in the property.\n(2) § 2-2 first paragraph letter c applies correspondingly."
+],
+"2915511dd7dc": [
+"Legal protection.",
+"(1) A charge as mentioned in this chapter obtains legal protection by registration in the land register. The charged property remains in the owner's possession unless otherwise agreed, cf. § 2-6.\n(2) A sub-charge on a charge on real property linked to a negotiable debt instrument or redemption document obtains legal protection under the rules in § 4-1 or § 4-2.\n(3) For the charging of a document of title to a tenancy right or right of residence in premises, § 4-3 applies."
+],
+"882eb85f3c96": [
+"Charge with right of use.",
+"(1) It may be agreed that the chargee shall take over possession of the property and operate it for the chargor's account. In that case, the provisions in the Enforcement Act §§ 11-57 first paragraph, 11-59 and 11-62 apply correspondingly.\n(2) It may also be agreed that the chargee shall operate the property for his own account so that the proceeds take the place of interest on the secured debt. The provisions in the Enforcement Act §§ 11-57 first paragraph and 11-62 then apply correspondingly.\n(3) An agreement under this section may not be carried out in contravention of the concession legislation."
+],
+"dd27f8a84d3c": [
+"Assumption of secured debt.",
+"(1) When the owner wishes to transfer or has transferred a charged real property, with a duty for the new owner to answer for the secured debt, he may request the creditor to consent to a named new owner taking his place as personal debtor for the secured debt.\n(2) If the creditor has given his written consent, the transferor is released from his liability and the new owner becomes liable to the creditor from the time when the consent reached the transferor or the new owner, but at the earliest from the time when the assumption of debt was to take place according to the transfer agreement. If the last-mentioned time occurs more than one year after the creditor's consent was given, the consent loses its effect unless otherwise agreed.\n(3) If the creditor does not give his written consent within one month after the request was received, the secured debt may be paid off on one month's written notice, which is sent after a binding agreement on transfer of the charged property has been concluded. This right lapses if notice of payment has not been sent at the latest one year after the creditor was asked, and the secured debt is thereafter paid off in accordance with the notice given.\n(4) The provisions in this section may not be derogated from by agreement to the detriment of the transferor and the transferee."
+],
+"ba3128c100e5": [
+"The main rule on legal protection.",
+"With the exceptions laid down in this chapter or by special statute, a contractual charge on movable property may obtain legal protection only under the rules in § 3-2."
+],
+"d290cd4449db": [
+"Charge for loans during reconstruction negotiations",
+"A charge under § 3-4, §§ 3-8 to 3-10 and § 3-11 to secure loans for financing during reconstruction negotiations under § 19 of the temporary Act on reconstruction to remedy financial problems resulting from the outbreak of covid-19 takes priority over all other encumbrances on the assets covered by the charge. The charge may be used only to cover such loans."
+],
+"0f54eb67e791": [
+"Possessory pledge.",
+"(1) A possessory pledge may be agreed over movable property that cannot be registered in an asset-based register. The exception for registrable movable property does not, however, prevent a possessory pledge of accessories to such movable property.\n(2) A possessory pledge obtains legal protection by the charged property being handed over to the chargee or another person who undertakes to hold it for the chargee, so that the owner himself does not have it in his hands. Handing over the key to a room where the charged property is kept, or similar measures that cause the owner to lose control of the charged property, is regarded as equivalent to handing over the charged property itself. The provision in § 1-4 does not apply.\n(3) If at the time of charging the charged property is with a person other than the owner, a possessory pledge also obtains legal protection when the possessor has been notified of the charge and that the owner is not entitled to dispose of the charged property. The provision in § 1-4 does not apply.\n(4) A charge on a possessory pledge obtains legal protection by the charged movable property being handed over to the sub-chargee. The rules in the second and third paragraphs apply correspondingly."
+],
+"4c84482bdaa4": [
+"Charge on movable property registrable in an asset-based register.",
+"(1) Movable property that can be registered in an asset-based register, and accessories to such movable property, may be charged and the charge obtains legal protection by registration in the register concerned.\n(2) The rules in § 2-7 on assumption of secured debt apply correspondingly to the transfer of such movable property."
+],
+"cbc687b02eed": [
+"What the charge covers.",
+"(1) Traders may grant a non-possessory charge on operating equipment that is used in or intended for their business activity.\n(2) The following are regarded as operating equipment\na. machinery, tools, furnishings and other equipment,\nb. rights to trade marks, patents, designs and plant breeders' rights, including rights to applications for such rights, rights to supplementary protection certificates, secondary business identifiers, layout designs for integrated circuits, rights of producers of sound recordings and films under the Copyright Act § 20, databases protected under the Copyright Act § 24, acquired copyright, including the right to a performing artist's performance of a work, and acquired rights to photographic pictures, and\nc. exploration rights under the Act of 19 June 2009 no. 101 on the acquisition and extraction of mineral resources.\nRights as mentioned in letter b are not regarded as operating equipment if they are exploited or intended to be exploited exclusively through transfer or the issue of licences.\n(3) A charge on operating equipment that is subject to a purchase-money charge, or to which the chargor has only a transferable right of use, covers the right that the chargor has at any given time in the item concerned.\n(4) A charge on operating equipment does not cover accessories to real property, cf. § 2-2 first paragraph letter c, nor items that may be charged under §§ 3-3, 3-8, 3-9 or 3-10.\n(5) The charge applies to the operating equipment in its entirety, as it is at any given time. If the chargor's business activity consists of several divisions that are operationally separate, the operating equipment of the individual division may be charged separately."
+],
+"1941037d72d4": [
+"Traders.",
+"The following are regarded as traders:\na. undertakings registered in the Register of Business Enterprises\nb. hospitals, nursing homes, schools, universities, museums, sports or leisure institutions and other institutions of a social, humanitarian or similar nature, even if they are not run with a view to profit, to the extent that this is determined by the King in regulations."
+],
+"2b4e8170e3c1": [
+"Legal protection.",
+"A charge on operating equipment or on a transferable right of use of operating equipment obtains legal protection by registration on the page of the owner or the holder of the right of use in the Register of Movable Property."
+],
+"558f0a6eb338": [
+"Transfer of charged operating equipment",
+"(1) The chargor may replace or transfer charged operating equipment in so far as this is in accordance with sound operation and does not materially impair the chargee's security. On the same conditions, the chargor may issue licences relating to operating equipment as mentioned in § 3-4 second paragraph letter b.\n(2) When the chargee has taken steps to recover the secured claim by notice of enforced satisfaction under the Enforcement Act, the chargor is not entitled to replace, transfer or issue licences relating to charged operating equipment without the chargee's consent.\n(3) When equipment is sold in accordance with the rules in the first and second paragraphs or in accordance with the rule in the Bankruptcy Act § 17 fourth paragraph, and the seller no longer has control of it, the charge lapses. If the sale has taken place in contravention of these rules, the charge yields to the acquisition of rights under the Act of 2 June 1978 no. 37 on the acquisition of movable property in good faith. On the issue of a licence relating to operating equipment as mentioned in § 3-4 second paragraph letter b in accordance with the rules in the first and second paragraphs, the charge remains in force, but yields to the licence."
+],
+"647867f874ce": [
+"Charge on motor vehicles, construction machinery and railway rolling stock.",
+"(1) Traders may grant a non-possessory charge on\na. motor vehicles that are used or intended for use in the business activity,\nb. movable construction machinery that is used or intended for use in the trader's contracting activity, and\nc. railway rolling stock consisting of locomotives, multiple units and wagons, that is used or intended for use in the trader's railway traffic.\nThe charge may be created individually or for motor vehicles, construction machinery or railway rolling stock collectively.\n(2) The charge obtains legal protection by registration on the page of the owner or the holder of the right of use in the Register of Movable Property. Where a registered motor vehicle is charged individually, the charge is then also protected against the acquisition of rights under the Act of 2 June 1978 no. 37 on the acquisition of movable property in good faith.\n(3) A charge on a charge on motor vehicles, construction machinery and railway rolling stock obtains legal protection in the same way. If the charge is linked to a negotiable debt instrument or a redemption document, however, the rules in § 4-1 or § 4-2 apply.\n(4) The King may lay down in regulations what shall be regarded as motor vehicles, construction machinery and railway rolling stock under this provision, and how the motor vehicles, the machinery and the rolling stock shall be identified.\n(5) § 3-4 third paragraph and § 3-5 apply correspondingly. For traders in agriculture, § 3-9 fourth paragraph applies correspondingly. Where all the chargor's motor vehicles, construction machinery or all railway rolling stock are charged collectively, § 3-4 fifth paragraph and § 3-7 apply correspondingly."
+],
+"d3c5fde79069": [
+"Charge on implements, livestock, crops, etc. in agriculture.",
+"(1) Movable property that is used or intended for use in business activity in agriculture, but that is not an accessory to real property, and goods produced in the activity, may be made subject to a separate non-possessory charge.\n(2) The following are regarded as such movable property:\na. machinery, implements and other equipment, apart from accessories as mentioned in § 2-2 letter c, and apart from motor vehicles as mentioned in § 3-8,\nb. net pens and other similar equipment that is used or intended for use in aquaculture.\nc. crops and other harvested produce,\nd. animals, including domesticated reindeer, fur animals, poultry, bees, mussels and aquatic organisms in aquaculture.\ne. seed, fertiliser, fuel and other goods consumed in the course of the activity,\nf. packaging for the products of the activity.\n(3) The charge obtains legal protection by registration on the page of the owner or the holder of the right of use in the Register of Movable Property.\n(4) The King may lay down in regulations what shall be regarded as business activity in agriculture.\n(5) § 3-4 third and fifth paragraphs, § 3-7 and § 3-8 third paragraph apply correspondingly."
+],
+"e5790e149efb": [
+"Charge on fishing gear.",
+"(1) Movable property that is used or intended for use in business activity with fishing or catching vessels, but that is not an accessory to a vessel, may be made subject to a separate non-possessory charge.\n(2) The charge obtains legal protection by registration on the page of the owner or the holder of the right of use in the Register of Movable Property.\n(3) § 3-4 third and fifth paragraphs, § 3-7 and § 3-8 third paragraph apply correspondingly."
+],
+"b6b1c66e07f9": [
+"What the charge covers.",
+"(1) Traders may grant a non-possessory charge on inventory in business activity.\n(2) Inventory means the enterprise's stocks of\na. raw materials, unfinished and finished goods and merchandise,\nb. fuel and other goods consumed in the course of the activity,\nc. packaging for the products of the enterprise.\n(3) The charge must apply to the chargor's inventory in its entirety or a specified part that is operationally separate from the rest and appears as an independent unit, as the inventory or the part of it concerned is at any given time. The King may issue regulations on the right to charge part of an inventory.\n(4) A charge on inventory does not cover items that may be charged under §§ 3-3, 3-8, 3-9 or 3-10.\n(5) § 3-4 third paragraph and § 3-5 apply correspondingly."
+],
+"31e7d0269a0a": [
+"Legal protection.",
+"(1) A charge on inventory obtains legal protection by registration on the owner's page in the Register of Movable Property.\n(2) § 3-8 third paragraph applies correspondingly."
+],
+"940ebab5a634": [
+"Transfer of charged goods.",
+"(1) Goods from charged inventory may be transferred freely within the scope of the chargor's ordinary business activity.\n(2) When the chargee has taken steps to recover the secured claim by notice of enforced sale under the Enforcement Act, the chargor is not entitled to transfer goods from charged inventory without the chargee's consent.\n(3) § 3-7 third paragraph applies correspondingly."
+],
+"0a3a4a9d3e71": [
+"Which claims may be secured.",
+"In connection with the sale of movable property, a charge on the item sold (purchase-money charge) may be agreed as security for\na. the seller's claim for the purchase price with the addition of interest and costs, or\nb. a loan that a third party has granted the buyer for full or partial payment of a claim as mentioned in letter a, and that the lender pays out directly to the seller."
+],
+"0209c3e7fc66": [
+"Which items may be encumbered.",
+"(1) A purchase-money charge may not be agreed under the rules in §§ 3-14 to 3-22 on movable property that can be registered in an asset-based register. The exception for movable property registrable in an asset-based register does not, however, prevent a purchase-money charge on accessories to such movable property. Nor may a purchase-money charge be agreed only on an undivided share of an item of movable property.\n(2) Nor may a purchase-money charge be agreed on items that the buyer is entitled to resell before they have been paid for.\n(3) The King may by regulations exempt certain items or types of goods from the scheme of purchase-money charges, fix a minimum amount and otherwise issue the provisions regarded as necessary, inter alia for coordination with the rules on credit purchases and hire purchase."
+],
+"d0b6f5e8d924": [
+"Prohibition against resale or charging.",
+"Items that are subject to a purchase-money charge may not be transferred or made subject to a possessory pledge except with the consent of the holder of the purchase-money charge."
+],
+"4569df66a1f6": [
+"Legal protection.",
+"(1) In the case of consumer purchases, an agreement on a purchase-money charge must, in order to obtain legal protection, be concluded in writing and at the latest at the same time as the item sold is handed over to the buyer. An agreement on a purchase-money charge may be concluded electronically if a satisfactory method has been used to authenticate the conclusion of the agreement and secure the content of the agreement.\n(2) In the case of purchases other than consumer purchases, a purchase-money charge must, in order to obtain legal protection, be agreed at the latest at the same time as the item sold is handed over to the buyer. If the agreement is not in writing, it must be confirmed in writing by one of the parties without undue delay after the handover.\n(3) A purchase-money charge on a motor vehicle that is registered in accordance with the rules in the Road Traffic Act of 18 June 1965 no. 4 § 15, cf. § 16, must, in order to obtain legal protection, also be registered on the buyer's page in the Register of Movable Property. The purchase-money charge is then also protected against the acquisition of rights under the Act of 2 June 1978 no. 37 on the acquisition of movable property in good faith.\n(4) The agreement must specifically mention the items that the charge shall cover and the purchase price or the purchase loan that it shall secure. When several items have been bought together subject to a purchase-money charge, the charge is regarded as attaching to all the items as security for the total amount that the buyer owes.\n(5) If a purchase-money charge has been agreed both for the seller's claim and for a purchase loan that a third party has granted the buyer, the two charges rank equally, unless otherwise provided by the agreement."
+],
+"8b3f32927053": [
+"Purchase-money charge on parts and accessories.",
+"(1) A purchase-money charge on parts of or on accessories to real property has, without registration, legal protection against older encumbrances on the property.\n(2) Against later voluntary creation of rights in the property in good faith and against the owner's creditors, a purchase-money charge on parts or accessories may be invoked only when the charge has legal protection under the rules on registration. Registration takes place on the page of the property concerned in the land register.\n(3) The provisions in the first and second paragraphs apply correspondingly to a purchase-money charge on parts of or on accessories to a principal item that can be registered in an asset-based register.\n(4) When a charge on real property or on another principal item must yield to a purchase-money charge on a part or on accessories, the charge shall apply to the right that the chargor has at any given time in the part or in the accessories."
+],
+"3181317c6ba9": [
+"Joining.",
+"A purchase-money charge lapses if the item sold is joined to real property or another principal item in such a way that separation would entail disproportionate costs or an unreasonable loss of value."
+],
+"862be88ddfea": [
+"Processing and improvement.",
+"A purchase-money charge lapses if, through processing or improvement, a not insignificant change in the character or value of the item sold has taken place after it was handed over to the buyer."
+],
+"523502377fb2": [
+"Limitation.",
+"(1) A purchase-money charge in all cases lapses one year after the agreed due date for the claim that the charge is to secure, and at the latest 5 years after the item sold was handed over to the buyer. If the purchase price or the loan is to be paid in instalments, the one-year time limit is calculated from the due date of the last instalment. A purchase-money charge as security for a loan under the National Insurance Act § 10-7 first paragraph letter h for the acquisition of a motor vehicle registered in accordance with the Road Traffic Act of 18 June 1965 no. 4 § 15, cf. § 16, nevertheless lapses at the latest 10 years after the motor vehicle was handed over to the person entitled to the benefit.\n(2) The time limits in the first paragraph are interrupted when a petition for enforced sale or return under the Enforcement Act is received by the enforcement authority or when legal proceedings are brought to demand that the item be handed over. The time limits are also interrupted when debt negotiations under the Bankruptcy Act or the Debt Settlement Act or bankruptcy proceedings have been opened in respect of the debtor and the purchase-money charge is expressly invoked in the proof of claim. In the case of a debt settlement under the Debt Settlement Act, no limitation occurs during the debt settlement period. The provisions in the Act of 18 May 1979 no. 18 on the limitation period for claims § 3 no. 3, § 10, § 21 no. 1 and § 22 no. 1, cf. § 15 nos. 1 and 2 and § 17 nos. 1 and 2, apply correspondingly as far as appropriate."
+],
+"3599374d8cca": [
+"Rights equated with a purchase-money charge.",
+"(1) If the seller or the person who has granted a purchase loan has reserved ownership of the item sold until the purchase price or the loan has been paid in full, or the right to take back the item sold in the event of payment default, the arrangement shall be regarded as an agreement on a purchase-money charge.\n(2) A lease agreement or similar agreement that in reality serves to secure consideration for a transfer is regarded as an agreement on sale and a purchase-money charge if the intention is that the lessee shall become the owner of the item after having paid a certain number of lease instalments. Even if it is not the intention that the lessee shall become the owner or have the right to become the owner, the provisions in §§ 3-15 to 3-20 apply correspondingly. In relation to the condition in § 3-17 fourth paragraph, it is sufficient that the leased items, the lease period and the periodic lease amounts are mentioned."
+],
+"cf54a0f042eb": [
+"Securities and financial instruments registered in a central securities depository",
+"(1) Securities may be charged by way of a possessory pledge. § 3-2 second to fourth paragraphs apply correspondingly.\n(2) Securities means negotiable debt instruments and documents equated with them, as well as negotiable documents representing a share in a company.\n(3) Financial instruments registered in a central securities depository with Norway as its home state may be charged by registration in the central securities depository, cf. the Central Securities Depository Act.\n(4) A life insurance policy may be charged by registration in the life insurance register, cf. the Act of 16 June 1989 no. 69 on insurance contracts § 17-1 second paragraph."
+],
+"fdca67680d83": [
+"Redemption documents.",
+"(1) A claim or right linked to a redemption document that is not a security may be charged.\n(2) The charge obtains legal protection under the rules on possessory pledges in § 3-2 second and third paragraphs, when in addition the person liable under the document has been notified under the rules in § 4-5. A charge on such a charge obtains legal protection in the same way."
+],
+"3adf472da3a8": [
+"Shares not registered in a central securities depository",
+"(1) Shares that are not registered in a central securities depository may be charged unless otherwise laid down in the company's articles of association.\n(2) The charge obtains legal protection by the company being notified of the charge. The provision in § 1-4 does not apply."
+],
+"32badddb6871": [
+"Membership of cooperative societies",
+"A charge on membership of a cooperative society that may be charged under the Cooperative Societies Act § 21 obtains legal protection by the society being notified of the charge. The provision in § 1-4 does not apply to a charge that obtains legal protection in this way. If the membership is linked to real property (cf. § 2-2 first paragraph letter c), the charge obtains legal protection by registration in the land register."
+],
+"2dbcdf9d57e3": [
+"Document of title to a tenancy right or right of residence in premises",
+"(1) A document of title to a tenancy right or right of residence in premises may be charged.\n(2) A document of title means a document representing a tenancy right or right of residence in premises linked to a transferable claim against the landlord or a share in a company, except a share in a housing cooperative that is registered in the land register.\n(3) The charge obtains legal protection by notification of the charge being given to the landlord or company concerned. If a deposit certificate is linked to the tenancy right or right of residence, this must in addition be handed over under the rules in § 3-2 second paragraph, or notification must be given to the possessor of the document under the rules in § 3-2 third paragraph."
+],
+"d8a0bcaa32f7": [
+"Share in a housing cooperative registered in the land register",
+"(1) A share in a housing cooperative that is registered in the land register may be charged.\n(2) The charge obtains legal protection by registration in the land register.\n(3) The rules in § 2-2 first paragraph letter c apply correspondingly."
+],
+"d5f6bea33211": [
+"Which simple monetary claims may be charged.",
+"(1) Simple monetary claims that a person has against a named debtor may be charged. The same applies to simple monetary claims that a person will acquire against a named debtor in a specifically mentioned legal relationship.\n(2) Simple monetary claims in the form of deposits in an account with a credit institution may be charged in favour of the credit institution. In consumer relationships, such a charge must be established by written agreement, and the charge may cover only deposits held in a separate account that has been opened in connection with the agreement.\n(3) A simple monetary claim means a monetary claim that is not linked to a security, financial instruments registered in a central securities depository or a redemption document."
+],
+"68b97ae37f07": [
+"Legal protection.",
+"(1) A charge on a simple claim obtains legal protection by the debtor being notified of the charge, either by the chargor or by the chargee. The provision in § 1-4 does not apply. A charge on such a charge obtains legal protection in the same way.\n(2) An agreement on a charge under § 4-4 second paragraph must be concluded in writing in order to obtain legal protection. The agreement must state which deposit or deposits the charge covers by stating the account number or account numbers. The provision in § 1-4 does not apply. A charge on such a charge obtains legal protection in the same way."
+],
+"da24dbc23649": [
+"Control of a charged claim.",
+"(1) Unless otherwise provided by what has been agreed, the chargee has the same right in relation to the debtor and the same right to make legal dispositions over a charged simple claim as the chargor himself had.\n(2) The chargee's creditors may dispose of the charged claim only in so far as is necessary to satisfy the claim that the charge is to secure.\n(3) The provisions in the Act of 17 February 1939 no. 1 on debt instruments §§ 25 to 28 apply correspondingly to the charging of simple claims."
+],
+"0550d86606d7": [
+"Restriction of the chargee's control.",
+"An agreement that excludes, limits or sets conditions for the chargee's right to make legal dispositions over a charged simple claim may be invoked against his creditors and successors in title and against the debtor only if the debtor has been notified of what has been agreed."
+],
+"3973ef318e32": [
+"Settlement where a charged claim has been transferred.",
+"(1) If the chargee without reasonable cause transfers a charged simple claim before it has fallen due, the nominal value of the claim shall be used as the basis for the settlement between him and the chargor, if the nominal value is greater than the transfer sum. In all other cases the transfer sum shall be used as the basis for the settlement.\n(2) The provision in the first paragraph may be derogated from only by agreement in connection with a specific transfer."
+],
+"edab11e7e178": [
+"Transfer by way of security.",
+"The provisions in § 4-6 second paragraph, § 4-7 and § 4-8 apply correspondingly when ownership of a simple claim has been transferred by way of security, so that a subsequent settlement is to be made between the parties to the transfer agreement."
+],
+"f8fc3a0aea1d": [
+"Factoring.",
+"(1) A trader may conclude an agreement on the transfer, transfer by way of security or charging of the simple monetary claims for consideration for goods or services that he has or acquires in his enterprise or in a particular part of it. It is not necessary for the debtors to be named.\n(2) An agreement as mentioned in the first paragraph obtains legal protection by registration on the trader's page in the Register of Movable Property. A right under such an agreement may nevertheless not be invoked against a person who, exercising due care and in good faith, has acquired a competing right to a claim covered by the agreement, and who has obtained legal protection for his acquisition under § 4-5 or under the Act of 17 February 1939 on debt instruments § 29.\n(3) The provisions in § 3-5, § 4-4 third paragraph, § 4-6, § 4-7 and § 4-8 apply correspondingly to an agreement under the present section. For traders in agriculture, § 3-9 fourth paragraph applies correspondingly.\n(4) § 3-1 a applies correspondingly to a charge under this section to secure loans for financing during reconstruction negotiations under § 19 of the temporary Act on reconstruction to remedy financial problems resulting from the outbreak of covid-19."
+],
+"348dd83a6264": [
+"Patents and trade marks, etc.",
+"(1) A right to a patent and a right to a registered trade mark that apply in Norway may be charged. The same applies to:\na. a national patent application that has been entered in the patent register and a national trade mark application that has been entered in the trade mark register,\nb. an international patent application that has been proceeded with under the Patents Act § 31 or taken up for processing under the Patents Act § 38, and that has been entered in the patent register, and an international trade mark registration that has been given effect in Norway under the Trade Marks Act § 70, and entered in the trade mark register,\nc. a European patent application as mentioned in the Patents Act § 66 g first paragraph, and that has been entered in the Norwegian Industrial Property Office's separate register of such applications,\nd. a supplementary protection certificate as mentioned in the Patents Act §§ 62 a and 62 b, and\ne. a transferable contractual licence that is registered in the patent register, the trade mark register or in the Norwegian Industrial Property Office's separate register of European patent applications.\n(2) If a charged patent application, a charged trade mark application or a charged trade mark registration is divided, or if an invention or a trade mark in a charged application is separated into a new application, the divided or separated applications or registrations are also covered by the charge.\n(3) When a patent is granted on the basis of a charged patent application, the patent is covered by the charge instead of the application. When a trade mark is registered on the basis of a charged trade mark application, the trade mark registration is covered by the charge instead of the application.\n(4) When a supplementary protection certificate is issued and the basic patent is charged, the supplementary protection certificate is covered by the charge instead of the basic patent from the time when the basic patent ceases to apply."
+],
+"192980ef5880": [
+"Legal protection for a charge on patents and trade marks, etc.",
+"A charge on a patent under § 4-11 obtains legal protection by an entry in the patent register, and a charge on a trade mark under § 4-11 by an entry in the trade mark register. In cases as mentioned in § 4-11 first paragraph letter c, the charge obtains legal protection by an entry in the Norwegian Industrial Property Office's separate register of European patent applications. A sub-charge obtains legal protection in the same way."
+],
+"7e4884711bd7": [
+"Plant breeders' rights, etc.",
+"(1) A plant breeder's right that applies in Norway may be charged. The same applies to:\na. an application for a plant breeder's right that has been entered in the Plant Variety Board's journal of applications received, and\nb. a transferable contractual licence that has been noted in the plant variety register or in the Plant Variety Board's journal of applications received.\n(2) When a plant breeder's right is granted on the basis of a charged application for a plant breeder's right, the plant breeder's right is covered by the charge instead of the application."
+],
+"eb716ec9c65d": [
+"Legal protection for a charge on plant breeders' rights, etc.",
+"A charge under § 4-13 obtains legal protection by an entry in the plant variety register or by an entry in the Plant Variety Board's journal of applications received. A sub-charge obtains legal protection in the same way."
+],
+"08f736a0c18c": [
+"Transfer and licensing",
+"§ 1-11 first paragraph applies to charges under §§ 4-11 and 4-13, including when licences are issued relating to an application or right that is charged under §§ 4-11 or 4-13."
+],
+"ffbdda034d52": [
+"Lapse of the charge, etc.",
+"(1) The charge lapses and the chargee may demand that the secured claim be paid when a charged patent application, trade mark application or application for a plant breeder's right:\na. is transferred to another person because the chargor does not have the right to the invention, the trade mark or the plant variety, or\nb. is finally shelved or refused.\nThe same applies when a European patent that has been granted on the basis of an application as mentioned in § 4-11 first paragraph letter c is not made effective in Norway.\n(2) The charge lapses and the chargee may demand that the secured claim be paid when a charged patent, a charged trade mark right, a charged supplementary protection certificate or a charged plant breeder's right:\na. is transferred to another person because the chargor does not have the right to the invention, the trade mark or the plant variety,\nb. is set aside as invalid,\nc. ceases to apply because the holder has failed to pay the annual fee or renewal fee without the chargee having given consent to this,\nd. ceases under the Plant Breeders' Rights Act § 18, or\ne. is deleted under the Trade Marks Act §§ 36 or 37.\n(3) The chargee may demand that the secured claim be paid when the holder surrenders a charged patent, a charged supplementary protection certificate or a charged plant breeder's right without the chargee having consented to this.\n(4) The chargee may demand that the secured claim be paid when a supplementary protection certificate lapses on the basis of withdrawal of a marketing authorisation.\n(5) The first to fourth paragraphs apply correspondingly to a charge on a licence.\n(6) Otherwise § 1-9 applies, apart from the first paragraph letter e."
+],
+"241cad6bc133": [
+"Agreement on realisation",
+"(1) A charge under §§ 4-11 and 4-13 may be realised in the manner that follows from a written agreement between the parties. § 1-14 applies correspondingly.\n(2) The chargee may exercise his right to demand realisation pursuant to an agreement only when two weeks have passed after notice was sent to the holder of the charged application or right and other known right holders. The person in charge of the realisation shall give the chargee and the chargor audited accounts. If the realisation takes place in the form of a transfer, the accounts shall be given at the latest three months after settlement for the transfer took place. If the realisation takes place in the form of licences being issued or income from already established licences being collected, accounts shall be given at least once a year. Other right holders may demand a copy of the accounts."
+],
+"d49b020a8061": [
+"What the chapter applies to.",
+"The rules in this chapter apply to\na. charges created by the enforcement authorities by attachment (enforcement attachment),\nb. charges created by the district court on assets that are under administration and division of an estate, as security for the claim of a spouse, heir or creditor according to the division (estate division attachment)."
+],
+"04d2906917f0": [
+"Attachment of real property.",
+"(1) An execution charge on ownership of and a special right in real property or an undivided share of real property obtains legal protection by registration in the land register.\n(2) The provisions in § 2-1 second paragraph and §§ 2-2 to 2-4 apply correspondingly.\n(3) For attachment of a tenancy right or right of residence in premises linked to a security or redemption document, § 5-8 applies."
+],
+"2a67159149c3": [
+"Attachment of movable property registrable in an asset-based register and other assets registered in an asset-based register than real property.",
+"(1) An execution charge on movable property that can be registered in an asset-based register and accessories to such movable property obtains legal protection by registration in the register concerned. An execution charge on other assets registered in an asset-based register that are not real property obtains legal protection by registration in the register concerned.\n(2) The first paragraph first sentence makes no change to the Maritime Code § 41 third paragraph."
+],
+"549eea697ed3": [
+"Attachment of operating equipment and inventory.",
+"(1) An execution charge on a trader's operating equipment as mentioned in § 3-4 obtains legal protection by registration on the execution debtor's page in the Register of Movable Property. The provisions in §§ 3-4 and 3-5 apply correspondingly.\n(2) An execution charge on individual units of the operating equipment obtains legal protection under the rules in § 5-6 or § 5-9.\n(3) An execution charge on a trader's inventory obtains legal protection by registration on the execution debtor's page in the Register of Movable Property. The provisions in § 3-11 apply correspondingly."
+],
+"41227eaace94": [
+"Attachment of a motor vehicle.",
+"Attachment of a motor vehicle that is registered in accordance with the rules in the Road Traffic Act of 18 June 1965 no. 4 § 15, cf. § 16, obtains legal protection only by registration on the execution debtor's page in the Register of Movable Property. The attachment is then also protected against the acquisition of rights under the Act of 2 June 1978 no. 37 on the acquisition of movable property in good faith."
+],
+"456072d67b51": [
+"Attachment of other movable property.",
+"An execution charge on movable property that is not covered by §§ 5-3 to 5-5 obtains legal protection either under the rules on possessory pledges in § 3-2 second and third paragraphs or by registration on the execution debtor's page in the Register of Movable Property."
+]
+}
+}

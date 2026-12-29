@@ -1,0 +1,87 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"bed9981f9752": [
+"Scope of the Act",
+"The Act applies to those with a bookkeeping obligation as mentioned in § 2.\nThe King shall lay down rules on the application of this Act to the Economic Zone of Norway and to Svalbard, Jan Mayen and the dependencies, and may lay down special rules having regard to the conditions there."
+],
+"dcae2a61bd10": [
+"Those with a bookkeeping obligation",
+"Anyone who has an accounting obligation under the Act of 17 July 1998 no. 56 on annual accounts etc. has a bookkeeping obligation under this Act.\nAnyone who carries on an enterprise and has a duty to submit a tax return for wealth and income tax etc. under the Tax Administration Act § 8-2 has a bookkeeping obligation under this Act for the enterprise that is carried on. The same applies to anyone who has a duty to submit a tax return for value added tax under the Tax Administration Act § 8-3. This nevertheless does not apply to suppliers who submit a tax return for value added tax as mentioned in the Tax Administration Act § 8-3 first paragraph letter e, and who have a bookkeeping obligation solely on the basis of the duty to submit a tax return under the provision here.\nThe Tax Office and the Petroleum Tax Office may in individual cases impose on a person who is assumed to carry on a business a bookkeeping obligation under this Act for the enterprise that is carried on. Such an order may be limited to apply to certain provisions of the Act. The order may only be given for two years at a time.\nFor those with a bookkeeping obligation under the second paragraph, the Ministry may in regulations make exceptions for special cases from the provisions of this Act."
+],
+"4ea02145810a": [
+"Mandatory financial reporting",
+"In this Act, mandatory financial reporting means annual accounts and other reporting of historical accounting information to external parties, given in written form at a fixed time and with predefined content, and which is laid down in or pursuant to an Act. The Ministry shall lay down in regulations what is mandatory financial reporting under this Act."
+],
+"a1d708550cfa": [
+"Staff register",
+"Employers in the industries that the Ministry decides shall keep a staff register."
+],
+"a19ce361ac44": [
+"Fundamental bookkeeping principles",
+"Bookkeeping, specification, documentation and retention of accounting information shall take place in accordance with the following fundamental principles:\n1. Accounting system: There shall be a proper and clearly arranged accounting system which makes it possible to produce mandatory financial reporting and specifications, and which is set up so that the duty to provide information can be fulfilled.\n2. Completeness: All transactions and other accounting dispositions shall be recorded in a complete manner in the accounting system.\n3. Reality: Recorded information shall be the result of events that have actually occurred or of accounting assessments, and shall concern the enterprise that is subject to the bookkeeping obligation.\n4. Accuracy: Information shall be recorded and specified correctly and accurately.\n5. Updating: Information shall be recorded and specified as often as the character of the information and the nature and extent of the enterprise subject to the bookkeeping obligation indicate.\n6. Documentation of recorded information: Recorded information shall be documented in a way that shows its justification.\n7. Traceability: There shall be a two-way audit trail between documentation, specifications and mandatory financial reporting.\n8. Retention: Documentation, recorded information and mandatory financial reporting shall be retained for as long as there is an objective need to verify mandatory financial reporting. Retention shall take place in a form that maintains the possibility of reading the material.\n9. Safeguarding: The accounting material shall be safeguarded in a proper manner against unlawful alteration, deletion or loss.\n10. Good bookkeeping practice: Bookkeeping, specification, documentation and retention of accounting information shall take place in accordance with good bookkeeping practice."
+],
+"035eb7416741": [
+"Specifications of mandatory financial reporting",
+"For each period with mandatory financial reporting, and no less often than every four months, the party with the bookkeeping obligation shall be able to prepare:\n1. a bookkeeping specification,\n2. an account specification,\n3. a customer specification,\n4. a supplier specification,\n5. a specification of withdrawals for owners, participants and own enterprise,\n6. a specification of sales to owners and participants,\n7. a specification of sales and other supplies to senior employees.\nFor each period with mandatory financial reporting, the party with the bookkeeping obligation shall in addition be able to prepare:\n1. a specification of value added tax,\n2. a specification of benefits subject to the duty to report pay,\n3. a specification of eliminations and other entries made when preparing consolidated accounts.\nThe Ministry shall issue in regulations further rules on the content of specifications as mentioned in the first and second paragraphs.\nThe accounting system shall be able to reproduce on paper specifications of mandatory financial reporting as mentioned in the first and second paragraphs. The Ministry may in regulations lay down requirements for other reproduction."
+],
+"ee519f0ae3bb": [
+"Traceability",
+"It shall be possible to follow recorded information easily from the documentation via specifications through to mandatory financial reporting. It shall likewise be possible, in an easily verifiable manner, starting from mandatory financial reporting, to find the way back to the documentation for the individual items of recorded information.\nDocumentation of recorded information shall be numbered or identified in another way that makes it possible to verify that it is complete.\nDocumentation of the audit trail, including how system-generated items can be verified, shall be available in those cases where it is necessary in order to be able to verify recorded information in a simple manner.\nThe Ministry may by individual decision make exceptions from the requirement in the second paragraph on numbering of documentation."
+],
+"e0bf3d3c750f": [
+"Bookkeeping and updating",
+"Those with a bookkeeping obligation shall record all information that is necessary in order to be able to prepare specifications of mandatory financial reporting as mentioned in § 5 and mandatory financial reporting.\nBookkeeping shall take place as often as the nature and extent of the enterprise and of the transactions indicate. The bookkeeping shall be up to date within the time limits for mandatory financial reporting and no less often than every four months. The Ministry may in regulations make exceptions from the requirement of updating every four months for those with a bookkeeping obligation who have few transactions.\nCash transactions shall be registered daily, unless a fixed cash float is used."
+],
+"b9d8fc9f2372": [
+"Bookkeeping currency",
+"The bookkeeping shall be in Norwegian kroner, unless the Ministry in regulations decides otherwise."
+],
+"7006c0b1e16a": [
+"Correction of recorded information",
+"Recorded information shall not be altered or deleted after the time limits as mentioned in § 7 second paragraph have expired. After these time limits have expired, correction shall be made by a new, documented entry. Such corrections shall be made by reversing the original entry in its entirety.\nWhen information is deleted, this shall be apparent from the documentation or the specification."
+],
+"5495bbe3cf61": [
+"Documentation of recorded information",
+"Recorded information shall be documented. The documentation shall be issued with correct and complete content and show the justification of the recorded information. The documentation shall not be altered after it has been issued. If the documentation consists of several documents, there shall be a reference from the primary document to the other documents.\nThe Ministry may in regulations lay down requirements for documentation of electronic pre-systems.\nThe Ministry may in regulations lay down requirements for the format of the documentation."
+],
+"f6822d8b03e7": [
+"Special rules on documentation of cash sales",
+"Those with a bookkeeping obligation shall register and document cash sales by using a cash register system with a product declaration that satisfies requirements in the Cash Register Systems Act and requirements under regulations issued pursuant to the Cash Register Systems Act. The Ministry may in regulations lay down requirements for the use of cash register systems etc., including laying down exceptions."
+],
+"666dae617d8e": [
+"Documentation of the balance sheet etc.",
+"When annual accounts and an income statement for tax purposes are prepared, there shall be documentation for all balance sheet items unless they are insignificant. The provision applies correspondingly to tax values that are not documented in other tax returns under the Tax Administration Act.\nThe Ministry may in regulations lay down further rules on documentation of the individual balance sheet items."
+],
+"e7527fdd40a0": [
+"Language requirements",
+"Specifications and documentation as mentioned in § 13 first paragraph nos. 2 and 3, which have been prepared by the party with the bookkeeping obligation, shall be in Norwegian, Swedish, Danish or English, unless the Ministry in regulations or by individual decision decides otherwise."
+],
+"f4259efe9089": [
+"Retention",
+"The following are regarded as accounting material subject to the retention obligation:\n1. annual accounts and other mandatory financial reporting, the annual report and the auditor's report,\n2. specifications of mandatory financial reporting as mentioned in § 5, or recorded information that is necessary in order to be able to prepare such specifications of mandatory financial reporting,\n3. documentation of recorded information and deleted information, documentation of the audit trail etc. and documentation of the balance sheet,\n4. the auditor's written communication with the board under the Auditors Act § 9-5,\n5. agreements concerning the enterprise, with the exception of agreements of minor significance,\n6. correspondence that gives material additional information in connection with an item of recorded information,\n7. outgoing packing slips or corresponding documentation that accompanies the goods or is sent to the buyer in another way,\n8. price lists that are required to be prepared according to an Act or regulations.\nAccounting material as mentioned in the first paragraph nos. 1 to 4 shall be retained in Norway for five years after the end of the accounting year. Accounting material as mentioned in the first paragraph nos. 5 to 8 shall be retained in Norway for three years and six months after the end of the accounting year. Original accounting material may be replaced by transferring accounting information to other media if the possibility of verifying mandatory financial reporting during the retention period of the accounting material is not impaired. The Ministry may in regulations lay down further requirements for retention media.\nAccounting material subject to the retention obligation shall be retained in an orderly manner and be adequately safeguarded against destruction, loss and alteration. It shall be possible to present the accounting material to a public control authority throughout the retention period in a form that makes subsequent verification possible.\nThe accounting material shall be available in readable form and it shall be possible to print it on paper throughout the retention period.\nThe Ministry may in regulations lay down requirements for a longer retention period for further specified types of primary documentation than that which follows from the second paragraph when this is found necessary out of regard for mandatory financial reporting or the control of taxes and duties. The Ministry may in regulations or by individual decision make exceptions from the provisions of the second paragraph on the place of retention and the retention period."
+],
+"8f44de274c5d": [
+"Electronic availability",
+"Recorded information under § 7 first paragraph which is initially available electronically shall be available electronically for three years and six months after the end of the accounting year.\nThe Ministry may in regulations or by individual decision make exceptions from the provisions of the first paragraph."
+],
+"c965f3498c97": [
+"Assistance and information to a control authority",
+"Those with a bookkeeping obligation shall give public control authorities the necessary assistance for access to the accounting system and the accounting material, and make equipment and software available for this.\nIf the party with the bookkeeping obligation has wholly or partly left it to another to carry out bookkeeping and retention of accounting material under this Act, the duties under the first paragraph also apply to the person to whom this has been left.\nThe control authorities may require accounting material that is not in Norwegian, Swedish, Danish or English to be translated into one of these languages. The Ministry may in regulations lay down further requirements for the translation."
+],
+"700878294000": [
+"Authority to issue regulations",
+"The Ministry may issue regulations that supplement the provisions of this Act and lay down additional requirements, when this is found necessary out of regard for mandatory financial reporting or the control of taxes and duties."
+],
+"15a275f452f1": [
+"Commencement",
+"The Act applies from the time the King decides. The King may bring the individual provisions into force at different times. The King may issue transitional provisions."
+],
+"c1483d70e029": [
+"Amendments to other Acts",
+"From the time the Act enters into force, the following amendments are made to other Acts: – – –"
+]
+}
+}

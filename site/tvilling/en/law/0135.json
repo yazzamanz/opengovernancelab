@@ -1,0 +1,315 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"0d06f386698f": [
+"Exemption from the duty to prepare consolidated accounts for parent companies in sub-groups",
+"(1) The duty to prepare consolidated accounts does not apply to an entity with a duty to keep accounts which is itself a subsidiary if the parent company of the entity is domiciled in an EEA State and prepares consolidated accounts that include the entity and its subsidiaries, and these consolidated accounts have been prepared and audited in accordance with the legislation of that State. These consolidated accounts shall be in Norwegian, unless the Ministry decides otherwise by regulations or individual decision. The provisions of chapter 8 apply correspondingly to these consolidated accounts.\n(2) If the entity with a duty to keep accounts is an undertaking in which one shareholder or unit holder owns more than 90 per cent of the company capital, the right not to prepare consolidated accounts applies only if the other shareholders or unit holders approve this.\n(3) Shareholders or unit holders who own at least 10 per cent of the company capital may demand that consolidated accounts be prepared in cases covered by the first paragraph. Such a demand must be made no later than six months before the end of the accounting year. The demand may be sent by means of electronic communication to the e-mail address or in the manner the company has stated for this purpose if a satisfactory method has been used which authenticates the sender and secures the content of the demand.\n(4) The Ministry may by individual decision make a corresponding exemption from the duty to prepare consolidated accounts when the parent company is domiciled in a State other than an EEA State.\n(5) Entities with a duty to keep accounts that are listed undertakings may not apply the exemption provisions in the first to fourth paragraphs."
+],
+"70973f2a49e1": [
+"Exclusion of subsidiaries from consolidation",
+"(1) A subsidiary shall be excluded from consolidation under § 3-2 second paragraph if the shares or units in the subsidiary have been acquired with a view to temporary ownership and are held pending sale. A subsidiary may be excluded from consolidation if it is particularly difficult and disproportionately costly to obtain information about the subsidiary within a reasonable time limit, or if there are serious and long-term restrictions that substantially hinder the parent company's exercise of its rights.\n(2) Subsidiaries may be excluded from consolidation if the exclusion is not of significance for assessing the position and results of the group. Where there are several subsidiaries which may each be excluded under the first sentence, they shall nevertheless be included in the consolidation if together they are of significance for assessing the position and results of the group."
+],
+"9b6002cf74e6": [
+"Application of international accounting standards",
+"(1) The EEA Agreement Annex XXII point 10b (Regulation (EC) No. 1606/2002 on the application of international accounting standards with adaptations to the EEA Agreement) applies as law with the amendments and additions that follow from Protocol 1 to the Agreement and the Agreement otherwise.\n(2) The Ministry lays down regulations corresponding to Commission regulations adopted pursuant to Regulation (EC) No. 1606/2002 Article 3.\n(3) An entity with a duty to keep accounts that is covered by Regulation (EC) No. 1606/2002 Article 4 is also permitted to prepare company accounts in accordance with the international accounting standards adopted under the second paragraph, cf. Article 5 letter a of the Regulation. An entity with a duty to keep accounts that is covered by Regulation (EC) No. 1606/2002 Article 4, but which does not have a duty to prepare consolidated accounts under IFRS, shall prepare annual accounts in accordance with the international accounting standards adopted under the second paragraph, cf. Article 5 letter a of the Regulation.\n(4) An entity with a duty to keep accounts that is not covered by Regulation (EC) No. 1606/2002 Article 4 is permitted to prepare consolidated accounts in accordance with the international accounting standards adopted under the second paragraph, cf. Article 5 letter b of the Regulation. Such an entity is permitted to prepare company accounts in the same way, cf. Article 5 letter b of the Regulation.\n(5) The Ministry may issue regulations on simplified application of international accounting standards under regulations laid down pursuant to the second paragraph. The regulations may make exceptions from disclosure requirements in the international accounting standards. The regulations may in special cases permit departures from provisions of the international accounting standards on recognition and measurement, and if necessary lay down alternative accounting treatment. The exception in § 3-1 third paragraph from chapter 6 does not apply. The regulations may lay down that other exceptions under § 3-1 third paragraph shall also not apply."
+],
+"501c08799f80": [
+"Fundamental accounting principles",
+"(1) The annual accounts shall be prepared in accordance with the following fundamental accounting principles:\n1. Transactions shall be recorded in the accounts at the value of the consideration at the time of the transaction (the transaction principle).\n2. Income shall be recognised in profit or loss when it is earned (the earned income principle).\n3. Expenditure shall be charged as an expense in the same period as the associated income (the matching principle).\n4. Unrealised losses shall be recognised in profit or loss (the prudence principle).\n5. In the case of hedging, gains and losses shall be recognised in profit or loss in the same period.\n(2) Small undertakings may depart from the fundamental principles of earned income and matching, cf. the first paragraph nos. 2 and 3, when this can be regarded as good accounting practice for small undertakings. Small undertakings may depart from the fundamental principle of hedging, cf. the first paragraph no. 5.\n(3) An entity with a duty to keep accounts as mentioned in § 1-2 no. 9, 10 or 11 which does not have financial gain as its purpose may depart from the fundamental principles of transaction, earned income and matching, cf. the first paragraph nos. 1, 2 and 3, when this can be regarded as good accounting practice for such entities."
+],
+"16d3f0049da2": [
+"Accounting estimates",
+"(1) In the event of uncertainty, the best estimate shall be used, on the basis of the information available when the annual accounts are presented.\n(2) When an accounting estimate is changed, the effect shall be recognised in profit or loss in the period in which the estimate is changed, unless the recognition in profit or loss may be deferred in accordance with good accounting practice."
+],
+"893a9073a9d7": [
+"The clean surplus principle",
+"(1) All income and expenses shall be recognised in profit or loss.\n(2) The effect of a change of accounting principle and the correction of errors in earlier annual accounts shall be entered directly against equity. Other exceptions from the clean surplus principle shall be made when this is in accordance with good accounting practice.\n(3) Small undertakings may, notwithstanding the provision in the second paragraph, recognise in profit or loss the effect of a change of accounting principle and the correction of errors in earlier annual accounts."
+],
+"4ec779bbc9ff": [
+"Application of principles",
+"The annual accounts shall be prepared according to uniform principles, which shall be applied consistently over time. The application of principles in the consolidated accounts and the company accounts may differ."
+],
+"9d25dd23cbab": [
+"The going concern assumption",
+"The annual accounts shall be prepared on the assumption that the enterprise is a going concern as long as it is not probable that the enterprise will be wound up. If it is probable that the enterprise will be wound up, assets and liabilities shall be valued at fair value on winding up."
+],
+"c708c6cf95bf": [
+"Good accounting practice",
+"The preparation of annual accounts shall be carried out in accordance with good accounting practice."
+],
+"70dddcaf4d63": [
+"Classification of assets",
+"(1) Fixed assets are assets intended for lasting ownership or use. Other assets are current assets.\n(2) Receivables that are to be repaid within one year may not be classified as fixed assets.\n(3) If the purpose of an asset changes, it shall be reclassified. Before reclassification, the valuation shall be completed."
+],
+"5c78a192a492": [
+"Current assets",
+"Current assets shall be valued at the lower of acquisition cost and fair value."
+],
+"ba31b02c53e7": [
+"Fixed assets",
+"(1) Fixed assets shall be valued at acquisition cost.\n(2) Fixed assets that have a limited economic life shall be depreciated according to a reasonable depreciation schedule.\n(3) Fixed assets shall be written down to fair value in the event of a fall in value which is not expected to be temporary. The write-down shall be reversed to the extent that the basis for the write-down no longer exists."
+],
+"82d039216aff": [
+"Acquisition cost",
+"(1) Acquisition cost on purchase is the purchase price plus purchase expenses.\n(2) Acquisition cost on production comprises variable and fixed production costs. Distribution expenses are not included in acquisition cost on production. Small undertakings may nevertheless omit to include fixed production costs when calculating acquisition cost.\n(3) Financing expenses on capital that can be linked to the production of a fixed asset may be charged as an expense when they are incurred."
+],
+"13a25a28495c": [
+"Assignment of acquisition cost",
+"Assets shall be assigned acquisition cost specifically. Goods may be assigned acquisition cost by the FIFO method (first in, first out) or average acquisition cost if specific assignment is not practical or appropriate. Fungible financial assets shall be assigned average acquisition cost. Small undertakings may nevertheless assign acquisition cost to fungible financial assets according to the FIFO method."
+],
+"5c45d1f16881": [
+"Research and development",
+"Expenditure on own research shall be charged as an expense. Expenditure on own development may be charged as an expense. Capitalised development expenditure shall be valued according to the valuation rule for fixed assets in § 5-3 . If the economic life of capitalised development expenditure cannot be reliably estimated, capitalised development expenditure shall be amortised over a maximum of ten years."
+],
+"f99dfd3c79e9": [
+"Goodwill",
+"Goodwill is the difference between the acquisition cost on the purchase of an enterprise and the fair value of identifiable assets and liabilities in the enterprise. Goodwill shall be valued according to the valuation rule for fixed assets in § 5-3 . If the economic life of goodwill cannot be reliably estimated, goodwill shall be amortised over a maximum of ten years. Write-downs of goodwill shall not be reversed."
+],
+"b23f9f39b414": [
+"Financial instruments and commodity derivatives",
+"(1) Financial instruments and commodity derivatives shall be valued at fair value if they\n1. are classified as current assets,\n2. are included in a trading portfolio with a view to resale,\n3. are traded on a regulated market in the EEA or a corresponding marketplace outside the EEA, and\n4. have a good spread of ownership and good liquidity.\n(2) Small undertakings may, notwithstanding the provision in the first paragraph, value marketable financial current assets according to the valuation rule for current assets in § 5-2 .\n(3) The Ministry may in regulations issue further provisions on the accounting treatment of financial instruments and commodity derivatives, including on which financial instruments and commodity derivatives may not be valued at fair value."
+],
+"879bebf9de1e": [
+"Foreign currency",
+"Monetary items in foreign currency shall be valued at the exchange rate at the end of the accounting year."
+],
+"7fa6ffa73118": [
+"Share-based payment",
+"(1) Share-based payment shall be recorded in the accounts at fair value at the time of the transaction.\n(2) Small undertakings may omit to charge share-based remuneration as an expense."
+],
+"c6ea1437f442": [
+"Pension costs for small undertakings",
+"Small undertakings may omit to enter in the balance sheet pension obligations that are insured. In that case the premium shall be regarded as a pension cost."
+],
+"edc9cfa9f2e4": [
+"Leases for small undertakings",
+"Small undertakings may omit to enter leases in the balance sheet."
+],
+"7ed38ae94ce3": [
+"Long-term production contracts for small undertakings",
+"Small undertakings may recognise long-term production contracts as income when the contract has been completed."
+],
+"c0849fa9ca3f": [
+"Valuation of liabilities",
+"(1) The provisions of this chapter apply correspondingly to liabilities.\n(2) The requirements for recognition of unrealised losses in profit or loss, cf. § 4-1 no. 4, § 5-2 and § 5-3 third paragraph, do not apply to unrealised losses resulting from a change in interest rates on other long-term liabilities and current liabilities, cf. § 6-2 first paragraph D II and III.\n(3) The first year's instalment on long-term liabilities may be classified as a current liability."
+],
+"b8414bbec87a": [
+"Merger",
+"A merger shall be recorded in the accounts as an equity transaction with the transferred assets and liabilities as a contribution in kind to the acquiring undertaking. In the case of a merger by the formation of a new undertaking, assets and liabilities in a transferring undertaking which in reality must be regarded as an acquiring undertaking shall nevertheless be carried forward at book values."
+],
+"24002cc4923d": [
+"Merger and demerger of small undertakings",
+"In the case of a merger between or demerger of small undertakings, assets and liabilities in the merging or demerged undertakings may be carried forward at book values."
+],
+"d88a102082d4": [
+"Investment in associated companies and subsidiaries",
+"(1) Investment in an associated company shall be valued according to the equity method or general valuation rules in the company accounts. Investment in an associated company shall be valued according to the equity method in the consolidated accounts. The equity method may nevertheless not be applied to a temporary investment in an associated company.\n(2) Investment in a subsidiary shall be valued according to the equity method or general valuation rules in the company accounts. The equity method may nevertheless not be applied to a temporary investment in a subsidiary.\n(3) Valuation according to the equity method entails that:\n1. The investment shall be valued at the share of the equity held by the entity with a duty to keep accounts, and the share of the profit or loss shall be recognised as income or charged as an expense.\n2. At the time of purchase, the investment shall be valued at acquisition cost.\n3. The share of the profit or loss less distributions from the company shall be added to the investment in the balance sheet. When calculating the share of the profit or loss, account shall be taken of excess or deficit values at the time of purchase and of internal gains."
+],
+"f9bb1fdbe6eb": [
+"Participation in a jointly controlled enterprise",
+"(1) If two or more participants jointly control an enterprise by agreement (jointly controlled enterprise), participation in the enterprise shall be recorded in the company accounts according to general valuation rules, the gross method or the equity method. Participation in a jointly controlled enterprise shall be recorded in the consolidated accounts according to the gross method or the equity method. Temporary participation in a jointly controlled enterprise may nevertheless not be recorded in the accounts according to the equity method or the gross method.\n(2) Accounting according to the gross method entails that the participant records its share of income, expenses, assets and liabilities in its accounts."
+],
+"75a6fe1c7e27": [
+"Formation of a group",
+"In the case of the formation of a group carried out by the purchase of shares or units, etc., the acquisition cost of the investment shall in the consolidated accounts be assigned to the identifiable assets and liabilities of the subsidiary and to goodwill."
+],
+"4c41a58f9043": [
+"Profit and loss account by nature",
+"(1) The profit and loss account by nature shall have the following layout:\n1. Sales revenue\n2. Other operating income\n3. Change in stocks of work in progress and finished goods\n4. Change in stocks of self-constructed fixed assets\n5. Cost of goods\n6. Payroll expenses\n7. Depreciation and amortisation of tangible fixed assets and intangible assets\n8. Write-down of tangible fixed assets and intangible assets\n9. Other operating expenses\n10. Operating profit or loss\n11. Income from investment in subsidiaries and associated companies\n12. Income from other investments\n13. Interest income from undertakings in the same group\n14. Other financial income\n15. Change in value of financial instruments valued at fair value\n16. Write-down of financial assets\n17. Interest expense to undertakings in the same group\n18. Other financial expenses\n19. Profit or loss before tax expense\n20. Tax expense\n21. Profit or loss for the year\n(2) Sales revenue under the first paragraph no. 1 shall not include taxes and duties directly linked to the sale. The first paragraph nos. 11 and 12 shall specify the share of the profit or loss from investments valued according to the equity method or the gross method."
+],
+"8913ed999351": [
+"Profit and loss account by function",
+"(1) The profit and loss account by function shall have the following layout:\n1. Sales revenue\n2. Cost of goods sold\n3. Gross profit or loss\n4. Distribution costs\n5. Administrative expenses\n6. Operating profit or loss\n7. Income from investment in subsidiaries and associated companies\n8. Income from other investments\n9. Interest income from undertakings in the same group\n10. Interest expense to undertakings in the same group\n11. Other financial income\n12. Other financial expenses\n13. Change in value of financial instruments valued at fair value\n14. Profit or loss before tax expense\n15. Tax expense\n16. Profit or loss for the year\n(2) Sales revenue under the first paragraph no. 1 shall not include taxes and duties directly linked to the sale. The first paragraph nos. 7 and 8 shall specify the share of the profit or loss from investments valued according to the equity method or the gross method."
+],
+"a5bb9a7080c7": [
+"Balance sheet",
+"(1) The balance sheet shall have the following layout: ASSETS\nA. Fixed assets\nI. Intangible assets\n1. Development\n2. Concessions, patents, licences, trade marks and similar rights\n3. Deferred tax asset\n4. Goodwill\nII. Tangible fixed assets\n1. Land, buildings and other real property\n2. Machinery and plant\n3. Ships, rigs, aircraft and the like\n4. Operating movables, fixtures and fittings, tools, office machines and the like\nIII. Financial fixed assets\n1. Investments in subsidiaries\n2. Investments in other undertakings in the same group\n3. Loans to undertakings in the same group\n4. Investments in associated companies\n5. Loans to associated companies and jointly controlled enterprises\n6. Investments in shares and units\n7. Bonds\n8. Other receivables\nB. Current assets\nI. Goods\nII. Receivables\n1. Trade receivables\n2. Other receivables\n3. Claims for payment of company capital\nIII. Investments\n1. Shares and units in undertakings in the same group\n2. Marketable shares\n3. Marketable bonds\n4. Other marketable financial instruments\n5. Other financial instruments\nIV. Bank deposits, cash and the like\nEQUITY AND LIABILITIES\nC. Equity\nI. Paid-in equity\n1. Company capital\n2. Share premium\n3. Other paid-in equity\nII. Retained earnings\n1. Reserves\n2. Other equity\nD. Liabilities\nI. Provisions for obligations\n1. Pension obligations\n2. Deferred tax\n3. Other provisions for obligations\nII. Other long-term liabilities\n1. Convertible loans\n2. Bond loans\n3. Liabilities to credit institutions\n4. Other long-term liabilities\nIII. Current liabilities\n1. Convertible loans\n2. Commercial paper loans\n3. Liabilities to credit institutions\n4. Trade payables\n5. Tax payable\n6. Public duties payable\n7. Other current liabilities\n(2) Holdings of own shares shall be entered at nominal value on a separate line under the item company capital or be specified in a note or in the statement of changes in equity.\n(3) The difference between the value of accrued pension obligations and the value of funds set aside to cover the obligations is counted as pension obligations under the first paragraph D I no. 1.\n(4) Instead of a layout under the first paragraph, the entity with a duty to keep accounts may classify assets and liabilities by liquidity if the information is specified in a manner corresponding to that under the first paragraph, and this gives more relevant and reliable information."
+],
+"3be8a8cb79b8": [
+"Division or combination of items",
+"(1) When the circumstances of the entity with a duty to keep accounts so indicate, a further division of items, additions of items and addition of subtotals not included in the layouts shall be made in the profit and loss account and balance sheet.\n(2) Items, except items under equity, shall be combined if the combination leads to clearer annual accounts.\n(3) Entities with a duty to keep accounts as mentioned in § 1-2 first paragraph no. 9, 10 or 11 which do not have financial gain as their purpose may depart from the layouts in § 6-1 , § 6-1 a and § 6-2 , if this is regarded as good accounting practice for such entities."
+],
+"599f05b172f7": [
+"Cash flow statement",
+"The cash flow statement shall give an overview of incoming and outgoing payments and explain changes in liquidity."
+],
+"640efb9fe296": [
+"Layout of the consolidated accounts",
+"If shares or units in a subsidiary are owned by others than the consolidated companies, their share of the equity and the profit or loss for the year shall be entered as minority interests. Minority interests are entered under equity in the balance sheet and as a deduction from the profit or loss for the year in the profit and loss account. The profit and loss account shows the profit or loss for the year before and after minority interests. Otherwise, §§ 6-1 and 6-2 apply as far as appropriate."
+],
+"adda04d1a36f": [
+"Comparison with the preceding annual accounts",
+"(1) For each item in the profit and loss account, the balance sheet and the cash flow statement, corresponding figures from the preceding annual accounts shall be shown. The figures shall if necessary be restated in order to be comparable, unless otherwise follows from good accounting practice.\n(2) Small undertakings may omit to restate the comparative figures."
+],
+"104eb324e7d5": [
+"Duty to provide information",
+"(1) Information as mentioned in §§ 7-2 to 7-34 shall be given in notes to the annual accounts. Small undertakings may instead give information as mentioned in §§ 7-35 to 7-46 .\n(2) In addition to information as mentioned in the first paragraph, information shall be given which is necessary for assessing the position and results of the entity with a duty to keep accounts or of the group and which does not appear from the annual accounts otherwise. Small undertakings that do not prepare consolidated accounts may omit to give such additional information on matters linked to the position and results of the group.\n(3) Information may be omitted when it is not of significance for assessing the position and results of the entity with a duty to keep accounts or, where applicable, of the group. Information as mentioned in §§ 7-26 , 7-27 and 7-30 to 7-32 shall nevertheless always be given. Small undertakings shall always give information as mentioned in §§ 7-42 to 7-45 .\n(4) If the application of the provisions of this Act is not sufficient to give a true and fair view as mentioned in § 3-2a first paragraph, additional information shall be given.\n(5) If undertakings that are not small are engaged in activities with material risks or material benefits that are not recognised in the balance sheet, the additional information under the fourth paragraph shall include a description of the financial effect of the activities and the purpose of them.\n(6) Any departure as mentioned in § 3-2 a second paragraph shall be stated. Specific and complete reasons shall be given for the departure, with information on the significance of the departure for the assets and liabilities, financial position and results of the entity with a duty to keep accounts and of the group."
+],
+"b16af091aa83": [
+"Order",
+"Note information for items in the balance sheet and profit and loss account shall have the same order as the items in the layout for the balance sheet and profit and loss account."
+],
+"6258cadfc469": [
+"Gross presentation",
+""
+],
+"7b95f538bc16": [
+"Accounting principles",
+"Information shall be given on the accounting principles applied, including principles for recognition of income and translation of foreign currency. Reasons shall be given for changes in which principles are applied. Different application of principles in the company accounts and the consolidated accounts shall be disclosed and reasons given in the consolidated accounts. Information on and reasons for hedge accounting shall be given, cf. § 4-1 no. 5. The same applies to any portfolio valuation. Continuity in the accounting treatment of the formation of a group or a merger shall be disclosed and reasons given."
+],
+"44ff3d960c45": [
+"Accounting currency and presentation currency",
+"If the annual accounts are presented in a currency other than the accounting currency, the accounting currency and translation rates shall be disclosed. In the company accounts, corresponding translation rates to Norwegian kroner shall be disclosed."
+],
+"ab7c97b4593f": [
+"Effect of change of accounting principle, etc.",
+"Information shall be given on the effect of a change of accounting principle. The same applies to errors in earlier annual accounts and the correction of such errors, as well as reclassifications. Comparative figures and the restatement of these shall be explained."
+],
+"2bb7a480c880": [
+"Effect of change in the composition of the group",
+"In the event of a change in the composition of the group, information shall be given that makes comparison with earlier annual accounts possible."
+],
+"05fb41b54360": [
+"Financial market risk",
+"(1) Information shall be given on the characteristics and extent of financial derivatives broken down by classes of derivatives. The information shall include material terms and circumstances that may affect the amount, timing and uncertainty of future cash flows.\n(2) Public-interest entities shall give information on financial market risk broken down by types of risk."
+],
+"d7a043bcc03c": [
+"Individual transactions",
+"Information shall be given on large individual transactions."
+],
+"99fa2cd0142c": [
+"Combination of items in the layout",
+"(1) Items in the layout that have been combined under § 6-3 second paragraph shall be specified.\n(2) § 6-6 on comparative figures applies correspondingly."
+],
+"d51d668410ab": [
+"Gross presentation",
+"Information shall be given on gross amounts for assets and obligations, as well as income and expenses, that are presented net in the profit and loss account or balance sheet."
+],
+"bc33daeb6b7b": [
+"Events after the balance sheet date",
+"Information shall be given on the nature and the financial effect of material events that have occurred after the balance sheet date and which have not been recorded in the profit and loss account or balance sheet."
+],
+"89b55ebc9de7": [
+"Sales revenue",
+"Sales revenue shall be specified by area of activity and geographical market."
+],
+"ecceeb1f518a": [
+"Specification of operating expenses by nature",
+"(1) If the operating expenses are not specified by their nature in the profit and loss account, a specification shall be made according to the following layout:\n1. Change in stocks of work in progress and finished goods\n2. Change in stocks of self-constructed fixed assets\n3. Cost of goods\n4. Payroll expenses\n5. Depreciation and amortisation of tangible fixed assets and intangible assets\n6. Write-down of tangible fixed assets and intangible assets\n7. Other operating expenses.\n(2) § 6-6 on comparative figures applies correspondingly."
+],
+"a17b5f2d13ee": [
+"Long-term production contracts",
+"Information shall be given on long-term production contracts in progress."
+],
+"9a394d48e049": [
+"Goods",
+"Goods shall be specified by raw materials, work in progress and finished goods. § 6-6 on comparative figures applies correspondingly."
+],
+"b6c2ff10f966": [
+"Payroll expenses",
+"Payroll expenses shall be specified by wages and salaries, National Insurance contributions, pension costs and other benefits. § 6-6 on comparative figures applies correspondingly. Information shall be given on the calculation of pension costs and pension obligations."
+],
+"7768fb370e0b": [
+"Share-based payment",
+"An account shall be given of the use of share-based payment. Information shall be given on share-based payment charged as an expense, at least specified by the relevant items in the profit and loss account. Information shall be given on how the expenses have been calculated, including the assumptions on which the calculation is based."
+],
+"ab2e98b32283": [
+"Fixed assets",
+"(1) For each item under tangible fixed assets and intangible assets, information shall be given on:\n1. acquisition cost with a specification of capitalised financing expenses linked to self-constructed fixed assets.\n2. additions and disposals during the accounting year,\n3. total depreciation and amortisation, write-downs and reversals of write-downs, and\n4. depreciation and amortisation, write-downs and reversals of write-downs in the accounting year.\n(2) Information shall be given on any change in the depreciation schedule."
+],
+"ff1be81bf9d9": [
+"Tangible fixed assets",
+"(1) For each item under tangible fixed assets, information shall be given on economic life and choice of depreciation schedule. For each item, information shall be given on leases entered in the balance sheet. Information shall be given on the year's additions of self-constructed tangible fixed assets.\n(2) Information shall be given on the assumptions on which write-downs and reversals of write-downs are based.\n(3) In the case of the lease of a tangible fixed asset that is not entered in the balance sheet, information shall be given on the annual rent with a specification corresponding to that in the layout for the balance sheet."
+],
+"803fb41acabe": [
+"Intangible assets",
+"(1) For each item under intangible assets, economic life and choice of amortisation schedule shall be disclosed.\n(2) Information shall be given on the expenditure on research and development in the accounting year. Information shall further be given on whether expected total earnings from ongoing research and development correspond to the total expenditure incurred. The nature of the research and development carried out shall be stated.\n(3) Goodwill shall be specified for each individual purchase of an enterprise. Reasons shall be given for an amortisation schedule for goodwill that is longer than five years."
+],
+"80cca26eaec9": [
+"Subsidiaries, associated companies, etc.",
+"(1) Information shall be given on the business name, registered office, ownership share and share of votes for subsidiaries, associated companies and jointly controlled enterprises.\n(2) For subsidiaries and associated companies, information shall be given on the equity and the profit or loss according to the most recent annual accounts. This nevertheless does not apply to subsidiaries that are consolidated or are recorded according to the equity method in the company accounts, or to associated companies that are recorded according to the equity method.\n(3) An entity with a duty to keep accounts that is a subsidiary shall give information on the business name and registered office of parent companies that prepare consolidated accounts in which the entity is included in the consolidation. Information shall be given on where the consolidated accounts can be obtained.\n(4) If a subsidiary has been excluded from consolidation under § 3-8 , this shall be disclosed and reasons given.\n(5) In the consolidated accounts, information shall be given on the name of undertakings in which the entity with a duty to keep accounts, itself or through subsidiaries, owns so many shares or units that they represent the majority of the votes in the undertaking, but which are not subsidiaries because it can be clearly demonstrated that such ownership nevertheless does not give a controlling influence, cf. § 1-3 second paragraph no. 1. Information shall be given on the circumstances that demonstrate that such ownership nevertheless does not give a controlling influence."
+],
+"07f6cc9c3724": [
+"Investment recorded according to the equity method",
+"For an investment recorded according to the equity method, information shall be given on acquisition cost and book equity at the time of acquisition. For each investment, information shall be given on the opening balance, profit or loss recognised as income, other changes during the year and the closing balance. Information shall be given on excess values and goodwill and on the amortisation of excess values and goodwill."
+],
+"1de322c0cd41": [
+"Fair value of financial instruments",
+"(1) For each category of financial instruments and commodity derivatives valued under § 5-8 , information shall be given on acquisition cost, fair value and the change in value recognised in profit or loss for the period. In addition, information shall be given on material assumptions on which the valuation is based.\n(2) For financial derivatives that are not valued at fair value under § 5-8 , information shall be given on fair value provided that fair value can be determined according to a market value or a reasonable approximation to the market value. The information shall be given separately for each class of financial derivatives.\n(3) For financial fixed assets valued under § 5-3 where the book value is higher than the fair value, information shall be given on the book value and fair value of the individual asset or an appropriate grouping of the assets. Reasons shall be given for why a write-down has not been made. The reasons shall include the grounds for holding that the fall in value is temporary."
+],
+"bcbad325170f": [
+"Shares and units in other companies",
+"Shares and units in companies where the ownership share of the entity with a duty to keep accounts is above 10 per cent or the investment amounts to more than 50 per cent of the entity's equity shall be specified by company if the investment is not covered by §§ 7-15 and 7-16 . Information shall be given on the book value, any market value and the ownership share in each company."
+],
+"17137a874129": [
+"Receivables",
+"For each item under assets, information shall be given on receivables that fall due later than one year after the end of the accounting year. § 6-6 on comparative figures applies correspondingly."
+],
+"8f418f38ccc5": [
+"Bonds",
+"(1) Bonds shall be specified by category of debtor and currency of denomination. Information shall be given on book value and market value.\n(2) Public-interest entities shall give an overview of interest rate adjustment dates and the average interest rate."
+],
+"43cf307a201b": [
+"Liabilities",
+"(1) For each item introduced by an Arabic numeral under liabilities, the part of the liability that falls due for payment more than five years after the end of the accounting year shall be specified. § 6-6 on comparative figures applies correspondingly.\n(2) If the liabilities of the entity with a duty to keep accounts are secured by a charge or similar security in the entity's assets, information shall be given on the liabilities to which the security applies and on the book value of the charged assets. Attachments by execution shall be stated separately.\n(3) Information shall be given on which obligations are covered by other provisions as mentioned in § 6-2 D I no. 3.\n(4) Public-interest entities shall, for bond loans, convertible loans and long-term liabilities to credit institutions, give information on the instalment structure, average interest rate and special terms."
+],
+"b2b3f60ef80d": [
+"Balances with undertakings in the same group, etc.",
+"(1) For each item under receivables, other long-term liabilities and current liabilities, the total amount relating to undertakings in the same group, associated companies and jointly controlled enterprises shall be stated. § 6-6 on comparative figures applies correspondingly.\n(2) Information shall be given on the total obligation in the form of charges, other provision of security and guarantees in favour of undertakings in the same group."
+],
+"5255dd599834": [
+"Tax expense",
+"Information shall be given on the calculation of tax expense and deferred tax or deferred tax asset."
+],
+"c31ffedbfbe6": [
+"Extraordinary income and expenses",
+"Information shall be given on the size and nature of extraordinary income and expenses."
+],
+"9ed9ecb14eda": [
+"Equity",
+"(1) Retained earnings shall be specified.\n(2) Information shall be given on changes in equity during the accounting year. Information shall be given on the content of each individual equity transaction. The information may instead be given in the statement of changes in equity.\n(3) Cooperative undertakings that have member capital accounts in accordance with the Act on cooperative undertakings § 29 shall give information on the year's payment and allocation. Information shall also be given on any provisions of the articles of association and decisions of the annual general meeting or proposals for decisions linked to member capital accounts."
+],
+"9ce460e62be1": [
+"Number of shares, shareholders, etc.",
+"(1) Limited liability companies and public limited liability companies shall give information on the share capital and the nominal value of the shares broken down by each class of shares. Information shall be given on provisions of the articles of association on voting rights. Information shall be given on all rights that may result in new shares being issued, stating the main features of the terms that apply to the right.\n(2) Limited liability companies and public limited liability companies shall give information on the company's 20 largest shareholders and their ownership shares. Information on shareholders who own less than 1 per cent of the shares may be omitted.\n(3) Information shall be given on shares or units in the company, and rights to such, that are owned by the general manager and by members of the board and the corporate assembly respectively.\n(4) Public-interest entities shall give information as mentioned in the third paragraph specified by the individual members of the board and their close associates and the individual senior executives and their close associates. The following are regarded as close associates:\n1. a spouse and a person with whom the person concerned lives in a relationship resembling marriage,\n2. minor children of the person concerned, and minor children of a person as mentioned in no. 1 with whom the person concerned lives, and\n3. undertakings in which the person concerned or someone mentioned in nos. 1 and 2 has such controlling influence as mentioned in § 1-3 second paragraph.\n(5) Entities with a duty to keep accounts that are issuers with Norway as their home State under the Securities Trading Act § 5-4 shall give information on material indirect shareholdings in the company. Shareholdings representing at least 10 per cent of the voting rights in the company are regarded as material under the first sentence."
+],
+"2c323fe28aef": [
+"Own shares",
+"(1) If own shares are not shown on a separate line under company capital in the balance sheet, a specification must be given in a note or in the statement of changes in equity.\n(2) Limited liability companies and public limited liability companies that have a holding of own shares under the Limited Liability Companies Act and the Public Limited Liability Companies Act chapter 9 shall give information on the number, the nominal value of the shares and the proportion of the share capital the shares constitute.\n(3) Information shall be given on changes in the holding of own shares and the subsidiaries' holding of shares in the parent company during the accounting year. Information shall at least be given on:\n1. the background to acquisitions that have taken place,\n2. the number of shares acquired, the consideration for these and the proportion of the share capital they constitute,\n3. the number of shares disposed of, the consideration for these and the proportion of the share capital they constitute."
+],
+"c93abb924e77": [
+"Guarantee obligations",
+"Information shall be given on the sum of guarantee obligations that are not recorded in the accounts. Separate information shall be given if such guarantee obligations are secured by a charge."
+],
+"3c1afd1293bd": [
+"Other obligations",
+"Information shall be given on obligations other than those mentioned in § 7-28 that are not recorded in the accounts. Separate information shall be given if such obligations are secured by a charge."
+],
+"7cbdf9070c81": [
+"Number of employees",
+"Information shall be given on the number of full-time equivalents that the entity with a duty to keep accounts has employed in the accounting year."
+],
+"f224cbe4adab": [
+"Mandatory occupational pension",
+"Information shall be given on whether the undertaking is obliged to have an occupational pension scheme under the Act on mandatory occupational pensions and on whether the undertaking has a pension scheme that meets the requirements under that Act."
+],
+"3b5bfee4c268": [
+"Transactions with related parties",
+"(1) Information shall be given on material transactions with related parties. The information shall include the amounts of the transactions, a description of the kind of relationship there is between the company and the related party, and other information on the transactions that is necessary for understanding the position of the entity with a duty to keep accounts and of the group.\n(2) Information on transactions between consolidated undertakings may be omitted in the consolidated accounts. Information on transactions between wholly owned consolidated undertakings may be omitted in the company accounts if the company is exempt from the documentation duty under the Tax Administration Act § 8-9 second paragraph.\n(3) Information on individual transactions under the first paragraph may be grouped by the type of transactions, unless separate information is necessary for understanding the effects of the transactions on the position of the entity with a duty to keep accounts and of the group.\n(4) The Ministry may in regulations issue further provisions on the definition of related parties and provisions to the effect that entities with a duty to keep accounts that are directly or indirectly owned wholly or partly by a public authority may omit to give information required under the first paragraph."
+],
+"55e389d640aa": [
+"Benefits to senior persons, etc. in undertakings that are not public-interest entities",
+"(1) Entities with a duty to keep accounts that are not public-interest entities shall give information on total expenditure on, respectively, salary, pension obligations and other remuneration to the general manager and members of the board and the corporate assembly.\n(2) Information shall be given on the nature and extent of obligations to give the general manager or the chair of the board special consideration on termination of or change in the employment or office. The same applies to agreements on bonuses, profit sharing and the like in favour of the general manager or the chair of the board.\n(3) When one or more items of information as mentioned in the first or second paragraph are not given because the entity with a duty to keep accounts has not had such expenditure or obligations, separate information shall be given on this.\n(4) Information shall be given on obligations linked to share-based remuneration in favour of employees and elected officers. Information shall be given on the nature and extent of the individual agreements on share-based remuneration in favour of the individual senior executives and the individual members of the board, control committee and other elected company bodies with the exception of the corporate assembly. The information on agreements as mentioned in the second sentence shall at least include a description of the way in which the development of the value of the shares or equity certificates in the company or in other companies in the same group has affected the calculation of the remuneration paid in the accounting year. For agreements on share-based remuneration that have not been completed at the end of the accounting year, information shall be given on the term of the agreement and a description shall be given of the way in which it has been agreed that the development in the value of the shares will affect the calculation of future payments.\n(5) For share-based remuneration that solely concerns the distribution of shares, equity certificates or options, the following information shall be given instead of information as mentioned in the fourth paragraph third and fourth sentences:\n1. the number of options allotted and shares or equity certificates given by the undertaking during the accounting year, and the terms for making use of these,\n2. the number of options exercised during the accounting year. For each of these, information shall be given on the number of shares or equity certificates distributed, if any, the exercise price and any payments from the company linked to the exercise,\n3. the number of options not exercised at the end of the accounting year, the exercise price, the expiry date and the main conditions for exercising the rights,\n4. changes in terms linked to existing share-based remuneration during the accounting year.\n(6) The fourth paragraph second to fourth sentences and the fifth paragraph do not apply to wholly owned subsidiaries in a group."
+],
+"c99c89b2d760": [
+"Remuneration to the auditor",
+"Information shall be given on remuneration to the auditor and how the remuneration is divided between statutory audit, other assurance services, tax advice and other services outside the audit. Fees for other services outside the audit shall be specified for materially different services. The information shall also include remuneration to undertakings with which the auditor has a special cooperation."
+],
+"60ec6ed8f999": [
+"Benefits to senior persons, etc. in public-interest entities",
+"(1) Public-interest entities shall give information on total remuneration and other benefits given to the individual senior executives and the individual members of, respectively, the board, the control committee and other elected company bodies with the exception of the corporate assembly.\n(2) Information shall be given on obligations linked to share-based remuneration in favour of employees and elected officers.\n(3) Information shall further be given for each person covered by the first paragraph who has had employment with or held office for the company during the accounting year, specified in accordance with the fourth to ninth paragraphs.\n(4) Information on remuneration or fees shall at least include:\n1. the total salary the person concerned has received or earned for services rendered during the accounting year, including any meeting fees adopted by the general meeting,\n2. remuneration and benefits the person concerned has received from undertakings in the same group,\n3. remuneration in the form of profit sharing or bonus payments and the reason why such benefits have been given,\n4. significant or material additional remuneration for special services outside the normal functions of a manager,\n5. consideration paid or owed to each former managing director and chair of the board in the accounting year in connection with the termination of the employment or office of the person concerned, and\n6. the calculated value of total benefits other than cash that are regarded as remuneration.\n(5) Information on share-based remuneration shall at least include a description of the way in which the development of the value of the shares or equity certificates in the company or in other companies in the same group has affected the calculation of the remuneration paid in the accounting year. For agreements on share-based remuneration that have not been completed at the end of the accounting year, information shall be given on the term of the agreement and a description shall be given of the way in which it has been agreed that the development in the value of the shares will affect the calculation of future payments.\n(6) For share-based remuneration that solely concerns the distribution of shares, equity certificates or options, information shall be given, instead of information as mentioned in the fifth paragraph, on:\n1. the number of options allotted and shares or equity certificates given by the undertaking during the accounting year, and the terms for making use of these,\n2. the number of options exercised during the accounting year. For each of these, information shall be given on the number of shares or equity certificates distributed, if any, the exercise price and any payments from the company linked to the exercise,\n3. the number of options not exercised at the end of the accounting year, the exercise price, the expiry date and the main conditions for exercising the rights,\n4. changes in terms linked to existing share-based remuneration during the accounting year.\n(7) For defined benefit pension schemes, information shall at least be given on changes in the individual's accrued rights under the scheme during the accounting year. For defined contribution pension schemes, information shall at least be given on contributions to the scheme that the undertaking has paid or come to owe during the accounting year for each person covered by the first paragraph.\n(8) Information shall be given on the nature and extent of obligations to give special consideration on resignation, termination of or change in the employment or office.\n(9) Information shall be given on loans, advance payments and provision of security that the company or other companies in the group have given to persons covered by the first paragraph, including which terms apply, the instalment plan, the outstanding amount and the interest rate.\n(10) Public limited liability companies that are to prepare guidelines on the determination of salary and other remuneration to senior persons under the Public Limited Liability Companies Act § 6-16 a shall give information on the content of the guidelines.\n(11) The information under this section, and where applicable also the information under § 7-32 first paragraph, may be given in a report on remuneration to senior persons instead of in notes. The report shall be included in the annual report.\n(12) When one or more items of information as mentioned in the fifth or ninth paragraph are not given because the entity with a duty to keep accounts has not had such expenditure or obligations, separate information shall be given on this.\n(13) For public limited liability companies with shares admitted to trading on a regulated market, information under this section and, where relevant, § 7-32 first paragraph may be given in a report under the Public Limited Liability Companies Act § 6-16 b instead of in notes to the annual accounts."
+]
+}
+}

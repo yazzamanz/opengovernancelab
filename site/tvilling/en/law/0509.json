@@ -1,0 +1,347 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"cc86105ddd07": [
+"",
+"Common rules on settlement in the event of replacement, rescission and claims for a price reduction"
+],
+"92ecfc0f0f46": [
+"",
+"Determination of compensation"
+],
+"7e6b66320187": [
+"",
+"Supply of the digital content or service"
+],
+"7cc37b1637f1": [
+"",
+"Requirements for the digital content or service. Defects"
+],
+"4a5a833fff10": [
+"",
+"The consumer's claims as a result of delayed supply"
+],
+"c9dcf4a9dc81": [
+"",
+"The consumer's claims as a result of defects in the digital content or service"
+],
+"685b3f7fa9a8": [
+"",
+"Cancellation and termination"
+],
+"e62f7df23166": [
+"",
+"The supplier's claims in the event of breach of contract by the consumer"
+],
+"0c3cf17aa674": [
+"",
+"Modification of the digital content or service"
+],
+"e3f5de75a1ba": [
+"General scope",
+"The Act applies to agreements on the supply of digital content and services for consideration in consumer relationships, unless otherwise provided by statute or pursuant to statute.\nDigital content and services means digital content and digital services. Digital content is data which are produced and supplied in digital form, by representing physical quantities with discrete characters. Digital services are services that enable the user to create, process, store or gain access to data in digital form, or services that make it possible to share or otherwise interact with such data.\nConsumer relationship means the supply of content or services to a consumer where the party supplying the content or service (the supplier) is acting in the course of business activity. Consumer means a natural person who is not mainly acting as part of business activity.\nConsideration means payment in money or other consideration. It is also regarded as consideration that the consumer provides personal data, unless the supplier processes the personal data solely in order to be able to supply the digital content or service or to comply with statutory duties. In the event of conflict, the Personal Data Act takes precedence over the rules in this Act."
+],
+"279431c974ce": [
+"Application of the Act in certain special circumstances",
+"The Act applies to the supply of digital content and services developed according to the consumer's specifications.\nWith the exception of the provisions on supply and the consumer's claims in the event of delayed supply in §§ 4, 5 and 15, the Act also applies to physical media used solely as carriers of digital content. The Consumer Purchases Act applies to the supply of such physical media and to the consumer's claims in the event of delayed supply of them.\nThe Act does not apply to\n1. health services prescribed or performed by health personnel\n2. gambling services\n3. public showing of digital content as part of a performance or an event\n4. electronic communications services, with the exception of number-independent interpersonal communications services\n5. financial services as mentioned in the Financial Contracts Act § 1-3 second paragraph and insurance services.\nThe Consumer Purchases Act applies to digital content and services which under the purchase agreement are to be supplied together with a thing, and which are interconnected with the thing in such a way that the content or services are necessary for the functions of the thing. This applies irrespective of whether the digital content or services are to be supplied by the seller or a third party. If there is doubt as to whether supply of the digital content or services is covered by the purchase agreement, it shall be assumed that the content or services are covered by the agreement. For other agreements that cover both the supply of digital content or services and the supply of things or of services other than digital content and services (combined agreements), the Act is applied to the part of the agreement that concerns digital content or services, with the exception of cases as mentioned in § 43 and where otherwise provided in or pursuant to statute."
+],
+"5ce37b1b2c00": [
+"Mandatory nature",
+"The Act may not be departed from by agreement to the detriment of a consumer. The first sentence does not affect the validity of agreements entered into after the consumer has given notice of a breach of contract, or after the consumer has been notified of modifications in accordance with chapter 9."
+],
+"15196fa165c0": [
+"Time of supply",
+"The digital content or service shall be supplied without undue delay unless otherwise agreed."
+],
+"4bd54010384a": [
+"Supply",
+"The digital content or service has been supplied when it has been made available to the consumer or to a third party, an electronic platform or another facility which the consumer has chosen to receive the content or service."
+],
+"8e5e97b66bc8": [
+"Burden of proof for supply",
+"It is incumbent on the supplier to prove that the digital content or service has been supplied in accordance with §§ 4 and 5."
+],
+"fc73f7bd8295": [
+"Agreed requirements for the digital content or service",
+"The digital content or service shall conform to what has been agreed concerning, among other things,\n1. type, quantity, quality, compatibility and other characteristics\n2. accessories, instructions and customer service\n3. updates.\nThe digital content or service shall also be fit for a particular purpose which the consumer has made known to the supplier, and which the supplier has accepted."
+],
+"745e31ee84e0": [
+"General requirements for the digital content or service",
+"Unless otherwise follows from the agreement, the digital content or service shall be supplied in the most recent version available at the time of the agreement.\nThe digital content or service shall otherwise conform to the requirements in the third paragraph except to the extent that the consumer was, at the time of the agreement, specifically made aware of particular deviations from the requirements and accepted those deviations separately and expressly.\nThe content or service shall in addition\n1. be fit for the purposes for which corresponding content or services are normally used\n2. correspond to what the consumer has reason to expect as regards functionality and other characteristics, having regard to the nature of the content or service and to information about it given on the part of the supplier, cf. the fourth paragraph\n3. be supplied with accessories, packaging, installation instructions and the like that the consumer can reasonably expect to receive\n4. correspond to any trial version or preview from the supplier\n5. be in accordance with requirements under public law laid down in legislation or in public decisions pursuant to statute at the time of the agreement, unless the consumer intends to use the content or service in such a way that the requirement is of no significance\n6. be unaffected by third-party rights in the content or service, for example ownership, charges or intellectual property rights.\nInformation given on the part of the supplier under the third paragraph no. 2 means information in marketing, labelling or otherwise from the supplier itself, from someone acting on behalf of the supplier, or from someone at an earlier stage in the chain of agreements. Information given on the part of the supplier shall be disregarded if the supplier proves that he or she did not know and ought not to have known that the information had been given, that the information was corrected before the time of the agreement in the same or a corresponding manner as it was presented, or that the information cannot have influenced the agreement."
+],
+"862de4212897": [
+"General requirements for updates",
+"The supplier shall ensure that the consumer is informed of and supplied with updates, including security updates, that are necessary to meet the requirements in §§ 7 and 8.\nThe requirement for updates applies except to the extent that the consumer was, at the time of the agreement, specifically made aware of particular deviations from the requirement and accepted those deviations separately and expressly."
+],
+"220c52145591": [
+"Defect in the digital content or service",
+"The digital content or service has a defect if it does not conform to the requirements in §§ 7, 8 or 9. When the agreement concerns continuous supply over a period, the content or service shall conform to the requirements throughout the period. When the agreement concerns a single supply or several individual supplies, the content or service shall conform to the requirements at the time of supply, provided nevertheless that the supplier shall ensure updates under § 9 for as long as the consumer can expect having regard to the nature and purpose of the agreement.\nIf the digital content or service does not conform to the requirements in §§ 7, 8 or 9 because it has been incorrectly installed, the content or service has a defect if it was installed by someone on the part of the supplier, or if the incorrect installation is due to errors in the installation instructions.\nThe consumer may not invoke as a defect something that is due solely to the consumer having failed to install updates under § 9 within a reasonable time. This nevertheless applies only if the supplier has informed the consumer of the update and the consequences of not updating, and the failure to update is not due to errors in the installation instructions."
+],
+"9a088616f25d": [
+"Burden of proof that the digital content or service has a defect",
+"When the agreement concerns continuous supply over a period and a defect in the digital content or service becomes apparent during the period, it is incumbent on the supplier to prove that the content or service has conformed to the requirements in §§ 7, 8 and 9 throughout the period.\nWhen the agreement concerns a single supply or several individual supplies and a defect in the content or service becomes apparent within one year after the supply, the defect is presumed to have existed at the time of supply, unless the supplier proves otherwise.\nThe first and second paragraphs do not apply if the supplier proves that the consumer's digital environment does not satisfy technical requirements of which the supplier clearly gave information before the agreement was entered into. The consumer's digital environment means the consumer's hardware, software and network connections.\nThe consumer shall cooperate to a reasonable extent if the supplier wishes to investigate whether the defect is due to circumstances in the consumer's digital environment under the third paragraph. The duty to cooperate covers only the available methods that are least intrusive for the consumer. If the consumer does not cooperate under this provision and the supplier has clearly informed the consumer of the duty to cooperate, the consumer has the burden of proof for the circumstances mentioned in the first and second paragraphs."
+],
+"2a26f8e107ce": [
+"The consumer's claims in the event of delay",
+"If the digital content or service is not supplied or is supplied too late and this is not due to the consumer or circumstances on the consumer's side (delay), the consumer may\n1. withhold the consideration under § 13\n2. demand performance under § 14\n3. demand rescission under § 15\n4. claim compensation under § 16.\nThe consumer's right to compensation does not lapse because he or she asserts other claims, or because these cannot be asserted."
+],
+"83aee793c63a": [
+"Right to withhold",
+"The consumer may withhold the consideration to cover claims as a result of the supplier's delay, but not clearly more than what will provide adequate security for the claim."
+],
+"213080887c3f": [
+"Right to performance",
+"If the time of supply has arrived without the digital content or service having been supplied, the consumer may nevertheless maintain the agreement and demand performance.\nThe first paragraph does not apply if there is an impediment that the supplier cannot overcome, or if performance will entail such great inconvenience or cost for the supplier that it is significantly disproportionate to the consumer's interest in performance by the supplier. If the difficulties cease within a reasonable time, the consumer may demand performance."
+],
+"6a5db16b0ac9": [
+"Rescission",
+"If the supplier has not supplied the digital content or service in time in accordance with §§ 4 and 5, the consumer shall call upon the supplier to supply it. If the supplier thereafter does not supply it without undue delay or within an additional period on which the parties have expressly agreed, the consumer may rescind the agreement.\nThe first paragraph does not apply if the supplier has refused to supply or it is clear from the circumstances that the supplier will not supply. Nor does the first paragraph apply if it has been agreed or is clear from the circumstances that supply by or at a particular time is decisive for the consumer, and the supplier has not supplied at the right time. In such cases the consumer may immediately rescind the agreement."
+],
+"0196ea3a4d65": [
+"Compensation",
+"The consumer may claim compensation for loss he or she suffers as a result of delay on the part of the supplier.\nThis nevertheless does not apply to the extent that the supplier proves that the delay is due to an impediment beyond his or her control which the supplier could not reasonably be expected to have taken into account at the time of the agreement or to avoid or overcome the consequences of.\nIf the delay is attributable to a third party whom the supplier has engaged to perform the agreement in whole or in part, the supplier is free from liability only if the third party would also be exempt under the rule in the second paragraph. The same applies if the delay is attributable to someone at an earlier stage in the chain of supply.\nThe exemption from liability applies for as long as the impediment exists. If the impediment ceases, liability may be asserted if the supplier is then obliged to perform but does not do so.\nThe compensation is assessed under the rules in chapter 11."
+],
+"d29fca852056": [
+"Duty to provide information on an impediment",
+"If the supplier is prevented from performing the agreement at the right time, the consumer shall be given notice of the impediment and its effect on the possibility of performing. If the consumer does not receive such notice within a reasonable time after the supplier became aware or ought to have become aware of the impediment, the consumer may claim compensation for loss that could have been avoided if the notice had been given in time."
+],
+"00ea5668a2ff": [
+"Notice of claims in the event of delay. Passivity and limitation",
+"The consumer must give the supplier notice of claims as a result of delay. The claim may be lost under general rules on passivity if the consumer waits so long to give notice that it would be disloyal to the supplier to assert claims. The right to assert claims may also be lost under the rules of the Limitation Act on limitation."
+],
+"f841ae9ce0a4": [
+"The consumer's claims in the event of defects",
+"If there is a defect and this is not due to the consumer or circumstances on the consumer's side, the consumer may\n1. withhold the consideration under § 20\n2. demand rectification or replacement under §§ 21 and 22\n3. claim a price reduction under § 23\n4. demand rescission under § 24\n5. claim compensation under § 25.\nThe consumer's right to compensation does not lapse because he or she asserts other claims, or because these cannot be asserted."
+],
+"3407ee4a9b69": [
+"Right to withhold",
+"The consumer may withhold the consideration to cover claims as a result of the defect, but not clearly more than what will provide adequate security for the claim."
+],
+"63c8c2fdd389": [
+"Rectification and replacement (remedying)",
+"The consumer may demand that the supplier ensure that the defect is remedied by rectifying the defect or by supplying corresponding content or a corresponding service (replacement). This does not apply if carrying out the demand is impossible or causes the supplier unreasonable costs. The supplier may choose whether the defect shall be remedied by rectification or replacement, as long as the procedure is in accordance with the third paragraph.\nIn deciding whether the costs are unreasonable under the first paragraph second sentence, weight shall be attached to, among other things, the significance of the defect and the value of content or a service free from defects.\nRemedying shall take place without cost and significant inconvenience to the consumer, within a reasonable time and without risk that the consumer will not have his or her outlays covered by the supplier."
+],
+"b3353503e276": [
+"The supplier's right to offer to remedy in order to avert claims for a price reduction and rescission",
+"Even if the consumer demands neither rectification nor replacement under the Act, the supplier may offer rectification or replacement if the offer is made without delay. If the supplier ensures such rectification or replacement in accordance with the Act, the consumer may not claim a price reduction or rescission.\nThe consumer may nevertheless claim a price reduction or rescission immediately if the defect is by its nature so serious that it is not reasonable to expect the consumer to accept an offer to remedy. In the decision, weight shall be attached to whether the defect is liable to significantly weaken the consumer's trust in the supplier."
+],
+"c13388b45ea9": [
+"Price reduction",
+"If the defect is not rectified or the content or service is not replaced in accordance with §§ 21 and 22, the consumer may claim a price reduction such that the ratio between the reduced and the agreed price corresponds to the ratio between the value of the content or service in defective and in contractual condition at the time of supply.\nIf the agreement concerns supply over a period, the price reduction covers the period when the content or service had a defect."
+],
+"cd49102812d0": [
+"Rescission",
+"Instead of claiming a price reduction under § 23, the consumer may rescind the agreement, unless the supplier proves that the defect is insignificant. If the consideration for the content or service consists solely in the consumer providing personal data, the consumer may rescind the agreement also when the defect is insignificant."
+],
+"412633c0c443": [
+"Compensation",
+"The consumer may claim compensation for loss he or she suffers as a result of the content or service having a defect. The compensation is assessed under the rules in chapter 11."
+],
+"a498fab1da90": [
+"Claims against earlier stages in the chain of supply",
+"The consumer may assert his or her claim for defects against the supplier against an earlier stage in the chain of supply to the extent that a corresponding claim on account of the defect may be asserted by the supplier or another stage in the chain of agreements. The first sentence applies only to claims against an earlier stage that is acting in the course of business activity.\nAn agreement with an earlier stage in the chain of supply that restricts the claims of the supplier or another party to an agreement may not be invoked against the consumer's claims under the first paragraph to a greater extent than could have been agreed between the consumer and the supplier. The consumer must nevertheless give notice of the defect to the earlier stage within a reasonable time after he or she discovered or ought to have discovered the defect.\nThe consumer may also assert claims under the rules in the Sale of Goods Act § 84 first paragraph to the extent that these are appropriate, if this gives the consumer greater rights than those that follow from this section.\nEarlier stages in the chain of supply may not, in relation to the consumer, set off claims against the supplier or another stage in the chain of supply."
+],
+"f2f8f12edd2b": [
+"Notice of claims in the event of defects. Passivity and limitation",
+"The consumer must give the supplier notice of claims as a result of a defect. The claim may be lost under general rules on passivity if the consumer waits so long to give notice that it would be disloyal to the supplier to assert claims. The right to assert claims may also be lost under the rules of the Limitation Act on limitation."
+],
+"64665d37918b": [
+"The price of the digital content or service",
+"If an agreement has been entered into without the price following from the agreement or from information the supplier has given in advertisements or the like, the consumer shall pay the current price at the time of the agreement for the same kind of content or service supplied under corresponding circumstances, as long as the price is not unreasonable. If there is no such current price, the consumer must pay what is reasonable, having regard to the nature and quality of the content or service and the circumstances otherwise.\nIn agreements on continuous supply of digital content or services, the supplier may change the price if such a right has been agreed and the consumer's rights under this provision are stated in the agreement. A price change to the consumer's disadvantage may be invoked only if the consumer has been notified of the change in reasonable time. If the price change is higher than the change in the consumer price index would indicate, the consumer may terminate the agreement free of charge with effect from the time when the change enters into force. The consumer may also terminate the agreement under the rules in § 33. The supplier's right to change the price does not apply where a lock-in period under § 33 has been agreed. The consumer's right of termination under the third sentence does not apply to the first price change after the agreement was entered into if the supplier, in connection with the entry into the agreement, specifically made the consumer aware that the price was an introductory offer, a campaign price or the like, and the consumer expressly accepted this.\nThe supplier may not demand a fee for issuing and sending an invoice in addition to the consideration unless this clearly follows from the agreement."
+],
+"b5a0645b33ea": [
+"Time of payment. Performance against performance",
+"If the time of payment does not follow from the agreement, the consumer shall pay when the supplier demands it.\nUnless otherwise agreed, the consumer has no duty to pay the consideration without the content or service being handed over or placed at his or her disposal in accordance with the agreement and the Act.\nThe consumer is not bound by an advance agreement on a duty to pay at a particular time irrespective of whether the supplier performs at the right time."
+],
+"ebd96ff7d6bf": [
+"The consumer's cooperation in performance of the agreement",
+"The consumer shall provide such cooperation as may reasonably be expected of him or her in order for the supplier to be able to perform the agreement."
+],
+"82fe0545d9c1": [
+"Cancellation before supply. Right of withdrawal",
+"If the consumer cancels the content or service before supply, the supplier may not maintain the purchase and demand payment. Unless otherwise follows from the agreement, the supplier may claim compensation for loss that is a consequence of the cancellation. If the conditions under the Right of Withdrawal Act are met, the consumer may exercise the right of withdrawal instead of cancelling under the first and second sentences.\nThe parties may agree on standard compensation in the event of cancellation (cancellation fee). The standard compensation may not be set higher than what compensation under chapter 11 can normally be expected to amount to.\nIf no cancellation fee has been agreed, the compensation is assessed under the rules in chapter 11."
+],
+"3df04d4f5ea5": [
+"Return after supply",
+"After digital content has been supplied, the consumer is not released from providing the consideration even if the content and any physical carrier are returned to the supplier.\nThe duty to pay nevertheless lapses\n1. in the event of rescission\n2. if the conditions for a right of withdrawal under the Right of Withdrawal Act are met\n3. if a right to return follows from the agreement, for example because the content has been bought on trial."
+],
+"3f97079d1614": [
+"Termination by the consumer in continuing contractual relationships",
+"An agreement on continuous supply of digital content or services may be terminated by the consumer with reasonable notice, cf. nevertheless the second paragraph on agreements on a lock-in period. If monthly payment in advance has been agreed, the termination takes effect from the next payment period, unless this would be unreasonable in view of the nature of the agreement.\nIt may not validly be agreed that a continuing agreement shall be non-terminable for more than six months at a time. In special cases a longer lock-in period may be agreed, but nevertheless no longer than twelve months. Terms on a lock-in period may be agreed only if the consumer is given a financial advantage that is proportionate to the length of the lock-in period. In the event of termination during the lock-in period, the supplier may claim compensation for loss that is a consequence of the termination, if reasonable standard compensation has been agreed in advance that is proportionate to the advantage the consumer has received as a result of the lock-in period under the third sentence. § 31 second paragraph second sentence applies correspondingly.\nThe consumer may terminate the agreement by the means of communication that was used to enter into the agreement. The consumer may also terminate the agreement by another suitable means of communication which the supplier otherwise uses in its business. The consumer shall be able to terminate the agreement in a simple manner.\nIn the case of continuous supply of digital content or services, the supplier shall at least once every six months send the consumer a notification that the agreement is running, and inform the consumer of the right to terminate the agreement under the first to third paragraphs. If the supplier fails to send such notification, the consumer may terminate the agreement free of charge with effect from the latest time at which the notification should have been sent.\nIf periodic payment has been agreed for continuous supply of digital content or services and the consumer does not pay any consideration for the content or service for a period of six months after a claim for consideration for the content or service has fallen due without having been paid, the agreement is deemed to have been terminated by the consumer with effect from the expiry of this period. If a lock-in period has been agreed, the termination takes effect only after the lock-in period has expired. The agreement is nevertheless not terminated if the consumer, before the time when the termination takes effect, notifies the supplier that the failure to pay is not to be deemed a termination."
+],
+"6ba5b8a726ad": [
+"The supplier's claims",
+"If the consumer does not pay or fulfil his or her other duties under the agreement or the Act and this is not due to the supplier or circumstances on the supplier's side, the supplier may\n1. withhold the content or service under § 35\n2. demand performance under § 36\n3. demand rescission under § 37\n4. claim compensation and interest under § 38.\nThe supplier's right to compensation and interest does not lapse because the supplier asserts other claims, or because these cannot be asserted."
+],
+"f9c2cbeb78c9": [
+"Right to withhold",
+"If the consumer does not pay the consideration at the right time, the supplier may withhold the content or service or stop further supply until the consumer pays or provides adequate security for the claim."
+],
+"cea00c2cfb78": [
+"Right to demand performance",
+"The supplier may maintain the agreement and demand that the consumer pay the purchase price. This nevertheless does not apply for as long as payment is prevented by a stoppage in payment services or other circumstances beyond the consumer's control that the consumer cannot overcome.\nIf the content or service has not yet been supplied, the right to demand performance is lost if the supplier waits an unreasonably long time to present the demand.\n§ 14 applies correspondingly to the supplier's right to demand performance of the consumer's duty to cooperate in the agreement (cf. § 30)."
+],
+"a93a78782015": [
+"Rescission",
+"The supplier may rescind the agreement on account of delayed payment or other breach of contract by the consumer if the consumer's breach of contract is material. The supplier may not rescind after the whole of the consideration has been paid.\nThe agreement may also be rescinded if the consumer does not provide the consideration within a reasonable additional period for performance set by the supplier. While the additional period is running, the supplier may not rescind, unless the consumer has said that he or she will not perform within the period.\nIf the content or service has already been taken over by the consumer, the supplier may rescind only if a reservation to that effect has been made or the consumer rejects the content or service."
+],
+"6b7e662a5f1d": [
+"Compensation. Interest",
+"If the consumer does not pay in time, the supplier may claim interest on the consideration under the Late Payment Interest Act.\nThe supplier may also claim compensation for the loss the supplier suffers as a result of breach of contract by the consumer. This nevertheless does not apply to the extent that the consumer substantiates that the breach of contract is due to a stoppage in payment services or another impediment beyond the consumer's control which he or she could not reasonably be expected to have taken into account at the time of the agreement or to avoid or overcome the consequences of. The rules in § 16 third and fourth paragraphs apply correspondingly. The compensation is assessed under the rules in chapter 11."
+],
+"d157584ca3f7": [
+"Duty to provide information on an impediment",
+"If the consumer is prevented from performing the agreement at the right time, the supplier shall be given notice of the impediment and its effect on the possibility of performing. If the supplier does not receive such notice within a reasonable time after the consumer became aware or ought to have become aware of the impediment, the supplier may claim compensation for loss that could have been avoided if the notice had been given in time."
+],
+"a8c7917211b3": [
+"Specification of the digital content or service",
+"If the content or service is to be developed according to the consumer's specifications and the consumer does not contribute such specifications at the agreed time or within a reasonable time after the supplier has called for them, the supplier may itself determine the specifications in accordance with what must be assumed to be in the consumer's interest. This does not prevent the supplier from asserting other claims.\nThe supplier must inform the consumer of the specifications that will be used, and give the consumer a reasonable time limit for changing the specifications. If the consumer does not change the specifications in time after having received the supplier's notice, the supplier's specifications become binding."
+],
+"37546e3d31df": [
+"General conditions for modification of the digital content or service",
+"In the case of continuous supply over a period, the supplier may modify the digital content or service beyond what is necessary to comply with the requirements in § 9, cf. §§ 7 and 8, if the modification has a basis in the agreement and can be made without costs for the consumer. A modification may be made only if the consumer is informed of the modification in a clear and distinct manner."
+],
+"38efa97d79c4": [
+"Modifications that negatively affect the digital content or service for the consumer",
+"If a modification under § 41 negatively affects the digital content or service for the consumer in a manner that is not insignificant, the consumer may rescind the agreement. This nevertheless does not apply if the supplier makes it possible for the consumer to keep his or her content or service unmodified and in accordance with §§ 7 and 8.\nA modification as mentioned in the first paragraph may be made only if the consumer is notified of the modification in reasonable time. The notification shall be given on a durable medium and contain information on the right to rescind the agreement or to keep the content or service unmodified.\nA claim for rescission under this section must be asserted within 30 days after the consumer was notified under the second paragraph, or within 30 days after the modification was made, if this time is the later. The provisions in chapter 10 apply to the settlement on rescission."
+],
+"feaad5f3e556": [
+"Exceptions for certain combined agreements",
+"The provisions in §§ 41 and 42 do not apply to combined agreements as mentioned in § 2 fourth paragraph fourth sentence where the digital content or service is supplied together with a number-based interpersonal communications service or an internet access service."
+],
+"31185af4a66a": [
+"General rules on rescission and replacement",
+"A party exercises its right to rescission by means of a declaration to the other party. When the agreement is rescinded, the parties' duty to perform the agreement lapses.\nIf the agreement has been performed in whole or in part by either side, the return of what has been received may be demanded under the provisions in §§ 45 and 46. A party may nevertheless withhold what has been received until the other returns what that party has received. The same applies when the party has a claim to compensation or interest, and adequate security is not provided.\nIf the supplier is to supply a replacement, the consumer may withhold what he or she has received until replacement takes place.\nThe rescission has no effect on terms of the agreement on trade secrets, on the resolution of disputes or on the parties' rights and duties as a result of the rescission."
+],
+"734a10662625": [
+"Special rules on the effects of rescission for the supplier",
+"When the agreement has been rescinded, the supplier shall repay consideration received to the consumer. If the agreement concerns continuous supply over a period, the supplier nevertheless does not repay consideration for periods prior to the declaration of rescission in which the content or service was free from defects.\nThe supplier shall refrain from using content that the consumer has provided or created when using the digital content or service, with the exception of personal data, cf. the fifth paragraph. This nevertheless does not apply if the content\n1. can be used only within the framework of the digital content or service\n2. relates only to the consumer's activity when using the digital content or service\n3. has been combined with other data by the supplier in such a way that it will be impossible or disproportionately demanding to separate out the content, or\n4. has been created by the consumer and others jointly and other consumers can still make use of the content.\nIf the consumer so requests, the supplier shall place content under the second paragraph at the consumer's disposal, except in cases as mentioned in the second paragraph nos. 1, 2 and 3. The consumer has the right to download such content free of charge within a reasonable time and in a commonly used and machine-readable format.\nWhen the agreement has been rescinded, the supplier may prevent the consumer from continuing to use the content or service, to the extent that this is compatible with the third paragraph.\nFor consideration that consists in whole or in part in the consumer providing personal data, the supplier shall in the event of rescission fulfil the duties that follow from the Personal Data Act."
+],
+"879876402949": [
+"Special rules on the effects of rescission for the consumer",
+"When the agreement has been rescinded, the consumer shall refrain from further use of the digital content or service and from making it available to third parties.\nIf the agreement concerns digital content that has been supplied on a physical medium, the supplier may demand that the consumer return the physical medium without undue delay. Such a demand must be made within 14 days after the supplier has received notice from the consumer that the agreement is rescinded. The supplier bears the costs of the return."
+],
+"5f1f94130940": [
+"Common rules on repayment by the supplier in the event of rescission and claims for a price reduction",
+"If the supplier is to repay consideration to the consumer following rescission or a claim for a price reduction, this shall be done without undue delay and at the latest within 14 days after the supplier received notice of rescission or of the claim for a price reduction. The supplier is obliged to pay interest under the Late Payment Interest Act from 14 days after the supplier received notice as mentioned.\nRepayment under the first paragraph shall be made by the same means of payment that the consumer used to pay for the digital content or service, unless the consumer expressly accepts another means of payment. The supplier may not demand fees or the like from the consumer in connection with the repayment."
+],
+"7afbf7c60e36": [
+"Extent of the compensation",
+"Compensation for breach of contract by one party shall correspond to the loss, including outlays, price difference and lost profit, which the other party has been caused by the breach of contract. This nevertheless applies only to loss that could reasonably have been foreseen as a possible consequence of the breach of contract.\nIt is also regarded as loss under the first paragraph that the consumer is caused a specific and not insignificant inconvenience by the breach of contract. The parties may agree on standard compensation for such losses to the extent that the standard compensation is reasonable having regard to the nature and extent of the possible losses.\nThe compensation does not cover\n1. loss as a result of personal injury\n2. loss in the consumer's business activity."
+],
+"d9c5f00cc633": [
+"Calculation of price difference in the event of rescission",
+"If the agreement is rescinded and the consumer makes a cover purchase or the supplier makes a cover sale in a prudent manner and within a reasonable time after the rescission, the agreed consideration and the price under the cover transaction are used as the basis when the price difference is to be calculated.\nIf the agreement has been rescinded without a cover transaction being made in accordance with the first paragraph, and there is a current price for the content or service, the agreed consideration and the current price at the time of rescission are used as the basis when the price difference is to be calculated."
+],
+"94962b1ee772": [
+"Duty to limit the loss. Reduction of liability",
+"A party that invokes breach of contract by the other party shall limit its loss by reasonable measures. If this is neglected, the party must itself bear the corresponding part of the loss.\nThe compensation may be reduced if it would be unreasonable for the liable party in view of the size of the loss in relation to the loss that usually arises in similar cases, and the circumstances otherwise."
+],
+"dee2eeefc0e8": [
+"Anticipated breach of contract",
+"The provisions in the Sale of Goods Act §§ 61 and 62 apply correspondingly to anticipated breach of contract as far as appropriate."
+],
+"b494a9e0d0e5": [
+"Breach of contract concerning part of the digital content or service",
+"If the supplier's breach of contract covers only a part of what is to be supplied under the agreement, the rules on delay and defects in chapters 4 and 5 of the Act apply to this part, unless otherwise follows from § 2 fourth paragraph. The consumer may rescind the agreement in its entirety when the breach of contract is material to the agreement, including in combined contractual relationships under § 2 fourth paragraph.\nIf the supplier must in the circumstances be assumed to have concluded its supply even though not everything has been supplied, the rules on defects apply."
+],
+"885d499593d2": [
+"The supplier's right to rescind when supply is to be made successively",
+"If the supplier is to supply successively and the consumer is to pay or cooperate in corresponding instalments and there is a breach of contract by the consumer in respect of an individual supply, the supplier may rescind in respect of that supply under the rules in § 37.\nIf the breach of contract gives the supplier good reason to expect that a breach of contract will occur that will give a right to rescind in respect of later supplies, the supplier may on this basis rescind in respect of such supplies if this is done within a reasonable time."
+],
+"f952ace12370": [
+"Supervision and enforcement",
+"The Consumer Authority and the Market Council shall monitor that provisions laid down in or pursuant to this Act are complied with. The monitoring is carried out in accordance with the rules in the Marketing Control Act §§ 32 to 41, § 42 first paragraph second sentence and §§ 43 to 43 c."
+],
+"9758a148d9a4": [
+"Transitional provisions",
+"1. The Act applies to the supply of digital content and services that takes place after the commencement of the Act, with the exceptions that follow from nos. 2 to 4.\n2. § 28 second paragraph, § 33 second paragraph and §§ 41 and 42 apply only where the agreement on supply of the digital content or service was entered into after the commencement of the Act.\n3. For agreements entered into before the commencement of the Act, notification under § 33 fourth paragraph shall be given for the first time within six months after the commencement of the Act.\n4. § 33 fifth paragraph applies only where the default on the payment obligation first takes place after the commencement of the Act.\n5. The Ministry may issue further transitional provisions. Exceptions from the rules in this section may be made in the transitional provisions."
+],
+"7bb36a31ea21": [
+"Purpose of the Act",
+"The Act shall ensure that the independent committee which is to evaluate the authorities' handling of the covid-19 pandemic as a whole, and in addition the handling of omicron in the period from 1 November 2021 to May 2022 (the Coronavirus Committee), appointed by the King in Council on 29 April 2022, is given access to necessary information in order to have its work carried out in accordance with the mandate, and to give the committee the right to process this information."
+],
+"6dde8d7d1e16": [
+"Duty of confidentiality",
+"The members of the Coronavirus Committee and any person who performs services or work for the committee have a duty of confidentiality under the Public Administration Act §§ 13 to 13 g. The Public Administration Act § 13 b first paragraph no. 6 does not apply.\nWhen persons as mentioned in the first paragraph receive information that is subject to stricter rules on the duty of confidentiality than those that follow from the Public Administration Act, the stricter rules shall apply. The same applies after the material has been transferred to a preservation institution."
+],
+"ee27a57b65a9": [
+"Prohibition against use of information as evidence in later criminal or civil cases",
+"Information that the Coronavirus Committee has received pursuant to § 2 may not be used as evidence in a later criminal case or civil case, or as documentation in supervisory cases that may give grounds for sanctions against individuals."
+],
+"4f495964f3e5": [
+"Transfer and disposal of documents",
+"When the Coronavirus Committee has concluded its work, archival delimitation of the committee's documentary material shall be carried out. Material that is covered by the duty to keep archives, and that is to be preserved under the rules in the Archives Act with regulations, shall be transferred to a preservation institution.\nMaterial that is not to be archived or preserved shall be disposed of."
+],
+"515e94690aa8": [
+"Appeals body under the Freedom of Information Act",
+"In the case of appeals against the committee's decisions under the Freedom of Information Act, the Ministry is the appeals body. The same applies to appeals against decisions under the Freedom of Information Act that concern the committee's archive after the archive has been transferred to a preservation institution."
+],
+"715a53c45d9a": [
+"Commencement and cessation",
+"The Act enters into force immediately.\n§§ 2 and 4 are repealed when the committee has concluded its work."
+],
+"b63781d27be1": [
+"Amendments to another Act",
+"From the time the Act enters into force, the following amendment is made to the Act of 17 June 2022 no. 57 on compensation from the State to victims of violence: – – –"
+],
+"5aa984f5b63b": [
+"Purpose of the Act",
+"The purpose of the Act is to give the Extremism Commission, appointed by the King in Council on 10 June 2022, access to information that is necessary in order to have the commission's work carried out in accordance with the mandate, and to give the commission the right to process this information."
+],
+"cc684f0cfe05": [
+"Duty of confidentiality",
+"The members of the Extremism Commission and any person who performs services or work for the commission have a duty of confidentiality under the Public Administration Act §§ 13 to 13 g. The Public Administration Act § 13 b first paragraph no. 6 does not apply.\nWhen persons as mentioned in the first paragraph receive information that is subject to stricter rules on the duty of confidentiality than those that follow from the Public Administration Act, the stricter rules shall apply. The same applies after the material has been transferred to a preservation institution, for those who are employed by or who perform work or services for the preservation institution."
+],
+"a8a3f4f9ee3f": [
+"Processing of personal data etc.",
+"The commission is the controller until the commission has concluded its work. The preservation institution is the controller for material that is transferred to it."
+],
+"88ca542d4e1c": [
+"Prohibition against use of information as evidence in later criminal, civil or supervisory cases",
+"Information that the Extremism Commission receives pursuant to § 3 may not be used as evidence in a later criminal case or civil case or as documentation in supervisory cases that may give grounds for sanctions against individuals."
+],
+"bc4be14e011a": [
+"Appeals body under the Freedom of Information Act",
+"In the case of appeals against the Extremism Commission's decisions under the Freedom of Information Act, the Ministry is the appeals body. The same applies to appeals against decisions under the Freedom of Information Act that concern the commission's archive after the archive has been transferred to a preservation institution."
+],
+"57c6517807f7": [
+"Transfer and disposal of documents",
+"When the Extremism Commission has concluded its work, archival delimitation of the commission's documentary material shall be carried out. Material that is covered by the duty to keep archives, and that is to be preserved under the rules in the Archives Act with regulations, shall be transferred to a preservation institution. Material that is not to be archived or preserved shall be disposed of."
+],
+"31afdb073402": [
+"Commencement and cessation",
+"The Act enters into force immediately.\n§ 3 and § 5 first and second paragraphs are repealed when the Extremism Commission has concluded its work, and § 5 third paragraph then becomes the first paragraph."
+],
+"ef9909c88ee8": [
+"I",
+"The following amendments are made to the Act of 29 January 1999 no. 6 on inter-municipal companies:\n§ 6 first and second paragraphs shall read:\nThe company shall have a council of representatives in which all participants are represented by at least one representative. The municipal council or county council concerned itself appoints its representatives. If an inter-municipal company is a participant, the company's council of representatives appoints its representatives. – – –. Unless otherwise provided in the company agreement, the council of representatives itself elects its chair and deputy chair. – – –"
+],
+"e99a36c95dd8": [
+"II",
+"The Act enters into force from the time decided by the King. The King may bring the individual provisions into force at different times."
+],
+"1ce0a18cf1c9": [
+"Purpose of the Act",
+"The Act shall ensure that the independent committee which is to examine the criminal case against Viggo Kristiansen in the Baneheia case and carry out a review of the Norwegian Criminal Cases Review Commission, appointed by the King in Council on 10 February 2023, is given access to necessary information in order to have its work carried out in accordance with the mandate, and give the committee the right to process this information."
+],
+"402852760bc5": [
+"Information to the committee",
+"Any person may, without hindrance from a duty of confidentiality, give the committee information that is necessary for the committee's work. This also applies to information as mentioned in the Criminal Procedure Act § 119 first paragraph and the Dispute Act § 22-5 first paragraph.\nThe committee may not order anyone to give information under the first paragraph."
+],
+"548e1571d5c4": [
+"Duty of confidentiality",
+"The members of the committee and any person who performs services or work for the committee have a duty of confidentiality under the Public Administration Act §§ 13 to 13 g. The Public Administration Act § 13 b first paragraph no. 6 does not apply.\nWhen persons as mentioned in the first paragraph receive information that is subject to stricter rules on the duty of confidentiality than those that follow from the Public Administration Act, the stricter rules shall apply. The same applies after the material has been transferred to an archival repository, for those who are employed by or who perform work or services for the archival repository."
+],
+"257e60a0599e": [
+"Processing of personal data",
+"The committee may process personal data that are necessary for the purpose of the committee's work. This also applies to personal data as mentioned in the General Data Protection Regulation Articles 9 and 10.\nThe right of access under the General Data Protection Regulation Article 15 does not apply if it would require a disproportionately great effort to give such access.\nThe committee is the controller until it has concluded its work."
+],
+"472b813cfc4f": [
+"Prohibition against use of information in later criminal cases, civil cases or supervisory cases",
+"Information that the committee has received pursuant to § 2 may not be used as evidence in a later criminal case or civil case or as documentation in supervisory cases that may give grounds for sanctions against individuals."
+]
+}
+}

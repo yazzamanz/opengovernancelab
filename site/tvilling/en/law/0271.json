@@ -1,0 +1,131 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"715ac83dd332": [
+"",
+"Chapter II. General provisions"
+],
+"660ee2febd77": [
+"",
+"Chapter III. Special provisions on the medical use of radiation"
+],
+"e0fde12cd12c": [
+"",
+"Chapter IV. Planning of the handling of mishaps and accidents. Emergency preparedness"
+],
+"c7e02ed242cd": [
+"",
+"Chapter V. Administrative provisions, penalties and commencement"
+],
+"cd05e40ce3c9": [
+"Purpose of the Act",
+"The purpose of this Act is to prevent harmful effects of radiation on human health and to contribute to the protection of the environment."
+],
+"c8dd2a9a8cd2": [
+"Material scope of the Act",
+"The Act applies to any manufacture, import, export, transport, transfer, possession, installation, use, handling and waste disposal of radiation sources.\nThe Act further applies to human activity that entails elevated natural ionising radiation from the surroundings.\nThe Act also applies to planning and emergency preparedness against mishaps, accidents and other incidents."
+],
+"2946318d2327": [
+"Definitions",
+"In this Act, the following terms mean\na. radiation: Ionising and non-ionising radiation.\nb. ionising radiation: Radiation from radioactive material, X-ray radiation and particle radiation.\nc. non-ionising radiation: Optical radiation, radiofrequency radiation, electric and magnetic fields or other radiation with corresponding biological effects, as well as ultrasound.\nd. radiation sources: Radioactive substances, goods or equipment containing such substances, as well as installations, apparatus or equipment that can emit radiation.\ne. medical use of radiation: Application of radiation to humans in medical examination and treatment, in research and in examinations in a legal context.\nf. waste disposal: Any disposal of radiation sources after the end of their use, including storage, discharge, depositing, return under a return scheme or treatment as ordinary waste."
+],
+"171bcead1d1a": [
+"Territorial scope of the Act",
+"The Act applies to Norway, including Svalbard and Jan Mayen. Regulations under the Act nevertheless apply only when this is laid down in the regulations. The King may by regulations lay down special rules out of regard for local conditions.\nThe Act applies on installations and any facility located on the Norwegian part of the continental shelf and on Norwegian ships and aircraft in areas that are not subject to the sovereignty of any other state."
+],
+"59660c41ae08": [
+"Requirement of justifiability and basic principles for the use of radiation",
+"Any manufacture, import, export, transport, transfer, possession, installation, use, handling and waste disposal of radiation sources shall be justifiable, so that no risk arises to those who carry out the activity, to other persons or to the environment. Human activity that entails elevated natural ionising radiation from the surroundings shall also be justifiable. In assessing justifiability, weight shall be given, among other things, to whether the advantages of the activity exceed the risks that the radiation may entail, and to whether the activity is arranged in such a way that acute damage to health is avoided and the risk of late effects is kept as low as can reasonably be achieved. Radiation doses shall not exceed the limits laid down.\nApparatus or devices that can emit radiation shall have a proper design and function."
+],
+"e45e2289659d": [
+"Approval and notification",
+"The Ministry may by regulations lay down requirements of approval or notification for the manufacture, import, export, transport, transfer, possession, installation, use, handling and waste disposal of radiation sources. Requirements of approval or notification may also cover human activity that entails elevated natural ionising radiation. The regulations may lay down requirements for the content of applications and notifications.\nIf requirements of approval or notification have been laid down, an activity subject to such a requirement may not be started before approval has been given or the notification has been processed. An activity may not be extended or substantially changed in relation to the existing approval or notification."
+],
+"ecdd7f314fff": [
+"Rules on case processing",
+"The Ministry may by regulations lay down time limits for the processing of permits. The Services Act § 11 second paragraph does not apply to permits under this Act.\nThe Ministry may issue regulations on rules on case processing supplementing the rules in the Services Act for approval and other permits in this Act. The rules on case processing may depart from the rules in the Public Administration Act."
+],
+"6a66d79a7d96": [
+"Training and education",
+"In enterprises covered by the Act, the employees and other associated persons shall, to the extent necessary, have education or training which ensures that they have sufficient qualifications or knowledge in radiation protection and the safe use of radiation.\nVisitors and others with access to the enterprise shall, if it is necessary for reasons of radiation protection, be given information on the precautions that must be observed.\nThe Ministry may lay down supplementary regulations on education, qualification requirements and training for persons who use or come into contact with radiation."
+],
+"452ecd743d26": [
+"Protective measures",
+"Enterprises covered by the Act shall take the necessary measures to protect the employees, other associated persons, and the environment against radiation. Persons who, because of low age, pregnancy or for other reasons, are particularly sensitive to radiation shall either be given work tasks that do not entail exposure to radiation, or be protected through other suitable protective measures.\nThe Ministry may lay down supplementary regulations on matters mentioned in the first paragraph, including on age limits for work with radiation, and on medical examination of persons who are exposed to radiation."
+],
+"40e54fe7da43": [
+"Special provisions on radioactive waste and radiation-emitting apparatus taken out of use",
+"To ensure the disposal of radioactive waste in a manner that is safe in terms of radiation protection, the Ministry may lay down supplementary regulations on storage, depositing, discharge, return schemes and treatment as ordinary waste. The regulations may lay down a duty for suppliers of radioactive substances to establish return schemes for radioactive waste, and likewise a duty for enterprises to establish and use such return schemes. The provisions of this paragraph also apply to waste, equipment or packaging that contains or is contaminated by radioactive substances.\nWhen apparatus or equipment that can emit radiation is discarded or finally taken out of operation, the owner or the person responsible shall prevent later harmful use by ensuring that the apparatus or equipment can no longer emit radiation."
+],
+"c8aeb3183243": [
+"Natural ionising radiation",
+"The Ministry may by regulations lay down restrictions, including dose limits, for work or stays in places where radiation levels from naturally occurring ionising radiation are elevated as a result of human activity."
+],
+"800d187a2bec": [
+"Internal control",
+"The King may issue further regulations on internal control and internal control systems to ensure that requirements laid down in or pursuant to this Act are complied with."
+],
+"7ab4f279cb96": [
+"Regulations on proper radiation protection and use of radiation, etc.",
+"To promote the purpose of the Act and ensure proper radiation protection and use of radiation, the Ministry may lay down regulations supplementing the provisions of this Act. The regulations may, among other things, set requirements for\na. the organisation of radiation protection, including the designation of a person responsible for radiation protection, and requirements for the recording of information necessary for internal control or supervisory purposes.\nb. shielding measures in the form of the construction and arrangement of premises and workplaces, work procedures and the use of personally fitted protective equipment. Requirements may also be set for the design and function of radiation-emitting equipment.\nc. the labelling of radiation sources and information on the use, handling and storage of radiation sources. Requirements may further be set for warning signs in premises or areas where there are radiation sources or radioactive waste that may entail a risk to health. Requirements may likewise be set for informing affected persons and the general public of the use of radiation and radiation protection.\nd. the measurement of radiation levels, including personal dosimetry.\ne. dose limits for relevant types of radiation.\nf. the transport of radiation sources, including radioactive waste and equipment containing such sources.\ng. the follow-up of protective measures in connection with the carrying out of repair, maintenance or alteration of a radiation source or installation."
+],
+"e64602ef9425": [
+"Justification and optimisation",
+"Medical use of radiation shall be carried out in accordance with medically recognised and sound methods of examination and treatment, including the safeguarding of radiation protection.\nIn the medical use of radiation, the professionally responsible person shall assess whether the use of radiation is justified. In the assessment, account shall be taken, among other things, of whether the benefit exceeds the harmful effect the radiation may have. Account shall be taken of the benefit to the individual, the benefit to society and the possibility of using alternative techniques. Radiation shall be avoided if the same result can be achieved in another way without significant inconvenience, e.g. by using other methods or by obtaining results from earlier examinations.\nWhen radiation is used, the person professionally responsible for the examination or treatment shall ensure that the radiation doses given are as low as can reasonably be achieved, in view of the purpose of the irradiation, the equipment and resources available, and similar circumstances.\nThe enterprise shall regularly check that the calculated radiation dose is in accordance with the dose actually emitted. This does not apply to examination or treatment that consists in radioactive substances being administered to the patient.\nThe Ministry may issue supplementary regulations on requirements for the medical use of radiation."
+],
+"fe90e2593235": [
+"Duty to inform of radiation protection precautions",
+"If, in the medical use of radiation, radiation protection measures are taken that presuppose a particular conduct on the part of the person being examined or treated, the professionally responsible person or the person authorised shall inform the person concerned of how to act in order to have the full benefit of the measures. The same applies in relation to accompanying persons who assist the person during the treatment or examination. Information as mentioned may be omitted if there is no reason to expect that the person can make use of it.\nIf radioactive substances are administered to patients, the professionally responsible person shall inform of precautions that should be observed to protect other persons against radiation.\nThe Ministry may issue supplementary regulations on the duty to inform of radiation protection precautions."
+],
+"c01a6ad7d147": [
+"Duty of planning and information",
+"The Ministry may by regulations or individual decision impose on enterprises covered by the Act a duty of planning for the handling of mishaps and accidents, and requirements for the holding of exercises. Decisions may include a duty to notify agencies in the rescue service and the supervisory authority of special risks of which the rescue service and the supervisory authority should be aware in order to handle mishaps or accidents.\nThe enterprises may be ordered to notify natural and legal persons in the immediate surroundings of the enterprise of special risks that may arise. Natural and legal persons who do not themselves carry on an activity covered by this Act, but who may be affected by mishaps or accidents that have occurred, may have imposed on them an independent duty to plan how possible harmful effects can be limited.\nIn the event of an accident or incident at a nuclear installation or during the transport of nuclear substances which entails an imminent threat to public health or the environment, the body responsible for nuclear emergency preparedness or the Norwegian Radiation and Nuclear Safety Authority shall ensure that the population is immediately given information that makes it possible to take measures to prevent or reduce harm. If a conflict arises between the duty to provide information under this provision and the duty of confidentiality under the Act of 12 May 1972 no. 28 on nuclear energy activities § 53, the duty to provide information takes precedence. In such cases the duty of confidentiality shall be maintained to the extent that this does not prevent the duty to provide information from being fulfilled. The Ministry may make decisions on the implementation of the duty to provide information."
+],
+"055a37f3d4df": [
+"Nuclear emergency preparedness",
+"The King organises emergency preparedness against nuclear accidents and other incidents that may involve ionising radiation or the spread of radioactivity, in order to protect life, health, the environment or other important public interests.\nIn the acute phase of an incident as described in the first paragraph, the King may, notwithstanding the assignment of authority in other Acts, order state and municipal bodies to carry out evacuation, restriction of access to areas, and measures related to the safeguarding of foodstuffs, including drinking water, and the protection of animals. The King may further order private and public enterprises to carry out analyses and obtain information for the assessment of the situation.\nThe King may further, notwithstanding the assignment of authority in other legislation, delegate his authority under the second paragraph to a special state body for nuclear emergency preparedness.\nAgencies with tasks in nuclear emergency preparedness are obliged to follow coordinated plans.\nThe King may order persons with key emergency preparedness tasks to be available in case an emergency situation arises."
+],
+"dd088c97e6f1": [
+"Special exceptions in rescue and civil emergency situations and for defence reasons",
+"The King may by regulations lay down exceptions from dose limits and other requirements laid down in or pursuant to this Act for situations where the carrying out of a rescue operation or civil emergency operation makes this necessary. Personnel shall not be ordered to perform tasks that entail a danger of acute radiation injury.\nThe King may likewise make exceptions from provisions laid down in or pursuant to this Act in cases where it is necessary out of regard for defence preparedness."
+],
+"30f4926fcff4": [
+"Supervision and decisions. The supervisory authority's right to access, information and the carrying out of measurements",
+"The Norwegian Radiation and Nuclear Safety Authority supervises compliance with provisions laid down in or pursuant to this Act, and may for this purpose make the necessary individual decisions.\nThe King may, for further delimited areas, lay down by regulations that other state supervisory bodies or municipalities shall carry out supervision and make the necessary individual decisions pursuant to this Act. Public bodies that have been assigned authority pursuant to the first sentence may apply the enforcement provisions of the Act on the conditions that appear from the individual provision.\nThe supervisory authority shall be given free access to carry out supervision, and shall be given the information that is necessary for the supervisory authority to be able to perform its tasks under this Act.\nThe supervisory authority shall be given access to carry out measurements and examinations. The enterprise shall provide samples for supervisory purposes free of charge. If a contravention of provisions laid down in or pursuant to this Act is established, the enterprise may be ordered to cover expenses for supervisory tasks that result from the contravention.\nThe Ministry may by regulations lay down fees to cover particular supervisory tasks."
+],
+"91324a57c4b8": [
+"Rectification and stopping",
+"The Norwegian Radiation and Nuclear Safety Authority may require the rectification of activity that conflicts with provisions laid down in or pursuant to this Act.\nIf there is a significant danger to health, the Norwegian Radiation and Nuclear Safety Authority may stop the activity, seize substances or equipment in whole or in part, or in another way ensure that continued use is not possible. The Authority may require an enterprise to be closed if the necessary approval or notification does not exist.\nThe police are obliged on request to assist in stopping and seizure."
+],
+"6fa560c1fbc8": [
+"Seizure and destruction of illegal laser pointers",
+"Laser pointers that are imported in contravention of § 6 with regulations may be detained, seized and destroyed. The same applies to illegal laser pointers that are in Norway.\nOn detention, the recipient shall be notified that the laser pointer will be considered for seizure and destruction. The recipient shall be given the opportunity to comment on the case within a further specified time limit.\nIf the recipient does not submit comments within the time limit, the laser pointer may be seized and destroyed. The Public Administration Act §§ 23, 24, 25 and 27 do not apply where the recipient has not responded within the time limit.\nThe King may issue regulations on the implementation of this provision, including laying down time limits for responding to notice given under the second paragraph.\nThe King may by regulations make exceptions from the right of appeal against decisions made pursuant to this provision."
+],
+"b22b4d9afae8": [
+"Prohibition of import and sale",
+"The Norwegian Radiation and Nuclear Safety Authority may refuse the import or sale of any product or substance and any goods that may entail a risk to health or the environment because of radiation, provided that this does not conflict with international agreements to which Norway has acceded."
+],
+"bda6c9e998a7": [
+"Coercive fine",
+"The supervisory authority may impose a coercive fine on an enterprise in the form of a single fine or a continuous daily fine, if it exceeds a time limit for complying with an order. The coercive fine shall be set either at the same time as the order or in connection with the setting of a new time limit for compliance.\nThe Ministry may issue supplementary regulations on the imposition and calculation of coercive fines."
+],
+"3e5d06ca13f5": [
+"Appeal",
+"The Ministry is the appeals body for individual decisions made by the Norwegian Radiation and Nuclear Safety Authority pursuant to this Act. The county governor is the appeals body for individual decisions made by the municipality pursuant to this Act."
+],
+"a4448079a7fb": [
+"Penalties",
+"Any person who intentionally or negligently contravenes provisions or orders given in or pursuant to this Act shall be punished by fines or imprisonment for up to 3 months.\nIf the contravention has entailed or could have entailed serious danger to health or the environment, imprisonment for up to 2 years may be applied."
+],
+"641573fae40f": [
+"Administrative fine",
+"The Norwegian Radiation and Nuclear Safety Authority may impose an administrative fine on any person who intentionally or negligently contravenes the provisions of §§ 5, 6, 7 to 9, 12 to 15, and 18 to 20. The same applies to contravention of regulations issued under this Act when it is laid down in regulations that the contravention may entail such a sanction. An administrative fine may also be imposed for breach of conditions laid down in decisions made under §§ 6 and 18 to 20.\nThe Ministry may issue regulations on which considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed.\nThe Ministry lays down by regulations provisions on the determination and payment of the administrative fine, including on interest and an additional charge if the administrative fine is not paid when due.\nThe right of the Norwegian Radiation and Nuclear Safety Authority to impose an administrative fine becomes time-barred after 2 years. The time limit is calculated from the time the contravention took place. The time limit is interrupted by the supervisory authority giving advance notice of or making a decision on an administrative fine. The Ministry may issue further provisions on limitation by regulations, including departing from the provisions on the limitation period and interruption of the time limit for particular types of contraventions."
+],
+"015ca290ce50": [
+"Commencement, etc.",
+"This Act enters into force from the time the King decides.\nFrom the same time, the Act of 18 June 1938 no. 1 on the use of X-rays and radium, etc. is repealed.\nRegulations and other provisions and decisions issued under the Act of 18 June 1938 no. 1 on the use of X-rays and radium, etc. also apply after this Act has entered into force, in so far as they do not conflict with provisions given in or pursuant to this Act."
+]
+}
+}

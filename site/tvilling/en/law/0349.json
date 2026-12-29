@@ -1,0 +1,147 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"055c55966bc0": [
+"",
+"Issue of electricity certificates"
+],
+"d0808dfb56b0": [
+"",
+"The electricity certificate register and trading in electricity certificates"
+],
+"57885085da3e": [
+"",
+"Electricity certificate obligation"
+],
+"b63e69537459": [
+"Purpose",
+"The purpose of the Act is to contribute to increased production of electrical energy from renewable energy sources."
+],
+"888ad35d95af": [
+"Territorial scope of the Act",
+"The Act applies in Norwegian territory.\nThe King may decide that the Act shall apply in whole or in part on the continental shelf or in areas of jurisdiction established pursuant to the Act of 17 December 1976 no. 91 on the Economic Zone of Norway.\nThe King may issue regulations on the application of the Act to Svalbard and Jan Mayen, and may lay down special rules having regard to local conditions."
+],
+"0879be511b1e": [
+"Definitions",
+"In this Act, the following terms mean:\na. electricity certificate: a certificate issued by the state confirming that one megawatt-hour of renewable electrical energy has been produced in accordance with this Act\nb. certificate-entitled party: the holder of a production installation who has a right to electricity certificates if the conditions in chapter 2 are met\nc. electricity certificate obligation: an obligation to hold, as at 1 April each year, a certain number of electricity certificates for cancellation in accordance with this Act\nd. production installation: a facility for the production of electrical energy\ne. registrar: the entity designated under § 11 as responsible for issuing electricity certificates, and for developing and operating an electronic register of electricity certificates"
+],
+"82040fec4de7": [
+"Period of operation of the electricity certificates",
+"Electricity certificates may be issued for production that takes place up to and including 31 December 2035. The last cancellation of electricity certificates takes place on 1 April 2036."
+],
+"af77163cc593": [
+"Foreign electricity certificates",
+"The Ministry may in regulations lay down further rules on the use of foreign electricity certificates to fulfil an electricity certificate obligation and the detailed conditions for this."
+],
+"9c39ad656cd4": [
+"Right to electricity certificates",
+"The holder of a production installation is entitled to electricity certificates if the production installation:\na. produces electrical energy based on renewable energy sources under § 7,\nb. is approved under § 8 and\nc. meets the requirements for metering and reporting under § 9."
+],
+"02188356ffa8": [
+"Production from renewable energy sources",
+"Electricity certificates are issued for the production of electrical energy based on renewable energy sources, including:\na. hydropower\nb. wind power\nc. solar energy\nd. ocean energy\ne. geothermal energy\nf. bioenergy\nThe Ministry may in regulations lay down further rules on what are regarded as renewable energy sources."
+],
+"33e1b20a96b3": [
+"Approval of production installations",
+"The Ministry shall, on written application from the holder, approve production installations that qualify for a right to electricity certificates. The production installation must:\na. have had its start of construction after 7 September 2009,\nb. be a hydropower plant that had its start of construction after 1 January 2004, or\nc. permanently increase its energy production, with start of construction after 7 September 2009.\nProduction installations as mentioned in the first paragraph letter c shall be approved in respect of the increase in production resulting from an investment.\nThe Ministry may in regulations lay down further rules on the approval of production installations, including on the application deadline, start of construction, installations that are substantially renewed or are subject to significant changes in framework conditions, and on the calculation and documentation of increased production.\nProduction installations put into operation after 31 December 2021 do not qualify for a right to electricity certificates. Production installations that have received state investment support and that have had their start of construction after 7 September 2009 shall only be approved if the investment support received is repaid by 30 April 2012. The Ministry may in regulations lay down further rules on repayment, including on interest.\nThe certificate-entitled party has a duty to notify the Ministry of any change in the production installation that may be of significance for the approval of the installation immediately after this becomes known, including of the time of the change.\nThe King may lay down provisions to implement obligations with another state on precluding the right to electricity certificates if public support is given in connection with the production of electrical energy in approved production installations."
+],
+"152fd18a53b6": [
+"Metering and reporting",
+"Electricity certificates are issued for electrical energy that has been metered and reported to the registrar, based on a system for metering production and verifying the metering results. Documentation of this must be available when an application is made under § 8.\nIf only parts of the production in an installation qualify for a right to electricity certificates, the Ministry may order the holder to calculate and report such production separately to the registrar.\nThe Ministry may in regulations lay down further rules on the metering and reporting of production of electrical energy."
+],
+"f1d7db98829b": [
+"Issue of electricity certificates",
+"The registrar shall issue one electricity certificate to the certificate-entitled party for each megawatt-hour of electrical energy from production installations approved under § 8. Each electricity certificate shall have an identification number and date of issue.\nAn electricity certificate is issued by the registrar registering the electricity certificate in the account of the certificate-entitled party. Registration shall take place without undue delay after the registrar has received a report on the production that gives entitlement to electricity certificates.\nFor each approved production installation, electricity certificates may be issued for a total period of 15 years from the first allocation. For production installations covered by § 8 first paragraph letter c, the issue period is calculated from the time of the first allocation after the increased production came into operation. For production installations that are covered by § 8 first paragraph and that were put into operation before the commencement of the Act, the period of operation up to the commencement of the Act shall be deducted from the total issue period.\nIf a certificate-entitled party is prevented from receiving electricity certificates owing to an interruption of operations or events connected with the transmission or distribution of electrical energy, the Ministry may on application extend the period of 15 years by a time corresponding to that during which the certificate-entitled party has not received electricity certificates. Electricity certificates may not be issued for production that takes place after 31 December 2035.\nA certificate-entitled party who believes that an incorrect number of electricity certificates has been issued to it may require the Ministry to make a decision on how many electricity certificates the certificate-entitled party is entitled to.\nCertificate-entitled parties have a duty to keep documentation of the issue of electricity certificates for 10 years after the end of the calendar year in which the electricity certificates are issued.\nThe Ministry may in regulations lay down further rules on the issue of electricity certificates."
+],
+"19c196cc9d01": [
+"Electricity certificate register",
+"The registrar shall establish an electricity certificate register that contains, among other things, information on the issue, holding, transfer, trading price and cancellation of electricity certificates.\nThe registrar shall open electricity certificate accounts for parties subject to an electricity certificate obligation and certificate-entitled parties, or others, on written application. Parties subject to an electricity certificate obligation shall have an electricity certificate account.\nThe registrar is responsible for the operation of the electricity certificate register and for the registration and cancellation of electricity certificates. The Ministry shall have direct access to the electricity certificate register.\nThe Ministry designates the registrar and may in regulations or by individual decision lay down conditions for the electricity certificate register, including on the duty to open electricity certificate accounts, the keeping of the electricity certificate register, criteria for when a right shall be regarded as registered, reporting to the electricity certificate register and publication of information registered in the electricity certificate register."
+],
+"ea6baab0702d": [
+"Trading and registration of electricity certificates",
+"Electricity certificates may be traded to anyone who has opened an electricity certificate account under § 11. All trading in electricity certificates and the trading price shall be registered in the electricity certificate register.\nThe seller is responsible for ensuring that sales of electricity certificates are registered in the buyer's electricity certificate account and for giving information on the trading price to the registrar.\nOn written application from the buyer, the registrar may make a provisional registration of the purchase if the purchase has been shown to be probable. The registrar shall immediately notify the seller of the provisional registration. The seller shall be given a time limit of two weeks to comment.\nIf the seller does not dispute the provisional registration to the registrar within two weeks, the purchase shall be registered as final in the buyer's account. If the seller disputes the provisional registration to the registrar within two weeks, the provisional registration is maintained until the question has been decided with final and binding effect or the seller and buyer jointly notify the registrar to change the provisional registration. Electricity certificates with provisional registration may not be sold, charged or otherwise transferred.\nThe registrar makes registrations or provisional registrations of charges in the same way as for sales. The registrar makes registrations of bankruptcies and attachments upon written notification.\nThe registrar may correct obvious errors in information in the electricity certificate register. Immediately after a correction has been made, the registrar shall send notification to account holders and other holders of rights who are affected by the correction."
+],
+"9038ee529546": [
+"Charging of electricity certificates",
+"Electricity certificates may be charged. A charge on electricity certificates obtains legal protection against third parties on registration in the electricity certificate register. The charge covers the electricity certificates that are stated to be charged in the chargor's electricity certificate account.\nWhen electricity certificates are charged, the parties shall send notification of the charge to the registrar. For the deletion of a charge, the chargee must give consent. The provisions on registration, provisional registration and correction of errors in § 12 apply correspondingly.\nAn attachment charge on electricity certificates registered in the electricity certificate register obtains legal protection against third parties on registration in the electricity certificate register.\nA registered charge on electricity certificates is a basis for enforcement by enforced satisfaction under the Enforcement Act chapter 10.\nThe Ministry may in regulations lay down further rules on charges on electricity certificates."
+],
+"95f188773304": [
+"Legal effect of registration in the electricity certificate register",
+"A registered right takes priority over a right that is not registered or that is registered at a later time.\nNotwithstanding the first paragraph, an older right takes priority over a newer right if:\na. the newer right is based on agreement and the acquirer of the newer right knew or ought to have known of the older right at the time of registration, or\nb. the newer right was acquired by inheritance.\nWhen a right acquired by agreement has been registered, it may not be asserted against the buyer that the seller's right was not in accordance with the contents of the electricity certificate register. This does not apply if the buyer was or ought to have been aware of the seller's lack of right when the purchase was registered, or in the event of conflicts between competing rights as mentioned in the first and second paragraphs."
+],
+"dc922530581e": [
+"Price information",
+"The registrar shall on a continuous basis publish information on transfers of electricity certificates, including on the time of the transfer, the number of electricity certificates transferred and the amount of the consideration.\nThe seller and buyer shall on request provide contract documentation to the registrar or the Ministry.\nThe Ministry may in regulations lay down further rules on the collection and publication of price information."
+],
+"8f353add825b": [
+"Who has an electricity certificate obligation",
+"The following are subject to an electricity certificate obligation:\na. anyone who supplies electrical energy to end users,\nb. anyone who consumes electrical energy that is self-produced, and\nc. anyone who purchases electrical energy for their own consumption on the Nordic power exchange or through a bilateral agreement.\nIn cases where the buyer is subject to an electricity certificate obligation under letter c, the seller is not subject to an electricity certificate obligation."
+],
+"b56164ae00c7": [
+"Annual electricity certificate quotas",
+"The annual electricity certificate quota for the party subject to an electricity certificate obligation is a ratio laid down by the Ministry in regulations in the following manner:\na. Electricity certificate quotas are set for each year up to 2035 based on estimates of the calculation-relevant quantity of electrical energy.\nb. The electricity certificate quotas are set with a view to the cancellation of electricity certificates issued to approved installations put into operation from and including 1 January 2012 corresponding to 13.2 TWh in 2020, and corresponding to 198 TWh in total for the period from and including 1 January 2012 up to and including 31 December 2035.\nc. The electricity certificate quotas are set with a view to the cancellation of a number of electricity certificates corresponding to the total quantity of electricity certificates issued to approved installations put into operation before 1 January 2012."
+],
+"edb643a8463e": [
+"Adjusted electricity certificate quotas",
+"The Ministry shall at least every other year issue regulations on adjusted electricity certificate quotas under § 17 if this is necessary as a result of new knowledge about\na. production from installations put into operation before 1 January 2012, or\nb. the calculation-relevant quantity of electrical energy.\nAdjustments resulting from new knowledge about the years before the commencement of adjusted electricity certificate quotas shall be incorporated in the quotas for the next year or the next two years. Adjustments may nevertheless be distributed over up to four years if an adjustment over one or two years would be disproportionately large. Adjustments under the first and second sentences shall be distributed evenly over the years in question, unless an exception should be made for special reasons.\nRegulations on adjustments under this section must be adopted by the end of the year before the adjusted electricity certificate quotas are given effect for the extent of the electricity certificate obligation."
+],
+"9a55cfa0ad0d": [
+"Extent of the electricity certificate obligation",
+"The extent of the electricity certificate obligation corresponds to the calculation-relevant quantity of electrical energy of the party subject to the obligation in the individual year, multiplied by the electricity certificate quota (the ratio) set for the same year. The extent of the electricity certificate obligation shall be rounded to the nearest megawatt-hour, but so that it covers at least one electricity certificate.\nSupplies as mentioned in the Storting's decision on tax on electrical power § 1 as it reads for the 2011 budget period are regarded as calculation-relevant quantity under the first paragraph. The King lays down in regulations further rules providing that power consumption in power-intensive industrial activity, where applicable above a specified level of consumption, shall on application not be regarded as calculation-relevant.\nPurchases of electrical energy to cover grid losses are not calculation-relevant.\nThe grid companies have a duty on request to give the Ministry and the party subject to the electricity certificate obligation information on the calculation-relevant quantity of electrical energy supplied over the grid companies' grids.\nThe party subject to the electricity certificate obligation may not charge end users for costs connected with electricity certificates for consumption that is not calculation-relevant."
+],
+"addbf750f98b": [
+"Registration of an electricity certificate obligation",
+"A party that has an electricity certificate obligation under §§ 16 and 18 shall send notification to the Ministry no later than two weeks after the electricity certificate obligation arose. The Ministry may, after prior notice, register operators that have not reported themselves as subject to an electricity certificate obligation.\nOn application, the Ministry may make a decision for operators subject to an electricity certificate obligation under § 16 that determines whether electrical energy is regarded as calculation-relevant under § 18."
+],
+"a38aa4f1d146": [
+"Fulfilment of the electricity certificate obligation",
+"The party subject to the electricity certificate obligation shall by 1 March each year report to the registrar all electrical energy included in the calculation of the electricity certificate obligation under § 18, and how many electricity certificates shall be cancelled. The registrar reports the information onwards to the Ministry.\nThe electricity certificate obligation is fulfilled by the registrar cancelling, as at 1 April each year, the number of electricity certificates that the party subject to the electricity certificate obligation has stated. Electricity certificates that are charged, are subject to attachment or are provisionally registered may not be cancelled.\nThe party subject to the electricity certificate obligation shall keep documentation of the determination of the electricity certificate obligation for 10 years after the end of the calendar year to which the electricity certificate obligation applies."
+],
+"df140c9c6ae1": [
+"Charge for failure to cancel electricity certificates",
+"If a sufficient number of electricity certificates is not cancelled under § 20 for the party subject to the electricity certificate obligation, the Ministry imposes a charge for each electricity certificate that is lacking to fulfil the electricity certificate obligation. The charge falls due for payment three weeks after the decision on the charge has been sent. On a charge that has not been settled by the due date, interest shall be paid at the rate of interest in force at any time laid down in regulations issued pursuant to the Late Payment Interest Act § 3 first paragraph first sentence, calculated from the due date until the charge is paid.\nA final decision imposing a charge is a basis for enforcement by execution lien. The Ministry lays down in regulations further rules on how the charge for failure to fulfil the electricity certificate obligation shall be calculated, imposed and collected."
+],
+"7d7467f2b345": [
+"Information to end users",
+"The party subject to the electricity certificate obligation shall give end users itemised information on the costs resulting from the electricity certificate obligation, and general information on the electricity certificate obligation, including on the electricity certificate quota for the individual year."
+],
+"f4b7da81629e": [
+"Control",
+"The Ministry monitors compliance with provisions laid down in or pursuant to the Act.\nThe Ministry may issue the orders that are necessary to ensure compliance with provisions laid down in or pursuant to the Act.\nAnyone who has rights and duties under this Act has a duty, irrespective of provisions on the duty of confidentiality, to give the Ministry the information that is necessary for the exercise of authority under this Act and to safeguard Norway's international obligations. The Ministry may, notwithstanding a statutory duty of confidentiality, also give other Norwegian authorities information for the exercise of authority in relation to activities covered by the Act. In order to fulfil Norway's treaty obligations towards another state, the Ministry may, notwithstanding a statutory duty of confidentiality, give authorities in other states that are party to the EEA Agreement information that is necessary to promote the enforcement of Norwegian regulation, or that of the state concerned, of the electricity certificate market. The Ministry may in regulations lay down further rules on the duty to provide information, the duty of confidentiality and on the disclosure of information.\nThe Ministry has a right of access to production installations, premises, areas belonging to such a production installation and the registrar's premises to the extent that this is necessary to exercise supervision under this Act."
+],
+"aee0e3b631e7": [
+"Withdrawal of approval",
+"If approval as a certificate-entitled party under § 8 has been given on the basis of incorrect or misleading information of significance for the decision, it may be withdrawn. The approval may also be withdrawn if the holder is no longer regarded as fit to carry on the activity following gross or repeated breaches of the Act."
+],
+"2c7473068882": [
+"Coercive fine",
+"The Ministry may make a decision on a coercive fine under the rules in the Public Administration Act § 51 to ensure that a duty that follows from or pursuant to this Act is fulfilled."
+],
+"1f02ad14df80": [
+"Administrative fine",
+"The Ministry may impose an administrative fine under the rules in the Public Administration Act § 44 on anyone who intentionally or negligently\na. gives incorrect or misleading information in an application for approval of a production installation or fails to give information under § 8,\nb. gives incorrect or misleading information on matters that form the basis for the issue of electricity certificates under §§ 9 and 10,\nc. gives incorrect or misleading information under §§ 12 or 15 on the sale of electricity certificates,\nd. contravenes provisions on the keeping of documentation under § 10 sixth paragraph or § 20 third paragraph,\ne. contravenes the provisions on the electricity certificate obligation in §§ 19, 20 or 22, or\nf. contravenes decisions made under § 18 or § 23.\nIn deciding whether an administrative fine shall be imposed and in the individual assessment of the amount of the fine, particular weight shall be given to the factors in the Public Administration Act § 44 third paragraph and to whether there is repetition.\nIf provisions or decisions as mentioned in the first paragraph have been contravened by someone who has acted on behalf of an undertaking, an administrative fine may be imposed on the undertaking under the rules in the Public Administration Act § 44, cf. § 46.\nThe Ministry may issue regulations on the assessment of administrative fines."
+],
+"ae3619085837": [
+"Limitation",
+"The power to impose an administrative fine becomes time-barred five years after the contravention ceased. The time limit is interrupted by the Ministry giving written advance notice of a decision on an administrative fine or in another manner giving written notice that the Ministry takes as its basis that it is probable that the person concerned has breached the rules."
+],
+"8c66bccb7e23": [
+"Penalties",
+"Anyone who intentionally or negligently contravenes provisions or individual decisions mentioned in § 26 first paragraph, or regulations when this is specifically provided in the regulations, shall be punished by fines or imprisonment for up to 1 year."
+],
+"2d4a65b62e8d": [
+"Fees",
+"The Ministry may in regulations lay down further rules on fees for case processing under the Act, including registration and account-keeping in the electricity certificate register, processing of applications for approval of installations, and supervision.\nThe fees are a basis for enforcement by execution lien."
+],
+"44df84e47ff4": [
+"Compensation",
+"The registrar is liable for financial loss that anyone suffers as a result of errors that have arisen in connection with the registration activity. This does not apply if the registrar proves that the error is due to circumstances beyond the registrar's control which the registrar could not reasonably have been expected to avoid or to overcome the consequences of.\nThe liability for compensation under the first paragraph covers only direct loss.\nFor other financial loss, the registrar is liable if the loss is due to negligence on the part of the registrar or of anyone for whom the registrar is responsible.\nIn the event of contributory conduct by the injured party, the liability for compensation may be reduced or lapse entirely."
+],
+"6012c3fd35f4": [
+"Regulations",
+"The Ministry may lay down regulations to implement and supplement the Act and the regulations that are necessary to safeguard Norway's obligations under the EEA Agreement."
+]
+}
+}

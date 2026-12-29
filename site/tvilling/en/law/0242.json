@@ -1,0 +1,307 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"e94af809d650": [
+"",
+"Introduction."
+],
+"d7bdb45ee334": [
+"",
+"Part One. The object of the creditors' right of seizure."
+],
+"854e2ae3074c": [
+"",
+"General rules."
+],
+"d8c54732e351": [
+"",
+"Private prohibitions on seizure."
+],
+"ef650043219a": [
+"",
+"The right of seizure in relation to partnerships."
+],
+"4b3ff104c535": [
+"",
+"Avoidance."
+],
+"01d5e1151eff": [
+"",
+"Part Two. The body of creditors in insolvency proceedings concerning estates."
+],
+"5b721618b434": [
+"",
+"The creditors' right to dividend."
+],
+"d7906b1de0f6": [
+"",
+"The debtor's contractual obligations"
+],
+"0f76bf750db8": [
+"",
+"Creditors with a separate right to satisfaction."
+],
+"7588e176e763": [
+"",
+"The order in which claims are satisfied. (The rules on priority)."
+],
+"cfd24ac09981": [
+"The reference date in debt negotiation proceedings.",
+"The reference date in debt negotiation proceedings is the day on which the petition for the opening of debt negotiation proceedings was received by the district court.\nIf the hearing of a bankruptcy petition is postponed pursuant to the Act on debt negotiation proceedings and bankruptcy § 16 first paragraph, the reference date is nevertheless the day on which the bankruptcy petition was received by the court. The same applies where a petition for the opening of debt negotiation proceedings was submitted no later than three weeks after a petition for the opening of bankruptcy proceedings was withdrawn or was dismissed or rejected by a final and enforceable ruling."
+],
+"3bb3e897fb79": [
+"The reference date in bankruptcy.",
+"The reference date in bankruptcy is the day on which the petition for the opening of bankruptcy proceedings that was granted was received by the district court.\nThe reference date is nevertheless the day on which a petition for the opening of debt negotiation proceedings was received by the court, provided that\n1. bankruptcy proceedings have been opened on the basis of a petition received by the court no later than three weeks after an earlier petition for debt negotiation proceedings was withdrawn or was dismissed or rejected by a final and enforceable ruling,\n2. the debt negotiation proceedings have been converted into bankruptcy proceedings in accordance with the Act on debt negotiation proceedings and bankruptcy § 57,\n3. bankruptcy proceedings have been opened on the basis of a petition received by the court no later than three weeks after the debt negotiation proceedings were discontinued or concluded by a final and enforceable ruling,\n4. the debtor dies during the debt negotiation proceedings.\nThe day of the debtor's death is the reference date when bankruptcy proceedings have been opened in respect of the debtor's estate on death and it is not established that the debtor was solvent at the time of death, unless the rules in the second or fourth paragraph lead to an earlier reference date.\nThe day on which an earlier petition for the opening of bankruptcy proceedings was received by the court is the reference date when bankruptcy proceedings have been opened on the basis of a petition received by the court no later than three weeks after the earlier petition was withdrawn or was dismissed or rejected by a final and enforceable ruling, unless the rules in the second paragraph lead to an earlier reference date; these rules apply correspondingly where bankruptcy proceedings have been opened in accordance with the Act on debt negotiation proceedings and bankruptcy § 57."
+],
+"cdc79f16139f": [
+"The reference date in other cases.",
+"The reference date in the public administration of an insolvent estate of a deceased person is the day of the debtor's death. If debt negotiation proceedings had been opened and the debtor died before the debt negotiation proceedings were discontinued or concluded, the rules in § 1-1 nevertheless apply.\nThe reference date in the compulsory dissolution under the rules of the Bankruptcy Act of limited liability companies pursuant to the Limited Liability Companies Act § 16-15, cf. § 16-18, and of public limited liability companies pursuant to the Public Limited Liability Companies Act § 16-15, cf. § 16-18, is the day on which a notice as mentioned in the Limited Liability Companies Act § 16-16 second paragraph or the Public Limited Liability Companies Act § 16-16 second paragraph for the company concerned was published in the electronic notices publication of the Brønnøysund Register Centre. The same applies in the compulsory dissolution of cooperative societies pursuant to the Cooperative Societies Act § 141, cf. § 144.\nThe reference date in the winding-up under the rules of the Bankruptcy Act and the Creditors' Recovery Act of limited liability companies pursuant to the Limited Liability Companies Act § 16-14, cf. § 16-18, and of public limited liability companies under the Public Limited Liability Companies Act § 16-14, cf. § 16-18, is the day on which the district court made an order to assume responsibility for the winding-up. The same applies in the winding-up of cooperative societies pursuant to the Cooperative Societies Act § 140, cf. § 144."
+],
+"28887f8c55c5": [
+"The time of opening of the administration of the estate, etc.",
+"The time of opening of debt negotiation proceedings means the time when a petition for the opening of debt negotiation proceedings was received by the district court.\nThe time of opening of negotiations for a compulsory composition means the time when a petition for the opening of negotiations for a compulsory composition was received by the district court.\nThe time of opening of bankruptcy proceedings means the time when the order opening bankruptcy proceedings was made.\nThe time of opening of the public administration of an insolvent estate of a deceased person means the time of the debtor's death.\nThe time of opening of the administration of the estate means, for debt negotiation proceedings, the time mentioned in the first paragraph, for negotiations for a compulsory composition, the time mentioned in the second paragraph, for bankruptcy, the time mentioned in the third paragraph, and for the public administration of an insolvent estate of a deceased person, the time mentioned in the fourth paragraph.\nImmediately preceding debt negotiation proceedings means debt negotiation proceedings where the reference date in a subsequent bankruptcy is determined by the rules in § 1-2 second paragraph."
+],
+"244a037f4bf3": [
+"The debtor's related parties.",
+"In this Act, the following are regarded as mutually related parties:\n1. spouses, unmarried cohabitants, engaged couples, relatives in the ascending and descending line, siblings, the spouses of the said persons, and others who are particularly close to each other personally (personally related parties),\n2. an enterprise and a person, if the person or any of that person's personally related parties, alone or together with other related parties, owns a substantial part of the enterprise or receives a considerable part of its income or, by virtue of a position as manager, has substantial influence over it, and\n3. two enterprises, if one enterprise, alone or together with other related parties, owns a substantial part of the other enterprise or receives a considerable part of its income or, by virtue of its position as manager, has substantial influence over it, or if both are related parties of the same person or enterprise."
+],
+"804a61eb5131": [
+"Scope of the Act.",
+"The rules in chapters 3 and 4 apply to seizure by creditors, both by attachment and in debt negotiation proceedings, bankruptcy and the public administration of an insolvent estate of a deceased person, unless otherwise provided.\nThe rules in chapters 6 to 8 apply during debt negotiation proceedings and bankruptcy and in the public administration of an insolvent estate of a deceased person, unless otherwise provided. The public administration of an insolvent estate of a deceased person follows the rules for bankruptcy proceedings as regards chapter 7, but such that § 7-11 does not apply in the public administration of an insolvent estate of a deceased person.\nThe scope of chapters 2, 5 and 9 is set out in § 2-1, § 5-1 and § 9-1 respectively."
+],
+"ff938d885658": [
+"Scope of the chapter, etc.",
+"The provisions in §§ 2-2, 2-3, 2-4 and 2-9 apply to seizure by creditors, both by attachment and in debt negotiation proceedings, bankruptcy and the public administration of an insolvent estate of a deceased person.\nThe provisions in §§ 2-5 to 2-8 apply to attachment. § 2-5 also applies in bankruptcy and the public administration of an insolvent estate of a deceased person.\n§ 2-10 applies to forced sales, both following seizure by creditors and in the realisation of another security right.\nThe provisions in §§ 2-11 to 2-14 apply in bankruptcy.\nFor a dwelling and ordinary household contents, the right of exemption may also be invoked by the debtor's spouse and by children whom the debtor supports. If the debtor is dead, these persons may also invoke the right of exemption for other assets."
+],
+"83a0f4d9be8e": [
+"Main rule on the right of seizure.",
+"Unless otherwise laid down by statute or other valid provision, the creditors are entitled to satisfaction from any asset that belongs to the debtor at the time of seizure and that can be sold, let or otherwise converted into money."
+],
+"801bc9c9c420": [
+"Exemption from seizure for personal belongings.",
+"The creditors are not entitled to satisfaction from the following belongings:\na. clothes and other things for the personal use of the debtor or the debtor's household, and furniture, equipment and similar movable property that the debtor needs in the home, all in so far as the value of the things is not greater than that it is reasonable in the circumstances to exempt them;\nb. tools, means of transport and similar aids that the debtor or any member of the debtor's household needs for their occupation or for their education, though not beyond a total value corresponding to two thirds of the National Insurance basic amount (rounded to the nearest one hundred kroner). Goods or materials intended for sale or processing are not covered by these rules;\nc. things that have a special personal value for the debtor or any member of the debtor's household, if the value is not greater than that it would be manifestly unreasonable if the things were sold by forced sale.\nIf the debtor or anyone belonging to the debtor's household suffers from illness or is disabled, reasonable account shall be taken of this. In special cases, things mentioned in the first paragraph letter b may then be exempted even if the total value exceeds two thirds of the National Insurance basic amount (rounded to the nearest one hundred kroner).\nNor are the creditors entitled to satisfaction from compensation under property insurance for belongings that are covered by the rules in the first or second paragraph and that are to be replaced.\nWhen the exemption from seizure for a thing depends on what other belongings the debtor has, account shall also be taken of belongings that belong to the debtor's spouse or to children whom the debtor or the spouse supports, if the things can be used by the debtor or the debtor's household.\nIf exemption from seizure cannot be invoked for a thing under the first paragraph letters a and b because of the value of the things, the debtor shall be paid, out of what the thing yields, as much as is found reasonable to enable the debtor to obtain another thing needed for the same purpose. On petition, it may be decided that the debtor, before the thing is removed from the debtor's possession or within a fixed time limit, shall have the use of another thing for the same purpose or receive an advance on an amount as mentioned in the first sentence."
+],
+"5fce7647897d": [
+"Exemption from seizure for scholarships, public grants, etc.",
+"The creditors are not entitled to satisfaction from\na. scholarships or similar grants for the promotion of a cultural, scientific or humanitarian purpose,\nb. grants that a public body or an institution with a purpose of public benefit has given to the debtor for the promotion of a particular purpose.\nThe rules do not apply to grants that have the character of personal pay.\nWhen that for which the grant was given has been carried out, satisfaction may be sought notwithstanding the rules in this section, but such that attachment may not be levied on a claim for a grant that has not been paid, nor in immediate connection with the payment. The first sentence does not prevent attachment from being levied on such a claim when at least one month has passed since it fell due and it has been possible to obtain payment."
+],
+"bf912036fa42": [
+"Exemption from seizure for money, etc.",
+"Seizure may not be made of the debtor's money, bank deposits and other claims or stocks of goods, in so far as they are necessary for the maintenance of the debtor and the household until pay or other income next falls due, though not beyond two months unless special considerations so indicate. Account shall be taken of any maintenance obligation that rests on the debtor.\nIn bankruptcy and the public administration of an insolvent estate of a deceased person, the decision on exemption from seizure is made by the administrator of the estate."
+],
+"32cbf45abdf0": [
+"Extended right to attachment in special cases.",
+"The rules in §§ 2-3 to 2-5 may be departed from to the extent found reasonable, when attachment is sought for:\na. claims for compensation or redress for damage or injury that the debtor has caused intentionally or through gross negligence, or claims for recourse on account of such damage or injury;\nb. claims based on a statutory maintenance obligation;\nc. claims for tax and public duties, and liability for such claims or corresponding deductions.\nFor a claim for the purchase price of a thing, or for a claim secured by a charge on or right of retention in the thing, attachment may be levied on the thing notwithstanding the provisions in § 2-3.\nAttachment of grants as mentioned in § 2-4 may be levied for debt incurred in order to promote the purpose for which the grant was awarded.\nAttachment pursuant to the rules in this section may be levied even if debt negotiation proceedings or bankruptcy proceedings have been opened in respect of the debtor's estate."
+],
+"823d486e5fa8": [
+"Attachment of claims for pay, etc.",
+"Attachment may be levied in the form of attachment of earnings on the debtor's claim for pay, whether or not due, after the deduction of advance tax, to the extent that the pay exceeds what is reasonably needed for the maintenance of the debtor and the debtor's household. The King may by regulations set rates for the calculation of what is reasonably needed for the maintenance of the debtor and the debtor's household. The King may also by regulations specify how attachment of earnings may be determined. Furthermore, the King may by regulations issue rules on the calculation and implementation of attachment of earnings in respect of lots and shares.\nThe first paragraph applies correspondingly to:\na. other remuneration for personal work, including corresponding remuneration for the exploitation of the debtor's intellectual works, inventions, etc.,\nb. a pension or retaining allowance that an employer pays or has secured for its employees or their survivors, with or without deduction from pay,\nc. other pension, benefit, life annuity or farm retirement provision,\nd. maintenance to which the debtor is entitled for himself or herself,\ne. a pension or other benefit under the legislation on public insurance or the like;\nf. compensation or redress for injury to body or health or for loss of a provider,\ng. funds collected publicly for the debtor,\nh. honorary gifts that consist of money.\nIn the case of attachment of earnings in respect of remuneration for work or assignments carried out as part of self-employed business activity, deductions may be made of up to 20 per cent of the gross remuneration. The debtor may consent to a higher deduction percentage.\nExcept in the recovery of claims as mentioned in § 2-8 first paragraph letters a to d, attachment of claims for pay, etc. may not be levied if the debtor does what he or she is able to do to pay his or her creditors and also does not unduly favour any of them."
+],
+"6daee8c9397e": [
+"The priority of claims in attachment of earnings",
+"If several claims against the same debtor are to be satisfied by attachment of earnings, all the claims participate in the same deduction. If the deduction is not sufficient to satisfy all the claims, the claims have priority as follows:\na. claims from the person entitled to maintenance that are based on a statutory maintenance obligation,\nb. claims for compensation or redress for damage or injury caused by a criminal act,\nc. claims for fines,\nd. claims for tax, public duties, the State's claim for recourse under the Compensation for Victims of Violence Act § 11 and the National Insurance scheme's claim for recourse under the Advance Payment of Child Support Act § 10,\ne. other claims.\nThe right of priority under the first paragraph letters a to d applies correspondingly to claims based on liability for such claims and to interest, costs and fees as stated in the deduction decision. If satisfaction by deduction has been decided for a claim based on liability for deductions, the claim has priority according to the nature of the claim that has the best priority in the original deduction, as long as this has not been satisfied.\nIf the claims that cannot be satisfied at the same time have equal priority under the first and second paragraphs, the claims are satisfied proportionately on the basis of the size of the claims. The calculation shall be based on the size of a claim at the time when deduction was decided for the claim, with the addition of interest, fees and costs that had accrued at that time.\nFor claims as mentioned in the first paragraph letters a, c and d and claims as mentioned in the second paragraph that relate to such claims, the King may by regulations lay down a different distribution from that which follows from the third paragraph."
+],
+"eae7e3ae36ad": [
+"Waiver of the exemption from seizure",
+"The rights that §§ 2-3 to 2-7 give the debtor may not be waived by the debtor until the enforcement authority has notified the debtor under the Enforcement Act § 7-6 or the Debt Collection by the State Act § 25, or bankruptcy proceedings are opened. If the debtor gives such a waiver after this time, the enforcement authority or the district court shall ensure that this does not conflict with due consideration for the spouse and children or public interests."
+],
+"56a34c7ec5e8": [
+"Enforced satisfaction that threatens the debtor's right to a dwelling.",
+"If enforced satisfaction by forced sale or forced use of real property, a share in a housing cooperative or a tenancy right in real property (including a share, cooperative share certificate, mortgage deed or other document of title with an associated tenancy right) will cause the debtor to lose the right to a necessary dwelling for himself or herself or his or her family, the district court may on petition decide by order that enforced satisfaction may only be carried out if the debtor or the debtor's family is provided with another dwelling that satisfies reasonable requirements with regard to location, size, price and other circumstances. In bankruptcy, the court may set a time limit for submitting a petition for a replacement dwelling. For enforced satisfaction under the Enforcement Act, the Enforcement Act § 11-7 applies.\nA decision as mentioned in the first paragraph may not be made if the debtor or the debtor's family has failed to do what they are able to do to obtain another dwelling, or if enforced satisfaction has been petitioned for in order to recover rent or other consideration payable for the right to the dwelling.\nNor may a decision as mentioned be made in the case of enforced satisfaction petitioned for in order to recover interest or instalments ordinarily due on loans secured by a mortgage on the real property, the share in the housing cooperative, the tenancy right or the document of title. If recovery is sought of more than amounts ordinarily due, the same applies if the extraordinary falling due is because terms of the mortgage loan have been breached by substantial neglect of the maintenance of the property or of the duty to keep it sufficiently insured against fire.\nThe right to invoke the provisions in this section may not be waived in advance."
+],
+"d889e39f936b": [
+"The debtor's earned income, etc. during bankruptcy",
+"Income of the kind mentioned in § 2-7 that accrues to the debtor during the bankruptcy may, after the deduction of advance tax, be brought into the assets of the estate to the extent that it exceeds what is reasonably needed for the maintenance of the debtor and the debtor's household. § 2-7 first paragraph second to fourth sentences apply correspondingly.\nA decision under the first paragraph is made by the court by order. In the decision, the court designates the party obliged to make the deduction. The court notifies the Collection Authority of the decision. It is implemented in the same way as a decision that a claim shall be satisfied by attachment of earnings. The court informs the Collection Authority of changes to the decision and of when the deduction shall end.\nWhen the court has made a decision under the first paragraph, dividend claims for which satisfaction by attachment of earnings has previously been decided shall not receive satisfaction from the deduction for as long as the bankruptcy lasts. Claims as mentioned in § 2-8 first paragraph letter a that are to be satisfied by attachment of earnings nevertheless have priority over the estate.\nIf the debtor's income leaves room for it, an enforcement authority may, in a case concerning attachment for claims other than dividend claims, determine that the deduction shall be higher than the court has set it. The increase accrues to the new claims with priority among themselves as laid down in § 2-8. What applies to claims other than dividend claims also applies to claims as mentioned in the Creditors' Recovery Act § 2-8 first paragraph letter a."
+],
+"46bf0cb42102": [
+"Inheritance and gifts that accrue to the debtor during bankruptcy, etc.",
+"Inheritance and gifts that accrue to the debtor while the bankruptcy proceedings are in progress become part of the assets of the estate unless otherwise decided by the court or following from another valid provision.\nThe debtor may decline to receive gifts, renounce an inheritance that has fallen to him or her and renounce a share in the part of the marital community property that is at the other spouse's disposal, also while the bankruptcy proceedings are in progress."
+],
+"77a148e63e27": [
+"The debtor's other acquisitions during bankruptcy.",
+"Whatever else the debtor acquires while the bankruptcy proceedings are in progress becomes part of the assets of the estate unless the court decides otherwise."
+],
+"399c45645215": [
+"Decision to waive the estate's right under §§ 2-11 to 2-13.",
+"When a satisfactory overview of the position of the estate has been obtained during the administration of the estate, and the creditors have had the opportunity to comment, the court may decide by order that the debtor's acquisitions for the remaining part of the administration of the estate shall not become part of the estate. The decision may be limited to apply only to certain specified acquisitions."
+],
+"364f65d8bd3d": [
+"Private prohibitions on seizure – earlier debt.",
+"A person who by will or in another way makes a disposition for the transfer of an asset without consideration may, no later than at the transfer, make a reservation that it shall not be possible, by attachment or bankruptcy, to seek satisfaction from the asset for debt that the acquirer has incurred before the transfer is carried out.\nIf the acquirer is to provide partial consideration by taking over mortgage debt or in another way, but such that the consideration does not amount to more than one half of the value of the asset at the time of transfer, a reservation as mentioned in the first paragraph may be made for the proportionate share of the asset for which no consideration is to be provided. In the event of action by creditors, the whole asset may be sold, but the creditors may not claim satisfaction from the part of the proceeds that corresponds to the part exempt from seizure.\nThe transferor may decide that the return on the asset shall be exempt from seizure to the same extent as the asset itself. Exemption from seizure may nevertheless not be stipulated for a return that is wholly or partly due to the acquirer's personal work."
+],
+"d72d0f2c1e9d": [
+"Private prohibition on seizure – future debt.",
+"A reservation as mentioned in § 3-1 may also be made with regard to debt that the acquirer incurs after the transfer has been carried out, provided that it is laid down in connection with the reservation that the acquirer shall not be entitled to make use of the asset by sale or mortgaging or in a similar way.\nEven if a reservation as mentioned in the first paragraph has been made, satisfaction may be sought from the asset for debt that is directly connected with the operation, maintenance or improvement of the asset, and for taxes and duties relating to it. The same applies to a claim for compensation or redress for damage or injury that the acquirer has caused intentionally or through gross negligence, or a claim for recourse on account of such damage or injury, when the claim arose after the transfer was carried out."
+],
+"db84c62ba449": [
+"Legal protection.",
+"In the case of a prohibition on seizure of real property or other registrable assets, the prohibition on seizure and, in cases as mentioned in § 3-2, also the restriction on the right of disposal must be registered in the land register or registered in a corresponding register.\nIn the case of a prohibition on seizure of other assets, an itemised list of these must be registered in the register of movable property. The right of disposal over money, securities and simple claims that are subject to a prohibition on seizure must in addition be transferred to a trustee, cf. § 3-4. Money and securities must be handed over to the trustee; as regards simple claims, the debtor under them must be notified that the right of disposal over the claims has passed to the trustee. A prohibition on seizure laid down by will has legal protection until the estate has been taken over for private administration and during public administration, even if the rules in the first and second paragraphs have not been followed.\nOtherwise, the general rules on legal protection for the transfer of the asset concerned apply correspondingly."
+],
+"b363c9e8adc0": [
+"Trustee in the case of a prohibition on seizure.",
+"When a transferor makes a reservation as mentioned in § 3-1 or § 3-2, the transferor shall appoint a bank, a lawyer or, under further rules, the county governor as trustee. If the transferor has not appointed a trustee, the Foundation Authority shall make the appointment at the request of the acquirer. The same applies where the appointed trustee has been prevented from performing the office or wishes to be released from it, or does not perform it in a proper manner; in that case the trustee may also ask the Foundation Authority to appoint a new trustee, unless the transferor decides otherwise.\nThe trustee shall manage the money and securities exempt from seizure that have been handed over to the trustee, and supervise the belongings exempt from seizure in the acquirer's possession. In doing so, the trustee shall safeguard the interests of the acquirer, but at the same time ensure that the acquirer does not, by means of the prohibition on seizure, seek to withhold other funds from his or her creditors.\nThe King may issue further rules on the county governor's right and duty to be trustee and on the trustee's management of funds exempt from seizure, including on the remuneration to which the trustee is entitled."
+],
+"6a2f54426abe": [
+"Alteration.",
+"A provision that the transferor has made for the disposal of the belongings exempt from seizure may, on application from the transferor, the acquirer or the trustee, be altered or revoked under the rules in the Act on foundations."
+],
+"004eeb0f8c50": [
+"Exchange of belongings exempt from seizure.",
+"Unless otherwise follows from the transferor's provisions, the trustee may consent to belongings exempt from seizure being disposed of, and to new belongings being purchased with funds exempt from seizure. The exemption from seizure passes to the consideration or the new belongings on condition that the rules in § 3-3 are followed. New registration in the register of movable property is nevertheless not necessary, but the trustee shall keep an accurate list of the belongings covered by the prohibition at any given time."
+],
+"57a54d3babe7": [
+"Payments to the acquirer.",
+"Unless otherwise follows from the transferor's provision, the return exempt from seizure on belongings managed by the trustee is paid to the acquirer in the manner and at the time that the trustee finds appropriate.\nWhen the return is not sufficient to cover the acquirer's necessary expenses, consent may be given to payment of the other funds exempt from seizure, unless otherwise follows from the transferor's provision. Such consent is given by the county governor if the county governor is the trustee, and otherwise by the Foundation Authority.\nAmounts paid to the acquirer are only exempt from seizure under the rules in §§ 2-5 and 2-11."
+],
+"927625ce6cab": [
+"Relationship to the Public Administration Act. Reversal.",
+"The Public Administration Act does not apply to the trustee. The trustee's decisions may be reversed by the Foundation Authority when special reasons so indicate. A decision may not be reversed in so far as it has established a right for a third party. The decisions of the Foundation Authority may not be appealed.\nThe Public Administration Act nevertheless applies to the county governor as trustee. For decisions made by the county governor, the Foundation Authority is the appeals body."
+],
+"3636f092b143": [
+"Blocking of compensation amounts, etc.",
+"At the request of the debtor, the Foundation Authority may decide that amounts as mentioned in § 2-7 second paragraph letters d to h shall be exempt from seizure also after they have been paid to the debtor. Such a request may also be submitted after payment has taken place.\nAfter the request has been submitted and until it has been decided, a seizure made of the amount may not be enforced. A seizure made of the amount loses its effect in so far as a decision on exemption from seizure is made. The rules in this paragraph nevertheless do not apply to a seizure made earlier than one month before the request for exemption from seizure was submitted.\nIf a decision on exemption from seizure is made, the Foundation Authority may lay down further provisions on the management of the funds. The rules in this chapter apply correspondingly.\nA decision on exemption from seizure and provisions on the management may later be altered at the request of the debtor or on the Foundation Authority's own initiative. If the exemption from seizure is revoked, the release of the money to the debtor may only take place one month after notice of the revocation has been given to those of the debtor's creditors who have notified their claims to the Foundation Authority."
+],
+"86cb6ac5f6ad": [
+"Right of redemption for the benefit of the debtor's related parties.",
+"If an asset, on being disposed of, is made subject to a right of pre-emption, right of repurchase or other right of redemption for the benefit of the acquirer's related parties, and the redemption sum is set at less than three quarters of the market value of the asset at the time of redemption, the rules in this chapter, except § 3-1 second paragraph, apply correspondingly. The person entitled to redemption may nevertheless, notwithstanding the rules in the first sentence, exercise the right of redemption during enforcement against payment of a redemption sum that corresponds to at least three quarters of the market value of the asset at the time of redemption, provided that the general rules on legal protection have been followed."
+],
+"ebc9e88ce99a": [
+"Companies covered by the chapter.",
+"The rules in this chapter apply to general partnerships and limited partnerships under the Partnerships Act and shipping partnerships under the Maritime Code § 101 first paragraph."
+],
+"3372c5c8e2b3": [
+"Priority right to the partnership assets.",
+"The partnership's creditors have a priority right to satisfaction from the partnership assets. Separate debt negotiation proceedings and bankruptcy proceedings may be opened in respect of the partnership's estate."
+],
+"561924a47fef": [
+"The right of separate creditors to satisfaction.",
+"A partner's separate creditors may only claim satisfaction from what the partner is entitled to claim from the partnership as a share of profits and from the share that the partner may claim on dissolution of the partnership or when the partner is bought out by the other partners.\nIf a partner's estate has become subject to insolvency proceedings, the estate may immediately demand that the share be redeemed under the rules in the Partnerships Act. A partner's separate creditors who have an attachment on the partner's share in the partnership have a corresponding right, as far as is needed to satisfy the creditor's claim."
+],
+"1477f41fbad9": [
+"Avoidance.",
+"The rules in chapter 5 apply correspondingly to dispositions between the partnership and its partners."
+],
+"b5fcdef169b1": [
+"Right to dividend in the separate estates of the partners.",
+"In the separate estates of the partners, the partnership's creditors may only claim dividend on their original claims less the dividend that they may claim in the partnership's estate. As between the separate estates of the partners, the rules in §§ 8-7 et seq. apply."
+],
+"26e7d636512c": [
+"The estates in which avoidance may take place.",
+"The rules in this chapter apply in negotiations for a compulsory composition, in bankruptcy and in the public administration of an insolvent estate of a deceased person."
+],
+"740fc5df6836": [
+"Gifts.",
+"A gift that the debtor has completed later than one year before the reference date may be avoided.\nA gift to the debtor's related parties may also be avoided when it was completed earlier, but later than two years before the reference date, unless it is proved that the debtor was still undoubtedly solvent when the gift was completed.\nA gift to the debtor's spouse, unmarried cohabitant or fiancé(e) may be avoided when it was completed later than two years before the reference date. If the value of gifts to a spouse, unmarried cohabitant or fiancé(e) in total exceeds ten times the National Insurance basic amount, the excess part of the value may be avoided in so far as the gifts were completed later than five years before the reference date, unless it is proved that the debtor was still undoubtedly solvent when the gifts were completed.\nAssets that a spouse receives on the division of marital community property are regarded as a gift in so far as he or she has had transferred to him or her assets from the part at the other spouse's disposal to which he or she is not entitled under the Act. The same applies if the spouses have entered into a marriage settlement on the full or partial termination of the community of property, and this has led to a shift of assets from the part at the debtor's disposal to the other spouse's separate property.\nExempt from avoidance under this section are occasional gifts and similar gifts and support that are of a reasonable extent in view of the circumstances when the gift or support was given."
+],
+"1bd4eeb6b5a2": [
+"Decisions of bodies of undertakings on discharge from liability, etc.",
+"Decisions of bodies of undertakings on discharge from liability, or that claims for compensation shall not be brought, do not bind the undertaking's bankruptcy estate if the undertaking must be assumed to have been insolvent when the decision was made or bankruptcy proceedings were opened within one year after the decision. An action for compensation must nevertheless have been brought within one year after the opening of bankruptcy proceedings if such a decision has been made."
+],
+"b4b51f6e408e": [
+"Unreasonable payment of wages, etc. to related parties.",
+"The rules in § 5-2 on avoidance of gifts apply correspondingly to\na. payments to related parties of wages, other remuneration for work or pension, in so far as concerns amounts that manifestly exceed what must be regarded as reasonable having regard to the work performed, the income of the enterprise or the circumstances otherwise;\nb. consideration to related parties for purchase, hire or services, in so far as concerns amounts that manifestly exceed what independent contracting parties would have agreed."
+],
+"aa80e5d5dd86": [
+"Extraordinary payment.",
+"Payment of debt that the debtor has made later than three months before the reference date may be avoided if the payment was made with unusual means of payment, before the normal time of payment or in an amount that has considerably impaired the debtor's ability to pay, provided that the payment did not, in the circumstances, nevertheless appear ordinary.\nIf a payment as mentioned in the first paragraph was made to the debtor's related parties, it may also be avoided when it was made earlier, but later than two years before the reference date, unless it is proved that the debtor was still undoubtedly solvent when the payment was made.\nA payment as mentioned in the first paragraph to the debtor's spouse, unmarried cohabitant or fiancé(e) may be avoided when it was made later than two years before the reference date.\nThe charging and the transfer by way of security of simple claims are also regarded as payment."
+],
+"539cfd976940": [
+"Set-off.",
+"Set-off with a claim against the debtor that has been acquired from a third party by transfer or attachment later than three months before the reference date may be avoided to the extent that the set-off was made against a claim that the debtor had when the other party acquired its claim. The same applies regardless of the time of the acquisition, if the acquirer at that time knew or ought to have known that the debtor was insolvent.\nSet-off with a claim against the debtor may be avoided when it was made later than three months before the reference date, or at a time when the creditor knew or ought to have known that the debtor was insolvent, and set-off during the administration of the estate would have been excluded under § 8-1 second paragraph. The corresponding applies to set-off with a subordinated claim against the debtor if set-off during the administration of the estate would have been excluded under § 8-4."
+],
+"f094a3ee0b93": [
+"Provision of security for earlier debt.",
+"A charge or other security that the debtor has provided later than three months before the reference date may be avoided if:\na. the charge or security was provided for debt that the debtor incurred before the security right was agreed, or\nb. legal protection was not put in order without unnecessary delay after the debt was incurred.\nThe first paragraph applies correspondingly when security to the debtor's related parties was provided earlier, but later than two years before the reference date, unless it is proved that the debtor was still undoubtedly solvent when the security was provided.\nIf a security right as mentioned in the first paragraph has been given for the benefit of the debtor's spouse, unmarried cohabitant or fiancé(e), it may be avoided if legal protection was put in order later than two years before the reference date."
+],
+"23d45dade4e2": [
+"Attachment.",
+"A charge created by attachment against the debtor later than three months before the reference date has no legal effect against the estate.\nAn attachment that the debtor's related parties have obtained earlier, but later than two years before the reference date, has no legal effect against the estate, unless it is proved that the debtor was still undoubtedly solvent when the attachment was granted. This rule nevertheless does not apply to attachment for overdue maintenance to a person who at the time of attachment or later has not belonged to the debtor's household."
+],
+"9a9ff153ce9c": [
+"Avoidance where the other party has not been in good faith.",
+"Dispositions that in an improper manner favour one creditor at the expense of the others, or withhold the debtor's assets from serving to satisfy the creditors, or increase the debtor's debt to their detriment, may be avoided if the debtor's financial position was weak or was seriously weakened by the disposition, and the other party knew or ought to have known of the debtor's difficult financial position and the circumstances that made the disposition improper.\nDispositions that were completed earlier than ten years before the reference date may not be avoided."
+],
+"a20a4934a5c8": [
+"Calculation of the avoidance period in the case of registration, etc.",
+"In the application of the rules in this chapter, a disposition that only obtains ordinary legal protection by registration or another act of perfection is not regarded as having been made before such act of perfection has been carried out. The corresponding applies to the creation of rights by attachment."
+],
+"469d2b196209": [
+"The effect of avoidance under §§ 5-2 to 5-8.",
+"If the conditions for avoidance under §§ 5-2 to 5-8 are met, the estate may demand that the other party surrender the enrichment that the other party has obtained by the voidable disposition. The estate may nevertheless not demand the return of the proceeds that the other party in good faith has gained from the performance received before the claim for avoidance was asserted by legal action. If what was received has been wholly or partly lost, any liability towards the estate may be reduced or, where appropriate, lapse entirely under the rule in § 5-12 second paragraph first sentence.\nWhen one of the parties so demands, the settlement shall be made by each returning what was received, in so far as this is still intact and return can take place without an unreasonable loss of value, the necessary adjustment being made by payment from one of the sides.\nIf the other party has transferred what was received to a third party who knew or ought to have known of the circumstances of the other party's acquisition of the right that could lead to avoidance, the first and second paragraphs apply correspondingly in relation to the third party.\nThe rules in this section do not apply in so far as otherwise follows from the provision on avoidance concerned."
+],
+"70834fb7221f": [
+"The effect of avoidance under § 5-9.",
+"If the conditions for avoidance under § 5-9 are met, the estate may demand that the other party compensate the estate for the loss that it has been caused by the voidable disposition. If the estate so demands, the settlement shall be made by each of the parties returning what was received, in so far as this is still intact and return can take place without an unreasonable loss of value. The estate may then also demand that the other party compensate for further loss that the estate has been caused by the voidable disposition.\nIf the other party has shown only negligence, that party's liability towards the estate may be reduced or, where appropriate, lapse entirely, provided that payment of full compensation would be unreasonably burdensome having regard to the other party's circumstances, or there are otherwise special reasons for it. The other party may nevertheless not be placed in a more favourable position than that party would have been in under § 5-11.\nIf the other party has transferred what was received to a third party who knew or ought to have known of the circumstances of the other party's acquisition of the right that could lead to avoidance, the first and second paragraphs apply correspondingly in relation to the third party."
+],
+"902d2d9ad082": [
+"The effect of avoidance for those jointly liable with the debtor.",
+"When a third party has given a guarantee or provided security for debt that the debtor has paid, the creditor or the estate may demand that the guarantee liability or the security right be restored, if:\na. the debtor's payment is voidable under the preceding rules in this chapter, and\nb. the third party, on learning of the payment, knew or ought to have known that the debtor was insolvent.\nIf the security cannot be provided, the third party shall compensate for the amount that the security must be assumed to have yielded.\nFor payment of a bill of exchange or cheque, the rules in § 5-14 apply."
+],
+"0e21524d379a": [
+"Payment of a bill of exchange or cheque.",
+"If the debtor has paid a bill of exchange or cheque, avoidance may not take place against a person who, by refusing to accept the payment, would lose the right to claim payment of the bill of exchange or cheque from others, unless it is proved that payment could not have been obtained from them. On the other hand, the person who would have borne the final loss if the payment had not been made is obliged to pay compensation on the same conditions as for avoidance if the payment had been made to that person as creditor."
+],
+"e3b2c1444fbd": [
+"Time limit for carrying out avoidance.",
+"The estate's right to demand avoidance becomes time-barred one year from the opening of bankruptcy proceedings or negotiations for a compulsory composition. The time limit is calculated from the opening of the negotiations for a compulsory composition also where the negotiations have been converted into bankruptcy proceedings in accordance with the Bankruptcy Act § 57. The right to avoidance nevertheless becomes time-barred at the earliest six months from the time when the estate or the debt negotiation committee became or ought to have become aware of the circumstances on which the claim for avoidance is based, limited to 10 years from the opening of bankruptcy proceedings or negotiations for a compulsory composition. The right of the other contracting party under § 5-13 first paragraph becomes time-barred six months from the time when that contracting party became aware that avoidance would be asserted against it.\nThe rules in the first paragraph do not apply when the estate asserts avoidance as an objection to a lodged claim or other claim against the estate."
+],
+"b77a37aa6d60": [
+"Dividend claims.",
+"Dividend may only be claimed on claims against the debtor that arose before the opening of the administration of the estate."
+],
+"85a073040e5f": [
+"Claims not yet due and conditional claims.",
+"The fact that a claim, at the opening of the administration of the estate, is not yet due or is linked to a condition that has not yet been fulfilled does not preclude its being recognised as a dividend claim.\nFor claims that do not bear interest, interim interest is payable for the period from the opening of the administration of the estate until the day on which the claim, regardless of the insolvency, would have fallen due. The King determines the rate of the interim interest."
+],
+"85670dfad35a": [
+"Claims for recourse.",
+"A claim for recourse against the debtor in connection with the discharge of a principal claim is regarded, in relation to the estate, as having arisen at the same time as the principal claim."
+],
+"1ff10bf17cd4": [
+"All claims are converted into monetary claims.",
+"All claims against the debtor that are for something other than money, and that are to be satisfied as dividend claims, are converted into monetary claims according to the values on the reference date. If the claim arose after the reference date, the values at the opening of the administration of the estate are used as the basis."
+],
+"932da829e35b": [
+"Claims in foreign currency.",
+"Unless the creditor is entitled to have the exchange rate on an earlier day used as the basis, claims in foreign currency shall be converted into Norwegian currency at the exchange rate on the reference date. § 6-4 second sentence applies correspondingly."
+],
+"0ac638035073": [
+"The bankrupt debtor's liability for the remaining debt.",
+"A bankrupt debtor remains liable for the part of the debt that is not covered by the dividend paid out."
+],
+"119cc45a4d85": [
+"Attachment for dividend claims.",
+"Unless otherwise provided, satisfaction of a dividend claim may not, for as long as the bankruptcy proceedings last, be claimed by attachment of assets that belong to the debtor but that are not brought into the estate."
+],
+"3ecf43a54e74": [
+"Scope of the chapter.",
+"The rules in this chapter only apply when nothing else follows from other statutory provisions or the distinctive nature of the legal relationship concerned. Nor do the rules in §§ 7-2 to 7-9 apply when otherwise follows from §§ 7-10 et seq."
+],
+"d69126ae9199": [
+"The right to withhold one's own performance.",
+"If it becomes apparent that the debtor lacks the means to perform the debtor's part of a mutually binding contract in due time, the other party may withhold its performance or, when the performance has been dispatched from the place of delivery, prevent it from being handed over to the debtor or the debtor's estate until security is provided for the counter-performance. This applies even if the time for the debtor's performance has not arrived."
+],
+"3f357dee3ad3": [
+"The bankruptcy estate's right to enter into the debtor's contracts.",
+"If the debtor's estate becomes subject to bankruptcy proceedings, the bankruptcy estate has the right to enter into the mutually binding contracts that the debtor has concluded. The bankruptcy estate may choose whether it will enter into a contract, even if the contract has continued to run after the opening of preceding debt negotiation proceedings. The other party may demand that the bankruptcy estate decide without undue delay whether it will exercise its right.\nThe provisions in the preceding paragraph do not affect the other party's right to invoke the insolvency as a ground for termination according to the nature of the contract. A contractual provision that gives the other party a wider right to terminate on account of the debtor's insolvency is not binding on the estate."
+],
+"1d2d4fcce843": [
+"The debtor's contracts on the opening of debt negotiation proceedings.",
+"The debtor's contracts continue to run after the opening of debt negotiation proceedings. The opening does not in itself give the other party a right to terminate the contract with the debtor. The provisions in § 7-3 second paragraph nevertheless apply correspondingly.\nIf the debtor has breached a contract for the lease of real property, the contract may only be terminated if a petition for eviction was received by the enforcement officer or the district court before the opening of the debt negotiation proceedings."
+],
+"2b3e283988ae": [
+"The effect of the bankruptcy estate entering into the contract.",
+"If the bankruptcy estate enters into the debtor's contract, it acquires rights and obligations on the terms of the contract. The other party's claim is satisfied as a preferential claim on the estate.\nIf the contract has been partly performed at the opening of bankruptcy proceedings, the bankruptcy estate may demand to enter into the contract only as regards the unperformed part. This nevertheless does not apply if the other party's or the debtor's performance under the contract is indivisible or, because of the connection between the individual parts, must be regarded as a unit.\nIf the contract concerns a continuing performance to the debtor, the bankruptcy estate, on entering into it, only becomes obliged to pay the consideration for the period from the opening of bankruptcy proceedings as a preferential claim on the estate."
+],
+"daff616bd931": [
+"The effect of the contract continuing to run during debt negotiation proceedings.",
+"During the debt negotiation proceedings, the debtor continues to have obligations and rights on the terms of the contract. If the debtor's contracts are to be covered by the debt negotiation proceedings, the other party must be notified of this no later than when the proposal for a debt settlement is sent out.\nThe provisions in § 7-4 second and third paragraphs apply correspondingly in any event, so that the other party's claim for consideration at the opening of the debt negotiation proceedings is covered by the debt settlement."
+],
+"6f79b86e1969": [
+"Duty to perform or provide security.",
+"If the bankruptcy estate enters into the debtor's contract, or a contract is to continue to run after the opening of debt negotiation proceedings, and the time for full or partial performance by the other party has arrived, the other party may demand that a corresponding part of the contract be performed or, if a deferment has been granted, that security be provided for such performance. The other party has the same right where it has delivered a performance, if the performance could have been reclaimed had the bankruptcy estate not entered into the contract, or if the contract continues to run after the opening of debt negotiation proceedings. Security may not be demanded for the part of the counter-performance for which the other party has already obtained legal protection.\nIf the contract concerns a continuing performance to the debtor, and the consideration is to be delivered in arrears for one period at a time, the security shall at all times cover the instalment first falling due, in so far as this relates to the time after the opening of bankruptcy proceedings or debt negotiation proceedings.\nIf the court finds that the provision of security under the rules in the preceding paragraphs does not give the other party sufficient protection, it may decide that security shall be provided also before the time for the other party's performance has arrived or to a greater extent than mentioned.\nAgreements that the debtor and the other contracting party have made on a duty to provide security may be set aside by the court if they are unreasonably burdensome for the bankruptcy estate or the debtor during debt negotiation proceedings."
+]
+}
+}

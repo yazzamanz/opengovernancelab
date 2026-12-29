@@ -1,0 +1,299 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"c383f48f3f98": [
+"",
+"Purpose of the Act, scope and definitions"
+],
+"fc2f29df4d37": [
+"",
+"Granting and lapse of authorisation, licence and specialist approval"
+],
+"fc727ba5eacf": [
+"",
+"Sanctions etc. for breach of the provisions of the Act"
+],
+"c5653ca55211": [
+"",
+"The Norwegian Appeals Board for Health Personnel and the Pharmacy Appeals Board"
+],
+"e1f1e30b94af": [
+"",
+"Requirements for the professional practice of health personnel"
+],
+"d375bc2ba469": [
+"",
+"Requirements for the organisation of enterprises"
+],
+"d50337f3dfd5": [
+"",
+"Special rules in connection with authorisation, requirement of a police certificate etc."
+],
+"d56cef47f9bd": [
+"",
+"Duty of confidentiality and making information available"
+],
+"6d3404c319e0": [
+"",
+"Duty to provide information etc."
+],
+"dfc4225448db": [
+"",
+"Duty to report"
+],
+"55c0ac628ed1": [
+"",
+"Duty to keep records"
+],
+"e69c9a58d335": [
+"",
+"Conditions for authorisation, licence and specialist approval"
+],
+"1514f2495110": [
+"Purpose of the Act",
+"The purpose of the Act is to contribute to safety for patients and quality in the health and care service, as well as trust in health personnel and the health and care service."
+],
+"8a2a1bc3f709": [
+"Scope of the Act",
+"The Act applies to health personnel and enterprises that provide health care in the realm.\nThe King issues regulations on the application of the Act to Svalbard and Jan Mayen, and may lay down special rules having regard to the local conditions.\nTo the extent the King decides in regulations, the Act applies to persons on Norwegian ships in foreign trade, in Norwegian civil aircraft in international traffic, on installations and vessels at work on the Norwegian continental shelf and in the Norwegian search and rescue region."
+],
+"ac03b0f0db13": [
+"Definitions",
+"In this Act, health personnel means:\n1. personnel with authorisation under § 48 a or a licence under § 49,\n2. personnel in the health and care service or in pharmacies who perform acts as mentioned in the third paragraph,\n3. pupils and students who, in connection with training in the health professions, perform acts as mentioned in the third paragraph.\nThe Ministry may in regulations decide that the Act or individual provisions of the Act shall apply to further specified personnel who are not covered by the first paragraph, including personnel to whom Norway is obliged under rules of international law to give the right to practise a profession as health personnel temporarily in Norway without Norwegian authorisation, licence or specialist approval.\nHealth care means any act that has a preventive, diagnostic, therapeutic, health-preserving, rehabilitative or nursing and care purpose and that is performed by health personnel.\nHealth institution means an institution that comes under the Specialist Health Services Act and the Health and Care Services Act. The Ministry may in regulations lay down further provisions on which institutions shall be covered."
+],
+"b318f2b44e15": [
+"Sound professional practice",
+"Health personnel shall perform their work in accordance with the requirements of professional soundness and attentive care that can be expected on the basis of the qualifications of the health personnel, the nature of the work and the situation otherwise.\nHealth personnel shall act in accordance with their professional qualifications, and shall obtain assistance or refer patients onwards where this is necessary and possible. If the patient's needs so indicate, the profession shall be practised through cooperation and interaction with other qualified personnel. Health personnel have a duty to take part in work on an individual plan when a patient or user is entitled to such a plan under the Patients' and Users' Rights Act § 2-5.\nIn cooperation with other health personnel, the doctor and the dentist shall take decisions on medical and dental matters respectively that concern the examination and treatment of the individual patient.\nThe Ministry may in regulations decide that certain types of health care may only be given by personnel with special qualifications."
+],
+"7fabaeb4154f": [
+"Competence requirements for cosmetic procedures, injections and treatment",
+"Cosmetic procedures, injections and treatment that may cause the patient serious injury, illness, complication or side effect may only be carried out by health personnel.\nThe Ministry may in regulations issue further provisions on what kind of treatment is covered by the first sentence."
+],
+"25449b62b6d2": [
+"Age limit for cosmetic procedures, injections and treatment without medical or dental grounds",
+"Cosmetic procedures, injections or treatment under § 4 a, or which are carried out by health personnel, without medical or dental grounds shall not be performed on patients under 18 years of age. For less risky forms of cosmetic treatment that cannot cause the patient serious injury, illness, complications or side effects, typically skin care and the like, there will be no 18-year age limit if the treatment is carried out by persons other than health personnel.\nCosmetic procedure, injections or treatment without medical or dental grounds means a procedure, injection or treatment where cosmetic or aesthetic considerations are the decisive grounds for the procedure, the injection or the treatment.\nThe first paragraph does not apply to corrective procedures or other treatment for malformations, injury or illness, or after treatment of such conditions, or to orthodontic treatment or other dental treatment that has dental grounds but that at the same time has a cosmetic significance."
+],
+"c3308d8c4e5e": [
+"Use of assistants",
+"Health personnel may in their activity delegate particular tasks to other personnel if this is sound on the basis of the nature of the task, the qualifications of the personnel and the follow-up that is given. Assistants are subject to the control and supervision of health personnel.\nPupils and students shall as a rule only be given tasks on the basis of training considerations."
+],
+"933d76f56efc": [
+"Use of resources",
+"Health personnel shall ensure that the health care does not cause patients, health institutions, the National Insurance scheme or others unnecessary loss of time or expense."
+],
+"93cd8c6feac8": [
+"Emergency care",
+"Health personnel shall immediately give the health care of which they are capable when it must be assumed that the care is urgently necessary. With the limitations that follow from the Patients' and Users' Rights Act § 4-9, necessary health care shall be given even if the patient is not capable of giving consent, and even if the patient objects to the health care.\nIn case of doubt as to whether the health care is urgently necessary, health personnel shall carry out the necessary examinations.\nThe duty does not apply to the extent that other qualified health personnel assume responsibility for giving the health care."
+],
+"e753fe67ac57": [
+"Duty of abstinence",
+"Health personnel shall not consume or be under the influence of alcohol or other intoxicating substances during working hours.\nMedicinal products that are necessary because of illness are not regarded as intoxicating substances under the first paragraph. Health personnel who take such medicinal products shall inform their employer of this as soon as possible.\nThe Ministry may in regulations issue provisions on:\n1. the possibility of ordering health personnel to give a breath test, blood sample or similar sample on suspicion of contravention of the first paragraph,\n2. prohibition of the consumption of intoxicating substances in a further specified period before the hours of duty begin, and\n3. the possibility of having health personnel brought in for sampling with assistance from the police in those cases where health personnel refuse, or in another way evade, giving a sample."
+],
+"c1c2c9630059": [
+"Prohibition of gifts etc. in the service",
+"Health personnel may not, either on their own behalf or on behalf of others, receive a gift, commission, service or other benefit that is liable to influence the official acts of health personnel in an improper manner.\nNor may health personnel receive from a patient or user a gift, commission, service or other benefit that has more than an insignificant value.\nThe Ministry may in regulations issue further provisions on which benefits are covered by the first and second paragraphs."
+],
+"aa15cd8e4d3d": [
+"Information to patients, participation etc.",
+"Anyone who provides health and care services shall give information to the person who is entitled to it under the rules in the Patients' and Users' Rights Act §§ 3-2 to 3-4. In health institutions, information under the first sentence shall be given by the person whom the health institution designates.\nAnyone who provides health and care services shall ensure that the patient or user is allowed to participate in the implementation of health and care services under the Patients' and Users' Rights Act § 3-1.\nThe Ministry may in regulations issue further provisions on the duty to give information under the first paragraph."
+],
+"90e03d6c1f15": [
+"Duty of health personnel to help look after minor children who are next of kin of parents or siblings",
+"Health personnel shall help to meet the need for information and necessary follow-up that minor children may have as a result of the child's parent or sibling being a patient with mental illness, substance dependence or serious somatic illness or injury.\nHealth personnel who provide health care to a patient as mentioned in the first paragraph shall seek to clarify whether the patient has minor children or minor siblings and the need of the person concerned for information or follow-up.\nWhen it is necessary in order to meet the needs of the patient's minor children, the health personnel shall, among other things,\na. talk with the patient about the child's need for information or follow-up and offer information and guidance on relevant measures. Within the limits of the duty of confidentiality, the health personnel shall also offer the child and others who have care of the child the opportunity to take part in such a conversation\nb. obtain consent to carry out follow-up that the health personnel consider appropriate\nc. help to ensure that the child and persons who have care of the child, in accordance with the rules on the duty of confidentiality, are given information about the patient's illness, treatment and possibility of contact. The information shall be given in a form that is adapted to the individual capabilities of the recipient.\nWhen it is necessary in order to meet the needs of the patient's minor siblings, the health personnel shall, among other things, offer information and guidance on relevant measures. As far as possible, this shall be done in consultation with parents or others who have care of the sibling. The third paragraph letters b and c apply correspondingly.\nThe Ministry may in regulations issue further provisions on the content of the duties of health personnel under this provision."
+],
+"5caa425668cb": [
+"Duty of health personnel to help look after minor children who are bereaved of parents or siblings",
+"Health personnel shall help to meet the need for information and necessary follow-up that minor children may have as a result of the death of a parent or a sibling.\nHealth personnel shall, as far as possible in consultation with parents or others with care of the child, seek to clarify the child's need for information or follow-up and offer information and guidance on relevant measures. When it is necessary in order to meet the child's needs, health personnel shall obtain consent to carry out follow-up that the health personnel consider appropriate.\nThe information shall be given in a form that is adapted to the individual capabilities of the recipient, and information about the deceased shall be given within the limits that follow from § 24.\nThe Ministry may in regulations issue further provisions on the content of the duties of health personnel under this provision."
+],
+"d734d4b9b1ed": [
+"Prescribing of prescription-only medicinal products",
+"Only doctors and dentists may prescribe prescription-only medicinal products. The Ministry may in regulations decide that other health personnel with authorisation or a licence may be given a limited right to prescribe.\nThe Ministry may in regulations issue further provisions on the prescribing of medicinal products, including on the design and completion of prescriptions and requisition forms. It may also be decided that particular medicinal products or categories of medicinal products may be wholly or partly excepted from this right."
+],
+"e8ab0468a8f5": [
+"Examinations in connection with criminal offences",
+"A doctor, nurse, medical secretary or biomedical laboratory scientist shall, at the request of the police, take a blood sample from or carry out a similar examination of persons who are suspected of a criminal offence under the influence of alcohol or another intoxicating or narcotic substance when this is authorised by statute and can be done without danger.\nA doctor shall, at the request of the prosecuting authority, carry out a physical examination of suspects in a criminal case when such an examination has been decided under the Criminal Procedure Act §§ 157 or 157 a. Furthermore, a doctor shall, at the request of the correctional service, carry out a physical examination of an inmate in a prison when such an examination has been decided under the rules in the Execution of Sentences Act § 29.\nAt a request for a drug test from the police, in connection with conditions for a waiver of prosecution, from the correctional service, in connection with conditions for a suspended sentence, and from the mediation service, in connection with the execution of a youth sentence and youth follow-up, a doctor, nurse, medical secretary and biomedical laboratory scientist shall take a blood sample or similar drug test from persons who were under 18 years of age at the time of the act. The duty arises when the person attends for sampling\nA doctor, nurse, medical secretary or biomedical laboratory scientist has no duty to carry out examinations under the first to third paragraphs of:\n1. a spouse, cohabitant, registered partner, fiancé or fiancée, or of relatives in the direct ascending or descending line, siblings or persons equally closely related by marriage. Adoptive and foster relationships are regarded as equal to kinship.\n2. a person whom the health personnel have under treatment.\nThe Ministry may in regulations issue further provisions on the duty to carry out examinations under this section, including laying down provisions on limitations of the duty and on exemption."
+],
+"1d84166d69f2": [
+"Examinations etc. ordered by the Norwegian Healthcare Investigation Board",
+"Health personnel shall cooperate in or submit to a breath test, blood sample and clinical medical examination ordered by the Investigation Board under the Act on the Norwegian Healthcare Investigation Board § 9 second paragraph."
+],
+"f106a25ba13a": [
+"Marketing",
+"Marketing of health and care services shall be sound, sober and factual.\nIn the marketing of enterprises that provide health and care services, the first paragraph applies correspondingly.\nThe Ministry may in regulations issue further provisions on the marketing of health and care services, including laying down a prohibition of certain forms of marketing."
+],
+"497ac920cdf7": [
+"Ordering health personnel to take part in duty rotas",
+"The Ministry may decide that health personnel shall take part in a duty rota at the place where they live or work.\nThe Ministry may issue further regulations on the implementation etc. of duty rotas."
+],
+"a8c342a1e5d4": [
+"Requirements for certificates, statements and the like",
+"Anyone who issues a certificate, statement or the like shall be careful, accurate and objective. A certificate, statement or the like shall be correct and only contain information that is necessary for the purpose. A certificate, statement or the like shall contain all information that the health personnel ought to understand is of significance for the recipient and for the purpose of the certificate, the statement or the like. The health personnel shall make it clear if the certificate, the statement or the like is based only on a limited part of the relevant information that the health personnel have. Health personnel who are disqualified under the Public Administration Act § 6 shall not issue a certificate, statement or the like.\nWhen health personnel understand that it may be of particular significance how especially sensitive factual circumstances are described in a certificate, statement or the like to an insurance company, he or she shall raise this with the patient.\nWhen health information is to be handed over to an insurance company, and the company may understand this information as an indication of a serious illness, the patient shall be informed of this first, if it must be assumed that he or she is unaware of the matter.\nThe Ministry may in regulations lay down further provisions on the form and content of certificates, statements and the like."
+],
+"6cda527d068d": [
+"Organisation of enterprises that provide health and care services",
+"An enterprise that provides health and care services shall be organised in such a way that the health personnel are able to comply with their statutory duties.\nThe Ministry may in regulations lay down further provisions on the prescribing of medicinal products through the procedures of the enterprise which shall be able to replace a doctor's or dentist's individual prescribing for individual patients."
+],
+"36cb844520fd": [
+"Information about circumstances that may entail danger for patients or users",
+"Health personnel shall on their own initiative give the supervisory authorities information about circumstances that may entail danger to the safety of patients or users. Information subject to the duty of confidentiality shall not be given."
+],
+"6b9a0ff0d566": [
+"Notification of the activity of health personnel",
+"Health personnel with authorisation or a licence in private enterprise shall notify the municipality or regional health authority when they open, take over or join an enterprise that is covered by the Act. Notification shall also be given when the enterprise ceases.\nIf health personnel are to provide services to children or persons with intellectual disabilities, a police certificate as mentioned in § 20 a shall be enclosed with the notification. If the notification contains a police certificate with remarks, it shall immediately be sent to the county governor.\nThe Ministry may in regulations issue further provisions on what information shall be given under the first paragraph, when it shall be given and how it shall be registered and passed on to a central register."
+],
+"0a2da187ae5e": [
+"Notification to employer of secondary employment and other engagements in another enterprise",
+"Health personnel with authorisation or a licence shall on their own initiative give the employer information about secondary employment and engagements, ownership interests and the like in another enterprise that could come into conflict with the interests of the main employer.\nThe employer may in addition require that health personnel with authorisation or a licence give information about all professional health activity that the health personnel carry out as self-employed persons, for other employers or clients in Norway or abroad, and about ownership interests, cooperative relationships and the like.\nInformation shall be given about the name of the enterprise and the nature and extent of the health personnel's secondary employment or engagement.\nThis provision does not limit the duty to provide information about secondary employment that follows from an agreement or other legal rules."
+],
+"4bd56f57357b": [
+"Duties under the Patient Injury Act",
+"Anyone who, outside the public health and care service, provides health care as mentioned in the Patient Injury Act § 1 shall notify and pay contributions to the Norwegian System of Patient Injury Compensation under the Patient Injury Act § 8."
+],
+"d71b8dd2705d": [
+"Requirement of a police certificate",
+"Anyone who is to provide specialist health services and dental health services to children shall present a police certificate as mentioned in the Police Databases Act § 39 first paragraph upon an offer of a position, upon entering into an agreement under the Dental Health Services Act § 4-2 first paragraph and the Specialist Health Services Act § 2-1 a seventh paragraph, and upon notification of opening, taking over and joining a private enterprise, cf. § 18.\nAnyone who is to provide specialist health services and dental health services to persons with intellectual disabilities shall, in cases as mentioned in the first paragraph, present a police certificate showing whether the person concerned has been charged, indicted, has accepted an optional penalty writ or has been convicted for breach of contravention of the Penal Code 1902 §§ 192, 193, 194, 195, 196, 197, 199, 200 second paragraph, 201 first paragraph letter c, 203 or 204 a and the Penal Code 2005 §§ 291, 293, 294, 295, 296, 299, 301, 302, 303, 304, 305, 309, 310, 311, 312 and 314. The contravention shall be noted in accordance with the Police Databases Act § 41 no. 1.\nThe duty under the first and second paragraphs does not cover a person who only sporadically provides such services and who will not ordinarily be alone with children or persons with intellectual disabilities.\nA police certificate as mentioned in the first and second paragraphs shall not be more than three months old.\nAnyone who has accepted an optional penalty writ or has been convicted for contraventions of the Penal Code 1902 §§ 192, 193, 194, 195, 196, 197, 199, 200 second paragraph, 201 first paragraph letter c, 203 or 204 a or the Penal Code 2005 §§ 291, 293, 294, 295, 296, 299, 301, 302, 303, 304, 305, 309, 310, 311, 312 and 314 is excluded from providing health and care services to children or persons with intellectual disabilities.\nAnyone who provides services under the Health and Care Services Act shall present a police certificate as mentioned in the Health and Care Services Act § 5-4."
+],
+"1159c54809f7": [
+"Duty of confidentiality of health personnel",
+"Information about people's bodily condition or illness or other personal circumstances that health personnel learn of in their capacity as health personnel is subject to the duty of confidentiality.\nThe duty of confidentiality means that health personnel\na. shall not make the information available to others\nb. shall prevent others from gaining access to or knowledge of the information\nc. shall not read, search for or in any other way acquire, use or possess information subject to the duty of confidentiality without this being justified by health care or the administration of such care or being authorised in or pursuant to statute.\nThe first and second paragraphs also apply to information that may reveal the identity of persons who contact the medical emergency reporting service. This nevertheless does not apply when making information about the identity available is necessary in order to avoid danger to life or health.\nThe first to third paragraphs apply correspondingly to others who receive information under §§ 25, 28, 29 a, 29 e and 29 f."
+],
+"74e66b396b9a": [
+"Lapse of the duty of confidentiality upon consent etc.",
+"The duty of confidentiality does not prevent information from being made available to the person whom the information directly concerns, or to others to the extent that the person entitled to confidentiality consents.\nFor persons under 16 years of age, the rules in the Patients' and Users' Rights Act § 4-4 apply correspondingly to consent under the first paragraph. For persons over 16 years of age who lack decision-making capacity, cf. the Patients' and Users' Rights Act § 4-3 second paragraph, the closest next of kin may give consent under the first paragraph.\nAn insurance company shall not receive information to which the person whom the information directly concerns may be refused access under the Patients' and Users' Rights Act § 5-1 second paragraph."
+],
+"676bf22b93ca": [
+"Limitations of the duty of confidentiality",
+"The duty of confidentiality does not prevent:\na. information from being given to a person who already knows the information\nb. information from being passed on when no legitimate interest indicates secrecy\nc. information from being passed on when the need for protection must be considered to be met by individualising characteristics having been omitted\nd. information from being passed on when weighty private or public interests make it lawful\ne. the information from being passed on under rules laid down in statute or in regulations when it is expressly laid down or clearly presupposed that the duty of confidentiality shall not apply."
+],
+"5433cda30df0": [
+"Information after a person's death",
+"The duty of confidentiality does not prevent information about a deceased person from being passed on if weighty reasons speak in favour of this. In the assessment of whether information shall be given, account shall be taken of the presumed wishes of the deceased, the nature of the information and the interests of the next of kin and society.\nThe closest next of kin has a right of access to the patient record after a person's death unless special reasons speak against it."
+],
+"214bd2586c40": [
+"Making information available for health care",
+"The duty of confidentiality does not prevent information about a patient from being made available to health personnel or other cooperating personnel when the information is relevant and necessary for providing health care to the patient.\nThe information may be made available by the enterprise responsible for the information or by the health personnel who have recorded the information under § 39. This may, among other things, be done by direct access between enterprises.\nThe personnel who are to use the information are responsible for assessing whether the information is relevant and necessary.\nThe Ministry may issue regulations on making information available for health care and the right to object to its being made available in this way."
+],
+"3e7c0dab56b2": [
+"Sending of discharge summary",
+"On discharge from a health institution, after outpatient treatment or after treatment by a specialist, a discharge summary shall be sent to the admitting or referring health personnel, to the health personnel who need the information in order to be able to give the patient sound follow-up, and to the patient's regular doctor. Discharge summary means a summary of available patient record information that concerns an examination or treatment of a patient, and that is necessary for further treatment or follow-up of the patient within the health and care service to be able to take place in a sound manner.\nIf it is not possible to send the discharge summary at the same time as the discharge or the conclusion of the treatment, it shall be sent within a justifiable time after this.\nThe Ministry may issue regulations on the duty under the first and second paragraphs, including to whom the discharge summary shall be sent, what information the discharge summary shall contain, and when the discharge summary shall have been sent."
+],
+"636a4b242ecb": [
+"Making information available to health personnel without a treatment relationship",
+"The duty of confidentiality does not prevent information from being made available to\na. health personnel in professional health working groups, when the purpose is to support the health personnel in taking decisions on health care, to ensure sound training of health personnel or to carry out health care\nb. health personnel who have authorisation or a licence under §§ 48 or 49, when the purpose is the provision of health care to a patient other than the one whom the information concerns.\nInformation made available under the first paragraph shall be relevant and necessary for the purpose. The information shall, as far as possible, be made available without the patient's name or national identity number being shown.\nThe Ministry may issue regulations providing that individual groups of personnel with special tasks in a course of treatment may have information made available to them under the first paragraph letter b on the same conditions as health personnel with authorisation or a licence."
+],
+"e7679ac55f21": [
+"Making information available for teaching, external supervision etc.",
+"The duty of confidentiality does not prevent information from being made available to\na. health personnel who have authorisation or a licence under §§ 48 or 49, who have previously provided health care to the patient in a specific course of treatment, and who are to use the information for their own learning or for quality improvement of the health care\nb. health personnel with teaching responsibility who work in the enterprise where the patients have received health care, when the purpose is to find information about patients that is suitable in teaching in order to ensure sound education of health personnel or students in the health professions\nc. health personnel who are external supervisors, when the information is necessary for the implementation of decisions made by the supervisory authority under §§ 56 and 59\nd. personnel who assist with electronic processing of the information, or who assist with service and maintenance of equipment, when such assistance is necessary in order to meet statutory requirements for documentation\ne. the patient administration of the enterprise as regards the patient's national identity number or other unique identifier and information about diagnosis, any need for assistance, services offered, date of admission and discharge and relevant administrative data\nf. cooperating personnel when this is necessary in order to meet the needs of the patient's minor children or minor siblings, cf. § 10 a\ng. the management of the enterprise in order to identify the patient base or contact information for patients for inclusion in specific research or quality improvement projects\nh. a clinical ethics committee when the information is necessary for the committee to be able to assist the health personnel with advice or discussion of ethical challenges in a specific case, it is not practically possible or it is clearly inappropriate to obtain consent from the patient, it is recorded in the patient record why consent has not been obtained, and regard for the patient's integrity and welfare is safeguarded.\nInformation made available under the first paragraph shall be relevant and necessary for the purpose in question. Personal identification shall not take place to a greater extent than is necessary to meet the purpose. The information shall, as far as possible, be made available without the patient's name or national identity number being shown. When information is made available under the first paragraph letter h, the name or national identity number shall not be shown."
+],
+"423492982c93": [
+"Right to object to information being made available",
+"The patient may object to information being made available under §§ 25 to 27 and 28 first paragraph letters a, b, c and h.\nNor may the information be made available if there is reason to believe that the patient would object to it if asked.\nThe information may nevertheless be made available if weighty reasons speak in favour of it."
+],
+"a85787549b92": [
+"Information to the management of the enterprise",
+"The duty of confidentiality does not prevent information from being made available to the management of the enterprise when the purpose is health care, internal control, internal quality improvement of the service or the preparation of statistics. In the case of cooperation on treatment-oriented health registries under the Patient Records Act § 9, such information may also be made available to the management of the cooperating enterprise.\nNor does the duty of confidentiality prevent the management of another enterprise from having information made available to it that concerns the patients of that other enterprise, when the purpose is quality improvement of courses of treatment.\nInformation made available under the first and second paragraphs shall be relevant and necessary for the purpose in question. Personal identification shall not take place to a greater extent than is necessary to meet the purpose. The information shall, as far as possible, be made available without the patient's name or national identity number being shown."
+],
+"7feeaab38465": [
+"Information as an expert",
+"The duty of confidentiality does not prevent health personnel who act as experts from giving information to the client, if the information has been received during the performance of the assignment and is of significance for it.\nAnyone who acts as an expert shall make the patient aware of the assignment and what it involves."
+],
+"6d56f1abb0ce": [
+"Information to employer",
+"The Ministry may issue regulations on the right to pass on information about an employee's state of health to the employer, to the extent that the information concerns the employee's suitability for a particular job or assignment."
+],
+"eafbff6b2be6": [
+"Information about foreign nationals sentenced to special sanctions",
+"The duty of confidentiality does not prevent necessary information about foreign nationals sentenced to special sanctions from being given to the immigration authorities for use in an expulsion case.\nOn the expulsion of a foreign national who is serving a special criminal sanction, the duty of confidentiality does not prevent the health and care service in the receiving state from being given information that is necessary for the receiving state to be able to assess the need of the person concerned for health follow-up or need to be subjected to treatment that can protect society there against a danger of repetition as mentioned in the Penal Code § 62."
+],
+"c54f053cd376": [
+"Exemption from the duty of confidentiality",
+"The Ministry may on application decide that information from patient records and other treatment-oriented health registries shall be made available notwithstanding the duty of confidentiality, when:\na. the information is to be used for an expressly stated purpose connected with statistics, health analyses, research, development and use of decision support tools, quality improvement, planning, management or emergency preparedness in order to promote health, prevent illness and injury or provide better health and care services\nb. it is impossible or difficult to obtain consent from a sufficient sample of the data subjects\nc. the recipient has given an account of what appropriate technical and organisational measures are to be put into effect to safeguard information security\nd. the processing of the information is of substantial interest to society.\nNo more information shall be made available than is necessary for the purpose. The information shall be made available without names, national identity numbers or other characteristics that directly and uniquely identify a person unless such information is necessary for special reasons.\nThe Ministry may set as a condition for making information available that the recipient puts into effect special measures to protect the fundamental rights and interests of the data subject.\nThe information may only be made available if this is unobjectionable on the basis of ethical, medical and health-related considerations. For information to be made available for medical and health research, the recipient shall have obtained prior approval from the regional committee for medical and health research ethics, cf. the Health Research Act § 9. If making information available may threaten society's ability to protect fundamental values and functions and put life and health in danger, the information shall not be made available.\nThe authority under the first paragraph may be delegated to a subordinate administrative body or assigned to the regional committee for medical and health research ethics.\nThe Ministry may issue regulations on the use of information subject to the duty of confidentiality in research and on the right of health personnel to make available and use information subject to the duty of confidentiality for purposes that do not concern health care, and to which the patient consents."
+],
+"35cc5c455763": [
+"Participant observation of the professional practice of health personnel",
+"The Ministry may on application decide that the duty of confidentiality shall not prevent participant observation of the professional practice of health personnel. The conditions in § 29 e apply correspondingly.\nThe authority under the first paragraph may be delegated to a subordinate administrative body or assigned to the regional committee for medical and health research ethics."
+],
+"dd19018909ce": [
+"Duty to provide information to the Norwegian Board of Health Supervision and the county governor",
+"The provisions in the Health Supervision Act § 7 on the duty to give the supervisory authority information and access to the enterprise on request, and on the right to give the supervisory authority information on one's own initiative notwithstanding the duty of confidentiality, apply to all health personnel and other personnel who provide health and care services."
+],
+"ae8cc5b8b16d": [
+"Information to the Norwegian Healthcare Investigation Board",
+"Health personnel shall give the Investigation Board access to the premises of the enterprise and information under the Act on the Norwegian Healthcare Investigation Board § 9.\nHealth personnel shall give a statement to the Norwegian Healthcare Investigation Board under the Act on the Norwegian Healthcare Investigation Board § 10."
+],
+"d2666c44baf4": [
+"Information to emergency services",
+"Health personnel shall notify the police and fire service if this is necessary to avert serious injury to persons or damage to property."
+],
+"790fa0a25bfc": [
+"Information to the municipal health and care service",
+"Anyone who provides health care shall in their work be alert to circumstances that ought to lead to measures by the municipal health and care service, and shall on their own initiative give the municipal health and care service information about such circumstances after having obtained consent from the patient, or as far as the information can otherwise be given notwithstanding the duty of confidentiality.\nNotwithstanding the duty of confidentiality, health personnel shall on their own initiative give information to the municipal health and care service when there is reason to believe that a pregnant woman is misusing intoxicating substances in such a way that it is highly probable that the child will be born with an injury, cf. the Health and Care Services Act § 10-3. Health personnel shall also give such information when ordered to do so by the bodies that are responsible for the implementation of the municipal Health and Care Services Act.\nIn health institutions, a person shall be designated who shall be responsible for handing over such information."
+],
+"0b8db400d213": [
+"Duty to provide information to the child welfare service",
+"Anyone who provides health care shall in their work be alert to circumstances that may lead to measures by the child welfare service.\nHealth personnel shall, notwithstanding the duty of confidentiality, report to the child welfare service without undue delay\na. when there is reason to believe that a child is being or will be ill-treated, exposed to serious deficiencies in daily care or other serious neglect,\nb. when there is reason to believe that a child has a life-threatening or other serious illness or injury and is not attending for examination or treatment,\nc. when there is reason to believe that a child with a disability or a child in special need of assistance is not having his or her particular need for treatment or education met,\nd. when a child has shown serious behavioural difficulties by committing serious or repeated offences, by problematic use of intoxicating substances, or by having shown another form of markedly norm-breaking behaviour,\ne. when there is reason to believe that a child is being or will be exploited for human trafficking.\nHealth personnel also have a duty to give information when ordered to do so in accordance with the Child Welfare Act § 13-4.\nIn health institutions, a person shall be designated who shall be responsible for passing on information under the second and third paragraphs. This person shall without undue delay give the person reporting feedback on whether a report under the second paragraph has been passed on. If the report has not been passed on, reasons shall be given. The person reporting still has a responsibility to report, if the person reporting considers that the conditions under the second paragraph are met. The person responsible for passing on the information shall also ensure that the feedback of the child welfare service under the Child Welfare Act § 13-3 is passed on to the person reporting without undue delay."
+],
+"53aa2afca9d2": [
+"Duty to give information in connection with driving licences and certificates",
+"A doctor, psychologist or optician who finds that a patient with a driving licence for a motor vehicle or a certificate for aircraft, or who works as an air traffic controller, does not meet the health requirements that are set, shall make the patient aware that it is prohibited to drive a motor vehicle or pilot an aircraft or be on duty as an air traffic controller as long as these requirements are not met. If the patient's state of health is not presumed to be of short duration, health personnel as mentioned shall notify public authorities.\nThe Ministry may in regulations issue further provisions to implement and supplement the first paragraph, and may give the rules in the first paragraph corresponding application in relation to patients who have duties outside aircraft, if the duties are of significance for aviation safety."
+],
+"a31dcc7bb58d": [
+"Right to give information in connection with impairment of health of significance for other traffic safety",
+"A doctor, psychologist or optician may, notwithstanding the duty of confidentiality, notify public authorities when there is reason to believe that a patient who drives a rail vehicle or navigates a vessel at sea or performs duties as a pilot of ships has an impairment of health that may lead to injury to persons. The first sentence applies only if the right to drive or navigate presupposes a health certificate. The patient shall be told that notification has been given.\nThe Ministry may issue regulations on how notifications under the first paragraph shall be given and dealt with by the recipient. The Ministry may also issue regulations providing that the first paragraph shall apply correspondingly to others who perform duties of significance for safety at sea or on rail vehicles."
+],
+"ee51efa48907": [
+"Right to give information in connection with failure in the keeping of animals",
+"Health personnel may, notwithstanding the duty of confidentiality, notify the Norwegian Food Safety Authority or the police when there is reason to believe that animals are being exposed to such ill-treatment or serious failure as regards environment, supervision and care that giving notification is considered lawful."
+],
+"b29b931f701b": [
+"Notification of births",
+"A doctor or midwife shall give notification of a birth to the population registry authority. The notification shall state who is the father of the child under the rules in the Children Act §§ 3 and 4, or whom the mother has stated to be the father of the child in cases where paternity has not been established. The Ministry may in regulations decide that such notifications shall also contain other information.\nIf paternity has not been established or the parents do not live together, the notification of birth shall be sent to both the population registry authority and the maintenance enforcement officer.\nNotification of birth shall be given even if the child is stillborn.\nA doctor or midwife shall give notification of a birth or termination of pregnancy after the twelfth week to the Medical Birth Registry in accordance with regulations issued pursuant to the Health Registry Act."
+],
+"e651735a453e": [
+"Notification of deaths",
+"Doctors shall give a statement on deaths of which they become aware in their activity. The Ministry issues regulations on the statements.\nDoctors who have given a medical certificate of death, or who have given health care to a person before the person concerned died, shall give necessary information about the death and the cause of death under regulations laid down by the Ministry.\nIf there is reason to believe that the death is unnatural, the doctor shall inform the police in accordance with regulations laid down by the Ministry.\nIf an investigation has been started to clarify whether the death was caused by a criminal act, the doctor shall give the court information of significance for the case, if the court requests this."
+],
+"48bb16371e05": [
+"Notification to health registries etc.",
+"The King may order health personnel with authorisation or a licence to give information to health registries in accordance with regulations issued pursuant to the Health Registry Act."
+],
+"4a581f9b9206": [
+"Notification of need for individual plan and coordinator",
+"Health personnel shall as soon as possible give notification of patients' and users' need for an individual plan and coordinator, cf. the Patients' and Users' Rights Act § 2-5, the Health and Care Services Act §§ 7-1 and 7-2, and the Specialist Health Services Act § 2-5 a. Health personnel who provide specialist health services shall give notification to the coordinating unit for habilitation and rehabilitation activity in the specialist health service. Other health personnel shall give notification to the coordinating unit for habilitation and rehabilitation activity in the municipality."
+],
+"8a62bce45f88": [
+"Duty to keep patient records",
+"Anyone who provides health care shall write down or register information as mentioned in § 40 in a patient record for the individual patient. The duty to keep patient records does not apply to cooperating health personnel who give care under instruction or guidance from other health personnel.\nIn health institutions, a person shall be designated who shall have the overall responsibility for the individual patient record, including deciding what information shall be in the patient record.\nThe Ministry may in regulations order health personnel as mentioned in the first paragraph to keep a separate record that the patient keeps himself or herself (self-held record)."
+],
+"a9b4d05bb115": [
+"Requirements for the content of the patient record etc.",
+"The patient record shall be kept in accordance with good professional practice and shall contain relevant and necessary information about the patient and the health care, as well as the information that is necessary to fulfil a duty to report or duty to provide information laid down in statute or pursuant to statute. The patient record shall be easy to understand for other qualified health personnel.\nIt shall be shown who has entered the information in the patient record.\nThe Ministry may in regulations issue further rules on the content of the patient record and responsibility for the patient record under this provision, including on storage, transfer, cessation, deposit and destruction of patient records."
+],
+"ec6e58bd17bb": [
+"Duty to give patients access to patient records",
+"Anyone who provides health care shall give access to the patient record to the person who is entitled to it under the rules in the Patients' and Users' Rights Act § 5-1.\nIn health institutions, the person who has the overall responsibility for the patient record under § 39 shall ensure that access is given under the first paragraph."
+],
+"5ca3a4560439": [
+"Rectification of patient records",
+"Health personnel as mentioned in § 39 shall, at the demand of the person whom the information concerns, or on their own initiative, rectify incorrect or incomplete information, cf. the General Data Protection Regulation Article 16. The information shall, at the demand of the person whom the information concerns, or on their own initiative, also be rectified if it is improper. Rectification shall be made by the patient record being entered anew, or by a dated correction being added to the patient record. Rectification shall not be made by information or statements being erased.\nIf a demand for rectification is refused, the demand for rectification and the grounds for the refusal shall be written down in the patient record. Refusal of a demand for rectification may be appealed to the county governor, who decides whether rectification may be made.\nThe Ministry may issue regulations on the procedure for rectification."
+],
+"44a457557665": [
+"Erasure of patient record information",
+"At the demand of the person whom the patient record information concerns, or on their own initiative, health personnel as mentioned in § 39 shall erase information or statements in the patient record, if this is unobjectionable on the basis of general considerations, is not contrary to the provisions laid down in or pursuant to the Archives Act § 6 letter b, § 13 or § 20 and:\n1. the information is incorrect or misleading and is felt to be a burden by the person whom it concerns, or\n2. the information is obviously not necessary for giving the patient health care.\nIf a demand for erasure is refused, the demand for erasure and the grounds for the refusal shall be written down in the patient record.\nRefusal of a demand for erasure may be appealed to the county governor. If the county governor considers that erasure may be contrary to the provisions laid down in or pursuant to the Archives Act § 6 letter b, § 13 or § 20, a statement shall be obtained from the National Archives.\nThe Ministry may in regulations issue further provisions on erasure under this provision."
+],
+"de8b1eeb2221": [
+"Patient record for the wrong person",
+"At the demand of the person whom the information concerns, or on their own initiative, health personnel as mentioned in § 39 shall erase a patient record, or information or statements in a patient record, that has been entered for the wrong person, unless general considerations indicate that erasure ought not to be carried out. The rules in § 43 second to fourth paragraphs apply correspondingly."
+],
+"726e60b44ee0": [
+"Notes and patient records as evidence",
+"In a court case or administrative case concerning the professional practice of health personnel, notes, patient records and patient record material may be required to be produced as evidence in the original or as a certified photocopy or printout."
+],
+"c1562780b224": [
+"Authorisation",
+"The authorisation scheme under this Act covers the following groups of health personnel:\n1. ambulance worker\n2. pharmacy technician\n3. audiologist\n4. biomedical laboratory scientist\n5. occupational therapist\n6. podiatrist\n7. physiotherapist\n8. healthcare worker\n9. medical secretary\n10. auxiliary nurse\n11. midwife\n12. chiropractor\n13. clinical nutritionist\n14. doctor\n15. manual therapist\n16. naprapath\n17. care worker\n18. optician\n19. orthopaedic engineer\n20. orthoptist\n21. osteopath\n22. paramedic\n23. perfusionist\n24. pharmacist holding a master's degree\n25. psychologist\n26. radiographer\n27. pharmacist holding a bachelor's degree\n28. nurse\n29. dental secretary\n30. dentist\n31. dental hygienist\n32. dental technician\n33. social educator\nThe Ministry may in regulations decide that groups of health personnel who are not covered by the first paragraph may be given authorisation on application. In the decision, weight shall be given to the consideration of patient safety, the content and purpose of the education, the extent to which the profession is practised independently and the consideration of harmonisation with other countries."
+]
+}
+}

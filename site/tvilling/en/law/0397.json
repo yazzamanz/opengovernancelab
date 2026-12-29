@@ -1,0 +1,419 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"d92da873a5b5": [
+"",
+"Approval of votes cast and ballot papers, counting and keeping of records, etc."
+],
+"2521e54dccb0": [
+"",
+"Distribution of seats and declaration of elected representatives in Storting elections"
+],
+"7d0e8ba6b60b": [
+"",
+"Distribution of seats and declaration of elected representatives in county council elections"
+],
+"eb7f3f9bae9d": [
+"",
+"Distribution of seats and declaration of elected representatives in municipal council elections"
+],
+"f98571e42e32": [
+"",
+"Majority elections in municipal council elections"
+],
+"c225ffa887ed": [
+"",
+"Approval of elections"
+],
+"1e9a91b0f49c": [
+"",
+"Appeals"
+],
+"fb9ba96e96dc": [
+"",
+"Repeat elections"
+],
+"9c77f832fa4a": [
+"",
+"Extended or postponed poll or repeat election in the event of extraordinary events"
+],
+"85c0b3fad302": [
+"",
+"New election settlement during the term"
+],
+"6d94d38a363d": [
+"",
+"Right to vote and electoral register"
+],
+"a2dd3a51feb4": [
+"",
+"Use of an electronic election administration system"
+],
+"e5f7cde4923a": [
+"",
+"Eligibility for election and duty to accept office"
+],
+"ad4a0e3216c7": [
+"",
+"Electoral bodies"
+],
+"ddd8cb6b16f0": [
+"",
+"List proposals"
+],
+"156e9f49bae1": [
+"",
+"Common provisions for voting in Norway"
+],
+"762a205966a4": [
+"",
+"Advance voting in Norway"
+],
+"c9bf917d600d": [
+"",
+"Advance voting abroad"
+],
+"d89258793e73": [
+"",
+"Voting at the poll"
+],
+"667062f14e87": [
+"Purpose and scope of the Act",
+"(1) The Act shall ensure free and secret elections that inspire confidence.\n(2) The Act applies to elections of representatives to the Storting, county councils and municipal councils."
+],
+"ca224be7518d": [
+"Right to vote in Storting elections",
+"(1) Norwegian nationals who have reached the age of 18 or will reach the age of 18 by the end of the election year have the right to vote in Storting elections if they are or have been registered in the population register as resident in Norway.\n(2) Norwegian staff at diplomatic and consular missions abroad have the right to vote regardless of whether they are or have been registered in the population register as resident in Norway. The same applies to members of the staff's households."
+],
+"62617e2aaef6": [
+"Right to vote in county council elections and municipal council elections",
+"(1) Norwegian nationals who have reached the age of 18 or will reach the age of 18 by the end of the election year have the right to vote in county council elections and municipal council elections if they are or have been registered in the population register as resident in Norway.\n(2) § 2-1 second paragraph applies correspondingly.\n(3) Persons who are not Norwegian nationals have the right to vote if they have reached the age of 18 or will reach the age of 18 by the end of the election year and either\na. have been registered in the population register as resident in Norway for the last three years before election day or\nb. are nationals of another Nordic country and have been registered in the population register as resident in Norway no later than 30 June of the election year."
+],
+"64443e278a39": [
+"Responsibility for establishing and updating the electoral register",
+"(1) The Ministry shall establish and update the electoral register. The electoral register shall be updated up to and including the Saturday before election day. For county council elections and municipal council elections, a joint electoral register shall be established.\n(2) The Ministry shall ensure that all municipalities and county authorities receive an electoral register on 2 January of the election year."
+],
+"4ca8b96f929b": [
+"Access to the population register",
+"The Ministry, county authorities and municipalities may, notwithstanding any duty of confidentiality, obtain the information from the population register that is necessary to conduct elections."
+],
+"37e6becf679a": [
+"Use of personal data in the development and testing of IT systems",
+"The Ministry may process personal data obtained in order to develop and test IT systems for the electoral register if it is impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data."
+],
+"fa0e11cdae93": [
+"The municipality in which voters shall be entered in the electoral register",
+"(1) Persons with the right to vote who are resident in Norway shall be entered in the electoral register in the municipality where they were registered in the population register as resident on 30 June of the election year.\n(2) Persons with the right to vote who are staying on Svalbard or Jan Mayen shall be entered in the electoral register in the municipality where they were last registered in the population register as resident.\n(3) Persons with the right to vote who are resident outside Norway, and who have been registered in the population register as resident in Norway during the last 10 years before election day, shall be entered in the electoral register in the municipality where they were last registered in the population register as resident.\n(4) Persons with the right to vote who have not been registered in the population register as resident in Norway during the last 10 years before election day shall, if they vote, be entered in the electoral register in the municipality where they were last registered in the population register as resident.\n(5) Norwegian staff at diplomatic and consular missions abroad who have not been registered in the population register as resident in a municipality in Norway before they are employed shall be entered in the electoral register in the City of Oslo. The same applies to members of the staff's households."
+],
+"e147ca8bc14e": [
+"Making the electoral register available for public inspection",
+"(1) The electoral committee shall make the electoral register available for public inspection. The electoral register shall remain available up to and including election day.\n(2) The electoral committee shall announce when and where the electoral register will be made available and at the same time provide information on how voters are to proceed to have errors in the electoral register corrected."
+],
+"ec2e8463d7cf": [
+"Correction of the electoral register",
+"(1) Persons who believe that they themselves or others have wrongly been entered in or omitted from the electoral register in the municipality may demand that the error be corrected.\n(2) A written and reasoned demand for correction of the electoral register shall be sent to the electoral committee in the municipality."
+],
+"1cdb4d11e63e": [
+"Notification of changes in the electoral register",
+"If the electoral register is changed following a demand for correction, or after the electoral committee has become aware of errors, the electoral committee shall as soon as possible notify the persons concerned of the change. The electoral committee shall also give such notification if a demand for correction is not granted."
+],
+"e720faf270e7": [
+"Information to voters on the right to vote",
+"The Ministry shall ensure that all persons who have the right to vote and who are registered in the population register as resident in Norway receive information on the municipality in which they may vote at the poll. This nevertheless does not apply to persons with a residential address on Svalbard or Jan Mayen."
+],
+"70f739c4c44c": [
+"Regulations",
+"The Ministry may issue regulations on\na. entry in the electoral register, and processing and updating of the electoral register\nb. entry in the electoral register of persons who have a blocked address in the population register under the Population Register Act § 10-4, cf. the Protection Instructions § 2\nc. the electoral register made available for public inspection\nd. access to and use of copies of the electoral register\ne. the communication and content of information to voters."
+],
+"d04d53a47d14": [
+"Eligibility for election in Storting elections",
+"Persons who have the right to vote in Storting elections and are not excluded from election under § 3-3 are eligible for election to the Storting."
+],
+"616a069b5d8e": [
+"Eligibility for election in county council elections and municipal council elections",
+"Persons who have the right to vote in county council elections and municipal council elections are eligible for election to the county council or the municipal council if the following conditions are met:\na. He or she is on election day registered in the population register as resident in the municipality in the case of municipal council elections or in one of the municipalities in the county in the case of county council elections.\nb. He or she is not excluded from election under § 3-3."
+],
+"560caa022993": [
+"Persons excluded from election",
+"(1) The following are excluded from election to the Storting:\na. justices of the Supreme Court\nb. employees of the ministries, except for state secretaries and political advisers\nc. employees of the foreign service.\n(2) The following are excluded from election to the county council or the municipal council:\na. the county governor and the assistant county governor\nb. the chief executive of the county authority or the municipality and his or her deputy\nc. directors of service areas, heads of agencies and managers at a corresponding level in the county authority or the municipality\nd. secretaries to the county council or the municipal council\ne. the person responsible for the accounting function in the county authority or the municipality\nf. those who audit the county authority or the municipality\ng. employees of the secretariat of the county executive board or the municipal executive board who have been delegated authority by the board.\n(3) Those who would otherwise have been excluded from election to the county council or the municipal council because of their position are nevertheless eligible for election if they leave the position before the county council or the municipal council takes office."
+],
+"e988b5375c4f": [
+"Duty to accept office",
+"(1) Everyone has a duty to allow themselves to be entered on an electoral list, unless they give written notification that they do not wish to be entered on the electoral list in question within the time limit set by the district electoral committee, the county electoral committee or the electoral committee.\n(2) Everyone who is elected as a representative to the Storting, county councils or municipal councils has a duty to accept election."
+],
+"a6306a90e7dc": [
+"The National Electoral Committee",
+"(1) After each Storting election, the Storting shall appoint a National Electoral Committee which serves for four years from 1 January at the second turn of the year after the Storting election. The National Electoral Committee shall consider appeals concerning the election, cf. § 16-1 letters a to e, g and h. The National Electoral Committee shall perform its tasks autonomously and independently of the Storting.\n(2) The National Electoral Committee shall have five members. The chair and two other members shall be judges. Three joint deputy members shall be appointed for the members who are judges, and two joint deputy members for the other members. The members and deputy members may be reappointed.\n(3) The following persons may not be appointed to the National Electoral Committee:\na. members of the Government\nb. representatives and deputy representatives to the Storting\nc. members and deputy members of county councils and municipal councils\nd. state secretaries and political advisers in the ministries and at the Storting.\n(4) Members and deputy members of the National Electoral Committee who stand for election to the Storting, a county council or a municipal council shall leave the National Electoral Committee.\n(5) The Ministry shall appoint a secretariat for the National Electoral Committee. The secretariat is independent in its work of preparing cases for the National Electoral Committee.\n(6) The Storting determines the remuneration of the members and deputy members of the National Electoral Committee."
+],
+"8e92a2a206c0": [
+"Leaving office as a member or deputy member of the National Electoral Committee",
+"(1) The Storting may release a member or deputy member of the National Electoral Committee from office when he or she requests it for personal reasons or has grossly breached duties that follow from the office.\n(2) In special cases, the Storting may release one or more members or deputy members from office if it is necessary to enable the National Electoral Committee to perform its tasks.\n(3) A decision to release a member or a deputy member from office is made by an ordinary majority when he or she personally requests to be released from office. In other cases, the decision is made by two thirds of the votes.\n(4) When a member or deputy member of the National Electoral Committee dies or leaves office, the Storting shall appoint a new member or deputy member for the remainder of the term."
+],
+"4811ed4461bd": [
+"District electoral committee",
+"(1) In Storting elections, each constituency shall have a district electoral committee with at least three members. One joint district electoral committee may be elected for all the constituencies in the county. The county council itself elects the chair, deputy chair and other members and deputy members of the district electoral committee.\n(2) In Storting elections, the electoral committee in the City of Oslo functions as the district electoral committee in the Oslo constituency. § 10-13, § 10-14 first, third and fifth paragraphs and § 10-15 third paragraph do not apply to the conduct of Storting elections in the Oslo constituency."
+],
+"a94924ee0fcc": [
+"County electoral committee",
+"In county council elections, each constituency shall have a county electoral committee with at least three members. The county council itself elects the chair, deputy chair and other members and deputy members of the county electoral committee."
+],
+"440ac8bb109a": [
+"Electoral committee",
+"Each municipality shall have an electoral committee with at least three members. The municipal council itself elects the chair, deputy chair and other members and deputy members of the electoral committee."
+],
+"38af15099bab": [
+"Requirements for list proposals",
+"(1) A list proposal shall have a heading and must contain information on\na. which election the list proposal applies to\nb. which candidates are standing for election on the list proposal\nc. who has signed the list proposal.\n(2) The heading of the list proposal shall state the party or group that has submitted the proposal. If the list proposal has been submitted by a registered political party, the heading shall be the registered name of the party. The heading must otherwise not be capable of being confused with the name of a registered political party or a registered Sami political entity or with the heading of other list proposals in the same constituency.\n(3) The candidates shall be listed with first name, surname and year of birth. Their position or place of residence may be entered on the list proposal. This shall be done if it is necessary to avoid confusion of the candidates. On joint lists, information may be given on the candidates' affiliation to the various groups behind the list proposal. If a list proposal contains information on position, place of residence or group affiliation, such information shall be given for all the candidates on the list proposal.\n(4) The list proposal shall not contain any information to voters other than that which follows from this section.\n(5) Candidates may appear on only one list proposal in the constituency. The same party or the same group may put forward only one list in each constituency."
+],
+"e4192da8e6d1": [
+"Number of candidates on the list proposal",
+"(1) In Storting elections, the list proposal shall contain at least the names of as many candidates as there are representatives to be elected from the constituency. The proposal may contain a maximum of six more names than the number of representatives to be elected from the constituency.\n(2) In county council elections and municipal council elections, the list proposal shall contain the names of at least seven candidates. The proposal may contain a maximum of six more names than the number of representatives to be elected.\n(3) The names of the candidates shall be set out in order."
+],
+"1d13f266930d": [
+"Additional votes in municipal council elections",
+"(1) In municipal council elections, a certain number of the top candidates on the list proposal may be given additional votes. Additional votes may be given to\na. up to four candidates when the municipal council has from 11 to 23 members\nb. up to six candidates when the municipal council has from 25 to 53 members\nc. up to ten candidates when the municipal council has 55 or more members.\n(2) Candidates with additional votes receive an addition to their personal vote total equal to 25 per cent of the number of votes the list receives in the election.\n(3) The names of candidates with additional votes shall appear at the top of the list proposal and in bold type."
+],
+"c2c127a09e8d": [
+"Number of signatures on the list proposal",
+"(1) List proposals from parties that are registered in the Register of Political Parties, and that at the previous Storting election received at least 5,000 votes in the whole country, shall be signed by two board members of the party's branch with responsibility for the constituency to which the list applies. The same applies to parties that have been registered in the Register of Political Parties after the previous Storting election. If a registered political party puts forward a list proposal together with an unregistered group, the provisions of the second paragraph nevertheless apply.\n(2) Other list proposals shall be signed by at least as many persons as correspond to one per cent of the number of persons with the right to vote at the previous election in the constituency. In municipal council elections, the list proposal shall nevertheless be signed by at least as many persons as there are members to be elected to the municipal council.\n(3) The signatories must have the right to vote in the constituency and may sign only one list proposal."
+],
+"1e7bf72cb102": [
+"Annexes to the list proposal",
+"The following information shall be enclosed with the list proposal:\na. an overview of the date of birth and residential address of the persons who have signed the list proposal\nb. an overview of the candidates' dates of birth\nc. an assurance from candidates who are not registered in the population register as resident in the county in the case of county council elections or in the municipality in the case of municipal council elections, that they will be registered there in the population register on election day\nd. an assurance from candidates who because of their position are not eligible for election in county council elections or municipal council elections, that they will leave the position before the county council or the municipal council takes office."
+],
+"4f86fc227e68": [
+"List representatives and list committees",
+"(1) If a list proposal from a registered political party is signed by two board members of the party's branch with responsibility for the constituency to which the list applies, cf. § 5-4 first paragraph, these two board members are the list representative and deputy representative for the list proposal. The board of the branch is the list committee.\n(2) For other list proposals, the two top signatories on the list proposal are the list representative and deputy representative respectively. The five top signatories are the list committee, and the next three are deputy representatives."
+],
+"fd2b4c2ffb7c": [
+"Time limit for submitting the list proposal",
+"(1) The time limit for submitting a list proposal is 12 noon on 31 March of the election year.\n(2) In Storting elections and county council elections, the list proposal is regarded as submitted when it has been received by the county authority.\n(3) In municipal council elections, the list proposal is regarded as submitted when it has been received by the municipality.\n(4) If, in municipal council elections, fewer than two list proposals have been submitted when the time limit expires, the municipal council itself may postpone the time limit to no later than 12 noon on 30 April."
+],
+"f8b4806e2a1e": [
+"Withdrawal of the list proposal",
+"(1) The list committee may withdraw the list proposal.\n(2) Notification of withdrawal shall be given to the district electoral committee in Storting elections, to the county electoral committee in county council elections and to the electoral committee in municipal council elections.\n(3) The notification shall have been received by the county authority in Storting elections and county council elections and by the municipality in municipal council elections before the list proposal has been approved."
+],
+"47d5139d5532": [
+"Responsibility for approving the list proposal",
+"(1) In Storting elections, the district electoral committee itself approves or rejects list proposals and withdrawals of list proposals.\n(2) In county council elections, the county electoral committee itself approves or rejects list proposals and withdrawals of list proposals.\n(3) In municipal council elections, the electoral committee itself approves or rejects list proposals and withdrawals of list proposals.\n(4) Decisions on approval or rejection shall be made no later than 1 June of the election year."
+],
+"aba02ee4166a": [
+"The electoral authorities' processing of the list proposals",
+"(1) The list proposals shall be made available for public inspection as they are received.\n(2) The electoral authorities shall check that a list proposal meets the requirements of this Act.\n(3) If the list proposal does not meet the requirements, the electoral authorities shall give the list representative of the list proposal a time limit of seven days to correct the list proposal.\n(4) The electoral authorities shall notify all candidates on the list proposals that they have been entered on a list proposal, and inform them that under § 3-4 the candidates have the right to be exempted from appearing on the electoral list.\n(5) If it is unclear who has the right to represent a registered political party at local level, and thus the right to put forward a list for the party, the electoral authorities shall obtain a statement from the party's executive body and base their decision on it, cf. the Political Parties Act § 3 second paragraph letter b.\n(6) The electoral authorities shall order signatories or candidates who appear on several list proposals in the constituency to state within a specified time limit which list proposal they wish to appear on. If they do not reply within the time limit, they shall be entered on the list proposal that was received first."
+],
+"a44d134f1bac": [
+"Changes to the list proposal after the time limit for submission",
+"(1) After the time limit for submission of list proposals has expired, the list representative of the list proposal may make only the changes that are necessary to bring the list proposal into conformity with the requirements of this Act.\n(2) If a candidate is deleted from the list proposal, the list may be supplemented with a new name. The list representative of the list proposal may in that case decide whether the name is to be put in the vacant place, or whether the subsequent candidates are to move up in unchanged order and the list is then to be supplemented with a new name at the bottom. The list representative shall enclose a declaration from the new candidate that he or she is willing to stand as a candidate on the list. § 5-5 letters b to d apply correspondingly."
+],
+"0fee2249d409": [
+"Announcement of electoral lists",
+"When the list proposals have been approved, the electoral authorities shall make the electoral lists available for public inspection. The electoral authorities shall announce what the headings of the electoral lists are and where the lists have been made available."
+],
+"0df8faf73a55": [
+"Printing of ballot papers",
+"(1) In Storting elections, county council elections and municipal council elections, the Ministry is responsible for the printing of ballot papers containing the names of the registered political parties that at the previous Storting election received at least 5,000 votes in the whole country, and the names of parties that have been registered in the Register of Political Parties after the previous Storting election.\n(2) In Storting elections, the district electoral committee is responsible for the printing of ballot papers for the electoral lists in the constituency.\n(3) In county council elections, the county electoral committee is responsible for the printing of ballot papers for the electoral lists in the constituency.\n(4) In municipal council elections, the electoral committee is responsible for the printing of ballot papers for the electoral lists in the municipality.\n(5) The ballot papers under the first paragraph shall be ready for use when advance voting starts on 1 July.\n(6) The ballot papers under the second to fourth paragraphs shall be ready for use when ordinary advance voting starts on 10 August."
+],
+"bd3dcc82d828": [
+"Regulations",
+"The Ministry may issue regulations on\na. requirements for electronic signatures under § 5-4 when an approved digital solution is used\nb. submission of list proposals in an approved digital solution and on paper\nc. processing of list proposals\nd. the design, printing and dispatch of ballot papers."
+],
+"5f31bb85ff2f": [
+"Announcement of when and where voters may vote",
+"(1) The electoral committee shall announce when and where voters may vote.\n(2) The Governor of Svalbard shall announce when and where voters may vote on Svalbard."
+],
+"21394a94a5ab": [
+"Responsibility for the voting in a polling station",
+"In each polling station there shall be a head and a deputy head responsible for the voting. This does not apply to voting under § 7-1 second and third paragraphs."
+],
+"6b9974be2f9e": [
+"Number of election officials for voting that does not take place in a polling station",
+"If the voting does not take place in a polling station, two election officials shall receive the vote. This nevertheless does not apply to voting under § 7-1 second and third paragraphs."
+],
+"f309211ef09e": [
+"Persons who may not be election officials in the polling stations or receive votes",
+"(1) Persons who are entered on an electoral list in the Storting election or the county council election may not be election officials in the polling stations or receive votes in the municipalities in the constituency.\n(2) Persons who are entered on an electoral list in the municipal council election may not be election officials in the polling stations or receive votes in the municipality."
+],
+"3d464108d6b1": [
+"Ballot boxes",
+"Ballot boxes used for the voting shall be sealed."
+],
+"d1556c808f2d": [
+"Rules of order",
+"(1) Influencing voters is not permitted in the polling station.\n(2) In the polling station and its immediate vicinity, it is not permitted to carry out acts that may disturb the election.\n(3) Unauthorised persons are not permitted to monitor who votes.\n(4) The election officials shall prevent unauthorised persons from gaining knowledge of the use of the ballot papers of the various electoral lists.\n(5) The head or deputy head of the polling station may expel persons who act in contravention of the rules in this section."
+],
+"9f13d84a7403": [
+"Universal design",
+"(1) The electoral committee shall ensure that the polling stations are universally designed, cf. the Equality and Anti-Discrimination Act § 17. Voters shall be able to enter the polling stations without help.\n(2) If there are special reasons for doing so, the voting may be held in premises that voters cannot enter without help. The electoral committee shall announce which polling stations this applies to."
+],
+"1795fed2913c": [
+"Right to guidance and assistance",
+"(1) Voters have the right to guidance on how to vote.\n(2) A voter who because of a disability cannot vote alone may, if he or she so wishes, receive help from an election official or another person designated by the voter. Persons who through such help learn how the voter has voted have a duty of confidentiality in this regard. An election official shall make the voter's helper aware of this duty of confidentiality.\n(3) If an election official considers that the voter does not meet the requirements for receiving help under the second paragraph, the head or deputy head of the polling station decides whether the voter meets the requirements."
+],
+"648478027b44": [
+"Secret voting",
+"(1) The voter shall, screened off and unseen, choose a ballot paper, make any changes and fold the ballot paper, so that it is not visible what the voter has voted.\n(2) The ballot papers shall be placed so that it is not visible to unauthorised persons which ballot paper the voter takes."
+],
+"a88cd728c100": [
+"Right to give personal votes",
+"(1) In county council elections and municipal council elections, voters may give candidates on the ballot paper personal votes by putting a cross in the box beside the candidates' names.\n(2) In municipal council elections, voters may in addition give personal votes to candidates on other electoral lists by entering the names of the candidates on the ballot paper (cross-list votes). Such personal votes may be given to up to as many candidates as correspond to 1/4 of the number of members to be elected to the municipal council. Voters may nevertheless always give a personal vote to at least five candidates from other lists. When a voter gives a personal vote to a candidate on another list, one list vote is transferred to the list on which this candidate is entered.\n(3) Other changes to the ballot paper are not counted in the election settlement."
+],
+"9574e1e89add": [
+"Proof of identity",
+"(1) Voters shall show proof of identity.\n(2) If a voter cannot show proof of identity, but is known to the vote receiver, the vote receiver may instead confirm the voter's identity.\n(3) An employee who shows proof of identity may confirm the identity of voters who are residents or patients at health and care institutions or voters who are inmates in prisons."
+],
+"3c91f5da9474": [
+"Voting outside the polling station",
+"If a voter cannot enter the polling station, two election officials shall receive the voter's vote immediately outside the polling station. The voter shall be able to vote unseen."
+],
+"b205c80ea7e5": [
+"Storage and transport of election materials",
+"The electoral committee shall ensure that the election materials are stored and transported in a secure manner."
+],
+"5c7962d134b9": [
+"Regulations",
+"The Ministry may issue regulations on\na. announcement of the time and place of voting\nb. universal design of polling stations and election equipment\nc. announcement under § 6-7 second paragraph second sentence\nd. the organisation and conduct of the voting\ne. the dispatch of advance votes\nf. the storage, transport and handover of election materials\ng. requirements for postal voting\nh. requirements for proof of identity."
+],
+"9b19f6036d59": [
+"When voters may vote in advance",
+"(1) Voters may vote in advance in Norway from 10 August up to and including the Friday before election day. The electoral committee itself decides the opening hours of the polling stations. Voters who have arrived before closing time shall be allowed to vote.\n(2) Voters who cannot vote under the first paragraph may vote in advance from 1 July and until ordinary advance voting starts on 10 August (early voting). The voters shall contact the municipality and ask to be allowed to vote.\n(3) Voters on Svalbard and Jan Mayen may vote in advance from 1 July up to and including the second-last Friday before election day."
+],
+"f74d8f3adbd4": [
+"Where voters may vote in advance",
+"(1) Voters may vote in advance in all municipalities.\n(2) The electoral committee itself decides where voters may vote in advance. The polling stations shall be suitable for voting.\n(3) Voters who are residents or patients at health and care institutions, or inmates in prisons, shall be able to vote in advance there.\n(4) Voters who because of illness or disability cannot vote in advance at the places where the electoral committee has decided that advance voting is to take place may, on application, vote in advance where they are staying. Such applications must have been received by the municipality by 12 noon on the Thursday before election day. This paragraph does not apply to voters on Svalbard and Jan Mayen.\n(5) The Governor of Svalbard decides where on Svalbard voters may vote in advance.\n(6) The Ministry decides where on Jan Mayen voters may vote in advance."
+],
+"bcd10f65bf69": [
+"Appointment of vote receivers on Svalbard and Jan Mayen",
+"(1) The Governor of Svalbard appoints vote receivers on Svalbard.\n(2) The Ministry appoints vote receivers on Jan Mayen."
+],
+"88ff0d3dd719": [
+"Electronic electoral register",
+"The municipality shall use an electronic electoral register for the advance voting."
+],
+"0403507cdf3c": [
+"How voters may vote in advance in their own municipality",
+"(1) If a voter who votes in advance is entered in the electoral register in the municipality, the vote receiver shall stamp the ballot paper and put a cross beside the voter's name. The voter shall put the ballot paper in a ballot box.\n(2) If the vote receiver cannot put a cross beside the voter's name in the electoral register, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a cover envelope and seal the cover envelope. The voter shall put the cover envelope in a ballot box.\n(3) If the vote receiver, because of a lack of connection with the electronic electoral register, cannot put a cross beside the voter's name in the electoral register, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a contingency envelope and seal the envelope. The voter shall put the contingency envelope in a ballot box.\n(4) The electoral committee itself may in special cases decide that at certain places for receiving advance votes a ballot paper envelope and a cover envelope shall be used instead of the ballot paper being put directly in a ballot box. The voting then takes place in accordance with the second paragraph."
+],
+"9c3135867c80": [
+"How voters may vote in advance outside their own municipality",
+"If a voter who votes in advance is not entered in the electoral register in the municipality, the voter shall use a ballot paper envelope. After the ballot paper has been stamped, the voter shall put it in a ballot paper envelope and seal the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a cover envelope and seal the cover envelope. The voter shall put the cover envelope in a ballot box."
+],
+"078f22319ec4": [
+"How voters may vote in advance on Svalbard and Jan Mayen",
+"A voter who votes in advance on Svalbard or Jan Mayen shall put the ballot paper in a ballot paper envelope and seal it. The vote receiver shall put the ballot paper envelope in a cover envelope, seal the cover envelope and then enter on the cover envelope\na. the name and address of the electoral committee\nb. the voter's name and national identity number\nc. the voter's address registered in the population register on 30 June of the election year, or the last address in Norway if the voter has given notification of moving abroad\nd. the time and place of the voting."
+],
+"1c44bca35e19": [
+"How voters may vote in advance before ordinary advance voting (early voting)",
+"In the case of early voting under § 7-1 second paragraph, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a cover envelope and seal the cover envelope. The voter shall put the cover envelope in a ballot box."
+],
+"bb3e7cb5bf5f": [
+"When voters may vote in advance",
+"Voters abroad may vote in advance in the period from 1 July up to and including the second-last Friday before election day."
+],
+"3a795aa0de79": [
+"Who may receive advance votes",
+"(1) Posted foreign service employees at Norwegian foreign service missions, except at honorary missions, are vote receivers abroad. The Ministry of Foreign Affairs may appoint vote receivers at honorary Norwegian foreign service missions. The head of mission may appoint one or more of the mission's locally employed staff as vote receivers.\n(2) The Ministry appoints vote receivers at other places abroad."
+],
+"cb26128129d1": [
+"Where voters may vote in advance",
+"(1) Voters abroad may vote in advance at Norwegian foreign service missions. They may vote at honorary Norwegian foreign service missions only if the Ministry of Foreign Affairs has appointed vote receivers there. The head of mission may decide that voters may vote in advance outside the premises of the mission.\n(2) The Ministry decides where else voters may vote abroad."
+],
+"2e8f62e9491a": [
+"How voters may vote in advance",
+"(1) §§ 6-6 first paragraph, 6-8, 6-9, 6-10, 6-11 and 6-13 apply correspondingly.\n(2) The voter shall put the ballot paper in a ballot paper envelope and seal it. The vote receiver shall put the ballot paper envelope in a cover envelope, seal the cover envelope and then enter on the cover envelope\na. the name and address of the electoral committee\nb. the voter's name and national identity number\nc. the voter's address in Norway registered in the population register on 30 June of the election year, or the last address if the voter has given notification of moving abroad\nd. the time and place of the voting."
+],
+"c0098e8f918f": [
+"Postal voting",
+"(1) Voters who are staying abroad, and who do not have the opportunity to go to a vote receiver, may vote by post without a vote receiver being present.\n(2) The voters are responsible for voting in advance so early that the votes are received by the electoral committee by 17:00 on the day after election day."
+],
+"5a3eab0560c1": [
+"When voters may vote",
+"(1) Storting elections shall be held in all municipalities on the same Monday in the month of September in the last year of each Storting term.\n(2) County council elections and municipal council elections shall be held in all municipalities on the same Monday in the month of September every four years. The elections are held in the second year of each Storting term.\n(3) The King in Council determines election day under the first and second paragraphs.\n(4) The municipal council itself may decide that at one or more places in the municipality an election shall also be held on the Sunday before election day. This Sunday and election day together constitute the poll. If the municipality is to have Sunday voting, the electoral committee shall inform the Norwegian Directorate of Elections of this no later than 31 May of the election year.\n(5) The electoral committee itself decides when the polling stations are to open and close. The municipal council itself may, with the support of at least 1/3 of the members, decide to keep the polling stations open longer than the electoral committee has decided.\n(6) On election day, the polling stations close no later than 21:00. Voters who have arrived before closing time shall be allowed to vote."
+],
+"8dd89555d801": [
+"Polling districts",
+"The municipal council decides how the municipality is to be divided into polling districts. The authority may be delegated to the electoral committee. The electoral committee shall no later than 31 March of the election year inform the central cadastral authority of changes in the division into polling districts."
+],
+"71d1e720549a": [
+"Where voters may vote",
+"(1) At the poll, voters may vote only in the municipality where they are or shall be entered in the electoral register.\n(2) The electoral committee itself decides where voters may vote. There shall be one polling station for each polling district.\n(3) The electoral committee may set up extra polling stations for a polling district if it is necessary to ensure that voters have the opportunity to vote.\n(4) The polling stations shall be suitable for voting."
+],
+"4d40c80a04ac": [
+"Use of an electronic electoral register or a paper electoral register",
+"The electoral committee itself may choose whether the municipality is to use an electronic electoral register or a paper electoral register at the poll. The electoral committee shall no later than 31 May of the election year inform the Norwegian Directorate of Elections of which type of electoral register the municipality is to use."
+],
+"2e5c56ce2553": [
+"How voters may vote in polling stations with an electronic electoral register",
+"(1) If the voter is entered in the electoral register of the municipality, the vote receiver shall stamp the ballot paper and put a cross beside the voter's name. The voter shall put the ballot paper in a ballot box.\n(2) If the vote receiver cannot put a cross beside the voter's name in the electoral register, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a cover envelope and seal the cover envelope. The voter shall put the cover envelope in a ballot box.\n(3) If the vote receiver, because of a lack of connection with the electronic electoral register, cannot put a cross beside the voter's name in the electoral register, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a contingency envelope and seal the envelope. The voter shall put the contingency envelope in a ballot box. In municipalities with two-day elections, any contingency votes received on Sunday shall be processed and marked off in the electronic electoral register before the polling stations open on Monday."
+],
+"d8edc7b3f40a": [
+"How voters may vote in polling stations with a paper electoral register",
+"(1) If the voter is entered in the electoral register of the polling district, the vote receiver shall stamp the ballot paper and put a cross beside the voter's name. The voter shall put the ballot paper in a ballot box.\n(2) If the vote receiver cannot put a cross beside the voter's name in the electoral register, the vote receiver shall stamp the ballot paper before the voter puts it in a ballot paper envelope and seals the envelope. The vote receiver shall put the ballot paper envelope together with information on the voter's identity in a cover envelope and seal the cover envelope. The voter shall put the cover envelope in a ballot box."
+],
+"e2489485365e": [
+"Approval of votes cast if the ballot paper has been put in a ballot box without the use of a ballot paper envelope",
+"If the ballot paper has been put in a ballot box without the use of a ballot paper envelope, the vote cast is approved when the vote receiver has put a cross beside the voter's name in the electoral register."
+],
+"d9406b55e698": [
+"Approval of votes cast if the ballot paper has been put in a ballot paper envelope",
+"(1) If the ballot paper has been put in a ballot paper envelope, the vote cast shall be approved by the electoral committee, which puts a cross beside the voter's name in the electoral register, if the following conditions are met:\na. The voter is entered in the electoral register in the municipality.\nb. It can be established who the voter is.\nc. The vote cast has been delivered at a place where voters may vote.\nd. It is not more likely than not that the cover envelope has been opened.\ne. The voter has not previously had a vote cast approved.\nf. The vote cast has been received by the electoral committee after advance voting has started and by 17:00 on the day after election day.\n(2) The first paragraph letter c does not apply to postal voting.\n(3) The voter's vote cast is approved when the voter has been marked off in the electoral register.\n(4) Advance votes cast shall be approved before the poll as far as possible."
+],
+"87708f3becd9": [
+"Approval of ballot papers",
+"(1) A ballot paper shall be approved if\na. it has an official stamp\nb. it is apparent which election it applies to\nc. it is apparent which party or which group the voter has voted for\nd. the party or group is putting forward a list in the constituency.\n(2) A blank ballot paper shall be approved if the conditions in the first paragraph letters a and b are met.\n(3) A ballot paper for another constituency may be approved only if it applies to a registered political party or is blank.\n(4) If a printed ballot paper differs from the electoral list, it shall be regarded as identical to the electoral list. If the list of candidates on a printed ballot paper differs from that on the electoral list, the electoral authorities shall disregard the voters' personal votes."
+],
+"0d7dffad3f0b": [
+"Responsibility for approval of ballot papers that have been put in a ballot paper envelope, and of ballot papers where there is doubt as to whether they are to be approved",
+"The electoral committee decides whether ballot papers from approved votes cast where the ballot paper has been put in a ballot paper envelope are to be approved. The electoral committee also decides whether doubtful ballot papers that have been set aside are to be approved."
+],
+"f648785aebb6": [
+"Principles for counting ballot papers",
+"(1) All ballot papers shall be counted twice in the municipality.\n(2) Ballot papers cast in advance and ballot papers cast at the poll shall be counted separately.\n(3) The district electoral committee, the county electoral committee and the electoral committee themselves decide where the ballot papers are to be counted unless otherwise provided in this Act.\n(4) The counting shall be public."
+],
+"3a701362fd53": [
+"Persons who may not take part in the counting",
+"(1) Persons who are entered on an electoral list in the Storting election or the county council election may not take part in the counting in the constituency or in one of the municipalities in the constituency.\n(2) Persons who are entered on an electoral list in the municipal council election may not take part in the counting in the municipality."
+],
+"b0d3ba1301fd": [
+"Responsibility for the first count",
+"(1) The electoral committee is responsible for the first count of ballot papers cast in advance.\n(2) The head of the polling station is responsible for the first count of ballot papers cast at the poll.\n(3) The electoral committee is responsible for the first count of ballot papers cast in a ballot paper envelope, and for doubtful ballot papers that have been set aside."
+],
+"2177cfd5de1d": [
+"Conduct of the first count",
+"(1) The first count of ballot papers shall be carried out manually.\n(2) Advance votes cast in the voter's own municipality shall be counted for each individual polling station. This applies only if at least 60 advance votes have been received in the polling station.\n(3) At the poll, ballot papers that have been put in a ballot box without the use of a ballot paper envelope shall be counted in the polling station if the part of the electoral register to which the count applies contains at least 100 names. No separate count shall be made of ballot papers cast in extra polling stations. These shall be counted together with the ballot papers cast in the ordinary polling station in the polling district.\n(4) The first count of ballot papers cast in advance shall start no later than four hours before the last polling station in the municipality closes. The count may start at the earliest on the day before election day, and only if at least 60 advance votes cast have been received. If at least 60 advance votes cast have not been received, the count shall start as soon as all advance votes cast have been approved.\n(5) Before the first count starts, 30 advance votes cast shall be set aside and mixed with advance votes cast that are received after the count has begun.\n(6) The first count of ballot papers cast at the poll shall start as soon as possible after the voting at the poll has ended.\n(7) The result of the first count shall be announced."
+],
+"dd2f640940b3": [
+"Handover of materials to the electoral committee from the polling station at the poll",
+"(1) The head of the polling station shall ensure that the electoral committee receives as soon as possible:\na. approved ballot papers\nb. votes cast and ballot papers that have been set aside\nc. a copy of the records of the poll.\n(2) The materials shall be packed in good order in properly sealed packaging and delivered by the head and deputy head of the polling station."
+],
+"6103fdaeb605": [
+"Responsibility for the second count",
+"The electoral committee is responsible for the second count of ballot papers."
+],
+"2286cb1852a4": [
+"Conduct of the second count",
+"(1) In the second count, the ballot papers from the first count shall be counted again.\n(2) The electoral committee itself decides whether the second count is to be carried out manually or by machine.\n(3) The second count of ballot papers cast in advance shall start after the first count has ended.\n(4) The second count of ballot papers cast at the poll shall start as soon as possible after the ballot papers have been received by the electoral committee.\n(5) The result of the second count shall be announced."
+],
+"3e7a7039ef62": [
+"Control in the second count and registration of personal votes",
+"(1) In municipal council elections, the electoral committee shall in the second count check the conduct of the election in the municipality and register personal votes that voters have given on the ballot papers.\n(2) In Storting elections in the Oslo constituency, the electoral committee shall in the second count check the conduct of the election in the constituency."
+],
+"12f96bb609d6": [
+"Sending of materials to the district electoral committee and the county electoral committee",
+"(1) In Storting elections and county council elections, the electoral committee shall as soon as possible send the following materials to the district electoral committee and the county electoral committee respectively:\na. approved ballot papers\nb. votes cast and ballot papers that the electoral committee has rejected\nc. copies of the records of the poll and the records of the electoral committee\nd. copies of appeals received.\n(2) If the municipality has used a paper electoral register at the poll, the electoral committee shall also enclose a copy of the paper electoral register.\n(3) The materials shall be packed in good order in properly sealed packaging and sent by the fastest possible secure method."
+],
+"86f5d87c6fad": [
+"Counting, registration of personal votes and control of the conduct of the election",
+"(1) In Storting elections, the district electoral committee shall count all the ballot papers from all the municipalities in the constituency.\n(2) In county council elections, the county electoral committee shall count all the ballot papers from all the municipalities in the county.\n(3) The district electoral committee and the county electoral committee themselves decide whether the ballot papers are to be counted manually or by machine.\n(4) When counting the ballot papers, the county electoral committee shall also register personal votes that voters have given on the ballot papers.\n(5) The district electoral committee and the county electoral committee shall check the conduct of the election in the constituency or the county on the basis of the materials sent. If the district electoral committee or the county electoral committee finds errors in the counting or errors in decisions to reject votes cast or to approve or reject ballot papers, the errors shall be corrected."
+],
+"f448821209ed": [
+"Records",
+"(1) The head of each polling station at the poll shall ensure that records are kept of the conduct of the election in the polling station.\n(2) The electoral committee shall keep records of the preparations for and conduct of the election in the municipality. In municipal council elections, the electoral committee shall keep records of the election settlement. In Storting elections, the electoral committee in the City of Oslo shall keep records of the election settlement.\n(3) In Storting elections, the district electoral committee shall keep records of its counting and control of the conduct of the Storting election in the municipalities. The district electoral committee shall also keep records of the election settlement.\n(4) In county council elections, the county electoral committee shall keep records of its counting and control of the conduct of the county council election in the municipalities. The county electoral committee shall also keep records of the election settlement."
+],
+"6d54ffbb4f83": [
+"Regulations",
+"The Ministry may issue regulations on\na. approval of votes cast and ballot papers\nb. counting of ballot papers\nc. keeping of records of elections\nd. packing, storage, transport and handover of election materials\ne. announcement of election results."
+]
+}
+}

@@ -1,0 +1,567 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"1e379c8e37ca": [
+"",
+"Chapter X. Extent of compensation. Interest."
+],
+"6426276e9ad6": [
+"",
+"Extent of compensation"
+],
+"8806b9b7c43b": [
+"",
+"Interest"
+],
+"a194b75c809f": [
+"",
+"Chapter XI. Care of the goods."
+],
+"cf0fbbf12e44": [
+"",
+"Chapter XII. Dividends and other yield."
+],
+"65826eac0980": [
+"",
+"Chapter XIII. Certain general provisions."
+],
+"0f72880b4097": [
+"",
+"Chapter XIV. Claims against previous links in the chain of sale."
+],
+"0cc29c883a22": [
+"",
+"Chapter XV. International sales."
+],
+"40ac54c95120": [
+"",
+"Chapter XVI. Commencement. Repeal of earlier Act."
+],
+"41a07de3ea45": [
+"",
+"The UN Convention of 11 April 1980 on Contracts for the International Sale of Goods."
+],
+"ecf905234834": [
+"",
+"Part I. Scope and general provisions."
+],
+"ad1f55d79338": [
+"",
+"Chapter II. General provisions."
+],
+"30def882ffe6": [
+"",
+"Part II. Formation of the contract."
+],
+"decdab5b5278": [
+"",
+"Part III. Sale of goods."
+],
+"919c71258aaf": [
+"",
+"Chapter I. General provisions."
+],
+"82e25b0a7b28": [
+"",
+"Chapter II. Obligations of the seller."
+],
+"fffff9b2f680": [
+"",
+"Section I. Delivery of the goods and handing over of documents."
+],
+"ed860e925f32": [
+"",
+"Section II. Conformity of the goods and third-party claims."
+],
+"cff050fe41ef": [
+"",
+"Section III. Remedies for breach of contract by the seller."
+],
+"03e7ef25df9a": [
+"",
+"Chapter III. Obligations of the buyer."
+],
+"c6a73c82c0e1": [
+"",
+"Section I. Payment of the purchase price."
+],
+"f24f4e901e49": [
+"",
+"Section II. Taking delivery."
+],
+"9d3cf9c99650": [
+"",
+"Section III. Remedies for breach of contract by the buyer."
+],
+"86bd013da7f4": [
+"",
+"Chapter IV. Passing of risk."
+],
+"0f3d90c7c883": [
+"",
+"Chapter V. Provisions common to the obligations of the seller and of the buyer."
+],
+"56db835ffb1b": [
+"",
+"Section I. Anticipatory breach and contracts for delivery by instalments."
+],
+"2803113670f1": [
+"",
+"Section II. Compensation."
+],
+"f35cb4862766": [
+"",
+"Section III. Interest."
+],
+"4a31acccf639": [
+"",
+"Section IV. Exemption (from liability for compensation)."
+],
+"1f55921f6075": [
+"",
+"Section V. Effects of termination."
+],
+"b51821db7082": [
+"",
+"Section VI. Preservation of the goods."
+],
+"6b93d10f72bf": [
+"",
+"Part IV. Final provisions."
+],
+"d0d3eeac1d28": [
+"",
+"Chapter II. Delivery."
+],
+"11c748cfbbb0": [
+"",
+"Chapter III. Risk in the goods."
+],
+"3748dfbd4510": [
+"",
+"Chapter IV. Characteristics of the goods; defects etc."
+],
+"37cee6af6b1f": [
+"",
+"Chapter V. The buyer's claims in the event of breach of contract by the seller."
+],
+"e596d64d22cb": [
+"",
+"Delay"
+],
+"e8917dcdf645": [
+"",
+"Defects"
+],
+"82f5c580ac5d": [
+"",
+"Defects in title etc."
+],
+"4d5884182f60": [
+"",
+"Chapter VI. Obligations of the buyer."
+],
+"d4a1781300cb": [
+"",
+"Amount of the purchase price"
+],
+"6df2a47e2088": [
+"",
+"Payment of the purchase price"
+],
+"2620f2e55ee2": [
+"",
+"The buyer's cooperation in the performance of the purchase"
+],
+"55af6936a993": [
+"",
+"Chapter VII. The seller's claims in the event of breach of contract by the buyer."
+],
+"9fcc0ace9ecf": [
+"",
+"Chapter VIII. Common rules on anticipated breach of contract, insolvency etc."
+],
+"4ddccb1f7aa0": [
+"",
+"Chapter IX. Common rules on termination or replacement delivery."
+],
+"c5b3dfe006cb": [
+"General scope.",
+"(1) The Act applies to purchases in so far as nothing else is laid down by statute. The Consumer Purchases Act applies to consumer purchases. The Sale of Real Property Act applies to the purchase of real property.\n(2) The Act also applies to the exchange of goods as far as appropriate."
+],
+"edb8dfbd1eaa": [
+"Purchase of goods to be produced. Contract for services.",
+"(1) The Act applies to orders for goods to be produced, when the party placing the order is not to supply a substantial part of the materials. The Act does not apply to contracts for the construction of a building or other installation on real property.\n(2) The Act does not apply to a contract that requires the party who is to deliver the goods also to carry out work or another service, where this constitutes the predominant part of that party's obligations."
+],
+"09441bd5c9de": [
+"Contract and trade usage.",
+"The provisions of the Act do not apply in so far as otherwise follows from the contract, established practice between the parties, or trade usage or other custom that must be considered binding between the parties."
+],
+"d475a496a8a9": [
+"International sales.",
+"For purchases that fall within the scope of the UN Convention of 11 April 1980 on Contracts for the International Sale of Goods, chapter XV of the Act applies. This does not apply to purchases where the seller has their place of business in Norway, Denmark, Finland, Iceland or Sweden and the buyer has their place of business in another of these countries (Nordic purchase)."
+],
+"873494539f6b": [
+"Purchases for collection.",
+"(1) The goods shall be kept ready for collection at the place where the seller had their place of business (or, where applicable, residence, cf. § 83) when the purchase was concluded. If the parties knew at the time of the purchase that the goods, or the consignment or place of production from which the goods are to be taken, were at another place, the goods shall be kept ready for collection there.\n(2) The goods are delivered when they have been taken over by the buyer."
+],
+"5660f738d2ac": [
+"Local delivery purchases and shipment purchases.",
+"(1) If the goods are to be brought to the buyer in the same place or within the area where the seller normally arranges for such goods to be brought out (local delivery purchase), delivery takes place when the goods are received there.\n(2) If the goods are otherwise to be sent to the buyer (shipment purchase) and nothing else follows from a transport clause or other agreement, delivery takes place when the goods are handed over to the carrier who undertakes the transport from the place of dispatch. If the seller carries out the transport themselves, delivery does not take place until the goods are received by the buyer.\n(3) If the goods are sold \"free\", \"delivered\" or \"delivered free\" with a specific place stated, they are not considered delivered until they have arrived at that place."
+],
+"63192cafe285": [
+"Additional obligations in shipment purchases.",
+"(1) If the seller is to arrange for the goods to be sent, the seller has a duty to enter into the contracts needed to have them transported to the place of destination in a suitable manner and on usual terms for such transport.\n(2) If the seller is not to take out transport insurance for the goods, the seller must, when the buyer so requests, give the information the buyer needs to be able to take out insurance.\n(3) If the seller delivers the goods to a carrier without it being clearly apparent from marking, in a transport document or in another manner that they are intended for the buyer, the seller must give the buyer such notice as makes it clear what the buyer is to receive."
+],
+"39bc17c1ae0b": [
+"Time of delivery.",
+"(1) If the goods are not to be delivered on demand or without delay, and the time for delivery does not otherwise follow from agreement either, they shall be delivered within a reasonable time after the purchase.\n(2) If a period for delivery has been agreed, the seller has the right to choose the time unless the circumstances show that the choice belongs to the buyer.\n(3) If, in a purchase for collection, the seller has the right to choose the time of delivery, the seller shall give the buyer notice in good time of when the goods can be collected."
+],
+"52c7b9664fe7": [
+"The seller's right of retention.",
+"(1) If the seller has not given credit or deferment of payment, the seller has no duty to transfer control of the goods, by handing over the goods, handing over a document or in another manner, without the purchase price being paid at the same time.\n(2) If the seller is to send the goods to another place, the seller may nevertheless not refrain from sending them, but may prevent the buyer from obtaining control before the purchase price is paid."
+],
+"d3f870e996b4": [
+"Costs.",
+"The seller bears the costs of the goods until they are delivered. This section does not apply to costs incurred because delivery is delayed as a result of circumstances on the buyer's side."
+],
+"63eb283a374d": [
+"What the risk entails.",
+"When the risk in the goods has passed to the buyer, the buyer's duty to pay the purchase price does not lapse because the goods are thereafter lost, damaged or reduced as a result of an event that is not attributable to the seller."
+],
+"fbd0e5532b26": [
+"Passing of risk.",
+"(1) The risk passes to the buyer when the goods are delivered as agreed or in accordance with §§ 6 or 7.\n(2) If the goods are not collected or received at the right time, and this is attributable to the buyer or circumstances on the buyer's side, the risk passes to the buyer when the goods have been placed at the buyer's disposal and there is a breach of contract on the buyer's part through failure to take over the goods.\n(3) If the buyer is to collect the goods at a place other than the seller's, the risk passes when the time of delivery has come and the buyer is aware that the goods have been placed at the buyer's disposal at the place of delivery."
+],
+"6c02f813eed6": [
+"Identification of the goods.",
+"The risk does not pass to the buyer until it has been made clear, by marking, a transport document or in another manner, that the goods are intended for the buyer."
+],
+"5b4f8d468270": [
+"Transit.",
+"If the purchase concerns goods in transit, the risk passes on the conclusion of the contract unless the circumstances show that the buyer has assumed the risk already from the time when the goods were handed over to the carrier who issued the transport document. The seller in any event bears the risk of loss or damage that the seller knew or ought to have known of at the time of the purchase but did not inform the buyer of."
+],
+"0f3bf1d04c01": [
+"Return in purchases with a right of return.",
+"If goods have been purchased and delivered on trial or otherwise with a right of return, the buyer bears the risk under the rules in this chapter until the goods have again been taken over by the seller."
+],
+"05b22913d0a8": [
+"Characteristics of the goods.",
+"(1) The goods shall conform to the requirements as to type, quantity, quality, other characteristics and packaging that follow from the contract.\n(2) If nothing else follows from the contract, the goods shall:\na. be fit for the purposes for which corresponding goods are normally used;\nb. be fit for a particular purpose of which the seller was or must have been aware when the purchase was concluded, except when the circumstances show that the buyer in that respect did not rely on the seller's expertise and assessment or did not have reasonable grounds for doing so;\nc. have characteristics to which the seller has referred by presenting a sample or model;\nd. be packaged in a usual or other proper manner that is needed to preserve and protect the goods.\n(3) The goods are defective if they do not conform to the requirements in this section."
+],
+"1597002cf099": [
+"Information on characteristics or use.",
+"(1) The rules on defects also apply when the goods do not correspond to information which the seller, in their marketing or otherwise, has given about the goods, their characteristics or use and which may be assumed to have influenced the purchase.\n(2) The rules in the first paragraph apply correspondingly when the goods do not correspond to information which someone other than the seller has given on the packaging of the goods, in an advertisement or in other marketing on behalf of the seller or previous links in the chain of sale. This does not apply if the seller neither knew nor ought to have known that the information had been given.\n(3) The rules in the first and second paragraphs do not apply when the information has been corrected in good time in a clear manner."
+],
+"28a76c23fc9d": [
+"Goods sold \"as is\". Sale by auction.",
+"(1) Even if the goods are sold \"as is\" or with a similar general reservation, there is a defect when\na. the goods do not correspond to information which the seller has given about the goods, their characteristics or use and which may be assumed to have influenced the purchase,\nb. the seller has at the time of the purchase failed to give information on material circumstances relating to the goods or their use of which the seller must have been aware and which the buyer had reason to expect to receive, provided that the omission may be assumed to have influenced the purchase, or\nc. the goods are in substantially poorer condition than the buyer had reason to expect in view of the amount of the purchase price and the circumstances otherwise.\n(2) If used goods are sold at auction, the rules in the first paragraph apply correspondingly as far as appropriate."
+],
+"fd2032f835ac": [
+"The buyer's bad faith, prior examination etc.",
+"(1) The buyer may not invoke as a defect anything the buyer knew or must have known of at the time of the purchase.\n(2) If the buyer has examined the goods before the purchase or has without reasonable grounds failed to comply with the seller's request to examine them, the buyer may not invoke anything that the buyer ought to have discovered in the examination, unless the seller has acted with gross negligence or otherwise contrary to honesty and good faith.\n(3) The rules above apply correspondingly when the buyer has before the purchase been given the opportunity to examine a sample and the defect concerns a characteristic that should have been apparent from the sample."
+],
+"404ae2b4b1b2": [
+"Relevant time for defects.",
+"(1) In assessing whether the goods are defective, the time when the risk passes to the buyer shall be taken as the basis, even if the defect only becomes apparent later.\n(2) The seller is also liable for a defect that arises later if it is due to a breach of contract on the seller's part. The same applies if the seller, by guarantee or in another manner, has assumed liability for the goods having stated characteristics or being suitable for normal use or a particular manner of use for a period after delivery."
+],
+"eb35ab82db13": [
+"Introductory provision.",
+"(1) If the goods are not delivered or are delivered too late, and this is not due to the buyer or circumstances on the buyer's side, the buyer may under §§ 23 to 29 claim performance, termination and compensation, and withhold the purchase price under § 42. The buyer's right to compensation does not lapse because the buyer makes other claims or because these cannot be made.\n(2) If the seller does not perform in time their other obligations under the purchase, the provisions on delay apply correspondingly as far as appropriate, but not § 25 (2) and (3)."
+],
+"6ccd28aca931": [
+"Right to performance.",
+"(1) The buyer may maintain the purchase and demand performance. This does not apply if there is an impediment that the seller cannot overcome, or in so far as performance would entail such great inconvenience or cost for the seller that it is substantially disproportionate to the buyer's interest in the seller's performance.\n(2) If the difficulties cease within a reasonable time, the buyer may demand performance unless, after the time that has passed, this would be substantially more onerous or take on a different character than the seller could foresee, or it would otherwise be unreasonable to demand performance.\n(3) The buyer loses the right to performance if the buyer waits unreasonably long before making the claim."
+],
+"a4aaa9ad3481": [
+"Enquiry.",
+"If the seller asks whether the buyer will accept delivery despite the delay, or notifies the buyer that the seller will deliver within a stated time, but the buyer does not reply within a reasonable time after receiving the notice, the buyer may not terminate if performance takes place within the time stated."
+],
+"7b3e7244d8ad": [
+"Termination.",
+"(1) The buyer may terminate the purchase when the delay entails a material breach of contract.\n(2) The purchase may also be terminated if the seller does not deliver within a reasonable additional period for performance fixed by the buyer.\n(3) While the additional period is running the buyer may not terminate, unless the seller has said that they will not perform within the period."
+],
+"60216fc3b6d8": [
+"Termination of purchases of goods to be produced.",
+"If the purchase concerns goods to be produced specially for the buyer according to the buyer's specifications or wishes, and the seller therefore cannot dispose of the goods in another manner without substantial loss, the buyer may terminate only if the delay means that the buyer's purpose in the purchase is substantially defeated."
+],
+"ee811ceffa58": [
+"Compensation.",
+"(1) The buyer may claim compensation for the loss the buyer suffers as a result of delay on the seller's part. This nevertheless does not apply to the extent that the seller proves that the delay is due to an impediment beyond the seller's control which the seller could not reasonably be expected to have taken into account at the time of the contract or to avoid or overcome the consequences of.\n(2) If the delay is attributable to a third party whom the seller has engaged to perform the purchase in whole or in part, the seller is free from liability only if the third party would also be exempt under the rule in the first paragraph. The same applies if the delay is attributable to a supplier the seller has used, or to anyone else in a previous link in the chain of sale.\n(3) The exemption from liability applies for as long as the impediment has effect. If the impediment ceases, liability may be invoked if the seller then has a duty to perform but does not do so.\n(4) The above rules in this section do not cover such indirect loss as is mentioned in § 67 (2).\n(5) The buyer may in any event claim compensation if the delay or the loss is due to fault or neglect on the seller's part."
+],
+"a1ad27a7675f": [
+"Duty to provide information on an impediment.",
+"If the seller is prevented from performing the purchase at the right time, the seller shall give the buyer notice of the impediment and its effect on the possibility of performing. If the buyer does not receive such notice within a reasonable time after the seller became or ought to have become aware of the impediment, the buyer may claim compensation for loss that could have been avoided if the buyer had received the notice in time."
+],
+"05cecb4c59d6": [
+"Time limit for termination.",
+"If the goods have been delivered too late, the buyer may not terminate the purchase unless the buyer gives the seller notice of the claim within a reasonable time after the buyer learned of the delivery."
+],
+"db42bc2a19b5": [
+"Introductory provision.",
+"(1) If there is a defect and it is not due to the buyer or circumstances on the buyer's side, the buyer may under §§ 31 to 40 claim rectification, replacement delivery, a price reduction, termination and compensation, and withhold the purchase price under § 42. The buyer's right to compensation does not lapse because the buyer makes other claims or because these cannot be made.\n(2) For other faults in the seller's performance, the rules on defects apply as far as appropriate."
+],
+"e85cef29cd82": [
+"The buyer's examination after delivery.",
+"(1) After delivery the buyer shall, as soon as the buyer has a reasonable opportunity to do so in the circumstances, examine the goods as good practice requires.\n(2) If it is apparent that the goods are to be transported from the place of delivery, the buyer may wait to examine them until they have arrived at the place of destination.\n(3) If the buyer changes the place of destination while the goods are in transit, or sends them on without having had a reasonable opportunity to examine them, and the seller at the time of the purchase knew or ought to have known of the possibility of such redirection or onward dispatch, the examination may be postponed until the goods have arrived at the new place of destination."
+],
+"14fa4df0acf6": [
+"Notice of defects.",
+"(1) The buyer loses the right to invoke a defect if the buyer does not, within a reasonable time after the buyer discovered or ought to have discovered it, give the seller notice stating what kind of defect it concerns.\n(2) If the buyer does not give notice of defects within two years after the day on which the buyer took over the goods, the buyer may not invoke the defect later. This does not apply if the seller by guarantee or other agreement has assumed liability for defects for a longer time."
+],
+"eb5079d994c4": [
+"Exceptions from the rules on notice of defects.",
+"Notwithstanding §§ 31 and 32, the buyer may invoke the defect if the seller has acted with gross negligence or otherwise contrary to honesty and good faith."
+],
+"976002f46233": [
+"Claim for rectification and replacement delivery (cure).",
+"(1) The buyer may demand that the seller rectify a defect at the seller's own expense if this can be done without causing the seller unreasonable cost or inconvenience. The seller may instead make a replacement delivery under § 36.\n(2) The buyer may demand replacement delivery when the defect is material. This does not apply if there is an impediment or disproportion as mentioned in § 23. Nor may replacement delivery be demanded when the purchase concerns goods that exist at the time of the purchase and have such characteristics that, on the basis of the parties' assumptions, they cannot reasonably be replaced by others.\n(3) If the seller does not perform their duty to rectify or make a replacement delivery, the buyer may claim compensation for the buyer's justifiable expenses in having the defect rectified."
+],
+"5857441408cf": [
+"Notice of claim for rectification or replacement delivery (cure).",
+"The buyer loses the claim for rectification or replacement delivery if the buyer does not give the seller notice of the claim together with notice of defects under § 32 or within a reasonable time thereafter. The buyer nevertheless retains the claim if the seller has acted with gross negligence or otherwise contrary to honesty and good faith."
+],
+"b378d96f93dd": [
+"The seller's right to rectification or replacement delivery (cure).",
+"(1) Even if the buyer does not demand it, the seller may at their own cost rectify a defect or make a replacement delivery, when this can be done without substantial inconvenience to the buyer and without risk of the buyer not having their expenses covered by the seller.\n(2) If the seller asks whether the buyer will accept rectification or replacement delivery, or notifies the buyer that the seller will rectify or make a replacement delivery within a stated time, but the buyer does not reply within a reasonable time after receiving the notice, the seller may do what is necessary within the time stated.\n(3) The seller may not invoke not having had the opportunity to rectify or make a replacement delivery if the buyer has arranged to have the defect rectified and it would in the circumstances be unreasonable to require the buyer to wait for the seller's rectification or replacement delivery."
+],
+"3fc648ef1065": [
+"Price reduction or termination after failure to cure.",
+"(1) If rectification or replacement delivery is out of the question or is not carried out within a reasonable time after the buyer has complained of the defect, the buyer may claim a price reduction or terminate the purchase under §§ 38 or 39. This does not apply if the buyer refuses cure that the buyer has a duty to accept.\n(2) The buyer may not claim a price reduction in the purchase of used goods at auction."
+],
+"fa5db15c8f16": [
+"Price reduction.",
+"If the goods are defective, the buyer may claim a price reduction such that the ratio between the reduced and the agreed price corresponds to the ratio between the value of the goods in defective condition and in condition conforming to the contract at the time of delivery."
+],
+"6ede902fba79": [
+"Termination.",
+"(1) The buyer may terminate the purchase if the defect entails a material breach of contract.\n(2) The buyer may not terminate the purchase unless the buyer gives the seller notice of termination within a reasonable time after the buyer became or ought to have become aware of the defect, or after the expiry of the time limit that may follow from a claim or notice under §§ 34 or 36. This nevertheless does not apply if the seller has acted with gross negligence or otherwise contrary to honesty and good faith."
+],
+"ea1471ab51aa": [
+"Compensation.",
+"(1) The buyer may claim compensation for the loss the buyer suffers as a result of a defect in the goods, in so far as the seller does not prove that the fact that the delivery is defective is due to an impediment as mentioned in § 27. The other rules in §§ 27 and 28 apply correspondingly.\n(2) The rules in the first paragraph do not cover such indirect loss as is mentioned in § 67 (2).\n(3) The buyer may in any event claim compensation if\na. the defect or the loss is due to fault or neglect on the seller's part or\nb. the goods already at the time of the contract deviated from what has been warranted by the seller."
+],
+"3f7c17182387": [
+"Defects in title. Other third-party claims.",
+"(1) If a third party has a right of ownership, a charge or another right in the goods (defect in title), the rules on defects apply correspondingly if it does not follow from the contract that the buyer is to take over the goods with the limitation that the third party's right entails. The two-year time limit for notice of defects in § 32 (2) nevertheless does not apply.\n(2) The buyer may in any event claim compensation for loss resulting from a defect in title that existed at the time of the purchase and of which the buyer neither knew nor ought to have known.\n(3) If a third party claims to have a right in the goods and this is disputed, the rules in the first and second paragraphs apply correspondingly when the claim is not clearly unfounded.\n(4) For third-party claims based on intellectual property rights, the rules in the first paragraph apply correspondingly."
+],
+"a1fc4bf0efdb": [
+"The buyer's right of retention.",
+"If the buyer has a claim resulting from the seller's breach of contract, the buyer may withhold as much of the purchase price as will secure that the buyer's claim is covered."
+],
+"a6aaf709e5df": [
+"Breach of contract in respect of part of the goods.",
+"(1) If the seller's breach of contract concerns only part of what has been sold, the rules in this chapter apply to that part. The buyer may terminate the purchase in its entirety when the breach of contract is material to the whole purchase.\n(2) If the seller must in the circumstances be assumed to have completed their delivery even though not everything has been delivered, the rules on defects apply."
+],
+"c761103cce98": [
+"Delivery by instalments.",
+"(1) If the seller is to deliver by instalments and there is a breach of contract in respect of a single instalment, the buyer may terminate for that delivery under the rules on termination.\n(2) If the breach of contract gives the buyer good reason to expect that a breach of contract that would give a right of termination will occur in respect of later deliveries, the buyer may on this basis terminate for such deliveries if this is done within a reasonable time.\n(3) If the buyer terminates for a single delivery, the buyer may at the same time terminate the purchase for earlier or later deliveries which, because of the connection between the deliveries, will not be capable of being used for purposes that the parties assumed at the time of the contract."
+],
+"1b6d47f0c466": [
+"",
+"If a purchase has been concluded without the price following from the contract, the buyer shall pay the current price at the time of the contract for the same kind of goods sold under corresponding circumstances, in so far as the price is not unreasonable. If there is no such current price, the buyer must pay what is reasonable having regard to the nature and quality of the goods and the circumstances otherwise."
+],
+"219d57891a55": [
+"",
+"(1) If the purchase price is to be fixed by number, measure or weight, the quantity at the time when the risk in the goods passes to the buyer is taken as the basis.\n(2) If the price is fixed by weight, the weight of the packaging is first deducted."
+],
+"bf98481664b7": [
+"",
+"If the buyer has received an invoice or bill, the buyer is bound by the price stated in it if the buyer does not within a reasonable time give notice that the buyer does not accept it. This does not apply when a lower price follows from agreement or the price stated is unreasonable."
+],
+"ceb7d945cc2f": [
+"",
+"(1) The purchase price shall be paid at the seller's place of business (or, where applicable, residence, cf. § 83). If payment is to be made against the handing over of the goods or a document, it shall be made at the place where the handing over takes place.\n(2) The duty to pay the purchase price also includes a duty under the contract to accept a bill of exchange, provide a documentary credit, bank guarantee or other security, and take other measures to have the purchase price paid.\n(3) The seller is liable for increased costs in connection with the payment that are due to the seller having moved their place of business after the purchase was concluded."
+],
+"f7379ad612c4": [
+"",
+"(1) If the time of payment does not follow from the contract, the buyer shall pay when the seller demands it, but not before the goods are handed over to the buyer or placed at the buyer's disposal in accordance with the contract and the Act.\n(2) Before paying, the buyer nevertheless has the right to examine the goods in the usual manner, when this is not incompatible with the agreed procedure for delivery and payment of the purchase price. The buyer may not as a result of such an examination postpone payment by more than 30 days, unless the seller has expressly approved this.\n(3) If a bill of lading is used in the transport of the goods to the place of destination, or the transport to the buyer otherwise takes place on such terms that the seller cannot control the goods after payment, payment may be demanded against a bill of lading, consignment note or other evidence that the goods are being transported on such terms. This applies even if the goods have not arrived or the buyer has not had the opportunity to examine them."
+],
+"bff97b792e66": [
+"",
+"The buyer shall\na. provide such cooperation as may reasonably be expected of the buyer in order for the seller to be able to perform the purchase, and\nb. take over the goods by collecting or receiving them."
+],
+"b8c2cee7150e": [
+"Introductory provision.",
+"(1) If the buyer does not pay or perform their other obligations under the contract or the Act, and this is not attributable to the seller or circumstances on the seller's side, the seller may claim performance, termination and compensation under the provisions of this chapter. The seller may also withhold performance under § 10 and claim interest under § 71.\n(2) If the buyer does not perform their duty to take over the goods, and this is not attributable to the seller or circumstances on the seller's side, the rules in §§ 55, 57 (2) and 58 apply instead.\n(3) The seller's right to compensation and interest does not lapse because the seller makes other claims or because these cannot be made."
+],
+"739683508ef6": [
+"Right to performance by demanding payment. Cancellation of order.",
+"(1) The seller may maintain the purchase and demand that the buyer pay the purchase price. This nevertheless does not apply for as long as payment is prevented by a stoppage in transport or payment services or another circumstance beyond the buyer's control and which the buyer cannot overcome.\n(2) If the buyer cancels an order for goods to be produced specially for the buyer, the seller may not maintain the purchase by continuing the production, making other preparations for delivery and demanding payment, unless an interruption would entail considerable inconvenience for the seller or a risk of the seller not being compensated for loss that the cancellation entails. If the seller may not maintain the purchase, compensation for loss resulting from the cancellation is assessed in accordance with the rules in chapter X.\n(3) If the goods have not yet been delivered, the seller loses the right to demand performance if the seller waits unreasonably long before making the claim."
+],
+"0fae15ab6db5": [
+"Right to performance by demanding cooperation in the purchase.",
+"§ 23 applies correspondingly to the seller's right to demand performance of the buyer's duty to cooperate in the purchase."
+],
+"28ee6a197cc6": [
+"Termination when the buyer does not pay.",
+"(1) The seller may terminate the purchase because of delayed payment if the buyer's breach of contract is material.\n(2) The purchase may also be terminated if the buyer does not pay the purchase price within a reasonable additional period for performance fixed by the seller.\n(3) While the additional period is running the seller may not terminate, unless the buyer has said that they will not perform within the period.\n(4) If the goods have already been taken over by the buyer, the seller may terminate only if the seller has made a reservation to that effect or the buyer rejects the goods."
+],
+"26e4dda894e9": [
+"Termination when the buyer does not cooperate.",
+"(1) The seller may terminate the purchase when the buyer does not cooperate in the purchase, if the breach of contract is material. The seller may on the same conditions terminate the purchase when the buyer does not take over the goods under § 50 letter (b) and the seller has a particular interest in disposing of them.\n(2) The purchase may also be terminated when the buyer, within a reasonable additional period for performance fixed by the seller,\na. does not cooperate in the purchase, or\nb. does not take over the goods in cases where the seller has a particular interest in disposing of them.\n(3) While the additional period is running the seller may not terminate, unless the buyer has said that they will not perform within the period."
+],
+"264152dc7136": [
+"Delivery by instalments.",
+"(1) If the seller is to deliver by instalments and the buyer is to pay or cooperate in corresponding instalments, and there is a breach of contract by the buyer in respect of a single delivery, the seller may terminate for that delivery under the rules in §§ 54 and 55.\n(2) If the breach of contract gives the seller good reason to expect that a breach of contract that would give a right of termination will occur in respect of later deliveries, the seller may on this basis terminate for those deliveries if this is done within a reasonable time."
+],
+"865884ea343c": [
+"Compensation.",
+"(1) The seller may claim compensation for the loss the seller suffers as a result of delay in payment on the buyer's part. This nevertheless does not apply to the extent that the buyer proves that the delay is due to a stoppage in transport or payment services or another impediment beyond the buyer's control and which the buyer could not reasonably be expected to have taken into account at the time of the contract or to avoid or overcome the consequences of. The other rules in § 27 (2) and (3) apply correspondingly.\n(2) The seller may claim compensation under the rules in § 27 for the loss the seller suffers as a result of\na. the buyer not cooperating in the performance of the purchase, or\nb. the buyer not taking over the goods in due time under § 50 letter (b), in cases where the seller has a particular interest in disposing of the goods."
+],
+"8c47d3e774b2": [
+"Duty to provide information on an impediment.",
+"If the buyer is prevented from performing the purchase at the right time, the buyer shall give the seller notice of the impediment and its effect on the possibility of performing. If the seller does not receive such notice within a reasonable time after the buyer became or ought to have become aware of the impediment, the seller may claim compensation for loss that could have been avoided if the seller had received the notice in time."
+],
+"a76eb71b93d2": [
+"The seller's time limit for termination.",
+"If the purchase price has been paid, the seller may not terminate the purchase unless the seller gives the buyer notice of this:\na. in the event of delay, before the seller learned of the performance by the buyer, or\nb. in the event of another breach of contract, within a reasonable time after the seller became or ought to have become aware of the breach of contract, or after a reasonable additional period that follows from § 55 (2) has expired."
+],
+"e3a89190d9ed": [
+"Specification.",
+"(1) If the buyer is to determine the form, measurements or other characteristics of the goods and does not do so at the agreed time or within a reasonable time after receiving a request from the seller, the seller may do so themselves in accordance with what the seller must assume to be the buyer's interest. This does not prevent the seller from making other claims that the seller has.\n(2) The seller must inform the buyer of the specifications the seller intends to use and give the buyer a reasonable time limit to change the specifications. If the buyer does not do so in time after receiving the seller's notice, the seller's specifications become binding."
+],
+"3d8a13a377b9": [
+"Anticipated breach of contract.",
+"(1) If, after the purchase, it is apparent from a party's conduct or from a serious failure in that party's creditworthiness or ability to perform that the party will not perform a substantial part of their obligations, the other party may suspend their performance and withhold what they are to provide.\n(2) If the seller has already sent the goods and circumstances on the buyer's side as mentioned in the first paragraph become apparent, the seller may prevent the goods from being handed over to the buyer or the buyer's estate. This applies even if the buyer or the estate has received a transport document.\n(3) The party who suspends performance or prevents the goods from being handed over must immediately notify the other party. If notice is not given, the other party may claim compensation for loss that could have been avoided if they had been notified.\n(4) A party who has suspended their performance or prevented the goods from being handed over must continue performance if the other party provides adequate security for their performance."
+],
+"f8b18e06796b": [
+"Termination for anticipated breach of contract.",
+"(1) If it is clear before the time for performance that a breach of contract that would give a party a right of termination will occur, that party may terminate the purchase already before the time for performance. The termination may be averted if the other party immediately provides adequate security that the purchase will be performed.\n(2) When time permits, the party who intends to terminate shall notify the other party so that the latter has the opportunity to provide security in order to avoid termination."
+],
+"fdcd456f9baf": [
+"Insolvency proceedings.",
+"If one of the parties becomes subject to insolvency proceedings, the provisions of the Creditors' Recovery Act chapter 7 apply."
+],
+"e360127766a9": [
+"Effects.",
+"(1) When the purchase is terminated, the parties' duty to perform the purchase lapses.\n(2) If the purchase has been performed in whole or in part by either side, the return of what has been received may be demanded. A party may nevertheless withhold what they have received until the other returns what they have received. The same applies when the party has a claim for compensation or interest and adequate security is not provided.\n(3) If the seller is to make a replacement delivery, the buyer may withhold what the buyer has received until the replacement delivery takes place.\n(4) The termination has no effect on contract terms on trade secrets, on the resolution of disputes or on the parties' rights and obligations as a result of the termination."
+],
+"4e3ae606cef5": [
+"Yield and interest on return.",
+"(1) If the purchase is terminated, the buyer shall credit the seller with any yield the buyer has had from the goods and give reasonable consideration for any substantial benefit the buyer has otherwise had from them.\n(2) If the seller is to repay the purchase price, the seller has a duty to pay interest under § 71 from the day on which the seller received the payment."
+],
+"c48eb9fcdaa6": [
+"Loss of the right to termination and replacement delivery.",
+"(1) The buyer may terminate the purchase or demand replacement delivery only if the buyer returns the goods in substantially the same condition and quantity as the buyer received them. The buyer nevertheless does not lose the right to terminate or demand replacement delivery if\na. the reason why it is impossible to return the goods in substantially the same condition and quantity is the nature of the goods themselves or another circumstance that is not attributable to the buyer;\nb. the goods have wholly or partly perished or deteriorated as a result of an act needed to examine whether the goods are defective; or\nc. the goods have wholly or partly been resold in the ordinary course of trade or have been consumed or altered by the buyer in the course of intended use before the buyer discovered or ought to have discovered the defect that is the reason for the rejection.\n(2) Nor does the buyer lose the right to terminate the purchase or demand replacement delivery if, on returning the goods, the buyer compensates for the reduction in value that the goods have undergone."
+],
+"2ffdc04abfe8": [
+"General rule.",
+"(1) Compensation for breach of contract on the part of one party shall correspond to the loss, including expenses, price difference and lost profit, that the other party has been caused by the breach of contract. This nevertheless applies only to loss that could reasonably have been foreseen as a possible consequence of the breach of contract.\n(2) The following are regarded as indirect loss:\na. loss resulting from reduced or lost production or turnover (interruption of operations)\nb. loss resulting from the goods not being capable of being used as intended (loss of use)\nc. lost profit resulting from a contract with a third party lapsing or not being correctly performed, but only in so far as the buyer without reasonable grounds fails to make a cover purchase or take other measures to avoid or reduce the loss\nd. loss resulting from damage to anything other than the goods sold themselves and objects for the manufacture of which they are used or which have a close and direct connection with their intended use.\n(3) The rules in the second paragraph do not apply to\na. costs of usual measures that compensate for the goods sold being delayed or defective,\nb. costs of measures that limit loss other than that covered by the second paragraph, or\nc. compensation paid to a consumer buyer under the rules in the Consumer Purchases Act § 34."
+],
+"caa7e8547255": [
+"Price difference in a cover transaction.",
+"If the purchase is terminated and the buyer makes a cover purchase or the seller a cover sale in a proper manner and within a reasonable time after the termination, the purchase price and the price under the cover transaction are taken as the basis when the price difference is to be calculated."
+],
+"5912d6dfb53d": [
+"Price difference when there is no cover transaction.",
+"(1) If the purchase is terminated without cover being made as mentioned in § 68, and there is a current price for the goods, the purchase price and the current price at the time of termination are taken as the basis when the price difference is to be calculated. If the purchase is terminated after the goods have been taken over, the current price at the time of taking over shall be taken as the basis instead.\n(2) The current price is considered to be the price at the place of delivery for goods of the same kind or, if there is no current price there, at another place that can reasonably be equated with it, but with regard being had to differences in transport costs."
+],
+"051d33876ae6": [
+"Duty to limit loss. Reduction of liability.",
+"(1) The party who invokes a breach of contract on the other's part shall limit their loss by reasonable measures. If the party fails to do so, they must themselves bear the corresponding part of the loss.\n(2) Compensation may be reduced if it would have an unreasonable effect on the liable party in view of the size of the loss in relation to the loss that normally arises in similar cases, and the circumstances otherwise."
+],
+"2aa819700cb0": [
+"",
+"If the purchase price or another outstanding amount is not paid in time, the debtor shall pay interest under the Act of 17 December 1976 no. 100 on interest on overdue payments etc."
+],
+"23f6d36458e9": [
+"The seller's duty of care.",
+"If the buyer does not collect or receive the goods in due time, or other circumstances on the buyer's side have meant that they have not been handed over to the buyer, the seller shall for the buyer's account take such care of the goods as is reasonable in the circumstances, provided that the seller has the goods in their custody or can otherwise look after them."
+],
+"4661ff7e2a6d": [
+"The buyer's duty of care.",
+"(1) If the buyer wishes to reject goods that the buyer has taken over, the buyer shall for the seller's account take such care of them as is reasonable in the circumstances.\n(2) If the buyer wishes to reject goods that have been sent to the buyer and placed at the buyer's disposal at the place of destination, the buyer shall look after them for the seller's account, provided that the buyer can do so without paying the purchase price or incurring unreasonable cost or inconvenience. This nevertheless does not apply if the seller or someone on the seller's behalf can take charge of the goods at the place of destination."
+],
+"84f2c9e6873d": [
+"Storage with a third party.",
+"A party who has a duty to take care of the goods may have a third party store them for the other party's account, provided that the costs are not unjustifiable. The party is free from liability when the custodian has been properly chosen and has received the goods."
+],
+"3369d76a171b": [
+"Compensation and security for costs.",
+"A person who takes care of the goods for the other party's account has the right to have justifiable costs of doing so covered. That person may retain the goods until the costs are covered or adequate security is provided."
+],
+"6d9a3df2c538": [
+"Sale.",
+"(1) A party who has a duty to take care of the goods has the right to sell them if the party cannot look after them without substantial cost, or the other party waits unreasonably long before taking them over or paying the purchase price or the costs of storage.\n(2) If the goods are liable to rapid destruction or deterioration, or it would be disproportionately expensive to look after them, they shall as far as possible be sold.\n(3) Sale shall take place in a proper manner. When possible, the other party shall be given reasonable notice that the goods will be sold."
+],
+"de15e1f0a052": [
+"Disposal other than sale.",
+"If a party has the right to sell the goods under § 76, but they cannot be sold or it is clear that the proceeds of sale would not cover the costs of sale, the party may dispose of them in a proper manner. The other party shall as far as possible be given notice."
+],
+"ef1a399b9694": [
+"Accounts and crediting of proceeds.",
+"The party taking care of the goods shall credit the other party with what has been gained by sale or in another manner and give the other party accounts of their costs. Any surplus accrues to the other party."
+],
+"facf891cf600": [
+"Yield from the goods.",
+"Yield that the goods give before the agreed time of delivery accrues to the seller, when there was no reason to expect that it would arise later. Yield that the goods give thereafter accrues to the buyer, when there was no reason to expect that it would arise earlier."
+],
+"5be2d75bfed3": [
+"Shares.",
+"The purchase of a share includes the dividend that had not fallen due before the purchase. The same applies to the right to subscribe for new shares when the right could not be exercised before the purchase."
+],
+"df58c17796d8": [
+"Interest-bearing claim.",
+"The purchase of an interest-bearing claim includes the interest that has accrued but not fallen due at the agreed time of delivery. The equivalent of such interest shall be paid as an addition to the purchase price unless the claim has been sold as doubtful."
+],
+"b212b8a5ce4c": [
+"Risk in the sending of notices.",
+"If a party gives notice in accordance with the Act and sends it in a manner that is proper in the circumstances, and nothing else is apparent, the sender may invoke that the notice was given in time even if delay or error occurs in the transmission or the notice does not reach the other party."
+],
+"8fc31a821c9d": [
+"Place of business.",
+"(1) When a party's place of business is of significance and the party has more than one place of business, the place of business that has the closest connection with the purchase is taken as the basis, having regard to such circumstances as the parties assumed at the time when the purchase was concluded.\n(2) If a party does not have a place of business connected with the purchase, the party's residence is taken as the basis instead."
+],
+"81faf9f10f61": [
+"Conditions for claims against previous links in the chain of sale",
+"(1) The buyer may bring a claim resulting from a defect against a previous link in the chain of sale, in so far as a corresponding claim on account of the defect can be brought by the seller.\n(2) In sales between individuals when the purchase is not mainly connected with their business activity, the buyer may, regardless of any agreement, also bring a claim against previous professional links in the chain of sale under the Consumer Purchases Act § 35."
+],
+"83ea88969aa5": [
+"Notice of defects.",
+"(1) The buyer must bring their claim against a previous link in the chain of sale within a reasonable time after the buyer discovered or ought to have discovered the defect and at the latest within the time limits for notice of defects that apply in the relationship between the buyer's predecessor and the previous link in the chain of sale.\n(2) The buyer must, as soon as there is a reasonable opportunity to do so, notify the link in the chain of sale of what the buyer is claiming.\n(3) To the extent that the buyer in a consumer purchase brings a claim against the seller that could also have been brought against a previous professional link in the chain of sale, the time limit for notice of defects in the Consumer Purchases Act § 27 second paragraph applies to a further claim for defects from the seller against the previous professional link in the chain of sale. This provision applies correspondingly to further claims between previous professional links in the chain of sale resulting from the consumer buyer having brought a claim for defects."
+],
+"f06200acb10b": [
+"Liability for information under § 18.",
+"When a producer or other person in a previous link in the chain of sale has given information as mentioned in § 18 (2), that person is liable for loss the buyer suffers because of the information, where applicable jointly and severally with the seller. The rules in § 40 apply correspondingly."
+],
+"64b7a0683256": [
+"The UN Convention on the International Sale of Goods",
+"The UN Convention of 11 April 1980 on Contracts for the International Sale of Goods applies as Norwegian law."
+],
+"1128ab694882": [
+"",
+"(1) The Act enters into force from the day the King determines.\n(2) From the same time, the Act of 24 May 1907 no. 2 on purchases is repealed.\n(3) The King may decide that the special rules on international sales, cf. § 5 and chapter XV, shall enter into force at a different time from the rest of the Act.\n(4) The new Act applies only to contracts concluded after it has entered into force."
+],
+"4c7c12a90543": [
+"",
+"(1) This Convention shall apply to contracts for the sale of goods between parties that have their places of business in different states:\na. when these states are parties to the Convention; or\nb. when it follows from the rules of private international law that the law of a Convention state shall apply to the sale.\n(2) It is of no significance that the parties have their places of business in different states if this is not apparent from the contract, previous business relations between the parties or information they have given before or at the time when the contract was concluded.\n(3) No regard shall be had to the nationality of the parties or to their or the contract's civil or commercial character when the application of the Convention is to be determined."
+],
+"0d50d2c0b852": [
+"",
+"The Convention does not apply to:\na. the sale of goods for personal use by the buyer, the buyer's family or household, unless the seller before or at the time of the contract neither knew nor ought to have known that the goods were bought for any such purpose;\nb. sale by auction;\nc. sale by enforcement or pursuant to statutory order;\nd. the sale of shares, securities, negotiable instruments or money;\ne. the sale of ships, vessels, hovercraft or aircraft;\nf. the sale of electric power."
+],
+"5171e58681e1": [
+"",
+"(1) An order for goods to be manufactured or produced is regarded as a sale unless the party placing the order undertakes to supply a substantial part of the materials needed for such manufacture or production.\n(2) The Convention does not apply to a contract where the obligations of the party who supplies the goods consist for the predominant part in carrying out work or other services."
+],
+"cb224a2106f3": [
+"",
+"The Convention governs only the formation of the contract of sale and the rights and obligations of the buyer and the seller that arise from such a contract. In particular, unless otherwise expressly provided in the Convention, it does not apply to:\na. the validity of the contract or of any of its provisions or the validity of custom;\nb. the effect that the contract may have on the right of ownership in the goods sold."
+],
+"5693179f9b13": [
+"",
+"The Convention does not apply to the seller's liability for death or personal injury that the goods sold might cause to a person."
+],
+"8faa88ca1b34": [
+"",
+"The parties may decide that the Convention shall not apply, or they may derogate from or vary the effects of its provisions, with the exception of article 12."
+],
+"0981d5a568c9": [
+"",
+"(1) In the interpretation of the Convention, regard shall be had to its international character and to the need to promote its uniform application and respect for honesty and good faith in international trade.\n(2) Questions concerning matters that fall within the Convention, but which it does not expressly settle, are decided in accordance with the general principles on which the Convention is based or, where such principles are lacking, in accordance with the law of the country that is to be applied under the rules of private international law."
+]
+}
+}

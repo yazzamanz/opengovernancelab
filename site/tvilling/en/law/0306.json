@@ -1,0 +1,411 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"f23cf2e8cced": [
+"",
+"Assisted reproduction"
+],
+"b2cbb6db4603": [
+"",
+"Preimplantation genetic diagnosis, etc."
+],
+"2504a79b323a": [
+"",
+"Research on surplus fertilised eggs, cloning, etc."
+],
+"b65bc3636fdc": [
+"",
+"Prenatal diagnosis"
+],
+"ffe721ce4691": [
+"",
+"Use of foetal tissue"
+],
+"8d974d1535ae": [
+"",
+"Postnatal genetic testing, etc."
+],
+"085dc436fff3": [
+"",
+"Gene therapy"
+],
+"be65aca30844": [
+"Purpose of the Act",
+"The purpose of this Act is to ensure that the medical use of biotechnology is employed for the benefit of people in a society where there is room for everyone. This shall be done in accordance with principles of respect for human dignity, human rights and personal integrity and without discrimination on the basis of genetic constitution, based on the ethical norms embodied in our Western cultural heritage."
+],
+"7e97c14005fd": [
+"Scope of the Act",
+"The Act applies to the use of biotechnology in human medicine, etc. and covers assisted reproduction, research on fertilised eggs and cloning, prenatal diagnosis, postnatal genetic testing and gene therapy, etc.\nThe Act applies to research only if the research participants are to receive health care or individual feedback on results from genetic tests under § 5-1 second paragraph letter b. The provisions of chapter 3 apply to all research.\nThe Act does not apply to autopsies that fall within the scope of the Act of 7 May 2015 no. 26 on autopsy and the donation of bodies for teaching and research or the Act of 22 May 1981 no. 25 on legal procedure in criminal cases § 228 on expert post-mortem examination.\nThe Act applies within the realm. The King may by regulations decide that the Act shall apply in whole or in part to Svalbard and Jan Mayen."
+],
+"84bc95fe2c51": [
+"Definitions",
+"In this Act, the following definitions apply:\na. assisted reproduction: insemination and fertilisation outside the body;\nb. insemination: introduction of sperm into the woman by means other than sexual intercourse;\nc. fertilisation outside the body: fertilisation of eggs outside the woman's body."
+],
+"47dc217a92f3": [
+"Form of cohabitation",
+"Assisted reproduction may be carried out on a woman who is married, cohabiting in a relationship resembling marriage or single. Only applicants who live alone are regarded as single."
+],
+"f0a1a5f718eb": [
+"Conditions for insemination",
+"Insemination may take place when the man is infertile, in cases of unexplained infertility or when the man himself has or is a carrier of a serious hereditary disease, when two women are married or cohabiting in a relationship resembling marriage, or on a single woman.\nInsemination may also take place when the man or the woman is a carrier of a serious and chronic sexually transmissible infection.\nInsemination may in special cases take place if the woman is a carrier of a serious hereditary sex-linked disease, cf. § 2-13."
+],
+"b90ea803ed9c": [
+"Age limit for assisted reproduction",
+"A woman who is to receive assisted reproduction may not be older than 46 years of age at the time of insemination or insertion of a fertilised egg."
+],
+"a84b0d6f8ad4": [
+"Conditions for fertilisation outside the body",
+"Fertilisation outside the body may take place only if a woman or a man is infertile or in cases of unexplained infertility, or when the woman herself has or is a carrier of a serious hereditary disease."
+],
+"07ec08d5dae9": [
+"Information and consent",
+"The woman and her spouse or cohabitant, if any, shall be given information about the treatment and about the medical and legal effects the treatment may have. The information shall also include information about adoption.\nBefore the treatment is begun, the physician providing treatment shall ensure that written consent has been given by the woman and her spouse or cohabitant, if any. In the case of repeated treatments, new consent shall be obtained. Only persons over the age of 18 who have not been deprived of legal capacity in personal matters may give such consent.\nWhen the treatment is carried out using eggs from the woman that have been fertilised with donated sperm, and the woman has a new spouse or cohabitant, consent to treatment shall be given by the woman and her current spouse or cohabitant. Consent is not required from a former spouse or cohabitant, nor is it required if the woman is to use the egg for assisted reproduction as a single person."
+],
+"dd2facb2c811": [
+"Decision on treatment",
+"The decision to carry out treatment with a view to assisted reproduction is made by a physician. The decision shall be based on medical and psychosocial assessments of the woman and her spouse or cohabitant, if any. Weight shall be given to the capacity of the woman and of her spouse or cohabitant, if any, to provide care, and to the best interests of the child.\nA person who applies for assisted reproduction shall present a police certificate for the care of children as referred to in the Police Databases Act § 39 first paragraph.\nIf it is necessary in order to supplement the information provided by the woman or the couple themselves, the physician may obtain relevant information from public bodies in order to make the assessment under the first paragraph of the capacity of the woman or the couple to provide care and of the best interests of the child. Such information may include information about the health, finances and housing of the woman or the couple and how long the couple have lived together. When information that is subject to a statutory duty of confidentiality is obtained, the consent of the person to whom the information relates is required.\nIf the physician is in doubt about the capacity of the woman or the couple to provide care, the physician may request an assessment of that capacity from a body determined by the Ministry. After receiving the assessment, the physician decides whether the woman or the couple shall receive treatment with assisted reproduction.\nThe Ministry may issue further regulations on the processing of applications for assisted reproduction."
+],
+"72a936907fd3": [
+"Parents' duty to provide information and the child's right to information about the donor",
+"Parents who have had a child by means of a donated unfertilised egg or donated sperm shall inform the child of this as soon as it is advisable.\nA person who is born following assisted reproduction by means of a donated unfertilised egg or donated sperm has, on reaching the age of 15, the right to receive information about the donor's identity. A donor register shall assist the child in this. The physician shall inform the woman and her spouse or cohabitant, if any, of the age from which the child will be able to receive information about the donor's identity."
+],
+"4ddf7cf59832": [
+"Donor register",
+"The Ministry shall establish a register for the registration of the identity of egg donors and sperm donors, so that the child's right under § 2-7 can be fulfilled."
+],
+"f244c2d1b79c": [
+"Egg donor and sperm donor",
+"A sperm donor shall be over 18 years of age and not deprived of legal capacity in personal matters.\nAn egg donor shall be over 25 years of age and not older than 35 years of age and not deprived of legal capacity in personal matters.\nThe donor must give written consent to the use of the sperm or the unfertilised eggs for fertilisation and to the registration of his or her identity in the donor register. Consent may be withdrawn until fertilisation has taken place.\nA sperm donor or egg donor shall not be given information about the identity of the woman, the couple or the child."
+],
+"dca36811231e": [
+"Choice of egg donor and sperm donor",
+"The physician providing treatment shall choose a suitable egg donor or sperm donor. The enterprise that carries out the assisted reproduction shall ensure that necessary information about the treatment is registered and reported."
+],
+"9a62db44ad40": [
+"Storage and import of unfertilised eggs, ovarian tissue, sperm, etc.",
+"Enterprises that are approved under § 7-1 may, following approval, import and store unfertilised eggs and sperm. Approval is also required for the storage of ovarian tissue.\nStorage for which there are no specific medical grounds is not covered by the right to health care in the Patients' and Users' Rights Act chapter 2 or the responsibility of the public health service to ensure the provision of health services. Full payment by the person concerned may be required for such storage.\nEnterprises that store unfertilised eggs or sperm that have been donated shall ensure that information about the identity of the egg donor and the sperm donor is registered and reported to a donor register.\nEggs or sperm shall not be released for use in assisted reproduction after the death of the provider, with the exception of fertilised eggs and sperm in cases covered by § 2-17.\nOn the death of the woman, stored unfertilised eggs and stored ovarian tissue shall be destroyed."
+],
+"389c60b5775e": [
+"Regulations",
+"The Ministry may by regulations issue further rules on the organisation of egg and sperm banks, the use of donor eggs and donor sperm, and the registration and reporting of information about egg and sperm donors."
+],
+"e235f47ae9f9": [
+"Treatment of sperm before fertilisation",
+"Treatment of sperm before fertilisation in order to influence the choice of the child's sex is permitted only if the woman is a carrier of a serious hereditary sex-linked disease."
+],
+"c316ed8734cd": [
+"Training and quality assurance",
+"Unfertilised eggs that have been retrieved in connection with fertilisation outside the body, but that are not suitable for this purpose, may be used for training in and quality assurance of established methods of assisted reproduction. The eggs shall be destroyed when the experiment has been completed.\nSurplus fertilised eggs may be used for training in and quality assurance of established methods of assisted reproduction and preimplantation genetic diagnosis. The conditions for research on surplus fertilised eggs in § 3-2 second, third and fourth paragraphs apply correspondingly.\nUnfertilised and fertilised eggs as mentioned in the first and second paragraphs may be used for training and quality assurance only with the voluntary, explicit and informed consent of the woman or the couple receiving fertility treatment. Voluntary, explicit and informed consent shall also be obtained from the sperm or egg donor if donor sperm or donor eggs are used."
+],
+"304cb4770e96": [
+"Use and insertion of fertilised eggs, etc.",
+"Fertilised eggs may be inserted only into the uterus of the woman who is to be the child's mother.\nIn the case of assisted reproduction for single persons, the egg must have been retrieved from the single woman herself.\nIn the case of assisted reproduction for couples, simultaneous egg and sperm donation or donation of fertilised eggs is not permitted.\nIn the case of assisted reproduction for a same-sex couple, an egg that has been retrieved from one of the women may be inserted into the other woman's uterus after fertilisation. In such cases § 2-4 does not apply.\nThe Ministry may issue further regulations on the insertion of fertilised eggs into a woman's body in connection with fertilisation outside the body."
+],
+"c7b4a90ca1c1": [
+"Storage of fertilised eggs",
+"Enterprises that are approved under § 7-1 to carry out assisted reproduction may, following approval, store fertilised eggs.\nFertilised eggs shall be stored until the woman into whom the egg is to be inserted has reached the age of 46. The woman may consent to a shorter storage period.\nThe enterprise may, on the basis of considerations of resources and benefit, set a shorter storage period than that which follows from the second paragraph. The storage period may not be shorter than five years from the time the egg was fertilised, unless the woman consents to a shorter storage period or the age limit in the second paragraph has been reached.\nWhen the storage period has expired, fertilised eggs shall be destroyed or released for training or quality assurance, cf. § 2-14, or research, cf. chapter 3."
+],
+"3df1a7f70680": [
+"Use of stored sperm from a deceased person or eggs fertilised with the deceased person's sperm",
+"Stored sperm from a deceased person, or eggs that have been fertilised with the deceased person's sperm, may be used for assisted reproduction for the deceased person's surviving spouse or cohabitant if it can be documented that this is in accordance with the deceased person's wishes. The surviving spouse or cohabitant must be single, cf. § 2-2, at the time of the insemination or insertion of the fertilised egg. The other conditions for assisted reproduction in the Act must be met.\nWhere fertilised eggs are used, the egg must originate from the surviving spouse or cohabitant.\nThe deceased person shall be regarded as the child's father under the Children Act."
+],
+"2093def819ab": [
+"Prohibition of transplantation of organs and tissue that produce gametes",
+"Transplantation of organs and tissue that produce gametes from one person to another for the purpose of treating infertility is prohibited."
+],
+"697f133886a1": [
+"Approval of forms of treatment, etc.",
+"Forms of treatment that fall within the scope of § 2-1, import of sperm and unfertilised eggs, cf. § 2-11, techniques for the treatment of sperm, cf. § 2-13, and storage of sperm, unfertilised eggs, ovarian tissue and fertilised eggs, cf. §§ 2-11 and 2-16, shall be approved by the Ministry, and may be put into use or carried out only at enterprises approved pursuant to § 7-1.\nBefore the Ministry decides whether approval shall be granted, the application shall be submitted to the Norwegian Biotechnology Advisory Board."
+],
+"4d9b6e131ba6": [
+"Genetic testing of fertilised eggs",
+"Preimplantation genetic diagnosis means a genetic test of fertilised eggs outside the body before insertion into the uterus, including testing for sex.\nPreimplantation genetic diagnosis may be offered to couples or single persons where one or both are carriers of a genetic alteration that may cause serious monogenic or chromosomal hereditary disease and there is a high risk that the alteration will be passed on and cause serious disease in a future person. Preimplantation genetic diagnosis may also be offered if there is a high risk that the genetic alteration will be passed on to a foetus and cause the foetus to die in the uterus.\nThe severity of the disease shall be assessed specifically in each individual case on the basis of reduced life expectancy as a result of the disease, the pain or burdens that the disease or the treatment entails, and the treatment options that exist.\nIf, owing to serious, dominant hereditary disease in relatives in the direct ascending line, there is at least a 50 per cent probability that the single person or one member of the couple has the disease-causing genetic alteration, preimplantation genetic diagnosis may be offered without the carrier status having been tested. It is a condition that there is no possibility of curative treatment of the disease.\nPreimplantation genetic diagnosis may in addition be carried out to test tissue type with a view to having a child with a matching tissue type who can be a stem cell donor for a sibling with a serious, hereditary disease. In such cases the following conditions must be met:\na. treatment with sibling donation of healthy, compatible stem cells is highly likely to be suitable for curing a sick sibling\nb. consideration for the sick child is weighed against the burdens for a future sibling\nc. a donor born following preimplantation genetic diagnosis with tissue typing is not subjected to unacceptable interventions.\nPreimplantation genetic diagnosis shall not be used to identify or select characteristics of the fertilised egg other than those that follow from this section.\nFertilised eggs that are selected may not be genetically modified."
+],
+"e190e70e9252": [
+"Consent",
+"Before preimplantation genetic diagnosis is carried out, the woman or the couple must give written informed consent."
+],
+"6c997f525b04": [
+"Information and genetic counselling",
+"The woman or the couple shall receive neutral information and genetic counselling, including information about the risk associated with the treatment, the burden on the woman and the likelihood of the treatment succeeding."
+],
+"bee0c68eb8f3": [
+"General conditions for assisted reproduction",
+"The general rules on fertilisation outside the body in chapter 2 of this Act also apply to couples and single women who apply for preimplantation genetic diagnosis. The requirement of infertility in § 2-4 does not apply."
+],
+"d77d6da83d62": [
+"Approval and duty to report",
+"Preimplantation genetic diagnosis may take place only at an enterprise that is approved by the Ministry to carry out such treatment. The Ministry may in the decision set further conditions for the approval.\nAn enterprise that is approved under the first paragraph shall submit a written report to the Ministry on its activities. The Ministry shall lay down further rules on the duty to report."
+],
+"f1c2c5b3613a": [
+"Use of surplus fertilised eggs for research",
+"Surplus fertilised eggs and cells derived from surplus fertilised eggs may be used for research only when the purpose is:\n1. to develop and improve methods and techniques for fertilisation outside the body with the intention of achieving pregnancy\n2. to develop and improve methods and techniques for genetic testing of fertilised eggs with a view to establishing whether serious monogenic or chromosomal hereditary disease is present (preimplantation genetic diagnosis)\n3. to obtain new knowledge with a view to future treatment of serious disease in humans."
+],
+"1a9457d6e271": [
+"Conditions for the use of surplus fertilised eggs for research",
+"Research as mentioned in § 3-1 is permitted only on fertilised eggs that have become surplus following fertilisation outside the body with a view to fertility treatment or preimplantation genetic diagnosis. It is not permitted to fertilise eggs for research purposes alone.\nResearch on fertilised eggs may be carried out for up to 14 days after the egg was fertilised. The egg shall be destroyed within 14 days after fertilisation. The time during which fertilised eggs are stored frozen is not included.\nFertilised eggs that have been the subject of research, and gametes that have been the subject of research, may not be inserted into a woman, but shall be destroyed.\nResearch that entails genetic alterations that can be inherited in humans is not permitted."
+],
+"4a847f34851e": [
+"Ethical assessment and approval",
+"Research, including clinical research, that entails the use of surplus fertilised eggs and cells derived from surplus fertilised eggs shall be approved by the regional committee for medical and health research ethics.\nForms of treatment that require the use of cells from surplus fertilised eggs shall be approved by the Ministry. The Ministry may set further conditions in the decision granting approval.\nBefore the Ministry decides whether approval under the second paragraph shall be granted, the application shall be submitted to the Norwegian Biotechnology Advisory Board."
+],
+"d67a13016357": [
+"Information and consent",
+"Surplus fertilised eggs may be used for research and treatment only with the voluntary, explicit and informed consent of the woman or the couple receiving assisted reproduction. Before consent is given, the woman or the couple shall receive information about what the research may involve, how it is carried out and other relevant information.\nIf fertilisation is carried out with donor eggs or donor sperm, the donor shall also give voluntary, explicit and informed consent. The donor's consent shall be obtained in connection with the donation.\nConsent may be withdrawn in accordance with the rules in the Biobank Act § 14."
+],
+"4b0027a818fb": [
+"Prohibition of the production of human embryos by cloning, etc.",
+"It is prohibited:\na. to produce human embryos by cloning,\nb. to conduct research on human embryos and cell lines cultivated from human embryos produced by cloning, and\nc. to produce embryos by cloning by inserting genetic material from a human into an egg cell from an animal.\nCloning means techniques for producing genetically identical copies."
+],
+"6da7b185932d": [
+"Prohibition of the use of techniques with a view to producing genetically identical individuals",
+"The use of techniques with a view to producing genetically identical individuals is prohibited."
+],
+"a20d9013dccf": [
+"Definition",
+"In this Act, prenatal diagnosis means the examination of foetal cells, a foetus or a pregnant woman for the purpose of obtaining information about the genetic characteristics of the foetus or of detecting or excluding disease or developmental abnormalities in the foetus.\nUltrasound examinations in ordinary antenatal care are not regarded as prenatal diagnosis pursuant to the first paragraph, and are therefore not covered by this Act, with the exception of § 4-5."
+],
+"138a0413d568": [
+"Approval of prenatal diagnosis",
+"Methods of examination that fall within the scope of § 4-1 first paragraph shall be approved by the Ministry."
+],
+"996df5b96b4b": [
+"Consent",
+"Before prenatal diagnosis, cf. § 4-1, is carried out, the person who is to be examined must give written consent."
+],
+"e38fe53d9674": [
+"Information and genetic counselling",
+"In connection with prenatal diagnosis, the woman or the couple shall before the examination be given information which shall include, among other things, that the examination is voluntary, what risk is associated with carrying out the examination, what the examination may reveal and what consequences this may have for the child, the woman, the couple and the family. If genetic disease is suspected, the woman or the couple shall also be given genetic counselling.\nIf the examination shows that the foetus may have a disease or a developmental abnormality, the woman or the couple shall be given information and genetic counselling about the disease or disability in question, and about applicable rights and relevant support measures."
+],
+"9a2043474c2f": [
+"Information about sex before the 12th week of pregnancy",
+"Information about the sex of the foetus before the 12th week of pregnancy that emerges from prenatal diagnosis or another examination of the foetus shall be given only if the woman is a carrier of a serious sex-linked disease."
+],
+"b25fb91894bc": [
+"Paternity testing at the foetal stage",
+"Prenatal diagnosis with a view to establishing paternity and paternity testing at the foetal stage are prohibited. This does not apply when the pregnancy may be a result of circumstances as referred to in the Penal Code §§ 291, 295, 296, 299 letter a, 302, 312, 313 and 314 letter a."
+],
+"543c447bd1cd": [
+"Definition",
+"In this Act, foetal tissue means cells and tissue from foetuses from induced abortions."
+],
+"76d84f0c0cd0": [
+"Use of foetal tissue",
+"Foetal tissue may be used only for medical research, diagnosis, production of vaccines and treatment.\nThe use of foetal tissue for treatment is permitted only in cases where there is serious disease or injury and other forms of treatment have limited effect. The use of foetal tissue for medical research, diagnosis and production of vaccines is permitted only if there are no other equivalent methods.\nIt is prohibited to use ovarian tissue from foetuses from induced abortions for transplantation.\nCommercial exploitation of cells and tissue from aborted foetuses is prohibited."
+],
+"98172ef2e2dd": [
+"Approval",
+"The use of foetal tissue for treatment and research shall be approved by the Ministry."
+],
+"1d7ed3816118": [
+"Consent",
+"Written consent from the woman shall have been given before foetal tissue may be supplied to a foetal tissue bank.\nOnly after the decision to terminate the pregnancy has been made may the woman be informed about possible use of the foetal tissue. Consent may be validly given only after such information has been given."
+],
+"d273d7aca73e": [
+"Foetal tissue bank",
+"All collection, storage and release of foetal tissue shall be carried out by a foetal tissue bank. Foetal tissue banks shall be approved by the Ministry.\nThe Ministry may by regulations issue supplementary rules on the collection, storage and release of foetal tissue by foetal tissue banks."
+],
+"561d438dbedd": [
+"Anonymity",
+"The woman shall not be given information about the identity of the person who receives the foetal tissue.\nThe person who receives foetal tissue shall not be given information about the identity of the woman who has supplied the foetal tissue."
+],
+"494b93b154e3": [
+"Information",
+"Any person who receives foetal tissue by transplantation shall be informed that the tissue originates from foetuses from induced abortions."
+],
+"b4524df70af9": [
+"Right of conscientious objection",
+"Health personnel who so wish for reasons of conscience may decline to participate in research projects in which foetal tissue is used and to perform or assist in the transplantation of foetal tissue."
+],
+"cbdad82cf26b": [
+"Definition",
+"In this Act, genetic tests means all types of analyses of human genetic material, at both nucleic acid and chromosome level, of gene products and their function, or organ examinations, that are intended to provide information about human hereditary characteristics.\nIn this Act, postnatal genetic tests means:\na. genetic tests where the purpose of the test is to make a diagnosis of disease.\nb. genetic presymptomatic tests, genetic predictive tests and genetic tests to detect or exclude carrier status for hereditary diseases that manifest themselves only in later generations.\nc. genetic laboratory tests to determine sex, except genetic laboratory tests for identification purposes.\nd. genetic tests where the purpose is to obtain information about a person's physical or mental characteristics or predispositions, personality traits, etc."
+],
+"dad2f0ac543b": [
+"Use of genetic tests",
+"Genetic tests as mentioned in § 5-1 second paragraph letters a to c shall be used only for medical purposes with diagnostic or therapeutic aims."
+],
+"577f7a698b4d": [
+"Consent",
+"Before a genetic test covered by § 5-1 second paragraph letter b is carried out, the person who is to be tested must give written consent to the test.\nBefore a genetic test covered by § 5-1 second paragraph letter b is carried out on children under 16 years of age, written consent shall be given by the child's parents or others with parental responsibility."
+],
+"c9c8b4a17e23": [
+"Genetic counselling",
+"In connection with genetic tests under § 5-1 second paragraph letter b, the person being tested shall be given appropriately adapted genetic counselling.\nIf the person being tested is a child under 16 years of age, genetic counselling shall also be given to the child's parents or others with parental responsibility."
+],
+"912e12853b1a": [
+"Genetic mass screening and pharmacogenetic tests",
+"The King may issue regulations on the approval of genetic mass screening and pharmacogenetic tests. The regulations may make exceptions from the requirements of the Act concerning written consent, genetic counselling, approval of enterprises or reporting."
+],
+"d98e77fac0f0": [
+"Genetic testing of children",
+"A genetic test covered by § 5-1 second paragraph letter b shall not be carried out on children before the child has reached the age of 16, unless the test can detect conditions for which treatment can prevent or reduce damage to the child's health.\nThe Ministry may in special cases make exceptions from the prohibition in the first paragraph."
+],
+"634225ec1ad4": [
+"Prohibition of genetic tests of children outside the health service",
+"It is prohibited to carry out genetic tests as mentioned in § 5-1 on children under 16 years of age without a requisition from a physician. The prohibition also covers the ordering and sale of such tests for children under 16 years of age.\nThe Ministry may in special cases make exceptions from the prohibition in the first paragraph."
+],
+"50bb31ff84af": [
+"Prohibition of the use of genetic information outside the health and care service",
+"It is prohibited to request, receive, possess or use genetic information about another person that has emerged from genetic tests covered by § 5-1 second paragraph letter b, or from systematic mapping of hereditary disease in a family. The same applies to genetic information about the risk of future disease that has emerged from genetic tests covered by § 5-1 second paragraph letter a or d.\nIt is prohibited to ask whether genetic tests or systematic mapping of hereditary disease in a family have been carried out.\nIt is prohibited to request, receive, possess or use genetic information about another person from a genetic test that has been carried out in contravention of § 5-7 a.\nThe prohibition in the first and second paragraphs does not cover enterprises that are approved under § 7-1 to carry out genetic tests covered by § 5-1 second paragraph, or research purposes. If genetic information is to be used for research purposes, the person to whom the information relates must have given consent to this.\nThe prohibition in the first paragraph does not apply to private individuals acting on behalf of or with the consent of the person to whom the information relates.\nHealth personnel who need the information for diagnostic and therapeutic purposes are exempt from the prohibition in the first to third paragraphs."
+],
+"9b3e8fcf9129": [
+"Outreach genetic information activities",
+"In this Act, outreach genetic information activities means the right of health personnel to inform the patient's affected relatives about hereditary disease in the family.\nWhen it is documented that a patient has or is predisposed to a hereditary disease, the patient decides himself or herself whether he or she wishes to inform affected relatives of this.\nIf the patient is unable or unwilling to inform affected relatives himself or herself, health personnel may ask for the patient's consent to inform them, if the conditions in the fifth paragraph are met and the disease has been approved by the Ministry under the seventh paragraph.\nIf the patient is unable to consent to health personnel informing affected relatives, health personnel may in special cases do so, if the conditions in the fifth paragraph are met and the disease has been approved by the Ministry under the seventh paragraph.\nBefore health personnel contact the relatives, they shall assess whether:\n1. the matter concerns a disease with significant consequences for the life or health of the individual,\n2. there is a reasonable degree of probability that the relatives also have a hereditary predisposition to disease that may lead to disease later in life,\n3. there is a documented connection between the hereditary predisposition to disease and the development of disease,\n4. the genetic tests used to establish the hereditary predisposition to disease are reliable, and\n5. the disease can be prevented or treated with good effect.\nIf the relative is under 16 years of age, only the parents or others with parental responsibility shall be informed.\nThe Ministry decides by regulations or in the individual case which diseases may be made the subject of outreach genetic activities."
+],
+"0a318901cbdc": [
+"Definition",
+"In this Act, gene therapy means medicinal products that are covered by the definition in the Regulation on advanced therapies (EU) No 1394/2007 Article 2, cf. Directive 2001/83 (the Medicinal Products Directive) Annex 1 Part IV point 2.1."
+],
+"6b3a478bc148": [
+"Conditions for gene therapy, etc.",
+"Gene therapy may be used only for the treatment of disease or to prevent disease from occurring.\nGene therapy and other transfer of genetic material to human cells, foetuses and fertilised eggs that entails genetic alterations that are inherited through gametes is prohibited."
+],
+"7550f68eb66d": [
+"Consent",
+"Before gene therapy is commenced, the person who is to be treated must give written consent. Before gene therapy is commenced on children under 16 years of age, written consent shall be given by the parents or others with parental responsibility."
+],
+"abcdffb19549": [
+"Approval of enterprises",
+"Medical use of biotechnology, etc. that requires approval under §§ 2-19, 3-3 second paragraph and 4-2 and medical use of biotechnology under § 5-1 second paragraph letter b may take place only at enterprises that are specially approved by the Ministry for the purpose in question. The decision granting approval shall state which forms of medical biotechnology the enterprise is permitted to carry out or requisition.\nThe Ministry may in the decision granting approval set further conditions for approval."
+],
+"b9d490c0f3bc": [
+"Duty to report",
+"Any enterprise that is approved under § 7-1 shall submit a written report to the Ministry on its activities.\nThe Ministry shall lay down further rules on the duty to report."
+],
+"9667a4aeed2a": [
+"The Norwegian Biotechnology Advisory Board",
+"The King appoints a board which, on request or on its own initiative, may give opinions in cases under this Act and on other questions concerning biotechnology. The opinions of the board are public, unless otherwise provided by a statutory duty of confidentiality.\nThe King may issue further regulations on the activities and composition of the board."
+],
+"18269ef6ba26": [
+"Regulations",
+"The King may by regulations lay down further provisions to supplement and implement the Act."
+],
+"909c4d1a14bd": [
+"Penalties",
+"Any person who contravenes the Act or provisions issued pursuant to the Act shall be punished by fines or imprisonment for up to three months.\nPunishment under the first paragraph does not apply to private individuals who seek or make use of services that are in contravention of this Act. Private individuals who contravene § 5-7 a or § 5-8 third paragraph shall be punished by fines. Donation of eggs, sperm or fertilised eggs, participation in research and contravention of § 2-7 first paragraph are not punishable."
+],
+"e469b1c428f4": [
+"Commencement and transitional arrangements",
+"The Act enters into force from the time determined by the King. The King may bring the individual provisions of the Act into force at different times.\nDecisions made pursuant to the Act of 5 August 1994 no. 56 on the medical use of biotechnology shall continue to apply in so far as they do not conflict with this Act, or with regulations or individual decisions made pursuant to this Act."
+],
+"13448852f627": [
+"Amendments to other Acts",
+"From the time the Act enters into force, other Acts are amended as follows: – – –"
+],
+"af5279e007b0": [
+"",
+"Chapter I. General provisions"
+],
+"8c225e5f99d4": [
+"",
+"Chapter II. Duty to notify"
+],
+"df7c15ba29e6": [
+"",
+"Chapter III. Standstill obligation"
+],
+"98a90f96a339": [
+"",
+"Chapter IV. Legal effects of contravention of the Act"
+],
+"7ffe299fa77d": [
+"",
+"Chapter VI. Duty to notify requirements for service activities"
+],
+"420ba7425b42": [
+"",
+"Chapter VII. Final provisions"
+],
+"86fb490d4703": [
+"Purpose",
+"The Act shall counteract unlawful barriers to trade and contribute to free movement in the internal market of the EEA for goods and information society services, and establishment of such services, through electronic administrative cooperation and a system of European duty to notify (EEA consultation) for draft technical rules."
+],
+"4864966ada63": [
+"Substantive and territorial scope",
+"The Act applies to electronic administrative cooperation in the EEA and the preparation and adoption of technical rules by central government administrative bodies. The Act nevertheless does not apply to technical rules that\na. implement binding provisions in EEA legal acts, including legal acts in the field of electronic communications,\nb. are based exclusively on safeguard clauses in binding EEA legal acts,\nc. exclusively implement a judgment delivered by the EFTA Court or the Court of Justice of the European Communities,\nd. exclusively amend a technical rule in accordance with a request from the EFTA Surveillance Authority,\ne. exclusively fulfil obligations under international agreements that result in common rules in the EEA,\nf. exclusively concern products in the agricultural and fisheries sectors, in so far as these sectors are not covered by the EEA Agreement,\ng. have been notified to the EFTA Surveillance Authority through the notification system for consumer products that pose a serious risk (RAPEX), cf. Directive 2001/95/EC Article 12 no. 1.\nWith the exception of § 13, the Act also does not apply to technical rules on investment services in connection with securities which in their content are identical to Directive 2004/39/EC, or on markets or bodies that carry out tasks in connection with settlement for such markets.\nThe Act also applies to European standardisation.\nThe Ministry may by regulations make further exceptions from the substantive scope of the Act, in so far as this is compatible with the EEA Agreement.\nThe King may by regulations decide that the Act shall apply to Svalbard and Jan Mayen, and may lay down special rules having regard to local conditions."
+],
+"92f6b8f8aec0": [
+"Definitions",
+"1. In this Act, technical rules means:\na. technical specifications or other requirements, including instructions, that must be complied with in law or in fact in order to be able to market or use a product in all or a major part of Norway,\nb. requirements for information society services, including instructions, that must be complied with in law or in fact in order to be able to provide, market, establish or use such services in all or a major part of Norway,\nc. rules that prohibit the production, import, marketing or use of a product,\nd. rules that prohibit the provision, marketing, establishment or use of an information society service.\nTerms in agreements with public authorities concerning compliance with technical specifications or other requirements, with the exception of tender specifications in public procurement, and rules on economic measures that affect the consumption of products or information society services by encouraging compliance with such requirements, are also regarded as technical rules.\n2. Technical specifications means requirements for the characteristics of a product, for example with regard to quality, performance, safety or dimensions, and requirements for the product concerning designation, terminology, symbols, testing and testing methods, packaging, marking and labelling and procedures for conformity assessment. Requirements for production methods are also regarded as technical specifications for:\na. products intended for human consumption, feedstuffs and medicinal products as defined in the Medicines Act § 2, and\nb. other products when the requirements affect the characteristics of the products.\n3. Other requirements means requirements that are not technical specifications and that affect the life cycle of the product after it has been placed on the market, for example requirements concerning use, recycling or reuse, if such requirements can significantly affect the composition, characteristics or marketing of the product.\n4. Product means industrial products and agricultural products that are covered by the EEA Agreement.\n5. Information society services means any service that is normally provided for remuneration and that is conveyed electronically at a distance and at the individual request of a recipient of the service, cf. the indicative list in Directive (EU) 2015/1535 Annex I.\n6. Rules on information society services means rules that wholly or partly have as their direct purpose to regulate access to information society services and the provision of such services, in particular provisions concerning the service provider, the recipient of services and the services as such."
+],
+"0179de0c5dd3": [
+"Duty to notify technical rules",
+"Draft technical rules shall be notified to the EFTA Surveillance Authority through the Ministry.\nNew notification under the first paragraph shall be given if changes are made that to a significant degree\na. alter the scope,\nb. shorten the timetable for implementation, or\nc. introduce new or stricter requirements."
+],
+"82eb7780a900": [
+"Requirements for the content of the notification, etc.",
+"The notification shall contain the draft technical rules in Norwegian and English. If it is not evident from the draft rules, the notification shall state the reasons why the rules are considered necessary.\nUnless it is clearly unnecessary for the understanding of the technical rules, other relevant parts of the legislation shall also be included in the notification. If changes are made to technical rules that have previously been notified to the EFTA Surveillance Authority, it is sufficient that the notification contains the changes.\nWhen the draft is based exclusively on an international or European standard, it is sufficient that the notification refers to the standard in question.\nIf the draft aims in particular to restrict the marketing or use of a chemical substance, preparation or product in order to protect public health, the environment or consumers, the notification shall also provide information as mentioned in Directive (EU) 2015/1535 Article 5 no. 1 fourth paragraph."
+],
+"e7ab481d2929": [
+"Standstill obligation",
+"Draft technical rules that shall be notified under § 4 may not be adopted until three months after the time when the EFTA Surveillance Authority receives notification under chapter II, unless otherwise provided by the third paragraph of this section or §§ 7 and 8.\nIf an EEA State, Switzerland, the EFTA Surveillance Authority or the European Commission makes comments on a draft technical rule, these shall be taken into account as far as possible.\nIf the Ministry, within three months from the time when the EFTA Surveillance Authority receives the notification, receives a detailed opinion from an EEA EFTA State, Switzerland or the EFTA Surveillance Authority to the effect that the planned measure may create barriers to the free movement of goods or information society services, or to the establishment of such services, adoption shall be postponed for a further\na. one month for draft rules on information society services and for draft terms in agreements as mentioned in § 3 no. 1 second paragraph, and\nb. three months for other draft technical rules."
+],
+"1675d01ef105": [
+"Exceptions from the standstill obligation where immediate adoption is needed",
+"The standstill obligation under § 6 does not apply when technical rules must be prepared at short notice and adopted immediately because of a serious and unforeseeable situation relating to\na. the protection of public health, animal health or plant life,\nb. public safety, or\nc. public policy as regards rules on information society services, including in particular rules for the protection of minors.\nNor does the standstill obligation under § 6 apply when rules on financial services must be adopted and brought into force immediately because of a serious situation relating to the security and integrity of the financial system, including in particular rules for the protection of depositors, investors and insured persons.\nThe notification under chapter II shall state the reason why immediate adoption is considered necessary."
+],
+"a1a78e093e3c": [
+"Other exceptions from the standstill obligation",
+"The standstill obligation under § 6 does not apply to\na. technical rules that prohibit production without impeding the free movement of goods, and\nb. technical rules on economic measures as mentioned in § 3 no. 1 second paragraph."
+],
+"d5f65250f539": [
+"Inapplicability",
+"Technical rules that have been adopted without being dealt with in accordance with chapters II and III may not be applied or invoked against individuals before they have been dealt with in accordance with § 10, in so far as application or invocation could prevent or impede\na. the production, import, marketing or use of a product, or\nb. the provision, marketing, establishment or use of information society services."
+],
+"6bfe60d67267": [
+"Notification and confirmation after adoption",
+"Technical rules that have been adopted without being dealt with in accordance with chapters II and III shall immediately be notified to the EFTA Surveillance Authority under §§ 4 and 5 as draft technical rules.\nIf the adopted technical rules are not changed after they have been dealt with in accordance with chapters II and III, the rules shall be confirmed. Technical rules that have been adopted by an Act are confirmed by the King. Technical rules that have been adopted by regulations are confirmed by the body that adopted the regulations."
+],
+"5f4995936e49": [
+"Announcement in the Norwegian Law Gazette",
+"At the same time as notification under § 10 first paragraph is sent to the EFTA Surveillance Authority, information about the notification shall be sent for announcement in the Norwegian Law Gazette.\nConfirmation under § 10 second paragraph shall be announced in the Norwegian Law Gazette.\nIn the case of announcement pursuant to this section, the requirements in § 12 apply."
+],
+"1faede7f9dd0": [
+"Reference to this Act",
+"Technical rules that are promulgated shall contain a reference to Directive (EU) 2015/1535 and this Act."
+],
+"11284af22f0a": [
+"Information to the EFTA Surveillance Authority",
+"Technical rules that have been notified to the EFTA Surveillance Authority under this Act and have entered into force shall be sent to the EFTA Surveillance Authority through the Ministry."
+],
+"40dd5d3d8e6d": [
+"Electronic administrative cooperation in the EEA",
+"The Ministry may issue regulations on an electronic system for electronic administrative cooperation in the EEA, including provisions on the scope and effective use of the system and on the protection of personal data."
+],
+"0e1fdde85b44": [
+"Duty to notify, etc. for standards",
+"The Ministry may by regulations issue rules on a duty to notify, etc. in connection with the national preparation of standards."
+],
+"8aab6d88161f": [
+"Regulations on the form and announcement of notifications, etc.",
+"The Ministry may by regulations issue further rules on the form and announcement of notifications and on detailed opinions or comments on other States' draft technical rules."
+],
+"16404afef238": [
+"Regulations on European standardisation",
+"The Ministry may by regulations issue further rules on European standardisation."
+],
+"67edaf30ca20": [
+"Scope of chapter VI",
+"For §§ 17 and 18, the Services Act chapter 1 shall apply."
+],
+"a3a4a415b600": [
+"Duty to notify certain requirements for service activities in the realm",
+"Drafts of the following requirements for starting and carrying on service activities in the realm shall be notified to the EFTA Surveillance Authority through the Ministry:\na. quantitative or geographical restrictions,\nb. an obligation for the service provider to have a particular legal form,\nc. requirements relating to ownership of an undertaking,\nd. requirements that a service may be provided only by service providers within a particular profession, except requirements concerning regulated professions that are governed by the EEA Agreement Annex VII point 1 (Directive 2005/36/EC) on the recognition of professional qualifications.\ne. requirements concerning a minimum number of employees,\nf. requirements concerning minimum prices or maximum prices for a service, and\ng. requirements to provide other specified services together with the principal service.\nThe notification shall contain the draft requirements in Norwegian and English and shall show that the requirement\na. neither directly nor indirectly discriminates on the basis of nationality or State of establishment,\nb. is justified by overriding reasons relating to the public interest, and\nc. is suitable and necessary for achieving the purpose of the requirement."
+],
+"5171bcbf39f8": [
+"Duty to notify requirements for service providers from another EEA State",
+"Draft requirements that may be made applicable to a service provider from another EEA State pursuant to the Services Act §§ 16 and 17 shall be notified to the EFTA Surveillance Authority through the Ministry.\nThe notification shall contain the draft requirements in Norwegian and English and shall show that the requirement\na. neither directly nor indirectly discriminates on the basis of nationality or State of establishment,\nb. is justified by considerations of public policy and public security, public health or environmental protection, and\nc. is suitable and necessary for achieving the purpose of the requirement."
+],
+"592635a86f1b": [
+"Commencement and transitional provision",
+"The Act applies from the time determined by the King.\nThe Act does not apply to technical rules adopted before the commencement of the Act."
+],
+"6bf812359658": [
+"Other legislative amendments",
+"From the time the Act enters into force, the following amendment is made to the Act of 10 February 1967 on procedure in cases concerning the public administration § 38 first paragraph letter a: – – –"
+]
+}
+}

@@ -1,0 +1,439 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"4e596b066019": [
+"",
+"Part I. Introductory provisions"
+],
+"7f4a060fb7a1": [
+"",
+"Purpose and definitions, etc."
+],
+"719557c4a979": [
+"",
+"Membership"
+],
+"5924f5015ceb": [
+"",
+"Part II. Calculation rules. Pensionable income."
+],
+"29e220689ebf": [
+"",
+"Certain calculation rules, insurance period, pension points and pensionable income"
+],
+"293e6f5eeab2": [
+"",
+"I. Basic pension and special supplement"
+],
+"59c707b98b56": [
+"",
+"II. Supplementary pension"
+],
+"5a9ced34d9b2": [
+"",
+"III. Special rules on retirement pension for recipients of disability benefit, etc."
+],
+"8c6e454feadb": [
+"",
+"IV. Supplementary pension for a surviving spouse"
+],
+"947eae87609c": [
+"",
+"V. (Repealed)"
+],
+"ab68e6e9f046": [
+"",
+"Part III. Benefits during unemployment"
+],
+"fa93ffbbe2b1": [
+"",
+"Unemployment benefit"
+],
+"43a4f9925dcd": [
+"",
+"Part IV. Benefits in the event of sickness, etc."
+],
+"33b2da01ef93": [
+"",
+"Benefits for health services"
+],
+"7607ffa73dd8": [
+"",
+"Occupational injury cover"
+],
+"9cef4a93274a": [
+"",
+"Basic benefit and attendance benefit"
+],
+"b60f1544fa2e": [
+"",
+"Benefits for funerals"
+],
+"4892468b8ef0": [
+"",
+"Sickness benefit"
+],
+"05a3f79dc7e1": [
+"",
+"I. General provisions"
+],
+"c9f137153ab3": [
+"",
+"II. Employees"
+],
+"0d050f963857": [
+"",
+"III. Self-employed persons"
+],
+"01a2d59015bb": [
+"",
+"IV. Freelancers"
+],
+"40be4955e2a3": [
+"",
+"V. Members with combined incomes"
+],
+"d42870c07587": [
+"",
+"VI. Special groups"
+],
+"08643094b5d7": [
+"",
+"VII. Members who are entitled to other benefits from the National Insurance scheme, etc."
+],
+"dc34ddcdd016": [
+"",
+"VIII. Stays in an institution"
+],
+"a767a60550b0": [
+"",
+"IX. Occupational injury"
+],
+"6f82e0ab6cc4": [
+"",
+"Benefits in the event of the sickness of children and other close relations"
+],
+"c696df8d679d": [
+"",
+"II. Care benefit in the event of the sickness of a child or childminder"
+],
+"b432c5508eca": [
+"",
+"III. Attendance allowance and training allowance"
+],
+"221e7a0a3122": [
+"",
+"Benefits to compensate for expenses for improving the capacity for work and the functional capacity in daily life"
+],
+"e020cd5d2016": [
+"",
+"Work assessment allowance"
+],
+"e3c5e398d46c": [
+"",
+"Chapter 11 A. Supplementary benefits for employment-oriented measures"
+],
+"c8970cbdefe8": [
+"",
+"Disability benefit"
+],
+"31c76f55ea40": [
+"",
+"Part V. Benefits related to the course of life and family situation"
+],
+"c6850eb0b940": [
+"",
+"Benefits in connection with pregnancy, birth and adoption"
+],
+"90d470a12ae4": [
+"",
+"I. Pregnancy benefit"
+],
+"7af6a959ec61": [
+"",
+"II. Parental benefit"
+],
+"dd01e333c8ad": [
+"",
+"III. Lump-sum benefit on birth and adoption"
+],
+"34205980f28a": [
+"",
+"IV. Regulations"
+],
+"a64a413896bc": [
+"",
+"Benefits for a single mother or father"
+],
+"a6ee1390a199": [
+"",
+"(Repealed)"
+],
+"3282c79ea023": [
+"",
+"Benefits for a surviving spouse and a former family carer"
+],
+"a6b1b63712be": [
+"",
+"Chapter 17 A. Transitional provisions for a surviving spouse and a former family carer who are entitled to a benefit with effect before 1 January 2024"
+],
+"72828733b75d": [
+"",
+"Children's pension"
+],
+"6d7dcb42e705": [
+"",
+"Part VI. Benefits on reaching pensionable age"
+],
+"774d65834d1c": [
+"",
+"Retirement pension"
+],
+"c9c3e2e2ea67": [
+"",
+"New retirement pension"
+],
+"6714bdb07880": [
+"",
+"Part VII. Administrative provisions"
+],
+"e5ddb6f635c6": [
+"",
+"Processing of national insurance cases. Processing of appeals and complaints, etc."
+],
+"66a287cfa9ba": [
+"",
+"Payment"
+],
+"ca65b109d8bf": [
+"",
+"Part VIII. Financial provisions"
+],
+"7fec5518c714": [
+"",
+"Financing"
+],
+"d148d028167e": [
+"",
+"Processing of contribution cases, etc."
+],
+"0491bba8f16b": [
+"",
+"Part IX. Final provisions"
+],
+"57f0b919fa64": [
+"",
+"Miscellaneous provisions"
+],
+"6d0183087999": [
+"",
+"Commencement and transitional provisions. Amendments to other Acts"
+],
+"96efb5baeb33": [
+"Purpose",
+"The purpose of the National Insurance scheme is to provide financial security by securing income and compensating for special expenses in the event of unemployment, pregnancy and birth, sole care of children, sickness and injury, disability, old age and death.\nThe National Insurance scheme shall contribute to the evening out of income and living conditions over the individual's course of life and between groups of persons.\nThe National Insurance scheme shall contribute to help towards self-help, with the aim that each individual shall be able to support himself or herself and manage on his or her own as well as possible in daily life."
+],
+"5de79038582c": [
+"Protection against private agreements",
+"Rights under this Act may not be waived by private agreements.\nAn employer may not restrict the employees' rights under the Act."
+],
+"3aaf7cf780c7": [
+"Relationship to the main part of the EEA Agreement",
+"The Act shall be interpreted and applied in accordance with the principles of free movement and equal treatment as expressed in the main part of the EEA Agreement."
+],
+"036ff6d77d8e": [
+"Implementation of the Social Security Regulation and the Implementing Regulation",
+"The EEA Agreement, Annex VI no. 1 (Regulation (EC) No 883/2004 on the coordination of social security systems, as amended by Regulation (EC) No 988/2009, Regulation (EU) No 1244/2010, Regulation (EU) No 465/2012, Regulation (EU) No 1224/2012, Regulation (EU) No 517/2013, Regulation (EU) No 1372/2013, Regulation (EU) No 1368/2014, Regulation (EU) 2017/492 and Regulation (EU) 2019/1149) (the Social Security Regulation) applies as law with the adaptations that follow from Annex VI, Protocol 1 and the Agreement otherwise.\nThe EEA Agreement, Annex VI no. 2 (Regulation (EC) No 987/2009 laying down the procedure for implementing Regulation (EC) No 883/2004 on the coordination of social security systems, as amended by Regulation (EU) No 1244/2010, Regulation (EU) No 465/2012, Regulation (EU) No 1224/2012, Regulation (EU) No 1372/2013, Regulation (EU) No 1368/2014 and Regulation (EU) 2017/492) (the Implementing Regulation) applies as law with the adaptations that follow from Annex VI, Protocol 1 and the Agreement otherwise.\nThe provisions laid down in or pursuant to this Act shall be departed from to the extent necessary to comply with obligations that follow from the Regulations mentioned in the first and second paragraphs."
+],
+"ac0a92b3ac93": [
+"Other provisions of international law on social security coordination",
+"The following provisions of international law apply as law:\na. the Nordic Convention on Social Security of 12 June 2012\nb. the EFTA Convention of 4 January 1960, Article 21 and Appendix 2 to Annex K with amendments adopted on 21 June 2001, 13 July 2004, 27 November 2007 and 12 November 2015\nc. Articles 29 to 34 of the Agreement on arrangements between Iceland, the Principality of Liechtenstein, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland following the withdrawal of the United Kingdom from the European Union, the EEA Agreement and other agreements applicable between the United Kingdom and the EEA EFTA States by virtue of the United Kingdom's membership of the European Union of 28 January 2020\nd. the EEA Agreement, Annex VI chapter III (agreement between the EU and the EEA EFTA States on social security coordination for British nationals).\ne. the Convention on Social Security Coordination between Iceland, the Principality of Liechtenstein, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland of 30 June 2023.\nThe King may by regulations implement bilateral agreements with other countries on social security coordination.\nThe provisions laid down in or pursuant to this Act shall be departed from to the extent necessary to comply with obligations that follow from agreements implemented in or pursuant to this section."
+],
+"167fd0a97e5f": [
+"The National Insurance basic amount",
+"The National Insurance basic amount is a calculation factor that is of significance for the right to benefits and for the size of benefits under this Act.\nThe National Insurance basic amount is set by the King and is adjusted annually with effect from 1 May in accordance with wage growth.\nThe adjustment is based on the expected wage development in the year of adjustment, adjusted for any deviation between expected and actual wage development in the last two years.\nThe King issues regulations with further rules on the adjustment of the National Insurance basic amount, including from what point in time a new basic amount takes effect for the individual benefits under this Act."
+],
+"6611a2b9743e": [
+"Marital status",
+"When a person's legal position under this Act depends on whether the person concerned is unmarried, married or divorced, the decisive factor is whether a marriage has been entered into or dissolved under the Marriage Act. A foreign marriage that is recognised in Norway is equated with such a marriage.\nRegistered partnership is equated with marriage.\nThe provisions for spouses in this Act shall also apply to two unmarried persons who live together (cohabiting couple), if the couple\na. have or have had children together, or\nb. have previously been married to each other.\nTwo persons who live in the same house are regarded as a cohabiting couple even if they each live in their own part of the house. An exception may be made for persons who each live in their own dwelling unit in a house with more than four independent and clearly separate dwelling units. Two persons who usually share a home are regarded as a cohabiting couple even if they temporarily live apart."
+],
+"d33950a5ef21": [
+"Child",
+"In this Act, child means a person under 18 years of age."
+],
+"37d84c05227d": [
+"Employee",
+"In this Act, employee means any person who works in the service of another for pay or other remuneration."
+],
+"dd618cb2495f": [
+"Freelancer",
+"In this Act, freelancer means any person who performs work or assignments outside of service for pay or other remuneration, but without being self-employed, see § 1-10."
+],
+"79b0425e62e2": [
+"Self-employed person",
+"In this Act, self-employed person means any person who, for his or her own account and risk, carries on a continuous activity that is suited to yielding net income.\nIn deciding whether a person shall be regarded as self-employed, weight is given, among other things, to\n- whether the activity is of a certain extent,\n- whether the person concerned is responsible for the result of the activity,\n- whether the person concerned has employees in his or her service or uses freelancers,\n- whether the person concerned carries on the activity from a fixed place of business (office, workshop or the like),\n- whether the person concerned bears the financial risk of the activity,\n- whether the person concerned uses his or her own operating equipment."
+],
+"c3d0116b59ab": [
+"Persons who are resident in Norway",
+"Persons who are resident in Norway are compulsory members of the National Insurance scheme.\nA person who is staying in Norway is regarded as resident in Norway when the stay is intended to last or has lasted at least 12 months. A person who moves to Norway is regarded as resident from the date of entry.\nIt is a condition for membership that the person concerned is lawfully staying in Norway.\nIn the event of temporary absence from Norway that is not intended to last more than 12 months, the person concerned is still regarded as resident here. This nevertheless does not apply if the person concerned is to stay or has stayed abroad for more than six months per year in two or more consecutive years."
+],
+"1914fc7ca0b9": [
+"Relationship to provisions on international social security coordination",
+"The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions of the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b."
+],
+"5db32b750d23": [
+"Employees in Norway and on the continental shelf",
+"A person who is not a member of the National Insurance scheme under § 2-1 is nevertheless a compulsory member of the scheme if he or she is an employee (§ 1-8) in Norway or on the Norwegian part of the continental shelf in connection with exploration for or extraction of oil, gas or other natural resources. This applies only if nothing else is provided in or pursuant to this Act.\nIt is a condition that the person concerned is lawfully entitled to take paid work in Norway or on the Norwegian continental shelf."
+],
+"c68f2a32418b": [
+"Membership on Svalbard, on Jan Mayen and in Norwegian dependencies",
+"A member of the National Insurance scheme who settles or takes up residence on Svalbard, on Jan Mayen or in a Norwegian dependency retains the membership.\nA person who is not a member of the National Insurance scheme becomes a member if he or she takes up work for a Norwegian employer that carries on activity on Svalbard, on Jan Mayen or in a Norwegian dependency."
+],
+"be22c4c68424": [
+"Agreements on employees, etc. on the continental shelf",
+"The provisions of the Social Security Regulation and the Implementing Regulation apply correspondingly to an employee, etc. who is within the personal scope of the EEA Agreement and who works on exploration for or extraction of oil, gas or other natural resources on the Norwegian part of the continental shelf, as if the person concerned had worked on Norwegian territory. Agreements as mentioned in § 1-3 b apply on the continental shelf to the extent provided in the individual agreement."
+],
+"dca1b2627cb3": [
+"Compulsory membership for persons outside Norway",
+"Even if a person is staying outside Norway, the person concerned is a compulsory member of the National Insurance scheme if he or she is\na. a Norwegian national and an employee in the service of the Norwegian State,\nb. a Norwegian national and an employee of a person as mentioned in letter a,\nc. in the service of the Norwegian Armed Forces abroad, including military employees who take part in international operations,\nd. sent out by the Norwegian State as a peace corps participant or as an expert for service in a developing country,\ne. in service as a person called up in advance by the Norwegian State for NATO's civil wartime agencies,\nf. a Norwegian national and an employee on a ship registered in Norway, see nevertheless § 2-12,\ng. a Norwegian national and an employee of a Norwegian civil aviation company, or\nh. a Norwegian national and studying abroad with a loan or grant from the Norwegian State Educational Loan Fund.\nA spouse and children who are supported by and stay abroad together with a person mentioned in the first paragraph letters a to e are compulsory members of the National Insurance scheme. The spouse of a person as mentioned in the first paragraph letter a or b must be a Norwegian national. The spouse of a person as mentioned in the first paragraph letters c to e must have been a member of the National Insurance scheme for at least three of the last five calendar years."
+],
+"3c5b629a6eb7": [
+"Membership that gives insurance cover only in the event of occupational injury and death",
+"A foreign national who is not resident in Norway is a compulsory member of the National Insurance scheme with a right to benefits in the event of occupational injury and death if he or she\na. is an employee on a Norwegian ship in foreign trade that is registered in the ordinary Norwegian ship register, except when the person concerned is an employee of a foreign employer that carries on business activity on board\nb. works on a Norwegian fishing vessel, or\nc. is an employee of a Norwegian civil aviation company.\nIn the event of occupational injury (chapter 13), a member as mentioned in the first paragraph is entitled to benefits for health services under chapter 5, sickness benefit under chapter 8, work assessment allowance under chapter 11, supplementary benefits under chapter 11 A and disability benefit under chapter 12. In the event of death, funeral benefit is paid under chapter 7 and adjustment allowance to a surviving spouse under chapter 17 or survivor's pension under chapter 17 A.\nA foreign national as mentioned in the first paragraph is a member of the National Insurance scheme during a journey home paid for by the shipowner after the service has ended."
+],
+"e0a569090bac": [
+"Voluntary membership for persons in Norway",
+"A person who is staying in Norway, but who is not a compulsory member of the National Insurance scheme, may on application be admitted as a voluntary member if this is reasonable on an overall assessment.\nIn assessing the question of whether a person may be admitted as a voluntary member, weight is given to\n- whether the applicant has previously been a member of the National Insurance scheme,\n- whether the applicant is a member of a foreign social security scheme,\n- whether the spouse is a member of the National Insurance scheme,\n- how long the applicant has stayed in Norway,\n- how long the applicant is to stay in Norway,\n- how strong a connection the applicant otherwise has to Norwegian society.\nThe membership may\na. give full insurance cover under the Act, or\nb. comprise benefits for health services under chapter 5, sickness benefit under chapter 8, benefits in the event of the sickness of children and other close relations under chapter 9, and benefits on birth and adoption under chapter 14.\nA dependent spouse and children of a person who has been admitted as a member under the first paragraph, and who are staying in Norway together with the provider, shall on application be admitted as members with the same insurance cover as the provider unless special reasons weigh against it.\nVoluntary membership applies at the earliest from the time when the Labour and Welfare Service received the application. The person concerned may nevertheless be admitted as a member from an earlier time if the other conditions for the right to a benefit from the National Insurance scheme are not yet fulfilled, and it is considered reasonable."
+],
+"8b25f70c3323": [
+"Voluntary membership for persons resident in Norway who are working on ships registered abroad",
+"A person who is resident in Norway, and who is working on a ship registered in a state outside the EEA, is entitled on application to be admitted as a voluntary member of the National Insurance scheme.\nThe membership may\na. give full insurance cover under the Act, or\nb. comprise benefits for health services under chapter 5, sickness benefit under chapter 8, benefits in the event of the sickness of children and other close relatives under chapter 9 and benefits in connection with pregnancy, birth and adoption under chapter 14.\nVoluntary membership applies at the earliest from the time the Labour and Welfare Service received the application. The person concerned may nevertheless be admitted as a member from an earlier time, if the other conditions for the right to a benefit from the National Insurance scheme are not yet fulfilled, and it is considered reasonable."
+],
+"180960ddf988": [
+"Voluntary membership for persons outside Norway",
+"A person who is staying outside Norway, and who is not a compulsory member of the National Insurance scheme under the provisions of this chapter, is entitled on application to become a member if he or she\na. is an employee abroad and is employed by an enterprise with its head office in Norway,\nb. is studying at a university or university college abroad,\nc. has a public assignment or grant abroad, or\nd. receives a pension abroad under this Act and has at least 30 years' membership of the National Insurance scheme after reaching the age of 16. The pensioner must have at least 10 years' membership immediately before the application for admission. Periods between 1 January 1937 and 1 January 1967 are included if the person concerned would then have fulfilled the conditions for membership.\nPersons other than those who come under the first paragraph may also be admitted as members when special reasons make it reasonable.\nIt is a condition for membership that the person concerned has been a member of the National Insurance scheme for at least three of the last five calendar years before the time of application, and that he or she has a close connection to Norwegian society.\nA spouse and children who are supported by and stay abroad together with a person who is a member of the National Insurance scheme under the first or second paragraph may on application become members of the scheme with the same insurance cover as the provider. For the spouse, the conditions in the third paragraph must be fulfilled.\nVoluntary membership applies at the earliest from the time when the Labour and Welfare Service received the application. The person concerned may nevertheless be admitted as a member from an earlier time if the other conditions for the right to a benefit from the National Insurance scheme are not yet fulfilled, and it is considered reasonable."
+],
+"e7d616ef83aa": [
+"Insurance cover under voluntary membership outside Norway",
+"A person who is a voluntary member under the provisions of § 2-8 may have the following insurance cover:\na. benefits under chapter 5 (health services), chapter 7 (funerals), § 14-17 (lump-sum benefit on birth and adoption),\nb. benefits and pension under chapters 4 (unemployment), 6 (basic benefit and attendance benefit), 7 (funerals), 11 (work assessment allowance), 11 A (supplementary benefits for employment-oriented measures), 12 (disability benefit), 15 (single mother or father), 17 (surviving spouse and former family carer), 17 A (surviving spouse and former family carer), 18 (children's pension), 19 (retirement pension) and 20 (new retirement pension), or\nc. all the benefits under letters a and b.\nThe Directorate of Labour and Welfare may consent to membership with cover under letters a and c also comprising sickness benefit under chapter 8 and parental benefit under chapter 14.\nThe insurance cover under the first paragraph letters b and c may comprise special advantages in the event of occupational injury subject to separate consent from the Directorate of Labour and Welfare, see chapter 13.\nSickness benefit is paid under the provisions on sickness benefit for employees. Sickness benefit is not paid for the first 16 days after the person concerned became unfit for work. The sickness benefit basis shall correspond to the basis for the payment of contributions. This also applies to sickness benefit paid after return to Norway.\nA person who receives a pension from the National Insurance scheme may be granted membership with cover under the first paragraph letters b or c only for periods when the person concerned has income liable to contributions as an employee or self-employed person.\nThe Ministry issues regulations on when consent may be given under the second and third paragraphs."
+],
+"b9641bfff18c": [
+"Earning of rights for persons with limited membership",
+"Periods of limited membership give a basis only for earning, granting or paying the benefits that the membership comprises. This nevertheless does not apply if something else is provided in this Act."
+],
+"d657a737566d": [
+"Exemption for embassy staff and others",
+"A foreign national who is an employee of a foreign state or of an intergovernmental organisation is exempt from compulsory membership. The same applies to a foreign national who is an employee of such a person.\nThe spouse and children of a person who is exempt under the first paragraph are also exempt from compulsory membership unless they are Norwegian nationals or support themselves by their own work.\nThe provisions of the first paragraph apply correspondingly to a Norwegian national who is an employee of an intergovernmental organisation in Norway, in so far as the basis for such an arrangement follows from an agreement under international law by which Norway is bound."
+],
+"1a4a0851fbf3": [
+"Exemption for employees on tourist ships",
+"Persons who are employed in hotel and restaurant activities on board tourist ships registered in the Norwegian International Ship Register are exempt from compulsory membership. Nor shall such persons be granted voluntary membership of the National Insurance scheme."
+],
+"0dc9016d01f7": [
+"Exemption for persons with rights in foreign social security schemes, etc.",
+"For a person who has settled in Norway after 1992, and who receives a foreign pension benefit that corresponds to the minimum pension level for single persons (§ 19-8 sixth paragraph letter a), the membership comprises benefits under chapters 6, 12, 17, 17 A, 18, 19 and 20 only in periods when the person concerned has pensionable income or receives a pension from the National Insurance scheme.\nThe Ministry issues regulations with further rules on exemption from membership for persons who are assured satisfactory cover from abroad, and for their dependent family members."
+],
+"56ec5da22dfe": [
+"Cessation of compulsory membership",
+"Compulsory membership under § 2-1 ceases if the person concerned takes up residence abroad and the stay is intended to last or lasts more than 12 months.\nA person who is a member of the National Insurance scheme under § 2-2 and who is still staying in Norway shall be a member for up to one month after the employment has ended. This applies in a corresponding manner to a person who is a member of the scheme under § 2-3 second paragraph.\nA person as mentioned in § 2-5 shall be a member of the National Insurance scheme for up to three months after the service or the studies have ended. The membership nevertheless lasts for as long as he or she\na. receives sickness benefit or parental benefit or is undergoing treatment in hospital\nb. is accepted as a jobseeker by the Labour and Welfare Service or a Norwegian seafarers' engagement authority, or\nc. is employed in new service as mentioned in § 2-5 without having started in the service.\nCompulsory membership of the National Insurance scheme ceases immediately when the member starts work abroad or on a ship that is registered abroad. This does not apply when the person concerned temporarily works abroad for pay or other remuneration on which the employer is obliged to pay employer's national insurance contributions under § 23-2."
+],
+"a06200d048bd": [
+"Cessation of voluntary membership",
+"The membership of a voluntary member in Norway ceases when he or she moves from Norway.\nThe membership ceases for a voluntary member who has been ordered to pay contributions to the National Insurance scheme, but does not pay the contributions."
+],
+"ab6c9fedc0d7": [
+"Regulations on asylum seekers",
+"The Ministry issues regulations on whether and to what extent persons who have applied for asylum in Norway and their family members shall be members of the National Insurance scheme while the asylum application is being processed."
+],
+"99b7ec7676ba": [
+"Membership during imprisonment, etc.",
+"The conditions for membership of the National Insurance scheme under this chapter are not considered fulfilled in periods when a person is held on remand, is serving a sentence, is undergoing compulsory mental health care or compulsory care under the Penal Code or is placed in an institution as mentioned in the Child Welfare Act § 6-2. Persons who were members of the National Insurance scheme when the deprivation of liberty began nevertheless maintain their membership.\nIf the circumstances that led to the deprivation of liberty also lead to a final decision being made on expulsion from the realm, periods of membership under the first paragraph second sentence may not form a basis for the granting or calculation of a pension under this Act. This applies regardless of the time at which the expulsion decision is made.\nIf a person dies before a final decision on expulsion has been made, children's pension and adjustment allowance or pension for a surviving spouse may be granted and calculated without regard to the provisions of the second paragraph.\nExpenses for health services for persons who are not members of the National Insurance scheme during the deprivation of liberty are covered as if the person concerned were a member of the scheme, provided that the expenses are not covered by others or by the person's own means.\nThe Ministry may issue regulations to supplement and implement the provisions of this section, including on the application of the second and third paragraphs and on the extent of the coverage of health services under the fourth paragraph."
+],
+"149ca00aa65c": [
+"Basic pension",
+"The basic pension is determined on the basis of the insurance period (§§ 3-5 and 3-7), and is independent of previous income.\nIt is a condition for the right to a basic pension that the person concerned has an insurance period of at least five years. A full basic pension is paid to a person who has an insurance period of at least 40 years. If the insurance period is shorter, the basic pension is correspondingly smaller.\nA full basic pension amounts to 100 per cent of the National Insurance basic amount.\nA full basic pension nevertheless amounts to 90 per cent of the National Insurance basic amount if the pensioner lives together with a spouse\na. who receives disability benefit or retirement pension,\nb. who receives a contractual pension for which pension points are credited, see § 3-19, or\nc. who has an annual income, including capital income, that is greater than two times the National Insurance basic amount.\nIn addition to the persons who are equated with spouses under § 1-5, the provisions of the fourth paragraph shall also apply to cohabiting couples who have lived together for 12 of the last 18 months. A full basic pension amounts to 90 per cent of the National Insurance basic amount also when the pensioner's cohabitant receives adjustment allowance under chapter 17, pension or transitional benefit under chapter 17 A or transitional benefit under §§ 16-7 and 17-6 as the provisions read before 1 January 2024."
+],
+"371fe1f02b23": [
+"Special supplement",
+"A special supplement is paid to pensioners who are not entitled to a supplementary pension or who have a supplementary pension that is smaller than the special supplement. The special supplement ceases to the extent that a supplementary pension is paid. No special supplement is paid in addition to a retirement pension granted with effect after 2010 for persons born in or after 1943, see §§ 19-8 and 19-9.\nIt is a condition for the right to a special supplement that the person concerned is entitled to a basic pension.\nA full special supplement is paid to a person who has an insurance period of at least 40 years. If the insurance period is shorter, the special supplement is correspondingly smaller.\nThe Storting sets the size of the special supplement as a percentage of the National Insurance basic amount. An ordinary rate and a minimum rate may be set.\nA special supplement at the minimum rate is paid when the pensioner lives together with a spouse who receives a supplementary pension that exceeds the special supplement at the ordinary rate. The combined supplementary pension and special supplement for the spouses shall nevertheless amount to at least two times the special supplement at the ordinary rate.\nFor a pensioner who supports a spouse over 60 years of age and fulfils the conditions for the right to a spouse supplement in § 3-24 first and fourth paragraphs as the provisions read before 1 January 2025, the special supplement amounts to two times the ordinary rate.\nThe Ministry issues regulations on the calculation of the special supplement."
+],
+"7fe3bb7a5072": [
+"Insurance period in the calculation of benefits under chapters 17, 17 A, 18 and 19",
+"As insurance period under chapters 17, 17 A, 18 and 19 are counted periods after 1 January 1967 when a person, from reaching the age of 16 up to and including the year in which he or she reached the age of 66, has been a member of the National Insurance scheme with a right to benefits under the pension chapters. Periods between 1 January 1937 and 1 January 1967 are also counted as insurance period if the person concerned would then have fulfilled the conditions for membership as mentioned.\nIn addition, calendar years in which the member reaches the ages of 67 up to and including 75 and earns pension points are counted as insurance period.\nA calendar year in which the member has earned pension points is counted as a full year's insurance period.\nThe following are also counted as insurance period:\na. future insurance period for the deceased in the calculation of adjustment allowance, pension or transitional benefit for a surviving spouse, see § 3-7\nb. future insurance period for a former family carer in the period from when the care relationship ceased, up to and including the year in which the person concerned reaches the age of 66. The provisions of § 12-12 third paragraph second sentence apply correspondingly.\nWhen the total insurance period amounts to at least five years, the insurance period is rounded to the nearest whole year.\nInsurance period in retirement pensions is included from the end of the year in which the assessment of wealth and income tax for the year in question is completed.\nFor a retirement pensioner who on reaching the age of 67 was entitled to disability benefit under chapter 12, the insurance period shall at least correspond to the insurance period for the disability benefit.\nInsurance period under the first paragraph is counted as period of residence, see §§ 17-3, 18-3 and 19-3. Periods as a member of the National Insurance scheme in years when the person concerned earned pension points under the second paragraph are also counted as period of residence."
+],
+"3af3bc623c9d": [
+"Insurance period in the calculation of adjustment allowance, pension and transitional benefit for a surviving spouse",
+"The basic pension is determined on the basis of the deceased's insurance period according to the following rules:\na. If the deceased was under 67 years of age, the insurance period is determined under § 3-5 with the addition of future insurance period counted from the time of the death up to and including the year in which the person concerned would have reached the age of 66. The rules in § 12-12 third and fourth paragraphs apply in determining the future insurance period.\nb. If the deceased has disability benefit, the insurance period used as the basis for calculating the disability benefit is used. If the deceased's insurance period was determined under § 12-12 third paragraph, it shall be determined anew if this will give a longer insurance period. The earning period is then counted up to the time of death.\nc. If the deceased was 67 years of age or older, the insurance period shall be determined as if the deceased had become entitled to a retirement pension at the time of death. Insurance period on the basis of earned pension points is included, see § 3-5 third paragraph.\nIn the calculation of adjustment allowance under § 17-6, the insurance period is determined under the rules in the first paragraph."
+],
+"9686030b612a": [
+"Supplementary pension",
+"The supplementary pension is calculated on the basis of previous pensionable income expressed by the final point score, and on the basis of how many point years the person concerned has, see §§ 3-10, 3-11 and 3-15.\nIt is a condition for the right to a supplementary pension that the person concerned has at least five point years. A full supplementary pension is paid to a person who has at least 40 point years. If the person concerned has fewer point years, the supplementary pension is correspondingly smaller, see nevertheless § 3-9.\nThe supplementary pension is calculated in the following way:\na. For point years before 1992, 45 per cent of the National Insurance basic amount shall be multiplied by the final point score. The result is multiplied by the number of point years before 1992 and divided by 40.\nb. For point years after 1991, 42 per cent of the National Insurance basic amount shall be multiplied by the final point score. The result is multiplied by the number of point years after 1991 and divided by 40.\nThe number of point years after 1991 is reduced if the total number of point years exceeds 40. All point years before 1992 are included.\nTo members who were born in the years 1923–1940, and who have lost at least half of their earning capacity/capacity for work, a minimum guaranteed supplementary pension is paid under the provisions of § 3-22."
+],
+"4d8316fbaaf5": [
+"Special rules on supplementary pension for persons born before 1937",
+"For persons who were born before 1937, the following special provisions apply to the calculation of supplementary pension:\na. For those born in one of the years 1898–1917, 40 point years in § 3-8 as the requirement for a full supplementary pension shall be replaced by 20 point years. That is to say that the result of the multiplication by the number of point years in § 3-8 third paragraph letters a and b shall be divided by 20, not by 40.\nb. For those born in one of the years 1918–1936, 40 point years in § 3-8 as the requirement for a full supplementary pension shall be replaced by 20 point years plus 1 point year for each year the person concerned was born later than 1917. That is to say that the result of the multiplication by the number of point years in § 3-8 third paragraph letters a and b shall be divided by 20+1 for those born in 1918, by 20+2 for those born in 1919, and so on.\nSupplementary pension under the special provisions in the first paragraph is calculated on the basis of up to 4 pension points for the individual year. Supplementary pension for the part of the point score that exceeds 4 is calculated under the usual provisions in § 3-8.\nIt is a condition for the right to a supplementary pension under this section that the person concerned has an insurance period of at least 10 years before 1967. This requirement is reduced by one year for each year the person concerned was born after 1927."
+],
+"b2e897b7a493": [
+"Point years",
+"A point year is a calendar year after 1966 in which a person has earned pension points, for which a person has future pension points or for which a person has been credited with pension points, see § 3-12."
+],
+"9f30564d37b6": [
+"Final point score",
+"The final point score is the average of the 20 highest point scores, see § 3-12 third paragraph. If a person has point scores for fewer than 20 years, the final point score is the average of all the point scores."
+],
+"3bd5a4c8f077": [
+"Pension points",
+"Pension points are a factor used in the calculation of supplementary pension.\nIn the calculation of the supplementary pension, account is taken of\na. actual pension points earned through pensionable income, see §§ 3-13 and 3-14,\nb. future pension points that are used in the calculation of pension and transitional benefit for a surviving spouse, and that are given for each year from and including the year of the death up to and including the year in which the deceased would have reached the age of 66,\nc. credited pension points that are given for each year the person concerned has received disability benefit, see § 3-17,\nd. credited pension points that are given for individual years in which the person concerned has performed care work, see § 3-16.\nA pension point score is determined for a person for each year in which he or she has earned pension points (§§ 3-13 and 3-14) and/or for which he or she has been credited with pension points (§§ 3-16 and 3-17). With the limitations that follow from §§ 3-14 and 3-16, the pension point score is the sum of earned and credited pension points. Only pension point scores up to 7.00 are taken into account."
+],
+"f09d3f0d62c1": [
+"Earning of pension points – main rules",
+"A member earns pension points for each calendar year in which the person concerned has a pensionable income (§ 3-15) that exceeds the National Insurance basic amount.\nThe pension points are calculated by dividing the part of the pensionable income that exceeds the National Insurance basic amount by the basic amount, see nevertheless § 3-14.\nIf the National Insurance basic amount has been changed in the course of the calendar year, the average basic amount shall be used.\nIn the calculation of the pension points, income above twelve times the National Insurance basic amount shall be disregarded. Of income between six and twelve times the basic amount, only one third shall be included.\nThe point score is determined to two decimal places."
+],
+"7784dbe15834": [
+"Earning of pension points for members who receive disability benefit",
+"When a member receives full disability benefit (§ 12-10), earned pension points (§ 3-13) are calculated by dividing the pensionable income by the National Insurance basic amount.\nWhen a member receives graded disability benefit (§ 12-10), a deduction is first made from the pensionable income of as large a percentage of the National Insurance basic amount as corresponds to the remaining capacity for work. The pension points are then calculated by dividing the difference by the basic amount.\nFor years in which a member has received full disability benefit, he or she may have up to 0.50 earned pension points included. Nevertheless, only as large a part of the earned pension points may be included as makes the sum of the earned pension points and the credited pension points at most 4.00.\nFor years in which the person concerned has received disability benefit based on a degree of disability lower than 100 per cent, the sum of the earned and the credited pension points (§§ 3-13 and 3-17) may not exceed the pension points determined under § 3-17. The sum may nevertheless amount to up to 4.00 pension points.\nFor the year in which the earning capacity/capacity for work was permanently reduced, pension points are earned on the basis of pensionable income (§§ 3-13 and 3-15) only if the earned pension points are higher than the pension points calculated under § 3-17.\nThe provisions of this section also apply to persons who receive a contractual pension for which pension points are credited, see § 3-19."
+],
+"b7b4ed00d211": [
+"Pensionable income",
+"Personal income under the Taxation Act § 12-2 is regarded as pensionable income. Income that is covered by the Act of 29 November 1996 no. 68 on tax to Svalbard § 3-2 fourth paragraph b is also regarded as pensionable income.\nThe following are nevertheless not regarded as pensionable income:\na. pension in and outside employment, retained life benefits on the transfer of property, an annuity that is part of a pension scheme in employment and lump-sum and redemption amounts for such benefits, a lump-sum payment from a pension scheme under the Defined Contribution Pensions Act, a lump-sum payment from an individual pension agreement that is in accordance with rules laid down by the Ministry and a lump-sum payment from a pension agreement under the Act on Individual Pension Schemes.\nb. transitional benefit under the National Insurance Act § 16-7 and § 17-6 as the provisions read before 1 January 2024, and § 17 A-1 letters b, c and d.\nc. a child's income that is included in the calculation of personal income of the child's parents, cf. the Taxation Act § 2-14.\nd. introduction benefit calculated under the Integration Act chapter 5.\ne. support under the Act on supplementary benefit for persons with a short period of residence in Norway.\nf. disability benefit under the National Insurance Act chapter 12 and disability benefits from other schemes.\nPensionable income is determined for each calendar year from and including the year in which the member reaches the age of 13, up to and including the year in which the member reaches the age of 75.\nIf the member does not pay national insurance contributions (§ 23-3) and tax and contributions that have been assessed together with the national insurance contributions, the pensionable income shall be reduced correspondingly. The Ministry issues regulations to supplement and implement the first sentence.\nThe Ministry issues regulations on the determination of pensionable income for the year before the year in which the member becomes entitled to a national insurance benefit.\nThe Ministry issues regulations on pensionable income for members who are not taxed by Norwegian tax authorities, and may in that connection depart from the provisions of this section."
+],
+"78ec3b00d6a8": [
+"Crediting of pension points for care work",
+"For years in which a member has performed care work, three and a half pension points are credited in the following cases:\na. The member has for at least half the year had the daily care of a child who has not reached the age of six by the end of the year. For the child's year of birth, three and a half pension points are credited even if the care has lasted less than half a year. The pension points are credited to the person who receives child benefit for the child under the Child Benefit Act, if nothing else is provided in regulations.\nb. The member has for at least half the year performed care work for a sick person, a person with a disability or an elderly person who is himself or herself a member of or receives a pension from the National Insurance scheme. The care work must amount to at least 22 hours per week. If the care work comes to an end because of a permanent stay in an institution or death, pension points shall be credited even if the care work is ended before half the year has passed. It is a precondition that pension points have been credited for the care work in the three immediately preceding years.\nPension points may be credited under the first paragraph from and including the year in which the person concerned reaches the age of 17, up to and including the year in which the person concerned reaches the age of 69.\nThe point score under the first paragraph is reduced by point scores that for the individual year have been earned under §§ 3-13 and 3-14 or credited under § 3-17.\nThe Ministry issues regulations on the implementation of the provisions of this section. These may include provisions on the crediting of pension points when the parents share the care of children, on which care relationships the provisions of the first paragraph letter b shall apply to, on documentation of the care relationship, and on a duty for public bodies to assist in obtaining documentation."
+],
+"280de9025f8f": [
+"Determination and crediting of pension points for recipients of disability benefit",
+"A person who receives disability benefit is credited with pension points for each calendar year in which he or she has received the benefit. If the disability benefit is a converted disability pension, it is a condition that the person concerned received a supplementary pension that was calculated with future pension points.\nPension points are determined according to the following alternatives:\na. If the calculation basis for the disability benefit has been determined under the rules in § 12-11, pension points shall be determined on the basis of an assumed income. The assumed income is determined in the same way as the calculation basis for the disability benefit, but so that pensionable income up to 12 times the National Insurance basic amount is included for each calendar year. Assumed income is converted into pension points as set out in § 3-13.\nb. If the disability benefit is a converted disability pension, the pension points shall correspond to the future pension points that were determined for the previous disability pension.\nIf the conditions in § 12-13 third paragraph are fulfilled, the pension points for years in which the person concerned was a member of the National Insurance scheme shall at least correspond to 3.50.\nIn the case of disability benefit based on a degree of disability lower than 100 per cent, the credited pension points shall amount to as large a part of the determined pension points as corresponds to the degree of disability. For the year in which the earning capacity was permanently reduced, the credited pension points shall nevertheless correspond to the determined pension points.\nFor the period from the time of disability, see § 12-8, until disability benefit is paid, pension points are credited if earned pension points on the basis of pensionable income under § 3-13 are lower, see also § 3-14 fifth paragraph. Pension points under the third paragraph shall nevertheless not be taken into account for years before the member reaches the age of 20.\nIf the inclusion of future insurance period for the disability benefit is limited because of a stay abroad after reaching the age of 16, pension points are credited up to and including the last year for which the person concerned has been given future insurance period."
+],
+"076ecee7552e": [
+"Calculation of retirement pension in the event of occupational injury",
+"A person who on reaching the age of 67 received disability benefit because of an occupational injury has the retirement pension under chapter 19 calculated with the following special rules:\na. The basic pension is not reduced even if the person concerned has an insurance period of less than 40 years, see § 3-2.\nb. The supplementary pension is not reduced even if the person concerned has fewer than 40 point years, see § 3-8.\nc. Assumed annual income from work at the time of injury is converted into pension points under the provisions of § 3-13. This point score is used as the basis for the calculation of the supplementary pension (§ 3-8) if the final point score (§ 3-11) is smaller.\nWhen assumed income under the first paragraph letter c is to be determined, remuneration of a temporary or incidental nature is not included. Benefits in kind and surpluses on expense allowances are included and are given the value that is used in the assessment of income tax.\nIf the degree of disability because of the occupational injury was lower than 100 per cent, only a corresponding share of the retirement pension is calculated under the provisions of the first and second paragraphs.\nThe Ministry may issue regulations on the crediting of pension points and the calculation of retirement pension when disability is due to occupational injury."
+],
+"2508ee871779": [
+"Crediting of pension points for recipients of contractual pension",
+"The Ministry may issue regulations on the crediting of pension points for a person who receives a contractual pension under the Act on contractual pension for members of the Norwegian Public Service Pension Fund chapter 1 or a corresponding scheme."
+],
+"c7e6452264f0": [
+"Guaranteed supplementary pension for young disabled persons born before 1941",
+"A member who was born in one of the years 1931–1940, and who before reaching the age of 26 has had his or her earning capacity/capacity for work permanently reduced by at least half because of sickness, injury or defect, is entitled to a minimum guaranteed supplementary pension based on a full earning period. A member who was born in one of the years 1923–1930 is also entitled to a guaranteed supplementary pension if the person concerned before reaching the age of 24 had the earning capacity/capacity for work reduced by at least half.\nThe pension is calculated according to\na. a final point score of 1.60 when the member was born in one of the years 1923 and 1924,\nb. a final point score of 2.00 when the member was born in the year 1925,\nc. a final point score of 3.00 when the member was born in one of the years 1926 – 1930, and\nd. a final point score of 3.30 when the member was born in one of the years 1931 – 1940.\nIf the basic pension is reduced because of an insufficient insurance period, the guaranteed supplementary pension shall be reduced correspondingly.\nSupplementary pension that has been determined under the usual rules is deducted from the guaranteed supplementary pension. This also applies to supplementary pension that has been determined on the basis of a deceased spouse's earning."
+],
+"f62745407ce3": [
+"Calculation of supplementary pension for a surviving spouse",
+"To a surviving spouse entitled to a pension under chapter 17 A or transitional benefit under § 17-6 as the section read before 1 January 2024, a supplementary pension is paid at 55 per cent of a supplementary pension calculated on the basis of the deceased's earning under the provisions of this Act as they read before the Act of 16 December 2011 no. 59 on amendments to the National Insurance Act entered into force.\nThe supplementary pension for a retirement pensioner who also fulfils the conditions for the right to a pension in § 19-16 first, second and third paragraphs is calculated on the basis of the most favourable alternative below and is then assessed under the rules in chapter 19:\na. the pensioner's own supplementary pension calculated under §§ 3-8 to 3-16\nb. 55 per cent of the sum of the pensioner's own supplementary pension under letter a and the deceased's supplementary pension calculated under the first paragraph."
+],
+"46750e5e859d": [
+"Purpose",
+"The purpose of unemployment benefit is to give partial cover for loss of income from work in the event of unemployment."
+],
+"4b4b1986ac8b": [
+"Relationship to provisions on international social security coordination",
+"Unemployment benefit is a benefit in the event of unemployment under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions of the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.\nThe Ministry may by regulations lay down provisions that supplement or facilitate compliance with provisions on unemployment benefits in the Social Security Regulation and the Implementing Regulation."
+],
+"b221bd9aa7ca": [
+"Stay in Norway",
+"To be entitled to unemployment benefit, the member must be staying in Norway.\nThe Ministry may issue regulations on exceptions from the requirement of a stay in Norway."
+]
+}
+}

@@ -1,0 +1,311 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"e0fd95f14c48": [
+"",
+"Collective agreements"
+],
+"6835553f406f": [
+"",
+"Mediation"
+],
+"825753521da1": [
+"",
+"The Labour Court"
+],
+"e8cdbad3f1b1": [
+"Definitions",
+"In this Act the following terms mean:\na. employee: any person who performs work for and subordinate to another, and who does not come under the Act on public service labour disputes.\nb. employer: any person who has engaged an employee to perform work in his or her service.\nc. trade union: any association of employees or of employees' unions whose purpose is to safeguard the interests of the employees in relation to their employers.\nd. employers' association: any association of employers or of employers' associations whose purpose is to safeguard the interests of the employers in relation to their employees.\ne. collective agreement: an agreement between a trade union and an employer or employers' association on working and pay conditions or other employment matters.\nf. strike: a full or partial stoppage of work which employees initiate jointly or in understanding with one another in order to force a solution to a dispute between a trade union and an employer or employers' association. It is also regarded as part of a strike when attempts are made to block the business concerned from obtaining labour.\ng. lockout: a full or partial stoppage of work which an employer initiates in order to force a solution to a dispute between an employer or employers' association and a trade union, regardless of whether other employees are taken on in place of those locked out. It is also regarded as part of a lockout when attempts are made to prevent the employees locked out from obtaining other work.\nh. work stoppage notice: notice of termination of employment contracts given for the purpose of initiating a strike or lockout.\ni. dispute of rights: a dispute between a trade union and an employer or employers' association concerning the validity, interpretation or existence of a collective agreement or concerning claims based on a collective agreement.\nj. dispute of interests: a dispute between a trade union and an employer or employers' association concerning the arrangement of future working and pay conditions or other employment matters which are not covered by a collective agreement or which are to replace an earlier collective agreement.\nk. working day: all days that are not Sundays or statutory holy days or public holidays."
+],
+"07cb9f3b82d8": [
+"Duty to provide information",
+"A trade union and an employers' association or a federation of such bodies shall, when the Ministry or the National Mediator so requires, provide information on the organisation, membership etc. of the association or federation. A federation of associations has a duty to provide such information also on its subdivisions."
+],
+"32415e7d5e59": [
+"Negotiations on the conclusion of a collective agreement",
+"A trade union, employer, employers' association or federation of such bodies may demand negotiations with a view to concluding or revising a collective agreement. If the opposing party does not attend negotiations or the negotiations do not lead to the conclusion of a new or revised collective agreement, a strike or lockout may be initiated when the conditions set out in §§ 18 and 25 are met."
+],
+"dbe9dd405f5e": [
+"Form and content of the collective agreement",
+"A collective agreement shall be drawn up in writing and should contain provisions on the date of entry into force, duration and period of notice of termination."
+],
+"73fa3f74fe54": [
+"Duration and termination of the collective agreement",
+"(1) Unless otherwise provided, the collective agreement applies for three years from the day on which it was signed.\n(2) Notice of termination of a collective agreement shall be given in writing and no later than three months before the agreement expires, unless another period of notice has been laid down.\n(3) If notice of termination of a collective agreement is not given within the time limit, the agreement is extended by one year."
+],
+"8676db99ca0b": [
+"Mandatory nature of the collective agreement",
+"A provision in an employment contract that conflicts with a collective agreement by which both parties are bound is invalid."
+],
+"470a5bdc0a07": [
+"Effect of withdrawal from a trade union or employers' association",
+"A member or a subdivision of a trade union or employers' association is not released by withdrawal or exclusion from its obligations under the collective agreements that apply to the association at the time of leaving."
+],
+"3b6c376cad0e": [
+"Peace obligation",
+"(1) No attempt may be made to resolve a dispute of rights by strike, lockout or other industrial action.\n(2) No attempt may be made to resolve a dispute of interests by strike, lockout or other industrial action until the conditions in §§ 18 and 25 are met. If the dispute of interests concerns the revision of a collective agreement, the period of validity of that agreement must also have expired.\n(3) Unless otherwise agreed, the collective agreement and the pay and working conditions that applied when the dispute arose shall apply for as long as a strike, lockout or other industrial action may not be initiated under the second paragraph."
+],
+"95c00c3bf5ef": [
+"Liability in damages for breach of a collective agreement etc.",
+"(1) If members of a trade union or employers' association have breached a collective agreement, the association and the members concerned are liable in damages. The association is liable only when it is itself to blame for the breach or for the continuation of the situation contrary to the collective agreement. An employer, employers' association, trade union or their members are also liable in damages for an unlawful strike, lockout or other industrial action, cf. § 8 second paragraph. The second sentence of this provision applies correspondingly.\n(2) The liability in damages under the first paragraph first and third sentences applies correspondingly to other employees who take part in the strike that is contrary to the collective agreement or unlawful."
+],
+"cea6f72bb66d": [
+"Determination of compensation for breach of a collective agreement etc.",
+"Compensation for breach of a collective agreement or for an unlawful strike or lockout shall be determined by the court having regard to the extent of the damage, the culpability and financial capacity of the party causing the damage, the circumstances of the injured party and the circumstances otherwise. In particularly mitigating circumstances the compensation may be waived entirely."
+],
+"53e84a80784a": [
+"Mediators",
+"(1) The King appoints, for three years at a time, a permanent mediator for the whole country (the National Mediator) and one or more permanent mediators for the individual mediation districts (district mediators). The mediation districts are determined by the King.\n(2) The King may, on the recommendation of the National Mediator, appoint special mediators for limited periods or for individual cases, as well as a permanent deputy for the National Mediator.\n(3) The mediators must meet the conditions in § 36 first paragraph."
+],
+"373968017518": [
+"Tasks and organisation of the mediation institution",
+"(1) The mediators shall mediate in disputes of interests between a trade union and an employer or employers' association in accordance with the provisions of this chapter. The mediators shall attempt to achieve agreement between the parties on a reasonable settlement.\n(2) The National Mediator heads the mediation institution and is the superior of the other mediators.\n(3) The National Mediator may leave the mediation in a case to a district mediator or a special mediator. The National Mediator may personally take over the mediation in cases that come under the district mediators."
+],
+"0168d3447abb": [
+"Mediator's affirmation",
+"No one may serve as a mediator before having given a written affirmation that he or she will conscientiously fulfil his or her duties. The affirmation is sent to the Ministry. The King determines how it is to be worded, cf. the Courts of Justice Act § 60."
+],
+"c05d1110529e": [
+"Disqualification",
+"(1) The rules on disqualification in the Courts of Justice Act §§ 106 et seq. apply correspondingly to the mediators as far as appropriate.\n(2) If the National Mediator considers himself or herself disqualified in a dispute, this is to be reported to the Ministry as soon as possible. If the Ministry agrees that the National Mediator should not deal with the dispute, the handling of the case is left to another appointed mediator.\n(3) If another mediator considers himself or herself disqualified in a dispute, this is to be reported to the National Mediator as soon as possible. The National Mediator may either personally take over the handling of the dispute or leave it to another appointed mediator."
+],
+"b3487b97b4c0": [
+"Work stoppage notice",
+"(1) A work stoppage notice as part of a dispute of interests shall be given in writing. The period of notice is 14 days unless otherwise laid down by collective agreement or other written agreement.\n(2) A work stoppage notice for the individual employee is given by the employee personally or by his or her trade union to the employer, or by the individual employer to the individual employee.\n(3) Where this follows from a collective agreement, each of the parties may give a work stoppage notice on behalf of its members to the other party (collective work stoppage notice)."
+],
+"ea3fc2b53611": [
+"Notification to the National Mediator",
+"(1) When a work stoppage notice is given in a dispute of interests, written notification of this shall be given to the National Mediator at the same time.\n(2) The notification shall contain:\na. a copy of the work stoppage notice,\nb. an account of what the dispute concerns,\nc. information on the businesses at which work stoppage notice is given and how many employees at each business the work stoppage notice covers,\nd. information on when the period of the work stoppage notice expires,\ne. information on whether negotiations between the parties have been opened and, if so, whether they are still in progress or have been broken off.\n(3) If negotiations are in progress when notification of a work stoppage notice is sent, notification of any later breaking off of the negotiations shall be sent to the National Mediator in the same way.\n(4) The notification is sent by the trade union, employer or employers' association that has given the work stoppage notice. If the trade union, employer or employers' association in question is a member of an organisation with the right of nomination under § 39, the notification of the work stoppage notice is sent to the National Mediator through that organisation.\n(5) Copies of notifications to the National Mediator under this section are sent to the opposing party at the same time."
+],
+"15393a60101a": [
+"Persons covered by a strike or lockout",
+"A strike or lockout is initiated for all employees covered by the work stoppage notice, unless the parties agree otherwise."
+],
+"df4d67d433b9": [
+"Time of initiation of a strike or lockout",
+"(1) A strike or lockout may not be initiated until a work stoppage notice has been given and the period of notice following from it has expired, and in no case until four working days have passed since the National Mediator received notification that negotiations have not been opened or have been broken off or that the work stoppage notice has been extended, cf. §§ 16 and 17.\n(2) The time limit in the first paragraph starts to run on the first working day after the National Mediator has received the notification."
+],
+"2ba4e977276c": [
+"Temporary prohibition of work stoppages",
+"(1) When the National Mediator has received notification or has otherwise become aware that negotiations have not been opened or have been broken off, cf. § 16, the National Mediator shall temporarily prohibit the parties from initiating a strike or lockout that may cause harm to public interests, until mediation under this chapter has been concluded.\n(2) If the work stoppage notice is extended, the National Mediator shall on corresponding conditions prohibit a strike or lockout that follows from the extension.\n(3) The prohibition is sent to the association that has sent or should have sent the notification of the work stoppage notice. A copy of the notification of the prohibition shall be sent to the opposing party.\n(4) In order to be binding, the prohibition must have been sent by the National Mediator before the expiry of two working days after the National Mediator received notification that negotiations have not been opened or have been broken off or that the work stoppage notice has been extended. The time limit in the first sentence starts to run on the first working day after the National Mediator has received the notification.\n(5) If a strike or lockout is prohibited in a dispute to which a municipality, county authority or association of such bodies is a party, the National Mediator may at the same time decide that the time limits following from the Public Service Labour Disputes Act § 14 third paragraph and § 17 first and second paragraphs shall apply to the mediation.\n(6) The National Mediator may leave it to another appointed mediator to prohibit a strike or lockout."
+],
+"3fb6901bbdc7": [
+"Summons to mediation",
+"(1) If a strike or lockout has been prohibited under § 19, the National Mediator or the mediator to whom the case has been transferred shall immediately initiate mediation.\n(2) If a strike or lockout has not been prohibited, the National Mediator or a district mediator may nevertheless, on his or her own initiative or at the petition of a party, initiate mediation in a dispute.\n(3) If the National Mediator or a district mediator considers it expedient, the parties may be summoned to mediation under the rules in this chapter even if a work stoppage notice has not been given under § 15.\n(4) The mediator determines the time and place of the mediation. A mediation meeting may also be held outside the mediation district. The parties are summoned in the manner the mediator finds expedient."
+],
+"e8a3a12f8745": [
+"Parties and party representatives",
+"The parties may attend in person and by an authorised representative. Advisers may also attend. As regards the duty of the parties to attend mediation, the rules in § 51 apply correspondingly as far as appropriate."
+],
+"0c6a6fb16d8f": [
+"Obtaining information",
+"(1) The mediator shall obtain all information necessary to deal with the dispute.\n(2) When obtaining information, the mediator has authority as mentioned in § 48 as far as appropriate."
+],
+"4ef630f29bb9": [
+"Duty of confidentiality",
+"(1) The mediation meetings shall be held in private.\n(2) Any person who takes part in the mediation has a duty to maintain confidentiality about what has emerged during the mediation, unless the mediator permits publication. The duty of confidentiality also covers a party's own demands and offers.\n(3) The duty of confidentiality does not apply to testimony before the Labour Court.\n(4) The mediator has no duty to testify before the Labour Court on matters that emerged during the mediation."
+],
+"043d4d3a3df3": [
+"Record of proceedings",
+"(1) The time and place of the mediation meeting and the names of the mediator, the parties and the party representatives are entered in the record of proceedings. The record shall state the evidence that has been reviewed and briefly the course of the mediation.\n(2) The result of the mediation is summarised. If the mediator has presented a final proposal for resolving the dispute, the proposal shall be entered in the record regardless of the outcome of the mediation. Any time limit under § 26 first paragraph for when the result of a ballot is to be available shall be stated."
+],
+"9d5a604faf7e": [
+"Conclusion of the mediation",
+"(1) Each of the parties may demand that the mediation be concluded when ten days have passed after the strike or lockout was prohibited under § 19 first paragraph. This does not apply if the party concerned, by absence or in another way, has not contributed to the mediation.\n(2) The mediation shall be concluded no later than four days after the demand for its conclusion was made.\n(3) If a settlement is reached, a collective agreement in accordance with it shall be drawn up in cooperation with the mediator. The collective agreement is signed by the parties or their representatives."
+],
+"efad73ae9e87": [
+"Ballot on the mediation proposal",
+"(1) If a ballot is to be held on a mediation proposal, the mediator shall, in consultation with the parties, set a time limit for when the result of the ballot is to be available.\n(2) The ballot shall concern only the mediation proposal as presented by the mediator. The ballot shall be secret and in writing, with plain yes or no votes."
+],
+"89ecf04547fc": [
+"Notification of the result of the ballot",
+"(1) The parties shall give the National Mediator written notification of whether the mediation proposal has been adopted or rejected.\n(2) If the proposal is rejected, the notification shall give information on the number of votes for and against the proposal and on the number of persons entitled to vote. If the result of the ballot is not available within the time limit, the mediation proposal is deemed to be adopted.\n(3) No part of the result of the ballot may be made public before the National Mediator has announced the main result."
+],
+"d0a0a0c3aad8": [
+"Initiation of a strike or lockout when the mediation proposal is rejected",
+"If the mediation proposal is rejected and the work stoppage notice under § 15 still applies, the work stoppage notice may be put into effect with four days' notice between the parties. The parties may agree on a shorter time limit in a collective agreement."
+],
+"49ecf2a0ab51": [
+"Later adoption of a mediation proposal",
+"If any of the parties wishes to adopt the mediator's proposal for resolving the dispute after the mediation has been concluded, a declaration to this effect may be sent to the mediator concerned. The mediator sends a copy of the declaration to the opposing party. If that party also approves the proposal, the mediator summons the parties to a meeting to draw up a collective agreement."
+],
+"26dc78146c59": [
+"Resumption of mediation",
+"(1) The parties may jointly demand that a concluded mediation be resumed.\n(2) The National Mediator and the mediator who has dealt with the case may resume the mediation at any time.\n(3) If one month has passed after the mediation was concluded without the dispute having been resolved in the meantime, the mediator who has dealt with the case shall resume contact with the parties with a view to having the conflict brought to an end. If a mediation proposal is under consideration by the parties, the mediator shall wait until that consideration has been concluded.\n(4) As regards the duty of the parties to attend mediation, the rules in § 51 apply correspondingly."
+],
+"56b4b34cde61": [
+"Appeal",
+"Decisions under this chapter made by the National Mediator or another mediator appointed under the Act may not be appealed."
+],
+"69589dab06a9": [
+"Costs of the parties",
+"Each party bears its own costs of the mediation, unless otherwise agreed."
+],
+"0bacc054d508": [
+"Seat of the Labour Court",
+"The Labour Court has its seat in Oslo. When necessary, the court may sit elsewhere."
+],
+"db90c87ecc38": [
+"Jurisdiction of the Labour Court",
+"(1) The Labour Court shall hear disputes of rights as mentioned in § 1 letter i, disputes as to whether there is a breach of § 8 on the peace obligation and disputes concerning liability in damages under § 9.\n(2) The Labour Court shall nevertheless not hear disputes concerning liability in damages under § 9 when the case has been brought only against employees as mentioned in § 9 second paragraph.\n(3) Disputes relating to collective agreements on European works councils or corresponding cooperation arrangements are dealt with under the Act of 23 August 1996 no. 63 on general application of provisions in a collective agreement on European works councils etc. Nor shall the Labour Court hear disputes relating to collective agreements concluded under provisions issued pursuant to the SE Act § 3 or the SCE Act § 3.\n(4) The parties may agree on private arbitration of the disputes mentioned in § 8 first paragraph and § 9.\n(5) In a case concerning a collective agreement, claims arising from an employment contract may also be included if the claim under the employment contract will be directly decided by the judgment in the main case.\n(6) The Courts of Justice Act and the Dispute Act apply correspondingly to the Labour Court as far as appropriate and in so far as they do not conflict with the provisions of this Act."
+],
+"a3fbf93c2f3a": [
+"Legal action",
+"(1) If a collective agreement has been concluded between a trade union, its subdivisions and members on the one side and an employer or an employers' association, its subdivisions and members on the other side, only the superior trade union or employers' association or the individual employer has the right to bring an action.\n(2) The superior trade union or employers' association may nevertheless transfer its right to bring an action to a subdivision that has signed the collective agreement. Written notification of the transfer shall be given to the Labour Court and the opposing party to the collective agreement. The transfer may be limited to a single dispute or be given effect for the whole period of the collective agreement. In the latter case the subdivision concerned may be sued directly and alone by the other party to the collective agreement that is entitled to bring an action.\n(3) Before a case may be brought before the Labour Court, the parties shall have conducted or attempted to conduct negotiations on the dispute.\n(4) If a party wishes to submit a claim against named members of an association, these shall be summoned alongside the association. The same applies if a claim is to be submitted against other named persons, cf. § 9 second paragraph."
+],
+"ace40e12eb38": [
+"Requirements for the judges of the Labour Court",
+"(1) Judges of the Labour Court must be Norwegian citizens who are solvent and who have not been deprived by judgment of the right to vote in public affairs. They may not be members of the board of a trade union or employers' association or be permanently employed by such an association.\n(2) The professional judges of the court shall in addition meet the requirements that apply to Supreme Court judges.\n(3) A professional judge of the Labour Court must apply to the Ministry for approval of outside activities in such cases as are set out in the Courts of Justice Act § 121c. The Ministry keeps a register of the outside activities of the professional judges in accordance with the Courts of Justice Act § 121e. A professional judge shall report outside activities as soon as possible, and no later than one month after the judge took on the outside activity. Everyone has the right to acquaint themselves with the information in the register. The Ministry decides how information shall be made available to those who request it."
+],
+"6685856f970c": [
+"Organisation of the Labour Court. Appointment of judges etc.",
+"(1) The permanent judges of the Labour Court are three professional judges, of whom one is president and one deputy president, and four other judges.\n(2) The three professional judges are senior civil servants. The other four judges and at least two deputy judges for each of the court's seven judges are appointed by the King for three years. The four judges with deputy judges are appointed on nomination, cf. § 39.\n(3) The Ministry may grant leave to, release and appoint judges and deputy judges of the Labour Court during the period of appointment. If the leave or release concerns a judge or a deputy judge appointed on nomination, cf. § 39, the organisation concerned shall be given the opportunity to make a new nomination."
+],
+"17dd4ccca14e": [
+"Composition of the Labour Court in the individual case",
+"(1) In the individual case the Labour Court sits with seven judges. As a general rule, two permanent professional judges and one deputy judge for the professional judges are called. In addition, four judges appointed on nomination under § 39 are called. A deputy judge appointed on nomination by an association whose nomination was not followed in the appointment of the permanent judges shall nevertheless, in cases concerning that association or its members, be called in place of the judge for whom he or she is deputy.\n(2) If during the hearing a judge becomes unable to attend for a reason that must be assumed to last longer than one week, a substitute is appointed under § 41. If a substitute is appointed, the main hearing shall start afresh.\n(3) The judges who have begun the main hearing of a case shall bring the case to its conclusion even if their term of office expires while the case is being heard.\n(4) The president of the Labour Court may, in particularly lengthy cases or in other special circumstances, decide that in addition to the judges called under the first paragraph, one deputy judge for the professional judges and one deputy judge from each side for judges appointed on nomination under § 39 shall be called. The first paragraph fourth sentence applies correspondingly. The deputy judges shall follow the hearing and step in if a judge is unable to attend.\n(5) If both parties consent, and the court finds it unobjectionable, the court may sit with three professional judges or with one professional judge and one judge from each side appointed on nomination under § 39. The first paragraph fourth sentence applies correspondingly."
+],
+"d740b59a3d8f": [
+"The right of nomination",
+"(1) An employers' association comprising at least 100 employers who together employ at least 10,000 employees, and a trade union that has at least 10,000 employees as members, may each put forward proposals for two judges with deputy judges. Those proposed must have declared themselves willing to accept the office.\n(2) From among those proposed, two judges with deputy judges are appointed from each side. If competing proposals have been received from different trade unions or employers' associations, the permanent judges from each side shall be appointed from among those proposed by the trade union and the employers' association that have the most members within the scope of the Act.\n(3) If a nomination has not been received by the Ministry within a set time limit, the appointment is made without nomination."
+],
+"602dfd0b994d": [
+"Disqualification",
+"(1) The rules on disqualification in the Courts of Justice Act §§ 106 and 107 apply correspondingly to judges of the Labour Court. When there are other special circumstances that are apt to weaken confidence in a judge's impartiality, the judge shall withdraw. The question of disqualification may be raised by the judges and the parties. The Courts of Justice Act § 113 applies correspondingly as far as appropriate.\n(2) The court decides by order whether anyone is to be excluded as disqualified. If the question of excluding a nominated judge is raised before the main hearing at which the case is to be heard, the three professional judges of the court make the decision by order.\n(3) If the question of excluding one of the professional judges of the Labour Court is raised, the president of the Labour Court shall summon a deputy judge to take part in deciding the question."
+],
+"630dc68335d6": [
+"Substitute for a judge who is disqualified or unable to attend",
+"(1) If all the professional judges of the court are disqualified or unable to attend, the Ministry appoints a substitute for the president of the court.\n(2) If an objection of disqualification can be expected to be made against a judge appointed on nomination, and the president of the court or the judge preparing the case assumes that the objection may be upheld by the court, a deputy judge shall be called.\n(3) If a judge is disqualified or unable to attend, a deputy judge shall be called in the order shown by the appointment. For a judge appointed on nomination, a deputy judge from the same association shall nevertheless be called before other deputy judges."
+],
+"b621572e5de7": [
+"Quorum of the court",
+"The court is competent to hear or decide cases when all the judges or deputy judges who are to hear the case are present. When deciding questions of disqualification, § 40 applies."
+],
+"aa0361b2dda1": [
+"Judge's affirmation",
+"No one may serve as a judge of the Labour Court before having given a written affirmation that he or she will conscientiously fulfil his or her duties. The affirmation is sent to the Ministry. The King determines how it is to be worded, cf. the Courts of Justice Act § 60."
+],
+"1830c216fb9b": [
+"Party representatives and counsel",
+"(1) A party may appear in person or by counsel.\n(2) A party may appear with up to three persons in addition to one or more counsel.\n(3) A foreign lawyer may act as counsel when the court, in view of the nature of the case and the circumstances otherwise, finds it unobjectionable.\n(4) An authorisation to act as counsel must be unrestricted.\n(5) Otherwise, the provisions of the Dispute Act chapter 2 on parties, procedural capacity and representatives and chapter 3 on counsel and legal assistants apply correspondingly as far as appropriate."
+],
+"d0a9f34399b2": [
+"Preparation of the case",
+"(1) The case is brought before the Labour Court by a written writ of summons. If the writ of summons is sent as a paper document, so many copies shall be sent that the judges in the case and the defendant can each receive a copy.\n(2) The writ of summons shall contain:\na. the names and addresses of the parties and counsel,\nb. a presentation of the case and the claims asserted,\nc. a statement of claim specifying the judgment the claimant seeks,\nd. the factual and legal grounds for the claimant's claim,\ne. a list of the evidence that will be presented, how it is intended to be obtained, and what the claimant intends to prove by it,\nf. a list of the evidence the claimant wishes to have produced by the opposing party or with the assistance of the court,\ng. the basis on which the court may hear the case if there may be doubt about this,\nh. the claimant's view on the further handling of the case.\n(3) If there are defects in the writ of summons, the claimant shall be made aware of them as soon as possible and be told how they should be corrected. The court shall set a time limit for correcting the defects in the writ of summons. The time limit shall normally be two weeks.\n(4) The writ of summons shall be accompanied by minutes of negotiations under § 35 third paragraph or evidence that the claimant has attempted to conduct such negotiations. If negotiations have not been conducted or attempted, the claimant shall be made aware that the court may not hear the case, and a time limit shall be set for conducting such negotiations. If negotiations are not conducted or attempted within the time limit, the judge preparing the case may by order decide that the case be dismissed.\n(5) When the writ of summons is in order, it is sent to the defendant without delay. The court shall set a time limit, which should normally be three weeks, for submitting a written reply. In the reply the defendant shall present his or her comments on the writ of summons and any objections to the court hearing the case, mention the claims the defendant will raise, give lists of evidence corresponding to those mentioned in the second paragraph letters e and f, and state the defendant's view on the further handling of the case. The first paragraph applies correspondingly.\n(6) The judge preparing the case determines the time and place of the main hearing, which shall be held as soon as possible, but no earlier than 48 hours after the parties have confirmed receipt of the summons. The main hearing shall begin no later than six months after the conditions in the fifth paragraph first sentence are met, unless special grounds indicate that more time should be spent on preparing the case. The time limit starts to run when the writ of summons has been served on the opposing party. The main hearing may be held outside the permanent seat of the court.\n(7) If an arrest of assets has been made to secure a claim for compensation whose decision comes under the Labour Court, an action concerning the claim for compensation must be brought within six days."
+],
+"d4be488da180": [
+"Third-party intervention",
+"(1) Third-party intervention may be permitted for\na. a person who has a genuine need, based on his or her own legal position, for one of the parties to win, and\nb. employers' and employees' organisations that have such a need based on the legal position of their members.\n(2) A member or subdivision that does not have the right to bring an action under § 35 first paragraph may not act as an intervener unless the party that has the right to bring an action gives its consent.\n(3) Third-party intervention must be declared in a pleading no later than four weeks before the main hearing. The court may in special cases permit third-party intervention that is declared at a later time. The declaration shall state the basis for the intervention and be communicated to the parties with a time limit for contesting the intervention. If it is contested, the question of the right to intervene is decided by order. Until an order refusing intervention has been made, the person who has declared the intervention may exercise procedural rights under the fourth paragraph.\n(4) The intervener enters the case as it stands. The intervener may take procedural steps on behalf of the party. The procedural steps may not conflict with the procedural steps of the party"
+],
+"4cb60ac02f0b": [
+"Joinder of cases for joint hearing",
+"Cases that raise similar questions, and that are to be heard with the same composition of the court, may be joined for joint hearing and for joint decision."
+],
+"5e2d8b6c0870": [
+"Procedure",
+"(1) The court shall ensure that the case is fully elucidated.\n(2) The court shall at every stage of the case consider the possibility of having the dispute resolved amicably by encouraging the parties to find an out-of-court solution. The duty under the first sentence does not apply if the nature of the case or the circumstances otherwise weigh against such a solution.\n(3) The preparation of the case and the main hearing are directed by one of the professional judges of the court.\n(4) The case is heard and the evidence presented in the manner the court finds suitable. The main hearing shall be oral, unless both parties consent to written proceedings and the court finds it unobjectionable. The Dispute Act § 9-13 on the direction of the main hearing and § 9-14 second paragraph on an oral main hearing apply correspondingly as far as appropriate.\n(5) The court may obtain statements from parties, experts and any other person whose statement may be of significance to the case. The Dispute Act § 22-9 on exemption from giving evidence concerning incriminating personal information applies correspondingly as far as appropriate. Evidence may not be presented in the form of information from mediators on what has emerged during the mediation.\n(6) The court may order any person to produce documents, business records and other evidence that is at that person's disposal. The court may order a party or a witness to examine recorded accounting information, accounting material or other evidence, and to present an overview of this.\n(7) The court may carry out inspections and examinations of evidence either itself or by one or more of its members or by appointed experts.\n(8) The Labour Court may require evidence to be taken by the district court. The Dispute Act § 21-11 on the taking of evidence, § 21-13 on the presentation of evidence in cases heard in writing and the provisions of chapter 27 on the taking of evidence in legal proceedings apply correspondingly as far as appropriate.\n(9) The Dispute Act § 16-4 on postponement of the main hearing applies correspondingly as far as appropriate.\n(10) A party that will have valid absence at a court hearing may demand that the hearing be rescheduled. The same applies when a party representative or counsel will have valid absence and it would involve substantial inconvenience for another person to appear instead. The president of the court or the judge preparing the case may otherwise reschedule court hearings when this is necessary to ensure proper proceedings or if weighty grounds otherwise so indicate. In making the decision, weight shall be given to the need for swift, proper and cost-effective proceedings. When a hearing is rescheduled, a new time for the court hearing shall be set as far as possible."
+],
+"b6d341a46210": [
+"Stay of the case",
+"(1) The judge preparing the case may stay a case at the petition of a party if the outcome depends wholly or partly on a legal relationship that will be decided with binding effect in another case. The case may also be stayed if weighty grounds otherwise so indicate. Weight shall be given to the need for swift, proper and cost-effective proceedings.\n(2) The decision on a stay is made by order of the judge preparing the case. The stay takes effect when the order has been made. The case is resumed when the proceedings can continue.\n(3) The parties may agree to stay a case for at least three months. The agreement takes effect when the court has received it. The judge preparing the case resumes the case at the petition of a party. The same case may be stayed by agreement between the parties several times. A case that has been stayed by agreement between the parties is discontinued when it has been stayed for a total of two years.\n(4) The Dispute Act § 16-15 on the effect of a stay and § 16-16 on stays by operation of law apply correspondingly as far as appropriate."
+],
+"8621b1ab51c1": [
+"Absence of parties, party representatives and counsel",
+"(1) If a party, party representative or counsel does not appear, and it is known or probable that the person concerned has valid absence, the case shall be postponed. The Dispute Act § 13-4 on valid absence applies correspondingly as far as appropriate.\n(2) If the claimant does not appear and it is not known or probable that the claimant has valid absence, the case shall be dismissed.\n(3) If the defendant does not appear and it is not known or probable that the defendant has valid absence, and the claimant appears, the claimant may demand that the case proceed. The case shall then, as far as possible, be heard as if the absent party had been present.\n(4) If no party appears, and it is not known or probable that any of them has valid absence, the case shall be discontinued."
+],
+"428bb09dcc28": [
+"Duty of witnesses, parties and experts to appear",
+"(1) Any person who lives or is staying in Norway has a duty, when summoned by the court, to appear as a witness before the Labour Court. In the summons it shall be decided whether the statement is to be given directly before the Labour Court or by remote examination. The Dispute Act § 21-10 on remote examination applies correspondingly as far as appropriate.\n(2) As regards the duty of the parties to appear in person when specially ordered to do so, the same rules apply as for witnesses under the first paragraph.\n(3) Any person who has a duty to testify in the case is obliged to serve as an expert when appointed by the court."
+],
+"5d8187afb339": [
+"Summoning of witnesses, parties and experts",
+"(1) Witnesses, experts and others shall if possible be summoned with one week's notice. The time limit may be shortened to one day if the interests of swift proceedings make it necessary or if arrangements are made for the witness to be examined without neglecting important tasks. Witnesses and experts who are in the vicinity of the place where the court sits or a place where remote examination can be carried out have a duty to appear immediately if this can be done without substantial inconvenience.\n(2) Parties shall be summoned with at least 48 hours' notice."
+],
+"bb03973eec71": [
+"Remuneration of witnesses and experts",
+"(1) Witnesses summoned by the court and appointed experts are entitled to remuneration under the rules in the Act of 21 July 1916 no. 2 on the remuneration of witnesses and experts etc.\n(2) The court may decide that witnesses brought by the parties and experts who have not been appointed shall also have such remuneration."
+],
+"2e859fcb9aa6": [
+"Public access and right of access",
+"(1) The court hearings are public unless the court decides otherwise. The hearing shall be held in private when the proceedings include business secrets or secrets of associations or other matters that unauthorised persons should not gain knowledge of.\n(2) Any person who has been present during proceedings held in private has a duty to maintain confidentiality about what has emerged during the proceedings, unless the court permits publication.\n(3) The provisions of the Dispute Act chapter 14 on public access and right of access apply correspondingly as far as appropriate."
+],
+"5402a3d94d8e": [
+"Court record",
+"(1) The time and place of the court hearing and the names of the judges, the keeper of the record, parties, party representatives, counsel, witnesses and experts are entered in the court record.\n(2) The court record shall state the evidence that has been reviewed, and the course of the proceedings shall be briefly described. Statements of claim and objections shall be entered in full or attached. All decisions of the court and settlements concluded between the parties shall be entered in the same way."
+],
+"a736bb714db2": [
+"Decisions of the court",
+"(1) The decisions of the court are made by majority vote.\n(2) Judgment shall be delivered as soon as possible after the proceedings have been concluded, and no later than four weeks after the conclusion of the main hearing. Judgment may be delivered later if special circumstances make it impossible to comply with the time limit. If the time limit is not complied with, the reason shall be stated in the judgment.\n(3) The Dispute Act § 19-4 first to third paragraphs on delivery and § 19-5 on notification of the decision apply as far as appropriate.\n(4) The court may decide to correct a decision which, because of clerical errors or errors of calculation, misunderstandings, oversights or similar clear errors, has been given a wording that did not accord with the court's intention. The court may make such a correction on its own initiative or at the petition of a party. The judge who directed the proceedings may make the corrections if there is no doubt as to how they are to be made. A decision on correction shall be added to the decision so that it is clear what has been corrected. The parties shall be notified immediately.\n(5) The court may reverse orders on case management and other rulings when the reversal is not disproportionately burdensome for a party that has acted in reliance on the decision. The Dispute Act § 19-10 fourth paragraph on reversal applies correspondingly as far as appropriate."
+],
+"c7a9760e43c4": [
+"In-court settlement",
+"(1) An in-court settlement may be concluded during the main hearing. An in-court settlement is entered in the court record and signed by the parties and the members of the court. If the settlement has no provisions on legal costs, the court shall, at the petition of the parties, decide the question at its discretion. The Dispute Act § 19-11 third paragraph on the court's review of the settlement applies correspondingly.\n(2) An in-court settlement has the same effect as a final and binding judgment of the Labour Court.\n(3) The question of the validity of an in-court settlement may be appealed to the Appeals Selection Committee of the Supreme Court. The time limit for appeal is one month."
+],
+"83df888f8d07": [
+"Legal costs",
+"(1) As a general rule, legal costs are not awarded before the Labour Court. When special grounds so indicate, the court may award a party that has won a case compensation for its legal costs from the opposing party. The case is also regarded as won if the opposing party's case is dismissed or discontinued.\n(2) If a case is discontinued as settled without the settlement covering the legal costs, the question of legal costs is decided at the discretion of the court if one of the parties so demands.\n(3) The Labour Court may in special cases order one or both of the parties to cover the State's expenses for legal proceedings under this Act."
+],
+"44b69d1fadfd": [
+"Effect of the court's decisions. Legal remedies",
+"(1) Judgments and orders of the Labour Court that may not be appealed under the third or fourth paragraph are final and may be enforced under the rules for Supreme Court judgments.\n(2) If the Labour Court has in the conclusion of its judgment established a particular interpretation of a collective agreement, that interpretation also applies to any employment contract based on the collective agreement.\n(3) A judgment may be appealed to the Supreme Court for setting aside on the ground that the case does not come under the jurisdiction of the Labour Court. An order dismissing a case from the Labour Court may be appealed to the Supreme Court. The time limit for appeal is one month.\n(4) A person who is not a party may appeal an order or ruling that imposes duties on that person or imposes a penalty or liability for costs. The parties may appeal orders that impose on themselves a penalty and liability for costs under §§ 60 and 62.\n(5) An appeal under the fourth paragraph must be declared immediately if the person concerned is present in court, and otherwise no later than three days after the person concerned was informed of the decision. If anyone has acted as an opposing party or can be regarded as an opposing party, that person should be notified of the appeal. The appeal has suspensive effect for the appellant."
+],
+"12f370fe390e": [
+"Insulting behaviour etc.",
+"(1) A person who, at a hearing before the Labour Court, insults the court or anyone appearing before it, disturbs the hearing, violates the dignity of the court or does not obey orders from the court or the professional judge directing the case, may be expelled and fined. A person who writes anything improper or insulting in a pleading may be fined. The decision is made by order.\n(2) The provisions of the first paragraph also apply to proceedings before the mediation institution."
+],
+"dec00ddd6970": [
+"Breach of the duty of confidentiality etc.",
+"Any person who intentionally or through gross negligence breaches the duty of confidentiality under § 23 or § 54 second paragraph is punished by a fine under the Penal Code § 209. The same penalty applies to any person who contravenes § 22 second paragraph by passing on information that the mediator obtains during the mediation, § 26 second paragraph by passing on information on the ballot on the mediation proposal and § 27 third paragraph by passing on the result of the ballot before the National Mediator has announced the main result."
+],
+"86fc1402f83c": [
+"Absence etc.",
+"(1) If a witness or any other person who has been specially ordered to appear in person fails to appear without valid absence, does not give timely notice of being unable to attend or leaves the hearing before it is over without permission, the person concerned may be fined and ordered to compensate wholly or partly the costs that have been incurred. The decision is made by order.\n(2) If the person concerned fails to appear after a new summons or request to appear, a fine and liability for costs may be imposed once more.\n(3) It is also regarded as invalid absence if a person without valid reason refuses to take on the task of expert, if an expert neglects his or her duty, and if a person must be turned away because he or she appears intoxicated.\n(4) If a person without valid reason refuses to give a statement or an affirmation, the person concerned may by order during the case be fined and ordered to compensate wholly or partly the costs that the refusal has caused. Such a penalty and such liability for costs may not be imposed on the person concerned more than twice in the same case.\n(5) If a person does not comply with an order to produce a document or to exhibit, present or give access to an object or to inspect and make extracts from a document or the like, this is regarded as refusing to give a statement."
+],
+"b8acb62c937c": [
+"Liability for appeals",
+"For a manifestly unfounded appeal, the Appeals Selection Committee of the Supreme Court may impose fines and liability for costs."
+],
+"1fbe8b616c8d": [
+"Commencement",
+"The Act enters into force from the time decided by the King. From the time the Act enters into force, the Act of 5 May 1927 no. 1 on labour disputes is repealed."
+],
+"28781abeb3be": [
+"VI",
+"In the Act of 15 April 2011 no. 11 on amendments to the Electronic Communications Act and the Criminal Procedure Act etc. (implementation of the EU Data Retention Directive in Norwegian law) the following amendments are made in section I on amendments to the Act of 22 May 1981 no. 25 on legal procedure in criminal cases:\n§ 203 second paragraph is repealed.\n§ 210 first paragraph third sentence is repealed.\nIn the amendment of § 210 b, the new sixth paragraph shall read:\nIn the case of a request from a foreign state for legal assistance for the disclosure of traffic data as mentioned in the first paragraph, § 216 a fourth to sixth paragraphs apply correspondingly.\nIn the amendment of § 210 c, the second paragraph shall read:\n§ 210 b second to sixth paragraphs apply correspondingly."
+],
+"61419040886a": [
+"VII",
+"1. The Act enters into force from the time decided by the King. The King may bring the individual provisions into force at different times.\n2. The King may issue further transitional provisions."
+],
+"1902505e18c6": [
+"",
+"IV. Commencement"
+],
+"e537f2bceb2c": [
+"II",
+"In the Act of 22 May 1981 no. 25 on legal procedure in criminal cases the following amendments are made:\n§ 163 first paragraph shall read:\nA personal background examination is carried out by a suitable person designated by the correctional services, unless the court appoints a particular person to carry out the examination."
+],
+"389591bbad50": [
+"IV. Commencement",
+"1. The amendment to the Criminal Procedure Act § 163 first paragraph enters into force from the time decided by the King.\n2. Otherwise the Act enters into force immediately."
+],
+"2a6d9723799f": [
+"I",
+"In the Act of 17 July 1992 no. 100 on child welfare services the following amendments are made:\nThe heading of chapter 1 shall read:\nChapter 1. Purpose and scope of the Act etc.\n§ 4-27 shall read:\n§ 4-27. Placement alternatives in decisions on special measures for children and young people with serious behavioural difficulties\nThe Office for Children, Youth and Family Affairs shall designate which institutions are to receive children on the basis of decisions as mentioned in § 4-24, cf. § 4-26.\nNew § 5-8 a shall read:\n§ 5-8 a. Institutions with homes\nInstitutions which under § 4-27 are to receive children on the basis of a decision or consent as mentioned in § 4-24 or § 4-26 may include institutions with homes.\nThe homes must be particularly qualified to receive children with serious behavioural difficulties and must be linked to a follow-up unit.\nThe follow-up unit is responsible for the follow-up of the homes, including responsibility for training, treatment and guidance.\nThe Ministry may issue regulations on institutions with homes."
+],
+"d2992e77da81": [
+"II",
+"1. The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.\n2. The Ministry may issue transitional provisions."
+],
+"76cf8ae56128": [
+"I",
+"The Act of 19 June 1964 no. 14 on tax on inheritance and certain gifts (the Inheritance Tax Act) is repealed. The repeal is given effect for gifts made on 1 January 2014 or later and inheritance following deaths that occur on 1 January 2014 or later.\nThe repeal is nevertheless given effect for:\na. Inheritance from missing persons when the presumed date of death under the Act on missing persons etc. of 23 March 1961 no. 1 is finally determined on 1 January 2014 or later.\nb. Inheritance from the first deceased spouse when the distribution of assets from an undivided estate, the division of an undivided estate or the death of the surviving spouse occurs on 1 January 2014 or later.\nc. Assets consisting of the enjoyment of income, for example an annuity, current return on capital, right of use, ground rent etc., when the first instalment falls due or the right of use commences on 1 January 2014 or later.\nd. Assets mentioned in the Inheritance Tax Act § 10 first paragraph second sentence as it read on 31 December 2013, when the right of disposal over the enjoyment of income is acquired in arrears on 1 January 2014 or later.\ne. Life insurance policies that cannot be surrendered and other assets whose essential value depends on a condition, cf. the Inheritance Tax Act § 10 second paragraph first sentence as it read on 31 December 2013, when the condition is fulfilled on 1 January 2014 or later.\nf. Life insurance policies that cannot be surrendered, as long as it is uncertain what form or size the company's payments will have, on 1 January 2014 or later.\nThe repeal is also given effect for inheritance following deaths that occurred before 1 January 2014, if the inheritance tax has not fallen due for payment by 1 January 2021."
+],
+"6389c3b572a3": [
+"II",
+"The Act enters into force immediately."
+]
+}
+}

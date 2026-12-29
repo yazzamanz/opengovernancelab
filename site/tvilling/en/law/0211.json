@@ -1,0 +1,351 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"229a443d8174": [
+"",
+"Chapter 10 Detention of goods that infringe intellectual property rights"
+],
+"9a52a7b215b1": [
+"",
+"Chapter 11 Detention and seizure of goods, etc."
+],
+"16498b2cd7d1": [
+"",
+"Chapter 12 Administrative sanctions and penalties"
+],
+"55db72c89636": [
+"",
+"Chapter 13 Trade measures"
+],
+"7704262d8371": [
+"",
+"Chapter 14 Commencement, transitional provisions and amendments to other Acts"
+],
+"3642552cd7df": [
+"",
+"Chapter 2 Duties on arrival in the customs territory"
+],
+"f5d189217120": [
+"",
+"Chapter 3 Customs clearance on import"
+],
+"3f6d83de4e29": [
+"",
+"Chapter 4 Customs procedures on import"
+],
+"2669a44ff5da": [
+"",
+"Chapter 5 Duties on export and issue of proofs of origin"
+],
+"f0f0f92f9113": [
+"",
+"Chapter 6 Classification and customs value"
+],
+"2ce1072c2b4c": [
+"",
+"Chapter 7 Special administrative rules"
+],
+"0fbe33bc13b0": [
+"",
+"Chapter 8 Control"
+],
+"396ea63f513a": [
+"",
+"Chapter 9 Cooperation with another state"
+],
+"956536a3ffa3": [
+"Purpose of the Act",
+"The Act shall\na. ensure correct and complete information about goods that are imported and exported, as a basis for the assessment of duties and taxes and for use in surveys and statistics\nb. contribute to protecting society against unlawful import and export of goods by ensuring compliance with restrictions laid down out of consideration for, among other things, public security, the protection of human life and health, animal welfare, plant protection and environmental protection\nc. ensure that Norway complies with its obligations under international agreements on the cross-border movement of goods."
+],
+"f1fcd812287a": [
+"Scope of the Act",
+"(1) The Act applies to the collection of information about and the control of goods that are brought into and out of the customs territory. The Act also applies to the detention of goods that infringe intellectual property rights, and to the implementation of trade measures.\n(2) The customs territory is the Norwegian mainland and the territorial sea, but not Svalbard, Jan Mayen and Norway's dependencies.\n(3) Chapter 9 applies to the enforcement of the Act on the territory of another state.\n(4) The provisions of the Act on control also apply in the contiguous zone outside the territorial sea.\n(5) The Ministry may issue regulations on the scope of the Act, including the extent to which the individual provisions shall apply to traffic to and from drilling platforms, extraction installations and the like at sea, in connection with the exploration and exploitation of submarine natural deposits.\n(6) The Ministry may issue regulations providing that the Act or parts of it shall apply to Svalbard and Jan Mayen, and on whether these areas, separately or together, shall be a customs territory of their own. The Ministry may also lay down special rules having regard to local conditions."
+],
+"f17d44fa7f94": [
+"Definitions",
+"In this Act, the following definitions apply\na. declarant: the person who submits a declaration in their own name, or the person on whose behalf the declaration is submitted\nb. declaration: a notification that goods are to be placed under a particular customs procedure\nc. vessel: any means of transport by water\nd. operator: the person who is in command of a means of transport\ne. import: the bringing of goods into the customs territory\nf. aircraft: any means of transport in the air\ng. export: the bringing of goods out of the customs territory\nh. goods: everything covered by regulations on the classification of goods."
+],
+"a4ae4fca040b": [
+"Police certificate of conduct and conferral of authority on students in practical training",
+"(1) The customs authorities may require the presentation of an ordinary police certificate of conduct in connection with appointments. On appointment to particular positions, an extended and exhaustive police certificate of conduct may be required. In assessing whether a police certificate of conduct is to be required, and if so what type of certificate, regard shall be had to, among other things, the nature, scope and duration of the position, the rights and duties attached to the position, and the tasks to be performed.\n(2) The Ministry may confer authority under this Act on students who are in practical training with the customs authorities."
+],
+"22137f509f57": [
+"Relationship to the Public Administration Act",
+"The Public Administration Act applies to the activities of the customs authorities, unless otherwise provided in this Act."
+],
+"f42d98d0e13c": [
+"Advance notification of goods",
+"(1) Any person who brings goods to the customs territory shall give the customs authorities advance notification of the goods.\n(2) Advance notification shall not be given of goods that come directly from the customs territory of the European Union or the customs territory of Switzerland and its customs enclaves. The same applies to goods from the Principality of Liechtenstein for as long as the Principality is linked to Switzerland through the Customs Union Treaty of 29 March 1923.\n(3) The Ministry may issue regulations on the duty to give advance notification and on exceptions from the duty. The Ministry may also issue regulations on relaxations of the duty of notification for authorised undertakings."
+],
+"906893a10ac2": [
+"Place of destination on arrival in the customs territory",
+"(1) The operator of a means of transport that arrives in the customs territory on the way to a domestic place shall ensure that the means of transport goes directly to a place where the customs authorities are stationed, unless the permission of the customs authorities to go to another place has been obtained in advance.\n(2) The customs authorities may order the operator of vessels and aircraft to follow particular air routes or sea lanes, and may order the operator of a motor vehicle that is on the way to the customs territory to follow particular roads.\n(3) The Ministry may issue regulations on duties for the operator of a means of transport, including on the procedure for obtaining permission, on air routes and sea lanes and on exceptions from the duties."
+],
+"030882c5be66": [
+"Duty to notify and provide information on arrival at a place of destination in the customs territory",
+"(1) The operator of vessels and aircraft shall notify the customs authorities of arrival at a place of destination in the customs territory. The notification shall give information about the means of transport, the crew, goods carried as cargo, and a reference to the declaration for the goods.\n(2) The Ministry may issue regulations on what information is to be given, when the information is to be given, the manner of submission and on exceptions from the duties. The Ministry may issue regulations providing that the duty to notify and provide information shall also apply to the operator of motor vehicles and trains."
+],
+"a492278ec077": [
+"Presentation of goods for control",
+"(1) Any person who imports goods into the customs territory shall present the goods to the customs authorities for control.\n(2) The Ministry may issue regulations on presentation, including on where and how the presentation is to take place, and on exceptions from the duty of presentation."
+],
+"cb78461374fd": [
+"Permission for onward transport in the customs territory",
+"(1) If there are goods in a vessel, including provisions, that have not been cleared through customs on import, the operator must not let the vessel proceed to another place in the customs territory until the customs authorities have given permission for this. §§ 2-2 to 2-4 and 2-6 apply on arrival at a new place of destination in the customs territory.\n(2) The Ministry may issue regulations on permission for onward transport in the customs territory of goods that have not been cleared through customs, and provide that such permission may be given to the operator of other means of transport."
+],
+"b32b09392e22": [
+"Unloading",
+"(1) Goods that have not been cleared through customs must not be unloaded or in any other way removed from a means of transport until the customs authorities have given permission for this. In the event of unloading in an emergency, the operator shall notify the customs authorities of the unloading as soon as possible.\n(2) The Ministry may issue regulations on unloading, including that unloading may take place only at particular places, at particular times or in particular areas, and on exceptions from the duty to obtain permission before unloading."
+],
+"aed2b84d95cf": [
+"Customs clearance of goods imported into the customs territory",
+"(1) Goods that are imported into the customs territory shall either be placed under a customs procedure under chapter 4 or be re-exported or surrendered under § 3-7.\n(2) With the approval of the customs authorities and against the provision of security where applicable, goods may nevertheless remain temporarily at the place of unloading or be stored in another manner.\n(3) The Ministry may issue regulations on exceptions from the requirement of customs clearance on import and on costs and the provision of security in connection with temporary storage of goods."
+],
+"a293fcd5b283": [
+"Declaration of goods",
+"(1) For all goods that are to be placed under a customs procedure, a declaration adapted to the procedure in question shall be submitted.\n(2) A declaration shall contain all information that is necessary for the procedure under which the goods are to be placed.\n(3) The Ministry may issue regulations on the manner of submission of declarations."
+],
+"2ebcd60b55ed": [
+"Submission of a declaration",
+"(1) Any person who can provide the information necessary for the chosen procedure may submit the declaration. The person who submits the declaration must be able to present the goods in question or have them presented to the customs authorities.\n(2) If a procedure entails special obligations for a particular person, the declaration shall be submitted by that person or that person's authorised representative.\n(3) The declaration may be submitted before the goods are presented to the customs authorities. If the goods are not presented within 30 days after the declaration was submitted, the declaration is deemed not to have been submitted."
+],
+"116a8acaa6ea": [
+"Acceptance of a declaration",
+"(1) A declaration is accepted when it satisfies the conditions in §§ 3-2 and 3-3 and the goods to which the declaration relates have been presented to the customs authorities.\n(2) The time of acceptance shall be used as the basis when applying the provisions that apply to the procedure for which the goods are declared."
+],
+"06592d7aa869": [
+"Release of goods",
+"(1) When the conditions for placing the goods under the chosen procedure are satisfied, and the necessary permits to import the goods have been obtained, the goods are released for disposal in accordance with the chosen procedure.\n(2) If a duty to pay customs duty or other duties and taxes arises, the goods are not released until the duty or tax has been paid or security for payment has been provided."
+],
+"dc8d8056d6cf": [
+"Disposal of goods other than under the declared procedure",
+"Any person who wishes to dispose of goods in a manner other than the procedure for which they are declared must declare the goods anew under § 3-2."
+],
+"b00ec9cc3c53": [
+"Right to re-export goods or surrender them to the customs authorities",
+"(1) If the declarant does not wish to receive goods or wishes to dispose of goods in a manner other than the procedure for which they are declared, the declarant may re-export the goods or surrender the goods to the customs authorities.\n(2) Goods may not be re-exported or surrendered under the first paragraph if they have been imported or disposed of in contravention of the provisions of this Act. The customs authorities may nevertheless in special cases permit goods to be re-exported or surrendered in such cases.\n(3) The Ministry may issue regulations on the procedure for re-export and surrender and on the right of the customs authorities to demand that costs be covered when goods are surrendered."
+],
+"250ccf7c6db0": [
+"The procedure release for free circulation",
+"(1) Goods that are imported for free sale, use or consumption, as well as cash and other equivalent means of payment, shall be placed under the procedure release for free circulation.\n(2) On release for free circulation, customs duty and other import duties and taxes shall be calculated.\n(3) The Ministry may issue regulations on the content of the declaration for the procedure release for free circulation and on exceptions from the duty to submit a declaration, including on the scope of and conditions for exceptions. The Ministry may also issue regulations on provisional declarations, on declarations for several declarants and on deferred final determination of customs value."
+],
+"813507e56997": [
+"The procedure national transit",
+"(1) Under the procedure national transit, goods may be sent from one place to another place within the customs territory on conditions that follow from the national transit arrangement used. In national transit, customs duty or other import duties and taxes are not calculated.\n(2) The person responsible for the procedure shall ensure that the goods are brought to the place of destination without unnecessary delay. On arrival, the goods shall immediately be presented to the customs authorities in the same quantity and in an unaltered condition.\n(3) The operator of the means of transport by which the goods are sent is, together with the person responsible for the procedure, responsible for fulfilling the duties under the second paragraph.\n(4) The Ministry may issue regulations on the content of the declaration for the procedure national transit and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations on the provision of security, locking and sealing, the use of and costs of customs guards and on the consequences of breach of conditions in the national transit permit."
+],
+"842c12830409": [
+"The procedure transit",
+"(1) Under the procedure transit, goods may be sent through or to a place in the customs territory under the provisions of the Transit Convention and the TIR Convention. In transit, customs duty or other import duties and taxes are not calculated.\n(2) The Ministry may issue regulations on the content of the declaration for the procedure transit. The Ministry may also issue regulations on transit arrangements, including on the implementation of the procedure, electronic transit systems, authorisation schemes and conditions for these and on the consequences of breach of conditions in a transit permit."
+],
+"11b308d100c8": [
+"The procedure customs warehouse",
+"(1) Under the procedure customs warehouse, goods may be stored in a building or at a place approved by the customs authorities. When a customs warehouse is used, customs duty or other import duties and taxes are not calculated.\n(2) The Ministry may issue regulations on the content of the declaration for the procedure customs warehouse and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations on the right to establish and operate a customs warehouse, on storage time and forced sale and on permission to take the goods temporarily out of the warehouse."
+],
+"82203001d344": [
+"The procedure free zone",
+"(1) If trade and business considerations so indicate, the King may, with the consent of the Storting, give permission to establish free zones or free ports where goods may be kept, divided, repacked or processed. When a free zone is used, customs duty or other import duties and taxes are not calculated.\n(2) Conditions may be set for the establishment and operation of a free zone and free port, among other things on whether the Act or parts of the Act shall apply to such areas, approval of the person responsible for the operation of the area and that person's responsibility for fencing or other demarcation of the area, surveillance of the area and of the traffic to and from the area, and of persons, means of transport and goods, and on approval of undertakings that wish to establish themselves in the area.\n(3) The Ministry may issue regulations on the content of the declaration for the procedure free zone and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations on the establishment and operation of a free zone and free port, including the extent to which industrial activity and trade shall be permitted."
+],
+"89b5123b986d": [
+"The procedure temporary import",
+"(1) Under the procedure temporary import, goods may be imported for temporary use in the customs territory if the goods are imported for a particular purpose and\na. the goods are not intended to be altered in any way other than depreciation as a result of normal use\nb. the goods can be identified\nc. the goods are re-exported within one year after the import.\n(2) On temporary import, customs duty or other import duties and taxes are not calculated.\n(3) The Ministry may issue regulations on the content of the declaration for the procedure temporary import and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations on further conditions for the import of goods for particular purposes under the first paragraph, on extension of the time limit for re-export, on exceptions from the requirement of re-export if the goods are destroyed, and on the provision of security."
+],
+"844f33138270": [
+"The procedure inward processing of industrial goods",
+"(1) Under the procedure inward processing of industrial goods, goods that are to be re-exported may be imported for processing or repair in the customs territory if\na. the original goods can be identified in the processed product\nb. the goods are re-exported within one year after the import\nc. the owner of the goods is resident or domiciled abroad.\n(2) When the procedure inward processing of industrial goods is used, customs duty or other import duties and taxes are not calculated. This also applies to parts or the like that are either consumed in connection with the processing or repair of the goods, or that are re-exported together with the goods.\n(3) The Ministry may issue regulations on the content of the declaration for the procedure inward processing of industrial goods and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations on exceptions from the conditions in the first paragraph, on exceptions from the requirement of re-export if the goods are destroyed, and on the provision of security."
+],
+"7df72b590cbc": [
+"The procedure inward processing of agricultural goods",
+"(1) Under the procedure inward processing of agricultural goods, an enterprise may import agricultural goods for processing if the goods are re-exported within six months after the import.\n(2) When the procedure inward processing of agricultural goods is used, customs duty or other import duties and taxes are not calculated.\n(3) The Ministry may issue regulations on the content of the declaration for the procedure inward processing of agricultural goods, on exceptions from the duty to submit a declaration, on exceptions from the time limit for re-export, on requirements for customs clearance of residual products, on exceptions from the requirement of re-export in the event of destruction and on the provision of security. The Ministry may also issue regulations providing that permission for the processing must be applied for in advance, that requirements may be set for the enterprise's production conditions, warehousing and organisation, and on what is to be regarded as goods of the same quality and the same kind."
+],
+"c0ff5565f3a8": [
+"Advance notification of goods",
+"(1) Any person who is to export goods from the customs territory shall give the customs authorities advance notification of the goods.\n(2) Advance notification shall not be given for goods that are going directly to the customs territory of the European Union or the customs territory of Switzerland and its customs enclaves. The same also applies to goods to Liechtenstein for as long as Liechtenstein is linked to Switzerland through the Customs Union Treaty of 29 March 1923.\n(3) The Ministry may issue regulations on the duty to give advance notification and on exceptions from the duty. The Ministry may also issue regulations on relaxations of the duty of notification for authorised undertakings."
+],
+"801660849772": [
+"Loading",
+"(1) No person may load goods into a vessel that has a place of destination outside the customs territory without permission from the customs authorities. A loading permit is not required for products of fishing and catching that have been taken on board a vessel on the fishing and catching grounds.\n(2) If goods have nevertheless been loaded without permission from the customs authorities, the operator of the vessel has a duty to unload the goods if the customs authorities find this necessary in order to examine the goods.\n(3) The Ministry may issue regulations on loading, including that loading may take place only at particular places, at particular times or in particular areas, and on exceptions from the duty to obtain permission before loading. The Ministry may also issue regulations providing that the duty to obtain permission before loading shall apply to the operator of other specified means of transport, and on a duty to unload where the means of transport has been loaded without permission from the customs authorities."
+],
+"1290f0c5d2c6": [
+"Duty to notify on departure from the customs territory",
+"(1) Before a vessel or aircraft leaves the customs territory, the operator shall notify the customs authorities of the departure.\n(2) If the means of transport is carrying goods that are covered by the legislation on export control, the operator has a duty to make sure that the necessary export permit has been given before the means of transport leaves the customs territory.\n(3) The Ministry may issue regulations on the duty to notify, including on when and how notification is to be given, what the notification is to contain, and on exceptions from the duty to notify. The Ministry may also issue regulations providing that the duty to notify shall apply to operators of other means of transport."
+],
+"9ebfc97a3159": [
+"Presentation of goods for control",
+"(1) Any person who exports goods from the customs territory shall present the goods to the customs authorities for control.\n(2) The Ministry may issue regulations on presentation, including on where and how presentation is to take place, and on exceptions from the duty of presentation."
+],
+"c613b10d27d2": [
+"Customs clearance of goods exported from the customs territory",
+"(1) Goods that are exported from the customs territory shall be placed under a procedure.\n(2) The Ministry may issue regulations on exceptions from the requirement of customs clearance on export."
+],
+"65ac913e9fd5": [
+"Declaration of goods",
+"(1) For goods that are to be placed under a procedure, a declaration shall be submitted containing all information that is necessary for the procedure.\n(2) The Ministry may issue regulations on the manner of submission of declarations."
+],
+"79eebbc0cea4": [
+"Submission of a declaration",
+"(1) Any person who can provide the information necessary for the procedure may submit the declaration. The person who submits the declaration must be able to present the goods in question or have them presented to the customs authorities.\n(2) The declaration shall be submitted in sufficient time for the customs authorities to be able to examine the goods before they are loaded into the means of transport.\n(3) The declaration may be submitted before the goods are presented to the customs authorities. If the goods are not presented within 150 days after the declaration was submitted, the declaration is deemed not to have been submitted."
+],
+"469e9601aabb": [
+"Acceptance of a declaration",
+"(1) A declaration is accepted when it satisfies the conditions in §§ 5-6 and 5-7 and the goods to which the declaration relates have been presented to the customs authorities.\n(2) The time of acceptance shall be used as the basis when applying the provisions that apply to the procedure export."
+],
+"dd54ff375ac3": [
+"The procedure export",
+"(1) Goods, including cash and other equivalent means of payment, that are exported from the customs territory shall be placed under the procedure export.\n(2) The Ministry may issue regulations on the content of the declaration and on exceptions from the duty to submit a declaration. The Ministry may also issue regulations providing that the customs authorities may permit goods that have been imported without having been released for free circulation to be supplied for sale or use on board vessels or aircraft that are to leave the customs territory."
+],
+"9c732572a449": [
+"Release of goods for export",
+"(1) When the conditions for the procedure export are satisfied and the necessary permits to export the goods have been obtained, the goods are released for export.\n(2) If a duty to pay duties and taxes arises as a result of the procedure, the goods are not released until the duty or tax has been paid or security for payment has been provided."
+],
+"beb96d646a2a": [
+"Preferential origin",
+"(1) For goods that are to be exported, preferential proofs of origin may be issued in accordance with a free trade agreement or the Generalised System of Preferences for developing countries (GSP).\n(2) The Ministry may issue regulations on the implementation of the rules of origin that follow from applicable free trade agreements, the Generalised System of Preferences for developing countries (GSP) and other preference schemes that are to apply on export, requirements and conditions for the issue of preferential proofs of origin, documentation and who may issue proofs of origin."
+],
+"90f3c3658576": [
+"Non-preferential origin",
+"(1) For goods that are to be exported, non-preferential proofs of origin may be issued.\n(2) The Ministry may issue regulations on the determination of non-preferential origin and on requirements for proofs of origin. The Ministry may also issue regulations on an extended scope of application for the rules on non-preferential origin for use in origin marking, public procurement and trade statistics."
+],
+"496be9201953": [
+"Classification of goods",
+"The Ministry issues regulations on the classification of goods in accordance with the Convention on the Harmonized Commodity Description and Coding System (the HS Convention) and the HS Nomenclature, and may decide on further national subdivisions for the purpose of collecting information about goods for use for duty and tax, statistical and control purposes."
+],
+"cf8946a48db9": [
+"Customs value",
+"The customs value of goods shall be determined under the rules in §§ 6-3 et seq. and in accordance with the WTO Agreement on Implementation of Article VII of the General Agreement on Tariffs and Trade 1994."
+],
+"a6c79f6112be": [
+"Transaction value of the goods",
+"(1) The customs value of goods is the transaction value, that is, the price actually paid or payable for the goods when sold for export to Norway, adjusted in accordance with §§ 6-10 and 6-11, provided that\na. there are no restrictions as to the buyer's right of disposal over, or use of, the goods other than such as\n1. are imposed or prescribed by law or by Norwegian authorities\n2. limit the geographical area in which the goods may be resold or\n3. do not substantially affect the value of the goods.\nb. the sale or the price is not subject to conditions or consideration for which a value cannot be determined\nc. no part of the proceeds of the buyer's subsequent resale, disposal or use of the goods accrues directly or indirectly to the seller, unless a corresponding adjustment can be made in accordance with the provisions of § 6-10 and\nd. the buyer and the seller are not related to each other, or if they are related to each other, that the transaction value can be accepted as the customs value under provisions in regulations. A relationship exists if a person directly or indirectly owns, controls or holds five per cent or more of the voting shares of both. A relationship also exists if the buyer and the seller\n1. are officers or directors of each other's businesses\n2. are legally treated as business partners\n3. are employer and employee\n4. belong to the same family\n5. directly or indirectly control the other\n6. are directly or indirectly controlled by the same third person\n7. together, directly or indirectly, control a third person.\nA buyer and seller who have a community of financial interests in that one is the sole agent, sole distributor or sole importer for the other shall be deemed to be related to each other if they are covered by letter d.\n(2) The price shall include all payments that are a condition of the sale of the goods.\n(3) The price must be that which applies in an export sale where the goods are sent to a buyer in Norway.\n(4) The Ministry may issue regulations on the cases in which the transaction value may be accepted as the customs value even though a relationship exists under the first paragraph letter d."
+],
+"f99445384100": [
+"Transaction value of identical goods",
+"(1) If the customs value of imported goods cannot be determined under § 6-3, the customs value shall be the transaction value of identical goods sold for export to Norway at the same commercial level, and in substantially the same quantity and at the same or approximately the same time as the goods to be valued.\n(2) Identical goods means goods that are the same in all respects, as regards physical characteristics, quality and reputation, and that are produced in the same country as the goods to be valued. Minor differences in appearance shall not preclude the goods from being regarded as identical.\n(3) The Ministry may issue regulations on the determination of the transaction value of identical goods, including on the right to depart from the requirements of the same commercial level and the same quantity as mentioned in the first paragraph."
+],
+"cef8cc7f97a5": [
+"Transaction value of similar goods",
+"(1) If the customs value of imported goods cannot be determined under §§ 6-3 or 6-4, the customs value shall be the transaction value of similar goods sold for export to Norway at the same commercial level, in substantially the same quantity and at the same or approximately the same time as the goods to be valued.\n(2) Similar goods means goods that, although they are not alike in all respects, have like characteristics and like component materials, so that they can perform the same functions and be commercially interchangeable.\n(3) The Ministry may issue regulations on the determination of the transaction value of similar goods, including on the right to depart from the requirements of the same commercial level and the same quantity as mentioned in the first paragraph."
+],
+"16eb72b95143": [
+"The declarant's choice between §§ 6-7 and 6-8",
+"(1) If the customs value of imported goods cannot be determined under §§ 6-3, 6-4 or 6-5, the customs value shall be determined under § 6-7, or, when the customs value cannot be determined under § 6-7, under § 6-8.\n(2) The person who declares the goods may choose to determine the customs value under § 6-8 instead of under § 6-7."
+],
+"5d33936a06fe": [
+"Customs value determined on the basis of the sales price in Norway",
+"(1) If imported goods or identical or similar goods are sold in Norway in the condition in which they were imported, the customs value shall be determined on the basis of the unit price at which the imported, identical or similar goods are sold in the greatest aggregate quantity at the first commercial level, at or about the time of import of the goods to be valued, to persons who are not related to the seller.\n(2) The unit price under the first paragraph shall be reduced by\na. commissions that are usually paid or are agreed to be paid, or the additions usually made for profit and general expenses in connection with sales in Norway of goods of the same class or kind\nb. usual costs of transport and insurance in Norway and\nc. customs duty and other duties and taxes payable in Norway.\n(3) The Ministry may issue regulations on the determination of customs value on the basis of the sales price in Norway, including on the deductions that may be made from the unit price under the second paragraph."
+],
+"12e3f54923d6": [
+"Computed customs value",
+"(1) The computed customs value of imported goods is the sum of\na. the cost or value of materials, production or other processing in the manufacture of the imported goods\nb. profit and general expenses equal to that usually calculated by producers in the country of export in sales for export to Norway of goods of the same class or kind and\nc. the transport and insurance cost of the imported goods to the place of import, and costs of loading and handling associated with the aforementioned transport of the goods, as provided in § 6-10 first paragraph letters e and f.\n(2) The Ministry may issue regulations on computed customs value."
+],
+"5820f66ebfd7": [
+"Alternative customs value",
+"(1) If the customs value of imported goods cannot be determined under §§ 6-3 to 6-8, the customs value shall be determined on the basis of available information, and in accordance with the principles in §§ 6-3 to 6-8.\n(2) The customs value under the first paragraph shall not be determined on the basis of\na. the sales price in Norway of goods produced here\nb. a system that prescribes that the higher of two alternative values is accepted for customs purposes\nc. the price of goods on the domestic market of the country of export\nd. the cost of production, except computed values that have been determined for identical or similar goods in accordance with the provisions of § 6-8\ne. the price of goods for export to a country other than Norway\nf. minimum customs values or\ng. arbitrary or fictitious values.\n(3) The Ministry may issue regulations on the determination of alternative customs value."
+],
+"36e7c99be7ce": [
+"Items included in the customs value determined under § 6-3",
+"(1) In determining the customs value under § 6-3, there shall be added to the price actually paid or payable for the imported goods\na. the following costs, to the extent that they are imposed on the buyer but are not included in the price actually paid or payable for the goods\n1. commissions and brokerage, except buying commissions\n2. costs of containers, to the extent that the containers are regarded for customs purposes as part of the goods and\n3. packing costs, for both labour and materials\nb. the value of the following goods and services, when the buyer has supplied them directly or indirectly, free of charge or at reduced cost, for use in connection with the production and sale for export of the goods\n1. materials, components, parts and similar articles incorporated in the imported goods\n2. tools, dies, moulds and similar articles used in the production of the goods\n3. materials consumed in the production of the goods\n4. engineering work, development work, artwork, design work, plans and sketches carried out elsewhere than in Norway and necessary for the production of the goods\nc. consideration for intellectual property rights that are related to the goods to be valued and that the buyer must pay, directly or indirectly, as a condition of the sale. If the consideration for the intellectual property right is paid to a person other than the seller, the consideration shall also be added if it is paid to a person who is related to the seller\nd. the value of the proceeds of a resale, disposal or use of the imported goods that accrues directly or indirectly to the seller\ne. the transport and insurance cost of the goods to the place of import\nf. costs of loading and handling associated with the transport of the goods.\n(2) Additions under the first paragraph shall be made only when this can be based on objective and quantifiable information. No additions shall be made to the price actually paid or payable other than those mentioned in the first paragraph.\n(3) The Ministry may issue regulations on costs that are included in the customs value under this section."
+],
+"a5e1674366ac": [
+"Items that shall not be included in the customs value determined under § 6-3",
+"(1) The customs value determined under § 6-3, cf. § 6-10, shall not include the following items, provided that they are distinguished or can be distinguished from the price actually paid or payable for the imported goods:\na. consideration for construction, erection, assembly, maintenance or technical assistance carried out in Norway on the imported goods\nb. consideration for transport or insurance of the goods in Norway\nc. customs duty and other duties and taxes in Norway\nd. interest that the buyer pays under a written financing arrangement for the purchase of the imported goods, irrespective of whether the financing is provided by the seller or others, if the buyer on request can demonstrate that such goods are actually sold at the price that the buyer has actually paid or is to pay, and that the stated rate of interest does not exceed the level of interest usual for such financing arrangements in the country in which and at the time when the financing is provided\ne. buying commission\nf. consideration for the right to reproduce the imported goods in Norway\ng. duties and taxes imposed on the goods in the country of export, provided that it is proved that the goods have been or will be exempted from these to the buyer's benefit.\n(2) The Ministry may issue regulations on costs that shall not be included in the customs value under this section."
+],
+"f95cc755beb7": [
+"Exchange rate",
+"(1) If conversion of currency is necessary to determine the customs value, the exchange rate determined by the customs authorities at any given time shall be used.\n(2) The Ministry may issue regulations on the determination of the exchange rate."
+],
+"b7b32e79daf8": [
+"General duty to provide information",
+"Any person who has a duty to provide information under this Act shall provide correct and complete information. The person concerned shall act with due care and in good faith and make the customs authorities aware of any errors in the information provided."
+],
+"8a9be4f106b3": [
+"The declarant's amendment of information in the declaration",
+"(1) The declarant may amend information in a previously submitted declaration by submitting a notice of amendment. This nevertheless does not apply in areas where the customs authorities have given notice that the information received is under control.\n(2) A notice of amendment as mentioned in the first paragraph must have reached the customs authorities no later than three years after the declaration was submitted.\n(3) The Ministry may issue regulations on the content of a notice of amendment and on the manner of submission."
+],
+"dfe05af90a1b": [
+"The customs authorities' amendment of information received in a declaration, etc.",
+"(1) The customs authorities may amend information in the declaration when they find that the information is incorrect. The same applies if there is no declaration.\n(2) The customs authorities' decision on amendment of information may be appealed under the rules in the Public Administration Act. § 7-4 on the time limit for appeals applies correspondingly."
+],
+"861b6d0e29a2": [
+"Time limit for appeals",
+"The time limit for appealing against the customs authorities' decisions under this Act is six weeks from the time when notification of the decision reached the party concerned. The Public Administration Act § 29 first paragraph first sentence does not apply to the customs authorities' decisions under this Act."
+],
+"b5c2847df6bc": [
+"Retention of notifications, declarations, documents, etc.",
+"(1) Any person who gives a mandatory notification to the customs authorities, including a declaration, shall retain the notification or a copy of it. This applies whether the notification is given on paper, by electronic data interchange or in another manner. The same applies to documents, statements, etc. that are to be presented under chapters 2 and 5.\n(2) The Ministry may issue regulations on which documents are to be retained, in what manner and for how long they are to be retained, on orders for an extended retention period in connection with control, and on exemption from the duty of retention."
+],
+"1c286535e01e": [
+"Binding advance rulings",
+"(1) The customs authorities may on application give binding advance rulings on\na. classification under the applicable customs tariff\nb. origin\nc. customs duty and fees that will be incurred on import or export of goods, or the method of calculating these.\n(2) The customs authorities' decision not to give an advance ruling may not be appealed. An advance ruling may be appealed, but may not be reviewed in a separate action before a court. A decision in which a binding advance ruling has been used as the basis may be appealed or brought before the court.\n(3) The Ministry may issue regulations on who may apply for a binding advance ruling, on the content of the application, on the lapse of the binding effect of the ruling and on a fee for an advance ruling. The Ministry may also issue regulations providing that a binding advance ruling is given only if it follows from a mutual agreement with a foreign state or international organisation that the parties are obliged to give a ruling on such matters."
+],
+"cc77308faff5": [
+"Authorisation of undertakings",
+"(1) The customs authorities may authorise undertakings. Authorised undertakings may be given less extensive duties under §§ 2-1 and 5-1 on advance notification, and be granted relaxations in connection with control.\n(2) The Ministry may issue regulations on the authorisation of undertakings, including on conditions for being authorised and on withdrawal of authorisation, and on relaxations in connection with control for authorised undertakings."
+],
+"e9a5300aed43": [
+"Regular consultations",
+"The Ministry may issue regulations on regular consultations between authorities with responsibilities and tasks in connection with the import and export of goods and the business sector, etc."
+],
+"20b78235368a": [
+"Opening hours and payment for customs services outside opening hours, etc.",
+"(1) The customs authorities shall keep the customs offices open when the volume of traffic so indicates. Customs services may be performed outside opening hours and away from the customs office. Payment may be required for customs services that are performed outside opening hours or away from the customs office.\n(2) The Ministry may issue regulations on the opening hours of the individual customs offices and on payment for customs services that are performed outside opening hours and away from the customs office."
+],
+"2c76bbd4de78": [
+"Duty of confidentiality",
+"(1) Any person who holds or has held an office, position or assignment connected with the customs authorities shall prevent unauthorised persons from gaining access to or knowledge of what the person concerned has learned in their work about any person's assets or income or other financial, business or personal matters. The duty of confidentiality does not prevent the information in a case from being made known to the parties to the case or their representatives. A person who takes up an office, position or assignment shall give a written declaration that the person concerned is aware of and will comply with the duty of confidentiality.\n(2) Exchange of information with a foreign state or to an organisation under a mandate from the United Nations (UN) that Norway has accepted as a public authority is not covered by this provision.\n(3) The Ministry may, notwithstanding the duty of confidentiality under the first paragraph, approve that information be given for research purposes in accordance with the Public Administration Act § 13 d.\n(4) The Public Administration Act §§ 13, 13 b, 13 c and 13 e do not apply as supplementary provisions to the duty of confidentiality under this section."
+],
+"ae752f1408eb": [
+"Disclosure of information to public authorities",
+"(1) The duty of confidentiality under § 7-10 first paragraph first sentence does not prevent information from being disclosed to other public authorities if this is necessary to perform the recipient body's tasks under law or to prevent an activity from being carried on in an unsound manner.\n(2) The disclosure must not be disproportionate in view of the disadvantages it entails in the form of interference with the protection of privacy and the risk of information of competitive significance going astray.\n(3) The Ministry may issue regulations on the disclosure of information to other public authorities in their interest, among other things on to whom information is to be disclosed, what information may be disclosed, what criteria are to be given weight in the assessment of whether the disclosure is proportionate and providing that it shall always be possible to disclose information in certain cases."
+],
+"36357e824f5d": [
+"Duty of confidentiality out of consideration for the customs authorities' control activities, etc.",
+"(1) Any person who has a duty of confidentiality under § 7-10 first paragraph first sentence shall prevent unauthorised persons from gaining access to or knowledge of information that it is necessary to keep secret out of consideration for the customs authorities' intelligence and analysis activities, operational control activities and the organisation of these. The limitations on the duty of confidentiality under §§ 7-10 and 7-11 apply as far as appropriate.\n(2) The Public Administration Act § 13 to 13 e do not apply as supplementary provisions to the duty of confidentiality under this section."
+],
+"5ee96c07ec06": [
+"Transferred duty of confidentiality",
+"If information is given in cases as mentioned in § 7-10 first paragraph second sentence or third paragraph or § 7-11 to a person who does not themselves have a duty of confidentiality under another Act, the duty of confidentiality applies correspondingly to the person who receives the information. The person who gives the information shall at the same time draw attention to this. The information may nevertheless be used for the purpose that was the reason for its being given."
+],
+"7bbb8f09d5d5": [
+"Unconfirmed personal data in tip-offs, etc.",
+"The customs authorities must within four months clarify whether personal data received through tip-offs, etc. are correct and relevant. The sources of the personal data may be anonymous."
+],
+"b7a03a83ffbd": [
+"Compilation of personal data and automated decisions",
+"(1) When it is necessary for the control of the import and export of goods, the customs authorities may compile personal data that have been collected, including health data as mentioned in the General Data Protection Regulation Article 9 no. 1 and personal data as mentioned in the General Data Protection Regulation Article 10. The right of compilation includes profiling as mentioned in the General Data Protection Regulation Article 4 no. 4. The degree of personal identification shall not be greater than is necessary for the purpose.\n(2) The customs authorities may make decisions in which personal data are included and which are based solely on automated processing, if the party's right to proper case processing is safeguarded. The data subject has the right to manual review of the decision.\n(3) The Ministry may issue regulations on the conditions for profiling under the General Data Protection Regulation Article 4 no. 4 and on the use of automated decisions."
+],
+"d9ce536b3092": [
+"Storage of personal data",
+"(1) Personal data shall not be stored for longer than is necessary in view of the purpose of the processing.\n(2) Personal data collected by means of a number plate recognition system under § 8-9 may be stored for up to six months after the data were collected."
+],
+"92561436f76a": [
+"Use of personal data in the development and testing of IT systems",
+"The customs authorities may process personal data that have been collected in order to develop and test IT systems if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data."
+],
+"5b6b3b078dc5": [
+"Information from authorities that give permits for the import or export of goods",
+"Notwithstanding the duty of confidentiality, authorities that give permits for the import or export of goods shall give the customs authorities information that is of significance for controlling that goods are imported or exported in accordance with a permit."
+],
+"3bc59c9b1276": [
+"Duty to assist and provide information to the customs authorities",
+"(1) The police and military authorities shall give the customs authorities the necessary help and protection during the performance of tasks under this Act.\n(2) Employees of municipal port enterprises and state pilots who, during their service or by virtue of their position, become aware of contraventions of the legislation on the movement of goods or circumstances showing that such contraventions are intended, shall seek to prevent the contravention, and without undue delay notify the customs authorities or the police. The information shall be given notwithstanding the duty of confidentiality."
+],
+"2c8d14c2c249": [
+"The customs authorities' access to areas",
+"(1) The customs authorities shall have unimpeded access along the coast, in port areas, to railway lines with associated station areas, to stations for bus traffic with foreign countries, to landing places for aircraft and to areas adjoining the national border. The access also includes buildings that are connected with the operation of the areas.\n(2) The security and access procedures for such areas shall be adapted to the needs of the customs authorities, and the owner of the area shall be charged the costs of giving the customs authorities access."
+],
+"5d867c944253": [
+"Customs representative",
+"(1) Any person who has rights or duties in relation to the customs authorities has the right to be assisted or represented by a customs representative. The customs representative acts on behalf of the person represented and in the name of the person represented.\n(2) The customs representative shall inform the customs authorities that the representative is acting on behalf of the person represented.\n(3) The customs authorities may require the customs representative to show on the balance of probabilities that the representative is acting on behalf of the person represented. If this cannot be shown on the balance of probabilities, the representative is deemed to be acting in their own name and on their own behalf."
+],
+"284ac4bd13f9": [
+"Registration of economic operators",
+"(1) Economic operators in Norway that must have an identification number as a result of the use of EORI numbers in EU legal acts that have been incorporated into the EEA Agreement and implemented in Norwegian law must register with the customs authorities.\n(2) The following information is registered:\na. organisation number with the prefix NO\nb. the economic operator's name\nc. form of organisation\nd. address\ne. industry code.\nTelephone numbers and other electronic addresses may be registered if the information is registered in the Central Coordinating Register for Legal Entities.\n(3) On registration, the customs authorities assign the identification number.\n(4) The customs authorities may share the registered information with the EU."
+],
+"01beca73d0f7": [
+"Conduct of control of the movement of goods",
+"(1) The customs authorities may stop means of transport, consignments of goods and persons, and take the measures necessary to carry out control of goods that are brought into or out of the customs territory. The customs authorities may carry out random and targeted controls. The control measures must be proportionate to the presumed extent of breaches of rules on the import and export of goods and the circumstances otherwise.\n(2) If control purposes so indicate, the customs authorities may\na. take samples of goods without payment\nb. open and examine letters, parcels and other correspondence if it is necessary to clarify whether the consignment contains goods\nc. use dogs\nd. use customs seals and customs guards.\n(3) The Ministry may issue regulations on the conduct of control, including on stopping, measures, samples of goods, control of letters, parcels and other correspondence, use of dogs, use of aids in control, customs seals and customs guards and on the covering of costs of the use of customs guards."
+]
+}
+}

@@ -1,0 +1,63 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"d89c00438807": [
+"Purpose and territorial scope",
+"The purpose of this Act is to facilitate the efficient fulfilment by employers etc. of their duties to provide information on the income and employment relationships of individuals (income recipients) and information on tax withholding and attachment of earnings, and to give public agencies access to the information reported by employers.\nThe Act also applies to Svalbard. The Ministry may in regulations determine that parts of the Act shall not apply in Svalbard, or lay down special rules for that area."
+],
+"f704755327aa": [
+"Persons with a duty to provide information",
+"Natural and legal persons who have a duty to provide information under the provisions mentioned in § 3 first paragraph shall provide information in accordance with the rules of this Act."
+],
+"cf373e8b562e": [
+"Scope of the duty to provide information",
+"The duty to provide information under this Act covers information that shall be provided pursuant to the following provisions with associated regulations:\na. the Tax Administration Act §§ 7-2 and 8-6,\nb. the National Insurance Act §§ 25-1 second paragraph and 25-10, cf. 21-4,\nc. the Tax Payment Act § 5-11,\nd. the Statistics Act § 10,\ne. the Svalbard Tax Act § 5-2 fifth paragraph and\nf. the Debt Collection by the State Act § 30 third paragraph.\nUnless otherwise provided, the information shall be given specified for each individual income recipient, and information shall be given on the national identity number or other number for identification of the income recipient.\nThe Ministry may in regulations lay down rules on the scope of the duty to provide information.\nThe Directorate of Taxes may determine forms that shall be used when information is to be provided."
+],
+"9c13024e8732": [
+"Time limit for submitting information",
+"Information shall be provided by the person with the duty to provide information at least once per calendar month.\nInformation on retained benefits on the transfer of a farm (føderåd) under the Tax Administration Act § 7-2 first paragraph letter b may be submitted once per year and shall be submitted at the latest by the time limit for submitting information in January of the year after the income year.\nNotifications under the National Insurance Act § 25-1 second paragraph to the register of employees on the engagement of an employee and on the cessation of an employment relationship shall be submitted by Friday of the week after the employment relationship began or ceased, unless an exemption is granted pursuant to regulations issued under the fourth paragraph of this section.\nThe Ministry may in regulations lay down rules on the time limit for submitting information, including that exceptions may be made from the time limit in the first and third paragraphs."
+],
+"1daf1bf33638": [
+"Place and method of submission",
+"The information shall be submitted electronically to the reception centre determined by the Directorate of Taxes.\nThe Ministry may in regulations lay down further conditions for submission, including the method of submission and format."
+],
+"9100785f0e4e": [
+"Responsibility for common services and responsibility as controller",
+"Common services connected with the operation and administration of the scheme are attended to by the Directorate of Taxes. The Directorate of Taxes may delegate the administration of common services to the tax office.\nThe Directorate of Taxes is the controller under the Personal Data Act for the processing of personal data in attending to common services under the first paragraph. The controller may only process the personal data to the extent necessary to attend to the common services.\nThe tax authorities shall, notwithstanding any duty of confidentiality of the population register authority, have access to information from the National Population Register that is necessary for the performance of tasks under this Act."
+],
+"4d023709944f": [
+"Use of personal data in the development and testing of IT systems",
+"The tax authorities may process personal data that have been obtained in order to develop and test IT systems if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.\nThe Ministry may in regulations lay down further rules on processing under the first paragraph."
+],
+"cabebbd9f53c": [
+"Duty of confidentiality in operation and administration",
+"Any person who holds or has held an office, position or assignment connected with operation and administration under § 6 shall prevent unauthorised persons from gaining access to or knowledge of information collected under § 3.\nThe first paragraph does not prevent information from being disclosed to enterprises that have access to it under § 8.\nIf information may be obtained irrespective of a duty of confidentiality, the information shall be obtained from the administrative agency that under § 8 has access to the information and that is the authority in the area for which the information has been obtained."
+],
+"e2fed27ae692": [
+"Access to the information",
+"The Labour and Welfare Administration shall have access to the information in the register in connection with the administration and calculation of benefits under the National Insurance Act and other Acts that the Administration administers, the administration of the register of employees and the determination of maintenance and the sharing of travel costs for contact under the Children Act, contributions towards the cost of upbringing under the Child Welfare Act and maintenance under the Marriage Act. The Administration shall also have access to the information in the register in connection with studies and the production of statistics in the areas that the Administration administers. The Directorate of Labour and Welfare shall have access to information in the register in connection with studies and the production of statistics on qualification benefit under the Social Services Act.\nThe Directorate of Taxes and the tax office shall have access to the information in the register in connection with the assessment of tax and national insurance contributions under the tax legislation and the employer's calculation and settlement of tax withholding, employer's national insurance contributions and financial activities tax on wages under the Tax Payment Act and the National Insurance Act. The Directorate of Taxes and the Collection Authority shall have access to the information in the register in connection with the establishment, calculation and implementation of attachment of earnings.\nStatistics Norway shall have access to the information in the register in connection with the production of statistics under the statistics legislation.\nAccess is limited to information that the body has statutory authority to obtain."
+],
+"ed8deae5e2ba": [
+"The income recipient's right of access",
+"An income recipient has a right of access to information on his or her own circumstances that has been collected under this Act.\nThe right of access does not limit any right of access under other rules.\nThe Ministry may in regulations lay down further rules on the right of access."
+],
+"1d708b0c39db": [
+"Coercive fine for failure to report",
+"The tax office may impose on any person who does not report all information within the time limit in § 4 a daily coercive fine that runs until the information has been submitted. The total coercive fine may not exceed 1,000 times the court fee. The Ministry may in regulations lay down rules on how the daily coercive fine shall be determined.\nA decision on a coercive fine is a basis for enforcement by execution lien.\nA decision on a coercive fine may be appealed to the Directorate of Taxes. A decision on a coercive fine may be appealed in accordance with the rules on appeals against individual decisions in the Tax Administration Act chapter 13.\nA coercive fine may be waived in whole or in part if the obligation has not been complied with as a result of circumstances beyond the control of the person with the duty to provide information, or if special grounds of reasonableness that existed at the time of imposition so indicate.\nThe rules on case processing in the Tax Administration Act apply as far as appropriate in cases concerning coercive fines.\nThe coercive fine accrues to the Treasury.\nThe Ministry may in regulations lay down rules on which information must have been submitted for the duty to provide information to be regarded as fulfilled."
+],
+"04601c86489e": [
+"Administrative fine for late reporting",
+"The tax office may impose an administrative fine on any person who does not submit all information within the time limit in § 4. The fine may not exceed 15 times the court fee. The Ministry may in regulations lay down rules on how the fine shall be determined.\nThe provisions of § 10 second to seventh paragraphs apply correspondingly to administrative fines."
+],
+"f4a9786a918f": [
+"Commencement",
+"The Act enters into force from the time determined by the King."
+],
+"597e05b2e1a0": [
+"Transitional provisions",
+"The Ministry may in regulations lay down rules on a voluntary trial scheme.\nThe Ministry may in regulations lay down rules that, following a decision, exempt certain employers from the duties under the Act during a transitional period. Decisions on exemption are made by the Directorate of Taxes, which may set conditions to safeguard the considerations underlying the scheme."
+]
+}
+}

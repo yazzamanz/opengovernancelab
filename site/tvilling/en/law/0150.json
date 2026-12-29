@@ -1,0 +1,375 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"77fad10aec19": [
+"",
+"Chapter II. Duty of care and principles for the exercise of authority"
+],
+"7dab3bcd36a4": [
+"",
+"Chapter III. Protected areas"
+],
+"e9451b695d12": [
+"",
+"Chapter IV. Flora and fauna"
+],
+"cc8d9cc5dccd": [
+"",
+"i. Scope"
+],
+"f473b4225489": [
+"",
+"ii. General principles and rules"
+],
+"681c80b331d3": [
+"",
+"iii. Flora"
+],
+"40bdf436f898": [
+"",
+"iv. Fauna"
+],
+"f08b14ebe0ff": [
+"",
+"Chapter V. Cultural heritage"
+],
+"279121b98a11": [
+"",
+"Chapter VI. Land-use planning in the planning areas"
+],
+"461953aeb567": [
+"",
+"Chapter VII. Activities with consequences for the environment"
+],
+"9b2f961618f0": [
+"",
+"i. General rules"
+],
+"a1d776e9ac6f": [
+"",
+"ii. Pollution and waste"
+],
+"523dc3d9f1ff": [
+"",
+"iii. Access and passage"
+],
+"144296ec97d2": [
+"",
+"General"
+],
+"e1e8053da312": [
+"",
+"Motor traffic"
+],
+"0344241bd39c": [
+"",
+"iv. Cabins"
+],
+"44e90a6a0c14": [
+"",
+"Chapter VIII. Supervision"
+],
+"bf8e93b74eaf": [
+"(purpose of the Act)",
+"The purpose of this Act is to maintain a virtually untouched environment in Svalbard with regard to continuous wilderness, landscape, flora, fauna and cultural heritage.\nWithin this framework, the Act allows for environmentally sound settlement, research and commercial activities."
+],
+"b025e2cf9229": [
+"(scope)",
+"Subject to the limitations that follow from international law, the Act applies to the land areas of Svalbard and the sea area out to the territorial limit."
+],
+"6550f6be9600": [
+"(definitions)",
+"In this Act, the following terms mean:\na. pollution: the introduction of solids, liquids or gases to air, water or into the ground, noise and vibrations, and light and other radiation when so decided by the environmental protection authority, if this may cause damage or nuisance to the environment;\nb. waste: movable objects or substances that someone has discarded, intends to discard or is obliged to discard. Waste water and exhaust gases are not regarded as waste. The provisions on the distinction between waste and by-products, and on when waste ceases to be waste, in the Pollution Control Act § 27 second and third paragraphs apply correspondingly\nc. harvesting: hunting, trapping and fishing;\nd. flora: photosynthesising single-celled organisms, algae, lichens, fungi, mosses, ferns and vascular plants that occur naturally in the wild in Svalbard;\ne. fauna: single-celled animals, invertebrates and vertebrates that occur naturally in the wild in Svalbard;\nf. cultural heritage object: all traces of human activity in the physical environment, including sites with which historical events are associated. Cultural environment areas mean areas where cultural heritage objects form part of a larger whole or context.\ng. fixed cultural heritage object: a cultural heritage object that is physically attached to the ground or to the particular site;\nh. movable cultural heritage object: a cultural heritage object that is not a fixed cultural heritage object;\ni. resident: a person who is validly entered in the population register for Svalbard;\nj. visitor: persons other than residents;\nk. motor vehicle: a means of transport for use off-road or on roads with an engine as its motive power;\nl. motorised craft: an aircraft, hovercraft, ship, boat and other craft with an engine as its motive power;\nm. motor traffic: travel by motor vehicle or motorised craft;\nn. activity: single, repeated or continuous undertakings, commercial or non-commercial;\no. operator: the person who has control over an activity, or for whose account or in whose interest it is carried out."
+],
+"7518dafbda39": [
+"(the environmental protection authorities for Svalbard)",
+"The environmental protection authorities for Svalbard are\na. the King,\nb. the Ministry,\nc. the directorate as further decided by the Ministry,\nd. the Governor of Svalbard.\nAuthority that the Act assigns to a subordinate body may be exercised by a superior environmental protection authority when this is considered necessary."
+],
+"33d8bae01efb": [
+"(duty of care and duty to provide information)",
+"Any person who stays in Svalbard or is in charge of an activity there shall show consideration and act with caution so that the natural environment and cultural heritage objects are not caused unnecessary damage or disturbance.\nAn operator shall ensure that everyone who carries out work in the activity or takes part in the activities for which the enterprise is responsible is familiar with the rules laid down in or pursuant to this Act on the protection of Svalbard's flora, fauna, cultural heritage objects and the natural environment otherwise."
+],
+"6c42006e6de9": [
+"(principles for the exercise of authority under the Act)",
+"When authority is exercised under this Act, the guidelines in §§ 7 - 10 shall be applied as a basis. The authorities shall in particular ensure that the exercise of authority under the Act and under the individual provision is, taken as a whole, in accordance with these guidelines."
+],
+"71c16de8a555": [
+"(the precautionary principle)",
+"When an administrative body lacks sufficient knowledge of the effects that an undertaking may have on the natural environment or cultural heritage objects, authority under this Act shall be exercised with a view to avoiding possible harmful effects on the environment."
+],
+"44da10b450f0": [
+"(overall pressure)",
+"Any activity that is started in Svalbard shall be assessed on the basis of the overall pressure to which the natural environment and cultural heritage objects will then be subjected."
+],
+"1152ce9766da": [
+"(the party affecting the environment shall pay)",
+"The costs of preventing or limiting damage to nature or cultural heritage objects shall be covered by the person who is or would be the cause of the damage. In the same way, the costs of preventing or limiting pollution and waste problems shall be covered by the person who is or would be the cause."
+],
+"5655a132089f": [
+"(environmentally sound techniques and input factors)",
+"Activities in Svalbard shall make use of the technique that puts the least possible pressure on the environment, unless significant economic considerations relating to existing activities indicate that another technique be used, and this is justifiable on the basis of an overall environmental assessment.\nIn activities in Svalbard, chemical and biotechnological products that may cause damage or nuisance to the environment shall be replaced by products that, on the basis of an overall environmental assessment, entail less risk to the environment, unless significant economic considerations relating to existing activities indicate otherwise."
+],
+"0859755bf156": [
+"(overarching principle)",
+"There shall be protected areas in Svalbard that\na. encompass the range of variation of habitat types and landscape forms,\nb. help to safeguard areas of special natural history or cultural history value,\nc. protect the ecosystems on land and in the sea,\nd. help to maintain wilderness and untouched nature."
+],
+"a09dda6cd29e": [
+"(regulations on protected areas)",
+"The King establishes the individual protected area, cf. §§ 16 - 19, by regulations.\nThe regulations shall state the boundaries and purpose of the protected area and provisions on use of the area. The King may in the regulations prohibit or regulate any activity and any access and passage that in itself or together with other use may be liable to counteract the purpose of the protection."
+],
+"6fdf44ae6e10": [
+"(procedure)",
+"At an early stage in the preparation of regulations under § 12 on establishing, extending or abolishing a protected area, or on a significant change in the protection provisions for a protected area, the Governor of Svalbard shall ensure cooperation with public authorities and organisations etc. that have a particular interest in the decision. The Governor of Svalbard shall publish a notice in at least one newspaper that is commonly read in Svalbard, giving an account of the intended protection measure. Landowners and holders of rights shall as far as possible be notified in writing, and be given a reasonable time limit for presenting their views before a protection proposal is drawn up. During the preparation of a protection proposal, the consequences for relevant activities in the area shall be clarified.\nThe proposal for regulations shall be sent for consultation under the rules in the Public Administration Act § 37. The rules in the Public Administration Act § 16 apply to the notification of landowners and holders of rights. The proposal shall be announced in the Norwegian Gazette (Norsk lysingsblad) and in at least one newspaper that is commonly read in Svalbard, and made available for public inspection in at least one easily accessible place. The time limit for comments shall be at least two months."
+],
+"86a11e182ed7": [
+"(temporary protection)",
+"To prevent damage to the protection values, the Ministry may make a decision on temporary protection until the matter has been decided. The rules in § 13 do not apply to such decisions. The decision may be appealed against under the rules in the Public Administration Act by a person with a legal interest in appealing."
+],
+"ebb5450f9b65": [
+"(publication of protection decisions)",
+"Decisions under §§ 12 and 14 shall be published under the rules in the Public Administration Act § 38, and also in at least one newspaper that is commonly read in Svalbard. Landowners and holders of rights included in the protected area shall be notified under the rules in the Public Administration Act § 27."
+],
+"fbe818753c7c": [
+"(national parks)",
+"Large areas of nature that are untouched or essentially untouched may be protected as national parks when they may be of value for research or for the experience of Svalbard's natural and cultural heritage.\nIn national parks there shall be no lasting impact on the natural environment or cultural heritage objects. The landscape, and where relevant the seabed, with plants, animal life and geological features shall be protected against development, construction, pollution and other activity, including access and passage, that may affect or disturb the natural environment or cultural heritage objects."
+],
+"7c094f1f576b": [
+"(nature reserves)",
+"Areas that are untouched or virtually untouched may be protected as nature reserves if they\na. contain distinctive or vulnerable ecosystems,\nb. constitute a special habitat type or special geological features,\nc. otherwise are of particular importance for flora or fauna, or\nd. have special scientific value.\nA nature reserve may be given total protection. Provisions on the protection of cultural heritage objects in the reserve may be laid down in the regulations."
+],
+"8ee01b131976": [
+"(protected areas for biotopes and geotopes)",
+"Areas that are of particular importance for flora or fauna or that contain important or distinctive geological features may be protected as protected areas for biotopes or geotopes.\nIn such protected areas, activity shall be avoided if it may affect or disturb the flora or fauna or damage geological features contrary to the purpose of the protection decision. Provisions on the protection of cultural heritage objects in the protected area may be laid down in the regulations."
+],
+"8b9c5f9ada84": [
+"(cultural environment areas)",
+"An area that has special cultural history value may be protected as a cultural environment area. In cultural environment areas, activity that may impair the cultural history value shall be avoided."
+],
+"0cd3b2537cfe": [
+"(management of protected areas)",
+"In protected areas established under this chapter, the Governor of Svalbard may carry out management measures that are considered necessary for the purpose of the protection, and facilitate the experience of the natural and cultural environment within the framework of the purpose of the protection.\nIf measures for management or facilitation affect private property or rights in the protected area, the owner or holder of rights shall as far as possible be notified in advance."
+],
+"190e17a37c7d": [
+"(exemption from protection decisions)",
+"When scientific or otherwise special reasons so indicate, the environmental protection authority may make exceptions from a protection decision if this does not conflict with the purpose of the protection decision or will not affect the protection values to any appreciable extent.\nIn an exemption under the first paragraph, the grounds for the decision shall show how the environmental protection authority has assessed the effects that the exemption may have on the environment, and what weight has been attached to this."
+],
+"a449a5cb29bb": [
+"(Scope of the chapter)",
+"The rules in this chapter apply to all flora and fauna on land and in the sea with the exception of saltwater fish and crustaceans, and marine mammals that are not native to Svalbard.\nThe exception in the first paragraph does not cover the provisions in §§ 26 and 27."
+],
+"965b208beff1": [
+"(overarching principle)",
+"Flora and fauna on land and in the sea shall be managed in such a way that the natural productivity, diversity and habitats of the species are preserved, and Svalbard's wilderness is safeguarded for future generations.\nWithin this framework, controlled and limited harvesting may take place."
+],
+"5b30e1cc13dd": [
+"(the protection principle)",
+"All flora and fauna, including eggs, nests and lairs, are protected unless otherwise laid down pursuant to this Act."
+],
+"ef77b827dbab": [
+"(import of flora or fauna etc.)",
+"Import of live specimens of wild flora and fauna that are established or may become established in the wild in Svalbard may only take place in accordance with a permit from the Ministry or regulations pursuant to the second paragraph. The provision also applies to roe and eggs of such species.\nTo implement the Convention of 3 March 1973 on International Trade in Endangered Species of Wild Flora and Fauna (CITES) or other international obligations, or otherwise to preserve species that occur naturally in the wild, the King may issue regulations on the import and export, transport, sale and storage or possession of live or dead specimens or parts of such specimens."
+],
+"00b916af3534": [
+"(release and relocation of organisms etc.)",
+"Without a permit from the environmental protection authority, no one may\na. release flora or fauna that do not already occur naturally in Svalbard,\nb. relocate native species of flora or fauna, or\nc. carry out stock enhancement measures for flora or fauna, including releasing flora or fauna on land or in river systems, fjords and sea areas."
+],
+"0e18b6e68db2": [
+"(what the protection of flora entails)",
+"No one may damage or remove flora.\nDamage resulting from lawful access and passage or approved activity is excepted from the provision in the first paragraph."
+],
+"6cff5c3f3b1a": [
+"(collection for scientific or private use)",
+"Collection of fungi, and of seaweed and kelp for private use, is permitted. Collection of flora for research or teaching is permitted if it does not make significant inroads into the population at the site."
+],
+"545dccbdfbb3": [
+"(what the protection of fauna entails)",
+"No one may hunt, capture, injure or kill fauna or damage eggs, nests or lairs without authority in the rules in this chapter.\nInjury to or killing of single-celled animals and invertebrates as a result of lawful access and passage or approved activity, and by-catch as a result of lawful fishing, are excepted from the provision in the first paragraph.\nFrom 1 April to 31 August it is prohibited to use a ship's whistle, fire shots or cause other loud noise closer to a bird cliff than one nautical mile, or to use unmanned aircraft (drones) closer to a bird cliff than 500 metres.\nNo one may expose fauna to anaesthetising or muscle-paralysing preparations without a permit from the Governor of Svalbard.\nThe use of poison or chemicals for killing is prohibited. The Governor of Svalbard may in special cases make exceptions from the prohibition."
+],
+"bd1fbef2e502": [
+"(protection of polar bears)",
+"It is prohibited to disturb polar bears unnecessarily, to lure them or to pursue them.\nNo one may travel or stay closer to a polar bear than 300 metres. From 1 March to 30 June no one may travel or stay closer to a polar bear than 500 metres. Anyone who discovers a polar bear closer than the distance limit shall withdraw so that the lawful distance is observed. The distance limit does not apply in inhabited areas, or during stays in research stations, cabins, tents or similar installations.\nEveryone who travels or stays outside an inhabited area, with the exception of participants in tourist activities, shall have knowledge of protection against polar bear attacks and carry suitable means of scaring and chasing away polar bears. Necessary measures shall be taken to be able to avert an attack by a polar bear without injuring or killing the animal.\nThe Governor of Svalbard may issue regulations on protection against polar bear attacks as mentioned in the third paragraph."
+],
+"27ec8a0909ae": [
+"(general rules on harvesting)",
+"Harvesting – and gathering of eggs and down – may only take place of the species that the Ministry has decided in regulations.\nHarvesting of the individual species may only take place in the period and to the extent that the directorate lays down in regulations. No harvesting season shall be set within the breeding and nesting season of the species. The Governor of Svalbard may nevertheless grant a permit for the gathering of eggs and down.\nHarvesting shall take place without unnecessary suffering for the game and without giving rise to danger to people or of damage to property. The directorate issues regulations on the conduct of hunting, trapping and freshwater fishing, including on harvesting methods and harvesting equipment.\nIn decisions under this section, weight shall be attached to the harvesting not affecting the composition and development of the populations to any appreciable extent."
+],
+"c835b958763a": [
+"(the right to harvest)",
+"Everyone has the right to harvest fauna and to gather eggs and down in accordance with the rules in and pursuant to § 31, unless otherwise provided by this section or the Svalbard Act § 26.\nHarvesting may only be carried out by a person who has obtained a licence card (hunting licence card, fishing licence card). No one may hold a hunting licence card before reaching the age of 16. The Ministry may issue further regulations on licence cards and fees for licence cards and for animals killed, on training and tests as a condition for a hunting licence card, on access to take part in hunting and trapping for training purposes, and on other conditions for harvesting.\nThe Ministry may for particular species issue regulations providing that only residents shall have the right to harvest, or that harvesting may only take place with a permit from the Governor of Svalbard. Within the framework of regulations under §§ 31 and 32, the Governor of Svalbard may lay down further local rules by regulations. Conditions may be set in a permit, including on the areas or periods for which the permit shall apply, the quantity that may be harvested, and the kinds of harvesting methods or equipment that may be used.\nThe Governor of Svalbard may grant overwintering trappers based in a trapping cabin an exclusive right to harvest within a defined area and period. Before such an exclusive right is granted, the Governor of Svalbard shall announce the opportunity to apply for an exclusive right within a stated time limit. A decision on an exclusive right shall state which species the exclusive right covers. Conditions may be set, including on the performance of supervision tasks, cf. chapter VIII, and training. The Ministry may issue regulations on the allocation of trapping areas with an exclusive right to harvest and lay down special rules on harvesting for trappers as mentioned in this section concerning the periods in which harvesting may take place, the quantity that may be harvested and harvesting methods.\nThe Governor of Svalbard may order reporting and collection in connection with permits to harvest. If such orders are not complied with, the Governor of Svalbard may refuse a corresponding permit for the coming season."
+],
+"a13aafcd3af9": [
+"(right to kill in order to protect persons or property)",
+"Fauna may be killed when this must be considered necessary to remove an acute danger to a person's life or health or of considerable material damage. Killing or attempted killing shall be reported to the Governor of Svalbard as soon as possible.\nInvertebrates and single-celled animals that cause damage or nuisance, and small rodents, may be killed. The prohibition in § 30 last paragraph does not apply to the killing of small rodents."
+],
+"74308f0ca45c": [
+"(killing under a special permit)",
+"The Governor of Svalbard may grant a permit to kill animals that settle near permanent or temporary settlements and that entail a danger of injury to persons or considerable material damage. Killing pursuant to such a permit may only take place if other measures to avert damage have been tried to a reasonable extent."
+],
+"9f56c92962da": [
+"(dogs)",
+"In areas open to general access, dogs must be accompanied in a proper manner when they are running loose. The Governor of Svalbard, or the party authorised by the Ministry, may issue regulations requiring dogs to be kept on a leash."
+],
+"42da9f844232": [
+"(taxidermy of fauna etc.)",
+"The Ministry may issue regulations on the taxidermy of fauna and on taxidermists and their activities."
+],
+"05a60046fec5": [
+"(exceptions)",
+"Even if a permit cannot be granted for an undertaking under this chapter, the Governor of Svalbard may make exceptions from the provisions in the chapter for scientific purposes or when other very special reasons exist."
+],
+"d3a6408d16ce": [
+"(overarching principle)",
+"Svalbard's cultural heritage objects shall be protected and safeguarded as part of Svalbard's cultural heritage and identity and as an element of integrated environmental management."
+],
+"97008d03263c": [
+"(protected cultural heritage objects)",
+"The following are automatically protected:\na. fixed cultural heritage objects from before 1946;\nb. movable cultural heritage objects from before 1946, when they come to light by chance, through investigation, excavation or in another way.\nTraces of human graves of all kinds, including crosses and other grave markings, and bones and bone fragments in and on the surface of the ground are fixed cultural heritage objects that are automatically protected regardless of age. The same applies to skeletal remains at slaughtering sites for walrus and whales, and in connection with spring guns for polar bears.\nA fixed automatically protected cultural heritage object includes a security zone around its visible or known outer edge, extending 100 metres in all directions unless the Governor of Svalbard lays down a different delimitation. Movable cultural heritage objects are regarded as fixed when they are associated with a particular site, cf. § 3 letter g.\nThe directorate may by decision protect cultural heritage objects from after 1945 that have special cultural history value. The protection decision covers fixed fittings (cupboards, stoves, etc.). When special reasons so indicate, loose furnishings and objects may also be included. In such cases the objects must be specified.\nThe directorate may by decision protect the area around a cultural heritage object protected by decision as far as this is necessary to preserve the effect of the cultural heritage object in the environment or to protect scientific interests associated with it.\nIn cases of doubt, the directorate decides what is an automatically protected fixed or movable cultural heritage object and may revoke the protection of particular cultural heritage objects."
+],
+"1d04dcfeee8d": [
+"(temporary protection decision)",
+"When special reasons exist, the Governor of Svalbard may make a decision on temporary protection of fixed or movable cultural heritage objects and areas as mentioned in § 39 fourth and fifth paragraphs, until the question of protection has been finally decided."
+],
+"ce4e449f5079": [
+"(procedure for protection decisions)",
+"Decisions under §§ 39 and 40 are individual decisions under the Public Administration Act. The decision shall be registered in the land register and published as the Governor of Svalbard finds appropriate."
+],
+"a2881b30d966": [
+"(the content of automatic protection)",
+"Unless otherwise laid down pursuant to this Act, no one may damage, dig up, move, remove, alter, cover, conceal or disfigure an automatically protected cultural heritage object with its security zone, or initiate undertakings that may entail a danger of this happening.\nExcept with a permit from the Governor of Svalbard, no one may put up tents or light fires in the security zone. Camping in tents on frozen and snow-covered ground is nevertheless permitted in the security zone.\nThe Governor of Svalbard may regulate, including prohibit, access and passage within the security zone that alone or over time may counteract the purpose of the protection."
+],
+"34e5dadfcc37": [
+"(ownership of protected movable cultural heritage objects)",
+"Protected movable cultural heritage objects are the property of the state when it seems clear that there is no reasonable possibility of finding out whether there is an owner or who the owner is. The directorate may transfer the cultural heritage object wholly or partly to the finder."
+],
+"70db85043a58": [
+"(exemption and the operator's special duties to protect cultural heritage objects)",
+"When an activity is being planned, the operator shall at its own expense investigate whether the activity will affect automatically protected cultural heritage objects in a manner mentioned in § 42. The directorate decides as soon as possible whether and, if so, in what way the undertaking may be carried out.\nIf it becomes apparent only while the work is in progress that it may affect automatically protected cultural heritage objects contrary to § 42, the Governor of Svalbard shall be notified in accordance with § 62 second paragraph and the work shall be stopped. The directorate decides as soon as possible whether the work may continue and the conditions for this.\nFinds that come to light through investigations and excavation or during the activity shall be documented and conserved at the operator's expense, unless otherwise decided under § 98. Finds shall be handed over within one year, unless the Governor of Svalbard extends the time limit.\nThe directorate may in special cases make exceptions from decisions on protection and protection provisions for undertakings that do not entail significant interference with the protected cultural heritage object or the protected area."
+],
+"ba0038e66d70": [
+"(investigations, management and maintenance)",
+"The directorate has the right to search for, excavate, examine and document automatically protected cultural heritage objects and may grant others a permit to carry out such measures. The cultural heritage object shall be restored to the condition it was in before the measure, unless the directorate decides otherwise. The Governor of Svalbard may take up movable cultural heritage objects and take necessary measures to take care of them.\nThe Governor of Svalbard may maintain, fence in and take measures to illustrate fixed protected cultural heritage objects, including clearing the surrounding area, among other things to avoid injury to people and animals. Such measures may also be taken in the security zone. Measures beyond maintenance, such as repair, restoration, reconstruction and relocation, require an exemption under § 44.\nBefore measures are taken concerning a fixed cultural heritage object, the owner or holder of rights shall be notified and given an opportunity to comment under the rules in the Public Administration Act § 16. If the measure concerns a fixed cultural heritage object that is in use, it may only be carried out with the consent of the owner or user, unless the measure is necessary to prevent decay.\nIf there is a danger of decay, the directorate may order the owner or user to carry out measures to counteract this."
+],
+"474216e8bdbc": [
+"(export and return of cultural heritage objects)",
+"No one may export from Svalbard protected cultural heritage objects that have been found or have their origin in Svalbard.\nThe prohibition in the first paragraph does not apply when it has been decided in or pursuant to regulations that the find material shall permanently or temporarily be kept outside Svalbard.\nIn special cases the directorate may grant a permit for export.\nThe provisions in the Act of 9 June 1978 no. 50 on cultural heritage, as regards the import and return of unlawfully exported cultural objects §§ 23a – 23f, apply to Svalbard as far as appropriate."
+],
+"8ae41a639790": [
+"(scope and purpose of the chapter)",
+"The rules in this chapter apply to the areas that the King lays down in regulations (the planning areas).\nPlanning under this chapter shall facilitate the coordination of the various interests associated with the use of land and the design of the built environment in the planning areas. It shall provide a basis for decisions on the use and protection of resources and on development, and help to promote aesthetic considerations."
+],
+"52b34a6ef7e6": [
+"(responsibility for preparing a land-use plan)",
+"The landowner or the party authorised by the Ministry is responsible for planning in the individual planning area, and shall ensure that continuous planning is carried out for the use and protection of the land in the planning area."
+],
+"8426b671d887": [
+"(content of the land-use plan)",
+"Each planning area shall have a land-use plan with supplementary provisions showing existing and future land use for the whole planning area. The level of detail may vary according to specific needs for controlling land use. The plan shall be sufficiently detailed to safeguard the purpose of the rules in this chapter.\nThe land-use plan, or parts of it, shall be taken up for revision as circumstances make this necessary. The party responsible for planning should at least every four years assess whether a revision should be carried out.\nThe plan shall to the extent necessary show on a map:\n1. Building areas, if necessary with further specification of the type of buildings\n2. Cabin areas\n3. Cultural heritage, nature and outdoor recreation areas, separately or in combination\n4. Areas for extraction of raw materials\n5. Research areas\n6. Roads, airports, harbours, cableways, high-voltage power lines and other important parts of the communications system\n7. Special areas, including hazard areas\n8. Areas for special use or protection of the sea and river systems, including areas for traffic, fishing, nature and outdoor recreation, separately or in combination\n9. Areas that are protected pursuant to chapter III of the Act.\nSeveral purposes may be laid down within the same area.\nThe plan shall contain a plan description that gives an account of how consideration for the environment (including the natural environment, cultural heritage objects and aesthetics) and the local community (including safety and children's needs) is attended to. If the plan may have effects on the environment outside the planning area, the account shall also cover this.\nThe plan may be accompanied by\na. supplementary provisions, which set legally binding conditions for use and access and passage and for the design of land and buildings in order to safeguard the purpose of the plan;\nb. supplementary guidelines, which provide guidance for the application of the plan and which shall be taken into account in decisions under this chapter and §§ 57-58."
+],
+"8571e779c114": [
+"(preparation of the land-use plan)",
+"The party responsible for planning shall ensure that the planning work is adapted to the conditions in the individual planning area. In each planning area there may be a permanent advisory committee for planning matters that gives opinions on proposed plans.\nThe landowner and bodies with tasks concerning resource utilisation, protection measures, development or social and cultural development within the planning area have the right to take part in the planning work. Such bodies shall, at the request of the party responsible for planning, take part in the advisory committee for planning matters.\nAt the start of the planning work, the party responsible for planning shall announce that the planning work is being started and otherwise make the planning work publicly known in an appropriate manner. When the whole land-use plan or sub-plans are prepared or revised, the party responsible for planning shall prepare a planning programme that clarifies which matters shall be accounted for in the plan. Affected bodies and organisations etc. that have particular interests in the planning work shall be given an opportunity to comment on the planning programme. The final planning programme shall be published by the party responsible for planning, so that the framework and assumptions can be the subject of public debate.\nA draft plan shall be made available for public inspection and sent for comment to affected bodies and organisations etc. that have particular interests in the planning work. A time limit for comments may be set, which must be at least 30 days. State authorities may raise objections to the draft plan with regard to matters within their area of responsibility. The Ministry may decide which bodies may raise objections."
+],
+"a564722f7a74": [
+"(private proposals)",
+"Landowners, holders of rights or other interested parties may submit plan proposals to the party responsible for planning. The party responsible for planning shall consider the proposal as soon as possible. If the party responsible for planning does not find reason to proceed with the proposal, the proposer shall be notified in writing. The proposer may demand to have the planning question put before the permanent committee for planning matters where such a committee exists.\nThe Ministry or the party authorised by the Ministry may issue regulations on fees for the processing of private plan proposals."
+],
+"52b79e52b1fc": [
+"(adoption of the plan)",
+"After the consultation in accordance with § 50, the party responsible for planning shall present a completed proposal for a plan to the Governor of Svalbard or the party decided by the Ministry.\nThe Governor of Svalbard or the party decided by the Ministry may make a decision to approve the plan when there are no objections, or the objections have been taken into account. A decision on approval shall be made no later than one month after a complete plan document has been received, unless special circumstances exist. In that case, the party responsible for planning shall be notified in writing before the time limit expires, with information on when a decision will have been made. The approved plan shall be sent to the Ministry for information.\nIf there are objections that have not been taken into account in the plan, the Governor of Svalbard may mediate in the matter. If mediation does not lead to a solution, the matter shall be sent to the Ministry. The Ministry may make the changes to the plan that are found necessary.\nGrounds shall be given for decisions under this section in accordance with the Public Administration Act §§ 24 -25. They may be appealed against under the rules in the Public Administration Act chapter VI. If the Ministry makes a decision pursuant to the third paragraph, the decision may nevertheless not be appealed against.\nThe party responsible for planning shall ensure that the approved plan is published in an appropriate manner in the local community."
+],
+"fd878e6719d9": [
+"(effects of the land-use plan)",
+"New activity, including structures, buildings, installations, demolition, excavation, filling, extraction of materials and other resource utilisation, and the subdivision of property for such purposes, shall be in accordance with the land use and provisions laid down in the approved plan.\nProtection pursuant to chapters III-V takes precedence over the plan."
+],
+"fb03f8e50545": [
+"(temporary prohibition of activity and subdivision)",
+"If the Governor of Svalbard or the party decided by the Ministry finds that an amended or more detailed plan must be prepared within a sub-area, that authority may decide that activity and subdivision as mentioned in § 53 may not be started before the plan has been approved. The prohibition may not last longer than one year. The Ministry may in special cases extend the time limit."
+],
+"5898a6f9088e": [
+"(state land-use plan)",
+"When the implementation of important development, construction or protection measures makes it necessary, or when other public interests so indicate, the Ministry may itself prepare and adopt a land-use plan under the rules in this chapter."
+],
+"a95382721030": [
+"(location of settlement and commercial activity)",
+"Settlement and commercial activity shall as a general rule be located in the planning areas, cf. § 47, and in such a way that the environmental nuisance is as small as possible."
+],
+"6800488a0c5d": [
+"(requirement for a permit outside planning areas and in planning areas without an approved plan)",
+"A permit from the environmental protection authority for Svalbard is required for the following undertakings outside planning areas and in planning areas without an approved plan:\na. interventions in the terrain;\nb. activity that may cause pollution;\nc. hotels, guest houses and other accommodation for the general public;\nd. activity that may affect an automatically protected cultural heritage object contrary to § 42, cf. § 44;\ne. other activity that may put pressure on the environment in Svalbard when the Ministry has issued regulations on this;\nf. changes to an existing installation or its use if the change alters the character of the installation or its effects on the natural environment;\ng. structures or installations that are not permanently attached to the ground and that may affect the landscape.\nA permit under this section must have been granted before the activity is started. The application shall give an account of the significance the activity may have for the environment. The Ministry may issue regulations providing that applications shall be sent for consultation or made available for public inspection.\nA person who presents further information about a planned activity may demand that the Governor of Svalbard decide whether the activity will require a permit under this section. The Governor of Svalbard determines what information must be presented in order to be able to make such a decision."
+],
+"42b7557c7409": [
+"(activity in planning areas with an approved plan)",
+"Before activity or subdivision is started in planning areas with an approved plan, the operator shall give notice to the party responsible for planning and the Governor of Svalbard or the party decided by the Ministry. The notice shall give sufficient information to show whether the activity or subdivision is in accordance with the plan.\nThe activity may be started three weeks after the notice has been received, unless\na. the activity is contrary to the plan,\nb. the Governor of Svalbard has laid down a temporary prohibition under § 54, or\nc. a permit is required under the third paragraph.\nA permit from the Governor of Svalbard is nevertheless required before starting, even if the activity is in accordance with an approved land-use plan, if\na. the plan does not have supplementary provisions on size or design within which the activity remains,\nb. the activity may be disfiguring or cause pollution beyond the plan's supplementary provisions on pollution from dwellings, holiday homes or business premises,\nc. the activity may have an effect on protected cultural heritage objects or the natural environment outside the planning area, cf. § 44, or\nd. the activity may have a considerable and long-term effect on the environment.\nIf the activity is contrary to the plan, it may not be started unless the plan is amended. The Governor of Svalbard may nevertheless grant a permit for activity that is contrary to supplementary provisions to the plan."
+],
+"81404e99a37f": [
+"(separate environmental impact assessment)",
+"The operator shall have an environmental impact assessment prepared for activity that requires a permit under this Act and that\na. may have more than an insignificant effect on the natural environment outside the planning areas, or\nb. may have a considerable and long-term effect on the environment and society in a planning area.\nThe environmental impact assessment shall shed light on the effects of the undertaking on the environment as a basis for assessing and deciding the application. The Governor of Svalbard may decide that the environmental impact assessment shall also cover the effects on local settlement and on other lawful activity. The environmental impact assessment shall be prepared on the basis of an assessment programme approved by the Governor of Svalbard.\nA person who plans undertakings as mentioned in the first paragraph shall send the Governor of Svalbard advance notice with a proposal for an assessment programme as early as possible. If an application under §§ 57 – 58 has been submitted without advance notice, the Governor of Svalbard may dismiss the application.\nThe Ministry may issue regulations on environmental impact assessment, including on which activities must undergo an environmental impact assessment. The Governor of Svalbard decides whether an activity falls under the first paragraph and may make a decision that it is unnecessary to prepare an environmental impact assessment for a particular activity."
+],
+"ca71adeb98a0": [
+"(use of the separate environmental impact assessment)",
+"The operator's application shall be prepared together with the environmental impact assessment and show how the environmental impact assessment has been used as a basis. The Governor of Svalbard sends the application and environmental impact assessment for consultation.\nIf the assessment or other sources reveal new circumstances that may be of significant importance for the effects of the activity on the environment, the Governor of Svalbard may require additional assessments. A permit may not be granted before the Governor of Svalbard has approved that the duty to prepare an environmental impact assessment has been fulfilled. If the activity has not been started within five years after the permit was granted, a new environmental impact assessment must be prepared under § 59 unless the Governor of Svalbard grants an exemption from this."
+],
+"46d71c010e0c": [
+"(decision on the application)",
+"The grounds for the decision shall state how a separate environmental impact assessment under § 59 with comments received has been assessed, and what significance they have had for the decision.\nConditions that are suited to fulfilling the purpose of the rules in this Act should be set in a permit. These may include conditions on the provision of security for clean-up costs, cf. § 64. If an environmental impact assessment has been prepared under § 59, conditions under § 62 shall normally be set.\nNotification shall be given under the rules in the Public Administration Act § 27 to everyone who has commented on the application or the environmental impact assessment."
+],
+"d95414143637": [
+"(monitoring and measures against unforeseen effects)",
+"The operator shall, in accordance with conditions in the permit, carry out regular and effective monitoring of the environment in order to\na. assess effects of ongoing activity, including verification of anticipated effects, and\nb. facilitate the discovery of unforeseen effects at an early stage.\nIf unforeseen effects are revealed during the activity, the Governor of Svalbard shall be notified without delay."
+],
+"e55d433f7762": [
+"(amendment, reversal and lapse of permits)",
+"The Governor of Svalbard may amend or withdraw a permit under this Act or the conditions for it if\na. it is necessary to prevent unforeseen harmful effects on the environment;\nb. the harmful effects that the activity has on the environment can be reduced without disproportionate cost to the operator;\nc. it is necessary in order to fulfil international obligations that Norway has undertaken with regard to Svalbard;\nd. new technology makes it possible to reduce the environmental nuisance significantly;\ne. the operator contravenes provisions laid down in or pursuant to this Act, and the contravention is considerable, is repeated or continues;\nf. officials with supervisory authority are refused access to the area of activity;\ng. security for clean-up is not provided when it has been required under §§ 61 or 64.\nReversal may in any case take place when ten years have passed since the decision. The Governor of Svalbard may relax limitations and conditions in a permit if experience shows that this can be done without harmful effects of any significance for the environment.\nA permit that has not been used lapses five years after it was granted."
+],
+"0e28d496d89e": [
+"(clean-up)",
+"If an activity is closed down or stops, the operator shall do what is necessary to counteract the danger of damage to the environment. If the activity may cause damage to the environment after the closure or stoppage of operations, notice shall be given to the Governor of Svalbard a reasonable time in advance. The Governor of Svalbard may issue orders on measures to counteract the danger of damage to the environment, including on the treatment of contaminated ground and protection of fauna, and that a plan shall be prepared for fulfilment of the duties under this paragraph.\nWhen an activity or parts of it cease, the operator shall at its own expense remove from the area all installations on the surface, all waste and other remains that are not protected cultural heritage objects under chapter V. The area shall as far as practically possible be restored to its original appearance.\nThe Governor of Svalbard may\na. issue orders on which measures shall be carried out under the second paragraph, including on the treatment of contaminated ground, and that a plan shall be prepared for fulfilment of the duties under the second paragraph\nb. require that security be provided for the costs of clean-up and restoration under the second paragraph\nc. grant an exemption from the clean-up and restoration duty under the second paragraph.\nWhen a local community in a planning area is to be wound up or essentially vacated, the party responsible for planning shall give the Governor of Svalbard notice as early as possible. The party responsible for planning, or the party decided by the Governor of Svalbard, shall prepare a plan as mentioned in the first paragraph third sentence and third paragraph letter a.\nThe duties under this section apply in addition to any duties that follow from permits under §§ 57 or 58. A person who wishes to start up activity with a permit under §§ 57 or 58 after it has been stopped for more than two years shall give notice of this to the Governor of Svalbard. The Governor of Svalbard decides whether a new permit must be applied for before the activity is started.\nAbandoned vehicles, ships, aircraft, other craft and the like shall be removed by the owner."
+],
+"16c0226f9b19": [
+"(general rules on pollution)",
+"No one may possess, do or initiate anything that may entail a danger of pollution unless this is lawful under this Act.\nWhen a danger of pollution may arise contrary to the Act, or decisions pursuant to the Act, the person responsible for the activity from which the danger originates shall ensure that measures are taken to prevent it from occurring. The environmental protection authority or the party authorised by the Ministry may issue orders on such measures. If pollution has occurred, the person responsible shall take measures under the rules in § 93."
+],
+"49b60c862087": [
+"(environmentally hazardous substances)",
+"No one may release environmentally hazardous substances into the environment.\nTraces of environmentally hazardous substances in ordinary discharges from households, provision of services or other activity that entails discharges of a corresponding extent are not covered by the prohibition.\nThe Ministry may on further conditions make exceptions from the first paragraph for existing commercial activity. If the prohibition entails unintended consequences for new commercial activity that has been found to be environmentally sound in Svalbard, the Ministry may also, if necessary, make exceptions for such activity.\nThe Ministry may decide that certain products containing environmentally hazardous substances may not be imported to or used in Svalbard."
+],
+"712368f820be": [
+"(discharges from ships)",
+"No one may discharge waste into the sea from ships or other craft. Discharge of pure food waste from small boats or of sanitary waste water in the open sea is nevertheless permitted."
+],
+"0d429ad99516": [
+"(dumping and incineration of waste or other material)",
+"Dumping and incineration of waste or other material from ships or other craft is prohibited. The prohibition does not cover incineration of waste that arises as a result of the ordinary operation of the ship and that is permitted under the Regulations of 16 June 1983 no. 1122 on the prevention of pollution from ships (the MARPOL Regulations). The Governor of Svalbard may grant a permit pursuant to the Regulations of 1 June 2004 no. 931 on the limitation of pollution chapter 22 Dredging and dumping in the sea and river systems."
+],
+"f92f04de936a": [
+"(duty to connect to waste water facilities and responsibility for operation)",
+"The Governor of Svalbard or the party authorised by the Ministry may issue orders that buildings in a planning area shall be connected to waste water facilities. The Ministry may decide who shall have a duty to operate waste water facilities with associated pipes."
+],
+"7353cef1ca35": [
+"(acute pollution – preparedness and notification)",
+"A person who carries out activity that may cause acute pollution shall have the necessary preparedness and has a duty to take action to prevent, detect, stop, remove and limit the effect of such pollution. The Ministry may order the person responsible for the activity to submit a contingency plan for approval. Further conditions may be laid down for approval of the contingency plan. Acute pollution means significant pollution that occurs suddenly and that is not permitted under this Act.\nIf acute pollution or a danger of acute pollution occurs, the person responsible shall immediately notify the Governor of Svalbard. Others also have a duty to notify, unless this is obviously unnecessary.\nA person who has a duty of preparedness and action under this provision shall, when ordered by the party responsible for the state preparedness, assist with equipment and personnel in an operation against acute pollution.\nThe Ministry may issue regulations on who has a duty of preparedness and action, the extent of the duty of preparedness and action and on a charge for public preparedness."
+],
+"bf3d4f736d69": [
+"(waste)",
+"No one may leave waste outside the planning areas. The Governor of Svalbard may in special cases make exceptions from the prohibition. In the planning areas, waste may only be emptied or left at a place that is specially arranged for it. Waste must be stored in such a way that it cannot be spread.\nNo one may import waste to Svalbard.\nThe Ministry or the party authorised by the Ministry may issue regulations\na. on measures to reduce the quantity of waste,\nb. on the delivery, collection, reception, transport, sorting and treatment of waste,\nc. that certain types of waste shall be recovered or transported away with a view to recovery,\nd. that waste shall be transported away for treatment elsewhere.\nThe costs of measures under the third paragraph shall be borne by the person who owns or has given rise to the waste.\nThe Governor of Svalbard may issue orders to prepare a plan for the handling and reduction of waste in the planning areas that the Ministry lays down. The Ministry may decide who shall be responsible for joint collection and disposal of waste in the planning area."
+],
+"a6987606db42": [
+"(waste water and waste fees etc.)",
+"The Ministry or the party authorised by the Ministry may issue regulations on fees and annual charges for connection to waste water facilities and for the collection and disposal of waste. The fees shall be set so that they fully cover the costs, but in total do not exceed the costs of investment in and operation of, respectively, waste water facilities with associated pipes, and the waste disposal.\nThe Ministry may issue regulations on a waste charge on goods sold in Svalbard, and on full or partial refund of the charge on return of packaging."
+],
+"32439cddc7a7": [
+"(general rules on access and passage in nature)",
+"The general public's right of access and passage also applies in Svalbard, with the limitations that follow from this Act.\nAll access and passage in Svalbard shall take place in a manner that does not damage, litter or in any other way impair the natural environment or cultural heritage objects or lead to unnecessary disturbance of people or animal life."
+],
+"e893395f2d8b": [
+"(prohibition of forms of travel that cause particular pressure)",
+"The Governor of Svalbard may prohibit forms of travel or means of transport that cause particular pressure on the natural environment. For motorised travel, §§ 79 et seq. apply."
+],
+"eb4ceb76ba83": [
+"(restrictions on access and passage in special areas)",
+"The Governor of Svalbard may, outside the protected areas, prohibit or regulate access and passage in defined areas for all or parts of the year when this is considered necessary to protect the natural environment, cultural heritage objects, drinking water supply or scientific investigations."
+]
+}
+}

@@ -1,0 +1,487 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"5ef9bf38aa30": [
+"",
+"Introductory provisions"
+],
+"596dd023ac06": [
+"",
+"Chapter I. Scope of the Act, etc."
+],
+"5dc6667c647d": [
+"",
+"First Part. Civil aviation"
+],
+"52c2571bdfcb": [
+"",
+"Chapter II. General provisions"
+],
+"6ba2b0aa83bb": [
+"",
+"Chapter XI. Liability and insurance for damage and loss caused to third parties"
+],
+"ae8b00ae817a": [
+"",
+"Chapter XII. Notification, reporting and investigation of aviation accidents and aviation incidents, etc."
+],
+"3bb827fb403b": [
+"",
+"A. Notification of aviation accidents and aviation incidents, etc."
+],
+"34aa50597acc": [
+"",
+"B. The rescue service"
+],
+"b8ff770fa0cc": [
+"",
+"C. Salvage"
+],
+"c4778307ec04": [
+"",
+"D. Investigation of accidents and incidents, etc."
+],
+"248c67f82bc8": [
+"",
+"E. The aviation authority's work to prevent accidents based on reported information, etc."
+],
+"6cd07c99cf19": [
+"",
+"F. (Repealed)"
+],
+"6b8a39d43ec8": [
+"",
+"G. (Repealed)"
+],
+"c7091bb145f7": [
+"",
+"H. (Repealed)"
+],
+"13de4ba88177": [
+"",
+"I. (Repealed)"
+],
+"45d946d25eba": [
+"",
+"Chapter XIII. Miscellaneous provisions"
+],
+"a3977019b4da": [
+"",
+"Chapter XIII a. Enforcement, coercive fines, administrative fines, collection, etc."
+],
+"c4c28449434f": [
+"",
+"Chapter XIV. Penal provisions, etc."
+],
+"4a83ce7c3a7b": [
+"",
+"Chapter XV. Implementing provisions"
+],
+"c49ccd126888": [
+"",
+"Chapter XVI. Special rules on the implementation of the EEA Agreement, the EFTA Convention and the ECAA Agreement"
+],
+"e8615545ded1": [
+"",
+"Chapter III. Registration, nationality and marking. Rights in aircraft, etc."
+],
+"5c8312750c4a": [
+"",
+"A. Registration of aircraft"
+],
+"2cb25a633fbd": [
+"",
+"B. Nationality of aircraft"
+],
+"9b3d7d832cce": [
+"",
+"C. Marking of aircraft"
+],
+"100746a3fe0e": [
+"",
+"D. Procedure for registration. Rights, etc."
+],
+"ba01ef086db1": [
+"",
+"1. Procedure, etc."
+],
+"a5a8a50da223": [
+"",
+"2. Registration of rights"
+],
+"b00aaacdd547": [
+"",
+"3. Lapse of legal protection through limitation, etc."
+],
+"b85758abed59": [
+"",
+"4. Miscellaneous provisions"
+],
+"24aebb925ff0": [
+"",
+"E. Recognition of rights in foreign aircraft pursuant to the Convention of 19 June 1948"
+],
+"9f85f9a690f7": [
+"",
+"F. Special rules on the forced sale of foreign aircraft, etc."
+],
+"b0da1550b1fb": [
+"",
+"G. International security interests in aircraft equipment"
+],
+"e6492883082e": [
+"",
+"Chapter IV. Airworthiness and environmental worthiness"
+],
+"db011d6908fe": [
+"",
+"Chapter V. Crew"
+],
+"1857af7945d7": [
+"",
+"Chapter VI. The pilot-in-command and service on board"
+],
+"c0a830e9a14c": [
+"",
+"Chapter VII. Landing sites, ground services, air navigation services and safety-critical activity outside aviation facilities"
+],
+"29506cc812e9": [
+"",
+"A. General provisions"
+],
+"4e241d2bc0a4": [
+"",
+"B. Licences"
+],
+"5e632f6efd51": [
+"",
+"C. Approval"
+],
+"422cec707492": [
+"",
+"D. Obstacles to aviation"
+],
+"9be3a44c768c": [
+"",
+"E. Other provisions"
+],
+"b9fcdd293598": [
+"",
+"Chapter VIII. Commercial aviation activity, etc."
+],
+"f3a769e60932": [
+"",
+"A. Air routes"
+],
+"9ebd954e8ddf": [
+"",
+"B. Other aviation activity"
+],
+"c01fcd1a72e3": [
+"",
+"C. Miscellaneous provisions"
+],
+"dadfe770874f": [
+"",
+"Chapter IX. Provisions on air traffic, etc."
+],
+"cadaf80c0a23": [
+"",
+"Chapter X. Carriage by aircraft"
+],
+"d4e031ab1bd9": [
+"",
+"A. Scope"
+],
+"9fe19d3ea8e8": [
+"",
+"B. Documents of carriage"
+],
+"cd90c11cc74d": [
+"",
+"C. Right of disposal over the cargo and delivery of the cargo"
+],
+"1d6aaedc1cb0": [
+"",
+"D. Liability of the carrier"
+],
+"73053dcaa944": [
+"",
+"E. Carriage performed by a carrier other than the one that concluded the contract of carriage"
+],
+"ef2d558fc012": [
+"",
+"F. Other provisions"
+],
+"7a951d523934": [
+"",
+"G. Complaints scheme"
+],
+"db7b7dd0d7db": [
+"",
+"Second Part. Military aviation and other State aviation for public law purposes"
+],
+"432e26326bf1": [
+"",
+"Chapter XVII. Military aviation"
+],
+"bef42a7d1bbe": [
+"",
+"Chapter XVIII. Other State aviation for public law purposes"
+],
+"efb1c0975e98": [
+"",
+"Final provisions"
+],
+"daf7f1a27150": [
+"",
+"Chapter XIX. Commencement and transitional provisions"
+],
+"b521753132ea": [
+"",
+"Regulations of the European Union"
+],
+"e8a675ff28da": [
+"",
+"EEA Agreement Annex XIII no. 68aa (Regulation (EC) No 2027/97 on air carrier liability in respect of the carriage of passengers and their baggage by air), as amended by Regulation (EC) No 889/2002."
+],
+"cb1a2c1b9e1b": [
+"",
+"EEA Agreement Annex XIII no. 66gc (Regulation (EU) No 376/2014 of the European Parliament and of the Council of 3 April 2014 on the reporting, analysis and follow-up of occurrences in civil aviation, amending Regulation (EU) No 996/2010 of the European Parliament and of the Council and repealing Directive 2003/42/EC of the European Parliament and of the Council and Commission Regulations (EC) No 1321/2007 and (EC) No 1330/2007)"
+],
+"c13e28dfa145": [
+"",
+"EEA Agreement Annex XIII no. 66d (Regulation (EU) No 996/2010 of the European Parliament and of the Council of 20 October 2010 on the investigation and prevention of accidents and incidents in civil aviation and repealing Directive 94/56/EC)"
+],
+"36d5726f5f4f": [
+"General scope of the Act",
+"Aviation may take place in the realm only in accordance with this Act and regulations issued under the Act.\nFor aviation covered by the provisions of the EEA Agreement, rules in this Act on the supplementing and implementation of the EEA Agreement in the field of aviation take precedence over the other provisions of the Act."
+],
+"c8491f61a30f": [
+"Scope of the Act on the continental shelf and outside Norwegian territory",
+"Unless otherwise decided by the King, the Act applies to aviation in connection with petroleum activities on the Norwegian continental shelf.\nThe Act also applies otherwise to aviation with Norwegian aircraft outside Norwegian territory when nothing else follows from the content of the Act and it is compatible with foreign law that is to be applied pursuant to an agreement with a foreign state or otherwise on the basis of general principles of law.\nThe rules in chapter X also apply to aviation with foreign aircraft outside Norwegian territory to the extent that this follows from an agreement with a foreign state or otherwise from general principles of law.\nWith regard to the application of the penal provisions to acts committed outside Norwegian territory, the rules in the Penal Code §§ 5 to 8 apply, cf. § 15-2 second paragraph of the present Act."
+],
+"5e708b9b7298": [
+"Definition of aircraft",
+"\"Aircraft\" means any machine that can be kept aloft in the atmosphere by reactions of the air other than the reactions of the air against the surface of the earth. \"Unmanned aircraft\" means any aircraft that is autonomous or designed to be autonomous, or to be remotely piloted without a pilot on board.\nThe Ministry may issue regulations providing that certain types of aircraft or unmanned aircraft shall nevertheless not be regarded as aircraft in this Act or in regulations issued under it, and issue regulations that specify the content of these terms."
+],
+"bf1f732bae79": [
+"Scope",
+"The First Part of the Act applies to civil aviation and civil aircraft."
+],
+"37206dc6265f": [
+"Nationality requirements",
+"Aviation within Norwegian territory may be carried out only with aircraft that have:\n1. Norwegian nationality,\n2. foreign nationality which pursuant to this Act or regulations issued under this Act shall be treated as equivalent to Norwegian nationality,\n3. the nationality of a foreign state that has concluded an agreement with Norway on the right to such aviation, or\n4. special permission from the aviation authority.\nPermission as mentioned in the first paragraph no. 4 shall, where applicable, be given on such conditions as are found in the individual case to be required to ensure that the aviation takes place in a safe manner or as are otherwise found necessary in the public interest. The permission may be revoked at any time."
+],
+"a4647b0ad207": [
+"Special restrictions",
+"The King may, for military reasons or in the interests of public security, restrict or prohibit access to aviation within certain areas.\nWhen public security so requires, or in other extraordinary circumstances, the King may temporarily restrict or prohibit access to aviation within the whole of the realm."
+],
+"b727fdd87941": [
+"Aviation at supersonic speed",
+"Aviation at supersonic speed within Norwegian territory is prohibited.\nWhen special reasons so indicate, the King may permit aviation at supersonic speed within Norwegian territory. Conditions may be set for the permission."
+],
+"faae6bfce0cc": [
+"The aircraft register",
+"A register of Norwegian aircraft shall be kept by the authority decided by the Ministry.\nA fee shall be paid for registration in the aircraft register. The Ministry issues regulations on the setting of the fees.\nRegistrations in Norway's aircraft register may be made in an electronic register (computerised register). What is laid down in an Act or regulations on registration in the journal and register applies in that case correspondingly to registration in computerised registers. The Ministry may issue further regulations on the use of computerised registers for registration of rights."
+],
+"e30d98fc8b91": [
+"Nationality conditions not covered by the EEA Agreement in the field of aviation",
+"An aircraft may be registered only when it has a Norwegian owner, unless otherwise provided by rules in this Act, cf. in particular § 16-1. The following are regarded as Norwegian:\n1. the Norwegian State and institutions governed by the State,\n2. Norwegian municipalities,\n3. Norwegian nationals,\n4. foundations that have an entirely Norwegian board with its seat in Norway,\n5. associations, cooperative societies and similar bodies that have an entirely Norwegian board with its seat in Norway, and where at least two thirds of the members are Norwegian nationals or treated as equivalent to such under this section\n6. limited liability companies or public limited liability companies that have an entirely Norwegian board with its seat in Norway, and where Norwegian nationals or persons treated as equivalent to them under this section own shares corresponding to at least two thirds of the share capital and can exercise voting rights in the company's general meetings with at least two thirds of all votes,\n7. other companies that consist exclusively of Norwegian nationals or persons treated as equivalent to them under this section.\nWhen circumstances so indicate, the Ministry may permit an aircraft to be registered even if the owner does not fulfil the conditions under the first paragraph."
+],
+"54d6ba1b6729": [
+"Aircraft entered in a foreign register, etc.",
+"An aircraft that is registered in a foreign state may not be registered in the realm before it has been deleted from the foreign register. The same applies to aircraft belonging to an international aviation undertaking. If the aircraft is subject to a registered right which under an agreement with a foreign state shall be recognised in the realm, the aircraft may not be transferred to the aircraft register unless the holder of the right has been paid off or consents to the transfer, or the right has lapsed through forced sale.\nAn aircraft that has been entered in the military aircraft register (cf. §§ 17-2 and 17-3) may not be registered under the present chapter before it has been deleted from the military register."
+],
+"880cef37b7d1": [
+"Application for registration, etc.",
+"Registration takes place on the basis of a written application from the owner. The application shall contain all information needed for the registration, and be accompanied by proof that the applicant is the owner of the aircraft and that the conditions under §§ 3-2 and 3-3 are fulfilled. If the applicant's right of ownership is subject to conditions or limitations that may lead to the right of ownership passing to another, this shall be stated in the application.\nIf the applicant shows it to be probable that he is the owner, but cannot produce sufficient proof of his title, the registration authority may, at his request, publish a notice calling on possible owners to come forward within a time limit, which shall be set at no less than 2 months. If no one comes forward, the registration authority may accept the applicant as owner."
+],
+"784b202afcfb": [
+"Entry in the aircraft register, information on the aircraft",
+"If the registration authority finds that it can accept the application, it registers the aircraft and assigns it a registration mark. The following shall be entered in the register:\n1. the nationality and registration marks of the aircraft,\n2. necessary information for identification of the aircraft,\n3. information on the owner and his acquisition of the aircraft and, where applicable, on conditions or limitations as mentioned in § 3-4 first paragraph third sentence,\n4. the date of the entry,\n5. other information as further decided by the Ministry."
+],
+"536692732d34": [
+"Notification of changes",
+"If, after the registration, there is a change in the ownership of the aircraft or in the nationality of the owner, or if the aircraft undergoes a change of significance for its identification, the owner shall without delay send the registration authority notification of the change with the necessary information and proof. The same applies when there is a change in other registered circumstances. In the event of sale, the notification shall be given by the buyer, but by the seller if the sale means that the aircraft is no longer to be regarded as Norwegian.\nIf the registration authority finds that it can accept the notification, it shall be entered in the register. In cases as mentioned in § 3-7 or § 3-8, the aircraft shall be deleted or a note made on its page in the register."
+],
+"d1eff3d517ac": [
+"Deletion of aircraft",
+"The aircraft shall be deleted from the register:\n1. when this is requested by the person who is entered in the register as owner,\n2. when the aircraft has not for 3 years had a valid certificate of airworthiness and/or environmental worthiness,\n3. when the conditions under § 3-2 or in regulations issued under § 16-1 on the implementation of the EEA Agreement in the field of aviation are no longer present,\n4. when the aircraft has been broken up or is a total loss,\n5. when the aircraft has disappeared.\nAn aircraft is in any event regarded as having disappeared when 3 months have passed since the last flight was begun, and there is no information that it is still intact.\nIf any circumstance as mentioned above under the first paragraph nos. 2-4 has arisen, the owner shall without delay notify the registration authority of it, if this has not already been done under § 3-6."
+],
+"5b039cd70419": [
+"Note instead of deletion of an encumbered aircraft",
+"If the aircraft is subject to a registered encumbrance, it shall not be deleted from the register without the consent of the holder of the right. Instead, a note is made of the circumstance that should have led to deletion. Such a note does not affect the encumbrance, but otherwise has the same effect as deletion."
+],
+"9c8a33c252d2": [
+"Provisional registration of foreign aircraft",
+"When an aircraft abroad is owned by someone who fulfils the conditions under § 3-2 and who intends to have it registered in Norway, the aircraft may on application from him be provisionally registered in the register under regulations laid down by the Ministry. The rules in § 3-3 first paragraph apply correspondingly."
+],
+"b13430f92ea0": [
+"Provisional registration of aircraft under construction",
+"Aircraft that are under construction in the realm may at the request of the owner be provisionally registered in the register, provided that the aircraft has reached such a stage of construction that it can be identified, and the owner fulfils the conditions under § 3-2."
+],
+"4caf264060b0": [
+"Effect of provisional registration",
+"When an aircraft has been provisionally registered under § 3-9 or § 3-10, the provisions in §§ 3-6 – 3-8 and §§ 3-17 – 3-40 apply as far as appropriate. If the aircraft is later finally registered, the encumbrances that have been noted shall remain in force."
+],
+"3642fc487ef5": [
+"Issue of certificate of nationality and registration",
+"When an aircraft has been registered under § 3-5, it has Norwegian nationality.\nThe registration authority issues a certificate of nationality and registration for the aircraft under regulations issued by the Ministry."
+],
+"1c89dd043eb6": [
+"Return of certificate of nationality and registration",
+"When an aircraft has been deleted from the register or a note has been made under § 3-8, the owner of the aircraft or – if the aircraft has passed to an owner abroad – the former owner shall without delay return the certificate of nationality and registration to the registration authority. If a change in any circumstance dealt with in the certificate has otherwise been entered in the register, the owner shall without delay send the certificate to the registration authority, which endorses it with the change or replaces it with a new one."
+],
+"056a75f80e96": [
+"Issue of temporary certificate of nationality and registration",
+"When an aircraft has been provisionally registered under § 3-9, a temporary certificate of nationality and registration shall be issued for the aircraft under further rules issued by the Ministry.\nThe aircraft has Norwegian nationality for as long as the certificate is in force.\nThe rules in § 3-13 apply correspondingly."
+],
+"b747d31f0ffd": [
+"Requirement for certificate of nationality and registration",
+"Norwegian aircraft used for aviation under this Act shall have a Norwegian certificate of nationality and registration in accordance with the rules in this chapter.\nForeign aircraft shall, for aviation within Norwegian territory, have a certificate of nationality and registration or a corresponding document from a foreign state that has an agreement with Norway on the right to such aviation. The same applies to aircraft belonging to an international aviation undertaking.\nIf an aircraft is used with special permission under § 2-2 first paragraph no. 3, what the Ministry lays down on proof of such permission applies."
+],
+"1089e43b84e3": [
+"Marking of aircraft",
+"An aircraft that has been entered in the Norwegian register under § 3-5 or § 3-9 shall be marked with the Norwegian nationality mark and the assigned registration mark. The aircraft shall bear these marks for as long as it is in the register.\nAircraft belonging in a foreign state that has an agreement with Norway on the right to aviation within Norwegian territory shall, for such aviation, be marked in accordance with the rules in the home country of the aircraft. The same applies to aircraft belonging to an international aviation undertaking.\nAircraft used with permission under § 2-2 first paragraph no. 3 shall be marked in accordance with regulations issued by the Ministry."
+],
+"08764dae7a8e": [
+"Entry in the journal and the aircraft register",
+"The registration authority shall keep a journal of documents whose registration is requested, and an aircraft register with a page for each individual aircraft. Registration takes place by an extract of the document being entered in the journal and the aircraft register, and by the document being endorsed with a certificate of registration. Rules on the form and keeping of the journal and aircraft register are issued by the Ministry. The registers are open to the public in the manner decided by the Ministry.\nA document whose registration is requested shall as soon as possible be entered in the journal for the day on which it is received by the registration authority, and shall be regarded as entered in the journal on that day (date of journal entry). However, a document received after a time of day laid down by the Ministry shall be entered in the journal for the following day.\nIf it is obvious that a document cannot be registered, it may be returned without journal entry to the person who requested registration. He shall at the same time be informed of why the document cannot be registered, and that it has not been entered in the journal. He shall likewise be informed that the document will be entered in the journal if this is requested. If such a request is made, the document shall be entered in the journal on the day the request is received (cf. the second paragraph) and, where applicable, be refused registration under § 3-19. However, journal entry may not be requested before the fee has been paid, unless otherwise laid down by the Ministry.\nIf the conditions for registration are met, the document shall be entered in the aircraft register as soon as possible and no later than 2 weeks after the entry in the journal. This is done by entering a short extract of the notification or of the most important rights created on the page of the aircraft concerned. The document shall then as soon as possible and no later than 2 weeks after the entry in the aircraft register be returned to the person who submitted it, or to the person he designates. It is regarded as equivalent to this that the document, at the request of a person as mentioned, is made ready for collection at the office of the registration authority."
+],
+"302d4abb573b": [
+"Requirements for documents, attestation of signature, etc.",
+"A document whose registration is requested must be written in Norwegian, Danish, Swedish or English. The Ministry may issue regulations on the wording and form of the document (including the use of an approved form).\nFor a deed of conveyance or mortgage document not issued by a public authority to be capable of registration, the signature must be attested by two persons of full legal capacity resident in Norway or in accordance with regulations issued by the Ministry. It shall be expressly attested that the signature was written or acknowledged in the presence of the person attesting it, and declared whether the issuer is over 18 years of age. This also applies to the giving of consent under § 3-24. Further regulations on proof of the issuer's identity, age and legal capacity may be issued by the Ministry.\nRules on duplicates are issued in regulations by the Ministry. Unless otherwise provided in the regulations, a person who requests that something be registered must, in addition to the document, submit a duplicate or copy of it. The duplicate is kept in the manner decided by the Ministry."
+],
+"389fac0df7c0": [
+"Refusal of registration",
+"A document shall be refused registration if the fee has not been paid, or if the document does not meet the requirements set in § 3-18 or § 3-24, or it is contrary to restrictions on the right of disposal according to the aircraft register, or if the registration authority finds that the document is obviously invalid.\nA document may be refused registration if it is indistinct or unclear so that it is doubtful how it shall be entered in the aircraft register, or if it does not meet the requirements set in § 3-22, or if it is worded in such a way that it is in material respects unclear what applies between the parties.\nThe question of refusing registration is decided on the basis of the document itself and the other documents and evidence available. When the registration authority finds reason to do so, it may itself obtain information.\nIf a document entered in the journal is refused registration, a note of this is made in the journal and aircraft register. The person who requested registration shall immediately, by registered letter or in another verifiable manner, be notified of the refusal and the reason for it, of the right of appeal and the time limit for appeal, and that legal proceedings concerning the decision may not be brought unless he has first used the right of appeal, cf. § 3-21. If there are others whom the case directly concerns, such notification shall be given to them at the same time.\nNotification as mentioned in the fourth paragraph shall also be given in other cases where someone has requested an official act and has not succeeded in the decision of the registration authority."
+],
+"1cddb99ca2af": [
+"Certificate, etc.",
+"The registration authority endorses every document that has been registered with a certificate of the registration.\nIf the document contains anything on ownership, priority or the like that differs from what has previously been registered, a note of this shall be made in the certificate. If the document is a mortgage bond or an indemnity bond, a note shall in addition be made of registered encumbrances that may affect the right of the mortgagee.\nAny person shall on request be given a printout or copy of the journal, aircraft register (certified register extract) and filed duplicates.\nThe Ministry may issue further regulations on the form and content of registration certificates and on printouts (including bulk printouts). It may be decided that a certified register extract may take the place of a note as mentioned in the second paragraph."
+],
+"810e317c9fec": [
+"Correction of errors, appeal against decisions of the registration authority",
+"If the registration authority becomes aware that a document has been incorrectly entered in the aircraft register, it shall correct the error. If someone has been given incorrect information because of the error, the registration authority shall as far as possible notify him of the correction by registered letter.\nDecisions of the registration authority may be appealed to the Ministry by any person who has a legal interest in appealing in the case.\nThe time limit for appeal is 3 weeks, unless the registration authority in special cases sets a longer time limit. For a person who has been notified of the decision, the time limit is calculated from the day on which the notification was sent. For others, the time limit is calculated from the day on which the person concerned obtained or should have obtained knowledge of the decision. If the time limit for appeal is exceeded, the rules in the Public Administration Act § 31 apply.\nThe restrictions on the possibility of allowing an appeal that are laid down in the Land Registration Act §§ 10 a and 10 b apply correspondingly to appeals against decisions of the registration authority."
+],
+"d1a0047d02d3": [
+"Which rights may be registered",
+"A document may be noted in the aircraft register if its purpose is to create, alter, transfer, encumber, recognise or terminate a right that has a registered aircraft as its object.\nWhen legal proceedings that have been brought before the district court or a higher court concern a right which by its nature may be registered under the first paragraph, the court may by order decide that the writ of summons or an extract of it shall be registered. The same applies to a decision on an interim measure pursuant to the Dispute Act chapters 32 and 34."
+],
+"2ff97ee58e25": [
+"Registered title, etc.",
+"The person whom the aircraft register designates as owner or as entitled to dispose as owner has registered title as owner of an aircraft. The same applies to registered title in respect of other rights.\nThe person who has registered title to the aircraft also has title to engines, propellers, equipment, instruments and other things belonging to the aircraft, when the register does not designate another as entitled to these.\nWhen a right covers an aircraft with engines and other things mentioned in the second paragraph, the right to these things does not lapse if the things are temporarily separated from the aircraft."
+],
+"3fb44d476b83": [
+"Registered title as a condition for registration",
+"A document that expresses the voluntary creation of a right may not be registered unless the issuer has registered title at the time of journal entry or consent from the person who is then the title holder. If the issuer or the person who has consented is dead, the document may nevertheless be registered if he stands as title holder at the time of journal entry. This applies even if a certificate or notification under the second or third paragraph has been registered.\nA document issued by the heirs who have taken over the estate for private administration, while private administration of the title holder's estate is in progress, may be registered when, at the latest at the same time, a certificate from the district court that the estate has been taken over for private administration is registered. This applies only for up to 2 years from the death of the title holder, unless the court extends the time limit.\nA document issued by the district court while public administration of the title holder's estate is in progress may be registered when, at the latest at the same time, a notification is registered that the district court has taken over the estate as the estate of a deceased person or for division of the joint property of spouses or has opened bankruptcy proceedings.\nA forced sale deed may not be registered unless the forced sale is binding on the title holder under Norwegian law. A judgment, order or arbitral award may not be registered unless it is binding on the title holder under Norwegian law."
+],
+"588cea94f165": [
+"Transfer of registered title",
+"On registration of a document concerning the voluntary creation of a right, the registered title is transferred when the document expresses an unconditional acquisition of ownership or of a right. If the document expresses a conditional acquisition, the title passes when proof is registered, or it is a commonly known fact, that the condition on which the acquisition was made dependent has been fulfilled.\nThe provision in the first paragraph also applies to a document issued by heirs or a district court pursuant to § 3-24 second or third paragraph. Heirs who themselves wish to take over a registered aircraft that they have inherited obtain registered title on registration of a declaration of the takeover. If the estate is taken over by the surviving spouse alone pursuant to the Inheritance Act §§ 8 and 9, the title passes to the surviving spouse on registration of a certificate from the court that the estate has been taken over by the survivor.\nOn registration of a judgment, order or arbitral award that confirms or expresses an unconditional acquisition of ownership or of a right, the registered title is transferred. If the acquisition according to the decision is conditional, the same applies when proof is registered, or it is a commonly known fact, that the condition has been fulfilled."
+],
+"42d9982d6556": [
+"Main rules on priority",
+"When a document has been entered in the journal, rights created that are expressed in the document rank before rights created that have not been entered in the journal.\nIf rights created under several documents entered in the journal conflict, the order is decided by the day of entry in the journal. Rights created under documents entered on the same day rank equally; however, execution liens and arrests rank before other rights created. If several execution liens have been entered on the same day, the oldest ranks first.\nThe rules in this section entail no change in what is laid down in the Mortgages and Pledges Act § 3-18 on legal protection for a seller's charge in parts and accessories. The Ministry may issue further rules on registration of such a seller's charge."
+],
+"359757906d1b": [
+"Exceptions from the priority rules, etc.",
+"An older right created ranks before a younger one regardless of the rules in § 3-26 if:\n1. the younger acquisition is based on an agreement or other basis which to the acquirer appears to be akin to an agreement, and the acquirer, when his right was entered in the journal, knew or should have known of the older right, or\n2. the younger acquisition took place by inheritance.\nFor statutory rights, registration is of no significance unless otherwise provided by an Act.\nOn disposal or other transfer of ownership, a right that is derived from the former owner and that appears from the new owner's document of title or is entered in the journal no later than the same day as this shall rank before a right derived from the new owner. The relationship between several rights derived from the former owner is decided under the rules in § 3-26. The same applies to the relationship between several rights derived from the new owner, but so that a voluntarily created charge that is proved to secure a loan given for the acquisition of the aircraft and that is entered in the journal no later than the same day as his document of title ranks before both compulsory and voluntary rights created regardless of when they were entered in the journal.\nIf encumbrances are transferred from a foreign register under § 3-37, they rank before all other rights created and have priority among themselves from the original registration in the foreign register.\nThe provisions in § 3-26 do not apply to:\n1. transfer of a charge,\n2. possessory pledging of a mortgage bond that follows the rules for negotiable debt instruments,\n3. charging of a charge that is attached to a document of redemption that is not a negotiable debt instrument, or\n4. an execution lien in a charge attached to a document as mentioned in no. 2 or 3."
+],
+"0f0a00bed75d": [
+"Changes of priority",
+"The priority of a registered encumbrance may be changed by the entitled person yielding to an encumbrance ranking equally or behind, provided that the title holder of the encumbered aircraft and holders of rights under registered rights created with intermediate priority consent.\nConsent from the holders of rights is, however, not necessary where a charge yields to another charge that is not for a larger amount than that to which the yielding relates.\nA person who yields to an encumbrance obtains priority after any encumbrances with intermediate priority, unless the holders of the rights consent to rank behind.\nConsent as mentioned in the first paragraph is not a condition for having a yielding of priority registered."
+],
+"d6bdb95d0668": [
+"Right of advancement",
+"When not otherwise agreed or following from the basis on which the right was created or from § 3-30, rights created that rank behind move up, without change to the priority among themselves, to the extent that an encumbrance ranking ahead lapses through redemption. Lapse of the legal protection under § 3-34 is not regarded as redemption."
+],
+"473cf9ab7658": [
+"Further borrowing on and replacement of mortgage bonds, etc.",
+"A wholly or partly redeemed mortgage bond may, by agreement with the title holder of the encumbered aircraft, be borrowed on again (used anew), so that it provides security for the new amount with the same priority as the redeemed amount. However, this does not apply where the redemption has been registered or an endorsement of the redemption has been made on the bond. Nor may a bond be borrowed on further or again after an execution lien has been registered of which the mortgagee has been given notice or otherwise has knowledge, unless the mortgagee cannot reasonably discontinue the credit relationship without risking loss.\nWhere a mortgage bond is deleted and, at the latest at the same time, a new mortgage bond is registered (replacement), the new one obtains the same priority as the deleted one, provided that the issuer has made a declaration to this effect and the new bond is not for a larger amount than the deleted one.\nIndemnity bonds are treated as equivalent to mortgage bonds in this section."
+],
+"8b8ebf82d310": [
+"Legal protection in bankruptcy and composition",
+"For a voluntarily created right to have legal protection in bankruptcy, the right must have been entered in the journal no later than the day before the opening of bankruptcy proceedings. Nevertheless, acquisitions of rights as mentioned in § 3-27 third, fourth and fifth paragraphs have legal protection in bankruptcy regardless of whether and when the acquisition was entered in the journal.\nIf negotiations on compulsory composition have been opened during immediately preceding debt negotiations, cf. the Act on creditors' right to satisfaction § 1-4 sixth paragraph, the right must have been entered in the journal no later than the day before the opening of negotiations on compulsory composition. When the right was created with the consent of the debt negotiation committee, its legal protection against the bankruptcy estate is, however, not dependent on registration.\nFor a voluntarily created right to have legal protection in a compulsory composition, the right must have been entered in the journal no later than the day before the opening of negotiations on compulsory composition. The exception in the first paragraph second sentence applies correspondingly."
+],
+"6f38dc3f3a5c": [
+"Priority in the event of registration errors, etc.",
+"If a document is incorrectly entered in the aircraft register, it may nevertheless be invoked in accordance with its content against a later registered acquisition of a right.\nIt may, however, be decided by judgment that a later registered voluntary acquisition of a right shall rank before the one registered earlier. The conditions for this are:\n1. that the acquirer of the later registered right was in good faith when his acquisition was entered in the journal,\n2. that the acquirer, if his right were to rank behind, would suffer loss through no fault of his own because he has relied on the aircraft register, and\n3. that the loss to the acquirer would be substantially greater than to the other if the latter's right had to yield, or that it would lead to substantial disruption of later registered legal relationships if the registered but incorrectly entered right were to rank first.\nThe same applies when a document has not been entered in the aircraft register within 2 weeks after it was entered in the journal.\nIf a document that has not first been entered in the journal is entered in the aircraft register, this also has the effect that an entry in the journal has.\nWhen a document that has been entered in the journal is later refused registration, it is, in the application of the rules in §§ 3-26, 3-27 and 3-31, to be regarded as if it had not been entered."
+],
+"30a462823582": [
+"Defects in the title of the other contracting party, etc.",
+"A person who claims to be the owner or holder of a right, or jointly entitled as such, without deriving this from the title holder, may not invoke against a third party that the title holder was not entitled to conclude an agreement with the third party, if the agreement has been registered and the third party was in good faith at the time of journal entry.\nWhat is stated in the first paragraph does not apply where the title is due to a document that is invalid because of forgery, falsification, minority or coercion as mentioned in the Contracts Act § 28."
+],
+"69681cf444bf": [
+"Lapse of legal protection through limitation",
+"If a registered encumbrance is to rest on the aircraft for a clearly specified time or until a clearly stated date, the effect of the registration lapses 5 years thereafter. The fact that the principal and the size of the instalments are stated in a mortgage document is not sufficient for this paragraph to apply.\nFor a charge created by an execution lien, the effect of the registration lapses 5 years after the document was entered in the journal. For an arrest and other interim measure in the course of enforcement, the time limit is 2 years.\nIf an encumbrance is not to rest on the aircraft for ever, without the rules in the first or second paragraph being applicable, the effects of the registration lapse 10 years after the document was entered in the journal, but not before 5 years after the expiry of the minimum period if the document states a minimum period.\nThe effect of the registration does not lapse if new registration takes place before the expiry of the time limit. Registration of an endorsement on a previously registered document does not interrupt the time limit, unless the endorsement contains an express repetition of the creation of the right. An increase of the amount in a mortgage document is regarded as such. From new registration, a new time limit runs of the same length as the original one."
+],
+"77a1dfaa6d40": [
+"Deletion of encumbrances",
+"An encumbrance shall be deleted from the aircraft register when proof is registered that it has lapsed or that the entitled person consents to deletion.\nFor a mortgage bond that is a negotiable debt instrument to be capable of deletion, the document must be submitted to the registration authority together with a receipt or consent. If it is impossible or disproportionately difficult to obtain a receipt or consent, the registration authority may, when the document is submitted and it is shown to be probable that the encumbrance has lapsed or does not exist, at the request of the title holder publish a notice calling on possible holders of rights to come forward within 2 months. If no one comes forward, the encumbrance is deleted.\nAn encumbrance that has lapsed through forced sale or other sale under the Enforcement Act, or through sale under the Bankruptcy Act § 117a, shall, regardless of the provision in the second paragraph first sentence, be deleted when a deed of conveyance showing that the encumbrance has lapsed is registered. The same applies when it is proved that an encumbrance has lapsed through forced sale of the aircraft abroad, provided that the forced sale is binding on the holder of the right under Norwegian conflict of laws rules.\nA mortgage encumbrance that has lapsed through compulsory composition shall, regardless of the provision in the second paragraph first sentence, be deleted when an order of confirmation under the Bankruptcy Act § 52, cf. § 53, showing that the encumbrance has lapsed is registered.\nAny encumbrance that is more than 10 years old may be deleted after a notice as mentioned in the second paragraph second sentence when it is shown to be probable that it has ceased to exist.\nAn encumbrance which the registration authority finds has obviously ceased to exist shall be deleted by it on its own initiative. The same shall be done when the effect of the registration has lapsed under the rules in § 3-34.\nIn the event of incorrect deletion, § 3-32 applies correspondingly."
+],
+"4c8293d33be3": [
+"Acquisition of registered title after public notice",
+"When it is shown to be probable that the right of ownership to a registered aircraft has passed to someone other than the person who has registered title, and that the acquirer cannot obtain title in accordance with the rules in §§ 3-24 – 3-25, the rules above in § 3-4, second paragraph apply correspondingly."
+],
+"458314147bfa": [
+"Transfer of encumbrances",
+"If, on the registration of an aircraft, it is subject to a legally protected charge or other encumbrance that was created in the realm and that under the rule in this chapter needs registration to obtain legal protection, the encumbrance retains its priority, provided that the document is received for registration within 3 months after the aircraft was entered in the register. If the aircraft has been provisionally entered under § 3-9 or § 3-10, the time limit is calculated from the day on which this took place.\nIf the encumbrance has been officially recorded, the registration authority may delete it when the document has been registered or the time limit under the first paragraph has expired."
+],
+"ab5de57d128a": [
+"Transfer from a foreign register",
+"When an aircraft is transferred to the Norwegian register from a foreign register, registered encumbrances that rest on the aircraft and that under an agreement with a foreign state shall be recognised in the realm shall be transferred to its page in the register.\nOther foreign encumbrances may be registered only with the consent of the owner and then with priority under the rules in §§ 3-26 et seq.\nRights that cannot validly be created under Norwegian law may not be transferred to the Norwegian register."
+],
+"3807b85f0a96": [
+"Charging of spare parts",
+"The charging of a registered aircraft may also cover spare parts that are at any time stored at specified places in the realm, when they belong to the owner of the aircraft, and their nature and approximate number appear from the mortgage deed. The same applies to stores in a foreign state that has acceded to the international convention on the recognition of rights in aircraft. Each store shall have a notice giving information on the charge and the name and address of the chargee.\nSpare parts are regarded as including parts of an aircraft, engines, propellers, equipment, instruments and other things that are kept in store to replace parts of the aircraft or accessories that are changed.\nThe security in spare parts that are disposed of and removed from the store does not lapse if the acquirer understood or should have understood that the disposal was unauthorised having regard to the chargee.\nOn the taking of an execution lien, the owner of the aircraft may demand that spare parts that belong to the aircraft and are stored in the realm shall be included as accessories. A person who has a charge in the aircraft with spare parts may oppose a separate execution lien being taken in the spare parts."
+],
+"071825fefeb6": [
+"The State's liability for compensation",
+"The State shall compensate loss that someone suffers through no fault of his own:\n1. because he has relied on a registration certificate, a certificate of charges, a certificate of deletion or a certified register extract,\n2. because a document has not been registered or has been entered in the journal too late, or because it has not as soon as possible and no later than 4 weeks after the entry in the journal been returned or made ready for collection, cf. § 3-17 fourth paragraph,\n3. because a document under § 3-32 must rank behind a later registered document or,\n4. because a document as mentioned in § 3-33 second paragraph has been registered and someone in good faith has had entered in the journal a right he has acquired by agreement in reliance on the registered document being valid."
+],
+"6050b0bb44b5": [
+"Regulations. Calculation of time limits, etc.",
+"The Ministry may issue the regulations found to be required for the implementation of the rules above in this chapter.\nThe rules in the Courts of Justice Act apply to the calculation of time limits.\nMortgage bond means a debt instrument that gives a charge. Mortgage document means any document that expresses a charge created by agreement."
+],
+"9ff455244106": [
+"Scope of application",
+"The provisions in this subchapter apply to foreign aircraft entered in the nationality register of a state that has ratified or acceded to the Convention of 19 June 1948 on the international recognition of rights in aircraft. The provisions in § 3-47 shall, however, also apply to Norwegian aircraft.\nAny territory for which a convention state has ratified or acceded to the Convention is regarded as equivalent to a convention state, provided that a separate nationality register for aircraft is kept in the territory.\nThe home country of an aircraft is the state or the territory where it is entered in the nationality register."
+],
+"3866b86fc47b": [
+"Recognition of rights",
+"The following rights in an aircraft shall be recognised in the realm, provided that they have been validly created in accordance with the law of a convention state where the aircraft was registered at the time of creation, and have in addition been entered in a public register of rights in the home country:\n1. right of ownership,\n2. the right of the possessor under a purchase agreement to acquire the right of ownership,\n3. right of use under a lease for at least six months,\n4. charges and other rights that are based on agreement and are to secure the payment of a monetary claim of or up to a specified amount.\nRights in an aircraft other than a statutory charge for claims mentioned in § 3-47 may not be recognised or created in the realm with priority before the rights mentioned under nos. 1-4.\nThe aircraft is also regarded as including engines and other things mentioned in § 3-23 second paragraph, even if the things are temporarily separated from the aircraft."
+],
+"0f721ba2e337": [
+"Priority and validity of rights",
+"The priority of the rights among themselves and the effects that the registration otherwise has in relation to third parties are assessed under the law of the convention state where the right is registered.\nIf a right is later transferred to the register of another convention state, the validity of each registration is assessed under the law of the state that was the home country of the aircraft at the time of registration."
+],
+"37fb01f80aa6": [
+"Extent of the priority",
+"The priority enjoyed by a charge or other right mentioned in § 3-43 no. 4 covers all amounts that the right is to secure.\nHowever, priority for interest is not recognised in so far as it accrued more than 3 years before enforcement was begun."
+],
+"d033f9c3cbca": [
+"Rights in spare parts, etc.",
+"If a registered right that is recognised under § 3-43 is to secure the payment of a monetary claim, and the right under the law of the home country of the aircraft also covers spare parts, the right in spare parts that are at any time stored in the realm is also recognised, provided that the place of storage is mentioned in the document creating the right, and a list showing the nature and the approximate number of the spare parts covered by the right is included in or attached to the document. Each store shall have a notice giving information on the registered right and on the name and address of the holder.\nThe provisions in § 3-39 second and third paragraphs apply correspondingly."
+],
+"a6127394ee77": [
+"Salvage reward, etc.",
+"If a claim for a salvage reward or compensation for extraordinary expenses that have been necessary to preserve an aircraft that has had an accident or is in distress carries a charge in the aircraft under the law of a convention state where the work was completed, the charge shall be recognised in the realm with priority before all other rights in the aircraft. If there are several such charges, those based on a later event rank before those based on an earlier one.\nThe charge may, however, not be recognised if 3 months have passed without it having been noted in the aircraft's register of rights and the amount approved or proceedings brought concerning the charge. Whether the time limit for bringing proceedings has been met is assessed under the law of the state where the proceedings have been brought."
+],
+"811eb1b5d876": [
+"Enforcement proceedings",
+"If an aircraft or a right in the aircraft becomes the object of arrest, an execution lien or forced sale, and the defendant with knowledge of the proceedings transfers or creates a right as mentioned in § 3-43, the transfer or the right may not be recognised to the detriment of the claimant or the purchaser at the forced sale."
+],
+"dd495f3298f3": [
+"Confiscation, etc.",
+"The provisions in this subchapter do not prevent confiscation, detention or other measures that are or will be laid down to ensure compliance with Acts on import and export, immigration or aviation."
+],
+"18f34b9eae7b": [
+"Special rules on the procedure for forced sale of foreign aircraft",
+"In the case of forced sale through an assistant of a foreign aircraft as mentioned in § 3-42, the notification to the holders of rights and the defendant under the Enforcement Act § 11-16 first paragraph shall be sent by registered letter, if possible by airmail. The assistant shall ensure that public notice of the forced sale is given at the place where the aircraft is registered, in accordance with the law there. The assistant may order the claimant to see to this. Presentation of bids under the Enforcement Act § 11-29 may take place at the earliest six weeks after notification under § 11-16 first paragraph has been sent, and at the earliest one month after public notice has been given at the place where the aircraft is registered.\nIn the case of forced sale by auction of a foreign aircraft as mentioned in § 3-42, the time and place of the auction shall be fixed at least six weeks in advance. The holders of rights and the defendant shall be given at least one month's notice of the time and place of the auction. The notice is sent by registered letter, if possible by airmail. The district court shall ensure that public notice of the auction is given at least one month in advance at the place where the aircraft is registered, in accordance with the law there. The court may order the claimant to see to this.\nThe time limit for challenging an order of confirmation by appeal is six months for appeals based on the first or second paragraph having been contravened."
+]
+}
+}

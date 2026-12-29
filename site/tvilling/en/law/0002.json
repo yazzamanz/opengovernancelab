@@ -1,0 +1,331 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"0392c9ab572f": [
+"",
+"Chapter 1 Purpose and scope"
+],
+"0f5c99dd7949": [
+"",
+"Chapter 10 Learning environment, student rights and student representation"
+],
+"6b6c42018cd5": [
+"",
+"Chapter 11 Teaching, examinations, grading, appeals and diplomas"
+],
+"92d9ba0910ae": [
+"",
+"Chapter 12 Rules on conduct and sanctions"
+],
+"943be5b15f89": [
+"",
+"Chapter 13 Doctoral programmes"
+],
+"2698264fd3b4": [
+"",
+"Chapter 14 The institution's board for student cases and handling of appeals"
+],
+"afda3389694c": [
+"",
+"Chapter 15 National databases, reporting, etc."
+],
+"f9a5adf4c386": [
+"",
+"Chapter 16 NOKUT"
+],
+"56fbaf361e8d": [
+"",
+"Chapter 17 Miscellaneous rules"
+],
+"54a435a7ccc1": [
+"",
+"Chapter 2 Activities and responsibility"
+],
+"42e0e66c638d": [
+"",
+"Chapter 3 Accreditation, quality assurance and degrees, etc."
+],
+"09a0ffd5e0e4": [
+"",
+"Chapter 4 Organisation and management at state institutions"
+],
+"534663aa1e66": [
+"",
+"Chapter 5 Organisation and management at private institutions"
+],
+"3ec84065e291": [
+"",
+"Chapter 6 State grants, tuition fees and supervision of private universities and university colleges"
+],
+"ce353f3ed392": [
+"",
+"Chapter 7 Appointments"
+],
+"a8f6183dec41": [
+"",
+"Chapter 8 Admission to higher education"
+],
+"2ccae0d8d507": [
+"",
+"Chapter 9 Recognition of education and competence"
+],
+"08d476041680": [
+"The purpose of universities and university colleges",
+"The purpose of universities and university colleges is to\na. offer higher education at a high international level\nb. carry out research and academic and artistic development work at a high international level\nc. disseminate knowledge of their activities and spread understanding of the principle of academic freedom and the use of scientific and artistic methods and results, both in the teaching of students, in their own activities otherwise and in public administration, cultural life and business and industry\nd. contribute to environmentally, socially and economically sustainable development."
+],
+"a5e7f2fbe881": [
+"Scope of the Act",
+"The Act applies to activities connected with higher education.\nThe Act applies to the activities of universities and university colleges in Norway. The Act applies in Svalbard and Jan Mayen unless otherwise laid down in or pursuant to the Act. The Act also applies to education that takes place partly abroad, as long as the education, including the award of degrees and the holding of examinations, has a clear connection to the activities in Norway.\nThe King may issue regulations on\na. exceptions from and necessary adaptations to the rules of the Act for individual institutions that offer higher education\nb. the Act applying in full or in part to activities that take place abroad\nc. special rules for Svalbard and Jan Mayen if local conditions so indicate\nd. extending or restricting the scope of the Act in order to fulfil an agreement with a foreign state or an international organisation."
+],
+"be1b88627a61": [
+"The tasks of universities and university colleges",
+"Universities and university colleges shall\na. offer higher education based on the foremost within research, academic and artistic development work and experience-based knowledge\nb. carry out research and academic and artistic development work\nc. contribute to spreading and disseminating results from research and academic and artistic development work\nd. contribute to lifelong learning and offer continuing and further education\ne. facilitate the participation of the institution's employees and students in public debate\nf. contribute to innovation and value creation based on results from research and academic and artistic development work\ng. cooperate with relevant actors at international, national, regional and local level in order to improve the quality of their activities and make them more relevant."
+],
+"8fdd91787726": [
+"Academic freedom and responsibility",
+"Universities and university colleges shall promote and protect academic freedom and those who exercise it. The institutions shall ensure that teaching, research and academic and artistic development work maintain a high academic level and are carried out in accordance with recognised scientific, artistic, pedagogical and ethical principles.\nUniversities and university colleges otherwise have the right to shape their own academic basis and basis of values within the limits laid down in or pursuant to statute.\nUniversities and university colleges may not be given orders or instructions concerning\na. the learning content of the teaching\nb. the content of the research or of the artistic and academic development work\nc. the content of the dissemination\nd. individual employments or appointments.\nA person who teaches at a university or a university college has an independent academic responsibility for the content and structure of the teaching within the limits that the institution lays down, or that are laid down in or pursuant to statute.\nA person who has research or academic or artistic development work as part of his or her duties has the right to choose the topic and method for his or her research or development work within the limits laid down in the employment relationship or a separate agreement.\nA person who is covered by the fourth or fifth paragraph has the right to and academic responsibility for dissemination.\nUniversities and university colleges shall ensure openness about the results of research and academic or artistic development work. A person who has duties as mentioned in the fifth paragraph has the right to publish his or her results and shall ensure such publication. The relevant research basis shall be made available in accordance with good practice in the subject area concerned. The institution may consent to deferred publication when legitimate considerations so indicate. No permanent restrictions on the right to publish results may be agreed or laid down beyond what is laid down in or pursuant to statute."
+],
+"b44400bacff4": [
+"Norwegian and Sami academic language",
+"Universities and university colleges shall use, develop and strengthen Norwegian academic language, both Bokmål and Nynorsk.\nInstitutions that have been given a special responsibility for Sami research and higher education shall use, develop and strengthen Sami academic language.\nThe language of instruction shall be Norwegian or Sami. The institutions may make exceptions if there are academic grounds for doing so.\nThe Ministry may issue regulations on the institutions' responsibility under this section."
+],
+"0e2b66589216": [
+"Open lectures",
+"Physical lectures shall be open to the public. Universities and university colleges may decide that lectures shall be only for the institution's students or groups of students, if special considerations so indicate or a tuition fee has been set for the course or programme of study concerned."
+],
+"75d49e6fcc63": [
+"Free higher education at state universities and university colleges",
+"Higher education at state universities and university colleges shall be free of charge.\nThe Ministry may issue regulations providing that universities and university colleges may nevertheless charge for studies that do not give credits, or that are mainly aimed at working life or persons in work. The Ministry may in regulations lay down that the institutions may require certain expenses for teaching materials and equipment to be covered.\nThe Ministry may in special cases approve exceptions from the first paragraph."
+],
+"f5a26fd0a2ed": [
+"Tuition fees for nationals of countries outside the EEA and Switzerland",
+"State universities and university colleges shall charge tuition fees to students who are nationals of countries outside the EEA or Switzerland.\nThe institutions shall not charge tuition fees to\na. foreign nationals who under international agreements have the right to be treated equally with Norwegian nationals\nb. foreign nationals who may be entitled to loans and grants on the same conditions as Norwegian nationals under the Educational Support Act and regulations laid down pursuant to it\nc. doctoral candidates\nd. students who are covered by an institutional exchange cooperation. The institutions may nevertheless charge tuition fees if this is a basis for the exchange agreement.\nThe Ministry may issue regulations on exceptions from the first paragraph."
+],
+"b4d67dabb4dc": [
+"Special responsibility for certain institutions",
+"Universities and university colleges have a special responsibility for basic research and artistic development work within the areas in which they award doctoral degrees. The Ministry may give certain institutions a particular national responsibility for research or teaching in specific subject areas.\nThe Norwegian University of Science and Technology, the University of Bergen, the University of Oslo, the University of Stavanger and the University of Tromsø – The Arctic University of Norway shall build up, operate and maintain museums with scientific collections and public exhibitions. The Ministry may issue regulations on cooperation and division of work between the universities.\nThe Ministry may, in consultation with a particular institution, assign the operation of a national joint task to the institution without the institution's own governing bodies having responsibility for the academic activities."
+],
+"93e207189ea8": [
+"Processing of personal data by universities and university colleges",
+"Universities and university colleges may process personal data about an applicant, student or doctoral candidate when it is necessary in order to perform tasks under this Act. The institutions may process personal data mentioned in Articles 9 and 10 of the General Data Protection Regulation when it is necessary in order to deal with cases under §§ 12-1 to 12-7, or the data subject has provided the data or has given permission for them to be obtained.\nThe Ministry may issue regulations on the institutions' processing of personal data, including on the purpose of the processing, which personal data may be processed, the use of automated decisions and on the collection, further processing, disclosure of and access to personal data."
+],
+"f256b92681c2": [
+"Institutional category and proper name",
+"The King decides which institutional category the individual institution belongs to, on the basis of a decision by NOKUT on accreditation as a university, specialised university institution or university college.\nA basic condition for accreditation as a university is that the institution has the right to award at least one doctoral degree alone. Doctoral degrees that the institution itself offers, including joint degrees, shall cover substantial parts of the institution's academic activities.\nA basic condition for accreditation as a specialised university institution is that the institution has a clear academic profile, and that the institution has the right to award at least one doctoral degree alone. A substantial part of the institution's study programmes, research or artistic development work and academic development work shall be within the academic field of the doctoral degrees.\nA basic condition for accreditation as a university college is that the institution has accreditation for at least one study programme that gives the right to award a bachelor's degree alone.\nThe Ministry determines the proper names of state universities and university colleges. Private universities and university colleges determine their proper names themselves. The proper names of universities and university colleges shall describe which institutional category the institution belongs to."
+],
+"b0e37e3c5456": [
+"Accreditation as a condition for offering higher education",
+"Study programmes in higher education shall be accredited by NOKUT or by a university, a specialised university institution or a university college with authority to accredit its own study programmes.\nAccreditation under this Act is a decision based on an academic assessment of whether an institution or a study programme meets the standards and criteria laid down in or pursuant to this Act.\nSatisfactory quality assurance, cf. § 3-5, is a condition for accreditation. Accredited studies shall be in accordance with the national qualifications framework.\nThe Ministry issues regulations on standards and criteria for accreditation of institutions and study programmes."
+],
+"bb042f5769dc": [
+"NOKUT's accreditation of institutions and study programmes",
+"NOKUT's accreditation of institutions and study programmes shall be based on academic assessments from external experts appointed by NOKUT. NOKUT may accredit study programmes from new providers only if the study programme leads at least to a bachelor's degree.\nIf NOKUT dismisses or rejects an application for accreditation, NOKUT may in special cases decide that the institution will not have a new application for accreditation considered until after a period of up to two years.\nIn the event of an appeal against NOKUT's decision on accreditation, the appeals body may not review NOKUT's academic assessments. Decisions on accreditation may be appealed only by the applicant."
+],
+"aee13336fc03": [
+"Accreditation by universities and university colleges of their own study programmes",
+"The right of universities and university colleges to accredit their own study programmes shall be within the limits of the decision on institutional category under § 3-1 and of which degrees and professional qualifications the institution has the right to give under § 3-8. The institutions shall document that the study programmes meet the standards and criteria laid down in or pursuant to this Act, cf. § 3-2 second paragraph.\nUniversities may accredit their own study programmes at all levels.\nSpecialised university institutions and university colleges with institutional accreditation may accredit their own study programmes at lower degree level. In subject areas in which the institutions may award doctoral degrees, they may accredit their own study programmes at higher degree level. In subject areas in which the institutions may not award doctoral degrees, they must apply to NOKUT for accreditation of study programmes at higher degree and doctoral degree level.\nThe Ministry may withdraw the accreditation authority under the second and third paragraphs if NOKUT has found that an institution does not satisfy the requirements for quality assurance laid down in or pursuant to § 3-5, or if NOKUT has withdrawn the accreditation of an institution because of failure to meet the standards and criteria for accreditation laid down in or pursuant to §§ 3-1 to 3-4."
+],
+"d2ea6d2ae3d8": [
+"Quality assurance",
+"Universities and university colleges shall have a satisfactory internal system for assuring and further developing the quality of education. Student evaluations shall form part of this system.\nThe criteria for the internal quality work at universities and university colleges and for NOKUT's external quality assurance shall be in accordance with the requirements of the European standards and guidelines for quality assurance in higher education.\nThe Ministry may issue regulations on requirements for quality assurance systems and quality work."
+],
+"ac8310587f5d": [
+"Supervision of institutions, study programmes and quality work",
+"NOKUT shall supervise the quality work of universities and university colleges and that institutions and study programmes meet the applicable standards and criteria for accreditation.\nThe institutions shall make arrangements so that NOKUT is able to carry out the supervision. NOKUT may require necessary and relevant information and explanations in order to be able to carry out the supervision.\nIf NOKUT finds that the quality work at an institution is not satisfactory, or that an institution or a study programme does not meet the applicable standards and criteria for accreditation, NOKUT may order the institution to rectify the matters within a given time limit.\nIf the time limit for rectifying the matters under the third paragraph has expired and the matters are still not satisfactory, NOKUT may decide that the institution's right to have applications for accreditation of the institution or study programmes considered shall lapse. The institution may demand new supervision one year after the decision. If NOKUT in the supervision concludes that the matters are satisfactory, the institution again has the opportunity to apply for accreditation.\nIf the time limit for rectifying failure to meet the standards and criteria for accreditation under the third paragraph has expired and the institution or study programme still does not meet them, NOKUT may withdraw the accreditation of the institution or study programme. If an institution or a study programme loses its accreditation, NOKUT may in special cases decide that a new application for accreditation will be considered only after a period of up to two years.\nIn the event of an appeal against NOKUT's decision in connection with supervision, the appeals body may not review NOKUT's academic assessments. Decisions in connection with supervision may be appealed only by the party at which the decision is directly aimed.\nThe Ministry may issue regulations on supervision under this section."
+],
+"d42163e046d2": [
+"The degree system",
+"The degree system consists of the degrees bachelor, master and philosophiae doctor (ph.d.) or philosophiae doctor in artistic development work (ph.d. in artistic development work).\nIn addition, the following degrees may be given:\na. høgskolekandidat (university college graduate)\nb. master (integrated, five years)\nc. master of laws\nd. other master's degrees\ne. candidatus/candidata medicinae (cand.med.)\nf. candidatus/candidata medicinae veterinariae (cand.med.vet.)\ng. candidatus/candidata psychologiae (cand.psychol.)\nh. candidatus/candidata theologiae (cand.theol.)\ni. doctor philosophiae (dr.philos.).\nThe bachelor's degree and the høgskolekandidat degree are lower degrees. Master's degrees and cand.med., cand.med.vet., cand.psychol. and cand.theol. are higher degrees. Ph.d., ph.d. in artistic development work and dr.philos. are doctoral degrees."
+],
+"2b74760cae0b": [
+"Degrees, titles and professional qualifications",
+"Accreditation of the study programme is a condition for being able to award the associated degree. The Ministry issues regulations on which degrees and professional qualifications an institution may give, on the scope of studies that lead to a degree or professional qualification, and which title the degree or professional qualification gives the right to.\nThe Ministry may issue regulations on\na. requirements for the various degrees, including on the scope of independent work in a higher degree\nb. national curriculum frameworks for certain studies\nc. the institutions' right to give degrees in cooperation with other institutions and on accreditation of joint degrees that involves exceptions from § 3-2\nd. compulsory national part-examinations in certain courses, and on whether the result shall be entered on the diploma.\nThe Ministry issues regulations on a national qualifications framework."
+],
+"48b1da6b88ef": [
+"Honorary doctor",
+"Universities and university colleges that may award a doctoral degree may, in the subject area of the doctoral degree, award the degree of honorary doctor (doctor honoris causa) for significant scientific or artistic efforts or for outstanding work for the benefit of science or art."
+],
+"bd22e208a1c7": [
+"Prohibition against misuse of degree titles",
+"Titles under §§ 3-7 to 3-9 may be used only where a degree has been obtained or where foreign education has been recognised as academically equivalent to a Norwegian degree under § 9-4. It is prohibited to use titles that incorrectly give the impression of being of the same nature as these titles, or that may be confused with them. The Ministry may issue regulations on which titles are protected.\nThe Ministry may impose an administrative fine on a person who intentionally or negligently awards or uses a title alone or as part of another title without having the right to do so.\nThe Ministry may issue regulations on administrative fines under this section."
+],
+"070bba2099f6": [
+"Prohibition against misuse of the designations university, specialised university institution and university college",
+"The designations university and specialised university institution may be used only by an institution that is accredited as a university or specialised university institution, cf. § 3-2, and that has received a decision that it belongs to such an institutional category, cf. § 3-1. The designation university college may be used only by an institution that is accredited as a university college, or that provides accredited study programmes, cf. § 3-2. The designation university hospital may be used only by enterprises that are approved as university hospitals under the Specialist Health Services Act.\nAn institution that does not have accreditation under the first paragraph may not use a designation that gives the impression of having such accreditation, or that is liable to be confused with a designation mentioned in the first paragraph. Nor may it market itself in a way that gives the impression that the institution has such accreditation.\nThe Ministry may grant an exemption for the use of established compound designations that are not liable to be confused with the designations mentioned in the first paragraph.\nThe Ministry determines which designations universities and university colleges shall use in other languages.\nThe Ministry may impose an administrative fine on a person who intentionally or negligently uses a designation or carries out marketing in contravention of this section.\nThe Ministry may issue regulations on the prohibition against misuse of institutional designations and on administrative fines under this section."
+],
+"b377f362c843": [
+"Licence as a state-authorised translator",
+"The Ministry grants licences as a state-authorised translator. The Ministry may issue regulations on the conditions for such a licence.\nThe title state-authorised translator may be used only by a person who has been granted a licence under the first paragraph, and may be used only in connection with translation to and from the languages to which the licence applies.\nA person who in contravention of this section intentionally or negligently uses such a title, alone or as part of a title, may be punished by fines."
+],
+"6b1443415161": [
+"The board",
+"The board is the highest body at universities and university colleges. The board shall draw up the strategy for the institution's educational and research activities and other academic activities and make plans for the academic development.\nThe board shall set objectives and performance requirements and ensure that the institution's financial resources and property are managed in accordance with the rules given by the superior authority, and in accordance with the conditions for the appropriations allocated or other binding decisions.\nThe board shall each year present annual accounts with a statement of the results of the activities and adopt the budget for the coming year.\nThe board shall lay down written instructions for and supervise the day-to-day management of the enterprise.\nThe board itself determines the institution's internal organisation at all levels. The organisation shall ensure that the students and the employees are heard. The closure of places of study shall nevertheless be decided by the King in Council.\nThe chair of the board and the board members shall receive reasonable remuneration for the office. The Ministry determines the remuneration."
+],
+"426b40090570": [
+"Delegation",
+"The board may delegate decision-making authority to others at the institution unless it is laid down in the Act that the board itself shall make the decision, or there are other special restrictions on the right to delegate."
+],
+"86b02de7cb66": [
+"Composition of the board",
+"The board shall have eleven members. Four of the members shall be elected from among employees in academic positions, one from among the technical and administrative employees, two from among the students, while four shall be external members. The Ministry designates one of the external board members to be the chair of the board. If the institution has an elected rector, cf. § 4-6, the rector joins the board in place of one member elected from among employees in academic positions.\nThe board itself may, with the support of at least half of the members of the board, adopt a composition of the board other than that laid down in the first paragraph. Employees in academic positions, technical and administrative employees, students and external members shall be represented on the board. None of the groups shall have a majority alone.\nThe board itself may by a two-thirds majority decide that the board shall have a majority of external members. Employees in academic positions, technical and administrative employees and students shall be represented on the board.\nThe Ministry may in special cases lay down another composition of the board or another board arrangement."
+],
+"ddbfd18e9e8d": [
+"Election and appointment of the board",
+"Board members who are employed at the institution, and their deputies, are elected for up to four years. Board members from the student group, and their deputies, are elected for up to one year. External board members, and their deputies, are appointed for up to four years.\nIf the temporary employees in academic positions make up more than 25 per cent of the employees in academic positions at the institution, they shall elect one of the board members from the employees in academic positions. There shall be a separate election for this group. Such a board member is elected for one year.\nThe Ministry may in special cases extend the board's term of office and the board members' period of service.\nThe boards of the institutions propose external board members and deputy members. For academies of the arts, proposals are put forward by the board of the academy and by Arts and Culture Norway. The Sámediggi (the Sami Parliament) appoints two of the external board members and one deputy member at the Sámi University of Applied Sciences. The Ministry appoints chairs of boards, unless the institution has an elected rector as chair of the board, and other external members and deputy members.\nA board member who has served continuously in the office for eight years at the beginning of a term may not be re-elected or reappointed to the board within the same group. The fact that a board member has served continuously in the office for eight years does not prevent the person concerned from being appointed or designated as chair of the board.\nThe requirements in § 28 of the Equality and Anti-Discrimination Act on representation of both sexes shall be met within the individual group.\nThe board itself lays down more detailed rules on the election of board members."
+],
+"4b4d1f3b9a8b": [
+"Employed rector",
+"The rector shall be employed for a fixed term unless the rector is elected under § 4-6. The board itself advertises the position and employs the rector. The appointment process shall ensure that the students and the employees are heard.\nThe rector is the general manager of the institution within the limits laid down by the board."
+],
+"c921f5eeadfb": [
+"Elected rector",
+"The rector may be designated by election if the board so decides. Both the institution's employees and external candidates may be elected as rector.\nAn elected rector is the chair of the board. On behalf of the board, an elected rector has the overall responsibility for and shall lead and supervise the institution's activities.\nThe rector is elected for a term of four years unless special reasons indicate another duration. A rector who at the beginning of the new term of election has served in the office for eight years continuously may not be re-elected. The board itself may decide that the pro-rector takes over if an elected rector leaves the office.\nAn elected rector who is not already permanently employed at the institution enters into a fixed-term position.\nIn the election of a rector, the votes of the employees shall be weighted 70–75 per cent in the count, and the votes of the students shall be weighted 25–30 per cent. If the rector is elected in a separate electoral assembly, the votes shall be weighted correspondingly.\nThe board itself lays down more detailed rules on the election."
+],
+"fa8308b70baa": [
+"Managing director",
+"If an institution has an elected rector under § 4-6, a managing director shall be employed at the institution.\nThe director shall be the head of the overall administrative activities at the institution within the limits laid down by the board."
+],
+"542579490a7c": [
+"The board's procedures",
+"The board itself shall lay down board instructions giving more detailed rules on the board's work and procedures. The board instructions shall, among other things, contain rules on which matters shall be considered by the board, and the rector's tasks and duties towards the board. The board instructions shall also contain rules for notice of meetings and the conduct of meetings.\nThe board shall be open about its work. The board's meetings shall be held in public unless the board decides otherwise."
+],
+"a87296484a53": [
+"Ordinary majority requirement and quorum",
+"The board makes decisions by an ordinary majority of the votes cast. In the event of a tie, the vote of the chair of the meeting is decisive.\nThe board has a quorum when more than half of the members take part in the board's consideration."
+],
+"6046d9bec8d6": [
+"Right to remove the board",
+"If the board by its actions puts the institution's activities at risk, the King in Council may remove the board and appoint a temporary board until a new board has been elected and appointed.\nThe King in Council may remove a board member if particularly weighty reasons so indicate or special circumstances weaken confidence in the board member."
+],
+"9f883571caf9": [
+"Organisation and management",
+"Private universities and university colleges shall be limited liability companies under the Limited Liability Companies Act or foundations under the Foundations Act.\nThe board of private universities and university colleges shall have representatives of students and employees. The board shall consist of at least five members. If the board has more than ten members, students and employees shall have at least two members each. The requirements in § 28 of the Equality and Anti-Discrimination Act on representation of both sexes shall be met within the individual electing and appointing constituency.\nThe board shall be open about its work.\nThe board shall establish and carry out systematic control measures to ensure that requirements laid down in or pursuant to this Act are met. The Ministry may issue regulations on such internal control.\nThe board shall ensure that the students receive the education that is presupposed as the basis for the accreditation, that all conditions for any public grants are met, and that the activities are conducted in accordance with acts and regulations.\nThe board itself shall make a decision that it is justifiable to start a new academic year. The decision shall be made before the start of studies."
+],
+"5a1c2397cd24": [
+"Delegation",
+"The board may delegate the decision-making authority to others at the institution unless it is laid down in the Act that the board itself shall make the decision, or there are other special restrictions on the right to delegate."
+],
+"05d1ac8e162d": [
+"Duty of confidentiality",
+"The rules on the duty of confidentiality in §§ 13 to 13 e of the Public Administration Act apply to private universities and university colleges."
+],
+"1e5b2b6c0d58": [
+"Requirement of gender balance",
+"Private universities and university colleges shall be regarded as public bodies under § 28 of the Equality and Anti-Discrimination Act on gender balance in public committees."
+],
+"57ee2b551d1f": [
+"Conditions for state grants",
+"Private institutions that are accredited as a university college, specialised university institution or university may, on application to the Ministry, be awarded state grants to cover operating costs for the accredited activities.\nPrivate university colleges that do not have institutional accreditation may nevertheless, on application to the Ministry, be awarded state grants to cover operating costs for studies that are accredited by NOKUT, if there are special needs in society for the activities.\nThe Ministry may issue regulations on conditions for state grants."
+],
+"33fd6ac27053": [
+"State grants, tuition fees and distributions",
+"Private universities and university colleges shall use state grants and tuition fees from the students for accredited studies and within the purpose of the Act.\nPrivate universities and university colleges that receive state grants shall let the grant and tuition fees benefit the students. The institutions may not make distributions.\nPrivate universities and university colleges that receive state grants shall charge tuition fees to students who are nationals of countries outside the EEA or Switzerland. For students who are covered by § 2-6 second paragraph, the institution itself decides whether it will charge tuition fees.\nPrivate universities and university colleges that do not receive state grants may not make distributions that lead to the equity becoming lower than 20 per cent of the value of the assets.\nThe Ministry may issue regulations on the use of state grants and tuition fees, including in the event of the winding up of accredited activities."
+],
+"a1e9df0188cc": [
+"Agreements with related parties",
+"Private universities and university colleges may not, in relation to related parties, enter into agreements or transfer funds on terms that deviate from what would have been laid down between independent parties. The institutions must be able to document that they do not have agreements on such terms.\nThe Ministry may require documentation from related parties that is needed in the supervision of private universities and university colleges under the first paragraph.\nThe Ministry may issue regulations on agreements with related parties, including on who is regarded as a related party, and requirements for documentation."
+],
+"cdad8e5710ed": [
+"Supervision of private universities and university colleges",
+"The Ministry shall supervise private universities and university colleges.\nThe private institutions shall make arrangements so that the Ministry can carry out the supervision. The Ministry may require necessary and relevant information and explanations in order to be able to carry out the supervision.\nThe Ministry may require the institution's auditor and accountant to disclose information under the second paragraph without a statutory or agreed duty of confidentiality being an obstacle to this.\nThe Ministry may issue regulations on supervision under this section."
+],
+"5e0c42a84f40": [
+"Duty to report and duty to notify",
+"Private universities and university colleges shall report accounting information.\nThe private institutions shall give separate notice to the Ministry before a merger, demerger, sale, conversion or winding up of the enterprise.\nThe Ministry may issue regulations on the institutions' duty to report and duty to notify, including on what the reports and notices shall contain, and how they shall be drawn up."
+],
+"d835b596bcda": [
+"Requirements for accounts and auditing",
+"Private universities and university colleges that are small undertakings under the Accounting Act shall follow the rules in the Accounting Act for medium-sized undertakings. The exception from the duty to audit in § 2-1 of the Auditors Act, cf. § 7-6 of the Limited Liability Companies Act, does not apply to private universities and university colleges.\nPrivate universities and university colleges shall have a financial separation between the accredited and the non-accredited parts of the enterprise. It shall be evident from the accounts that the institutions maintain such a separation.\nThe Ministry may issue regulations on requirements for accounts, documentation and auditing."
+],
+"e53098b6ede6": [
+"Order to rectify",
+"If the Ministry discovers a breach of the rules laid down in or pursuant to this Act or in the basis for the grant, the Ministry may order private universities and university colleges to rectify the matters within a given time limit."
+],
+"10388115674d": [
+"Claim for repayment of state grants",
+"If state grants are used in contravention of the rules laid down in or pursuant to this Act or in the basis for the grant, the Ministry may demand repayment of the grant. A decision on repayment of state grants is a basis for enforcement of an attachment of assets."
+],
+"81571c903ebb": [
+"Coercive fines and administrative fines",
+"The Ministry may impose coercive fines on private universities and university colleges to ensure that orders to rectify under § 6-7 are complied with. The coercive fine shall be set as a continuous daily fine from the expiry of the time limit set in the order and until the order has been complied with.\nThe Ministry may impose administrative fines on private universities and university colleges if an institution or someone acting on behalf of the institution intentionally or negligently contravenes rules laid down in or pursuant to this Act.\nThe Ministry may issue regulations on coercive fines and administrative fines under this section."
+],
+"f1f9ff9e8c96": [
+"Withdrawal of accreditation",
+"If private universities or university colleges do not comply with orders to rectify serious matters within a given time limit, cf. § 6-7, the Ministry may withdraw the accreditation of the institution or study programme.\nThe Ministry may issue regulations on the procedure for withdrawal of accreditation under the first paragraph."
+],
+"76370252446d": [
+"Equality",
+"Universities and university colleges shall work actively, purposefully and systematically for equality between the sexes, for other equality and to prevent discrimination, cf. § 26 of the Equality and Anti-Discrimination Act.\nIf one sex is clearly under-represented within a category of teaching and research positions, those who are of that sex shall be specifically encouraged to apply. If applicants are equally or approximately equally qualified, weight shall be given to achieving equality between the sexes."
+],
+"698e2636186a": [
+"Appointment to teaching and research positions",
+"Teaching and research positions shall be advertised with qualification requirements unless otherwise laid down in this Act with its regulations or in a collective agreement.\nAppointments to teaching and research positions shall be made on the basis of a recommendation. The recommendation shall be based on the qualification requirements in the advertisement and an assessment by an expert committee. Both sexes shall be represented on the expert committee. For positions where competence in education is required, it shall be assessed separately whether the applicants meet the requirements. The board itself decides who shall make the recommendation, and lays down more detailed rules on recommendations.\nThe appointing body may in special cases depart from the requirement of an expert assessment for teaching and research positions that are not associate professor-level positions (førstestillinger) or professorships.\nThe board may establish one or more appointment committees that shall appoint persons to teaching and research positions. The board itself shall determine the composition of the appointment committees. The students shall be represented on the appointment committee unless the board unanimously decides otherwise.\nThe Ministry may issue regulations on the procedure and criteria for appointment and promotion in teaching and research positions."
+],
+"9d44e44d7a96": [
+"Temporary appointment to teaching and research positions",
+"If no applicants satisfy the qualification requirements for appointment to an advertised teaching and research position and it is absolutely necessary because of the teaching situation to appoint someone, a university or a university college may appoint an applicant temporarily for up to one year in a lower position. The applicant must meet the qualification requirements for the lower position.\nLeave to which the employee is entitled by statute or collective agreement shall not be included when calculating the period of appointment under the first paragraph."
+],
+"aa225201d971": [
+"Special rules on appointment for state universities and university colleges",
+"At state universities and university colleges, the board itself shall appoint heads of department and the administrative head. The board itself may decide that a head of department shall appoint the head of a basic unit."
+],
+"5b9e29d48988": [
+"Substitute for an elected or fixed-term head at state universities and university colleges",
+"At state universities and university colleges, a substitute for an employee who is on leave in order to be an elected or fixed-term head shall leave the position without notice of termination after four years.\nIf the substitute post has lasted for more than three years, the person shall if possible be offered another suitable position in the enterprise. The substitute also has a preferential right to appointment in the state service on the same conditions as under § 24 of the State Employees Act."
+],
+"e082b6bbb7f2": [
+"Fixed-term appointment",
+"Fixed-term appointment may be used for\na. rector\nb. pro-rector\nc. head of department and basic unit\nd. teaching and research positions where creative or performing artistic competence is an essential element of the competence required\ne. positions on tenure-track terms\nf. postdoctoral fellows\ng. doctoral research fellows\nh. specialist candidates\ni. research assistants\nj. student ombud\nThe fixed term under the first paragraph letters a, b and c shall be four years. No one may be employed for a fixed term under letters a and b for a continuous period of more than eight years, and not more than twelve years under letter c. If special reasons so indicate, the Ministry may, on a proposal from the board, set a fixed term other than four years.\nThe fixed term under the first paragraph letter e shall be six to seven years. The fixed term under the first paragraph letters f and g shall be three to four years. The fixed term under the first paragraph letter h shall be two to four years. The fixed term under the first paragraph letter i shall be up to two years. The fixed term under the first paragraph letters d and j shall be four to six years.\nFor positions under the first paragraph letters d to i, no one may be employed for more than one fixed term in the same category of position at the same institution. For positions under the first paragraph letter j, no one may be employed for a fixed term for a continuous period of more than twelve years.\nThe Ministry may issue regulations on the procedure and criteria for appointment, on duration and on the scope and content of the work for positions under the first paragraph letters f to i. The Ministry may issue regulations on the calculation of the period of employment for doctoral research fellows under § 9 of the State Employees Act.\nFor positions under the first paragraph letter e, the Ministry may issue regulations on conditions for appointing to the position and on duration. If the competence requirements laid down are met, the person concerned shall be appointed to a permanent position on the expiry of the fixed term."
+],
+"0a287c12b420": [
+"Special rule on secondary posts",
+"Universities and university colleges may appoint persons to secondary posts for a fixed term in up to 20 per cent of a teaching and research position.\nThe fixed term shall be from two to six years.\nIf special reasons so indicate, the institutions may appoint persons to secondary posts without the position having first been advertised.\nThe Ministry may issue regulations on duration."
+],
+"11f49b840a67": [
+"Appointment without advertisement",
+"If special reasons so indicate, the board itself may appoint persons to teaching and research positions without the positions having first been advertised. This does not apply if more than one member of the board opposes it.\nIf special reasons so indicate, the board of state universities and university colleges may itself appoint persons to positions such as pro-rector or head of department and basic unit without the position having first been advertised."
+],
+"b4520ae5d5e3": [
+"Exclusive right to use certain position titles",
+"The position title professor may be used only of positions at the highest scientific or artistic level at universities and university colleges.\nA person who has held a position as professor for at least ten years, or who after a shorter period of service is pensioned from such a position, has the right to use the title after leaving the position.\nA person who has been summarily dismissed or has been deprived by judgment of his or her position as professor does not have the right to use the position title professor.\nA person who intentionally or negligently uses the title professor in contravention of this section, alone or as part of a title, may be punished by fines.\nThe Ministry may issue regulations providing that other titles of teaching and research positions shall be given corresponding protection."
+],
+"1beb57350bc6": [
+"Appeal against decisions on disciplinary sanctions, termination, suspension and summary dismissal at state universities and university colleges",
+"Appeals against decisions on disciplinary sanctions, termination, suspension and summary dismissal are decided by the board itself or by the Ministry when the decision was made by the board."
+],
+"07900cda88d0": [
+"Requirements for admission to higher education",
+"Applicants shall have general university admissions certification in order to be qualified for admission to studies at universities and university colleges. General university admissions certification means completed and passed Norwegian upper secondary education preparing for higher studies.\nThe Ministry may issue regulations on general university admissions certification and on other education or a combination of education and work experience also being able to give general university admissions certification.\nThe Ministry may issue regulations on exceptions from the requirement of general university admissions certification for certain studies or courses.\nThe Ministry may issue regulations providing that the institutions may in special cases grant applicants an exemption from the requirement of general university admissions certification for admission to a particular programme of study if the applicants have the necessary academic qualifications for the programme concerned.\nThe Ministry may issue regulations on special admission requirements if consideration for the completion of the programme of study or the practice of the profession makes it necessary.\nThe Ministry may issue regulations on admission to master's degree studies. The institutions may issue regulations on minimum academic requirements for admission to master's degree studies."
+],
+"0c349e6519c7": [
+"Admission on the basis of prior learning and experience",
+"Universities and university colleges may give an applicant who is 25 years of age or older in the year of admission, and who does not have general university admissions certification, admission to a programme of study if the applicant on the basis of prior learning and experience has the necessary academic qualifications for the programme concerned."
+],
+"6771f9f9f212": [
+"Regulation of admission to a particular programme of study",
+"The Ministry may issue regulations on regulation of admission to a particular programme of study if it is necessary following an overall assessment of the education in the country.\nIf considerations of capacity or resources so require, the board itself may regulate admission to a particular programme of study or parts of it within the limits and objectives set by the Ministry."
+],
+"cc33b78dbfa4": [
+"Ranking",
+"The Ministry may issue regulations on the ranking of applicants for admission to studies at universities and university colleges, including on positive differential treatment in admission to a particular programme of study."
+],
+"e625f7672f4e": [
+"Conduct of admissions",
+"The Ministry may issue regulations on national coordination of admission to studies at universities and university colleges and on documentation, case processing and the handling of appeals.\nThere shall be separate admission to studies for higher degrees.\nThe institutions and the national admissions service may process personal data about an applicant when it is necessary in order to process an application for admission. Data mentioned in Articles 9 and 10 of the General Data Protection Regulation may be processed if the data subject has provided the data or has given permission for them to be obtained.\nThe Ministry may issue regulations on the processing of personal data in the conduct of admissions, including on the purpose of the processing, responsibility as controller, which personal data may be processed, the use of automated decisions and on the right to collection, further processing, disclosure of and access to personal data."
+],
+"6da78be8981d": [
+"Academic recognition of education from other Norwegian universities and university colleges",
+"Universities and university colleges shall recognise education from other Norwegian universities and university colleges as part of a student's education at the institution and with the same number of credits if the education gives a learning outcome corresponding to that laid down for the programme of study concerned at the recognising institution.\nWhere recognition is given, the student does not need to take corresponding courses again. Double credit shall not be given for the same academic content within the same degree.\nEducation that is accredited under the former Act on private university colleges or former arrangements for accreditation of higher education is treated as equal to accredited education under this Act."
+],
+"d5efa0263f1b": [
+"Academic recognition of education not regulated by this Act, and of documented prior learning and experience",
+"Universities and university colleges may recognise education from Norwegian institutions that are not regulated by this Act, foreign education that is not higher education, and documented prior learning and experience as part of a student's education at the institution if the student has achieved a learning outcome corresponding to that laid down for the programme of study concerned at the recognising institution.\nWhere recognition is given, the student does not need to take corresponding courses again, and the student shall be given credits corresponding to the learning outcome required for the programme of study concerned at the recognising institution."
+],
+"35cefd8b8b00": [
+"Academic recognition of foreign higher education",
+"Universities and university colleges may recognise foreign higher education as part of a student's education at the institution if the education gives a learning outcome corresponding to that laid down for the programme of study concerned at the recognising institution.\nIf the higher education was completed in a state that has ratified the Lisbon Convention or UNESCO's Global Convention, the institution shall recognise the education unless the institution can demonstrate substantial differences between the education for which recognition is sought and the education with which it is compared.\nWhere recognition is given, the student does not need to take corresponding courses again, and the student shall be given credits corresponding to the learning outcome laid down for the programme of study concerned at the recognising institution."
+]
+}
+}

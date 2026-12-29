@@ -1,0 +1,335 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"ea83d1d07f80": [
+"",
+"Scope"
+],
+"d3741dc060a4": [
+"",
+"Processing of information in credit information activities"
+],
+"74d378b5579c": [
+"",
+"Disclosure of credit information"
+],
+"616bb1767d29": [
+"",
+"Access and information to the data subject"
+],
+"0bbdb4a4b1ae": [
+"",
+"The period during which the information may be processed"
+],
+"74e748972f02": [
+"",
+"Commencement. Amendments to other Acts"
+],
+"88a319e1c21a": [
+"Material scope",
+"The Act applies to the disclosure and other processing of information as part of credit information activities unless otherwise provided in or pursuant to statute.\nThe following are not regarded as credit information activities:\na. notices from public registers of rights and encumbrances in real property or movable property,\nb. notices to the person to whom the information relates,\nc. the Brønnøysund Register Centre's processing of registers required by statute,\nd. notices from the Register of Mortgaged Movable Property of registered attachments of earnings and of proceedings resulting in \"nothing to attach\"."
+],
+"ba78875f26a2": [
+"Geographical scope",
+"The Act applies to the processing of credit information carried out in connection with the activities of the establishment of a controller in Norway, regardless of whether or not the processing takes place in Norway.\nThe King may by regulations decide that all or part of the Act shall apply to Svalbard and Jan Mayen."
+],
+"777944a2804f": [
+"Definitions",
+"In this Act, the following definitions apply:\na. personal data: any information relating to an identified or identifiable natural person; an identifiable natural person is a person who can be identified, directly or indirectly, in particular by means of an identifier, e.g. a name, an identification number, location data, an online identifier or one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person,\nb. credit information: information that sheds light on the creditworthiness of a natural or legal person,\nc. debt information: information as mentioned in the Debt Information Act § 2 letter d,\nd. credit information activities: activities consisting of the commercial or regular disclosure of credit information for the purpose of shedding light on creditworthiness,\ne. credit information register: any structured collection of information that is accessible according to specific criteria, whether the collection is centralised, decentralised or dispersed on a functional or geographical basis, and that is used in credit information activities,\nf. processing: any operation or set of operations performed on information about natural or legal persons, whether or not by automated means, e.g. collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or any other form of making available, alignment or combination, restriction, erasure or destruction,\ng. credit rating and credit score: a mathematically calculated score or code that describes a risk profile and is used to assess creditworthiness,\nh. debt collection agency: an undertaking that carries on debt collection activities in accordance with the Debt Collection Act."
+],
+"7e97ad357ce7": [
+"Relationship to the Personal Data Act and the General Data Protection Regulation",
+"The Personal Data Act and the General Data Protection Regulation apply to the processing of personal data in credit information activities unless otherwise provided by this Act."
+],
+"69c77e14a42d": [
+"Responsibilities of the controller and the processor",
+"The General Data Protection Regulation Articles 24, 26 and 28 to 34 on the responsibilities of controllers and processors apply correspondingly to the processing of information about legal persons in credit information activities."
+],
+"d37daafbe72c": [
+"Information that may be processed in credit information activities",
+"In credit information activities, basic data, credit information and debt information from debt information undertakings may be processed."
+],
+"532397087996": [
+"Special categories of personal data",
+"Personal data concerning racial or ethnic origin, political opinions, religion, philosophical beliefs or trade union membership, as well as the processing of genetic data and biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person's sex life or sexual orientation, cf. the General Data Protection Regulation Article 9 no. 1, may not be used in credit information activities."
+],
+"49f605cb8c0f": [
+"Information on criminal convictions and offences",
+"Information on the criminal convictions and offences of natural or legal persons or related security measures may not be used in credit information activities.\nThe first paragraph nevertheless does not apply to information on violations of the Penal Code §§ 392 to 394."
+],
+"91e90d6af727": [
+"Sources",
+"Credit information may be obtained from the following sources:\n1. publicly available sources,\n2. debt collection agencies,\n3. the Norwegian Mapping Authority and enterprises that pass on property information from the Norwegian Mapping Authority in accordance with the regulations on the disclosure, re-use and other processing of information from the land register and the cadastre,\n4. the National Population Register,\n5. the Directorate of Taxes,\n6. debt information undertakings,\n7. the data subject himself or herself,\n8. registers of credit blocks, cf. § 16.\nInformation on bankruptcy, compositions and debt negotiations may only be obtained from the Brønnøysund Register Centre and Norsk lysingsblad (the Norwegian Gazette)."
+],
+"7ad3f4d206c2": [
+"Debt collection information",
+"Debt collection information on claims against natural persons may not be used in credit information activities until one month after the debt collection agency has sent a writ of summons or a petition for legal steps in the case. In the event of any breach of a repayment agreement entered into with a debt collection agency, this restriction does not apply. If the payment agreement is resumed, the breach shall not be registered as a record of non-payment.\nRegistered debt collection information on legal persons may not be used in credit information activities until one month after the debt collection agency has sent a demand for recovery of the debt.\nIf several items of debt collection information relate to the same claim, the information shall be registered as one record."
+],
+"ed8ceb96e48e": [
+"Disputed claim",
+"Debt collection information originating from a disputed claim shall not be used in credit information activities. The claim shall be regarded as disputed if the debtor has objections to it, unless the objections are manifestly unfounded.\nA claim is no longer to be regarded as disputed when there is a basis for enforcement, cf. the Enforcement Act § 4-1. A final and enforceable decision occasioned by a disputed claim shall not be used in credit information activities if the data subject settles the claim within the time limit set by the court."
+],
+"cb7e65605d64": [
+"Credit rating or credit scoring of legal persons",
+"As a basis for the credit rating or credit scoring of legal persons, it is only permitted to make use of information about the legal person.\nInformation about persons in senior positions in the legal person may nevertheless be used as a basis for preparing a credit rating or credit score until the first accounts are available."
+],
+"741d0f901c91": [
+"Information on previous enquiries",
+"Information on previous enquiries for credit information may not be used in credit information activities."
+],
+"2301a2afbd86": [
+"Disclosure of credit information",
+"Credit information may only be disclosed to recipients who have an objective need for the information in connection with an assessment of creditworthiness.\nCredit information may only be disclosed on the basis of search criteria that give unique matches in the credit information register.\nCredit information shall be disclosed in writing. Access to direct searches in credit information shall not be given to private individuals.\nCredit information may be disclosed in the form of a credit rating or credit score for legal persons or a credit score for natural persons.\nAgreements to the effect that the recipient is to have future credit information disclosed to it (credit monitoring) may only cover information about legal persons.\nThe first paragraph does not prevent credit information from being disclosed\na. for use for journalistic purposes. Credit information about natural persons may only be disclosed for journalistic purposes in accordance with the Personal Data Act § 3 if the recipient could have obtained the same information from a publicly available source,\nb. to Statistics Norway, Norges Bank and the Financial Supervisory Authority of Norway for analysis, monitoring and statistical purposes. Such disclosure shall be free of charge for the recipient."
+],
+"44a9a5e04fcb": [
+"Disclosure of debt information",
+"Debt information about natural persons may only be disclosed in accordance with the Debt Information Act § 13."
+],
+"b1d016025193": [
+"Right to object to the disclosure of information (credit block)",
+"The data subject has the right to object to information being disclosed in credit information activities (credit block). If the data subject has registered a credit block, only information about the credit block may be disclosed.\nCredit information may nevertheless be disclosed to banks, credit undertakings or financing undertakings as part of the performance of their risk assessments required by statute, and to debt collection agencies.\nA person who wishes to register or cancel a credit block shall prove his or her identity by using electronic ID."
+],
+"3501717e88fa": [
+"Right of access and information to the data subject",
+"Natural persons have the right to receive an explanation of any credit score. The explanation shall satisfy the requirements of the General Data Protection Regulation Article 15 no. 1 letter h.\nLegal persons have a right of access corresponding to the right under the General Data Protection Regulation Article 15.\nBoth natural and legal persons may demand to be told what information about them has been disclosed in the last six months, to whom the information was disclosed, and from which sources the information was obtained.\nAccess shall be free of charge for the data subject. The exceptions in the General Data Protection Regulation Article 12 no. 5 apply correspondingly."
+],
+"705f06e713f6": [
+"Duty to send a duplicate",
+"When credit information about natural persons is disclosed, a duplicate, copy or other notice of the content of the credit information shall at the same time be sent free of charge to the data subject.\nThe duplicate letter shall in addition contain information on:\n1. the identity and contact details of the controller for the disclosure and, where applicable, of the controller's representative,\n2. contact details of the data protection officer, if relevant,\n3. the source from which the disclosed information was obtained,\n4. who has requested the credit information,\n5. the personal data on which any credit score is based,\n6. an explanation of the underlying logic in the calculation of any credit score,\n7. the date on which the credit assessment was carried out.\nThe duty to send a duplicate does not apply when credit information is disclosed to a debt collection agency to which this information has previously been disclosed in connection with the recovery of the same claim.\nThe duty to send a duplicate does not apply when credit information is disclosed to banks, credit undertakings and financing undertakings for use in risk and solvency assessments."
+],
+"c97616fcd2b8": [
+"Advance notice to natural persons",
+"When credit information about a natural person is registered in a credit information register, the controller shall immediately send a copy of the information to the data subject. The advance notice shall, in addition to the registered credit information, contain the information set out in the General Data Protection Regulation Article 14.\nThe duty to give advance notice does not apply to the registration of information on tax assessment from the Directorate of Taxes, to the registration of business interests from the Brønnøysund Register Centre or to the updating of basic data.\nNor does the duty to give advance notice apply to the obtaining of information on attachments and the obtaining of information on attachment proceedings and other enforcement proceedings when notice of such obtaining has been given in connection with the sending out of the enforcement officer's record."
+],
+"0c9d0f53d961": [
+"Rectification of incorrect information",
+"Registered natural persons shall, in the advance notice under § 19, be invited to request rectification of any incorrect information within 14 days of receipt of the advance notice. The newly registered information may not be used in credit information activities until the time limit has expired. Information that debt settlement or bankruptcy proceedings have been opened may nevertheless be used at the same time as the notice is sent.\nThe controller is responsible for, and shall be able to demonstrate, that information about both natural and legal persons that is processed as part of credit information activities is correct and, where necessary, up to date."
+],
+"4f73c6f83853": [
+"Period of use",
+"An item of information shall not be processed in credit information activities for longer than four years from the date on which the information was first lawfully registered, unless otherwise provided by this chapter.\nInformation that is rectified or erased at an earlier time at the source of the information shall be rectified or erased in the credit information activities as soon as the controller becomes aware of the change at the source."
+],
+"f9f56381060b": [
+"Claim with a longer period of use",
+"Information on enforcement proceedings in real property or movable property may be processed in credit information activities for as long as it is registered in the relevant public register.\nA claim that cannot be recovered by enforcement may be processed in credit information activities for a further four years if new legal steps are taken."
+],
+"2213bd6cd668": [
+"Debt settlement",
+"Information on the opening of debt negotiations under the Debt Settlement Act may not be processed in credit information activities if\na. the debt settlement case has been discontinued,\nb. a debt settlement has been established,\nc. the debt negotiation period has ended without notice having been received that a debt settlement has been established.\nInformation on the opening of debt negotiations may not be processed in credit information activities for longer than one year from the time of opening.\nInformation on a registered debt settlement in accordance with the Debt Settlement Act § 7-1 may be processed in credit information activities for as long as the settlement lasts."
+],
+"adadb14a438c": [
+"Claim that has been settled",
+"When a claim has been settled, the registration of the claim shall no longer be used in credit information activities."
+],
+"1717330cda2f": [
+"Historical archive",
+"Information that may no longer be processed in credit information activities, cf. §§ 21 to 24, shall be erased or transferred to a historical archive.\nThe information in the historical archive shall be erased or anonymised when it is no longer necessary for the purpose of the processing that the information be stored in identifiable form, and at the latest when ten years have passed from the time the information was first registered in the credit information activities."
+],
+"0ccea3c7bcce": [
+"Cessation of activities",
+"If the activities cease, the information shall be erased."
+],
+"b047e114c032": [
+"Administrative fines, coercive fines and compensation",
+"In the event of violation of the provisions of this Act, the General Data Protection Regulation Articles 82 and 83 no. 5 and the Personal Data Act §§ 26 to 30 apply correspondingly."
+],
+"2f6fb87ad946": [
+"Supervision and appeals",
+"The General Data Protection Regulation Articles 55 to 58 and the Personal Data Act §§ 20 to 25 apply correspondingly to supervision and appeals under this Act."
+],
+"9837e4c9d658": [
+"Regulations",
+"The King may by regulations issue further rules on credit information activities and the processing of information in such activities, including what information may be processed under § 6, and from which sources the information may be obtained in accordance with § 9.\nThe King may issue regulations on the coverage of the Norwegian Data Protection Authority's costs of checking compliance with this Act."
+],
+"fd850b6836bf": [
+"Commencement",
+"The Act enters into force from the time decided by the King."
+],
+"03bd9b4802dd": [
+"Amendments to other Acts",
+"From the time this Act enters into force, the following amendments are made to other Acts: – – –"
+],
+"e087015851a8": [
+"Purpose",
+"The Act shall strengthen the access of small and medium-sized businesses to liquidity, by the State offering risk relief to financial undertakings through a temporary guarantee scheme. The scheme shall ensure partially State-guaranteed loans to businesses facing an acute shortage of liquidity as a result of the outbreak of Covid-19."
+],
+"2f96abebedab": [
+"Scope",
+"The guarantee scheme applies to new loans granted from the commencement of the Act until 1 June 2020 by financial undertakings with a permit to carry on financing activities in Norway.\nThe Ministry may by regulations extend the period mentioned in the first paragraph."
+],
+"f0f4609ad5d1": [
+"Businesses that may receive guaranteed loans",
+"The guarantee scheme applies to loans to small and medium-sized businesses with activities in Norway that, because of the Covid-19 outbreak, face an acute shortage of liquidity.\nThe scheme applies only to loans to businesses that are expected to be profitable under normal market conditions. The scheme does not in any case apply to loans to businesses that were in financial difficulty as at 31 December 2019.\nThe Ministry may by regulations issue further rules on the conditions in this section, including which businesses are covered by the guarantee scheme, when a business is considered to have an acute shortage of liquidity, and on profitability."
+],
+"a57bf320c223": [
+"Guarantee",
+"The guarantee scheme covers 90 per cent of the financial undertaking's loss pro rata on each loan that satisfies the conditions in § 5 and that has been granted to businesses as mentioned in § 3. As the loan is repaid, the guaranteed amount is reduced proportionately. The total guarantee liability towards the individual financial undertaking is limited to the financial undertaking's share of the total limit of the guarantee scheme, cf. the second and third paragraphs.\nThe Ministry sets the total limit of the guarantee scheme by regulations following a decision of the Storting.\nThe Ministry issues rules by regulations on the individual financial undertaking's share of the total limit of the guarantee scheme, including on the redistribution of unused shares of the limit. In setting these, the Ministry shall take as its starting point the financial undertakings' market shares in the market for loans to small and medium-sized businesses, with loans to businesses in commercial property being excluded.\nThe Ministry may by regulations issue further rules on the State's guarantee liability."
+],
+"75fbeb96cb5b": [
+"Loans that qualify for a guarantee",
+"For a loan to be covered by the guarantee under § 4, it must:\na. not amount to more than twice the business's payroll costs in 2019, including social security contributions and costs of hired-in personnel, or 25 per cent of the business's turnover in 2019. If the business was established on 1 January 2019 or later and payroll costs are to be used as the basis of calculation, the loan shall not amount to more than the business's estimated payroll costs for the first two years of operation,\nb. not amount to more than 50 million kroner,\nc. as far as possible have the same terms as a corresponding loan to a corresponding borrower would have had in a normal market situation, and\nd. not have a term of more than 3 years.\nIn cases where there are special grounds, and based on a plan that quantifies the business's liquidity needs, the loan may be larger than under the first paragraph letter a if this is necessary to cover the business's liquidity needs for the next 18 months. If the borrower has several loans from the same financial undertaking under the guarantee scheme, each of the provisions in the first paragraph letters a and b and this paragraph applies to the sum of the loans.\nThe financial undertaking shall, in the reporting under § 7, document that the financial advantage of the guarantee has to the greatest possible extent been passed on to the borrower in the form of a reduced loan interest rate in accordance with the first paragraph letter c, and, where applicable, also in the form of a reduced guarantee premium, an increased loan limit or the like.\nThe first paragraph letter d does not prevent loans from being granted with a shorter term and extended within the limit of 3 years.\nThe Ministry may by regulations issue further rules on loans that qualify for a guarantee under this section, including setting additional conditions for loans to be covered by the guarantee and issuing rules on the provision of security and on what the loan may be used for."
+],
+"3267d6b4b1fa": [
+"Premium and conditions for the guarantee, etc.",
+"The Ministry may by regulations issue further rules on the premium and conditions that apply to the guarantee."
+],
+"8c20e2d91cf8": [
+"Administration and reporting",
+"The Ministry may by regulations issue further rules on administration, the reporting of loans granted, ongoing reporting and documentation."
+],
+"31b293d70557": [
+"Payment under the guarantee",
+"Guarantee amounts are paid on application from the financial undertaking. In the application, the financial undertaking shall document that the conditions for the guarantee are satisfied and that the borrower has defaulted on the loan agreement.\nIf the Ministry has assigned another body to process applications for payment of guarantee amounts, a refusal of an application for payment under the guarantee liability may be appealed to the Ministry.\nThe Ministry may by regulations issue further rules on payment of the guarantee amount, including rules on when default shall be considered to have occurred, time limits, case processing and documentation of claims, as well as simplified procedures for payment of guarantee amounts to the extent that this is justifiable."
+],
+"10570fefb685": [
+"Winding up of the scheme",
+"The guarantee scheme under this Act shall be wound up as soon as the guarantee liability under the Act has lapsed."
+],
+"fd64c01f0b28": [
+"Regulations",
+"The Ministry may by regulations issue further rules to supplement and implement this Act, including rules on limits for the guarantee, loans that are to be covered by the guarantee scheme and loans to others than businesses as mentioned in § 3. Rules as mentioned in the first sentence may depart from provisions of this Act if this is necessary to fulfil the purpose of the guarantee scheme."
+],
+"5f6df76cda99": [
+"Commencement",
+"The Act applies from the time decided by the King. The Ministry may issue further transitional provisions."
+],
+"8f5bcc4e83ad": [
+"",
+"The schemes for direct media support"
+],
+"c595ce091326": [
+"",
+"The Norwegian Media Authority and the Media Appeals Board"
+],
+"0e7d284827f9": [
+"",
+"Commencement"
+],
+"b771602484bf": [
+"Purpose",
+"The Act shall facilitate a diversity of editor-controlled journalistic media throughout the country by contributing to predictable financial conditions for the activities of the media and strengthened independence in the administration of media support."
+],
+"bcbd8bb5db5d": [
+"Geographical scope",
+"The Act also applies to Svalbard. The King may by regulations lay down special rules having regard to local conditions."
+],
+"4c898f7e26ae": [
+"Four-year policy signals for media support",
+"The Government shall propose fixed, long-term financial limits for NRK and the direct grant schemes for media support through four-year policy signals. Proposals for policy signals are presented to the Storting in a budget proposition the year after a general election to the Storting."
+],
+"210e7d29ccc6": [
+"Regulations on the grant schemes for direct media support",
+"The Ministry may issue regulations on the grant schemes for direct media support within the limits that follow from this chapter."
+],
+"6ceeef4425aa": [
+"Production grants to news and current affairs media",
+"The production grant to news and current affairs media shall stimulate a diversity of text-based news and current affairs media throughout the country, with broad journalistic content aimed at the general public. Furthermore, the scheme shall promote independent journalism characterised by high quality, particularly in news and current affairs media in markets that are too small to be sustainable, or in news and current affairs media that are alternatives to the leading news media in the various media markets.\nThe production grant is given as an operating grant. The conditions for receiving grants shall to the greatest possible extent be objective and contribute to predictability for the grant recipients."
+],
+"a9c8bee60eb9": [
+"Production grants to Sami news and current affairs media",
+"The production grant to Sami news and current affairs media shall facilitate democratic debate and the formation of opinion in Sami society and stimulate the production of broad journalistic content aimed at the Sami population. The scheme shall also promote the development of the Sami languages. Grants may be given to news media that have the Sami population as their main target group, or that publish news and current affairs content in Sami languages on a fixed and regular basis.\nThe grant is given as an operating grant. The conditions for receiving grants shall to the greatest possible extent be objective and contribute to predictability for the grant recipients."
+],
+"40ded9171c23": [
+"Innovation and development grants",
+"The innovation and development grant shall promote media diversity and an informed public debate by stimulating editorial, content-oriented innovation and development in news and current affairs media, particularly in small, local media."
+],
+"8b19e273810c": [
+"Grants to local audio and audiovisual media",
+"The grant scheme shall promote media diversity, freedom of expression and the strengthening of the democratic function of local audio and audiovisual media in society, by stimulating a broad range of high-quality content, digitalisation, innovation, competence development, cooperation between different local media and a financially sustainable operating basis for the local audio and audiovisual media."
+],
+"386aa1e257d1": [
+"The Norwegian Media Authority's tasks in the administration of media support",
+"The Norwegian Media Authority processes applications, makes decisions on the award of grants, pays out grants and checks the use of the grant funds in accordance with the grant schemes for direct media support, cf. chapter 2.\nThe Norwegian Media Authority pays out grants to NRK in accordance with the Storting's budget decision.\nThe Norwegian Media Authority administers the funds for commercial public service broadcasting in accordance with the Storting's budget decision and the agreement on commercial public service broadcasting in force at any given time."
+],
+"53a56f7ae117": [
+"Authority to issue instructions and review of decisions",
+"The King may not instruct the Norwegian Media Authority or the Media Appeals Board on decisions in individual cases. Nor may the King reverse decisions of the Norwegian Media Authority or the Media Appeals Board or make a decision in a case that falls under their authority under regulations issued pursuant to this Act.\nThe Media Appeals Board is the appeals body for the Norwegian Media Authority's individual decisions on grants under regulations issued pursuant to this Act."
+],
+"a0df5d613ae7": [
+"Legal action",
+"Legal action concerning the Norwegian Media Authority's decisions pursuant to this Act shall be brought against the State represented by the Norwegian Media Authority.\nLegal action concerning the Media Appeals Board's decisions pursuant to this Act shall be brought against the State represented by the Appeals Board for Media Cases."
+],
+"3c3a57709e28": [
+"Commencement",
+"The Act applies from the time decided by the King."
+],
+"f0cb2f0183d3": [
+"Purpose of the Act",
+"The purpose of the Act is to ensure compliance with Norway's obligations under EEA law and other international law in the field of State aid. The Act shall also contribute to an efficient and sound processing of State aid cases."
+],
+"c9f60f93564c": [
+"Scope",
+"The rules in §§ 3 to 14 apply to:\na. State aid that satisfies the conditions in the EEA Agreement Article 61 no. 1\nb. De minimis aid under the rules in Regulation (EU) no. 2023/2831, as incorporated in the EEA Agreement Annex XV no. 1ea\nc. De minimis aid to undertakings providing services of general economic interest under the rules in Regulation (EU) no. 2023/2832, as incorporated in the EEA Agreement Annex XV no. 1ha.\nThe Ministry may issue regulations on the implementation in Norwegian law of procedural rules for aid regulated by the EEA Agreement.\nThe rules in §§ 15 to 17 apply to measures covered by the OECD Agreement on normal competitive conditions in the shipbuilding industry and the WTO Agreement on Subsidies and Countervailing Measures."
+],
+"14637ea6df90": [
+"State aid through the tax and duty system",
+"In the award and control of State aid granted through the assessment of taxes as mentioned in the Tax Administration Act § 1-1, the Tax Administration Act applies as far as appropriate.\nThe same applies to the recovery of unlawful aid, but in such a way that § 12 first paragraph and second paragraph second and third sentences and § 14 third sentence of this Act also apply. The time limits for amendment in the Tax Administration Act § 12-6 do not apply if ESA has made a decision on recovery.\nRecipients of State aid as mentioned in the first paragraph shall, for at least ten years after the aid was awarded, retain information that is necessary to check that the award is in accordance with the aid rules.\nThe Ministry may issue regulations on the award, control and recovery of State aid as mentioned in the first paragraph. Such regulations may make exceptions from the rules in the Tax Administration Act, the Tax Payment Act and the Debt Collection by the State Act to the extent necessary to fulfil obligations under EEA law."
+],
+"6cab88555ccc": [
+"Duty to notify",
+"The aid grantor shall send notification of new State aid to the EFTA Surveillance Authority (ESA) before the aid is put into effect. The notification is sent to the Ministry, which forwards it to ESA. The duty covers new aid schemes, individual awards outside aid schemes, individual awards within an aid scheme where the duty to notify follows expressly from the aid scheme's basis in EEA law, and alterations to existing aid, as defined in the Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice (SCA) Protocol 3 Part II with supplementary provisions.\nThe first paragraph does not apply to State aid that:\na. was put into effect before the EEA Agreement entered into force\nb. has been approved by ESA or by the EFTA States by common accord in accordance with Article 1 no. 2 of Part I of Protocol 3 to the SCA\nc. is deemed to be approved in accordance with Article 4 no. 6 of Part II of Protocol 3 to the SCA\nd. is deemed to be existing aid under Article 15 of Part II of Protocol 3 to the SCA\ne. did not constitute State aid when it was put into effect, but which, without having been altered, satisfies the conditions for being State aid because of developments in the EEA.\nMeasures that become State aid as a result of an activity being liberalised by EEA law are covered by the first paragraph after the date set for the liberalisation.\nThe Ministry may issue regulations on which aid measures are covered by the duty to notify under the first paragraph, the time limit for sending notification and what information may be required to be submitted."
+],
+"e31b4c5e370b": [
+"The standstill obligation",
+"State aid covered by the duty to notify under § 4 first paragraph may only be put into effect when ESA has made a decision, or is deemed to have made a decision, approving the aid."
+],
+"cf3a57db50e4": [
+"Simplified notification of State aid",
+"The aid grantor shall send a simplified notification to ESA of State aid awarded in accordance with the General Block Exemption Regulation in the EEA Agreement Annex XV no. 1j (Regulation (EU) no. 651/2014). The aid grantor sends the notification to the Ministry, which forwards it to ESA.\nThe Ministry may issue regulations on which aid measures are covered by the duty to send a simplified notification, the time limit for sending notification and what information is to be included in the notification."
+],
+"9cedc8b9c124": [
+"Procedural rules for State aid",
+""
+],
+"417becf7d812": [
+"Duty to register",
+"The aid grantor shall register information on State aid in the State Aid Register. The State Aid Register shall be a publicly available register.\nThe Ministry may issue regulations providing that the aid grantor shall register information in the State Aid Register on State aid awarded and paid out, on aid schemes on which the aid is based, and on the scope, content and timing of the duty to register."
+],
+"bb87051fe1ff": [
+"Duty to provide and retain information",
+"Aid grantors may require aid recipients to submit, within a specified time limit, information that is necessary to check that the rules on State aid are complied with. The aid recipient shall then submit the information notwithstanding any duty of confidentiality. This nevertheless does not apply if there is a duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117, 119 and 120.\nThe Ministry may require aid grantors, aid recipients, other market participants and other public authorities to submit, within a specified time limit, information that is necessary to check that the rules on State aid are complied with. The first paragraph second and third sentences then apply correspondingly.\nNorwegian authorities may, notwithstanding any duty of confidentiality, give ESA all information that is necessary for that body's enforcement of the EEA Agreement's rules on State aid.\nUnless otherwise provided by the basis in EEA law for the aid, aid grantors shall retain information that is necessary to check whether all awards are in accordance with the aid rules for at least ten years. Information that otherwise concerns the aid scheme as such shall be retained for at least ten years after the last award under the aid scheme."
+],
+"b56790555dc6": [
+"Control of State aid awarded under an aid scheme",
+"The aid grantor shall check that the award of State aid under an aid scheme takes place in accordance with the conditions laid down in the basis in EEA law for the aid, and establish sound procedures to ensure that this is complied with. The aid grantor shall obtain necessary information from the aid recipient to check whether the award is compatible with the rules on State aid, including whether the aid recipient has received State aid from other public bodies.\nThe aid grantor shall, where necessary, obtain information to check whether State aid awarded is being used lawfully.\nThe Ministry may issue regulations on the aid grantor's control of awards under aid schemes."
+],
+"e325bb528470": [
+"Alteration of aid schemes",
+"If ESA has proposed appropriate measures that are binding on Norway, the aid grantor shall implement the measures without undue delay. The same applies to the implementation of appropriate measures that are laid down in ESA's guidelines on State aid and that Norway has accepted.\nThe aid grantor shall be consulted before Norway accepts ESA's proposal for appropriate measures."
+],
+"f4edaacedf22": [
+"Inspection and securing of evidence",
+"If ESA has serious doubts as to whether ESA's decision on an individual award outside aid schemes, or an individual award within an aid scheme where the duty to notify follows expressly from the aid scheme's basis in EEA law, has been complied with, the Ministry shall on request allow ESA to carry out an on-site inspection. Such an inspection may nevertheless only be carried out when the court has made a decision granting access to secure evidence.\nThe Norwegian Competition Authority shall submit a petition for the securing of evidence under the first paragraph to the district court. The decision is made without the person to whom the decision relates being given the opportunity to comment, and without the decision being communicated to the person concerned before the securing of evidence is put into effect. An appeal against the decision does not have suspensive effect. The Criminal Procedure Act § 200, § 201 first paragraph, §§ 117 to 120 cf. §§ 204, 207, 208, 209, 213 and chapter 26 apply correspondingly.\nIf ESA so requires, the aid recipient shall, during such an inspection\na. give access to its own property\nb. give an oral statement on the spot\nc. give access to and copies of accounts and other business documents.\nThe Ministry may be present at ESA's inspection and appoint representatives of Norwegian authorities to take part in on-site investigations. The Norwegian Competition Authority may require the police to assist ESA in putting into effect decisions on the securing of evidence.\nThe Ministry may issue regulations on the securing of evidence and the processing of surplus information."
+],
+"5e91dff89d17": [
+"Recovery of unlawful aid",
+"The aid grantor shall demand that State aid awarded in contravention of § 5 be paid back. If ESA has made a decision on the recovery of unlawful aid, the aid grantor shall demand the aid back in accordance with the decision.\nOn a demand under the first paragraph, the aid recipient shall pay back the aid. The duty lapses if ESA decides that the aid is compatible with the EEA Agreement. The same applies if recovery of the aid would be contrary to general principles of EEA law.\nThe aid grantor's duty to demand recovery under the first paragraph second sentence is deferred if the EFTA Court decides that the implementation of ESA's decision shall be deferred until the EFTA Court makes its decision.\nA demand for recovery of State aid under the first paragraph falls due for payment two months after the decision on recovery has been received by the aid recipient. The aid grantor may extend the time limit if there are strong reasons for doing so. If ESA has made a decision on recovery, an extension of the time limit may only be given if ESA consents to it.\nA decision on recovery under this section is a basis for enforcement by execution lien.\nInterest shall be paid on the amount to be paid back under the first paragraph. The interest is calculated from the day on which the aid was placed at the recipient's disposal until recovery takes place. The interest rate is the rate set by ESA.\nThe Ministry may issue regulations on the conditions for and implementation of the recovery of unlawful aid."
+],
+"056db94e39a7": [
+"Limitation of claims for recovery",
+"Claims for recovery of State aid under § 12 become time-barred under the provisions of the Limitation Act. The limitation period runs from the time a decision demanding recovery of aid is made. Legal action brought by a third party against the aid grantor concerning the duty of recovery has the same effect as legal action under the Limitation Act § 15.\nThe Ministry may issue regulations on limitation under the first paragraph."
+],
+"a15aae65cdd2": [
+"Right to bring a demand for recovery",
+"The aid grantor may make an individual decision under § 12 demanding recovery of unlawful aid for up to three years after the aid was awarded. The time restriction does not apply if ESA has made a decision on recovery. If a third party brings legal action against the aid grantor concerning the duty of recovery under § 12, the time limit is suspended until the court has made a final decision in the case."
+],
+"17389595c559": [
+"Duty to notify",
+"Measures that are notifiable under the OECD Agreement on normal competitive conditions in the shipbuilding industry shall be notified to the Ministry by the party putting the measure into effect."
+],
+"b04e088729ee": [
+"Reporting",
+"The Ministry may order the party responsible for a measure to report on measures that have been put into effect and that are covered by the OECD Agreement on normal competitive conditions in the shipbuilding industry or the WTO Agreement on Subsidies and Countervailing Measures."
+],
+"03577bf96b41": [
+"Reversal of benefits",
+"The Ministry may make individual decisions on the reversal of benefits given in contravention of the OECD Agreement on normal competitive conditions in the shipbuilding industry or the WTO Agreement on Subsidies and Countervailing Measures."
+],
+"96a63db5f899": [
+"Amendments to other Acts",
+"From the time the Act enters into force, the following amendments are made to other Acts:\n1. Act of 27 November 1992 no. 117 on State aid is repealed.\n– – –"
+]
+}
+}

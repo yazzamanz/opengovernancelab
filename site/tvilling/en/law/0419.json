@@ -1,0 +1,375 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"ed29d4938d34": [
+"",
+"Conditions for and assessment of compensation"
+],
+"bc004b2b5088": [
+"",
+"Decision-making authority, requirements for the application, case processing, etc."
+],
+"e1764f2f6911": [
+"",
+"Right of appeal and right to bring legal action"
+],
+"5ece7af89034": [
+"Purpose",
+"The purpose of the state compensation scheme for natural damage is to provide compensation after a natural disaster so that the injured party can continue their activity."
+],
+"a350916f174c": [
+"Scope of the Act",
+"Compensation is provided under this Act for natural damage to real property and movable property in Norway. For Svalbard, Jan Mayen and the dependencies, the Act applies to the extent and with the local adaptations that the King decides.\nCompensation is not provided if it is possible to insure against the damage through an ordinary insurance scheme, or if the injured party actually has the damage covered by insurance.\nThe Act does not cover damage to standing crops.\nThe Act does not cover storm damage to forest. The King may by regulations decide that such damage may nevertheless be covered.\nThe Act does not cover petroleum activities."
+],
+"bc5cbc73459e": [
+"Persons entitled to compensation",
+"Owners of real property and movable property are entitled to compensation under this Act.\nGround lessees and other holders of rights may also claim compensation if they can substantiate that they have the financial interest in and the right of disposal over the damaged object. This also applies in cases where the damage has occurred on property as mentioned in the third paragraph.\nDamage to property belonging to the State, a municipality or a county authority is not compensated. The same applies to property belonging to a company, undertaking or foundation, etc. that has been formed by the transfer of funds from the State, a municipality or a county authority, or in which any of these has a prominent financial interest."
+],
+"2626ebe65220": [
+"Conditions for compensation",
+"Compensation is provided for natural damage that is directly due to a natural disaster, such as a landslide or avalanche, storm, flood, storm surge, earthquake or volcanic eruption.\nIn special cases, full or partial compensation may be provided for damage that is a closely related consequence of the natural disaster, even if the requirement of causation under the first paragraph is not met.\nFull or partial compensation may also be provided for damage directly due to precipitation or drifting ice when special circumstances so indicate."
+],
+"81057a7d10d3": [
+"Basis for the assessment of compensation",
+"The compensation is determined on the basis of the cost of necessary measures to return the damaged object to the same condition as immediately before the time of the damage.\nIf the cost of restoration is substantially greater than the value in use, or restoration cannot take place for other reasons, the reduction in value caused by the damage is compensated.\nLost movable property is compensated at its replacement value at the time of the damage.\nThe price conditions at the time of the damage are used as the basis for the assessment of costs.\nExpenses for protective measures are not compensated unless otherwise provided by this Act."
+],
+"5bc4281cac9d": [
+"Reduction",
+"Compensation under § 5 may be reduced or, depending on the circumstances, refused entirely when:\na. the damage has affected property where the cost of restoration exceeds the value in use,\nb. the occurrence or extent of the damage is wholly or partly due to weak construction compared with the stresses to which the property can be expected to be exposed, poor maintenance or lack of supervision,\nc. the injured party can be blamed for not having prevented the damage or limited its extent,\nd. the restoration entails an increase in the value of the damaged object.\nIn decisions under the first paragraph letters b and c, weight shall be given to the injured party's ability to realise what requirements must be set, the injured party's opportunity to remedy the defect and the circumstances otherwise. No reduction shall be made if the injured party is only slightly to blame."
+],
+"03e1bc7ee684": [
+"Coverage of additional costs",
+"On application from the injured party, a grant may be provided to cover additional costs when the damage is repaired in such a way that the risk of natural damage is reduced.\nThe King may by regulations lay down conditions and further rules for the coverage of additional costs."
+],
+"4fcf3ec02f16": [
+"Rescue costs",
+"Compensation may be provided for reasonable and necessary outlays that the injured party has incurred to avert the natural damage or to limit the extent of the damage.\nThe King may by regulations lay down conditions and further rules for the coverage of rescue costs."
+],
+"660445d5f10b": [
+"Excess and minimum payment",
+"In the case of compensation for natural damage under this Act, an excess determined by the King shall be deducted. The King may by regulations issue rules on the excess.\nThe King may by regulations issue rules providing that if the amount of compensation does not exceed a specified amount, no compensation shall be paid."
+],
+"c1ba9c62458a": [
+"Reduction of compensation in the event of major natural disasters",
+"If, after a major natural disaster, sufficient funds are not appropriated to cover the claims that the injured parties have under the provisions of the Act, the compensation may be reduced. Compensation already determined but not paid for damage that occurred before the disaster may be reduced to the same degree. Consideration shall nevertheless be given to whether this would be unreasonable towards injured parties who have incurred obligations in order to have the damage restored. Corresponding reductions may be made in the compensation for damage that occurs later in the current and the coming budget year. The decision may not be appealed."
+],
+"cc93da643846": [
+"Responsible authority",
+"The Norwegian Agriculture Agency decides applications for natural damage compensation under this Act."
+],
+"864395106d85": [
+"Submission of applications and time limit for applications",
+"An application for compensation is to be made to the Norwegian Agriculture Agency on the prescribed form within three months after the damage occurred. If the time limit for applications has been exceeded, the application may be processed if special reasons so indicate."
+],
+"2a280db63412": [
+"Documentation and valuation",
+"The injured party shall, through the application, document that natural damage has occurred and what costs are necessary to restore the damage.\nThe Norwegian Agriculture Agency may obtain a valuation when this is considered necessary to clarify the case.\nThe King may by regulations issue further rules on the content of the application and on valuation."
+],
+"f93e49e1a083": [
+"Payment and use of the compensation",
+"Compensation for restoration of the damage is paid when the injured party can document that restoration has taken place. On application, the injured party may have the compensation paid for free disposal if there are special reasons. The compensation lapses if restoration has not taken place within three years after the compensation was finally determined. The Norwegian Agriculture Agency may extend the time limit on application from the injured party.\nAn advance on the compensation may be paid on application from the injured party. Payment may be made conditional on the injured party documenting that the advance is to be used in accordance with the compensation decision. Decisions on advances may not be appealed.\nPayment of compensation for free disposal and compensation under § 5 second and third paragraphs takes place as soon as the decision has been made.\nThe King may by regulations issue further provisions on conditions, documentation and control for payment of the compensation."
+],
+"730048243866": [
+"Disputes concerning who is entitled to compensation",
+"In the event of a dispute concerning who is entitled to natural damage compensation, the owner takes precedence over the lessee and other holders of rights. This does not apply if the lessee or holder of rights is entitled, by agreement or a final and enforceable decision, to restore the damage.\nIf both the owner and the lessee or another holder of rights are entitled to compensation, the holders of rights may not oppose the entire compensation being paid to the person who has restored the damage."
+],
+"e9c6e1d263c1": [
+"Recourse",
+"If acts or omissions by a third party have contributed to the damage becoming more extensive than it would otherwise have been, any claim for compensation that the injured party has against the third party passes to the State to the extent that compensation is paid under this Act.\nThe King may by regulations issue further provisions on the processing of claims under the first paragraph, including provisions on advance notice."
+],
+"87cad3a4d2ed": [
+"Repayment",
+"If an injured party has received compensation contrary to honesty and good faith, repayment of the amount may be claimed.\nRepayment of incorrectly paid compensation may also be claimed if the injured party or someone who has acted on the injured party's behalf has provided incorrect or incomplete information, or when the injured party has had the loss covered in another way. The same applies if the payment is due to an error by the Norwegian Agriculture Agency or another body that makes payments on behalf of the Norwegian Agriculture Agency."
+],
+"67a54d4aeb53": [
+"Assignment and transfer of compensation",
+"Claims for compensation under this Act may not be assigned without the consent of the Norwegian Agriculture Agency. Claims for compensation may not be made subject to an execution lien or arrest, or be included in a bankruptcy estate or insolvent estate of a deceased person.\nThe amount of compensation may be transferred to the person who is to carry out the restoration of the damage."
+],
+"4e0836214a95": [
+"Simplified case processing in the event of large natural disasters",
+"The King may by regulations decide that the rules in §§ 13 and 14, and regulations issued pursuant to these, may be departed from in the event of large natural disasters that have affected a large area and a large number of persons."
+],
+"63170e575ba7": [
+"Appeals",
+"The injured party may appeal against decisions under this Act to the Appeals Board for Natural Damage Cases. The time limit for appeal is three weeks after the decision on compensation was received. Otherwise, the provisions of the Public Administration Act chapter VI apply unless otherwise provided by this Act.\nClaims for case costs under the Public Administration Act § 36 are decided by the Norwegian Agriculture Agency. The decision may be appealed to the Appeals Board for Natural Damage Cases.\nThe King is the appeals body for decisions made by the Norwegian Agriculture Agency on access for parties under the Public Administration Act chapter V in cases under this Act. The same applies to decisions made by the Norwegian Agriculture Agency under the Freedom of Information Act, if the request for access relates to a case under this Act."
+],
+"a1f234d86fe6": [
+"The Appeals Board for Natural Damage Cases",
+"The Appeals Board for Natural Damage Cases shall consist of five members with personal deputies. The Appeals Board is appointed by the King for five years at a time. The Appeals Board shall consist of two lawyers and three experts. The chair of the Appeals Board shall be a lawyer.\nThe Appeals Board is an independent administrative body administratively subordinate to the King and the Ministry. The King or the Ministry may not issue instructions on or reverse the Appeals Board's exercise of authority in individual cases.\nThe King may by regulations issue further provisions on the composition and organisation of the Appeals Board."
+],
+"186d219522a9": [
+"Right to bring legal action",
+"Legal action may not be brought unless the injured party has made use of the right to appeal to the Appeals Board for Natural Damage Cases. Legal action must be brought within three months after the injured party received the Board's decision."
+],
+"4745e7106f42": [
+"Transitional provisions",
+"Natural damage that has been reported to a rural police chief, enforcement officer or police station with civil justice duties before the commencement of the Act is forwarded to the Norwegian Agriculture Agency for further processing. The rules in the Act of 25 March 1994 no. 7 on protection against and compensation for natural damage are used as the basis for the compensation decision as far as they are appropriate. If there is a final and enforceable appraisal by a rural police chief, this is used as the basis for the compensation decision.\nAppeal cases that have not been processed before the commencement of the Act are processed by the Appeals Board for Natural Damage Cases. The Appeals Board shall use the rules in the Act of 25 March 1994 no. 7 on protection against and compensation for natural damage as the basis for its decision as far as they are appropriate."
+],
+"32f76c83e720": [
+"Functions of the Foreign Service",
+"The functions of the Foreign Service are\n1. to safeguard and promote Norway's interests in relation to other countries, both specifically Norwegian interests and the interests Norway has in common with other countries,\n2. to give Norwegian nationals and legal persons advice and help in relation to foreign authorities, persons and institutions, and\n3. to provide assistance to Norwegian nationals abroad, including assistance in connection with criminal prosecution, accidents, illness and death.\nThe functions of the Foreign Service are carried out by the diplomatic and consular missions and the ministry that the King decides. The Ministry administers the activities of the Foreign Service and ensures that Acts and regulations are complied with.\nThe King issues further regulations for the Foreign Service."
+],
+"e296e469b675": [
+"Diplomatic and consular missions",
+"An embassy, consular post, permanent delegation or other foreign representation established by the King or the Ministry is regarded as a diplomatic or consular mission.\nAn embassy, permanent delegation and other foreign representation headed by a posted Foreign Service employee is regarded as a career diplomatic mission.\nA consulate general and consulate headed by a posted Foreign Service employee is regarded as a career consular mission.\nA consulate general, consulate, vice-consulate and consular agency headed by an honorary representative is regarded as an honorary mission."
+],
+"dc0ba738e92d": [
+"Posted Foreign Service employees",
+"A posted Foreign Service employee is a senior official appointed or temporarily appointed in the Ministry, or a state employee who is permanently or temporarily employed in the Ministry, and who holds a position at a diplomatic or consular mission.\nA special envoy is a posted Foreign Service employee who is financed by another state agency, posted for special purposes at a diplomatic or consular mission for a specific period and temporarily employed in the Ministry. The requirement of temporary employment may be departed from for special envoys from the defence authorities.\nA posted Foreign Service employee who is responsible for subject areas that the diplomatic or consular mission attends to on behalf of another state agency may be employed for a fixed term. The fixed term may be up to four years, with the possibility of repetition. No one may be employed for a fixed term under this provision for more than eight years in total.\nA posted Foreign Service employee is subordinate to the head of mission.\nThe provisions of § 12 second paragraph and §§ 13 and 14 do not apply to special envoys, unless the Ministry decides otherwise.\nAn agreement may be entered into on temporary employment in a position as a posted Foreign Service employee.\nAn ambassador or consul general is a senior official. This nevertheless does not apply to an honorary consul general.\nThe Ministry lays down regulations on the use of the titles ambassador, minister counsellor, counsellor, embassy secretary, attaché, consul general, consul, vice-consul and consular agent."
+],
+"c69605b2eba5": [
+"Other envoys",
+"Another envoy is an envoy who, by decision of the Ministry, is attached to a diplomatic or consular mission for a specific period, and who is employed by an independent legal entity.\nOther envoys are subordinate to the head of mission."
+],
+"1575c1f1b421": [
+"Honorary representatives",
+"An honorary representative is appointed by the Ministry as an honorary consul general, consul, vice-consul or consular agent.\nThe Ministry may release an honorary representative from the office when this is considered to be in Norway's interest."
+],
+"1480bd3ebad7": [
+"Locally employed staff",
+"A locally employed staff member is an employee who is employed at the diplomatic or consular mission.\nThe diplomatic or consular mission has authority to employ, suspend, give notice of dismissal to and summarily dismiss locally employed staff.\nCases concerning suspension, notice of dismissal or summary dismissal shall be submitted to the Ministry in advance for approval."
+],
+"a86681d5538e": [
+"Duty to relocate",
+"A senior official, state employee or posted Foreign Service employee who is subject to a duty to relocate has a duty to accept transfer to an equivalent or higher position in the Ministry or at a diplomatic or consular mission, unless otherwise decided in special cases. The Ministry makes decisions on transfer.\nA permanent employee of the Ministry becomes a Foreign Service employee subject to a duty to relocate on taking up a position of at least one year's continuous duration at a diplomatic or consular mission.\nThe Ministry decides which positions at diplomatic or consular missions and in the Ministry shall be regarded as equivalent with regard to transfer.\nThe King issues regulations on which positions are included in the rotation scheme in the Foreign Service that is subject to a duty to relocate, the grading of rotation positions and the period of service. The Ministry may in special cases decide that a position in the rotation scheme shall be advertised outside the organisation.\nThe King issues regulations on recruitment to the Foreign Service by group intake and on orders to serve at a diplomatic or consular mission."
+],
+"dad17164de2d": [
+"Recall and placement at disposal",
+"When considerations relating to the service so indicate, a posted Foreign Service employee may be recalled and placed at the disposal of the Ministry."
+],
+"5a31f1ff93d1": [
+"Nationality",
+"A posted Foreign Service employee shall be a Norwegian national."
+],
+"94f5daa72bff": [
+"Offices and business activities, etc.",
+"A posted Foreign Service employee, other envoy or honorary representative is not permitted to accept any office of a diplomatic, consular or other official nature from the government of another state or from an international organisation, unless the Ministry consents.\nA posted Foreign Service employee or other envoy is not permitted, for their own account or for the account of others, to carry on any form of business activity at the place of service or in the district of the diplomatic or consular mission."
+],
+"2af79f80a682": [
+"Legal venue",
+"In court cases concerning service matters, all personnel mentioned in §§ 3 and 4 have their legal venue in Oslo, unless otherwise provided by international law, or the case belongs under another legal venue under general rules.\nIn court cases concerning service matters, all personnel mentioned in §§ 5 and 6 have their legal venue at the place of work, unless otherwise provided by international law, or the case belongs under another legal venue under general rules. After a dispute has arisen, the parties mentioned here may agree on another legal venue."
+],
+"b3cb6f7cc663": [
+"Supervision",
+"The career missions supervise subordinate honorary missions in their district. Career diplomatic missions also act as career consular missions to the extent that the Ministry decides.\nOfficial acts that by law shall be performed by a career consular mission, or by a Foreign Service employee at a career consular mission, may be performed with the same legal effect by a Foreign Service employee at a career diplomatic mission."
+],
+"a0c78477e8f2": [
+"Notarial acts",
+"If Norwegian law, an agreement with a foreign state or the legislation of that state does not prevent it, a posted Foreign Service employee, an honorary representative or a person authorised by the latter may perform any act that a notary public in Norway may perform, if this is done for the benefit of a Norwegian citizen, or the matter otherwise has a connection to Norway or Norwegian interests.\nThe Ministry issues regulations on the further conditions for the performance of notarial acts at diplomatic or consular missions.\nAn affirmation under the Courts of Justice Act § 141 may nevertheless only be received by a posted Foreign Service employee or honorary representative whom the Ministry has authorised, or, in the event of absence, by that person's deputy."
+],
+"7f4356391ec9": [
+"Solemnisation of marriage",
+"If Norwegian law or an international agreement does not prevent it, and an agreement with the host country concerned permits it, posted Foreign Service employees at a diplomatic or consular mission whom the Ministry has authorised may solemnise marriages. Authorisation to solemnise a marriage may also be given when only one of the parties to the marriage is a Norwegian national or resident in Norway. Authorisation may not be given for the marriage of a person who is a citizen of the state where the marriage is to take place.\nIf a marriage has been solemnised contrary to the first paragraph, § 11 of the Act of 30 June 1955 no. 20 on when Norwegian public officials may solemnise marriages abroad and foreign public officials in Norway applies correspondingly.\nThe King issues regulations on the solemnisation of marriages by posted Foreign Service employees."
+],
+"85c7d017249a": [
+"The Foreign Service's access to information from the National Population Register",
+"The Foreign Service may, without being prevented by a duty of confidentiality, obtain from the National Population Register authority the information that is necessary for the performance of tasks under this Act or other tasks laid down by law."
+],
+"577337888c44": [
+"Fees",
+"The diplomatic and consular missions may collect fees for official acts under regulations laid down by the Ministry."
+],
+"a0c5e6cbf463": [
+"Commencement",
+"The Act enters into force on the date decided by the King. From the same date, the Act of 3 May 2002 no. 13 on the Foreign Service is repealed. Regulations issued pursuant to the Act of 18 July 1958 no. 1 on the Foreign Service and the Act of 3 May 2002 no. 13 on the Foreign Service also apply after the Act has entered into force, to the extent that there is also a legal basis for issuing such regulations under this Act."
+],
+"a6aa76fb4ada": [
+"",
+"Autopsy"
+],
+"282cac0065b1": [
+"",
+"Other handling of dead bodies"
+],
+"cb3fd0e38bea": [
+"",
+"Orders, coercive fines, penalties and relationship to other Acts"
+],
+"4ee2849266a7": [
+"Purpose",
+"The purpose of the Act is to:\na. contribute to autopsies and other handling of dead bodies being carried out in a dignified manner with respect for the deceased and the next of kin of the deceased,\nb. provide knowledge about processes of dying and causes of death, prevention of injuries and accidents and contribute to reliable cause of death statistics, and\nc. facilitate quality assurance in the health and care services and teaching and the acquisition of knowledge."
+],
+"af6eb9246bdd": [
+"Scope",
+"The Act applies to medical autopsy, forensic autopsy of persons killed in road traffic under § 7 a first paragraph second sentence and donation of bodies for teaching and research and other handling of dead bodies:\na. §§ 4, 5, 6, 7, 8 and 8 a apply to medical autopsy.\nb. §§ 7 a, 8 and 8 a apply to forensic autopsy under § 7 a first paragraph second sentence.\nc. Chapter 3 applies to donation of bodies for teaching and research and other handling of dead bodies.\n§ 7 applies correspondingly to research on biological material that has been removed in connection with a forensic autopsy.\nThe King may issue regulations providing that the Act and regulations issued pursuant to the Act shall wholly or partly apply on Svalbard and Jan Mayen and may lay down special rules having regard to local conditions."
+],
+"1dfe72c67c92": [
+"Definitions",
+"In this Act, the following terms mean:\na. autopsy: a systematic external and internal medical examination of a dead person\nb. medical autopsy: an autopsy requested by a doctor, where the purpose is to establish or rule out changes caused by disease or injury\nc. forensic autopsy: an autopsy requested under the Criminal Procedure Act § 228 on expert post-mortem examination and an autopsy under § 7 a first paragraph second sentence\nd. closest next of kin: closest next of kin under the Patients' and Users' Rights Act § 1-3 letter b."
+],
+"6f0567baf15c": [
+"Responsibility of the regional health authorities for autopsy activities",
+"The regional health authorities shall ensure the necessary competence and capacity to carry out medical autopsies."
+],
+"1a994917a36e": [
+"Request for a medical autopsy",
+"A request for a medical autopsy must be made by a doctor.\nThe doctor who establishes that death has occurred shall, as far as possible, assess whether a medical autopsy should be carried out and document that the assessment has been made.\nThe hospital that receives a request for an autopsy, cf. the first paragraph, decides whether the autopsy shall be carried out.\nThe Ministry may issue regulations on the making of requests for autopsy."
+],
+"6a994187f550": [
+"Relationship to forensic autopsy under the Criminal Procedure Act",
+"If the doctor has a duty under the Health Personnel Act § 36 third paragraph to notify the police because there is reason to believe that the death is unnatural, a medical autopsy may not be started before the prosecuting authority has decided that a forensic autopsy shall not be carried out.\nIf circumstances indicating an unnatural death are uncovered during a medical autopsy, the autopsy shall be discontinued and the police notified without delay."
+],
+"52a22488499f": [
+"Conditions for carrying out a medical autopsy and right of next of kin to refuse an autopsy",
+"A medical autopsy may only be carried out when there is no reason to believe that the deceased would have opposed such an examination. The next of kin shall, if at all possible, be asked whether there are circumstances indicating that the deceased would have opposed an autopsy.\nA medical autopsy may not be carried out if one of the closest next of kin of the deceased, cf. § 3 letter d, refuses an autopsy. The closest next of kin of the deceased shall, if at all possible, be informed that an autopsy is desired, what it involves and of the possibility of refusing an autopsy.\nThe rules in the first and second paragraphs apply correspondingly to the removal of biological material from the deceased for use in teaching or research.\nIf there are special reasons why an autopsy should be performed on the deceased, the county governor may permit an autopsy to be carried out even if the conditions in the first and second paragraphs are not met."
+],
+"64640164566d": [
+"Forensic autopsy of persons killed in traffic",
+"An autopsy shall be performed on all persons killed in road traffic. If the prosecuting authority does not request an autopsy under the Criminal Procedure Act § 228, the police shall ensure that a forensic autopsy is performed under this Act. The purpose of a forensic autopsy under this Act is to establish the cause of death, detect possible signs of disease, injury and intake of medicinal products and toxic substances, and view the findings in connection with the circumstances surrounding the death.\nBefore a forensic autopsy of the person killed in traffic is performed under this Act, the next of kin shall be notified and given the opportunity to comment, if at all possible. The autopsy shall not be carried out if one of the closest next of kin of the deceased refuses an autopsy on the grounds of religious or philosophical conviction.\nA forensic autopsy shall be performed by an expert."
+],
+"459a4aff6a51": [
+"Carrying out an autopsy under this Act",
+"Organs and other biological material may be removed from the body for further examination and sampling. Organs shall be returned to the body when the examination and sampling are completed, unless the purpose of the autopsy requires the organ to be retained in order to complete the examination or the organ is to be used for teaching.\nTeaching may be given in connection with autopsies under this Act.\nThe Ministry may issue regulations on how autopsies under this Act shall be carried out and on the release and use of autopsy material."
+],
+"9b973b4768f2": [
+"Obtaining health information",
+"The doctor who performs an autopsy under this Act shall, regardless of whether the information is subject to a duty of confidentiality, be given necessary health information about the deceased."
+],
+"177a848942a9": [
+"Consent to the use of dead bodies in teaching and research",
+"Persons who have reached the age of 18 may consent to their body being used in teaching and research after they are dead.\nIf it can be substantiated that this is in accordance with the wishes of a deceased person who had reached the age of 18, the closest next of kin, cf. § 3 letter d, may consent to the body being used in teaching and research.\nConsent to the use of dead bodies for teaching and research shall be in writing.\nThe Ministry may issue regulations on the registration and other processing of health information and other personal data that are necessary for the use of dead bodies for teaching and research."
+],
+"86c6961c9210": [
+"Release of dead bodies for use in teaching and research",
+"The Ministry shall designate institutions that may use dead bodies for teaching and research.\nInstitutions under the first paragraph may require the release to them of dead bodies that have been given for teaching and research. The release of a dead body may not be required before it has been clarified that a forensic autopsy or a medical autopsy under § 7 fourth paragraph will not be requested.\nThe Ministry may issue regulations on the release of dead bodies for use in teaching and research."
+],
+"03a3b143343b": [
+"Use of dead bodies in teaching and research",
+"A dead body that has been released under § 10 second paragraph shall be returned to the next of kin for cremation within two years after the death. The closest next of kin may consent to the institution keeping the body, or parts of the body, beyond two years. If the deceased has no next of kin, the Ministry may consent to the institution keeping the body or parts of the body beyond two years.\nThe Ministry may issue regulations on the use of dead bodies in teaching and research."
+],
+"4250a0d3c775": [
+"Coverage of costs of the use of dead bodies for teaching and research",
+"Costs of transport and cremation shall be covered by the institution to which the body has been released."
+],
+"211025e4bb3c": [
+"Removal of implants",
+"Necessary removal of implants before cremation shall be performed by health personnel. Such removal does not require consent."
+],
+"e96afe606a2b": [
+"Burial and removal of dead bodies from the country on suspicion of unnatural death",
+"If there is reason to suspect that a person's death was caused by a criminal act, or there is otherwise reason to believe that a forensic autopsy will be requested, the body may not be taken out of the country or buried without permission from the police.\nThe Ministry may issue regulations on documentation requirements for the removal of dead bodies from the country."
+],
+"46cc3b97d64d": [
+"Relationship to the Public Administration Act",
+"The Public Administration Act chapters IV, V, VI and VIII do not apply to decisions made under this Act. The whole of the Public Administration Act nevertheless applies to decisions under § 7 fourth paragraph."
+],
+"f8bd4bb9a0a3": [
+"Penalties",
+"Any person who intentionally or through gross negligence breaches the rules in §§ 7, 8, 9, 10, 11 or 14, or in regulations issued pursuant to them, is punished by fines or imprisonment for up to 3 months."
+],
+"0f8d961671ab": [
+"Amendments to other Acts",
+"– – –\nThe Act of 4 June 1898 containing certain Provisions on the Treatment of Dead Bodies is repealed."
+],
+"7592a7720792": [
+"",
+"Politicians' transition to positions, etc. outside the state administration"
+],
+"bda1c5b69e45": [
+"",
+"Politicians' transition to senior official posts or positions in the ministries"
+],
+"938ada504b42": [
+"",
+"Senior officials' and state employees' transition to positions, etc. outside the state administration"
+],
+"6d1657fb01ff": [
+"",
+"Sanctions for contraventions"
+],
+"a6a9a31c5a05": [
+"",
+"Commencement"
+],
+"646011e445b2": [
+"What the Act covers",
+"The Act covers politicians who are to take up a senior official post or position in the ministries or a position or office outside the state administration, or who establish business activities. The Office of the Prime Minister is regarded as a ministry under this Act.\nThe Act covers senior officials and state employees who move to a position or office outside the state administration, or who establish business activities.\nThe Act does not cover transition to party political work or political offices in the Storting, municipalities and county authorities."
+],
+"1f3c2dc889a0": [
+"Purpose of the Act",
+"The Act shall contribute to promoting general confidence in the public administration and the political system in connection with transitions covered by the Act, by:\na. counteracting anyone gaining special competitive advantages\nb. protecting internal information in the state administration\nc. protecting the business information of other enterprises to which the state administration has gained access\nd. helping to maintain the distinction between the political leadership and the civil service."
+],
+"39f2a7fe309e": [
+"Definitions",
+"In this Act, politician and political position mean current or former members of the Government, state secretaries and political advisers.\nQuarantine means a time-limited prohibition on taking up a new position or office outside the state administration or establishing business activities.\nCase prohibition means a time-limited prohibition on involvement in particular cases or subject areas. This includes, among other things, carrying out lobbying, giving advice to or acting on behalf of others and taking part in case processing, meetings or negotiations."
+],
+"9d2acc600353": [
+"Relationship to the Public Administration Act",
+"The Public Administration Act applies with the special provisions laid down in this Act.\nDecisions under the Act may not be appealed.\nThe party may within five working days comment on decisions under §§ 6, 7, 10, 11, 13 and 14 and demand a new assessment of the case. The time limit is calculated from the time when the person concerned is notified of the decision. The body that made the decision shall present a new assessment of the case within five working days from the time when the demand for a new assessment was received.\nThe party may within three weeks comment on decisions under §§ 18, 19 and 20 and demand a new assessment of the case. The time limit is calculated from the time when notification of the decision has reached the party concerned.\nLegal action concerning the validity of decisions under the Act may not be brought unless the party concerned has made use of their right to demand a new assessment of the decision, and a new assessment has been given.\nThe Ministry may issue regulations on case processing, including on the calculation of time limits, and on reinstatement after failure to meet a time limit in cases where the party comments on decisions and demands a new assessment under the third and fourth paragraphs."
+],
+"a2fce6c3d3d1": [
+"The Quarantine Board",
+"The King shall appoint a professionally independent board, the Quarantine Board, which makes decisions on quarantine and case prohibition in connection with politicians' transition to a position or office outside the state administration or establishment of business activities.\nThe King issues regulations on the Board's composition and term of office."
+],
+"a89c105c07b9": [
+"Duty to provide information",
+"Politicians shall give the Quarantine Board the information the Board needs to make decisions under the Act. The information shall be given in due time and be complete, so that confidence in the public administration and the political system is safeguarded.\nPoliticians shall give information to the Quarantine Board when, within 18 months after leaving office as a politician, they move to a position or office outside the state administration or establish business activities. The duty to provide information also covers information about the former senior official post or position and the new position, office or enterprise.\nThe duty under the second paragraph applies correspondingly if, in the same period, there are\na. changes in which sectors or industries the politician is to work with\nb. changes in the politician's contact with the authorities\nc. changes in the politician's organisational placement in a position, an office or a business activity.\nInformation under the second and third paragraphs shall be given no later than three weeks before the transition or before the change takes effect.\nThe Ministry may issue regulations on the duty to provide information under the first to fourth paragraphs."
+],
+"c0d34ab93840": [
+"Quarantine",
+"In connection with transition to a position or office outside the state administration or establishment of business activities, the Quarantine Board may in special cases impose quarantine on a politician for up to six months after leaving office when\na. there is a specific connection between the politician's former areas of responsibility, duties in the political position or particular cases that were under consideration in the ministry during the politician's term of office, and the interests of the enterprise with which the politician becomes associated or which the politician establishes, or\nb. the politician's former responsibilities and duties have given or may give the enterprise with which the politician becomes associated or which the politician establishes special advantages, or\nc. the transition may in some other way be liable to weaken confidence in the public administration in general."
+],
+"9011ea3c8715": [
+"Case prohibition",
+"The Quarantine Board may in special cases, if one or more of the conditions in § 6 are met, impose a case prohibition on a politician for up to twelve months after leaving office. A case prohibition may be imposed instead of or in addition to quarantine.\nIf there are particularly weighty reasons, a case prohibition may be imposed for up to 18 months after leaving office."
+],
+"6f3fdf9dabd8": [
+"Remuneration",
+"A politician on whom quarantine has been imposed under § 6 receives remuneration during the quarantine period corresponding to the pay the person concerned had on leaving office as a politician, with the addition of holiday pay.\nRemuneration is not given for quarantine imposed in connection with transition to business activities that a politician has set up after taking up the political office or the political position, or in connection with transition to the politician's own business activities that have not previously been in actual operation. The same applies to quarantine imposed in connection with transition to a position, office or business activities that constitute a secondary position or a secondary occupation.\nPay or consideration for other work, offices or assignments that the person concerned may receive or earn during the quarantine period is deducted from the remuneration under the first paragraph.\nDuring the quarantine period, the politician will be covered by a scheme corresponding to the group life insurance scheme that follows from the basic collective agreement for the state sector in force at any given time."
+],
+"766375416cc4": [
+"Case processing by the Quarantine Board",
+"The Quarantine Board has a time limit of two weeks to make a decision to impose quarantine and case prohibition, calculated from the time when the politician concerned has fulfilled their duty to provide information under § 5. The politician may not take up a position or office or establish business activities before the Quarantine Board has made a final decision in the case. Nor may changes as mentioned in § 5 third paragraph be implemented before the Quarantine Board has made a final decision.\nThe Ministry may issue regulations on case processing by the Quarantine Board, including on calculation of the time limit under the first paragraph."
+],
+"de392c9abb56": [
+"Transition to certain senior ministry positions",
+"A politician who takes up or resumes a position as secretary general, assistant secretary general, director general or head of communications in the ministry in which the person concerned has been a politician may not exercise the functions of the senior official post or position for six months after leaving office. A corresponding prohibition applies for three months where the transition is to another ministry.\nDuring the periods mentioned in the first paragraph, the politician may also not have duties that involve a direct advisory relationship to the political leadership, or that concern cases that the politician had under consideration in their political position.\nIf particularly weighty reasons so indicate, the Ministry may revoke or limit the prohibition under the first and second paragraphs."
+],
+"4846acde82d1": [
+"Transition to other positions in the ministries",
+"If a politician moves to senior official posts or positions in the ministry other than those mentioned in § 10, the ministry may decide that the person concerned shall not have duties involving direct advice to the political leadership of the ministry for a period of up to six months after leaving office. When weighty reasons so indicate, a prohibition under § 10 first and second paragraphs may be imposed on the politician for up to three months."
+],
+"ce0e9ad6fb3b": [
+"Pay",
+"A person who is subject to a prohibition under §§ 10 or 11 receives the pay of the senior official post or position. Pay or consideration for other work, offices or assignments that the person concerned may receive or earn during the period is deducted from the pay."
+],
+"8d238f64ff73": [
+"Transition from a senior position in a ministry or another state administrative body",
+"If a secretary general, assistant secretary general, director general or head of another state administrative body moves to a position or office outside the state administration, or establishes business activities, the appointing authority may in special cases impose quarantine when\na. there is a specific connection between the senior official's or state employee's former responsibilities and duties in the senior official post or position or particular cases that were under consideration in the administrative body during the term of office of the person concerned, and the interests of the enterprise with which the person concerned becomes associated or which that person establishes, or\nb. the senior official's or state employee's former responsibilities and duties have given or may give the enterprise with which the person concerned becomes associated or which that person establishes special advantages, or\nc. the transition may in some other way be liable to weaken confidence in the public administration in general.\nIf the condition in the first paragraph is met, the appointing authority may impose a case prohibition. A case prohibition may be imposed instead of or in addition to quarantine.\nQuarantine may be imposed for up to six months and a case prohibition for up to twelve months, calculated from the date of leaving the senior official post or position."
+],
+"01fd4f0eed65": [
+"Transition from other senior official posts and positions in the state administration",
+"For senior official posts and positions other than those mentioned in § 13, a clause may be laid down in the employment contract on appointment or employment providing that quarantine and case prohibition may be imposed in connection with transition to a position or office outside the state administration or establishment of business activities. Such a clause may be laid down if the nature of the position provides objective grounds for it.\nIf a clause has been laid down in the employment contract under the first paragraph, the appointing authority may in special cases impose quarantine and case prohibition when\na. the transition may give the enterprise with which the senior official or state employee becomes associated or which that person establishes special advantages because of the position, responsibilities or duties of the person concerned in the state administration, or\nb. the transition may in some other way be liable to weaken confidence in the public administration in general.\nA case prohibition may be laid down instead of or in addition to quarantine.\nIf the appointing authority could not reasonably have included a clause on quarantine and case prohibition on appointment or employment, quarantine and case prohibition may nevertheless be imposed when weighty considerations of confidence in the public administration so indicate, and the conditions in the second paragraph are met.\nQuarantine may be imposed for up to six months and a case prohibition for up to twelve months, calculated from the date of leaving the senior official post or position."
+],
+"569dd9ec3928": [
+"Duty to provide information",
+"If a senior official or state employee as mentioned in § 13 first paragraph, or who has a clause on quarantine and case prohibition in their employment contract, cf. § 14 first paragraph, accepts an offer of a position or office outside the state administration or establishes business activities, the person concerned shall without undue delay give all information the appointing authority needs to make a decision on quarantine and case prohibition, including information about the senior official post and position and the new position, office or enterprise.\nThe employer may impose a duty to provide information on senior officials and state employees other than those mentioned in the first paragraph, if the areas of responsibility and duties of the person concerned may provide grounds for imposing quarantine and case prohibition under § 14 fourth paragraph.\nThe duty to provide information applies to all transitions within twelve months after leaving the senior official post or position.\nThe Ministry may issue regulations on the duty to provide information."
+],
+"95c7ca3d9266": [
+"Remuneration",
+"A senior official or state employee on whom quarantine has been imposed under §§ 13 or 14 receives remuneration corresponding to the pay of the former position, with the addition of holiday pay.\nPay or consideration for other work, offices or assignments that the person concerned may receive or earn during the quarantine period is deducted from the remuneration under the first paragraph.\nDuring the quarantine period, the senior official or state employee will be covered by a scheme corresponding to the group life insurance scheme that follows from the basic collective agreement for the state sector in force at any given time."
+],
+"8ab7b38a31ca": [
+"Case processing rules",
+"The appointing authority has a time limit of two weeks to make a decision on quarantine and case prohibition. The time limit is calculated from the time when the senior official or state employee concerned has fulfilled the duty to provide information under § 15. The senior official or state employee may not take up a position or office or establish business activities before the appointing authority has made a final decision in the case.\nThe Ministry may issue regulations on case processing, including on calculation of the time limit under the first paragraph."
+],
+"d8a41ad51a1f": [
+"Orders and coercive fines",
+"In the event of contravention of provisions laid down in or pursuant to the Act, or in decisions made pursuant to the Act, the Quarantine Board or the appointing authority may issue an order for measures to bring the unlawful circumstances to an end. A time limit may be set for the implementation of such measures.\nThe Quarantine Board or the appointing authority may impose a coercive fine to have an order under the first paragraph carried out within a specifically stated time limit. The coercive fine may be imposed at the same time as an order under the first paragraph or later. If a coercive fine is not imposed at the same time as the order, separate advance notice of the fine shall be given. The coercive fine begins to run when the responsible person exceeds the time limit set for rectifying the matter, and runs for as long as the unlawful situation lasts.\nThe coercive fine accrues to the Treasury. The Quarantine Board or the appointing authority may in special cases waive an accrued coercive fine.\nThe Ministry may issue regulations on coercive fines, including on the size and duration of the coercive fine and waiver of an accrued coercive fine."
+],
+"65371edbe227": [
+"Administrative confiscation",
+"The Quarantine Board or the appointing authority may wholly or partly confiscate income obtained through contravention of provisions laid down in or pursuant to the Act, or in decisions made pursuant to the Act. Confiscation is effected against the person to whom the income has accrued. If the size of the income cannot be substantiated, the amount is determined on a discretionary basis. Confiscation may only take place if this will not be unreasonable.\nA final decision on confiscation is a basis for enforcement by execution lien. Confiscated income accrues to the Treasury.\nThe Ministry may issue regulations on confiscation, including on discretionary assessment of income and deductions for expenses."
+],
+"11e837f23c1d": [
+"Administrative fines",
+"In the event of intentional or negligent contravention of the duty to provide information under §§ 5 and 15, the provisions of §§ 10 and 11 or decisions made under §§ 6, 7, 13 or 14, the Quarantine Board or the appointing authority may issue an order to pay an administrative fine to the Treasury.\nIn the assessment of whether an administrative fine shall be imposed, and in determining its amount, particular weight shall be given to the seriousness of the contravention, the degree of fault, whether the offender has had or could have obtained any advantage from the contravention, the offender's financial capacity and the preventive effect.\nWhen not otherwise laid down in an individual decision, the administrative fine falls due for payment four weeks after the final decision was made. A final decision on an administrative fine is a basis for enforcement by execution lien.\nIf the decision of the Quarantine Board or the appointing authority on an administrative fine is brought before the courts, the court may review all aspects of the case.\nThe right to impose an administrative fine becomes time-barred five years after the contravention has ceased. The limitation period is interrupted when the Quarantine Board or the appointing authority gives advance notice of or makes a decision on an administrative fine.\nThe Ministry may issue regulations on administrative fines, including on determination of the amount. A maximum amount shall be laid down for the administrative fine."
+],
+"3b0a04caff32": [
+"Termination and reclaiming of remuneration",
+"In the event of contravention of a decision on quarantine, the Quarantine Board or the appointing authority may decide that remuneration granted shall cease and be reclaimed wholly or partly. Termination and reclaiming may only take place if this will not be unreasonable.\nA final decision on reclaiming of remuneration is a basis for enforcement by execution lien. Remuneration that has been reclaimed accrues to the enterprise that paid the remuneration."
+]
+}
+}

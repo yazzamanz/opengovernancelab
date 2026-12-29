@@ -1,0 +1,439 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"d2b8e4b70943": [
+"",
+"Special rules on income taxation of companies, partners in partnerships and cooperative undertakings"
+],
+"3a2bcba009dc": [
+"",
+"Taxation of limited liability companies and public limited liability companies, etc."
+],
+"737f11dd341c": [
+"",
+"Enabling provision"
+],
+"4b1e5bb917c7": [
+"",
+"Taxation of dividends"
+],
+"e996fce0ce20": [
+"",
+"Securities funds and share savings accounts"
+],
+"45fe3bb162cb": [
+"",
+"Taxation of gains on shares, etc."
+],
+"28f6c835f54d": [
+"",
+"Taxation of partners in general partnerships, limited partnerships, etc."
+],
+"8158c3b2eda9": [
+"",
+"Cooperative undertakings"
+],
+"b2c659533fca": [
+"",
+"Taxation of owners of Norwegian-controlled companies, etc. resident in low-tax countries"
+],
+"1e43bf1aaa47": [
+"",
+"Tax liability for gains and right to deduct losses on emigration, etc."
+],
+"af4d61134aaa": [
+"",
+"Withholding tax on interest and royalties, etc."
+],
+"4e1b60c4999b": [
+"",
+"Reorganisation"
+],
+"86d39fa39647": [
+"",
+"Mergers and demergers of companies"
+],
+"0f870aeba18b": [
+"",
+"Conversion, etc."
+],
+"2f1e431736bd": [
+"",
+"Personal income"
+],
+"c6f49f2103b2": [
+"",
+"Common rules for personal income"
+],
+"d9200bad9221": [
+"",
+"Calculated personal income"
+],
+"aef7038d9c6b": [
+"",
+"Community of interests and tax avoidance"
+],
+"75b42e5ae9d8": [
+"",
+"Timing of income and of deductions from income"
+],
+"5fb18ccd57d1": [
+"",
+"Income periods and general rules on timing"
+],
+"98945836dab3": [
+"",
+"Special rules on timing"
+],
+"d007f8295b1a": [
+"",
+"Common rules for depreciation"
+],
+"1407ac286565": [
+"",
+"Declining balance depreciation"
+],
+"7dc19309a8d1": [
+"",
+"Other depreciation"
+],
+"71c180395d8b": [
+"",
+"Operating assets brought into and taken out of Norwegian tax jurisdiction"
+],
+"43680c2f691d": [
+"",
+"Conditional tax exemption"
+],
+"3b4506117094": [
+"",
+"Income equalisation, determination by averaging"
+],
+"d96961f78565": [
+"",
+"Tax rates"
+],
+"4598639b9ccd": [
+"",
+"Deductions from tax and refunds"
+],
+"5cd3578e8975": [
+"",
+"Deduction from tax for pension income"
+],
+"dc39ad7715fc": [
+"",
+"Deduction from tax for certain forms of saving"
+],
+"f6d7a845db90": [
+"",
+"Deduction from Norwegian tax for tax paid to a foreign state"
+],
+"c68de26b13f8": [
+"",
+"Deduction from Norwegian tax on the taxation of dividends, etc. from a foreign subsidiary"
+],
+"63f3b4150117": [
+"",
+"Deduction from tax for research and development costs"
+],
+"3836dc93d264": [
+"",
+"Refund of surtax and national insurance contributions"
+],
+"1cbc10610a00": [
+"",
+"Deduction from tax for losses for the income year 2020"
+],
+"4df61e07591d": [
+"",
+"Deduction from income tax for withholding tax on interest and royalties, etc. paid by a NOKUS company (Norwegian-controlled foreign company)"
+],
+"f30543a94ea9": [
+"",
+"Limitation of tax"
+],
+"a7877c6ff110": [
+"",
+"Limitation in the case of low ordinary income or limited ability to pay tax"
+],
+"cea370d671f5": [
+"",
+"Limitation of withholding tax"
+],
+"cef80c7827a3": [
+"",
+"Special rules on the taxation of power undertakings"
+],
+"a1cae3daf761": [
+"",
+"Taxation of hydropower"
+],
+"e7abddf92b43": [
+"",
+"Taxation of onshore wind power"
+],
+"80a576b9212c": [
+"",
+"Special rules on the taxation of aquaculture activities"
+],
+"99622b125652": [
+"",
+"The taxable entities and the scope of tax liability"
+],
+"d51fe71d2b6d": [
+"",
+"Who is liable to tax and the scope of the tax liability"
+],
+"e26ce4b3fa4a": [
+"",
+"Spouses and children, etc."
+],
+"da1db599f0e7": [
+"",
+"Change of ownership"
+],
+"43f681be9452": [
+"",
+"Exemption from and limitations of tax liability"
+],
+"584d2c4f6219": [
+"",
+"Special rules on the taxation of foreign employees, etc. (withholding tax scheme)"
+],
+"124c2cbf1627": [
+"",
+"Place of taxation"
+],
+"75a68b906e13": [
+"",
+"Wealth"
+],
+"f001b4605cf4": [
+"",
+"Common rules for wealth"
+],
+"978c2b464a37": [
+"",
+"Special valuation rules"
+],
+"aff271a50dd3": [
+"",
+"Tax-exempt wealth"
+],
+"ca1f52eec7ca": [
+"",
+"Allocation of deductions for debt"
+],
+"e3a626a6fce0": [
+"",
+"Companies assessed at partner level"
+],
+"e915504a5321": [
+"",
+"Ordinary income – gross income"
+],
+"e5f172b416c1": [
+"",
+"Common rules for income"
+],
+"e51d82d60101": [
+"",
+"Income from work"
+],
+"cd1047ae8dd3": [
+"",
+"Income from capital"
+],
+"b7db7ea17469": [
+"",
+"Business income"
+],
+"eded0f415dcb": [
+"",
+"Pensions, periodic benefits, etc."
+],
+"e582efd3645b": [
+"",
+"Incidental income"
+],
+"7f81afbfbad6": [
+"",
+"Provisions relating to several types of income"
+],
+"0e8b4127c5a3": [
+"",
+"Ordinary income – deductions"
+],
+"f0c56b489fea": [
+"",
+"Common rules for deductions"
+],
+"d74145382f19": [
+"",
+"Deduction for costs of acquiring, maintaining or securing income"
+],
+"0f0376fde8f2": [
+"",
+"Minimum standard deduction"
+],
+"cb1162800b47": [
+"",
+"Special provisions on deductions"
+],
+"2d19ad926d7f": [
+"",
+"Special deductions for certain occupational groups"
+],
+"31a372ac2219": [
+"",
+"Special provisions on deductions for foreign employees, etc. and persons with limited tax liability"
+],
+"c7263b7c48b5": [
+"",
+"Special allowances and work deduction in ordinary income"
+],
+"3ccad3fac5ca": [
+"",
+"Allocation and limitation of deductions"
+],
+"acd2709b77b1": [
+"",
+"Special rules on income from one's own home or holiday home"
+],
+"53b132802d50": [
+"",
+"Tax-exempt benefit from the use of one's own home or holiday home"
+],
+"9b31e1086d4e": [
+"",
+"Special rules on the determination of income in certain industries"
+],
+"2e4d57c6419c": [
+"",
+"Determination of income in various industries"
+],
+"d44a4b425961": [
+"",
+"Shipping limited liability companies and shipping public limited liability companies"
+],
+"c04e6acc9edd": [
+"",
+"Special rules on gains and losses on realisation, etc."
+],
+"e56b1faa1692": [
+"Scope",
+"(1) This Act applies to\na. wealth tax to the state and municipalities\nb. income tax to the state, county authorities and municipalities\nc. resource rent tax to the state and natural resource tax to county authorities and municipalities\nd. tonnage tax to the state\n(2) The Storting may lay down exceptions from this Act for tax to the state as mentioned in the first paragraph."
+],
+"96b77cc5a0b1": [
+"Who imposes tax",
+"(1) The municipal council imposes tax to the municipality.\n(2) The county council imposes tax to the county authority.\n(3) The Storting imposes tax to the state."
+],
+"e29c986cc05d": [
+"Prohibition of special concessions",
+"Municipal councils and county councils may not\na. make exceptions from the Act or from regulations issued under the Act,\nb. impose tax on any taxpayer at lower or higher rates than on others,\nc. reduce or waive lawfully assessed tax, without special authority in this Act."
+],
+"a181ba5b3932": [
+"Relationship to the Public Administration Act",
+"The Public Administration Act shall not apply to the processing of cases under this Act."
+],
+"834f7531118f": [
+"Person resident in the realm",
+"(1) Every person who is resident in the realm has a duty to pay tax.\n(2) A person who\na. during one or more periods stays more than 183 days in the realm in the course of any twelve-month period, or\nb. during one or more periods stays more than 270 days in the realm in the course of any thirty-six-month period,\nis deemed to be resident in the realm, but not until the income year in which the stay in the realm exceeds the number of days mentioned in a and b respectively. The provision in b does not apply to a person resident in Svalbard.\n(3)\na. For a person who takes up permanent residence abroad, residence in the realm ceases for the income year for which it is substantiated that the person has not stayed in the realm for one or more periods exceeding 61 days in the income year and that the person or the person's closely related persons have not had a dwelling in the realm at their disposal. Residence nevertheless does not in any case cease before the time when the person or the person's closely related persons no longer have a dwelling in the realm at their disposal.\nb. For a person who has been resident in the realm for at least ten years before the income year in which the person concerned takes up permanent residence abroad, residence in the realm ceases after the expiry of the third income year after the income year in which the person concerned takes up such permanent residence abroad, but only if for each of the three income years it is substantiated that the person has not stayed in the realm for one or more periods exceeding 61 days in the income year and that the person or the person's closely related persons have not had a dwelling in the realm at their disposal.\n(4) Closely related persons means a person's spouse, cohabitant or minor children.\n(5) Having a dwelling at one's disposal means directly or indirectly owning, renting or on another basis having the right to use a dwelling.\n(6) Dwelling means:\na. a housing unit with year-round water and drainage installed, unless the housing unit, pursuant to a zoning plan, the land-use element of the municipal master plan or other rules of public law, cannot be used as a dwelling at the time of emigration, and\nb. any housing unit that has actually been used as a dwelling.\nA housing unit that was acquired at least five years before the income year in which residence abroad is taken up, and that during this period has not been used as a dwelling by the taxpayer or the taxpayer's closely related persons, is nevertheless not deemed to be a dwelling.\n(7) The duty to pay wealth tax is conditional on the taxpayer residing in the realm on 31 December of the year before the tax assessment year.\n(8) A posted foreign service employee who holds a position at a Norwegian diplomatic or consular mission is deemed to be resident in Norway. The same applies to an employee who serves in the North Atlantic Treaty Organization with a permanent place of service abroad.\n(9) The tax liability applies to all wealth and income here in the realm and abroad.\n(10)\na. A person as mentioned in the first paragraph who has a stay for work outside the realm of at least twelve months' continuous duration may claim to have the total tax reduced by an amount corresponding to the part of the tax that falls on wage income from work performed outside the realm during the stay for work there. In the case of wages received from the Norwegian state, except wages in connection with services rendered in connection with business activities, a reduction under the preceding sentence may also be claimed when the person has several stays for work outside the realm, each of which is of at least six months' continuous duration, and which together amount to at least twelve months within a period of 30 months.\nb. Short stays in the realm are not deemed to interrupt a continuous stay for work under letter a. Such stays in the realm must not exceed six days on average per whole month in the income year. If the stay in the realm is due to circumstances that were unforeseeable when the stay for work was begun and that neither the person nor the person's employer has control over, the corresponding limit is nine days. For the years of departure and return, the number of days shall be calculated on the basis of the number of whole months the person has a stay for work abroad in the income year.\nc. The provision in letter a does not apply to:\n1. income that pursuant to an agreement with another state may only be taxed in Norway.\n2. income from a stay for work that mainly takes place outside the territory of other states. A stay on another state's continental shelf in connection with work related to exploration for or exploitation of resources connected with the seabed or the subsoil on that continental shelf is equated with a stay for work on another state's territory.\nd. As regards wages received from the Norwegian state, except wages in connection with services rendered in connection with business activities, the provision in letter a applies only to tax to the municipality and county authority.\ne. In this paragraph, the realm and Norway mean Norwegian territory, the Norwegian continental shelf as laid down in the Continental Shelf Act and the zones established under the Economic Zone Act.\n(11) The Ministry may by regulations issue supplementary rules for the implementation of the provision in the tenth paragraph and provisions on exemption from taxation in Norway in tax treaties with other states."
+],
+"cb95cc23e87d": [
+"Company, etc. resident in the realm",
+"(1) The following companies, etc. have a duty to pay tax provided that they are resident in the realm:\na. limited liability company and public limited liability company,\nb. savings bank and other self-owned financing undertaking,\nc. mutual insurance company,\nd. cooperative undertaking,\ne. company or association in which someone owns shares of the wealth or from which someone receives shares of the income, when the liability for the obligations of the company or association is limited to the capital of the company or association,\nf. state enterprise under the State Enterprises Act,\ng. inter-municipal company, cf. the Act on inter-municipal companies,\nh. institution or association under independent management, including\n1. foundations\n2. estates of deceased persons, bankruptcy estates and estates under administration\n3. common land funds.\n(2) The following companies are not separate taxable entities:\na. general partnership, including general partnership with shared liability, cf. the Partnerships Act § 1-2 first paragraph b,\nb. limited partnership, cf. the Partnerships Act § 1-2 first paragraph e,\nc. silent partnership, cf. the Partnerships Act § 1-2 first paragraph c,\nd. shipowning partnership, cf. the Maritime Code chapter 5,\ne. other companies covered by the Partnerships Act § 1-1 first paragraph.\n(3) The partners in a company as mentioned in the second paragraph are taxed separately for their share of the company's wealth and income, cf. §§ 4-40 and 10-40 to 10-45.\n(4) Taxation is carried out even if the company or institution has been dissolved or the estate has been closed and the funds distributed to the participants before the end of the income year.\n(5) For a company, etc. that has a duty to pay wealth tax, the liability to wealth tax is conditional on the company, institution or estate not having been dissolved or closed on 1 January of the tax assessment year.\n(6) The tax liability applies to all wealth and income here in the realm and abroad.\n(7) Companies, etc. are deemed to be resident in the realm under the first paragraph if they:\na. are incorporated pursuant to Norwegian company law, or\nb. have their effective management in Norway. In the assessment of whether the effective management is in Norway, regard shall be had to where management at board level and day-to-day management are exercised, but also to other circumstances concerning the company's organisation and activities.\n(8) A company, etc. as mentioned in the seventh paragraph shall nevertheless not be deemed to be resident in the realm if under a tax treaty the company is resident in another state."
+],
+"07b0b12ebbfc": [
+"Person who is not resident and company, etc. that is not resident in the realm",
+"(1) A person, company or institution that is not liable to tax under §§ 2-1 or 2-2 has a duty to pay tax on\na. wealth in and income from real property or movable property that the person or entity concerned owns or has control over here in the realm,\nb. wealth in and income from activity that the person or entity concerned carries on or participates in and that is conducted here or managed from here, including activity where an employee is placed at the disposal of others within the realm,\nc. dividends on shares and interest on equity certificates in a company that is resident in the realm, under the rules in § 10-13,\nd. remuneration deriving from sources here for personal work in service performed in the realm during a temporary stay here,\ne. remuneration, including pension, as a director or member of a board, control committee or similar body in a company, etc. resident in the realm,\nf. gratuity, share of profits or similar benefit from a company, etc. resident in the realm,\ng. wages from the Norwegian state, limited under § 2-36 third paragraph,\nh. income from work on board ships, etc. under the following rules:\n1. The tax liability covers income earned from work on board in the service of a shipping company or of an employer that carries on activity on a Norwegian-registered vessel, limited under § 2-36 fourth paragraph. This does not apply when it is substantiated that the person concerned is liable to tax to the state of residence on the whole of his or her seafaring wages and double taxation has not been prevented through a tax treaty with the state concerned.\n2. For a person resident in the Nordic region, the tax liability under no. 1 also applies to service on a foreign-registered vessel that is owned or operated by a Norwegian shipping company, or to service with a Norwegian shipping company or with a Norwegian employer that carries on activity on board such a vessel.\n3. The tax liability under nos. 1 and 2 nevertheless does not apply to a person who is resident outside the Nordic region and employed on a ship registered in the Norwegian International Ship Register (NIS) or is employed in the service of a foreign employer that carries on activity on board. Nor does the tax liability apply to a person who is liable to tax under the first paragraph letter k, l, m or n or the Petroleum Taxation Act § 1 first paragraph.\ni. interest under the provisions in § 10-80,\nj. remuneration for the use of or the right to use intangible rights or ships, vessels, rigs, etc., aircraft and helicopters, under the provisions in § 10-81.\nk. wealth connected with and income from exploration for and extraction of mineral deposits, and associated activity and work, on the Norwegian continental shelf as laid down in the Continental Shelf Act. The Ministry may by regulations exempt certain types of ship transport from the tax liability under this letter,\nl. wealth connected with and income from exploration for and exploitation of renewable energy resources, and associated activity and work, in the zones established under the Economic Zone Act. The tax liability also applies to the conversion and transmission of electrical energy outside the zones, and activity and work in connection with this. The preceding sentence applies only to the extent that Norway's right to tax activity and work as mentioned follows from international law or from a separate agreement with a foreign state. The King may decide that the tax liability under this letter shall apply on the Norwegian continental shelf as laid down in the Continental Shelf Act,\nm. wealth connected with and income from exploration for and the carrying out of carbon management, and associated activity and work, in the zones established under the Economic Zone Act and on the Norwegian continental shelf as laid down in the Continental Shelf Act. The tax liability also applies to the transport of CO2 and the exploitation of subsea reservoirs for the storage of CO2 outside the Norwegian continental shelf, and activity and work in connection with this. The preceding sentence applies only to the extent that Norway's right to tax activity and work as mentioned follows from international law or from a separate agreement with a foreign state. The Ministry may by regulations exempt certain types of ship transport from the tax liability under this letter,\nn. wealth connected with and income from exploration for and production of aquatic organisms (aquaculture) in the zones established under the Economic Zone Act and sedentary species on the Norwegian continental shelf as laid down in the Continental Shelf Act, and associated activity and work. The Ministry may by regulations exempt certain types of ship transport from the tax liability under this letter.\n(2) An employee who is resident abroad and is placed at the disposal of others to perform work here in the realm has a duty to pay tax on income from this work.\n(3) A person resident in another EEA state who is liable to tax under the first or second paragraph, and who is granted a deduction for interest on debt under § 6-71 second paragraph, shall be taxed on interest income and other financial income from a debtor resident here in the realm, or a debtor resident abroad that has limited tax liability under § 2-3 first paragraph b.\n(4) A person who is not liable to tax under § 2-1 has a duty to pay tax on pensions, life-rent benefits on the transfer of a farm (føderåd), annuities and similar payments, including disability benefit under the National Insurance Act chapter 12 and disability benefits from other schemes, that are taxable income under § 5-1 first paragraph, § 5-40 or § 5-42 letter a, when\na. the payment is made from the National Insurance scheme or from a public occupational pension scheme,\nb. the recipient has earned pension points or accumulated pension capital in the National Insurance scheme and the payment is made on the basis of an obligation incumbent on a person, company or institution resident in the realm or a person, company or institution resident abroad that is liable to tax to Norway under the first paragraph letter b, or\nc. the payment is made to fulfil an obligation incumbent on another person, company or institution on the basis of contributions, etc. for which a deduction has been granted under §§ 6-46, 6-47 and 6-72.\n(5) For the income year 2020, the provision in the first paragraph letter b does not apply to activity that the person or entity concerned carries on, etc. here in the realm as a result of the Covid-19 pandemic, and that under ordinary circumstances would not have been carried on here in the realm. The Ministry may by regulations decide that the preceding sentence shall also apply to the income year 2021."
+],
+"c7eeb58afc09": [
+"Owner of a Norwegian-controlled company, etc. in a low-tax country",
+"The owner of a Norwegian-controlled limited liability company and equivalent company and association in a low-tax country is liable to tax on a share of the company's profit or loss under the provisions in §§ 10-60 to 10-68. The same applies to a taxpayer who controls another independent institution and pool of assets in a low-tax country from which the taxpayer derives benefits."
+],
+"ad3bd9957dba": [
+"County authorities and municipalities",
+"(1) The county authorities have a duty to pay tax on\na. income connected with the production, sale, transmission or distribution of hydropower beyond the sale of concession power. The Ministry may issue regulations to supplement and implement the provision in the preceding sentence, including on the allocation of income and costs between the tax-exempt and the taxable part of the power sales,\nb. gains on the realisation of shares and holdings in a limited liability company, public limited liability company or other company that is a separate taxable entity and that at the time of the county authority's acquisition or later carries on activity as mentioned in a or directly or indirectly owns shares and holdings in a company that carries on such activity.\nc. shipping activity. Tax shall nevertheless not be paid on shipping activity that is carried on to facilitate traffic to and from the county or within the county, when the county authority does not receive any direct return from the activity,\nd. property or installation outside the area of the county authority.\n(2) The municipalities have a duty to pay tax on\na. income and gains as mentioned in the first paragraph a and b, which apply correspondingly,\nb. property or installation outside the area of the municipality. Tax shall nevertheless not be paid on\n1. water mains with associated dams and reservoirs,\n2. burial ground, crematorium with urn grove and urn hall, hospital and holiday camp, except for wealth in and income from activity that the municipality carries on in connection with such property and that goes beyond the actual purpose of the property.\nc. income connected with waste management, including collection, transport, reception, storage, treatment, aftercare of waste, etc., as well as income from the sale and supply of products from waste, including electrical energy and district heating, etc. This nevertheless does not apply to the management of household waste from the municipality's own inhabitants, which constitutes the municipality's statutory duty under the Pollution Control Act §§ 29, 30 and 31, cf. § 34. The Ministry may issue regulations to supplement and implement the provisions in the first and second sentences, including rules on the definition of waste management and on the further allocation of income and costs between the tax-exempt and the taxable part of the waste management, as well as on limitation of the right to deduct interest under the Taxation Act § 6-40 fourth paragraph.\n(3) The tax liability under this section does not apply in so far as the income is exempt under the Taxation Act § 2-38.\n(4) The Ministry may issue regulations to supplement and implement the provision in the first paragraph b and the second paragraph a."
+],
+"381de88692d5": [
+"Joint taxation of spouses' wealth",
+"Spouses are taxed jointly for the wealth of both when not otherwise provided in this Act."
+],
+"b2f4c85d4cb4": [
+"Separate taxation of spouses' income",
+"(1) Spouses are taxed separately for income when not otherwise provided in this Act.\n(2) In the case of income from a business belonging to one or both spouses, the spouses may, on further documentation, be taxed for a proportionate share of the profit corresponding to work contributed and participation in the activity. The Ministry may issue regulations on documentation."
+],
+"9ba8a4595af7": [
+"Taxation of spouses individually",
+"The spouses are taxed individually\na. in the income year in which the marriage is entered into.\nb. when at the end of the income year they were separated or were living permanently apart. The spouses shall not be deemed to be living permanently apart where one spouse lives in an institution."
+],
+"2f1b7f1388f8": [
+"Allocation of tax between spouses",
+"(1) Spouses who are taxed jointly for the wealth of both, cf. § 2-10, shall have tax on wealth allocated according to the size of the net wealth each spouse has.\n(2) Changed tax as a result of a change in the tax assessment later than two years after the end of the income year shall in its entirety be attributed to the spouse to whom the change relates. The Ministry may issue regulations to supplement and implement this paragraph."
+],
+"32be2172b163": [
+"Taxation of children's wealth and income",
+"(1) When a child is 16 years of age or younger at the end of the income year, the child's income and wealth are taxed with one half on each of the parents if the parents are living together at the end of the year. The parents may claim a different allocation.\n(2) If the parents are not living together at the end of the year, the child's income and wealth are taxed in the hands of the parent with whom the child is registered in the National Population Register at this time. If this parent has not had the care of the child for most of the year, the person concerned may claim that the child's wealth and income be taxed in the hands of the other if the latter has had the care of the child for most of the year.\n(3) The wealth and income of a child of only one of the spouses are taxed with one half in the hands of each of the spouses. The spouse who is not the child's biological mother or father and who has not adopted the child either may claim that the child's wealth and income be taxed in the hands of the other spouse.\n(4) Children who in the income year are 13 years of age or older are nevertheless taxed separately for their income from work.\n(5) Children who are taxed together with parents under the rules in the first paragraph, and who have received lump-sum compensation or another benefit covered by § 4-22, may be taxed separately for wealth and return on the benefit. The Ministry may issue regulations to supplement and implement the rules in the first sentence."
+],
+"c1e6766f19b7": [
+"Taxation after a death",
+"(1) In the event of a death in the income year, the estate, or an heir who has taken over the estate undivided, is taxed for its or the heir's own and the deceased's total income in that year. An heir may nevertheless claim taxation of the heir's own income and the deceased's income separately.\n(2) A surviving spouse or cohabitant who retains the estate undivided is taxed for the estate's wealth and income. If the death took place in the income year, and the survivor has taken over the estate undivided, §§ 2-10, 2-11 and 2-13 apply correspondingly to the income and tax of the deceased and the survivor."
+],
+"86eac6b99128": [
+"Cohabitants with a duty to notify",
+"(1) The provisions in §§ 2-10 to 2-15 apply correspondingly to cohabitants where one of them is a pensioner with a duty to notify pursuant to the National Insurance Act § 25-4 first paragraph first sentence.\n(2) The first paragraph does not cover cases where the cohabitation was established and both had a National Insurance pension before 1 January 1994."
+],
+"9879d5491075": [
+"Allocation of income on change of ownership",
+"When property or a business changes owner in the income year, each of the owners is taxed for the income that under the timing rules falls within the period of ownership of the person concerned, cf. nevertheless § 2-15 on taxation after a death and § 10-41 on realisation of a share in a company assessed at partner level, etc."
+],
+"d21ebe799736": [
+"Exemption from tax liability for certain persons and institutions",
+"(1) The following are exempt from tax liability\na. the King, the Queen, the person nearest in line to the throne in each subsequent generation and the spouses of these persons, as well as their joint children who have not reached the age of 20 at the end of the income year\nb. the state – including a state institution, body or fund\nc. county authorities and municipalities, with the exceptions that follow from § 2-5\nd. the universities and public schools\ne. the following banks, etc.:\n1. Norges Bank\n2. the Norwegian State Educational Loan Fund\n3. Innovation Norway\n4. the Norwegian Investment Fund for Developing Countries\n5. Folketrygdfondet\nf. the National Insurance scheme\ng. the following public enterprises:\n1. Petoro a.s.\n2. Norsk Tipping A/S\n3. the foundation Norsk Rikstoto\n4. Regional health authorities and health trusts. Health trusts shall nevertheless pay tax on income connected with the hospital pharmacies' retail outlets to the public and the sale of non-invasive prenatal testing (NIPT). The Ministry may issue regulations to supplement and implement the preceding sentence, including a more detailed definition of retail outlets to the public and sale of NIPT, and on the allocation of income and costs between the tax-exempt and the taxable part.\n5. Norges sjømatråd AS (the Norwegian Seafood Council)\nh. self-owned financing undertakings and cooperative undertakings of borrowers, except\n1. savings banks\n2. financing undertakings and cooperative undertakings of borrowers that carry on activity that is licensed under the Act on financing activity and financial institutions\n3. financial institutions and undertakings that carry on leasing activity.\ni. the Norwegian Central Securities Depository (Verdipapirsentralen)\nj. the following guarantee funds, etc.:\n1. the Norwegian Banks' Guarantee Fund\n2. the Investment Firms' Guarantee Fund\n3. Samvirkelagenes Garantifond A/L (the Cooperative Societies' Guarantee Fund) when the articles of association have been approved by the Ministry\n4. the Housing Cooperatives' Guarantee Fund\n5. the guarantee scheme of the Transfer Agreement\nk. the following price and market equalisation funds, etc.:\n1. the Fur Farming Industry's Market Equalisation Fund\n2. an association of milk producers for price-regulating purposes (milk marketing board)\nl. fishermen's homes\nm. a body as mentioned in the AFP Grants Act § 18.\n(2) A foreign national who is staying in Norway to study shall not pay tax on wealth in and income from abroad.\n(3) The Ministry may by regulations wholly or partly exempt the diplomats and consular officers of other states, with their families and servants, from the duty to pay tax."
+],
+"30f0152ccedf": [
+"Exemption from tax liability for certain installations, facilities and activities",
+"(1) Tax is not paid on\na. the public road system,\nb. canals,\nc. areas and natural features protected under the Nature Diversity Act chapter V or older protection decisions as mentioned in the Nature Diversity Act § 77,\nd. a new-settlement farm with associated buildings, household contents, implements, livestock and stocks, as well as income that the new settler and the family earn from, or by work with, these. This applies for the year in which the new settler takes up residence on the farm or erects necessary farm buildings, and the following four years.\n(2) The Ministry may issue regulations on who shall be deemed to be a new settler under the first paragraph d."
+],
+"18e895179695": [
+"Limitation of tax liability for an institution or organisation that does not have profit as its purpose, etc.",
+"(1) A charitable foundation, religious community, congregation, company or institution that does not have profit as its purpose is exempt from wealth tax and income tax.\n(2) If an institution or organisation covered by the first paragraph carries on economic activity – including the letting of real property, also in cases where the property is partly used for its own purposes – wealth in and income from the economic activity will be taxable. Economic activity is exempt from tax liability when the turnover of this activity in the income year does not exceed 70,000 kroner. For charitable and non-profit institutions and organisations of public benefit, the corresponding limit is 140,000 kroner.\n(3) For an institution or organisation that is liable to tax under the second paragraph, a gain on the realisation of an operating asset used in the economic activity shall not be counted as income at a higher amount than that which has been deducted from income as depreciation.\n(4) A self-owned institution that owns a private school is exempt from taxation of the school activity if the school receives a statutory public grant. The institution is nevertheless liable to tax on wealth in and income from economic activity other than teaching and research.\n(5) Family foundations and other pools of assets where the return primarily accrues to members of a particular family are taxed for wealth."
+],
+"3f484209039a": [
+"Limitation of tax liability for certain estates, etc.",
+"(1) A bankruptcy estate and an insolvent estate of a deceased person or estate under administration are only liable to tax on income from activity that is carried on for the estate's account. In addition to the estate, the debtor may be taxed for income that the debtor or the spouse earns and that does not accrue to the estate. The debtor shall be taxed for wealth that the debtor or the spouse owns at the end of the income year and that has not been seized for the estate. Maintenance that the estate pays the debtor is deducted from the estate's income, but is taxed in the hands of the debtor.\n(2) The holder of the entailed estate of Jarlsberg (Stamhuset Jarlsberg) is taxed as if the person concerned were a tenant of the property."
+],
+"32a26765e554": [
+"Limitation of tax liability for a foreign-owned ship under Norwegian operation",
+"(1) A person, company or institution that is not liable to tax under §§ 2-1 first or second paragraph or 2-2 first or second paragraph shall not pay tax on wealth in and income earned from the ownership and operation of\na. its own or a chartered ship in international traffic, or\nb. its own or a chartered drilling and construction vessel in international activity.\n(2) The first paragraph does not apply to cases where Norway in a tax treaty has been given the exclusive right to tax wealth and income as mentioned in the first paragraph, or to activity that is taxable under § 2-3 first paragraph letter k, l, m or n or the Petroleum Taxation Act.\n(3) The first paragraph applies to a foreign company with limited liability or a foreign institution only when taxpayers who are liable to tax under §§ 2-1 first or second paragraph or 2-2 first or second paragraph (domestic taxpayers)\na. together are directly or indirectly participants in the company or institution with 34 per cent or less, or\nb. are liable to tax on their proportionate shares of the profit of the company or institution under § 2-4, cf. § 10-61.\n(4) The first and third paragraphs apply only if the taxpayer\na. substantiates that the conditions are met, and\nb. presents the information that is necessary to be able to take a position on the application of the provision. In this connection, Norwegian authorities shall\n1. have access to all information concerning the ownership of the company or institution, and\n2. in the event that another company is an owner, be able to require the presentation of the information that is necessary to clarify the ownership of all companies in the chain of ownership."
+],
+"e0ae461d7906": [
+"Limitation of tax liability under this Act in the case of tax liability under other Acts",
+"(1) Tax shall not be paid under this Act on income covered by the Act on tax on fees to foreign artists, etc.\n(2) For tax to Svalbard, provisions in a separate Act apply. In the application of this Act\na. persons resident in Svalbard and companies resident in Svalbard shall be equated with persons who are resident abroad, or companies that are resident abroad. The preceding sentence nevertheless does not apply to § 2-3 fourth paragraph, § 2-38, § 10-13 and §§ 10-60 to 10-68.\nb. § 10-70 shall be given corresponding application to persons who take up residence in Svalbard and are deemed to be resident there, and on the transfer of an asset as mentioned in § 10-70 second paragraph to a person, company or institution that is resident in Svalbard. Svalbard is equated with a state within the EEA in the application of § 10-70. The Ministry issues regulations to supplement and implement this letter.\nc. persons resident on the mainland and companies resident on the mainland shall not be taxed for income and wealth that have been taxed to Svalbard."
+],
+"edc5bc94f648": [
+"Exemption from certain taxes",
+"(1) The following are exempt from tax on wealth\na. limited liability company and public limited liability company\nb. company or association as mentioned in § 2-2 first paragraph e and g\nc. securities fund\nd. state enterprise under the State Enterprises Act\n(2) Norwegian and foreign companies and institutions that are separate taxable entities, cf. § 2-2 first paragraph, are exempt from tax to the municipality and county authority. This nevertheless does not apply to the estate of a deceased person.\n(3) A person who is liable to tax under § 2-3 first paragraph g is exempt from tax to the municipality and county authority as regards wages received from the Norwegian state. The same applies to a posted foreign service employee who holds a position at a Norwegian diplomatic or consular mission, and an employee who serves in the North Atlantic Treaty Organization with a permanent place of service abroad, cf. § 2-1 eighth paragraph.\n(4) A person who is liable to tax under § 2-3 first paragraph h is exempt from tax to the municipality and county authority and from the joint tax to the state as regards income from work on board in the service of a shipping company or of an employer that carries on activity on a Norwegian-registered vessel.\n(5) Owner income of a personal taxpayer is exempt from tax to the municipality and county authority. Owner income is deemed to be dividends and other income that shall be adjusted upwards under § 5-22 second paragraph third sentence, § 10-11 first paragraph second sentence, § 10-21 fourth paragraph third sentence, § 10-21 eighth paragraph third sentence, § 10-31 first paragraph fourth sentence, § 10-31 second paragraph second sentence, § 10-42 third paragraph letter b and § 10-44 first paragraph third sentence.\n(6) A research foundation that receives a basic grant from the state, cf. the Guidelines for state funding of research institutes, is exempt from tax on wealth. The exemption covers wealth tax on assets that are mainly used in the institute's research activities. An amount corresponding to the exempted tax amount under the preceding sentence shall be transferred from the research institute's economic activities to the institute's non-economic activities.\n(7) A foundation that owns shares in a research institute that receives a basic grant, cf. the fifth paragraph, is exempt from wealth tax on shares in the research institute. The exemption is limited to an amount corresponding to a calculated wealth tax on assets that are mainly used in the institute's research activities. The exemption is conditional on an amount corresponding to the exempted tax amount under the preceding sentence being transferred from the foundation to the research institute and used in the institute's non-economic activities.\n(8) The Ministry may issue regulations to supplement and implement the rules in the third, sixth and seventh paragraphs."
+],
+"3887f16e70ea": [
+"Limitation of tax liability to avoid international double taxation",
+"(1) Tax liability under this Act may be limited by a provision in an agreement entered into under the Act on the right of the King to enter into agreements with foreign states for the prevention of double taxation, etc.\n(2) A person who is not resident or a company, etc. that is not resident in Norway may be exempted from tax liability for ships in traffic to a port in Norway or between Norwegian ports. The exemption presupposes that a person who is resident or a company, etc. that is resident in Norway is exempt from taxation of corresponding activity in the state concerned. If the condition of reciprocity is not met, the Ministry may by regulations decide that foreign persons, companies and institutions shall pay tax on wealth in and/or income from activity as mentioned. The same applies to aircraft that serve Norwegian airports.\n(3) At the request of the municipality concerned, the Ministry may enter into an agreement with another state on the allocation of the taxation when a taxpayer carries on activity that entails tax liability for income both here in the realm and abroad.\n(4) If a person or company, etc. that is liable to tax under § 2-1 first paragraph or § 2-2 first paragraph holds at least 95 per cent of the share capital in a foreign company that owns real property or an installation with accessories abroad, and double taxation has not been prevented in a tax treaty, the Ministry may consent to the taxpayer being deemed to be the owner of the property or installation with accessories concerned and to be a participant in associated business operations with as large a part as corresponds to the taxpayer's share of the share capital. The same applies when up to ten such taxpayers together hold at least 95 per cent of the share capital in a company as referred to in the first sentence, and the shares have been acquired in connection with a community of interests in the state concerned."
+],
+"754ce2a67b95": [
+"Tax exemption for certain companies, etc. for income on shares and other ownership interests",
+"(1) The following taxpayers are exempt from tax liability on income and do not have a right to deduct losses under the provisions in this section:\na. company, etc. as mentioned in § 2-2 first paragraph a to d and equivalent company incorporated abroad that is resident in Norway,\nb. securities fund,\nc. inter-municipal company,\nd. company, etc. that is wholly owned by the state,\ne. association,\nf. foundation,\ng. municipality and county authority,\nh. bankruptcy estate and estate under administration of a debtor covered by this paragraph,\ni. company, etc. resident abroad that is equivalent to a company, etc. covered by this paragraph.\n(2) Income and losses covered by the first paragraph are:\na. gain or loss on the realisation or withdrawal of an ownership interest in a company, etc. as mentioned in the first paragraph a to c or equivalent company, etc. resident abroad, as well as lawfully distributed dividends as mentioned in § 10-11 second paragraph, cf. third paragraph, on such ownership interest,\nb. gain or loss on the realisation or withdrawal of an ownership interest in a company as mentioned in § 10-40 first paragraph.\nc. gain or loss on the realisation or withdrawal of a financial instrument with an ownership interest in a company, etc. as mentioned in this paragraph a as the underlying object.\n(3) The following income and losses are nevertheless not covered by the first paragraph:\na. income or loss on an ownership interest in a company, etc. that is resident in a low-tax country outside the EEA, cf. § 10-63, and income on an ownership interest in a company, etc. that is resident in a low-tax country within the EEA, cf. § 10-63, and that on conditions corresponding to those laid down in § 10-64 letter b is not genuinely established and carrying on genuine economic activity in an EEA country, as well as a financial instrument with such ownership interests as the underlying object,\nb. gain on an ownership interest in a company, etc. resident in a country outside the EEA or a financial instrument with such ownership interest as the underlying object, if the taxpayer has not continuously for the last two years up to the time the gain accrued owned at least 10 per cent of the capital and had at least 10 per cent of the votes that may be cast at the general meeting of the company, etc.,\nc. loss on an ownership interest in a company, etc. resident in a country outside the EEA or a financial instrument with such ownership interest as the underlying object, if the taxpayer and the taxpayer's closely related parties together have not at any time in the last two years up to the time the loss was incurred owned 10 per cent or more of the capital or had 10 per cent or more of the votes that may be cast at the general meeting of the company, etc.,\nd. dividends on an ownership interest in a company, etc. resident in a country outside the EEA, if the taxpayer does not continuously for a period of two years that includes the time the income accrued own at least 10 per cent of the capital and have at least 10 per cent of the votes that may be cast at the general meeting of the company, etc.\ne. gain on the realisation or withdrawal of an ownership interest in a company as mentioned in § 10-40 first paragraph, if the company's total value of shares, etc. that fall under a-d in this paragraph has at any time in the last two years up to the time the gain accrued exceeded 10 per cent of the company's total values of shares, etc.\nf. loss on the realisation or withdrawal of an ownership interest in a company as mentioned in § 10-40 first paragraph, if the company's total value of shares, etc. that fall under a-d in this paragraph has for a period of two years prior to the time the loss was incurred continuously exceeded 10 per cent of the company's total values of shares, etc.\ng. gain or loss on the realisation or withdrawal of an ownership interest in a housing company, cf. § 7-3 second paragraph, or equivalent company resident abroad.\nh. dividends on an ownership interest in a company, etc. to the extent that the company is granted a deduction for the distribution.\n(4) The following are regarded as closely related parties under the third paragraph c:\na. company, etc. in which the taxpayer has a significant direct or indirect ownership interest,\nb. person or company, etc. that has a significant direct or indirect ownership interest in the taxpayer,\nc. company, etc. in which a closely related party under b has a significant direct or indirect ownership interest,\nd. the parents, siblings, children, grandchildren, spouse, cohabitant, spouse's parents and cohabitant's parents of a closely related person under b, as well as a company, etc. in which these have a significant ownership interest, and\ne. company, etc. in which a closely related party under d has a significant direct or indirect ownership interest.\nA significant ownership interest exists in the case of ownership of at least 10 per cent of the capital or holding of at least 10 per cent of the votes that may be cast at the general meeting of the company, etc.\n(5) The first paragraph exempts from tax liability under § 10-13 only if the taxpayer is genuinely established and carries on genuine economic activity in an EEA country on conditions corresponding to those laid down in § 10-64 letter b.\n(6)\na. For taxpayers as mentioned in the first paragraph letters a to h, three per cent of dividends mentioned in the second paragraph letter a that are exempt from tax under the preceding paragraphs shall nevertheless be deemed to be taxable income. The first sentence applies correspondingly to distributions from a company as mentioned in § 10-40 first paragraph. On recognition as income under the preceding sentence, § 10-42 third paragraph a applies correspondingly.\nb. The provisions in letter a apply in the same way to taxpayers resident abroad that are liable to tax to the realm under § 2-3 first paragraph letter b.\nc. The provisions in letter a do not apply to dividends received by a company, etc. that belongs to the same group as the distributing company, cf. the Limited Liability Companies Act § 1-3 and the Public Limited Liability Companies Act § 1-3, if conditions as laid down in § 10-4 first paragraph are met. § 10-2 first paragraph third sentence applies correspondingly. The provisions in the first and second sentences of this letter apply on the same conditions as far as appropriate to dividends received from a company, etc. resident in a country within the EEA, and to dividends paid to such a company. For companies as mentioned in the third sentence of this letter, the conditions laid down in § 10-64 b apply correspondingly.\n(7) The Ministry may by regulations decide what is deemed to be a securities fund under the first paragraph, and issue regulations to supplement and implement the rules in the third and fourth paragraphs."
+],
+"107fe5e96f89": [
+"Exemption from tax liability for income from the extraction of petroleum abroad",
+"(1) Income from the extraction of petroleum abroad outside the geographical area specified in the Petroleum Taxation Act § 1 is not counted as taxable income.\n(2) No deduction is granted for costs and losses incurred to acquire, secure or maintain income as mentioned in the first paragraph. For interest on debt, § 6-91 applies correspondingly.\n(3) Interest income, as well as gains and losses on currency and other financial items, are not covered by the first and second paragraphs."
+],
+"a4748c96d206": [
+"Limitation of tax liability for certain companies owned by Norges Bank",
+"A limited liability company that is directly or indirectly wholly owned by Norges Bank, and an equivalent company incorporated abroad that is resident in Norway, shall not pay tax on income from capital managed in the Government Pension Fund Global, cf. the Act of 21 December 2005 no. 123 on the Government Pension Fund § 2 second paragraph second sentence, including return in the form of gains, dividends, interest and currency gains."
+]
+}
+}

@@ -1,0 +1,523 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"b91a9a1a9f27": [
+"",
+"The official shall, within 24 hours, issue a signed certificate of the proceeding held (the protest).\nThe protest shall contain a transcript of the bill (the copy of the bill) with everything that has been written on it, and information on the requesting party's petition, the official's approach with a statement of the place and time of it, and the answer given to the approach. If the person concerned has not been found or has not given any answer, this shall be noted. If it has not been possible to make any approach because the business premises or residence of the person concerned are unknown, the necessary explanation shall be included in the protest to show that the provisions of § 89, second sentence, have been followed. If a protest has been made pursuant to § 87 second paragraph by an official outside his district, it shall be stated in the protest that the official who would normally have made the protest could not do so in time.\nThe official shall make a note of the protest on the bill (the copy of the bill)."
+],
+"966d04a033e3": [
+"",
+"The protest shall be entered word for word in the official's record.\nA transcript of the record may not be given to anyone other than the party requesting the protest."
+],
+"a0a6b541369a": [
+"",
+"If anyone petitions at the same time for a protest to be made against several persons in the same place under the same bill, only one proceeding shall be held and one protest document issued."
+],
+"e0b41b9cef34": [
+"",
+"This Act enters into force from the time decided by the King.\nFrom the same time there is repealed – – –"
+],
+"64ca66b37799": [
+"",
+"Chapter I. On the issue and form of the cheque."
+],
+"3efd9bdf4899": [
+"",
+"Chapter X. On limitation."
+],
+"b9fc55e2d14f": [
+"",
+"Chapter XI. General provisions."
+],
+"9a9d9793f795": [
+"",
+"Chapter XII. On the relationship to foreign law."
+],
+"e649b9afc7e0": [
+"",
+"Chapter XIII. Miscellaneous provisions."
+],
+"0b459b96b2d3": [
+"",
+"Chapter II. On the transfer of the cheque."
+],
+"e54e73b2d708": [
+"",
+"Chapter III. On certified cheques."
+],
+"df8bbe55cf2c": [
+"",
+"Chapter IV. On the cheque guarantee (aval)."
+],
+"73c1bb561508": [
+"",
+"Chapter V. On the presentment and payment of the cheque."
+],
+"df8988414f6a": [
+"",
+"Chapter VI. On crossed cheques."
+],
+"a690986590a4": [
+"",
+"Chapter VII. On recourse for non-payment."
+],
+"14d35b6c3e51": [
+"",
+"Chapter VIII. On duplicates of cheques."
+],
+"ec7bc838b727": [
+"",
+"Chapter IX. On alterations to the cheque."
+],
+"1be7aee178c5": [
+"",
+"A cheque shall contain:\n1. the term cheque, included in the text itself and expressed in the language in which the document is drawn up;\n2. an unconditional request to pay a specified sum of money (the amount of the cheque);\n3. the name of the party that is to pay (the drawee bank, cf. § 3);\n4. a statement of the place where payment is to be made;\n5. a statement of the date and place of issue of the cheque; and\n6. the signature of the person issuing the cheque (the drawer)."
+],
+"cfe61ae05690": [
+"",
+"A document in which any of the particulars mentioned in the preceding section is lacking is not valid as a cheque, except in the cases dealt with in the following paragraphs.\nIn the absence of a special statement, the place stated beside the name of the drawee bank is regarded as the place of payment of the cheque. If several places are stated beside the name of the drawee bank, the cheque is payable at the place mentioned first.\nIf the place of payment is not stated in the above-mentioned or any other manner, the cheque is payable at the place where the drawee bank has its head office.\nA cheque that does not state the place where it was issued is regarded as signed at the place stated beside the name of the drawer."
+],
+"faa11a37b38c": [
+"",
+"A cheque may be drawn only on a bank (cf. § 54).\nAn order to pay that is drawn on anyone other than a bank is not valid as a cheque even if it satisfies the conditions in § 1."
+],
+"caadcc99a7c2": [
+"",
+"The drawer shall have at his disposal with the drawee bank funds of which he may dispose by cheque pursuant to an express or tacit agreement."
+],
+"df1d4e1c21cd": [
+"",
+"A cheque may be made payable\nto a specified person, with or without an express addition that it is «to order»;\nto a specified person, with the addition «not to order» or a corresponding expression; or\nto the bearer.\nA cheque issued to a specified person with the addition «or to bearer» or a corresponding expression is regarded as payable to the bearer.\nA cheque that does not state to whom it is to be paid is likewise regarded as payable to the bearer."
+],
+"2e1653441151": [
+"",
+"A cheque may be issued to the drawer's own order.\nIt may be drawn for the account of a third party.\nA cheque may not be drawn on the drawer himself. However, a cheque that is not made payable to the bearer may be drawn between different offices of the same bank."
+],
+"42c80a06d06e": [
+"",
+"If a cheque contains a provision on interest, the provision is regarded as not written."
+],
+"345d225ffef3": [
+"",
+"A cheque may be made payable at a bank other than the drawee bank, either at the place where the latter has its seat or at another place."
+],
+"d6c9b556db60": [
+"",
+"A cheque in which the amount is stated both in words and in figures is valid, in the event of a discrepancy, for the sum stated in words.\nA cheque in which the amount is stated several times, either in words or in figures, is valid, in the event of a discrepancy, only for the smallest sum."
+],
+"036a706baeb1": [
+"",
+"If a cheque bears the signature of anyone who lacks the capacity to assume an obligation under a cheque, a forged signature, the signature of fictitious persons, or a signature that for any other reason is not binding on the signatory or on the person in whose name the signature was given, the obligation of the other parties liable on the cheque is nonetheless valid."
+],
+"4f19d2e4db32": [
+"",
+"Anyone who signs his name on a cheque on behalf of another person for whom he was not authorised to act is himself bound under the cheque and acquires, when he has paid, the same right as would have belonged to the other person. The same applies to anyone who has exceeded his authority."
+],
+"529a47efbe52": [
+"",
+"The drawer guarantees payment of the cheque. Any provision by which he disclaims this liability is regarded as not written."
+],
+"a24ed86c6a33": [
+"",
+"If a cheque that was incomplete when issued has been completed contrary to an agreement made, this circumstance may not be invoked against the holder of the cheque unless he was in bad faith or showed gross negligence when he acquired the cheque."
+],
+"283db8034801": [
+"",
+"A cheque made payable to a specified person, with or without an express addition that it is to order, may be transferred to another person (the endorsee) by endorsement.\nA cheque payable to a specified person with the addition «not to order» or a corresponding expression may be transferred only in the form and with the effects that apply to an ordinary assignment of a claim.\nA cheque may also be endorsed to the drawer, to an endorser or to a guarantor by aval. These may endorse the cheque further."
+],
+"85ec8154e580": [
+"",
+"The endorsement shall be unconditional. If it has been made subject to a condition, the condition is regarded as not written.\nAn endorsement for part of the amount of the cheque is invalid.\nAn endorsement by the drawee bank is likewise invalid.\nAn endorsement to the bearer is regarded as an endorsement in blank.\nAn endorsement to the drawee bank is valid only as a receipt, except in cases where the drawee bank has several offices and where the cheque has been endorsed to an office other than that on which it is drawn."
+],
+"863cda01ee9e": [
+"",
+"An endorsement shall be written on the cheque or on a sheet attached to it (an allonge). It shall be signed by the endorser.\nThe endorsement is valid even if it does not state to whom the cheque is transferred, or if the endorser has merely signed his name (endorsement in blank). In the latter case the endorsement must, in order to be valid, be written on the back of the cheque or on an allonge."
+],
+"f1e30890c2ee": [
+"",
+"By endorsement all rights under the cheque are transferred.\nIf the endorsement is an endorsement in blank, the holder of the cheque may\n1. complete it either with his own name or with the name of another person,\n2. endorse the cheque again in blank or to another person, or\n3. pass the cheque on to a third party without completing the endorsement in blank or endorsing the cheque."
+],
+"5b076e8fdba7": [
+"",
+"The endorser guarantees payment of the cheque unless he has made a special reservation.\nHe may prohibit its being endorsed again; in that case he is free of liability towards those to whom the cheque is subsequently endorsed."
+],
+"1f69acc5868c": [
+"",
+"The holder of an endorsable cheque is regarded as the lawful holder of the cheque when he proves his right by an unbroken series of endorsements, even if the last endorsement is in blank. Endorsements that have been struck out are in this connection regarded as not written. When an endorsement in blank is followed by another endorsement, the person who signed the latter is presumed to have acquired the cheque by the endorsement in blank."
+],
+"171b2a077be5": [
+"",
+"If an endorsement is written on a cheque made payable to the bearer, the endorser becomes liable under the rules in force on recourse, but the cheque continues to be payable to the bearer."
+],
+"04f9ff7a98f3": [
+"",
+"If a cheque, no matter in what manner, has been lost by the possessor, the person who has come into possession of the cheque is not obliged to surrender it, provided that the cheque is made payable to the bearer or the holder proves his right to it in the manner stated in § 19, unless he was in bad faith or showed gross negligence at the time of the acquisition."
+],
+"6570663ed456": [
+"",
+"A person who is sued under a cheque may not raise against the holder of the cheque objections based on his particular relationship to the drawer or to previous holders of the cheque, unless the holder of the cheque, when he acquired the cheque, acted intentionally to the detriment of the debtor."
+],
+"76d00a6c32f5": [
+"",
+"If the endorsement contains the statement «value for collection», «for collection», or any other statement which implies merely an authority (endorsement by procuration), the holder of the cheque may exercise all rights under the cheque, but may not endorse it except by endorsement by procuration.\nThe parties liable on the cheque may in that case invoke against the holder only those objections that could have been raised against the endorser.\nThe authority contained in an endorsement by procuration does not cease even if the principal dies or loses the capacity to bind himself."
+],
+"ad8cec4f3b39": [
+"",
+"If an endorsement is written only after protest (cf. § 40 last paragraph) or after expiry of the time limit for presentment, it has only the effect of an ordinary assignment of a claim.\nUnless the contrary is proved, an undated endorsement is regarded as having been written before the protest and before expiry of the time limit for presentment."
+],
+"e97015dc4156": [
+"",
+"If the drawee bank has given the cheque a signed endorsement that may be understood to mean that the cheque will be paid («confirmed», «certified», «noted», «visaed» or the like), or if it has placed its signature on the face of the cheque, it is obliged to honour the cheque if it is presented for payment before expiry of the time limit laid down in § 29. An endorsement by which the drawee bank assumes a more extensive obligation to pay is to that extent without legal effect.\nIf the drawee bank does not honour the cheque on presentment, the holder of the cheque, even if this is the drawer, has a direct claim against it for everything that may be demanded under §§ 45 and 46."
+],
+"927bfabe911b": [
+"",
+"Payment of a cheque may be secured by an aval for the whole amount of the cheque or for part of it. An aval may be given both by a party liable on the cheque and by a third party, but not by the drawee bank.\nAn aval is written on the cheque or on an allonge, and is expressed by the words «as aval» or a corresponding expression; it is signed by the person giving the guarantee (the guarantor by aval). A mere signature on the face of the cheque is regarded as an aval unless it is the drawer who has signed his name.\nAn aval shall state for whom it is given. In the absence of such a statement it is regarded as given for the drawer."
+],
+"0a078b2349bc": [
+"",
+"The guarantor by aval is bound in the same way as the person for whom he has given the guarantee. His obligation is valid even if the obligation he has guaranteed should be invalid for any reason other than a defect of form.\nWhen a guarantor by aval pays the cheque, he acquires all rights under the cheque against the person for whom he has given the guarantee, and against those who are liable to that person under the cheque."
+],
+"47099983768e": [
+"",
+"A cheque shall be paid on presentment. Any provision to the contrary is regarded as not written.\nEven if a cheque is presented for payment before the date of issue stated in the cheque, it is payable on presentment."
+],
+"dfcee203a9f9": [
+"",
+"A cheque shall be presented for payment within 20 days if it was issued in Europe or in a country bordering the Mediterranean, and otherwise within 70 days.\nThe starting point for the calculation of the above-mentioned time limits is the day stated in the cheque as the date of issue."
+],
+"1d58cf40c2d1": [
+"",
+"When a cheque is drawn between two places that have different calendars, the date of issue shall be converted to the corresponding day under the calendar of the place of payment."
+],
+"50f1cd997877": [
+"",
+"Delivery to a clearing office (clearing house) is equated with presentment for payment."
+],
+"95f0a8acc903": [
+"",
+"If the drawer has notified the drawee bank that he revokes the cheque, the bank is not entitled to honour it, unless otherwise provided by § 25.\nWhen the cheque has not been revoked, the bank may honour it also after expiry of the time limit for presentment."
+],
+"57683c9c5fe5": [
+"",
+"If the issuer of a cheque dies or loses the capacity to bind himself after the issue, this has no influence on the legal effect of the cheque."
+],
+"d84698f12e61": [
+"",
+"When the drawee bank pays the cheque, it may demand that it be surrendered with a receipt written on it by the holder of the cheque.\nThe holder of the cheque may not refuse to accept partial payment.\nIn the event of partial payment, the drawee bank may demand that the payment be noted on the cheque; in addition, it may demand a separate receipt."
+],
+"268a85a6d1cd": [
+"",
+"When the drawee bank pays an endorsable cheque, it is obliged to satisfy itself that the endorsements form a proper continuous series, but not as to the authenticity of the signatures of the endorsers."
+],
+"f552f7254d21": [
+"",
+"When a cheque is made payable in a currency that is not current at the place of payment, the amount may, until expiry of the time limit for presentment, be paid in the currency of the country according to its value on the day of payment. If the cheque is not paid on presentment, the holder of the cheque may, if he so wishes, demand payment of the amount in the currency of the country at the rate either of the day of presentment or of the day of payment.\nIn calculating the value of the foreign currency, the commercial usage at the place of payment shall be followed, unless the drawer has prescribed that the amount is to be paid at a rate laid down in the cheque.\nThe above rules do not apply in cases where the drawer has laid down that payment is to be made in a specifically stated currency (provision on effective payment in foreign currency).\nIf the amount of the cheque is stated in a currency that has the same name but a different value in the country where the cheque was issued and the country where it is to be paid, the presumption is that the currency of the place of payment is meant."
+],
+"c555eb388ca3": [
+"",
+"The drawer or the holder of a cheque may cross it, with the effects stated in the following section.\nCrossing is effected by placing two parallel lines on the face of the cheque.\nThe crossing may be general or special. The crossing is general if it consists only of the two lines or if the words «to bank» or a similar expression have been placed between them: it is special if the name of a bank is stated between the lines.\nA general crossing may be changed to a special crossing, but a special crossing may not be changed to a general crossing.\nThe striking out of a crossing or of the name of the bank stated is without legal effect."
+],
+"d07a20f95e8e": [
+"",
+"A cheque with a general crossing shall be paid by the drawee bank only to another bank or to one of its customers.\nA cheque with a special crossing shall be paid by the drawee bank only to the bank stated or, if this is the drawee bank itself, to one of its customers. The bank stated may collect the cheque through another bank.\nA bank shall not acquire a crossed cheque from anyone other than one of its customers or from another bank. Nor shall it collect such a cheque for anyone other than those mentioned here.\nA cheque on which several special crossings have been made shall not be paid by the drawee bank. However, this does not apply where there are two special crossings, one of which is for collection through a clearing office.\nA bank that disregards the above provisions is liable for the damage caused, but not beyond the amount of the cheque."
+],
+"c6a0584be717": [
+"",
+"If a cheque issued abroad bears across its face the endorsement «for settlement in account only» («nur zur Verrechnung») or a corresponding expression, it is regarded as a crossed cheque."
+],
+"4e8390deb7b8": [
+"",
+"If a cheque is not paid although it is presented in due time, the holder of the cheque may seek recourse against the endorsers, the drawer and the other parties bound, after the refusal to pay has been proved\n1. either by an official certificate (protest);\n2. or by the dated declaration of the drawee bank on the cheque, stating the day of presentment;\n3. or by a dated declaration from a clearing office that the cheque was delivered in due time and has not been paid.\nIn this Act the term protest also denotes the declarations mentioned under 2 and 3, unless otherwise stated."
+],
+"05f0b9fc04b0": [
+"",
+"Protest shall be made before expiry of the time limit for presentment.\nIf presentment took place on the last day of the time limit, the protest may be made on the next following working day."
+],
+"740d9e2e0a13": [
+"",
+"The holder of the cheque shall give the last endorser and the drawer notice of the non-payment within four working days after the day of protest or, if a reservation has been made of recourse without costs, after the day of presentment. Every endorser shall, no later than the second working day after the day on which he received such notice, inform the immediately preceding endorser of the notice he himself has received, and state the names and addresses of those who have given the preceding notices, and so on, going back as far as the drawer. The above-mentioned time limits are reckoned from receipt of the preceding notice.\nWhen notice has been given to a party liable on the cheque in accordance with the preceding paragraph, corresponding notice shall be given within the same time limit to those who have given an aval for him.\nIf an endorser has not stated his address, or if it is illegible, it is sufficient that the notice is given to the endorser immediately before him on the cheque.\nA person who is obliged to give notice may do so in any manner whatsoever, even merely by returning the cheque.\nIt is incumbent on him to prove that he has given the notice within the prescribed time limit. The time limit is regarded as observed if a letter containing the notice has been delivered to a provider of postal services before expiry of the time limit.\nA person who does not give notice within the above-mentioned time limit does not lose his right of recourse, but is, where applicable, liable for any damage that may have been caused by his neglect; however, the compensation may not exceed the amount of the cheque."
+],
+"a7b417dbe5ed": [
+"",
+"The statement «without costs», «without protest» or a corresponding statement, written on the cheque and signed by the drawer, an endorser or a guarantor by aval, exempts the holder of the cheque from having a protest made as a condition for recourse.\nSuch a provision does not exempt the holder of the cheque from presenting the cheque within the prescribed time limits or from giving the notices prescribed in § 42. The burden of proving that the time limits have not been observed rests on the person who invokes this against the holder of the cheque.\nIf the provision has been made by the drawer, it has effect for all parties liable on the cheque; if it has been made by an endorser or a guarantor by aval, it has effect only in relation to that person. If the holder of the cheque has a protest made even though the drawer has made such a provision, he shall himself bear the costs. If the provision has been made by an endorser or a guarantor by aval, reimbursement of the costs of protest, if one is made, may be claimed from every party liable on the cheque."
+],
+"fa2c4f37aef2": [
+"",
+"Parties liable on the cheque are jointly and severally liable to the holder of the cheque.\nThe holder of the cheque is entitled to bring claims against any of them, individually or jointly, without being bound by the order in which they have bound themselves.\nThe same right belongs to every party liable on the cheque who has honoured the cheque.\nThe fact that an action has been brought against one party liable on the cheque does not prevent claims from being brought against the others, even if they come after the one who was first sued."
+],
+"ce20dbcc07d5": [
+"",
+"The holder of the cheque may claim from the person against whom he seeks recourse:\n1. the unpaid amount of the cheque;\n2. interest from the day of presentment at a rate of six per cent; and\n3. the costs of the protest and of the notices sent pursuant to § 42, as well as other costs."
+],
+"c1032a967dd9": [
+"",
+"A person who has redeemed the cheque may claim from those who are liable to him:\n1. the entire amount he has paid;\n2. interest on this amount from the day on which he paid it, at a rate of six per cent; and\n3. the costs he has incurred."
+],
+"42969017f4f4": [
+"",
+"Every party liable on the cheque against whom a claim for recourse has been brought or may be asserted may, against payment of the redemption sum, demand that the cheque be surrendered together with the protest and a receipted account.\nEvery endorser who has redeemed the cheque may strike out his own endorsement and those that follow."
+],
+"6b0504b821bd": [
+"",
+"If presentment of the cheque or the making of a protest within the prescribed time limits cannot be carried out owing to an insurmountable obstacle (a domestic or foreign statutory provision or other case of vis major), the time limits are extended.\nThe holder of the cheque is obliged to give the last endorser notice of the obstacle without delay and to provide the cheque or an allonge with a note of the notice, dated and signed by him; otherwise the provisions of § 42 apply.\nAs soon as the obstacle has ceased, the holder shall without delay present the cheque for payment and, where applicable, have a protest made.\nRecourse may be sought without presentment or the making of a protest being necessary if the obstacle persists for longer than fifteen days after the day on which the holder of the cheque gave the last endorser notice of the obstacle, even if such notice was given before expiry of the time limit for presentment.\nEvents of a purely personal nature for the holder of the cheque or the person to whom he has entrusted the presentment of the cheque or the making of the protest are not regarded as vis major."
+],
+"906a692cf4a9": [
+"",
+"Any cheque that is not made payable to the bearer, and that is payable outside the realm, may be issued in several identical copies. When a cheque is issued in several copies, these shall be numbered in the text itself; failing this, each of them is regarded as a separate cheque."
+],
+"7bbf50b0b147": [
+"",
+"Payment under one of the copies has discharging effect, even if it has not been stipulated that such payment annuls the others. However, the drawee bank is liable for every copy that it has provided with such an endorsement as is dealt with in § 25 and that it has not had returned.\nIf an endorser has transferred the copies to different persons, he and the subsequent endorsers are liable for every copy that bears their signature and that has not been returned."
+],
+"809e67775005": [
+"",
+"If an alteration has been made to the text of a cheque, those who signed their names on the cheque after the alteration are bound in accordance with the altered text. Those who signed their names before the alteration are bound in accordance with the original text."
+],
+"5eb7c9074618": [
+"",
+"The claims of the holder of the cheque against the endorsers, the drawer and other parties liable on the cheque become time-barred six months from expiry of the time limit for presentment.\nIf a party liable on the cheque has redeemed the cheque, his claims against other parties liable on the cheque become time-barred six months from the day on which he redeemed the cheque or on which the limitation period was interrupted in relation to him (cf. § 53)."
+],
+"d30d84ca862a": [
+"",
+"Limitation of a claim under a cheque is interrupted\nby a writ of summons being sent to the court or, where applicable, a complaint to the conciliation board, or by the claim under the cheque being asserted for set-off during legal proceedings, or otherwise being brought into the case (cf. the Dispute Act § 15-1) or\nby the claim under the cheque being lodged in the debtor's estate if this is administered by public authorities or\nby the person against whom an action (claim for set-off) as mentioned above has been brought giving a predecessor notice of the action (the Dispute Act § 15-9). A person who has received such notice may interrupt the limitation period by likewise giving his predecessor third-party notice.\nBy a writ of summons to a foreign court, the limitation period for the cheque is interrupted if the debtor has his domicile in the country concerned or if he responds in the case without objecting to the jurisdiction of the court, or if the writ of summons has been served on him personally. Third-party notice to a foreign court interrupts the limitation period on the same conditions as a writ of summons. The limitation period is likewise interrupted by the claim under the cheque being asserted for set-off in a case pending before a foreign court in accordance with the legislation in force there.\nThe limitation period is interrupted by a claim being lodged in the debtor's estate in a foreign country if this is administered by public authorities and the debtor was resident in the country concerned when the administration of the estate was opened.\nThe limitation period is not interrupted in relation to parties liable on the cheque other than the one against whom any of the above-mentioned acts is undertaken; but the interruption operates in favour of all predecessors of the person who has effected the interruption.\nIf the limitation period has been interrupted without the action on the cheque being brought to a conclusion, a new limitation period begins to run from the day on which the case was last dealt with in court.\nIf interruption of the limitation period is prevented by any such circumstance as is dealt with in § 48, the claim does not in any case become time-barred until one month after the obstacle has ceased."
+],
+"693ec9c06aa0": [
+"",
+"In this Act, bank means Norges Bank or an undertaking that has a permit to carry on activity as a bank under the Financial Institutions Act."
+],
+"86468fb80e49": [
+"",
+"Presentment of a cheque or the making of an official protest may be undertaken only on a working day.\nWhen the time limit laid down by the Act for undertaking an act under cheque law, such as presentment or the making of a protest, expires on a Sunday or public holiday, the time limit is extended to the first working day thereafter. Intervening Sundays or public holidays are included in the calculation of the time limit.\nIn this connection, Saturdays and 1 and 17 May are regarded as equivalent to public holidays.\nThe day that serves as the starting point for the time limit is not included in the time limits dealt with in this Act.\nDays of grace do not apply to cheques."
+],
+"25e9745b1eaa": [
+"",
+"If a cheque that is payable in this realm has been lost, it may, even if it is made payable to the bearer, be cancelled by court judgment in accordance with the rules that apply to the cancellation of debt instruments made out to a named person, but such that the cancellation case shall be brought before the district court at the place where the cheque is payable."
+],
+"0480cdc9b010": [
+"",
+"If the claim under the cheque is time-barred, or if the right under the cheque has been lost through failure to take the steps prescribed for its preservation, the holder of the cheque is nevertheless not precluded from recovering from a party liable on the cheque, as an ordinary debt claim, the amount by which that party would be enriched at his expense if every claim lapsed. Unless otherwise shown to be probable, the drawer is regarded as enriched at the expense of the holder of the cheque by the amount of the cheque."
+],
+"4a1523e675c7": [
+"",
+"The capacity of a foreigner to assume an obligation under a cheque is judged under the law of the country of which he is a national. If that law provides that the law of another country is to apply, the latter law is decisive.\nA foreigner who would lack the capacity to bind himself under cheque law according to the law that thus applies is nevertheless liable in this realm for an obligation under a cheque that he has assumed in a country under whose legislation he would have had the capacity to do so."
+],
+"5fad2c7bd7a3": [
+"",
+"The question of on whom a cheque may be drawn is decided under the law of the country where the cheque is to be paid. However, a cheque issued in a country other than the country of payment is not in any case invalid as a cheque on the ground that it is drawn on someone who under the said law cannot be a drawee.\nThe fact that a document is invalid as a cheque under the provision in the first paragraph has no influence on the validity of an obligation written on it in a country under whose legislation the cheque would not have been invalid for this reason."
+],
+"efdbc79ddbf5": [
+"",
+"The form of an obligation under a cheque is determined by the law of the country where the obligation is signed. However, it is sufficient that the forms prescribed in the law of the country of payment have been observed.\nIf an obligation under a cheque is invalid owing to the provision in the first paragraph, but satisfies the legislation of another country where a later obligation has been signed, the latter obligation does not become invalid because the former suffers from a defect of form."
+],
+"1da77f1a1f32": [
+"",
+"The legal effects of an obligation under a cheque are judged under the law of the country where the binding declaration was signed."
+],
+"6bd9dd322760": [
+"",
+"The time limit for bringing an action for recourse is determined, for all parties liable on the cheque, by the law of the country where the cheque was issued."
+],
+"69e4d0ff890f": [
+"",
+"The law of the country where the cheque is to be paid determines:\n1. whether a cheque shall always be payable on presentment or whether it may be made payable a certain time after presentment, and what effect it has that the cheque is post-dated;\n2. the time limit for presentment;\n3. whether the cheque may be accepted, confirmed or visaed, and what effects these declarations have;\n4. whether the holder of the cheque may demand partial payment and whether he is obliged to accept it;\n5. whether the cheque may be crossed or provided with the endorsement «for settlement in account only» or a corresponding endorsement, and what effects the crossing or an endorsement as mentioned has;\n6. whether the holder of the cheque has any special right to the cover for the cheque, and what this special right entails;\n7. whether the drawer may revoke the cheque or object to its being paid;\n8. what precautions must be taken in the event of the cheque being lost or stolen;\n9. whether protest is necessary to preserve the right of recourse against the endorsers, the drawer and other parties liable on the cheque."
+],
+"f88c1b063895": [
+"",
+"The form of and time limits for protest, and the form of other acts necessary to exercise or preserve rights under a cheque, are determined by the law of the country where the protest or the act concerned is to be undertaken."
+],
+"816dd7c1d281": [
+"",
+"In the absence of any other agreement, an official protest shall be made at the business premises of the bank concerned during ordinary banking hours. Otherwise the rules in the Act on bills of exchange §§ 87-92 apply.\nThe provision in the first sentence also applies to the presentment of the cheque for payment."
+],
+"7df3fa73b695": [
+"",
+"A penalty of fines or imprisonment for up to 3 months shall, provided that a more severe penalty does not apply, be imposed on anyone who\na. issues a cheque without there being such cover as is dealt with in § 4, or\nb. without reasonable grounds, by revocation or by dispositions over the cover, prevents a cheque issued by him from being paid on presentment before expiry of the time limit laid down in § 29."
+],
+"df95e17fd125": [
+"",
+"First chapter. General rules."
+],
+"38783494ef7d": [
+"",
+"Second chapter. Negotiable debt instruments."
+],
+"0d59733c7456": [
+"",
+"Third chapter. Non-negotiable debt instruments."
+],
+"a8073877d120": [
+"",
+"Fourth chapter. Deposit books."
+],
+"bec98311c5b6": [
+"",
+"Fifth chapter. Transitional rules."
+],
+"9915099b494e": [
+"",
+"Sixth chapter. Amendments to other Acts, etc."
+],
+"08f13c67eb1e": [
+"",
+"A person who issues a debt instrument does not thereby, without agreement, lose any objection arising from the legal relationship that is the basis for the debt instrument."
+],
+"87c77b40a33a": [
+"",
+"If several persons issue a debt instrument, they are jointly and severally liable, unless otherwise stated.\nIf one of them pays, he may recover from each of the others the share that is to fall on that person according to the legal relationship between them.\nIf it is certain that one of the others cannot pay, or if his whereabouts are unknown, his share is divided among all the rest. The same applies if he does not pay within 14 days after payment has been demanded of him or a demand has been sent to him in a proper manner."
+],
+"2844e55fd2be": [
+"",
+"If no place of payment has been agreed, a debt instrument shall be paid where the creditor lives, or at the place of business if he carries on business. If the creditor moves out of the country or the claim passes to a person in another country, the place of payment remains the same as before when nothing else has been agreed.\nThe creditor may demand payment at another place in the country where the money is to be paid, provided that this does not cause appreciable inconvenience or expense for the debtor.\nIf the creditor moves or the claim passes into other hands and the debtor is therefore not informed of where he is to pay, he is without liability if he is late for that reason. The creditor must answer for expenses and losses that the debtor incurs because he does not know of the change."
+],
+"fd48361eaaec": [
+"",
+"Bearer debt instruments shall be paid at the business premises of the debtor when nothing else is stated.\nThe same applies to debt instruments that are issued in large numbers together and with a common text (bulk debt instruments), and to debt instruments that banks or cooperative undertakings issue for deposits."
+],
+"21ed0c5ef15b": [
+"",
+"If nothing has been laid down on the time of payment, the debtor is entitled to pay as soon as he wishes. He is obliged to pay as soon as the creditor so requests.\nIf the debt instrument falls due on a Sunday or other public holiday or on a Saturday or on 1 or 17 May, the due date is extended to the next working day. This also applies when the debt instrument provides for payment within a specially stated time limit that expires on a public holiday or on a Saturday or on 1 or 17 May."
+],
+"736a0d53311e": [
+"",
+"If the debtor does not pay in time, he shall pay interest under the Act on interest on overdue payments etc. from the day on which he should have paid.\nIf the creditor could demand higher interest on another basis, he is still entitled to it. The same applies to compensation, if the creditor has a loss for which the interest does not give full recompense.\nIf the failure to pay is due to the creditor, the debtor shall not pay interest for as long as this lasts, even if the claim previously bore interest."
+],
+"e976293dd0f6": [
+"",
+"If the debt instrument is made out in a currency that is not current where the debt instrument is paid, it may be paid in such money as is current at the place according to the value on the day of payment, unless otherwise agreed.\nIf the debt instrument is not paid in time, and it is made out in a currency that is not current where the debt instrument is to be paid, the creditor shall have recompense for any loss he suffers because the rate of the currency of the debt instrument has fallen. If the circumstances do not give a basis for another calculation of loss, he may demand payment in such money as is current where payment should have been made, at the rate on the due date.\nRecompense shall nevertheless not be given for the exchange loss if the failure to pay is due to the creditor himself, or if the cause of the delay is a statutory order, a stoppage of communications or other such obstacles that the debtor cannot overcome and that he could not be expected to take into account when he issued the debt instrument."
+],
+"bd6f9d54bb10": [
+"",
+"When anyone transfers a debt instrument for ownership or as a charge, he is answerable for the existence of the claim. But this does not apply to gifts, nor when the recipient knew that the claim did not exist or had reason to suspect it."
+],
+"84c01bb3c7a6": [
+"",
+"The transferor is answerable for the debtor's solvency only when he undertakes this. If a promissory note is transferred by endorsement, this is regarded as being the case."
+],
+"6831461768fe": [
+"",
+"The rules in this chapter apply only to negotiable debt instruments.\nA debt instrument is a negotiable debt instrument when it either\n1. is made out to the bearer or does not say to whom the debt is to be paid (bearer debt instrument), or\n2. is made out to a name with the addition «or order» or another such addition (order debt instrument), or\n3. gives a charge on real property or on a ship or other installation that is entered in the Ship Register, cf. the Maritime Code §§ 11, 33 and 507, or on an aircraft that is entered in the Civil Aircraft Register, except when «not to order» or another such reservation has been added, or\n4. is made out to a named person (debt instrument to a named person) and expressly says that it shall be a negotiable debt instrument."
+],
+"6d923e7804d4": [
+"",
+"If a bearer debt instrument is given an endorsement that a named person is the creditor, it is nevertheless regarded as a bearer debt instrument, provided that the debtor has not signed the endorsement and it does not have authority in the text of the debt instrument. But in these cases too the instrument remains a negotiable debt instrument."
+],
+"e4fd26808a35": [
+"",
+"A person who has a negotiable debt instrument in his possession is entitled to dispose of it with the effect mentioned in §§ 14, 15, 18 and 19, provided that it is a bearer debt instrument. The same applies when he is the person who, according to the text of the debt instrument or a continuous series of written declarations of transfer to a named person or in blank, appears to be the rightful holder of the debt instrument, or when he may with reason be taken to be the person named or to have the right to act for him."
+],
+"446e2e814c91": [
+"",
+"If the person so entitled (cf. § 13) transfers a negotiable debt instrument for ownership or as a charge, and the recipient obtains possession of it, the fact that the transferor lacks the right to dispose of the instrument does not prevent the acquisition of the right, except when the recipient knows this or is not as careful as he should be in the circumstances."
+],
+"2d9eb6dd59ea": [
+"",
+"If the person so entitled transfers a negotiable debt instrument for ownership or as a charge, and the recipient obtains possession of it, the issuer may not invoke\nthat the claim is invalid under the rules in §§ 29-33 or 36 of the Contracts Act, or § 2 of the Price Measures Act, or that the debt instrument was issued without his will after he signed it,\nthat he has not received the consideration that was agreed, or has other objections arising from the legal relationship that was the basis for the debt instrument,\nthat the claim was paid before the debt instrument was transferred or that it has lapsed or been altered by agreement, declaration of set-off or notice of termination or by judgment.\nBut an objection is not lost if the recipient knows of the circumstance on which it is based, or should suspect it. The same applies if the debt instrument has been given an endorsement on the matter that could not easily be removed, even if this has since been done."
+],
+"f84910f19416": [
+"",
+"If the debtor has paid interest that fell due before the debt instrument was transferred, he may invoke this against a recipient in good faith. He likewise retains all other objections to claims for interest that under the debt instrument should have been paid before the day of transfer.\nThe same rule applies to fixed periodic sums that are paid under the debt instrument and contain both interest and instalments of principal."
+],
+"b7d3f98a1725": [
+"",
+"The issuer may likewise invoke that the debt instrument is false or forged, signed on his behalf without authority or invalid owing to serious coercion (§ 28 of the Contracts Act), lack of legal capacity or insanity, that the debt instrument has been declared void by court judgment, or that the claim has lapsed or been altered under the rules on deposit, limitation, preclusion or compulsory composition."
+],
+"4314d1f158b8": [
+"",
+"If the person so entitled transfers a negotiable debt instrument for ownership or as a charge, and the recipient obtains possession of it, the debtor may not demand set-off of claims against the transferor, unless the recipient knew that the debtor had a claim that could be used for set-off, and must have understood that the debtor would suffer a loss if a transfer were to preclude this.\nCounterclaims that arise from the same legal relationship as the claim under the debt instrument nevertheless follow the rules that apply to objections arising from this relationship."
+],
+"a38daf60f2da": [
+"",
+"If the debtor pays a negotiable debt instrument to the person so entitled, he is discharged, even if the recipient does not have the right to receive payment, when the debtor does not know this and is as careful as he should be in the circumstances to prevent the money from coming into the wrong hands."
+],
+"e8f7b8ac2b2a": [
+"",
+"When a negotiable debt instrument has been transferred for ownership or as a charge, the debtor may nevertheless pay interest due to the transferor, when the debtor does not know that the transferor is without the right to receive the money and should not suspect it either. The same applies to fixed sums that under the debt instrument are paid at regular intervals and that contain both interest and instalments of principal.\nIf someone other than the debtor under the debt instrument pays, the payer must also be in good faith."
+],
+"03d8aa4259c6": [
+"",
+"The debtor under a negotiable debt instrument is obliged to pay only provided that he gets the instrument back. If it is not a bearer debt instrument, he may also demand a receipt on the debt instrument.\nIf he pays instalments of principal, he may demand that they be written off on the instrument, and in addition a separate receipt. But if under the debt instrument fixed sums containing both interest and instalments of principal are to be paid at regular intervals, he may not demand that these instalments be written off.\nIf notice of termination of the debt instrument is given, the debtor may demand that this be noted on it."
+],
+"dc3fbb8a6881": [
+"",
+"Interest coupons to bulk debt instruments follow the rules on bearer debt instruments as soon as the interest period has begun.\nA person who acquires the right to a coupon is bound by the provisions in the text that the debt instruments have in common. He must also accept the objection that the debt instrument to which the coupon belonged is invalid because the issuer has not issued it.\nWhen the debt instrument has been drawn by lot or caused to fall due in another manner with authority in the common text, coupons that subsequently fall due give no right.\nIf coupons are transferred together with the debt instrument, the recipient does not obtain a better right under the coupons than under the debt instrument itself."
+],
+"0458a4ecd361": [
+"",
+"Dividend coupons to shares or other instruments for an interest in a company also follow the rules on bearer debt instruments.\nA person who acquires the right to a coupon must accept the objection that the share or instrument of interest did not give the right of a member in the company when the coupon fell due.\nIf a coupon is transferred separately before the dividend has been determined, §§ 14 and 15 do not apply.\nIf coupons are transferred together with the share or instrument of interest, the recipient does not obtain a better right under the coupons than under the share or instrument of interest itself."
+],
+"10c663701493": [
+"",
+"A person who, before the claim is time-barred, notifies the debtor that a bulk debt instrument or an interest or dividend coupon has been lost, and who shows his right under the instrument or coupon to be probable, may demand payment when the limitation period has expired."
+],
+"8fd1125ac28f": [
+"",
+"The rules in this chapter apply only to non-negotiable debt instruments. In this Act this means debt instruments to a named person that do not come under § 11 no. 3 or 4."
+],
+"aed3a642741b": [
+"",
+"When anyone transfers a non-negotiable debt instrument, the recipient does not obtain a better right than the transferor, unless otherwise provided by special legal rules."
+],
+"d19684dc6952": [
+"",
+"The debtor may use claims against the transferor for set-off when he became the owner of the claim before he learned of the transfer or had any idea of it. If the counterclaim had not fallen due at that time, it must in addition have fallen due no later than at the same time as the principal claim."
+],
+"9160ffc0e2c2": [
+"",
+"If a non-negotiable debt instrument has been transferred, the debtor is nevertheless discharged when he pays the former creditor, provided that he does not know that that person is without the right to receive payment, and he is as careful as he should be in the circumstances."
+],
+"484f95ff4ff4": [
+"",
+"When the debtor pays the person to whom a debt instrument has been transferred in writing, he is discharged, even if it turns out that the transfer is not binding. If the debtor knows this or should suspect it, this provision does not apply; nor does it apply if the transfer is invalid for a reason mentioned in § 17."
+],
+"5db48de13890": [
+"",
+"If a non-negotiable debt instrument is transferred, this is valid against the creditors of the transferor only when the debtor has received notice of the transfer from the recipient or the transferor.\nIf the claim has been transferred to several persons who are all in good faith, the right of which the debtor first receives notice takes precedence.\nThese rules nevertheless do not apply when outstanding claims are transferred together with a business that is subject to a bookkeeping obligation."
+],
+"73b6e4787ba1": [
+"",
+"Deposit books in banks and cooperative undertakings follow the provisions on non-negotiable debt instruments."
+],
+"3dde6f23df8b": [
+"",
+"If a deposit book is transferred for ownership, this is valid against the creditors of the transferor only when the debtor has noted the transfer in his books, and given the recipient notice of this and of how much stood in the account. The debtor must do this immediately if the holder of the account demands it and produces the book, provided that no special agreement or rules in the debtor's articles of association give the right to refuse to note it.\nIf the book has been transferred to several persons, precedence is given to the one who has had his right noted by the debtor and in good faith has received notice of this."
+],
+"28c12bed3e5e": [
+"",
+"The debtor may not demand set-off of claims against the transferor when he has given the recipient such notice as § 32 speaks of. Nor does he have the objection that he did not owe the money, provided that the recipient did not know this and should not have suspected it."
+],
+"414d6516b0ad": [
+"",
+"This Act begins to apply on 1 January 1940.\nIt is also applied to older debt instruments when nothing else is stated in the next sections."
+],
+"3dcaaa7eb9bb": [
+"",
+"When the rules in this Act are to be applied to older debt instruments to a named person, the instruments are regarded as being made out to a named person or order, except when «not to order» or another such reservation has been added.\n– – –"
+],
+"1b090599867d": [
+"",
+"Sections 1-5 and 7 apply only to debt instruments that are more recent than this Act.\nSection 6 is applied to older debt instruments too, when the time of payment falls after the Act begins to apply."
+],
+"a0d6d93829e7": [
+"",
+"The Norwegian Code 1-21-13 and 14 cease to apply. Co-guarantors are jointly and severally liable when nothing else is stated. The rules in § 2, second and third paragraphs, apply likewise to co-guarantors."
+],
+"ebcd70ee9924": [
+"",
+"What is laid down in § 6 shall apply correspondingly to contractual debt that is not linked to a debt instrument, but which the debtor has been given special notice to pay. If the notice comes after the due date, interest begins to run from the day on which the notice reached the debtor.\n– – –"
+],
+"16d2a3549c3f": [
+"",
+"1 and 17 May are days of celebration and shall be equated with Sundays, but not as regards provisions on church ceremonies or the peace of public holidays.\nFor sales from fixed retail outlets on 1 and 17 May, the provisions of the Act of 24 February 1995 no. 12 on public holidays and the peace of public holidays §§ 5 and 6 apply correspondingly."
+],
+"a734bdb7a833": [
+"",
+"The day before 1 May and the day before 17 May shall, in relation to the legislation in force, be reckoned as an ordinary working day, not as a day before a Sunday, unless it falls on a Saturday, on the day before Ascension Day or on a Sunday or other public holiday. Work that under the legislation in force may not be carried on on Sundays shall stop no later than 22:00 on the days before 1 and 17 May. This does not apply to work at fixed retail outlets."
+],
+"df05579a6789": [
+"",
+"An employer shall pay full wages for 1 and 17 May that do not fall on a Sunday or other public holiday to an employee who has been employed by him continuously for the last 30 days beforehand, or who is employed later when the work is of at least 30 days' duration. An employee who must work on the said days shall have the same wage supplement as he might be entitled to for Sundays under an agreement or pay scale. If the question of such a wage supplement has not been settled by an agreement or pay scale, he shall have a supplement of at least 50 per cent to his ordinary wages.\nThe Ministry lays down more detailed provisions for the implementation of this section.\nA trade union that has the right of nomination under the Labour Disputes Act § 39 first paragraph may conclude a collective agreement that departs from the provisions of the first paragraph and from provisions laid down under the second paragraph. With the approval of the Ministry, an employer at an enterprise covered by a collective agreement as mentioned may apply the provisions of the agreement to the workers who are not covered by the agreement."
+]
+}
+}

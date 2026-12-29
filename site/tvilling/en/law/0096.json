@@ -1,0 +1,451 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"07e4a9ac29ed": [
+"",
+"Part I. Ships"
+],
+"c7a51fef04d3": [
+"",
+"I. Nationality, etc."
+],
+"6432e0089f07": [
+"",
+"II. Name, home port, etc."
+],
+"bb449c0aa029": [
+"",
+"Registration of ships"
+],
+"87c2083794e8": [
+"",
+"I. The Ship Register, registration procedure, etc."
+],
+"e8c1a6287f87": [
+"",
+"II. Registration of rights"
+],
+"575d35bdeda7": [
+"",
+"III. Deletion, lapse of legal protection"
+],
+"1506fa51c8be": [
+"",
+"IV. Ships under construction"
+],
+"a14fc092d8a9": [
+"",
+"V. Miscellaneous provisions"
+],
+"4a1162fd85e8": [
+"",
+"VI. Installations for the exploitation of subsea natural resources"
+],
+"e25347995e8f": [
+"",
+"VII. Bareboat registration"
+],
+"6d25870c2a05": [
+"",
+"Charges on ships, etc."
+],
+"b5ba402b77c9": [
+"",
+"I. Registered charges, etc."
+],
+"2ec4f46a5500": [
+"",
+"II. Maritime liens, etc. on ships"
+],
+"5b5792ed3887": [
+"",
+"III. Maritime liens on cargo"
+],
+"8c99f4862ded": [
+"",
+"IV. Common provisions"
+],
+"3d96dee01006": [
+"",
+"Arrest of ships"
+],
+"6ace36e93343": [
+"",
+"Part II. Shipowning"
+],
+"cfe3c50c9e87": [
+"",
+"Shipowning partnerships"
+],
+"efdf023d7386": [
+"",
+"The master"
+],
+"d7b7d5b2ac85": [
+"",
+"Influence of alcohol, compulsory abstinence, etc."
+],
+"542ec4f6f8e3": [
+"",
+"Part III. Liability"
+],
+"0b5568d53387": [
+"",
+"General rules on liability"
+],
+"d358af1d2042": [
+"",
+"Collision"
+],
+"44f21c63d513": [
+"",
+"Limitation of liability and duty to insure"
+],
+"a0d0fad478ce": [
+"",
+"Liability for oil pollution damage"
+],
+"e4a5ffb5ff3f": [
+"",
+"I. Liability and compensation under the rules of the International Convention on Civil Liability for Bunker Oil Pollution Damage, 2001 (the Bunkers Convention)"
+],
+"c19e18dae249": [
+"",
+"II. Liability and compensation under the rules of the International Convention on Civil Liability for Oil Pollution Damage, 1992 (the 1992 Liability Convention) and the International Convention on the Establishment of an International Fund for Compensation for Oil Pollution Damage, 1992 (the 1992 Fund Convention), etc."
+],
+"b987e1ee93cf": [
+"",
+"Chapter 10 a. Liability for the costs of locating, marking and removing wrecks under the rules of the Nairobi International Convention on the Removal of Wrecks, 2007 (the Wreck Removal Convention), etc."
+],
+"21d21cb3dcdc": [
+"",
+"Liability for damage caused by dangerous goods under the International Convention on Liability and Compensation for Damage in Connection with the Carriage of Hazardous and Noxious Substances by Sea, 1996, as amended by the Protocol of 2010"
+],
+"780b2822a388": [
+"",
+"Limitation funds and limitation actions"
+],
+"5b196193a4ea": [
+"",
+"Part IV. Contracts of carriage"
+],
+"08f2333ba647": [
+"",
+"Carriage of general cargo"
+],
+"93361ae5f6ce": [
+"",
+"Delivery of the goods to the carrier"
+],
+"2b5821265bf8": [
+"",
+"The carriage"
+],
+"dbb6756c1687": [
+"",
+"Delivery of the goods to the receiver"
+],
+"87a4adc84d92": [
+"",
+"The carrier's liability in damages"
+],
+"50e26e016b44": [
+"",
+"The sender's liability in damages"
+],
+"d26176fb0b0b": [
+"",
+"Bills of lading and other transport documents"
+],
+"e774385068d5": [
+"",
+"Disputes"
+],
+"77e1278831cf": [
+"",
+"Chartering of ships"
+],
+"e54d23e22c08": [
+"",
+"II. Voyage chartering"
+],
+"e627cc2bafcf": [
+"",
+"Loading time"
+],
+"78cac4f3dc5b": [
+"",
+"Loading"
+],
+"62342f8dd885": [
+"",
+"The voyage"
+],
+"b2ae826796a9": [
+"",
+"Discharge and delivery of the goods, etc."
+],
+"b15567851333": [
+"",
+"Breach of contract and hindrances on the part of the voyage carrier"
+],
+"00bb5add32f5": [
+"",
+"Breach of contract and hindrances on the part of the voyage charterer"
+],
+"5ec53c1016df": [
+"",
+"Lapse of charterparties"
+],
+"927d193faebb": [
+"",
+"III. Quantity contracts"
+],
+"5f8b3a01ed95": [
+"",
+"IV. Time chartering"
+],
+"c1eab34b994d": [
+"",
+"Delivery of the ship"
+],
+"a8f90a5eb705": [
+"",
+"Performance of the voyages"
+],
+"95c4c25a7b16": [
+"",
+"Redelivery of the ship"
+],
+"62292c188d18": [
+"",
+"Time freight"
+],
+"55e5c88bc834": [
+"",
+"Termination, etc."
+],
+"81926f16715e": [
+"",
+"Carriage of passengers and luggage"
+],
+"3df252eded29": [
+"",
+"II. The carriage"
+],
+"c69d7bb03559": [
+"",
+"III. The carrier's liability for damage to passengers and luggage"
+],
+"ae77151df695": [
+"",
+"IV Passenger rights, the carrier's liability for delay"
+],
+"ac8e914d0f71": [
+"",
+"Part V. Accidents at sea"
+],
+"6b62de6c3c95": [
+"",
+"Salvage"
+],
+"01d9bdd60b6d": [
+"",
+"General average"
+],
+"2df1889cad45": [
+"",
+"Wreck removal, investigation of accidents at sea, maritime appraisal and ship's books"
+],
+"516832cf4211": [
+"",
+"I. Wreck removal"
+],
+"4d259dba19c4": [
+"",
+"II. Investigation of accidents at sea"
+],
+"45718fc74bf3": [
+"",
+"III. Maritime appraisal"
+],
+"f1675ee716da": [
+"",
+"Part VI. Other provisions"
+],
+"4f28b2fed7f6": [
+"",
+"Limitation periods"
+],
+"a8d4ba02a6fe": [
+"",
+"I. Definition of SDR"
+],
+"14d7607480b9": [
+"",
+"II. Penalties"
+],
+"f598930886a9": [
+"",
+"Mobile platforms, etc."
+],
+"0f993ce2a07c": [
+"",
+"Part VII. Final provisions"
+],
+"9ae8c3fbb00b": [
+"",
+"Final provisions"
+],
+"781a88c8a58a": [
+"",
+"Annex 1. EEA Agreement Annex XIII no. 56x (Regulation (EC) No 392/2009 of 23 April 2009 on the liability of carriers of passengers by sea in the event of accidents)."
+],
+"a1c1e1a0dd24": [
+"",
+"Annex I. Provisions of the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea relevant for the application of this Regulation (consolidated text of the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, 1974, and the Protocol of 2002 to the Convention)"
+],
+"969637746666": [
+"",
+"Annex 2. The 2002 Protocol to the Athens Convention relating to the Carriage of Passengers and their Luggage by Sea, 1974"
+],
+"cb6573ad72e6": [
+"Nationality requirements",
+"A ship shall be regarded as Norwegian when it is not entered in the ship register of another country and is owned by:\n1. a Norwegian citizen;\n2. a shipowning partnership or other Norwegian company whose members have unlimited liability for the obligations of the company, if Norwegian citizens are co-owners of at least 6/10;\n3. a limited partnership, if Norwegian citizens own at least 6/10 of the general partners' capital and at least 6/10 of the limited partners' capital;\n4. a company with limited liability that does not fall under no. 3, if the company's head office and the seat of the board are in Norway and the majority of the board, including the chair of the board, consists of Norwegian citizens who are resident in Norway and have lived here for the last two years, and Norwegian citizens own shares or interests corresponding to at least 6/10 of the company's capital and can exercise voting rights in the company with at least 6/10 of the votes.\nIn the application of this section, the following shall be regarded as equivalent to what is owned by a Norwegian citizen: what is owned by the Norwegian State, an institution or fund managed by the Norwegian State, a Norwegian municipality, a company that itself fulfils the conditions in the first paragraph, or a Norwegian bank, foundation or association if the board has its seat in Norway and the majority of the board consists of Norwegian citizens resident in Norway.\nIn the application of this section, what is owned by a person, company or enterprise covered by the provisions of the EEA Agreement shall be regarded as equivalent to what is owned by a Norwegian citizen. If the ship is owned by a company, enterprise or the like, this must have been formed in accordance with the legislation of one of the countries party to the EEA Agreement and have its registered office, its central administration or its principal undertaking in one of these countries. Citizenship of and residence in a country party to the EEA Agreement are regarded as equivalent to the requirement of Norwegian citizenship and residence for the members of the board in the first paragraph no. 4. It is a condition that the ship forms part of an economic activity that is established in Norway, and that the ship is operated from Norway. If the ship is used for recreational purposes and does not form part of an economic activity, it may be owned by a person who is resident in Norway and who is a citizen of a country party to the EEA Agreement.\nIf a ship is owned by a foreign citizen who has permanent residence in Norway and who is not from one of the member states of the EEA Agreement, the Ministry may in special cases approve the ship as Norwegian. Likewise, the Ministry may in special cases make exceptions from the requirements in the first paragraph nos. 2 to 4, cf. the second paragraph, that Norwegian citizens shall own at least 6/10 of the capital and be able to exercise voting rights with at least 6/10 of the votes.\nIf the owner does not have permanent residence in Norway, the owner shall appoint a representative, resident in Norway and with citizenship of a country party to the EEA Agreement, who is authorised to accept service of legal proceedings on behalf of the owner.\nA ship that is regarded as Norwegian under § 1 first paragraph is nevertheless not regarded as Norwegian for as long as it is, pursuant to § 40 b, bareboat registered in the ship register of another country.\nA ship that is entered in the ship register of another country is nevertheless regarded as Norwegian if it is bareboat registered in a Norwegian ship register pursuant to § 40."
+],
+"505e0de23ad1": [
+"Estates of deceased persons, undivided estates and forced sale",
+"When a person who owns a Norwegian ship or a share or interest in a company as mentioned in § 1 has died, the ship retains its nationality for as long as the estate is under administration by a Norwegian district court, regardless of the nationality of the heirs. A surviving spouse who retains undivided possession of the estate is regarded, in the application of § 1, as the sole owner of the assets of the estate.\nIf a person has bought a Norwegian ship at a forced sale in order to save a claim which belongs to the person concerned and for which that person has a charge on the ship, the Ministry may consent to the ship temporarily remaining Norwegian even if the conditions in § 1 are not fulfilled. The consent applies for the period and on the conditions that the Ministry lays down."
+],
+"d37c816902b0": [
+"Managing owner, etc.",
+"If a Norwegian ship is owned by an individual, cf. § 1 no. 1, who is not resident in Norway, the owner shall appoint a representative who fulfils the conditions for being managing owner of a shipowning partnership, cf. § 103, and who has the same authority as a managing owner. The Ministry may if necessary set a time limit for the appointment. If the owner has not appointed a representative by the expiry of the time limit, the Ministry may decide that the ship shall not be regarded as Norwegian. The ship is in that case excluded from the Norwegian ship register and shall, where relevant, be deleted.\nIf a Norwegian ship is owned by a shipowning partnership or other company as mentioned in § 1 no. 2, a managing owner shall be elected under the rules in § 103. The first paragraph second to fourth sentences apply correspondingly if not at least one of the members of the shipowning partnership or company is a Norwegian citizen resident in Norway or, in cases as mentioned in § 1 second paragraph, is equated with a Norwegian citizen under § 1 second paragraph.\nThe provisions in the first paragraph apply correspondingly to a limited partnership, cf. § 1 no. 3, where not at least one of the members with unlimited liability is a Norwegian citizen resident in Norway or, in cases as mentioned in § 1 second paragraph, is equated with a Norwegian citizen under § 1 second paragraph.\nThe rules in this section apply only to ships that are required to be provided with a certificate of nationality, cf. § 5."
+],
+"e8c07232fd4c": [
+"Special rules for certain ships",
+"A ship equipped to be used in a stationary position for drilling for or exploiting subsea natural resources is regarded as Norwegian when it is not entered in the ship register of another country and it is owned by:\n1. a Norwegian citizen;\n2. a shipowning partnership or other company whose members have unlimited liability for the obligations of the company, if Norwegian citizens are co-owners of at least 6/10;\n3. other companies, if the company is registered in Norway.\nIn the cases mentioned in nos. 1 and 2, § 1 second to fifth paragraphs and § 2 and § 3 apply correspondingly.\nWhen the gross tonnage of a ship does not exceed 1,000 tonnage units/register tons and the ship is mainly used in the owner's business in Norway, the ship is regarded as Norwegian if the owner's business has its seat and head office in Norway and shipping does not form an independent part of the activity of the business. Salvage, towing and tug activities, as well as fishing, whaling and sealing, are also regarded as shipping.\nA ship that is regarded as Norwegian under the first paragraph is nevertheless not regarded as Norwegian for as long as it is, pursuant to § 40 b, bareboat registered in another state.\nA ship that is entered in the ship register of another country is nevertheless regarded as Norwegian if it is bareboat registered in a Norwegian ship register pursuant to § 40."
+],
+"8756d98d9c19": [
+"Flying the flag. Certificate of nationality",
+"A Norwegian ship has the right to fly the Norwegian flag. The King issues further regulations on flying the flag and, where relevant, on the right of other ships to fly the Norwegian flag.\nA Norwegian ship that is subject to compulsory registration under § 11 second paragraph, is bareboat registered under § 40 or is engaged in foreign trade shall be provided with a Norwegian certificate of nationality. The King may issue regulations exempting ships that are not subject to compulsory registration from having a certificate of nationality. The owner of a Norwegian ship may in any case demand that a certificate of nationality be issued for the ship. If a certificate of nationality is to be issued for a ship that is not subject to compulsory registration, the ship must be entered in the Ship Register, cf. § 11 third paragraph.\nCertificates of nationality are issued by the authority that has entered the ship in the Ship Register. A temporary certificate of nationality may in special cases be issued by the Norwegian Maritime Authority. If the ship is abroad, the certificate may be issued by the relevant Norwegian foreign service employee who has been authorised by the Norwegian Maritime Authority. The King may issue rules that this employee may issue certificates without authorisation if the matter is urgent.\nThe King issues further regulations on certificates of nationality and their content, on the correction or exchange of certificates and on their return.\nThe rules on certificates of nationality do not apply to ships with a greatest length of less than 10 metres."
+],
+"6324f9cb655e": [
+"Hovercraft",
+"The rules in §§ 1 to 3 apply correspondingly to hovercraft. The same applies to § 5 in so far as the King does not decide otherwise."
+],
+"25830c1cd0a7": [
+"Name",
+"Every ship that is entered in the Ship Register shall have a name, which is decided by the owner. The name must be clearly distinguishable from the names of all other registered ships. Ships that belong to the same shipping company or group of shipping companies may nevertheless have the same name when they are designated by different numbers. The name must not improperly encroach on a distinctive naming practice used by another shipping company.\nThe name of the ship may later be changed when the ship changes owner. The Ship Registers may consent to the ship being given a new name in other cases as well when there are reasonable grounds for it. The registrar shall send notice of a change of name to everyone who has registered rights in the ship.\nA ship's name may be reserved by notice to the Ship Registers as soon as an agreement has been concluded on the purchase or building of the ship. In other cases too, the Ship Registers may, when there are grounds for it, reserve a ship's name for an applicant for a period of up to 5 years at a time. When a name is reserved, it has the same protection as the name of a ship that is entered in the Ship Register.\n– – –\nWith the exception of the first paragraph first sentence and the second paragraph, the rules in this section apply only to ships subject to compulsory registration, cf. § 11 second paragraph.\nThe King may issue further rules to supplement and implement the provisions in this section."
+],
+"042b9585266a": [
+"Home port",
+"For ships entered in the Ship Register, the owner chooses the home port from among the towns and other built-up areas on the coast that the authority determined by the Ministry has approved as home ports. For vessels on inland waters, the rules in the third paragraph apply.\nThe home port is chosen by notice to the registrar of ships under § 12. The home port may later be changed by notice under § 13 second paragraph.\nShips that are not entered in the Ship Register have their home port in the municipality where the owner is resident. If the owner is not resident in Norway, the ship has its home port in the municipality where the owner's representative is resident. A ship owned by a shipowning partnership or other company as mentioned in § 1 no. 2 has its home port in the municipality where the managing owner is resident. In other companies, the municipality where the company has its office or the seat of its board is regarded as the ship's home port."
+],
+"7a0e1033865e": [
+"Call sign, marking",
+"The King issues rules on call signs for ships and on the marking of ships."
+],
+"7bbe71ba1103": [
+"Condemnation",
+"A ship is regarded as beyond repair\n1. when it cannot be repaired where it is, or at a place to which it can be moved,\n2. when it is not worth repairing because its value in damaged condition, with the addition of foreseeable costs of moving and repair, will exceed its presumed value in repaired condition.\nThe owner may demand that a ship beyond repair be sold through the enforcement authority under the rules on forced sale as far as they are appropriate, with the effect that maritime liens and all other encumbrances on the ship lapse. The provision in the Enforcement Act § 11-20 on the lowest bid that may be confirmed does not apply."
+],
+"34e4ef15a379": [
+"Registration authority. Scope of the register",
+"The Ship Register is a nationwide, national register. The register is kept by the official the King determines. The registrar personally decides whether the registrar or an official at the register is disqualified. If the registrar finds grounds for it, the question shall be submitted to the Ministry for decision. The rules in the Land Registration Act § 1 third paragraph on delegation of authority and in § 2 on impartiality apply correspondingly.\nEvery Norwegian ship with a greatest length of 15 metres or more shall be entered in the Ship Register, or in the Norwegian International Ship Register if the conditions for registration there are fulfilled. Ships acquired from abroad are nevertheless exempt from compulsory registration if the acquirer declares to the Norwegian Maritime Authority that the ship is to be broken up without first being put into service. The King may issue rules that ships belonging to the State shall be exempt from compulsory registration.\nA Norwegian ship with a greatest length of less than 15 metres may, at the request of the owner, be entered in the Ship Register if its greatest length is at least 7 metres or the ship is subject to compulsory marking under the Act of 26 March 1999 no. 15 on the right to participate in fishing and hunting (the Participation Act) or is to be used exclusively or mainly in commercial activity. When the ship has been entered in the Ship Register, the rules in this chapter apply.\nRegistered rights created in a ship that is entered in the Ship Register may not be challenged on the ground that the ship did not fulfil, or no longer fulfils, the conditions for entry.\nExcept in cases as mentioned in § 14 fifth paragraph, a ship may not be entered in the Ship Register until it is delivered from the building yard or put into service for the yard's own account.\nFor registration or annotation in the Ship Register, a fee shall be paid as laid down by the King. The same applies to a certificate of encumbrances concerning the Ship Register.\nClaims for registration fees and fees for transcripts etc. connected with ships are basis for enforcement by execution lien."
+],
+"23cc7d8eb88f": [
+"Entry in the Ship Register, etc.",
+"Entry in the Ship Register is made following notice from the owner of the ship to the registrar. For ships subject to compulsory registration, notice must be sent within 30 days after delivery from the yard in the case of a newly built ship, and otherwise within 30 days after the day on which the ship became regarded as Norwegian.\nIf the ship is owned by a shipowning partnership or other company as mentioned in § 1 no. 2, the notice is given by the managing owner. In other companies it is given by the manager or by a board member who can sign for the company."
+],
+"ce5d7f968ac8": [
+"Information on the ships in the register, notices, etc.",
+"The Ship Register shall contain information on the ships' names, call signs, gross and net tonnage, where relevant length, breadth and depth as regards vessels not subject to compulsory measurement, place and year of building, home port, ownership and the nationality of the owner. If a ship is owned by a shipowning partnership or other company as mentioned in § 1 no. 2, the register shall contain information on who is the managing owner. If a ship is owned by a person, company or enterprise as mentioned in § 1 third paragraph, the register shall contain information on who operates the ship from Norway.\nIf there is a change in any of the matters mentioned in the first paragraph, the owner of the ship shall give notice to the registrar unless otherwise provided by regulations issued by the Ministry. The same applies if the ship has been lost or broken up. The notice shall be given as soon as possible and at the latest within 30 days after the change or event. The registrar may extend the time limit. The rules in § 12 second paragraph apply correspondingly. In the case of a sale, notice is given by both the buyer and the seller, but by the seller if the sale means that the ship is no longer to be regarded as Norwegian.\nNotice concerning ownership shall be substantiated by a builder's certificate, a deed of title from the previous owner, a forced sale deed or the like. The King may issue further regulations on this and on the content and form of notices and on the enclosures that shall accompany them. If the ship has been acquired from abroad, it may not be registered unless there is enclosed a certificate from the relevant authority in the foreign country that the ship is not entered in the ship register or shipbuilding register there, or that it will be deleted when it is registered in another country. Such a certificate must also be produced for a ship that has not been regarded as Norwegian because it has been entered in a foreign register, cf. §§ 1 and 4, to be able to be entered in the Ship Register.\nThe Norwegian Maritime Authority shall, notwithstanding any duty of confidentiality, have access to information in the National Population Register that is necessary for the performance of tasks under this Act."
+],
+"46a8eec27812": [
+"Procedure, etc.",
+"The registrar shall keep a journal of documents for which registration is demanded, and a ship register with a folio for each individual ship. Registration takes place by an extract of the document being entered in the journal and the document being annotated in the Ship Register.\nA document for which registration is requested shall as soon as possible be entered in the journal according to the date and the minute at which it was received for registration, and shall be regarded as entered in the journal at this time. A paper document that arrives after the office hours of the Ship Register shall be entered in the journal at a time laid down by the Ministry in regulations.\nIf the registrar sees when the document is received that it cannot be registered, the registrar draws attention to this. If the document is not taken back, it shall be entered in the journal and, where applicable, refused registration, cf. § 16. If it is obvious that the document cannot be registered, it may be returned to the person who has requested registration without being entered in the journal. The person concerned shall at the same time be informed of why the document cannot be registered, and that it has not been entered in the journal. The person concerned shall further be informed that the document will be entered in the journal if this is requested. If such a request is made, the document is entered in the journal from the time the request is received, cf. the second paragraph.\nIf the conditions for registration are met, the document shall be annotated in the Ship Register within 2 weeks after the date of entry in the journal. The document is returned to or made available to the person who is the holder of the right under the document, or is returned to or made available to the person designated by the holder of the right.\nIf the conditions for registration are not met, the document shall be refused registration, cf. § 16.\nIf a ship is expected to be delivered from a foreign building yard or seller to a new owner at a time outside the office hours of the registrar's office, the entry of the ship in the register and the registration of voluntarily created rights may take place before the ship is delivered, but the registrar shall retain the documents until the registrar receives confirmation that the ship has been delivered. If the ship is not delivered within 1 week after the entry in the journal, the registration is without any legal effect.\nRegistered documents shall be stored electronically. The Ministry may in regulations lay down further provisions on how registered documents shall be stored and handled.\nThe Ministry may in regulations lay down that information or certificates that it finds necessary for the purposes of the registrar's control shall be given in a prescribed manner. The Ministry may in regulations lay down requirements for the submission of a duplicate of a document that is to be registered, that the duplicate shall be certified, and who may give such certification."
+],
+"c32f313246e3": [
+"Requirements for documents, certification of signature, etc.",
+"A person who demands that something be registered shall send the document to the registrar. A document for which registration is demanded must be written in Norwegian, Danish, Swedish or English, and must be so distinct and clear that there is no doubt how it is to be annotated. The Ministry may issue regulations on the form of the documents.\nThe document may be sent electronically in the form and by the procedure determined by the Ministry in regulations. Requirements of writing in statute or agreement do not prevent such electronic submission. For electronic submission of a document, a secure method shall be used that authenticates the sender and ensures the integrity of the message. The Ministry lays down by regulations which requirements apply to electronic communication in connection with registration, including rules on signing, attestation by witnesses, authentication, integrity, use of electronic certificates and confidentiality, and rules that set requirements for products, services and standards that are necessary for such communication, and rules on liability in damages for issuers of certificates.\nIf a deed of title or charge document that is not issued by a public authority is to be able to be annotated in the register, the signature must be certified in accordance with regulations issued by the Ministry. It shall be expressly certified that the signature was written or acknowledged in the presence of the person concerned, and stated whether the issuer is over 18 years of age. This also applies to notification of consent as mentioned in § 22 first paragraph. Further regulations on proof of the issuer's identity, age and authority may be issued by the Ministry."
+],
+"50617878dce1": [
+"Refusal of registration",
+"A document shall be refused registration if the registrar finds it obvious that the document is invalid or that the issuer does not have the necessary right of disposal, or if the conditions for annotating the document in the Ship Register are otherwise not met. The decision is made on the basis of the document itself and the other documents and evidence available. When the registrar finds grounds for it, the registrar may personally obtain information.\nInstead of refusing registration of a document in cases as mentioned in the first paragraph, the registrar may set a time limit for remedying the defect, if there is reason to believe that this will be done within a reasonable time. The document shall then be provisionally annotated in the Ship Register with information on the matter. If the defect is not remedied before the expiry of the time limit, the document shall be refused registration.\nIf a document is refused registration, a note of this is made in the journal. The person who has demanded the registration shall immediately, by registered letter or in another traceable and secure manner, be notified of the refusal and the reason for it, and of the right of appeal and the time limit for appeal, and that legal proceedings concerning the refusal may not be brought unless the right of appeal has first been used, cf. § 19. If there are others whom the case directly concerns, such notification shall be given to them at the same time.\nNotification as mentioned in the third paragraph shall also be given in other cases where someone has demanded an official act and has not succeeded in the registrar's decision.\nThe Ministry may lay down regulations prohibiting registration in the Norwegian Ordinary Ship Register or the Norwegian International Ship Register of vessels that are listed by regional fisheries management organisations as vessels engaged in illegal, unreported or unregulated fishing. The Ministry may likewise lay down regulations prohibiting registration of vessels that are subject to a prohibition under the Act on the management of wild living marine resources § 51 first paragraph a and b."
+],
+"68d8a09d07d1": [
+"Certificate",
+"For every document that is registered, the registrar issues a certificate of the registration and a certified transcript of the Ship Register for the registered unit concerned. The Ministry may issue further regulations on what annotations the certificates shall contain, and on the manner in which they shall be given.\nThe Ministry may issue regulations on notice to the holder of the right when created rights, or the deletion of a document, are registered on the registered unit.\nAny person shall on request be given a certificate of ownership and encumbrances concerning a registered ship."
+],
+"144691a7e926": [
+"Errors in registration",
+"If the registrar becomes aware that an entry in the Ship Register is incorrect, or that an error has been made in another way, the registrar shall correct the error. If anyone has been given incorrect information because of the error, the registrar shall as far as possible notify the person concerned of the correction by registered letter or in another traceable and secure manner.\nA person who believes that the content of the Ship Register is incorrect and to the detriment of that person's right may demand registration of the claim for correction when the person concerned shows that the right is probable or provides such security as the registrar decides. If the claim is not substantiated within a time limit set by the registrar, the claim shall be deleted."
+],
+"d28f069fd07b": [
+"Appeals, etc.",
+"Decisions of the registrar may be appealed to the Ministry by any person who has a legal interest in appealing the case. An appeal from a person who has received notification under § 16 third or fourth paragraph must have been received by the registrar within 3 weeks from the day on which the notification was sent.\nAn appeal from others must have been received by the registrar within 3 weeks from the day on which the appellant gained or should have obtained knowledge of the decision, cf., however, the fourth paragraph. In special cases the registrar may set a time limit that is longer than 3 weeks.\nAn appeal made after the expiry of the time limit for appeal may be considered under the rules in the Public Administration Act § 31, cf., however, the fourth paragraph of this section. Furthermore, the rules in the Public Administration Act §§ 32, 33 and 36 apply.\nThe rules in the Land Registration Act §§ 10 a and 10 b on certain restrictions on the right to allow an appeal apply correspondingly.\nA person who has received notification under § 16 third or fourth paragraph may not bring legal proceedings unless the right of appeal has first been used and the appeal has been decided by the Ministry. The Public Administration Act § 27 b second sentence nevertheless applies correspondingly.\nThe administrative body concerned may decide that any legal proceedings must be brought within 3 weeks from the time when notice of the setting of the time limit reached the party concerned. If the time limit is exceeded, the court may nevertheless allow the proceedings to be brought if special grounds so indicate and there are no circumstances that prevent an appeal from being allowed, cf. the fourth paragraph of this section."
+],
+"e6880801f31d": [
+"Which created rights may be registered",
+"In the Ship Register there may be annotated a document whose purpose is to create, alter, transfer, encumber, acknowledge or extinguish a right that has a registered ship as its object. Documents concerning maritime liens on, or the lease or chartering of, a ship are excepted.\nWhen legal proceedings brought before the district court or a higher court concern a right that by its nature may be registered under the first paragraph, the court may by order decide that the writ of summons or an extract of it shall be registered. If the case is discontinued, or the judgment goes against the claimant, or the interim injunction is set aside, what has been registered shall be deleted as soon as the decision is final and enforceable."
+],
+"94cf36f6a893": [
+"Registered title",
+"Registered title as owner is held only by the person whom the Ship Register designates as owner, or who proves that the right of ownership has passed to that person upon the death of the owner.\nFor a document to give registered title with respect to the right of ownership, it must either express an unconditional acquisition of ownership, or there must be registered proof, or it must be a matter of common knowledge, that the condition on which the acquisition has been made dependent is fulfilled.\nThe rules in this section apply correspondingly to registered title with respect to other rights."
+],
+"cebf424bf8f1": [
+"Registered title as a condition for registration",
+"A document that expresses a voluntary creation of a right as mentioned in § 20 first paragraph may not be annotated in the Ship Register unless the issuer has registered title or the consent of the holder of the title.\nA forced sale deed may not be annotated if the holder of the title at the time when the decision on forced sale was annotated was not a defendant in the forced sale or had not been notified of the sale under the Enforcement Act § 11-8 first paragraph. A forced sale deed issued upon a forced sale abroad may not be annotated unless the forced sale is binding on the holder of the title under Norwegian law.\nA deed of title issued in the division of an estate may not be annotated if the person whose assets are being divided lacks registered title.\nA judgment or arbitral award may not be annotated unless it is binding on the holder of the title under Norwegian law."
+],
+"05db47ecf31a": [
+"Priority",
+"Registered acquisitions of rights take priority over unregistered acquisitions of rights.\nIf several registered acquisitions of rights conflict, the one that was first entered in the journal takes priority.\nAcquisitions of rights that were entered in the journal at the same time rank equally. Execution liens and arrests nevertheless take priority over other acquisitions of rights. If several execution liens were registered at the same time, the oldest takes priority."
+],
+"b569c1252e33": [
+"Exceptions from the rules on priority, etc.",
+"An older right takes priority over a younger one regardless of § 23 if the younger right is based on a voluntary creation of a right and the acquirer, when the acquirer's right was entered in the journal, knew or should have known of the older right.\nFor statutory rights, registration has no significance unless otherwise provided by statute.\nIn the case of a disposal or other transfer of ownership, a right that derives from the previous owner and that appears from the new owner's document of title, or is entered in the journal at the latest at the same time as this document, shall take priority over a right that derives from the new owner. The relationship between several rights that derive from the previous owner is determined under the rules in § 23. The same applies to the relationship between several rights that derive from the new owner, but so that a voluntarily created charge which is proved to secure a loan given for the acquisition of the ship and which is entered in the journal at the latest at the same time as the new owner's document of title takes priority over both compulsorily and voluntarily created rights regardless of when they were entered in the journal.\nThe rules in the third paragraph apply correspondingly when a ship is entered in the Ship Register, with created rights that pursuant to § 14 fifth paragraph were registered before the delivery of the ship being regarded as entered in the journal on the day and at the hour the ship is delivered. If encumbrances are transferred from a foreign register under § 74, they take priority over all other created rights and have priority among themselves from the original registration in the foreign register.\nThe provisions in § 23 do not apply to the transfer of a charge or to the pledging of a mortgage bond that follows the rules for negotiable instruments of debt. The first sentence does not apply to a charge registered by electronic submission."
+],
+"a3410cbeed3a": [
+"Legal protection in bankruptcy",
+"For a voluntarily created right to have legal protection in bankruptcy, the right must have been entered in the journal at the latest on the day before the opening of bankruptcy proceedings, except in the cases mentioned in § 24 third, fourth and fifth paragraphs.\nIf proceedings for compulsory composition have been opened during immediately preceding debt settlement proceedings, cf. the Creditors' Recovery Act § 1-4 sixth paragraph, the right must have been entered in the journal at the latest on the day before the opening of proceedings for compulsory composition. When the right has been created with the consent of the debt settlement committee, its legal protection against the bankruptcy estate is nevertheless not dependent on registration.\nFor a right that has been created by agreement to be able to stand in a compulsory composition, the creation of the right must, outside the cases mentioned in § 24 third, fourth and fifth paragraphs, have been entered in the journal at the latest on the day before the proceedings for compulsory composition were opened."
+],
+"09ecd953a688": [
+"Extinguishment of objections of invalidity, etc.",
+"An objection that registered title is due to an invalid document may not be asserted against a person who has registered a right which that person has acquired by agreement with the holder of the registered title, and who was in good faith when the entry in the journal took place. The objection may nevertheless be asserted if the document is forged or falsified, or is invalid because of minority, or has come about through gross duress, cf. the Contracts Act § 28.\nIf a registered document of title or other document is invalid without this appearing from the Ship Register, and the invalidity later ceases, registration of the right thus created is unnecessary, as the right is regarded as registered at the same time as the invalidity ceases."
+],
+"f33d52e8c23e": [
+"Priority in the event of registration errors, etc.",
+"If a right is annotated in the Ship Register in an incorrect manner or is not annotated 2 weeks after it was entered in the journal, it may be decided by judgment that the right shall rank after a later registered, voluntarily created right. The conditions for this are\na. that the acquirer of the later registered right was in good faith at the time of entry in the journal,\nb. that the acquirer, if the acquirer's right were to rank after, would suffer an undeserved loss because the acquirer has relied on the Ship Register, and\nc. that the loss to the acquirer would be substantially greater than to the other party if that party's right had to yield, or that it would lead to substantial disturbances in later registered legal relationships if the registered but incorrectly entered right were to take priority.\nIf a right is annotated in the Ship Register that by an error has not first been entered in the journal, the annotation also has the effect that an entry in the journal has.\nWhen a document that has been entered in the journal is later refused registration, it shall, in the application of the rules on priority, be regarded as if it had not been entered."
+],
+"9f8dacf85094": [
+"Deletion of ships",
+"When the registrar receives notice under § 13 second paragraph that a ship has been lost or has been broken up or is no longer to be regarded as Norwegian, the ship shall be deleted from the register. The same applies if notice has not been given within the time limit under § 13 second paragraph, but the registrar in another way gains knowledge of circumstances as mentioned. Before the ship is deleted, the owner shall in that case be given the opportunity to make a statement. A ship not subject to compulsory registration shall, in addition to cases as mentioned, be deleted when the owner requests it. Even if a ship is still to be regarded as Norwegian, it may be deleted from the Ship Register if the owner of the ship gives notice to the registrar that the ship will be registered in the register of another country when it has been deleted from the Norwegian register. Ships that under § 40 b have been given a permit for temporary registration in the ship register of another country shall not be deleted from the Ship Register.\nIf an encumbrance on the ship is registered, the ship shall not be deleted without the written consent of the holder of the right, but an annotation shall be made on the ship's folio in the register of the circumstance that should have led to deletion. The encumbrance in that case retains its priority, but new created rights may not be registered.\nOn request, the registrar shall issue a certificate of deletion for the ship, in which all registered encumbrances are listed in order of priority."
+],
+"0d130845488c": [
+"Deletion of encumbrances",
+"An encumbrance shall be deleted by the Ship Register when proof is registered that it has lapsed or that the entitled person consents to deletion.\nFor a mortgage bond that is a negotiable instrument of debt to be able to be deleted, a receipt or consent must, when not otherwise provided by statute, be written on the document, or the document must be handed in to the registrar for endorsement of the deletion. This nevertheless does not apply when a reservation has been made in the document that it cannot be transferred. Nor does this apply when the entitled person according to the Ship Register is a bank that is licensed as a bank under the Financial Institutions Act § 2-7, a bank with a branch in Norway and its head office in another EEA state that has the right to carry on activity as a bank in Norway under the Financial Institutions Act § 5-2, or an undertaking as mentioned in the Financial Institutions Act § 1-6 first paragraph, and the bank or the undertaking asks for deletion without production of the original document. In such cases the bank or the undertaking is liable for any loss that may arise as a result of the document neither being destroyed nor being endorsed to the effect that it has been deleted by the Ship Register.\nIf it is impossible or disproportionately difficult to obtain a receipt or consent, the registrar may, when the document is handed in and it is shown to be probable that the encumbrance has lapsed or does not exist, at the demand of the holder of the title publish a call to possible holders of rights to come forward within 2 months. If no one comes forward, the encumbrance is deleted.\nAn encumbrance that has lapsed through a forced sale or other sale under the Enforcement Act, or through a sale under the Bankruptcy Act § 117a, shall, regardless of the provision in the second paragraph first sentence, be deleted when a deed of title is registered that shows that the encumbrance has lapsed. The same applies when it is proved that an encumbrance has lapsed through a forced sale of the ship abroad, provided that the forced sale is binding on the holder of the right under Norwegian rules on conflict of laws.\nA charge that has lapsed through a compulsory composition shall, regardless of the provision in the second paragraph first sentence, be deleted when a confirmation order under the Bankruptcy Act § 52, cf. § 53, is registered that shows that the encumbrance has lapsed.\nIf the proof for which registration is demanded is not sufficient for the encumbrance to be deleted, registration shall be refused.\nFor part payment noted on the document, yielding of priority or other dispositions that limit the extent or value of a registered encumbrance, the first, second, fourth and sixth paragraphs apply correspondingly.\nAny encumbrance that is more than 20 years old may be deleted after a call as mentioned in the third paragraph when it is probable that it has ceased to exist.\nAn encumbrance that has obviously ceased to exist shall be deleted by the registrar on the registrar's own initiative.\nIn the event of incorrect deletion, § 27 applies correspondingly."
+],
+"9fd0a2255be1": [
+"Lapse of legal protection",
+"If a registered encumbrance, according to the content of the document, is not to apply for a specified time and is not to rest on the ship for ever, the effect of the registration lapses when 20 years have passed after the encumbrance was registered and it has not been registered anew before the expiry of this time limit. For a charge, the effect of the registration nevertheless in no case lapses until at least 5 years have passed after the day when the debt in its entirety, according to the content of the document, either should have been paid, or to which it could at the earliest have been called in by the creditor.\nFor a charge that has been created by an execution lien, the time limit mentioned in the first paragraph first sentence shall be 5 years. For interim measures the time limit is 2 years. The provision in the first paragraph second sentence does not apply to charges as mentioned in this paragraph.\nRegistration of an endorsement on a previously registered document does not interrupt the time limit, unless the endorsement contains an express repetition of the creation of the right. An increase of the amount in a charge document is regarded as such a repetition. From a new registration, a new time limit runs of the same length as the original one.\nWhen the effect of the registration has lapsed, the registrar shall delete the encumbrance on the registrar's own initiative. In the event of incorrect deletion, § 27 applies correspondingly."
+],
+"196787ce3b7b": [
+"Registration",
+"Ships that are under construction in this country, and contracts for building in this country, may on request be entered in a separate section of the Ship Register (the Shipbuilding Register). Such registration of ships also covers hulls, larger sections of hulls or main machinery built at a yard outside the country if delivery from the foreign yard has taken place. For ships under construction the request is made by the owner, and for building contracts by the customer. If the contract has been entered, the registration also covers the customer's right to the ship when the building is begun. A declaration from a yard that it has decided to build a ship for its own account is regarded as equivalent to a contract.\nEntry in the Shipbuilding Register may only take place when it is shown to be probable that the finished ship will have a greatest length of 10 metres or more.\nThe rules in § 11 fourth paragraph, § 12 second paragraph, § 13, § 14 first to fourth paragraphs and §§ 15 to 27 apply correspondingly as far as they are appropriate."
+],
+"510ba7449b72": [
+"Deletion, etc.",
+"Ships and building contracts that are entered in the Shipbuilding Register shall be deleted when the ship is delivered from the yard or, if the yard has built for its own account, when the ship is put into service. If a ship under construction is lost, it shall be deleted. The same applies to a building contract that lapses.\nIn cases as mentioned in the first paragraph, a request for deletion shall be submitted under the rules in § 13, cf. § 31 third paragraph. This nevertheless does not apply when the ship concerned has been delivered or put into service, if it fulfils the conditions for entry in a Norwegian ship register and is entered there. The King may issue rules that deletion may take place even if a request is not submitted, if the registrar has in another way gained knowledge of circumstances that justify deletion.\nIf an encumbrance on a ship under construction or on a building contract is registered, and the encumbrance is not transferred to a Norwegian ship register, deletion from the Shipbuilding Register shall not take place without the written consent of the holder of the right, but an annotation shall be made on the folio of the ship or the contract in the register of the circumstance that should have led to deletion. The encumbrance in that case retains its priority, but new created rights may not be registered. If the finished ship fulfils the conditions for entry in the Ship Register, but the owner has not requested its entry there within the time limit under § 13 second paragraph, the holder of the right concerned may personally request that the ship be entered in the Ship Register.\nOn request, the registrar shall issue a certificate of deletion for the ship, in which all registered encumbrances are listed in order of priority.\nThe rules in §§ 29 and 30 apply correspondingly, as far as they are appropriate, to encumbrances annotated in the Shipbuilding Register."
+],
+"59ab4bce7a22": [
+"Installations that are not to be regarded as ships",
+"At the request of the owner, the following installations may be entered in the Ship Register, even if they are not covered by § 11 second or third paragraph:\n1. floating cranes, floating docks and dredgers, if they are owned by someone as mentioned in § 4 first paragraph;\n2. other floating installations as decided by the King, if they are owned by someone as mentioned in § 4 first paragraph;\n3. hovercraft, if they are Norwegian, cf. § 6.\nOn the choice of home port, the rules in § 8 first and second paragraphs apply correspondingly. Otherwise, the rules in § 11 fourth and fifth paragraphs, § 12 second paragraph and §§ 13 to 30 apply correspondingly as far as they are appropriate.\nFor an installation that is of a kind mentioned in the first paragraph, and that is being built or is to be built in this country, the rules in § 31 first and third paragraphs and § 32 apply correspondingly."
+],
+"39deec885a16": [
+"Acquisition of registered title by legal proceedings against possible holders of rights collectively",
+"If the owner of a Norwegian ship lacks registered title and it is impossible or disproportionately difficult for the owner to obtain the title in another way, the owner may obtain title by obtaining judgment for the owner's right to the ship through legal proceedings against possible holders of rights collectively and having the judgment registered.\nThe case is brought before the district court at the ship's home port. In the writ of summons, the claimant shall show that the claimant's right to the ship is probable, and that the other conditions for legal proceedings are met. If the court finds that the conditions are met, it shall have an extract of the writ of summons published in Norsk lysingsblad with a call to any person who may claim to have a better right to the ship than the claimant to come forward to the court within a time limit set at no less than 3 months, and to prove that right. The publication shall draw attention to the rules in the fourth and fifth paragraphs. The court may also give public notice by posting or in one or more other papers in Norway or abroad. The time limit is calculated from the publication in Lysingsbladet.\nIf the court finds that the conditions for legal proceedings are not met, it dismisses the case by order. The order may be appealed.\nIf no defendant comes forward before the time limit has expired, the court delivers judgment, without a main hearing, that the claimant is the owner. The judgment becomes final and enforceable at once, may not be reviewed on appeal and has binding effect for one and all.\nIf someone comes forward before the expiry of the time limit and claims to have a better right to the ship than the claimant, the case continues under the ordinary rules in the Dispute Act. A final and enforceable judgment in the case has binding effect for one and all regardless of who has come forward in the case.\nThe provisions in this section apply correspondingly to installations as mentioned in § 33."
+]
+}
+}

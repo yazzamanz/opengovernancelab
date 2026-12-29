@@ -1,0 +1,467 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"307f875794b5": [
+"",
+"Part One. On bills of exchange."
+],
+"7a616c39da02": [
+"",
+"Chapter I. On the issue and form of the bill of exchange."
+],
+"24142697a0fe": [
+"",
+"Chapter X. On alterations to the bill."
+],
+"21591d579aca": [
+"",
+"Chapter XI. On limitation."
+],
+"83340863077e": [
+"",
+"Chapter XII. General provisions."
+],
+"7ab44e23560d": [
+"",
+"Chapter II. On transfer of the bill (endorsement)."
+],
+"62dd4879d2d6": [
+"",
+"Chapter III. On acceptance of the bill."
+],
+"120a0371f547": [
+"",
+"Chapter IV. On the guarantee of a bill (aval)."
+],
+"190d3f1c8558": [
+"",
+"Chapter V. On the maturity of the bill."
+],
+"d3f3ae1c35d1": [
+"",
+"Chapter VI. On payment of the bill."
+],
+"9e0ef3398d22": [
+"",
+"Chapter VII. On recourse for non-acceptance or non-payment."
+],
+"78d93bd1125b": [
+"",
+"Chapter VIII. On intervention."
+],
+"3aeacf5562e9": [
+"",
+"1. General provisions."
+],
+"7d9a7a54af8f": [
+"",
+"2. Acceptance by intervention."
+],
+"0c2f16689c41": [
+"",
+"3. Payment by intervention."
+],
+"7a027fa88ac6": [
+"",
+"Chapter IX. On duplicates and copies of bills."
+],
+"94c4402d3284": [
+"",
+"1. Duplicates."
+],
+"aa92df2656d1": [
+"",
+"2. Copies."
+],
+"4d97f7c9ee00": [
+"",
+"Part Two. On promissory notes."
+],
+"dea7845a6310": [
+"",
+"Chapter XIII."
+],
+"d2bdf5e2ebc8": [
+"",
+"Part Three. On the relationship to foreign law."
+],
+"cd8da6dd4c95": [
+"",
+"Chapter XIV."
+],
+"6050638e993c": [
+"",
+"Part Four."
+],
+"3dc64021c6fa": [
+"",
+"Chapter XV. On the procedure for presentment and protest of the bill."
+],
+"87323d1c07c4": [
+"",
+"Commencement of the Act."
+],
+"882d9ec5ffca": [
+"",
+"A bill of exchange shall contain:\n1. the term bill of exchange, included in the text itself and expressed in the language in which the document is drawn up;\n2. an unconditional request to pay a specific sum of money (the sum of the bill);\n3. the name of the person who is to pay (the drawee);\n4. a statement of the time of maturity;\n5. a statement of the place where payment is to be made;\n6. the name of the person to whom or to whose order payment is to be made (the payee);\n7. a statement of the date and place of issue of the bill; and\n8. the signature of the person who issues the bill (the drawer)."
+],
+"82a031333852": [
+"",
+"A document in which any of the particulars mentioned in the preceding section is missing is not valid as a bill of exchange, except in the cases dealt with in the following paragraphs.\nA bill whose time of maturity is not stated is deemed to be payable at sight.\nIn the absence of a special statement, the place given beside the name of the drawee is deemed to be the place of payment of the bill and at the same time the place of residence of the drawee.\nA bill which does not state the place where it was issued is deemed to have been signed at the place given beside the name of the drawer."
+],
+"523a5a66959e": [
+"",
+"A bill may be issued to the drawer's own order.\nIt may be drawn on the drawer himself.\nIt may be drawn for the account of a third party."
+],
+"2950bcbbcfc6": [
+"",
+"A bill may be made payable at the premises of a third party, either at the drawee's place of residence or at another place."
+],
+"45bb2e95362a": [
+"",
+"In a bill which is payable at sight or at a certain time after sight, the drawer may stipulate that interest shall be paid on the sum of the bill. In any other bill, such a stipulation is deemed not to have been written.\nThe rate of interest shall be stated in the bill; if it is not stated, the stipulation on interest is deemed not to have been written.\nInterest runs from the date of issue of the bill, unless another date is stated."
+],
+"32d62e873536": [
+"",
+"A bill in which the amount is given both in letters and in figures is, in the event of a discrepancy, valid for the sum given in letters.\nA bill in which the amount is given several times, either in letters or in figures, is, in the event of a discrepancy, valid only for the smallest sum."
+],
+"ad4c7fe4bf33": [
+"",
+"If a bill bears the signature of any person who lacks the capacity to assume obligations under a bill, a forged signature, the signature of fictitious persons, or a signature which for any other reason is not binding on the signatory or on the person in whose name the signature was given, the obligation of the other parties liable on the bill is nonetheless valid."
+],
+"f9fdd40c2c84": [
+"",
+"A person who signs his name on a bill on behalf of another person for whom he was not authorised to act, is himself bound under the bill and, when he has paid, acquires the same right as would have belonged to that other person. The same applies to a person who has exceeded his authority."
+],
+"a37ee6b04460": [
+"",
+"The drawer guarantees the acceptance and payment of the bill.\nHe may disclaim liability for acceptance; any stipulation by which he disclaims liability for payment is deemed not to have been written."
+],
+"f57929af6bc2": [
+"",
+"If a bill which was incomplete when issued has been completed contrary to an agreement made, this circumstance may not be invoked against the holder of the bill, unless he was in bad faith or showed gross negligence when he acquired the bill."
+],
+"8678bf213d73": [
+"",
+"Any bill may be transferred by endorsement to another person (the endorsee), even if it is not expressly issued to order.\nIf the drawer has inserted in the bill the words «not to order» or an equivalent expression, it may be transferred only in the form and with the effects that apply to an ordinary assignment of a claim.\nA bill may also be endorsed to the drawee, whether he has accepted or not, to the drawer or to another party liable on the bill. These persons may endorse the bill further."
+],
+"17b12a897b48": [
+"",
+"The endorsement shall be unconditional. If it is made subject to a condition, the condition is deemed not to have been written.\nEndorsement for part of the sum of the bill is invalid.\nEndorsement to the bearer is deemed to be an endorsement in blank."
+],
+"a2863e138362": [
+"",
+"The endorsement shall be written on the bill or on a sheet attached to it (allonge). It shall be signed by the endorser.\nThe endorsement is valid even if it does not state to whom the bill is transferred, or if the endorser has only signed his name (endorsement in blank). In the latter case, the endorsement must, in order to be valid, be written on the back of the bill or on an allonge."
+],
+"be26ec4fe4c9": [
+"",
+"By endorsement, all rights under the bill are transferred.\nIf the endorsement is an endorsement in blank, the holder of the bill may\n1. complete it either with his own name or with the name of another person,\n2. endorse the bill again in blank or to another person, or\n3. pass the bill on to a third party without completing the endorsement in blank or endorsing the bill."
+],
+"b7f76b496a32": [
+"",
+"The endorser guarantees the acceptance and payment of the bill, unless he has made a special reservation.\nHe may prohibit it from being endorsed again; in that case he is free from liability towards those to whom the bill is subsequently endorsed."
+],
+"854f08ab1f39": [
+"",
+"A person who has a bill in his possession is deemed to be the lawful holder of the bill when he establishes his right by an unbroken series of endorsements, even if the last endorsement is in blank. Endorsements that have been struck out are deemed in this connection not to have been written. When an endorsement in blank is followed by another endorsement, the person who signed the latter is presumed to have acquired the bill by the endorsement in blank.\nIf a bill has been lost by its possessor, no matter in what way, a holder who establishes his right in the manner stated in the preceding paragraph is not obliged to surrender the bill, unless he was in bad faith or showed gross negligence at the time of acquisition."
+],
+"784a9c6ebf71": [
+"",
+"A person who is sued under a bill may not invoke against the holder of the bill objections that are based on his particular relations with the drawer or previous holders of the bill, unless the holder of the bill, when he acquired it, acted intentionally to the detriment of the debtor."
+],
+"465af69a25f1": [
+"",
+"If the endorsement contains the words «value for collection», «for collection», or any other words which imply only an authorisation (endorsement by procuration), the holder of the bill may exercise all rights under the bill, but may not endorse it other than by an endorsement by procuration.\nThe parties liable on the bill may in that case invoke against the holder only those objections that could have been raised against the endorser.\nThe authorisation contained in an endorsement by procuration does not cease even if the principal dies or loses the capacity to assume obligations."
+],
+"2a7286b943aa": [
+"",
+"If an endorsement contains the words «value as security», «value in pledge» or any other words that imply a pledge, the holder of the bill may exercise all rights under the bill, but an endorsement signed by him is valid only as an endorsement by procuration.\nThe parties liable on the bill may not invoke against the holder those objections that are based on their particular relations with the endorser, unless the holder, when he received the bill, acted intentionally to the detriment of the debtor."
+],
+"7fd7fa31702b": [
+"",
+"An endorsement signed after the maturity of the bill has the same effect as an earlier endorsement. If, however, the endorsement is signed only after protest for non-payment has been made, or after the time limit set for making it has expired, it has effect only as an ordinary assignment of a claim.\nUnless the contrary is proved, an undated endorsement is deemed to have been made before the expiry of the time limit for protest."
+],
+"67fd2caa5f15": [
+"",
+"Any person who has the bill in his possession may, up to the day of maturity, present it for acceptance by the drawee at the latter's place of residence."
+],
+"1387f01bf754": [
+"",
+"In any bill, the drawer may prescribe that the bill shall be presented for acceptance, with or without the addition of a time limit for presentment.\nHe may in the bill prohibit it from being presented for acceptance, unless it is payable at the premises of a third party or at a place other than the drawee's place of residence, or it is payable at a certain time after sight.\nHe may also prescribe that presentment for acceptance may not take place before a specific time.\nAny endorser may prescribe that the bill shall be presented for acceptance, with or without the addition of a time limit; however, this does not apply if the drawer has prohibited presentment of the bill for acceptance."
+],
+"6a381c7faeb0": [
+"",
+"A bill which is to be paid at a certain time after sight shall be presented for acceptance within one year from the date of issue.\nThe drawer may shorten this time limit or stipulate a longer time limit.\nThese time limits may be shortened by the endorsers."
+],
+"644a2ca1e4b2": [
+"",
+"The drawee may demand that the bill be presented to him again on the day after the first presentment. The fact that such a demand has not been complied with may not be invoked unless the demand is mentioned in the protest.\nThe holder of the bill is not obliged to give the bill into the possession of the drawee when it is presented for acceptance."
+],
+"349aeacf9991": [
+"",
+"The acceptance is written on the bill. It is expressed by the word «accepted» or another equivalent expression and is signed by the drawee. The mere signature of the drawee on the face of the bill is valid as acceptance.\nIf the bill is to be paid at a certain time after sight, or if under a special stipulation it is to be presented for acceptance within a certain time limit, the acceptance shall be dated, and the date given shall be the day on which the acceptance is given, unless the holder demands that the date of the day of presentment be given. If it is not dated, the holder of the bill must, in order to preserve his right of recourse against the endorsers and the drawer, establish the omission by a protest made in due time."
+],
+"238321f0229b": [
+"",
+"The acceptance shall be unconditional, but the drawee may limit it to part of the sum of the bill.\nIf any other departure from the content of the bill is made in the acceptance, this is deemed to be a refusal of acceptance. However, the acceptor is bound according to the terms of the acceptance."
+],
+"2da099b3dcd3": [
+"",
+"If the drawer has stated in the bill a place of payment other than the drawee's place of residence, without naming a third party at whose premises payment is to be made, the drawee may name such a person in his acceptance. In the absence of such a statement, the acceptor is deemed to have undertaken to pay the bill himself at the place of payment.\nIf the bill is payable at the drawee's premises, the drawee may in the acceptance state where at the place of payment payment is to be made, or name another person who is to pay at the same place."
+],
+"72b786b990ed": [
+"",
+"By the acceptance, the drawee undertakes to pay the bill on the day of maturity.\nIf it is not paid, the holder, even if he is the drawer, has a direct claim under the bill against the acceptor for everything that may be claimed under §§ 48 and 49."
+],
+"6ebdcc089bbc": [
+"",
+"If the drawee has provided the bill with his acceptance, but has struck it out before the bill is returned, acceptance is deemed to have been refused. Unless the contrary is proved, the striking out is deemed to have been done before the bill was returned.\nHowever, if the drawee has given written notice of his acceptance to the holder of the bill or to any party liable on the bill, he is bound towards them according to the terms of the acceptance."
+],
+"df7daa0de261": [
+"",
+"Payment of a bill may be secured by aval for the whole sum of the bill or for part of it.\nAn aval may be signed by a party liable on the bill as well as by a third party."
+],
+"8ea6718551e7": [
+"",
+"An aval is signed on the bill or on an allonge.\nIt is expressed by the words «as aval» or an equivalent expression; it is signed by the person who gives the guarantee (the giver of the aval).\nA mere signature on the face of the bill is deemed to be an aval, unless it is the drawee or the drawer who has signed his name.\nAn aval shall state for whom it is signed. In the absence of such a statement, it is deemed to have been signed for the drawer."
+],
+"80d8d928eba9": [
+"",
+"The giver of an aval is bound in the same manner as the person for whom he has given the guarantee.\nHis obligation is valid even if the obligation which he has guaranteed should be invalid for any reason other than a defect of form.\nWhen a giver of an aval pays the bill, he acquires all rights under the bill against the person for whom he has given the guarantee, and against those who are liable to that person under the bill."
+],
+"eec22c3d31d8": [
+"",
+"A bill may be made payable:\non presentment (at sight, a vista);\nat a certain time after presentment (after sight, a viso);\nat a certain time after its date of issue; or\non a specific day.\nA bill in which the time of maturity is determined otherwise, or which matures successively at different times, is invalid."
+],
+"d9a062ffc82e": [
+"",
+"A bill which matures at sight shall be paid on presentment. It shall be presented for payment within one year from the date of issue. The drawer may shorten this time limit or stipulate a longer time limit. These time limits may be shortened by the endorsers.\nThe drawer may stipulate that a bill which is payable at sight shall not be presented for payment before a specific time. In that case, the time limit for presentment runs from that time."
+],
+"9695985526e7": [
+"",
+"The time of maturity of a bill payable at a certain time after sight is determined by the date of the acceptance or of the protest.\nIf the acceptance is not dated and no protest has been made either, the acceptance shall, in relation to the acceptor, be deemed to have been given on the last day of the time limit set for presentment for acceptance."
+],
+"05aca4481c57": [
+"",
+"A bill payable one or more months after the date of issue or after sight matures on the corresponding day of the month in which the bill is to be paid. In the absence of a corresponding day, the bill matures on the last day of the month.\nIf a bill is payable one or more whole months and half a month after its date of issue or after sight, the whole months are counted first.\nIf the time of maturity is set at the beginning of a month, the middle of a month (mid-January, mid-February, etc.) or the end of a month, these expressions shall be understood to mean the first, the fifteenth or the last day of the month.\nThe expressions «eight days» or «fifteen days» are understood to mean not one or two weeks, but a period of a full eight or fifteen days.\nThe expression «half a month» denotes a period of fifteen days."
+],
+"732c048ed911": [
+"",
+"When a bill is payable on a specific day at a place whose calendar is different from the one that applies at the place of issue, the day of maturity is deemed to be fixed according to the calendar of the place of payment.\nWhen a bill drawn between two places with different calendars is payable at a certain time after the date of issue, that date is to be converted to the corresponding day according to the calendar of the place of payment, and the day of maturity is determined accordingly.\nThe time limits for presentment of bills are calculated in accordance with the rules in the preceding paragraph.\nThese rules do not apply if it is evident from a special stipulation in the bill, or otherwise from its content, that the intention was to apply other rules."
+],
+"f6c154851b4c": [
+"",
+"The holder of a bill which is payable on a specific day or at a certain time after the date of issue or after sight shall present the bill for payment either on the day on which it is payable or on one of the two following working days.\nDelivery of the bill to a clearing house is equivalent to presentment for payment."
+],
+"77850f524bc7": [
+"",
+"When the drawee pays the bill, he may demand that it be surrendered to him with a receipt from the holder of the bill endorsed on it.\nThe holder of the bill may not refuse to accept partial payment.\nIn the event of partial payment, the drawee may demand that a note of the payment be made on the bill; in addition, he may demand a separate receipt."
+],
+"9e4b0bcef6ad": [
+"",
+"The holder of the bill is not obliged to receive payment before the maturity of the bill.\nIf the drawee pays before maturity, he does so at his own risk.\nA person who pays when maturity has arrived is validly released from his obligation, unless there is fraud or gross negligence on his part. He is obliged to satisfy himself that the endorsements form a properly connected series, but not as to the genuineness of the endorsers' signatures."
+],
+"85fe05f78e3a": [
+"",
+"When a bill is payable in a currency which is not current at the place of payment, the amount may be paid in the currency of the country according to its value on the day of maturity. If the debtor does not pay in due time, the holder of the bill may, if he so wishes, demand that the amount be paid in the currency of the country either at the rate on the day of maturity or at the rate on the day of payment.\nIn calculating the value of the foreign currency, the commercial usage at the place of payment shall be followed, unless the drawer has prescribed that the sum of the bill shall be paid at a rate fixed in the bill.\nThe foregoing rules do not apply in cases where the drawer has stipulated that payment shall be made in a specifically stated currency (stipulation for effective payment in foreign currency).\nIf the amount of the bill is stated in a currency which has the same name but a different value in the country where the bill is issued and the country where it is to be paid, the presumption is that the currency of the place of payment is meant."
+],
+"11a94f500064": [
+"",
+"If a bill is not presented for payment within the time limit mentioned in § 38, any debtor has the right, for the account and at the risk of the holder of the bill, to deposit the amount either with Norges Bank or with the chief of police at the place where the debtor lives or has his business, or where the bill is to be paid.\nThe deposited amount shall be accompanied by a precise account of the content of the bill, signed by the depositor. The amount is paid out to the person who duly establishes his right to receive payment under the bill. If within six months no one has come forward with a claim to have the amount paid out under the bill, it may also be paid out to the depositor if he so demands."
+],
+"fab47d090456": [
+"",
+"When maturity has arrived, the holder of the bill may, if the bill has not been paid, seek recourse against the endorsers, the drawer and other parties liable on the bill.\nThe holder of the bill has the same right even before maturity:\n1. if acceptance has been refused in whole or in part;\n2. if the drawee, whether he has accepted or not, has become bankrupt or has opened debt settlement proceedings under the law, or it has been found in enforcement proceedings against him that he lacks the means to pay his debts, or he has suspended his payments; or\n3. if the drawer, in cases where he has prohibited presentment of the bill for acceptance, has become bankrupt or has opened debt settlement proceedings under the law."
+],
+"cdc234899816": [
+"",
+"Refusal of acceptance or payment shall be established by official attestation (protest for non-acceptance or for non-payment).\nProtest for non-acceptance shall be made within the time limit set for presentment of the bill for acceptance. If, in the case dealt with in § 24 first paragraph, the first presentment took place on the last day of the time limit, the protest may still be made on the following day.\nProtest for non-payment shall, in the case of a bill payable on a specific day or at a certain time after issue or after sight, be made on one of the first two working days after the day of maturity. With regard to protest for non-payment of a bill payable at sight, what is provided in the preceding paragraph on protest for non-acceptance shall apply correspondingly.\nProtest for non-acceptance dispenses with presentment for payment and with protest for non-payment.\nIf it has been found in enforcement proceedings against the drawee that he lacks the means to pay his debts, or he has suspended his payments, the holder of the bill may not seek recourse until he has presented the bill to the drawee for payment and made protest.\nIf the drawee has become bankrupt or has opened debt settlement proceedings under the law, it is sufficient for the exercise of recourse that the holder of the bill produces the court's attestation that bankruptcy or debt settlement proceedings have been opened. The same applies if a drawer who has prohibited presentment of the bill for acceptance has become bankrupt or has opened debt settlement proceedings under the law."
+],
+"d5f4b95078fd": [
+"",
+"The holder of the bill shall give the last endorser and the drawer notice of the non-acceptance or non-payment within four working days after the day of protest or, if a reservation has been made for recourse without costs, after the day of presentment. Each endorser shall, no later than the second working day after the day on which he received such notice, inform the immediately preceding endorser of the notice which he himself has received, and state the names and addresses of those who gave the preceding notices, and so on, going back as far as the drawer. The above-mentioned time limits are counted from receipt of the preceding notice.\nWhen notice has been given to a party liable on the bill in accordance with the preceding paragraph, corresponding notice shall be given within the same time limit to those who have signed an aval for him.\nIf an endorser has not stated his address, or if it is illegible, it is sufficient that the notice is given to the endorser who stands immediately before him on the bill.\nA person who is obliged to give notice may do so in any manner whatsoever, even merely by returning the bill.\nIt is incumbent on him to prove that he has given the notice within the prescribed time limit. The time limit is deemed to have been met if a letter containing the notice has been handed in to a provider of postal services before the expiry of the time limit.\nA person who does not give notice within the above-mentioned time limit does not lose his right of recourse, but is, where relevant, liable for the damage that may have been caused by his neglect; however, the compensation may not exceed the amount of the bill."
+],
+"bfc0c60ce968": [
+"",
+"The words «without costs», «without protest» or equivalent words, placed on the bill and signed by the drawer, an endorser or a giver of an aval, release the holder of the bill from making protest for non-acceptance or non-payment as a condition for recourse.\nSuch a stipulation does not release the holder of the bill from presenting the bill within the prescribed time limits or from giving the notices prescribed in § 45. The burden of proving that the time limits have not been observed rests on the person who invokes this against the holder of the bill.\nIf the stipulation was made by the drawer, it has effect for all parties liable on the bill; if it was made by an endorser or a giver of an aval, it has effect only in relation to that person. If the holder of the bill has protest made even though the drawer has made such a stipulation, he bears the costs himself. If the stipulation was made by an endorser or a giver of an aval, reimbursement of the costs of a protest, if one is made, may be claimed from any party liable on the bill."
+],
+"7f01ce5f895d": [
+"",
+"Those who have issued, accepted or endorsed a bill or signed an aval on it are jointly and severally liable to the holder of the bill.\nThe holder of the bill has the right to bring claims against each of them, separately or jointly, without being bound by the order in which they have assumed their obligations.\nThe same right belongs to any party liable on the bill who has honoured the bill.\nThe fact that an action has been brought against one party liable on the bill does not prevent claims from being brought against the others, even if they come after the one who was sued first."
+],
+"46110e7f542a": [
+"",
+"The holder of the bill may claim from the person against whom he seeks recourse:\n1. the unaccepted or unpaid sum of the bill together with interest, if such has been stipulated;\n2. interest from the day of maturity at a rate of six per cent;\n3. the costs of the protest and of the notices sent pursuant to § 45, as well as other costs; and\n4. commission, 1/3 per cent of the sum of the bill.\nIf recourse is sought before the maturity of the bill, a discount shall be deducted from the sum of the bill, calculated according to the official discount rate at the place of residence of the holder of the bill on the day on which the claim for recourse is made."
+],
+"ff426d414652": [
+"",
+"A person who has redeemed the bill may claim from those who are liable to him:\n1. the whole amount that he has paid;\n2. interest on this amount from the day on which he paid it, at a rate of six per cent;\n3. the costs that he has incurred; and\n4. commission, 1/3 per cent of the sum of the bill, provided however that the right to charge commission ceases when the total amount of the commissions has reached 2 per cent of the sum of the bill."
+],
+"89436c70876c": [
+"",
+"Any party liable on the bill against whom a claim for recourse has been or may be made may, on payment of the redemption sum, demand that the bill be surrendered together with the protest and a receipted account.\nAny endorser who has redeemed the bill may strike out his own endorsement and the subsequent ones."
+],
+"9822b90d745c": [
+"",
+"If recourse is sought after partial acceptance, the person who pays the unaccepted part of the sum of the bill may demand that a note of the payment be made on the bill and that he be given a separate receipt. The holder of the bill shall in addition deliver to him a certified copy of the bill together with the protest, to enable him to seek further recourse."
+],
+"ef9af019652b": [
+"",
+"Any person who has the right to seek recourse may, unless otherwise stipulated, obtain payment by means of a new bill (redraft) which is payable at sight, and which is drawn on one of those who are liable to him and made payable at that person's place of residence.\nThe redraft includes, in addition to the amounts stated in §§ 48 and 49, brokerage and stamp duty for the redraft.\nIf the redraft is drawn by the holder of the bill, its amount is fixed according to the rate for a sight bill drawn from the place where the original bill was payable on the place of residence of the party liable on the bill concerned. If the redraft is drawn by an endorser, the amount is fixed according to the rate for a sight bill drawn from his place of residence on the place of residence of the party liable on the bill."
+],
+"58629749d0d7": [
+"",
+"If the time limits are not met that are set\nfor presentment of a bill payable at sight or at a certain time after sight,\nfor making protest for non-acceptance or for non-payment,\nfor presentment for payment, when a stipulation has been made for recourse without costs,\nthe holder of the bill loses his right against the endorsers, the drawer and the other parties liable on the bill, with the exception of the acceptor.\nIf a bill has not been presented for acceptance within the time limit stipulated by the drawer, the holder of the bill loses his right of recourse for non-payment as well as for non-acceptance, unless it is evident from the stipulation that the drawer's intention was only to disclaim liability for acceptance.\nIf a time limit for presentment is stipulated in an endorsement, it may be invoked only by the endorser."
+],
+"ea1947f102d8": [
+"",
+"If presentment of the bill or the making of protest within the prescribed time limits cannot be carried out because of an insurmountable obstacle (a domestic or foreign statutory provision or another case of vis major), the time limits are extended.\nThe holder of the bill is obliged to give the last endorser notice of the obstacle without delay and to provide the bill or an allonge with a dated note of the notice, signed by him; otherwise the provisions in § 45 apply.\nAs soon as the obstacle has ceased, the holder shall without delay present the bill for acceptance or payment and, where relevant, have protest made.\nIf the obstacle continues for longer than thirty days from maturity, recourse may be sought without presentment or the making of protest being necessary.\nFor bills payable at sight or at a certain time after sight, the thirty days are counted from the day on which the holder of the bill gave the last endorser notice of the obstacle, even if such notice was given before the expiry of the time limit for presentment; for bills payable at a certain time after sight, that time is added to the thirty days.\nEvents of a purely personal nature for the holder of the bill or for the person whom he has entrusted with presenting the bill or making the protest are not deemed to be vis major."
+],
+"73323d369b24": [
+"",
+"The King may in urgent cases by regulations issue exceptional provisions on extension of the time limits for the acts that are necessary to preserve recourse."
+],
+"f6ca437de46d": [
+"",
+"The drawer, an endorser or a giver of an aval may name a referee in case of need to accept or pay the bill.\nA bill may, on the conditions stated below, be accepted or paid by any person who intervenes for the account of a party liable on the bill against whom a claim for recourse may be made.\nThe intervener may be a person who is not a party liable on the bill, including the drawee, or a person who is already bound under the bill, with the exception of the acceptor.\nThe intervener is obliged to give the person for whom he has intervened notice of the intervention within two working days. If he does not observe this time limit, he is liable for the damage that may result from his neglect; however, the compensation may not exceed the sum of the bill."
+],
+"ec9b66cec5de": [
+"",
+"Acceptance by intervention may take place in all cases where the holder of a bill may seek recourse before maturity, except when presentment of the bill for acceptance is prohibited.\nWhen a referee in case of need at the place of payment is named in the bill, the holder of the bill may not exercise his right of recourse before maturity against the person who added the referee in case of need or against subsequent parties liable on the bill, unless he has presented the bill to the referee in case of need and, if the latter refuses acceptance, has had the refusal established by protest.\nIn other cases, the holder of the bill may refuse to receive acceptance by intervention. If he nevertheless receives it, he loses the right of recourse before maturity against the person for whom the acceptance was given and against subsequent parties liable on the bill."
+],
+"ace295dfeebc": [
+"",
+"Acceptance by intervention is written on the bill; it is signed by the intervener. It shall state for whose account it is signed; in the absence of such a statement, the acceptance is deemed to have been signed for the account of the drawer."
+],
+"73fcb7c3bbcf": [
+"",
+"The acceptor by intervention is bound towards the holder of the bill and the endorsers who come after the person for whose account he has intervened, in the same manner as that person.\nNotwithstanding the acceptance by intervention, the person for whom it was signed, and those who are liable to him, may, on payment of the amount stated in § 48, demand that the holder of the bill surrender the bill, a receipted account and the protest, if one has been made."
+],
+"4d37f34532ce": [
+"",
+"Payment by intervention may take place in all cases where recourse may be exercised by the holder of the bill, at or before maturity.\nThe payment shall cover the whole amount that should have been paid by the person for whose account it is made.\nIt shall be made no later than the day after the last day on which protest for non-payment could be made."
+],
+"7f7af05b9a9a": [
+"",
+"If a bill has been accepted by an intervener who has his residence at the place of payment, or if one or more referees in case of need who have their residence at that place are named, the holder of the bill shall present the bill to each of them and, where relevant, have protest for non-payment made no later than the day after the last day set for making protest.\nIf protest is not made within this time limit, the person who named the referee in case of need, or for whose account the bill was accepted, as well as the subsequent endorsers, are free from their obligations."
+],
+"4dfb95db4dcf": [
+"",
+"A holder of a bill who refuses to receive payment by intervention loses his right of recourse against those who would have been released by the payment."
+],
+"ea13b4d3236b": [
+"",
+"The fact that payment by intervention has taken place shall be established by a receipt on the bill stating the person for whose account the payment was made. If such a statement is missing, the payment is deemed to have been made for the account of the drawer.\nThe bill, together with the protest, if one has been made, shall be surrendered to the intervener."
+],
+"1b117fe4f5e0": [
+"",
+"A person who pays as intervener acquires the rights arising from the bill against the person for whom he has paid, and against those who are liable to that person under the bill. However, he may not endorse the bill again.\nThe endorsers who come after the party liable on the bill for whose account the payment was made are released by it.\nIf several persons offer payment by intervention, the one by whom the most parties liable on the bill are released has priority. A person who, with knowledge of the circumstances, intervenes contrary to this rule loses his recourse against those who would have been released."
+],
+"a7ba716ad509": [
+"",
+"A bill may be issued in several identical copies (duplicates).\nThe duplicates shall be numbered in the text itself; failing this, each of them is deemed to be an independent bill.\nAny holder of a bill which does not state that it is issued in a single copy may demand that duplicates be delivered to him at his expense. For this purpose he shall apply to his immediate predecessor; the latter is obliged to give him his assistance by applying to his own immediate predecessor, and so on, going back as far as the drawer. The endorsers are obliged to repeat their endorsements on the new duplicates."
+],
+"49913d1ec0a0": [
+"",
+"Payment under one of the duplicates has a releasing effect, even if it is not stipulated that such payment annuls the others. However, the drawee remains liable for each duplicate which bears his acceptance and which he has not had returned.\nIf an endorser has transferred the duplicates to different persons, he as well as the subsequent endorsers are liable for each duplicate which bears their signature and which has not been returned."
+],
+"25808966391b": [
+"",
+"A person who has sent one of the duplicates for acceptance shall state on the other duplicates the name of the person with whom this duplicate is to be found; that person is obliged to surrender it to the lawful holder of another duplicate.\nIf he refuses to do so, the holder of the bill may not seek recourse until he has established by a protest\n1. that the duplicate sent for acceptance has not been surrendered to him at his demand, and\n2. that he has not been able to obtain acceptance or payment under another duplicate."
+],
+"f64ee24645ae": [
+"",
+"Any holder of a bill has the right to make copies of it.\nThe copy shall reproduce the original exactly, with the endorsements and all other notes found on it. It shall state how far the transcript extends.\nIt may be endorsed and provided with an aval in the same manner and with the same effect as the original."
+],
+"b34f450bfe55": [
+"",
+"The copy shall state who has the original bill in his possession. The possessor is obliged to surrender the original to the lawful holder of the copy.\nIf he refuses to do so, the holder may not seek recourse against those who have endorsed the copy or signed an aval on it until he has established by protest that the original has not been surrendered to him at his demand.\nIf the original bill, after the last endorsement placed on it before the copy was made, bears the note: «from here on endorsement is valid only on the copy» or an equivalent note, a subsequent endorsement on the original is invalid."
+],
+"fc9bdf57b1f5": [
+"",
+"If an alteration has been made to the text of a bill, those who have signed their name on the bill after the alteration are bound in accordance with the altered text. Those who signed their name before the alteration are bound in accordance with the original text."
+],
+"959060d2c0db": [
+"",
+"Any claim under the bill against the acceptor becomes time-barred three years from the day of maturity.\nThe claims of the holder of the bill against the endorsers and the drawer become time-barred one year from the day on which protest was made in due time or, if a stipulation has been made for recourse without costs, from the day of maturity.\nThe endorsers' claims for recourse against other endorsers or against the drawer become time-barred six months from the day on which the endorser redeemed the bill, or on which the limitation period was interrupted in relation to him (cf. § 71)."
+],
+"e64fdc4a85e1": [
+"",
+"The limitation period for bills is interrupted\nby a writ of summons being sent to the court or, where relevant, a complaint to the conciliation board, or by the claim under the bill being invoked for set-off during legal proceedings, or otherwise being brought into the case (cf. the Dispute Act § 15-1), or\nby the claim under the bill being lodged in the debtor's estate if this is administered by public authorities, or\nby the person against whom an action (claim for set-off) as mentioned above has been brought giving a predecessor notice of the action (the Dispute Act § 15-9). A person who has received such notice may interrupt the limitation period by likewise giving his predecessor third-party notice.\nA writ of summons to a foreign court interrupts the limitation period for bills if the debtor has his domicile in the country concerned, or if he defends the case without objecting to the jurisdiction of the court, or if the writ of summons has been served on him personally. Third-party notice to a foreign court interrupts the limitation period on the same conditions as a writ of summons. The limitation period is likewise interrupted by the claim under the bill being invoked for set-off, in accordance with the legislation in force at the place, in a case pending before a foreign court.\nThe limitation period is interrupted by a claim being lodged in the debtor's estate in a foreign country if this is administered by public authorities and the debtor was resident in the country concerned when the administration of the estate was opened.\nThe limitation period is not interrupted in relation to parties liable on the bill other than the one against whom any of the above-mentioned acts is carried out; but the interruption operates to the benefit of all the predecessors of the person who has effected the interruption.\nIf interruption of the limitation period has taken place without the action on the bill being brought to a conclusion, a new limitation period begins to run from the day on which the case was last dealt with in court.\nIf interruption of the limitation period is prevented by any such circumstance as is dealt with in § 54, the claim does not in any case become time-barred until one month after the obstacle has ceased."
+],
+"89b2c74f3ddb": [
+"",
+"If a bill matures on a Sunday or public holiday, payment may not be demanded until the first working day thereafter. Likewise, all other acts relating to the bill, such as presentment for acceptance and the making of protest, may be carried out only on a working day.\nIf such an act is to be carried out within a time limit whose last day is a Sunday or public holiday, the time limit is extended to the first working day thereafter. Intervening Sundays or public holidays are included in the calculation of time limits.\nSaturdays and 1 and 17 May are in this connection deemed equivalent to public holidays.\nIn statutory or agreed time limits, the day which serves as the starting point for the time limit is not included.\nDays of grace do not apply to bills."
+],
+"e6ccbc732b83": [
+"",
+"If a bill which is payable in this country has been lost, it may be cancelled by the court in accordance with the rules otherwise laid down on cancellation of lost documents, provided however that the cancellation case shall be brought before the district court at the place where the bill is payable.\nWhen the court has decided to allow the cancellation case to proceed, the drawer is obliged to issue a new bill. If the lost bill was accepted, the acceptor is obliged, when maturity has arrived, to pay the person who establishes his right to receive the payment. However, in these cases acceptable security shall be provided to the drawer or the acceptor until the bill has been cancelled or their liability under the lost bill has ceased in another manner."
+],
+"96ac52795e9e": [
+"",
+"If the claim under the bill is time-barred, or if the right under the bill has been lost by neglect of the procedure prescribed for its preservation, the holder of the bill is nevertheless not precluded from recovering from a party liable on the bill, as an ordinary debt, the amount by which the latter would be enriched at his expense if every claim lapsed."
+],
+"7b0563d575da": [
+"",
+"A promissory note shall contain:\n1. the term promissory note, included in the text itself and expressed in the language in which the document is drawn up;\n2. an unconditional promise to pay a specific sum of money;\n3. a statement of the time of maturity;\n4. a statement of the place where payment is to be made;\n5. the name of the person to whom or to whose order payment is to be made;\n6. a statement of the date and place of signature of the note; and\n7. the signature of the person who issues the document (the maker)."
+],
+"3e8f02a26fb0": [
+"",
+"A document in which one of the particulars mentioned in the preceding section is missing is not valid as a promissory note, except in the cases dealt with in the following paragraphs.\nA promissory note whose time of maturity is not stated is deemed to be payable at sight.\nIn the absence of a special statement, the place of issue of the document is deemed to be the place of payment and also the place of residence of the maker.\nA promissory note which does not state the place where it was issued is deemed to have been signed at the place given beside the name of the maker."
+],
+"4718b4c1fff8": [
+"",
+"The following provisions on bills of exchange apply to promissory notes, in so far as they are not incompatible with the nature of such notes, namely those concerning\nendorsement (§§ 11-20),\ntime of maturity (§§ 33-37),\npayment (§§ 38-42),\nrecourse for non-payment (§§ 43 to 50 and 52 to 54a),\npayment by intervention (§§ 55, 59-63),\ncopies (§§ 67 and 68),\nalterations to the bill (§ 69),\nlimitation (§§ 70-71),\nSundays and public holidays, the calculation of time limits and the prohibition of days of grace (§ 72), lost bills (§ 73) and\nthe right of the holder of the bill to bring an action for unjust enrichment after the claim has become time-barred or the right under the bill has been forfeited (§ 74).\nFurthermore, the following apply to promissory notes: the provisions on bills payable at the premises of a third party or at a place other than the drawee's place of residence (§§ 4 and 27), on the right to stipulate interest (§ 5), on discrepancies in the statement of the sum to be paid (§ 6), on the effects of a signature having been placed under the circumstances dealt with in § 7, or of a signature having been placed by a person who has acted without authority or who has exceeded his authority (§ 8), and on incomplete bills (§ 10).\nThe provisions on aval (§§ 30-32) likewise apply to promissory notes; in the case dealt with in § 31, last paragraph, an aval, when it does not state for whom it is given, is deemed to have been given for the maker of the promissory note."
+],
+"428f271a3aa5": [
+"",
+"The maker of a promissory note is bound in the same manner as the acceptor of a bill of exchange.\nA promissory note payable at a certain time after sight shall be presented to the maker for a note of the presentment within the time limits set in § 23. The period after sight runs from the date of the note of presentment on the promissory note signed by the maker. The maker's refusal to give a dated note is established by protest (§ 25), the date of which serves as the starting point for the period after sight."
+],
+"3e983aa1a0f7": [
+"",
+"The capacity of a foreign national to assume obligations under a bill is determined according to the law of the country of which he is a national. If that law provides that the law of another country shall apply, the latter law is decisive.\nA foreign national who would lack the capacity to assume obligations under a bill according to the law that thus applies is nevertheless liable in this country for an obligation under a bill which he has assumed in a country under whose legislation he would have had the capacity to do so."
+],
+"50e74153c342": [
+"",
+"The form of an obligation under a bill is determined by the law of the country where the obligation is signed.\nIf an obligation under a bill is invalid because of the provision in the first paragraph, but satisfies the legislation of another country where a later obligation was signed, the latter obligation does not become invalid because the former suffers from a defect of form.\nAn obligation under a bill which a Norwegian national has assumed outside the country, and which meets the requirements of Norwegian law with regard to form, is valid in this country in relation to another Norwegian national, even if it would otherwise have been invalid under the provision in the first paragraph."
+],
+"85e245e240db": [
+"",
+"The legal effects of the acceptance of a bill or of the issue of a promissory note are determined according to the law of the country where the bill or note is to be paid.\nThe effect of other declarations on a bill is determined according to the law of the country where the declaration was signed, unless otherwise follows from what is provided below."
+],
+"a204081616b1": [
+"",
+"The time limit for bringing an action for recourse is determined, for all parties liable on the bill, by the law of the country where the bill was issued."
+],
+"d6d303435a32": [
+"",
+"If, according to the law of the country where the bill was issued, the holder of the bill shall also be deemed to be the holder of the claim that gave rise to the issue of the bill, that law shall be applied in this respect."
+],
+"3cf04a55de7c": [
+"",
+"The question of whether acceptance of a bill may be limited to part of the sum of the bill, and whether the holder of the bill may refuse to receive partial payment, is decided according to the law of the country where the bill is payable."
+],
+"c93c406ed7aa": [
+"",
+"The form of and time limits for protest, and the form of other acts that are necessary to exercise or preserve rights under a bill, are determined by the law of the country where the protest is to be made or the act concerned is to be carried out."
+],
+"ca29ff649612": [
+"",
+"The law of the country where a bill is payable determines the measures that must be taken in the event of the bill being lost or stolen."
+],
+"a17efac0352f": [
+"",
+"Protest is made by the enforcement officer.\nIf it is necessary for the protest to be made in time, the enforcement officer may make protest outside his district.\nIt is not necessary to call a witness."
+],
+"bac50c372c5b": [
+"",
+"A person who wishes to have protest made shall in good time deliver to the official concerned the bill or, where relevant, the copy of the bill, with the necessary oral or written petition.\nThe official shall thereupon without delay apply to the person against whom the protest is demanded, and present the bill (the copy of the bill) with a request to comply with the applicant's demand.\nWhen the person against whom protest for non-payment is to be made offers payment, the official shall accept what is offered if no one else is present who can accept it on behalf of the applicant. The official is authorised to receipt the bill when the drawee has not received notice to the contrary from the holder of the bill. If the sum of the bill is paid in full (where relevant with the addition of the interest lawfully prescribed in the bill, cf. § 5), the official shall receipt and surrender the bill, unless the applicant has requested him in writing to do otherwise."
+],
+"3bc43e30d983": [
+"",
+"Unless otherwise agreed, the application prescribed in § 88, second paragraph, shall be made at the business premises of the person concerned or, if he is not known to have such premises at the place, at his dwelling there, and in the period between 9 a.m. and 7 p.m. If the applicant is unable to state where at the place the person concerned has business premises or a dwelling, and this is also unknown to the official, the latter shall seek information from the police at the place.\nThe foregoing provisions on the time and place for making protest also apply to presentment of the bill for acceptance and payment."
+]
+}
+}

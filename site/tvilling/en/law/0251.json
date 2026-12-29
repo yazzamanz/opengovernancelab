@@ -1,0 +1,271 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"d1fd40cf6553": [
+"",
+"Purpose of the Act, definitions and scope"
+],
+"c5d7a98f7803": [
+"",
+"The Norwegian Police Security Service"
+],
+"5e58f188d9c8": [
+"",
+"Regulations"
+],
+"0c25e806fabb": [
+"",
+"Requirements for the processing of information"
+],
+"4286c1454734": [
+"",
+"The police's registers and other systems"
+],
+"65c08b640565": [
+"",
+"Information security and internal control"
+],
+"f4bed710ea0c": [
+"",
+"Disclosure of and access to information"
+],
+"1d939a1890e7": [
+"",
+"Limitations on the duty of confidentiality"
+],
+"d3c04ebc1bd0": [
+"",
+"Criminal record checks and certificates"
+],
+"2ff099c60632": [
+"",
+"Duty to inform, access, rectification, blocking and erasure"
+],
+"f5a22656feba": [
+"",
+"Right of appeal, compensation and legal remedies"
+],
+"fe010ce672f8": [
+"Purpose of the Act",
+"The purpose of the Act is to contribute to the effective performance of the tasks of the police and the prosecuting authority, the protection of privacy and predictability for the individual in the processing of information."
+],
+"c61d686933b3": [
+"Definitions",
+"In this Act, the following definitions apply:\n1. personal data: information and assessments that can be linked to a natural person who can be identified directly or indirectly,\n2. processing of information: any electronic or manual use of information, such as collection, recording, organisation, structuring, storage, adaptation, alteration, retrieval, searching, disclosure by transmission, dissemination or other forms of making available, alignment or combination, blocking, erasure or destruction, or a combination of such uses,\n3. register: a collection of information that is stored systematically in such a way that information about the individual can be found again,\n4. controller: the person or body that, under an Act or regulations, alone or together with others determines the purpose of the processing and which means are to be used,\n5. processor: the person or body that processes information on behalf of the controller,\n6. data subject: a natural or legal person to whom information in a register or in a processing operation can be linked,\n7. consent: a voluntary, explicit and informed declaration by the data subject that he or she accepts the processing of information,\n8. unverified information: information that has not been clarified,\n9. flagging: marking of stored information without the intention of limiting the future processing of that information,\n10. blocking: marking of stored information with the intention of limiting the future processing of that information,\n11. criminal case: a case that is dealt with under the Criminal Procedure Act,\n12. criminal record check: use of information to assess whether a natural or legal person is suited to a particular position, enterprise, activity or other function,\n13. police purposes:\na. the crime-fighting activities of the police, including investigation, preventive work and the maintenance of public order, and\nb. the service and assistance function of the police and the keeping of duty logs.\n14. personal data breach: a breach of security leading to the accidental or unlawful destruction, loss, alteration, unlawful dissemination of or access to personal data that have been transmitted, stored or otherwise processed,\n15. genetic data: information about the inherited or acquired genetic characteristics of a natural person which gives unique information about the physiology or health of the natural person in question, and which has emerged in particular from analysis of a biological sample from the natural person in question,\n16. biometric data: information resulting from specific technical processing relating to the physical, physiological or behavioural characteristics of a natural person, and which allows or confirms the unique identification of that natural person, for example facial images or fingerprint data,\n17. international organisation: an organisation and its subordinate bodies governed by public international law, or any other body established by or on the basis of an agreement between two or more states."
+],
+"8ea3a7fe5e6b": [
+"Scope of the Act",
+"The Act applies to the processing of information by the police and the prosecuting authority, with the exception of the processing of information that\n1. is governed by the Act of 16 July 1999 no. 66 on the Schengen Information System (SIS), unless otherwise provided by the SIS Act,\n2. is part of the administrative activities or civil duties of the police.\nAdministrative activities and intelligence activities in the Norwegian Police Security Service are nevertheless covered by the Act.\nThe Act applies to the military police's processing of information for police purposes.\nThe Act applies to electronic processing of information, and to manual processing of information when the information forms part of or is to form part of a register.\nFor information about objects, chapter 4 and the rules on the duty of confidentiality apply to the extent that the information is covered by § 23.\nThe Act also applies to Svalbard, Jan Mayen and the Norwegian dependencies, with the amendments laid down by the King out of regard for local conditions."
+],
+"6012f70f91b0": [
+"Purpose limitation",
+"Information may be processed for the purpose for which it was obtained or for other police purposes, unless it is provided by or under an Act that the right to process is limited, or that information may be processed for purposes other than police purposes."
+],
+"42f56aebddab": [
+"The requirement of necessity",
+"Information may only be processed when it is necessary for purposes as mentioned in § 4. In addition, the following limitations apply:\n1. In the individual criminal case, information may be processed in accordance with the rules in the Criminal Procedure Act.\n2. For the fighting of crime outside the individual criminal case, information may be processed about a person who\na. is connected to a milieu in which a substantial part of the activity consists of committing offences, or who on the basis of other objective indications may be assumed to commit such offences. This applies even if the person is under the age of criminal responsibility or the personal conditions for criminal liability are otherwise not met,\nb. has a particular connection to persons as mentioned in letter a,\nc. has been, or is likely to be, the victim of an offence, or\nd. is an informant.\nLetter d also applies in criminal cases.\n3. For police purposes as mentioned in § 2 no. 13 letter b, information may be processed beyond the purpose of the activity in order to safeguard the security of the individual, including information about persons who represent a particular security risk."
+],
+"7b2290713137": [
+"Requirements for the quality of the information",
+"Information that is processed shall\n1. be adequate and relevant for the purpose of the processing,\n2. be correct and up to date, and\n3. not be stored longer than necessary for the purpose of the processing.\nUnverified information may be processed if this is necessary for the purpose of the processing.\nWhen information is processed, it shall, as far as possible and if relevant, be stated which category of persons the data subject belongs to, for example whether the person concerned is a convicted person, suspect, aggrieved person, witness or person reporting an offence, or has a connection to persons as mentioned. In the same way, it shall as far as possible be stated whether information is based on facts or assessments. In addition, information that is processed under § 5 no. 2 shall be marked with the reliability of the source and the soundness of the information.\nFor the police's investigation, keeping of duty logs and the like, the requirement in the first paragraph no. 2 of correct information means that the information shall be reproduced as the source gave it. The requirement in the first paragraph no. 2 that the information shall be up to date means, for the investigation, that the information shall as far as possible be updated when it is used as evidence."
+],
+"cfee7df59342": [
+"Processing of special categories of personal data",
+"Processing of personal data on racial or ethnic origin, political, religious or philosophical beliefs or trade union membership, and processing of genetic and biometric data for the purpose of uniquely identifying a natural person, or of information on health, sexual matters or sexual orientation, may only take place if it is strictly necessary for the purpose of the processing. Such information may also be processed if it is strictly necessary to protect the vital interests of the data subject or another person."
+],
+"2c9df8df1766": [
+"Time-limited exception from the requirements of purpose limitation, necessity and relevance",
+"Information may in any event be processed for 4 months if this is necessary to clarify whether the requirements in § 4, § 5 nos. 1 and 2 and § 6 first paragraph no. 1 are met.\nThe information shall as soon as possible be subjected to a check, so that it is either erased or processed on a legal basis other than § 8. As part of the check, the information may be made known to other officers in the police and the prosecuting authority. The information may also be disclosed to others if this is strictly necessary for the check.\nThe time limit does not apply to the processing of information in the individual criminal case."
+],
+"cba44608169a": [
+"Register of criminal sanctions",
+"The police shall keep a register of criminal sanctions with information on natural or legal persons who have been given a penalty or other criminal sanctions or other measures as a result of offences. Personal particulars, sanctions and measures shall be registered. The duty of confidentiality in § 23 does not prevent information in the register from being used for crime statistics. The King issues regulations with further rules on the registration of foreign sanctions and measures."
+],
+"aa7512c33d1f": [
+"Duty log",
+"The police shall keep registers that give a continuous, round-the-clock overview of all essential information on the organisation and performance of the police service at the place concerned. The register may be used for police, public administration and administrative purposes."
+],
+"9cb5c61b88bc": [
+"Criminal intelligence register",
+"The police may keep criminal intelligence registers if the conditions in § 5 no. 2 and the other conditions of the Act are met."
+],
+"a94496871964": [
+"DNA register",
+"The police shall keep a DNA register consisting of an identity register, an investigation register and a trace register.\nThe following may be registered in the identity register: a person who\n1. has been given a penalty as mentioned in § 29 of the Penal Code for an act which by law may result in a custodial sentence. Registration may only take place when the decision is legally binding or the case has been finally decided. An act for which a simplified optional penalty writ has been issued does not provide grounds for registration,\n2. because of the rules in § 20 of the Penal Code cannot be sentenced to a penalty for an act that qualifies for registration. The same applies when the condition has meant that the person concerned has not shown culpability,\n3. is a Norwegian citizen or works or is staying in Norway, and who abroad has been given a penalty corresponding to those mentioned in § 29 of the Penal Code, and the act committed could have resulted in a custodial sentence if it had been committed in Norway, or\n4. requests it for reasons that are found to be satisfactory.\nAll DNA profiles produced on the basis of biological material obtained under § 158 first paragraph of the Criminal Procedure Act are registered in the investigation register. As soon as the police have made a decision on registration in the identity register, the DNA profile of the person concerned shall be transferred from the investigation register to the identity register.\nInformation on persons of unknown identity may be registered in the trace register when the information is assumed to be connected to an unsolved criminal case.\nThe police may keep an elimination register. Information obtained under § 158 second paragraph of the Criminal Procedure Act on employees of the police and analysis institutions and others of known identity who regularly come into contact with crime scenes and evidence may be registered in the elimination register.\nThe information in the register shall only be used in the administration of criminal justice, unless otherwise laid down in this provision. The King may nevertheless provide by regulations that the information may also be used for research purposes and issue further rules on such use.\nThe King issues regulations with further provisions on DNA registration, such as rules on registration in the identity register, the investigation register and the trace register respectively, on the keeping and use of the registers, on searches in the registers and on the storage of DNA profiles."
+],
+"165c367ca437": [
+"Fingerprint and photograph register",
+"The police shall keep a register of fingerprints and photographs obtained in accordance with § 160 of the Criminal Procedure Act and the provisions of the Prosecution Instructions. In addition, a register may be kept of fingerprints and photographs of persons of unknown identity when the information is assumed to be connected to an unsolved criminal case.\nThe police may keep a register of fingerprints of employees of the police who may come into contact with crime scenes or evidence."
+],
+"f72e813614eb": [
+"Requirement that a processing operation (register) be governed by regulations",
+"Before a central register is established, the King issues regulations on\n1. the legal basis that authorises the processing,\n2. the purpose of the processing,\n3. who is the controller,\n4. which categories of information may be registered,\n5. who in the police and the prosecuting authority has access to the information,\n6. the right to disclose the information,\n7. access to, and rectification, blocking and erasure of, information, and\n8. information security and internal control.\nThe requirement of governance by regulations does not apply to the combination of information from registers that are governed by the Police Databases Regulations if the processing follows the rules that apply to the source register."
+],
+"5724a9967f93": [
+"Information security",
+"The controller and the processor shall, through planned and systematic measures, ensure satisfactory information security with regard to confidentiality, integrity and availability in the processing of information.\nTo achieve satisfactory information security, the controller and the processor shall document the information system and the security measures. The documentation shall be available to the staff of the controller and of the processor. The documentation shall also be available to the supervisory authorities.\nA controller who allows others access to information shall see to it that they meet the requirements in the first and second paragraphs."
+],
+"0d669fce58ed": [
+"Internal control",
+"The controller shall establish and maintain planned and systematic measures that are necessary to meet the requirements laid down in or under this Act, including ensuring the quality of the information.\nThe controller shall document the measures. The documentation shall be available to the staff of the controller and of the processor. The documentation shall also be available to the supervisory authorities."
+],
+"4bb68a4b165b": [
+"The requirement of traceability",
+"It shall be possible to trace the use of information.\nThe information on use of the system may be used to\n1. administer the system,\n2. uncover and clear up breaches of security in the system, or\n3. uncover and sanction unlawful processing of personal data.\nInformation on use of the system shall be registered and stored for at least 1 year and erased after 3 years at the latest."
+],
+"6cc2c70628a2": [
+"The processor's control of the personal data",
+"A processor may not process personal data in any way other than that which follows from a written agreement or instructions. Nor may the information be handed over to others for storage or processing without such an agreement.\nIt shall be stated in the agreement with the controller that the processor has a duty to carry out such security measures as follow from § 15.\nA person who is employed by, or performs service or work for, a processor, and who gains access to information that is subject to a duty of confidentiality under this Act, shall be subject to a duty of confidentiality. The extent of the duty of confidentiality shall be stated in the controller's agreement with the processor. An exhaustive and extended police certificate may be required of anyone who is employed by or performs service or work for a processor. The processor has a duty, on request, to state who is given access to the confidential information."
+],
+"c436cb0f96f6": [
+"General rules on the disclosure of information",
+"The police and the prosecuting authority may disclose information if this is permitted under the rules on the duty of confidentiality in chapter 6, and the conditions for disclosure in § 8 second paragraph and § 20 are met for information as mentioned there."
+],
+"be47783ed291": [
+"Special rules on the disclosure of unverified information",
+"The information shall as far as possible be verified before it is disclosed. The information shall preferably be disclosed in written form, and in that case it shall be stated that it is unverified. If unverified information is disclosed orally, attention should be drawn to the fact that the information is unverified.\nUnverified information may be disclosed when this is necessary to verify the information.\nIn the case of disclosure for use in the individual criminal case and in averting and preventive activities, cf. §§ 26 and 27, only the first paragraph second sentence applies.\nThe provision in § 53 applies correspondingly."
+],
+"625ee37d04a2": [
+"Access to information within the police and the prosecuting authority",
+"Officers in the police and the prosecuting authority may be given access (the right to search directly) to information, or information may in another way be made available to them, to the extent that there is an official need, and it is for purposes covered by this Act.\nInformation which by its nature is sensitive, or which has been given by someone with a particular need for protection, or which is unverified, should be subject to special access restrictions."
+],
+"69cad628a9ad": [
+"Disclosure of information to other countries",
+"Information may be disclosed to foreign authorities for purposes as mentioned in § 26. Information may also be disclosed to cooperating foreign police authorities and security and intelligence services in order to avert or prevent offences or if this is necessary to verify the information. The provisions in § 27 third and fifth paragraphs apply correspondingly. For the disclosure of information to countries that are not bound by Directive (EU) 2016/680 and to international organisations, the conditions laid down in regulations apply in addition.\nInformation may otherwise be disclosed to or in another way made available to foreign authorities or international organisations when this follows from an Act or from a convention or agreement that is binding on Norway, or from an agreement entered into between Norwegian and other Nordic authorities."
+],
+"0f9820bd99fb": [
+"Extent of the duty of confidentiality",
+"Anyone who is employed by or performs service or work for the police or the prosecuting authority has a duty to prevent others from gaining access to or knowledge of what he or she, in connection with the service or work, comes to know about\n1. a person's personal affairs, or\n2. technical devices and procedures and operational or business matters which it will be of competitive importance to keep secret out of regard for the person whom the information concerns.\nThe duty of confidentiality also applies to information which it is necessary to keep secret out of regard for the investigation in the individual case, for surveillance and intelligence activities or for the operational activities of the police and their organisation. The limitations on the duty of confidentiality in § 22 and §§ 24 to 34 apply only as far as appropriate.\nThe duty of confidentiality also applies after the person concerned has ended the service or work. Nor may information as mentioned in this section be exploited in the person's own activities or in service or work for others.\nThe duty of confidentiality also applies towards others in the police and the prosecuting authority, unless § 21 applies.\nThe duty of confidentiality in connection with communications surveillance is governed by chapter 16a of the Criminal Procedure Act."
+],
+"5e6c20b43981": [
+"Duty of confidentiality when there is no need for protection",
+"The duty of confidentiality does not prevent the information from being\n1. made known to others, to the extent that the person entitled to confidentiality consents,\n2. used when the need for protection must be considered to be met by the information being given in statistical form or by identifying characteristics being omitted in another way, or\n3. used when no legitimate interest indicates that it should be kept secret, for example when it is generally known or generally available elsewhere."
+],
+"de577ed49465": [
+"Duty of confidentiality in relation to parties or the person whom the information concerns, and to use in compensation cases",
+"The duty of confidentiality does not prevent the information in a case from being made known to the parties to the case, to the aggrieved person or to surviving relatives, or their representatives, and otherwise to those whom the information directly concerns.\nNor does the duty of confidentiality prevent information from being used in a case concerning compensation following criminal prosecution under chapter 31 of the Criminal Procedure Act.\nThis does not apply to information that may harm the work of the police in preventing or uncovering offences or maintaining peace and order if it becomes known, unless otherwise provided by the rules of the Criminal Procedure Act on access to documents."
+],
+"f05770b8b146": [
+"Duty of confidentiality in the individual criminal case",
+"The duty of confidentiality does not prevent the information from being used in the individual criminal case, including for investigation, preparation of the case, decision, implementation of the decision, follow-up and control."
+],
+"6b261a3dd28a": [
+"Duty of confidentiality in averting and preventive activities",
+"The duty of confidentiality does not prevent the police from disclosing information if this is necessary to avert an offence.\nNor does the duty of confidentiality prevent information from being disclosed to\n1. public bodies, in order to prevent offences, or\n2. private parties, if this is necessary to prevent offences and other solutions must be assumed to be insufficient.\nDisclosure must in any event be proportionate in the specific situation, and particular weight shall be given to whether the information is passed on to a recipient who is subject to a duty of confidentiality, how the recipient can be expected to use the information and whether the information by its nature or source is subject to uncertainty. If it is possible and appropriate to notify the data subject, this should be done before disclosure takes place.\nNor does the duty of confidentiality prevent the police from disclosing information to other public bodies and institutions that take part in crime prevention cooperation when this is necessary to prevent crime. The provision in the third paragraph applies.\nDisclosure of information under the second paragraph shall be decided by the controller. The information shall preferably be disclosed in written form. The controller shall record which information is disclosed, to whom it is disclosed and the reason why it is disclosed. If the information is unverified, this shall be stated specifically. The duty to keep a record also applies to disclosure of information under the first paragraph."
+],
+"97a627785726": [
+"Duty of confidentiality in the other tasks of the police",
+"The duty of confidentiality does not prevent information from being disclosed to public bodies and private parties to the extent necessary for the maintenance of public order and for the service and assistance function of the police.\nThe provisions in § 27 third paragraph apply correspondingly."
+],
+"83d81d0666ba": [
+"Duty of confidentiality in disclosure to the administrative activities of the police etc.",
+"The duty of confidentiality does not prevent information from being made known to other officers in the police and the prosecuting authority to the extent necessary for the performance of the administrative activities and civil duties of the police.\nThe King issues regulations with further rules on the disclosure of information to the administrative activities and civil duties of the police."
+],
+"41d17d9e5bfd": [
+"Duty of confidentiality in disclosure to public bodies in their interest",
+"The duty of confidentiality does not prevent information from being disclosed to other public bodies in their interest, if this is necessary to further the tasks of the recipient body under an Act or to prevent an activity from being carried on in an unsound manner.\nThe provisions in § 27 third paragraph first sentence and fifth paragraph apply correspondingly.\nThe King issues regulations with further rules on the disclosure of information to public bodies in their interest, including to whom information shall be disclosed, which categories of information may be disclosed, what the criteria are for disclosure being necessary, the controller's duty to inform under § 48 and the data subject's right of access under § 49 first paragraph."
+],
+"15b449c08bf9": [
+"Duty of confidentiality in disclosure to private parties in their interest",
+"The duty of confidentiality does not prevent information from being disclosed to private parties in their interest, if this is necessary to further the tasks of the recipient under an Act or to prevent an activity from being carried on in an unsound manner.\nThe provisions in § 27 third paragraph first sentence and fifth paragraph apply correspondingly.\nThe King issues regulations with further rules on the disclosure of information to private parties in their interest, including to whom there is a duty to disclose information, which categories of information may be disclosed, what the criteria are for disclosure being necessary, the controller's duty to inform under § 48 and the data subject's right of access under § 49 first paragraph."
+],
+"c19359db76bf": [
+"Duty of confidentiality in statistical processing, study and planning tasks etc.",
+"The duty of confidentiality does not prevent information from being used for statistical processing, study and planning tasks or in connection with auditing or another form of control."
+],
+"79d5db97bd3b": [
+"Duty of confidentiality in research",
+"When it is found reasonable and does not entail a disproportionate disadvantage for other interests, it may be decided that information in the individual case is to be given for use in research notwithstanding the duty of confidentiality in § 23.\nIn criminal cases, a decision under the first paragraph is made by the Director of Public Prosecutions and otherwise by the National Police Directorate, or by the Ministry of Justice as regards information in cases dealt with by the Norwegian Police Security Service.\nThe provisions in § 13d second and third paragraphs and § 13e of the Public Administration Act apply as far as appropriate."
+],
+"a36b41ef26c9": [
+"Duty of confidentiality in disclosure to the general public in criminal cases",
+"The duty of confidentiality mentioned in § 23 first paragraph does not prevent the general public from being given information from a criminal case on the following conditions:\n1. When this is necessary to safeguard the general deterrent effect of criminal prosecution, for public scrutiny of the exercise of authority and to give objective and sober information on events of general interest. Information may also be given with the aim of contributing to the clearing up of offences, cf. § 26.\n2. Information shall be given without the use of names and other identifying information, unless this is necessary for the purpose, or to prevent mistaken identity, or the information is already generally known.\n3. Information that has not been investigated shall normally not be made public. The provision in § 20 first paragraph first sentence applies correspondingly.\nThe King issues regulations with further rules on information to the general public in criminal cases."
+],
+"57b5266fe519": [
+"Orders imposing a duty of confidentiality",
+"The police or the prosecuting authority may impose a duty of confidentiality when recipients receive information subject to a duty of confidentiality in connection with their making statements to or in another way assisting the police or the prosecuting authority. The same applies when the aggrieved person, surviving relatives and their representatives receive information subject to a duty of confidentiality, cf. § 25 first paragraph.\nThe police or the prosecuting authority may impose on anyone who performs service or work for a state or municipal body a duty of confidentiality regarding information as mentioned in § 23 second paragraph when the body receives information that is subject to a duty of confidentiality under this Act.\nBreach of the duty of confidentiality under the first and second paragraphs is punishable under § 209 of the Penal Code if the person concerned has been made aware that a contravention may have such a consequence. The authority concerned shall ensure that the duty of confidentiality and the threat of punishment become known to those to whom they apply, and may require a written declaration that they know and will respect the rules."
+],
+"5384516973fd": [
+"Criminal record check",
+"A criminal record check may only be carried out when it is authorised by an Act or by regulations issued under an Act. Information from the check is given in the following ways:\n1. As a police certificate. The document is issued for use in the interest of the recipient and may contain information on whether a natural or legal person has been given a penalty or other criminal sanctions or other measures as a result of offences, or is under criminal prosecution. A police certificate issued in another EEA state is treated as equivalent to a Norwegian police certificate in those cases where a requirement of a period of residence is authorised by or under an Act, cf. the second paragraph. The disclosure of new or updated information after a police certificate has been issued is governed by § 43.\n2. As a conduct assessment. The assessment is given to a recipient who has the right to obtain information about a person because that person is or will be made subject to special duties under an Act. Information may be obtained on matters as mentioned in the first paragraph no. 1.\n3. As a criminal record certificate. The document is issued for use in a criminal case and may contain information on whether a natural or legal person has been given a penalty or other criminal sanctions or other measures as a result of offences.\nA requirement of up to 5 years' residence in Norway may be laid down in an Act or in regulations issued under an Act if, in connection with a criminal record check, a police certificate as mentioned in the first paragraph no. 1 cannot be produced, and important public interests so indicate. The requirement of a period of residence may only exceed 5 years if important security considerations so indicate."
+],
+"5b0a11788987": [
+"Purposes that justify the use of a police certificate",
+"A police certificate, cf. § 36 first paragraph no. 1, may only be used to exclude natural and legal persons from a position, enterprise, activity or other function if\n1. the offence makes a person unsuitable, and failure to exclude could entail considerable harmful effects,\n2. failure to exclude could cause offence or undermine general confidence,\n3. the position etc. entails responsibility for or requires the confidence of persons who because of age, illness or disability have a reduced ability to take care of themselves or their interests,\n4. exclusion may prevent persons from committing abuse against or having a harmful influence on minors, or contributes to increasing confidence that minors are taken care of by suitable persons,\n5. it may help to ensure that a person who is to adopt or who, over time or regularly, is to have round-the-clock responsibility for the care of minors is suited to the task, or\n6. there is a danger that a person will commit offences again.\nA police certificate may also be used if obligations under international law require documentation of matters as mentioned in § 36 first paragraph no. 1."
+],
+"39f8d25d91d1": [
+"Police certificate in special cases",
+"A police certificate may be issued to a person who needs a police certificate for entry, a visa, a work permit or settlement in another country, or for other purposes where provisions in other countries require documentation of matters as mentioned in § 36 first paragraph no. 1. The same applies to a person who applies for employment at a foreign embassy or the like in Norway. The certificate may be exhaustive and extended, cf. § 41, if this is considered necessary and relevant on the basis of the requirements laid down in the national provisions of the country concerned.\nThe King may provide by regulations to this Act that a police certificate may be used outside the cases laid down in an Act. The conditions in § 37 apply correspondingly.\nThe person or body authorised by the King may decide that a police certificate may also be used in other special cases. Such a decision shall be limited in time and not exceed 15 months. The decision may not be renewed."
+],
+"01f2fbf3138b": [
+"Police certificate for persons who are to have care of or tasks connected with minors (child care certificate)",
+"On a police certificate that is justified by a purpose as mentioned in § 37 first paragraph no. 4, it shall be noted whether the person has been charged, has been indicted, has accepted an optional penalty writ or has been convicted for contravention of the Act of 22 May 1902 no. 10, the General Civil Penal Code, §§ 162, 192, 193, 194, 195, 196, 197, 199, § 200 second paragraph, § 201 first paragraph letter c, §§ 201 a, 203, 204 a, 219, 224, § 229 second and third penalty alternatives, §§ 231, 233 and 268 cf. 267 and the Penal Code §§ 231, 232, 257, 258, 274, 275, 282, 283, 291, 293, 294, 295, 296, 299, 301, 302, 303, 304, 305, 306, 309, 310, 311, 312, 314, 327 and 328. Contravention of the Act of 22 May 1902 no. 10, the General Civil Penal Code, §§ 192, 193, 194, 195, 196, 197, 199, § 200 second paragraph, § 201 first paragraph letter c, §§ 201 a, 204 a and 233 and the Penal Code §§ 275, 291, 293, 294, 295, 296, 299, 301, 302, 303, 304, 305, 306, 310, 311, 312 and 314 shall be noted in accordance with § 41 no. 1. Contravention of the Act of 22 May 1902 no. 10, the General Civil Penal Code, §§ 162, 203, 219, 224, § 229 second and third penalty alternatives, §§ 231 and 268 cf. 267 and the Penal Code §§ 231, 232, 257, 258, 274, 282, 283, 309, 327 and 328 shall be noted in accordance with § 40.\nThere must be special reasons for it to be possible, in regulations issued under other legislation, to introduce requirements for more or fewer penal provisions than those that follow from the first paragraph.\nA police certificate that is justified by a purpose as mentioned in § 37 first paragraph no. 5 may be exhaustive and extended, cf. § 41, if this follows from other legislation."
+],
+"6553ec72e3a9": [
+"Ordinary police certificate",
+"1. Unless otherwise specifically stated in an Act or in regulations issued under an Act, an ordinary police certificate shall be issued.\n2. Unless otherwise provided by no. 5, 6 or 7, an ordinary police certificate shall state\na. a sentence of conditional or unconditional imprisonment,\nb. a sentence of preventive detention, or, where applicable, preventive supervision,\nc. a community sentence, or, where applicable, community service,\nd. a youth sentence,\ne. a sentence of loss of rights,\nf. a fine for an offence with a maximum penalty of imprisonment for more than 6 months, and\ng. a judgment ordering transfer to compulsory mental health care or compulsory care, or, where applicable, preventive supervision.\n3. With the exception of the cases dealt with in no. 4, an ordinary police certificate shall not state\na. a conditional judgment where the determination of the penalty is deferred,\nb. a waiver of prosecution under §§ 69 and 70 of the Criminal Procedure Act,\nc. a fine for an offence with a maximum penalty of imprisonment for up to 6 months,\nd. a simplified optional penalty writ,\ne. transfer for mediation by the National Mediation Service, cf. § 71 a of the Criminal Procedure Act,\nf. transfer to the child welfare service,\ng. a judgment in which the imposition of a penalty is waived,\nh. loss of the right to drive a motor vehicle etc., cf. § 24 a second paragraph, § 33 nos. 1 and 2, and § 35 first paragraph of the Road Traffic Act, and loss of the right to carry on passenger transport for remuneration (professional driving permit), cf. § 37 f second paragraph of the Professional Transport Act, or\ni. confiscation.\n4. If sanctions dealt with in both no. 2 and no. 3 have been imposed in the same imposition of sanctions, the combined sanction may be stated in the certificate.\n5. An ordinary police certificate shall not state sanctions that were imposed by a judgment delivered or an optional penalty writ accepted more than 3 years before the issue, unless otherwise provided by no. 6, 7 or 8. Permanent loss of rights is always stated.\n6. An ordinary police certificate shall not state a sentence of\na. conditional imprisonment or a fine, if the offence was committed by a person under the age of 18 more than 2 years before the issue of the certificate,\nb. a youth sentence or community sentence where the alternative prison sentence is up to 6 months, if the offence was committed by a person under the age of 18 more than 2 years before the issue of the certificate, or\nc. a youth sentence or community sentence where the alternative prison sentence is over 6 months, if the offence was committed by a person under the age of 18 more than 5 years before the issue of the certificate.\n7. An ordinary police certificate shall state a sentence of\na. unconditional imprisonment for more than 6 months, if the convicted person was released less than 10 years before the police certificate is issued,\nb. preventive detention, or, where applicable, preventive supervision, if the convicted person was released less than 10 years before the police certificate is issued,\nc. a community sentence, or, where applicable, community service, where the alternative prison sentence is over 6 months and the community sentence was completed less than 10 years before the police certificate is issued,\nd. loss of rights that ceased less than 10 years before the police certificate is issued, and\ne. transfer to compulsory mental health care or compulsory care, or, where applicable, preventive supervision, if the sanction ceased less than 10 years before the police certificate is issued. Correspondingly, the cessation of such a sanction shall be noted on the certificate.\n8. If a person has several sentences of unconditional imprisonment for 6 months or more, preventive supervision, preventive detention or transfer to compulsory mental health care or compulsory care, all the sentences are included in the police certificate, even if only one of them is to be stated under the time limit in no. 7.\n9. The King issues regulations with further rules on the noting of foreign sanctions and measures on police certificates."
+],
+"e91936b65405": [
+"Exhaustive and extended police certificate",
+"1. On an exhaustive police certificate, all penalties, other criminal sanctions and other measures that are registered in the register of criminal sanctions as a result of offences shall be noted. The time limits in § 40 do not apply. The following shall nevertheless not be noted on an exhaustive police certificate:\na. transfer to the National Mediation Service under § 71a first and second paragraphs of the Criminal Procedure Act, if the person concerned has not committed new offences 2 years after an approved agreement, youth plan or plan was entered into in the National Mediation Service,\nb. a simplified optional penalty writ, and\nc. a sanction imposed on a person who was under the age of 18 at the time of the act and who has not committed serious or repeated offences, and who has not committed new offences either. The King issues regulations with further rules on, among other things, how long offences committed at a young age shall be noted on an exhaustive police certificate and what shall be regarded as serious and repeated offences.\n2. On a police certificate as mentioned in no. 1 and § 40, pending cases may only be noted if this follows from an Act or regulations issued under an Act (extended police certificate). If pending cases are noted, the police certificate shall give a short explanation of what the pending case concerns, what kind of penal provision the case concerns and how far the case has come in its handling by the prosecuting authority."
+],
+"89cebcd7467f": [
+"Noting less information on the police certificate",
+"The person or body authorised by the King may decide that less information shall be noted on the police certificate, if this does not conflict with the purpose of the police certificate."
+],
+"56236d6d42a7": [
+"Disclosure of new or updated information after a police certificate has been issued",
+"The user of a previously issued police certificate may have new information of significance disclosed to them if the conditions for issuing a police certificate are still met. No information may be disclosed other than that which appears from the legal basis for issuing the original certificate.\nThe person who requested the issue of the police certificate shall as soon as possible be notified that new information has been disclosed to the user. If there is no new information, the case is closed by the user being informed of this."
+],
+"e804e6503320": [
+"Procedural rules for the issue of a police certificate",
+"A request for the issue of a police certificate must be made by the person whom the police certificate concerns. The person must identify himself or herself in an adequate way.\nThe person who requests the issue must document that he or she meets the conditions.\nThe police certificate shall be issued as soon as possible, and sent to the person who requested it."
+],
+"b60b52b79735": [
+"Conduct assessment",
+"On a conduct assessment, sanctions as mentioned in § 41 no. 1 shall be noted, unless otherwise provided by an Act or regulations issued under an Act.\nThe recipient may require a conduct assessment without the consent of the person whom the conduct assessment concerns. The provision in § 48 second paragraph no. 1 applies correspondingly.\nThe King issues regulations with further rules on conduct assessments."
+],
+"807d53a3630a": [
+"Criminal record certificate",
+"For use in the individual criminal case, the police, the prosecuting authority, the correctional service and the courts may make a request for a criminal record certificate concerning a named person.\nIn the criminal record certificate, all penalties, other criminal sanctions and other measures as a result of offences shall be noted. Information concerning an undertaking may only be used in a certificate concerning the undertaking."
+],
+"d7f6d605dac2": [
+"Duty of confidentiality for recipients of information on criminal record checks",
+"Anyone who receives information in a criminal record check as mentioned in §§ 38 to 45 shall prevent unauthorised persons from gaining access to or knowledge of information in the criminal record check.\nBreach of the duty of confidentiality under the first paragraph is punishable under § 209 of the Penal Code if the recipient of the information has been made aware that a contravention may have such consequences."
+],
+"973843aeb875": [
+"Duty to inform the data subject",
+"The controller has a duty to inform the data subject that personal data have been disclosed to public bodies and private parties in their interest, cf. §§ 30 and 31.\nThe duty to inform nevertheless does not apply\n1. where the controller has a duty of disclosure by or under an Act,\n2. where it is necessary to make an exception out of regard for the fighting of crime, national and public security, the execution of criminal sanctions, the protection of persons other than the data subject or the statutory control tasks of the recipient body,\n3. where the disclosure is not of material importance to the data subject, or\n4. where it is provided by or under an Act that the duty to inform does not apply."
+],
+"574a03187561": [
+"Access",
+"In the individual criminal case, the data subject has a right of access to documents in accordance with the rules of the Criminal Procedure Act.\nOutside the individual criminal case, the data subject has a right to be told what information is registered about himself or herself.\nThe data subject has, both in and outside the individual criminal case, a right to be told whether information about him or her has been disclosed, to whom it has been disclosed and what information has been disclosed.\nAccess under the second and third paragraphs may be refused if this is necessary out of regard for\n1. the fighting of crime,\n2. national and public security,\n3. the execution of criminal sanctions,\n4. the protection of persons other than the data subject, or\n5. the statutory control tasks of the recipient body."
+],
+"e56ea3c31def": [
+"Erasure, blocking and transfer to archives of information that is no longer necessary for the purpose",
+"Information shall not be stored longer than is necessary for the purpose of the processing. The information shall be erased or blocked, unless it is to be kept under the Archives Act or other legislation.\nThe controller may, notwithstanding the first paragraph, store personal data for historical, statistical or scientific purposes, if the public interest in the information being stored clearly outweighs the disadvantages it may entail for the individual. The information shall not be kept in ways that make it possible to identify the data subject longer than necessary.\nInformation obtained by communications surveillance that has not been used in the case shall be blocked when the case has been decided by a legally binding judgment or a final decision to drop the case. Blocked information may be used in the event of a petition for reopening, on resumption of the investigation, or to safeguard the legitimate interests of the person charged. Information which it is not permitted to keep under § 216 g of the Criminal Procedure Act shall be erased as soon as possible. The provision applies correspondingly to information obtained under §§ 216 m and 216 o of the Criminal Procedure Act, and to information obtained under §§ 202 c, 202 e and 202 f of the Criminal Procedure Act as far as appropriate. The King issues regulations with further rules on the erasure and use of blocked information from communications surveillance."
+],
+"cac04df7f7e2": [
+"Rectification, blocking and erasure of information with errors or deficiencies",
+"The controller shall, on his or her own initiative or at the request of the data subject, rectify information that is deficient, and if possible or necessary supplement or update it. Deficient information that obviously cannot be of significance as documentation may be erased.\nInformation that contains an error that cannot be rectified shall be blocked or erased. If there is reason to believe that erasure could affect the legitimate interests of the data subject, the information shall be blocked.\nInformation that has been blocked under this section may only be used if this is necessary to document what information was processed."
+],
+"fee7b6804e20": [
+"Use of information that has been blocked",
+"Information that has been blocked under §§ 50 or 51 or on another basis may only be used for the purposes that caused the information not to be erased. The King issues regulations with further rules on the purposes for which blocked information may be used."
+],
+"9e664010579c": [
+"The duty of the police to act in the event of errors or deficiencies",
+"If deficient information as mentioned in § 51 has been processed or other breaches of the Act have occurred, the controller shall as far as possible ensure that the error does not have consequences for the data subject. If the information has been disclosed, the recipient of the information shall be notified of the error without undue delay and be requested to rectify, erase or block the information in accordance with the recipient's own legal basis."
+],
+"255dea8968d1": [
+"Procedural rules for access, rectification, blocking and erasure",
+"A request for access to, or rectification, blocking or erasure of, information shall be made in writing to the police or the prosecuting authority. The request must state which processing operations it concerns. The person who makes the request must identify himself or herself in an adequate way. The controller decides whether the request is to be granted, and sees to it that it is only the information of the person concerned that is rectified, blocked or erased or to which access is given.\nThe request shall be answered as soon as possible and within 30 days at the latest. If the request is granted, the information shall be given in writing, unless the King decides otherwise for the individual processing operation.\nIf the request is not granted, reasons shall be given that do not reveal that a registration exists."
+],
+"ce964a97f246": [
+"Right of appeal",
+"The data subject or a person who believes that he or she is registered may appeal against decisions made under this Act to the superior body, including decisions on\n1. criminal record checks,\n2. breach of the duty of confidentiality,\n3. access, rectification, blocking and erasure, or\n4. compensation.\nDecisions of the Director of Public Prosecutions may not be appealed against. Otherwise, the provisions in chapter VI of the Public Administration Act apply as far as appropriate.\nThe rights of the data subject under §§ 59 and 68 are not affected by the provisions in this section.\nThe provision in § 54 last paragraph applies correspondingly."
+]
+}
+}

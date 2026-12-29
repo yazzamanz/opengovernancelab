@@ -1,0 +1,319 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"a765e36401bb": [
+"General average contributions, etc.",
+"The rules on the carrier's liability for loss of or damage to goods in §§ 274 to 288 apply correspondingly to the receiver's right to refuse to pay general average contributions and to the carrier's duty to compensate general average contributions or salvage reward that the receiver has paid."
+],
+"9e36d7de9908": [
+"General rule on liability",
+"The sender is not liable for loss caused to the carrier or the sub-carrier, including damage to the ship, which has arisen without fault or neglect on the part of the sender personally or anyone for whom the sender is responsible. Nor is anyone for whom the sender is responsible liable for loss which has arisen without fault or neglect on the part of that person personally or anyone for whom that person is responsible."
+],
+"150a8a70d3cc": [
+"Dangerous goods",
+"If the sender has delivered dangerous goods to the carrier or a sub-carrier without giving information on the dangerous nature of the goods and the necessary safety measures in accordance with § 257, and the person receiving the goods does not otherwise know of their dangerous nature, the sender is liable to the carrier and any sub-carrier for costs and other loss resulting from the carriage of such goods. The carrier or the sub-carrier may, according to the circumstances, discharge, render harmless or destroy the goods without a duty to pay compensation.\nA person who has received the goods into their custody with knowledge of their dangerous nature may not invoke the rules in the first paragraph.\nGoods which prove to involve danger to persons or property may, according to the circumstances, be discharged, rendered harmless or destroyed by the carrier without a duty to pay compensation."
+],
+"0fec2058ccb8": [
+"Bill of lading",
+"A bill of lading (konnossement) means a document\n1. which is evidence of a contract of carriage by sea and that the carrier has received or loaded the goods, and\n2. which is designated as a bill of lading or contains a provision that the carrier undertakes to deliver the goods only in return for the surrender of the document.\nA bill of lading may be issued to a named person, to a named person or order, or to the bearer. A bill of lading issued to a named person is regarded as an order bill of lading unless a reservation has been made by the expression \"not to order\" or similar.\nThe bill of lading determines the conditions for the carriage and the delivery of the goods in the relationship between the carrier and a holder of the bill of lading other than the sender. Provisions of the contract of carriage which are not included in the bill of lading may not be invoked against such a holder, unless the bill of lading refers to them."
+],
+"0323138c9082": [
+"Through bill of lading",
+"A through bill of lading means a bill of lading in which it is stated that the carriage of the goods is to be performed by more than one carrier.\nA person who issues a through bill of lading shall ensure that a separate bill of lading issued for part of the carriage states that the goods are being carried under the through bill of lading."
+],
+"92b434563dfe": [
+"The shipper's right to a bill of lading",
+"When the carrier has received the goods, the carrier shall, at the request of the shipper, issue a received for shipment bill of lading.\nWhen the goods have been loaded, the shipper may demand a shipped bill of lading. If a received for shipment bill of lading has been issued, it shall be surrendered when the shipped bill of lading is issued. A received for shipment bill of lading with an endorsement stating the name of the ship or ships on which the goods have been loaded, and the date of loading, constitutes a shipped bill of lading.\nThe shipper may demand separate bills of lading for parts of the goods, when this does not cause substantial inconvenience."
+],
+"73ccfc642189": [
+"Master's bill of lading",
+"A bill of lading signed by the master of the ship carrying the goods is regarded as signed on behalf of the carrier."
+],
+"db1f668b7f29": [
+"Contents of the bill of lading",
+"A bill of lading shall contain information on:\n1. the nature of the goods, including their dangerous properties, as well as necessary identification marks, the number of packages or pieces and the weight of the goods or their quantity otherwise expressed, all as stated by the shipper;\n2. the apparent condition of the goods and the packaging;\n3. the carrier's name and principal place of business;\n4. the shipper's name;\n5. the receiver, when named by the shipper;\n6. the port of loading under the contract of carriage and the date on which the carrier received the goods there;\n7. the port of discharge under the contract of carriage and any agreement on the time for delivery of the goods there;\n8. the number of originals, when the bill of lading is issued in more than one original;\n9. the place where the bill of lading is issued;\n10. the amount of the freight when it is to be paid by the receiver, or information that freight is to be paid by the receiver, as well as the other conditions for carriage and delivery of the goods;\n11. that the carriage is subject to the Convention, cf. § 254 third paragraph;\n12. that the goods, where applicable, shall or may be carried on deck, and;\n13. any higher limit of liability that the parties may have agreed.\nA shipped bill of lading shall in addition contain information on the name and nationality of the ship, the place of loading and the date on which loading was completed.\nThe bill of lading shall be signed by the carrier or someone acting on the carrier's behalf. The signature may be produced by mechanical or electronic means."
+],
+"8d143c2de4b2": [
+"Missing information in the bill of lading",
+"A document which satisfies the requirements in § 292 first paragraph is a bill of lading even if some of the information mentioned in § 296 is missing."
+],
+"d36090e4837b": [
+"The carrier's duty to examine",
+"The carrier shall to a reasonable extent examine whether the information on the goods included in the bill of lading under § 296 first paragraph no. 1 is correct. If the carrier has reasonable grounds to doubt whether the information is correct, or if the carrier has not had a reasonable opportunity to examine its correctness, the carrier shall make a reservation in the bill of lading expressing this."
+],
+"bf9941f62ead": [
+"Evidentiary effect of the bill of lading",
+"The bill of lading is evidence that the carrier has received the goods or, if a shipped bill of lading has been issued, loaded the goods as stated in the bill of lading, in so far as no reservation as mentioned in § 298 has been made and nothing else is proved. If the bill of lading lacks information on the apparent condition of the goods and the packaging, it shall be assumed that the goods were in good apparent condition, unless otherwise proved.\nA bill of lading which does not state the freight or in some other way show that freight is to be paid by the receiver, cf. § 296 first paragraph no. 10, is evidence that the receiver is not to pay freight, unless otherwise proved. The same applies correspondingly if the amount to be paid as demurrage is not stated in the bill of lading.\nIf a third party in good faith has taken up the bill of lading in reliance on the correctness of the information in it, evidence to the contrary under the first and second paragraphs may not be presented. If the carrier knew or ought to have realised that an item of information on the goods was incorrect, the carrier may not invoke a reservation as mentioned in § 298, unless the reservation contains an express remark that the information is incorrect."
+],
+"d493ec6c5b22": [
+"Liability for misleading information in bills of lading",
+"If a third party suffers loss by taking up a bill of lading in reliance on the information in it being correct, the carrier is liable if the carrier realised or ought to have realised that the bill of lading was misleading for a third party. There is no right to limitation of liability under this chapter.\nIf the goods do not correspond to the information in the bill of lading, the receiver may demand that the carrier state whether the shipper has undertaken to indemnify the carrier for incorrect or incomplete information (letter of indemnity). The carrier is in that case obliged to make the contents of the letter known to the receiver."
+],
+"3c7b85858588": [
+"The shipper's guarantee liability",
+"The shipper is liable to the carrier for the correctness of the information on the goods which has been included in the bill of lading at the request of the shipper.\nIf the shipper has undertaken to compensate the carrier's loss resulting from a bill of lading being issued with incorrect information or without a reservation, the shipper is nevertheless not liable if this was done in order to mislead an acquirer of the bill of lading. In that case the shipper is not liable under the first paragraph either."
+],
+"64d7d7c64fc6": [
+"The holder's entitlement",
+"A person who presents a bill of lading and who by its wording, or, for order bills of lading, by a continuous chain of endorsements or by endorsement in blank, appears as the rightful holder of the bill of lading, is accepted as entitled to receive the goods.\nWhen the bill of lading is issued in several originals, it is sufficient for delivery at the place of destination that the receiver proves entitlement by one original. If the goods are delivered at another place, the other originals must in addition be surrendered or security be provided for claims which the holders might bring against the carrier."
+],
+"5728316c2d9a": [
+"Several holders of bills of lading",
+"If several receivers come forward who prove entitlement by different originals of the bill of lading, the carrier shall place the goods in safe custody for the account of the rightful receiver. Notice of this shall be given without delay to those who have come forward."
+],
+"278e0187e654": [
+"Delivery against the bill of lading",
+"The receiver may demand delivery of the goods only against depositing the bill of lading and giving a receipt as the goods are delivered.\nWhen all the goods have been delivered, the bill of lading shall be returned to the carrier with a receipt endorsed on it."
+],
+"03fcd67d2f2c": [
+"Delivery when the bill of lading has been lost",
+"A petition for judicial cancellation of a lost bill of lading is submitted to the district court at the place where the goods are to be delivered. Otherwise the rules in the Act of 18 December 1959 no. 1 on the judicial cancellation of instruments of debt, etc. apply.\nWhen the court has decided to proceed with the cancellation case, delivery of the goods may be demanded against security for claims which the holder of the lost bill of lading might bring against the carrier."
+],
+"6249702dded4": [
+"Acquisition of a bill of lading in good faith",
+"If the person who appears as the rightful holder, cf. § 302 first paragraph, transfers different originals of an order or bearer bill of lading to several persons, the person who first receives an original in good faith is entitled to the goods. If the goods have been delivered at the place of destination to the holder of another original, that holder is not obliged to give up what that holder has already had delivered in good faith.\nA person who in good faith has acquired an order or bearer bill of lading is not obliged to surrender it to the person who has lost it."
+],
+"46c9c5f4b310": [
+"Right of stoppage",
+"The right which a seller has in the event of breach to prevent delivery of the goods to the buyer or the buyer's estate or to demand them back applies even if the bill of lading has been handed over to the buyer.\nThe right of stoppage may not be invoked against a third party who in good faith has acquired an order or bearer bill of lading."
+],
+"0d71304159c1": [
+"Sea waybill",
+"A sea waybill (sjøfraktbrev) means a document\n1. which is evidence of a contract of carriage by sea and that the carrier has received the goods, and\n2. which contains an undertaking by the carrier to deliver the goods to the receiver named in the document.\nThe sender may, even after a sea waybill has been issued, decide that the goods shall be delivered to someone other than the receiver named in the document. This does not apply when the sender has waived this right in relation to the carrier, or the receiver has already asserted their right.\nA bill of lading may be demanded under § 294 unless the sender has waived their right to change the receiver."
+],
+"33a523090f9b": [
+"Contents and evidentiary effect of the sea waybill",
+"A sea waybill shall contain information on the goods received for carriage, the sender, the receiver and the carrier, the conditions of carriage, and freight and other costs to be paid by the receiver. § 296 third paragraph and § 298 apply correspondingly.\nUnless otherwise proved, the sea waybill is evidence of the contract of carriage and that the goods have been received as stated in the document."
+],
+"d73a8a7440ad": [
+"Jurisdiction and arbitration clauses",
+"Any prior agreement which restricts the claimant's right to have legal disputes concerning the carriage of general cargo under this chapter decided by legal proceedings is invalid in so far as it limits the claimant's right to bring, at the claimant's own choice, legal proceedings before a court for the place where:\na. the defendant's principal place of business is situated, or the defendant's place of residence if the defendant has no principal place of business,\nb. the contract of carriage was entered into, provided that the defendant has a place of business or an agent there through which the contract was concluded,\nc. the place of delivery to the carrier under the contract of carriage is situated, or\nd. the agreed or actual place of delivery to the receiver under the contract of carriage is situated.\nThe rules in the first paragraph do not prevent legal proceedings from being brought before a court for the place designated in the contract of carriage for the purpose of legal proceedings. After a dispute has arisen, the parties may agree how it shall be dealt with.\nIf a bill of lading has been issued pursuant to a charterparty which contains a provision on the settlement of disputes by legal proceedings or arbitration without the bill of lading expressly stating that the provision is binding on the holder of the bill of lading, the carrier may not invoke the provision against a holder of the bill of lading who has acquired it in good faith.\nIn this realm, legal proceedings concerning a contract for the carriage of general cargo in trade between two states may in all cases be brought at the place or at one of the places where the case has such a connection as mentioned in the first paragraph or at another place in this realm which the parties have agreed.\nThe provisions in the first and fourth paragraphs do not apply if neither the agreed place of delivery to the carrier nor the agreed or actual place of delivery to the receiver under § 252 third paragraph is situated in Norway, Denmark, Finland or Sweden, or if otherwise provided by the Lugano Convention 2007.\nThe provisions in this section do not prevent interim measures from being decided on in this realm."
+],
+"34d279af6355": [
+"Arbitration",
+"Irrespective of § 310, the parties may agree in writing that disputes shall be decided by arbitration. It applies as part of the arbitration agreement that arbitration proceedings may, at the claimant's choice, be brought in one of the states where a place as mentioned in § 310 first paragraph is situated, and that the arbitral tribunal shall apply the rules in this chapter.\n§ 310 second, third and sixth paragraphs apply correspondingly.\nThe provisions in the first paragraph do not apply if neither the agreed place of delivery to the carrier nor the agreed or actual place of delivery to the receiver under § 252 third paragraph is situated in Norway, Denmark, Finland or Sweden."
+],
+"23d5dbe047c0": [
+"Scope. Definitions",
+"The rules on chartering apply to the chartering of the whole or part of a ship. The rules on voyage chartering also apply to consecutive voyages unless otherwise provided.\nIn this chapter: carrier means the person who by contract charters out a ship to another (the charterer); shipper means the person who delivers the goods for loading; voyage chartering means chartering where the freight is to be calculated per voyage; consecutive voyages means a certain number of voyages performed one after another pursuant to a charter agreement for a specific ship; time chartering means chartering where the freight is to be calculated per unit of time; part chartering means chartering which concerns less than a whole ship or a full cargo when a charterparty is used.\nThe rules in this chapter apply to agreements on the chartering of ships in domestic trade in Norway and in trade between Norway, Denmark, Finland and Sweden. For domestic trade in Denmark, Finland and Sweden, the law of the state where the carriage takes place applies.\nFor chartering in trade not covered by the third paragraph, the rules in this chapter apply when Norwegian law is applicable."
+],
+"22837904cc3c": [
+"Freedom of contract",
+"The provisions in this chapter do not apply in so far as otherwise follows from the agreement, established practice between the parties, or from trade usage or other custom which must be regarded as binding between the parties.\nIn voyage chartering in domestic trade in Norway and in trade between Norway, Denmark, Finland and Sweden, the rules in § 347 may not be departed from by agreement to the detriment of the shipper, the voyage charterer or the receiver. The same applies to the provisions in § 501 first paragraph no. 7 and second paragraph first sentence. Limitations on freedom of contract in domestic trade in Denmark, Finland and Sweden are governed by the law of the state where the carriage takes place.\nIn chartering in trade as mentioned in § 252 first and second paragraphs, the provisions in § 338 on the issue of bills of lading may not be departed from by agreement to the detriment of the shipper.\nNor may the provisions in this chapter be departed from by agreement when this follows from § 325, cf. § 347 second paragraph and § 383 second paragraph."
+],
+"01128396b849": [
+"Chartering of a specific ship. Full cargo",
+"If the charter agreement concerns a specific ship, the carrier may not perform the agreement with another ship. If the agreement gives the carrier the right to substitute a ship other than the one agreed or otherwise to use other ships, the carrier may substitute only a ship which is as suitable as the agreed ship. The right may be exercised several times.\nIf the agreement concerns a whole ship or a full cargo, the carrier may not take on goods for anyone other than the charterer. This applies even if the ship is to sail in ballast to begin a new voyage."
+],
+"7d80ea840335": [
+"Transfer of the charter agreement",
+"If the charterer transfers their right under the charter agreement to another person or sub-charters the ship, the charterer remains liable for the performance of the agreement.\nThe carrier may not transfer the charter agreement without the consent of the charterer. If the charterer has consented, the carrier's liability under the agreement ceases."
+],
+"9063d2f51f6f": [
+"Tramp bill of lading",
+"If the carrier issues a bill of lading for goods carried by the ship, the bill of lading determines the conditions for the carriage and the delivery of the goods in the relationship between the carrier and a third party who holds the bill of lading. Provisions of the charter agreement which are not included in the bill of lading may not be invoked against a third party unless the bill of lading refers to them.\nThe rules on bills of lading in §§ 295 to 307 also apply to bills of lading as mentioned in the first paragraph. When it follows from § 253 that the rules in chapter 13 shall apply to the bill of lading, the carrier's liability and rights in relation to third parties are determined by the rules in §§ 274 to 290, cf. § 254."
+],
+"8e6bd7f9bdf7": [
+"Freight",
+"If the freight does not follow from the agreement, the current freight at the time of the agreement is payable.\nIf goods other than or in excess of those agreed have been loaded, the current freight at the time of loading is payable for them, but nevertheless not less than the agreed freight."
+],
+"1d874ea7f178": [
+"Seaworthiness",
+"The voyage carrier shall ensure that the ship is seaworthy, including that it is sufficiently manned and equipped, and that holds, cold and freezing rooms and all other parts of the ship where goods are loaded are in a proper condition for receiving, carrying and preserving the goods."
+],
+"e9d8c326bccd": [
+"The voyage charterer's choice of port of loading and port of discharge",
+"If the charter agreement gives the voyage charterer the right to choose the port of loading or port of discharge, the ship shall proceed to the port which the voyage charterer designates provided that access is unobstructed and the ship can lie afloat and safely and can enter or leave with the cargo without hindrance. The port of discharge shall be chosen at the latest on completion of loading.\nIf the voyage charterer has ordered the ship to an unsafe port, the voyage charterer is liable for damage thereby caused to the ship, unless the damage is not due to fault or neglect on the part of the voyage charterer personally or anyone for whom the voyage charterer is responsible.\nIn the case of consecutive voyages, a right to choose which voyages the ship shall perform must be exercised in such a way that the total length of the loaded voyages and the ballast voyages under the agreement is substantially the same. Otherwise the voyage charterer is obliged to pay compensation for loss of freight.\nThe voyage charterer may not alter the choice of port or voyage."
+],
+"d086d4fc9f40": [
+"Loading berth",
+"If a specific loading berth has not been agreed, the ship is placed at the berth which the voyage charterer designates, provided that access is unobstructed and the ship can lie afloat and safely and can leave with the cargo without hindrance.\nIf a loading berth has not been designated in time, the ship is placed at a customary loading berth. If that is not possible, the voyage carrier shall choose a place where loading can reasonably take place.\nWhether or not a specific loading berth has been agreed, the voyage charterer may demand that the ship be shifted from one loading berth to another, provided that the voyage charterer bears the costs of this."
+],
+"80ce59448bbb": [
+"The loading time",
+"The voyage carrier is obliged to let the ship lie for loading for a certain loading time which comprises laytime and time on demurrage. In chartering on liner terms (linjefartsvilkår), no time on demurrage is included in the loading time."
+],
+"02d16b167230": [
+"Length of the laytime",
+"Laytime is the time which, when the charter agreement is entered into, can reasonably be expected to be spent on the loading. In the calculation, account shall be taken of the nature and size of the ship and the cargo, the loading equipment on board and in the port and other similar circumstances.\nThe laytime is calculated under the clauses\n1. fac (fast as can), on the basis that loading shall take place as fast as the ship can take the cargo on board with undamaged loading equipment,\n2. faccop (fast as can custom of the port), on the basis that the loading shall take place as fast as the usual method of loading in the port permits,\n3. liner terms (linjefartsvilkår), on the basis that the loading shall take place as fast as in the usual loading in the port of ships in liner trade, with the addition of the time lost through traffic congestion.\nIf a total time for loading and discharging has been fixed, the laytime does not expire before the total time has expired.\nThe laytime is calculated in working days and working hours. Weekdays on which work is done for the number of hours that is usual on weekdays in the port are counted as working days, and each hour which on weekdays can be used for loading is counted as a working hour. For days on which less work is done than on working days, the number of hours usually used for loading is counted."
+],
+"c3b55906913d": [
+"Commencement of the laytime",
+"The laytime does not begin to run before the ship is at the loading berth, ready to take in cargo, and the voyage carrier has given notice of this.\nNotice may be given in advance, but not before the ship has arrived at the port of loading. If it later proves that the ship was not ready to take in cargo, the time lost because of necessary preparation shall not be included in the laytime.\nThe notice shall be given to the shipper or, if the shipper cannot be reached, to the voyage charterer. If neither the shipper nor the voyage charterer can be reached, the notice is regarded as given when it has been sent in an appropriate manner.\nThe time is counted either from the hour when work in the port usually begins in the morning, or from the end of the midday break. In the first case the notice must have been given at the latest one hour before the end of office hours on the preceding working day, in the latter case at the latest at 10 o'clock on the same day."
+],
+"99e7456d80cf": [
+"Hindrances",
+"If the ship cannot be placed at the loading berth because of a hindrance on the voyage charterer's side, it may nevertheless be reported ready for loading with the effect that the laytime begins to run. The same applies in the event of traffic congestion and also in the event of other hindrances which the voyage carrier could not reasonably have taken into account at the time of the agreement.\nTime lost through a hindrance on the voyage carrier's side is not included in the laytime. The same applies to time lost as a result of the ship, because of circumstances which the voyage carrier could reasonably have taken into account at the time of the agreement, having been placed at a loading berth which is not customary. On the other hand, delay in shifting the ship is included."
+],
+"a70297669865": [
+"Time on demurrage",
+"Time on demurrage is the time for which the ship must lie after the expiry of the laytime in order to be loaded, unless the length of the time on demurrage has been fixed by agreement.\nThe time on demurrage is calculated in running days and hours from the expiry of the laytime. § 333 second paragraph applies correspondingly."
+],
+"d9ce4e079fb8": [
+"Demurrage",
+"The voyage carrier is entitled to separate remuneration for time on demurrage (demurrage). The demurrage is fixed taking into account the freight and the increase or reduction in the voyage carrier's expenses resulting from the ship lying idle.\nThe demurrage falls due on demand.\nIf the demurrage is not paid or security provided, the voyage carrier may note the claim on the bill of lading. If the voyage carrier does not do so, the voyage carrier may instead fix a reasonable time limit for payment. If the amount has not been paid before the expiry of the time limit, the voyage carrier may cancel the charter agreement and claim compensation under general rules of contract law for loss due to the voyage not taking place."
+],
+"e1484864438d": [
+"Loading and stowage",
+"Unless otherwise follows from the practice in the port, the voyage charterer shall deliver the goods alongside the ship and the voyage carrier shall take them on board. Under the clauses\n1. fio (free in and out), the voyage charterer shall arrange for the loading,\n2. liner terms (linjefartsvilkår), the voyage carrier shall arrange for the loading.\nThe voyage carrier provides dunnage and other things needed for the stowage and carries it out.\nFor deck cargo, § 263 applies correspondingly.\nIf the ship, because of a circumstance which the voyage carrier could reasonably have taken into account at the time of the agreement, has been placed at a loading berth which is not customary, the voyage carrier is liable for the increased expenses which this entails."
+],
+"1d22a7346e2f": [
+"Delivery of the goods",
+"The goods shall be delivered and loaded with due dispatch. They shall be delivered in such a manner and in such a condition that they can easily and safely be taken on board, stowed, carried and discharged.\nThe provisions in §§ 256 to 259 apply correspondingly."
+],
+"f5ce4bbc968d": [
+"Shipped bill of lading",
+"When the goods have been loaded, the voyage carrier or the master or the person whom the voyage carrier has otherwise authorised shall, at the request of the shipper, issue a shipped bill of lading, provided that the necessary documents and information are available.\nThe shipper may demand separate bills of lading for the individual parts of the goods unless this will cause substantial inconvenience.\nIf a bill of lading is issued with conditions other than those laid down in the charter agreement, and this entails increased liability for the voyage carrier, the voyage charterer shall indemnify the voyage carrier."
+],
+"f43a4b5bed53": [
+"The voyage carrier's duty of care",
+"The voyage shall be performed with due dispatch and otherwise in a proper manner. The provisions in §§ 262, 266 and 267 apply correspondingly."
+],
+"1e37b7c1c8b4": [
+"Deviation. Substitute port",
+"Deviation may be made only to save persons, or to salvage ships or goods or for other reasonable cause.\nIf hindrances arise which mean that the ship cannot call at the port of discharge and discharge the cargo, or that this cannot be done without unreasonable delay, the voyage carrier may instead choose another reasonable port of discharge."
+],
+"bb499240966e": [
+"Distance freight",
+"If part of the voyage has been performed when the charter agreement is cancelled or lapses or the goods for another reason are discharged in a port other than the agreed port of discharge, the voyage carrier may claim distance freight. § 344 applies correspondingly.\nDistance freight is the amount which remains of the agreed freight when a deduction is made according to the ratio between the length of the remaining voyage and that of the agreed voyage. Account is also taken of the duration and the special costs of such voyages. The distance freight may not exceed the value of the goods.\nEach of the parties may demand that the distance freight be fixed by an average adjuster. Disputes about the correctness of the average adjuster's decision may be brought before the courts."
+],
+"689f741bd9e2": [
+"Dangerous goods",
+"If dangerous goods have been loaded without the voyage carrier knowing of their dangerous nature, the voyage carrier may, according to the circumstances, discharge, render harmless or destroy the goods without a duty to pay compensation. The same applies even if the voyage carrier knew of the dangerous nature of the goods, if a danger to persons or property later arises which makes it unsafe to keep the goods on board."
+],
+"ff1d36605a07": [
+"The discharge",
+"With regard to the place of discharge, the discharging time and the discharge of the goods, the provisions in §§ 329 to 337 apply correspondingly. What is laid down there on the voyage charterer shall apply to the receiver of the goods.\nA person who proves entitlement as receiver has the right to inspect the goods before accepting them.\nIf there are several receivers of goods carried pursuant to the same charter agreement, they may not designate the place of discharge or demand shifting unless all agree.\nIncreased costs resulting from the goods being damaged or having to be disposed of because of damage shall be paid by the voyage charterer if the damage is due to the nature of the goods themselves or to fault or neglect on the voyage charterer's side. Under the clause fio (free in and out), the voyage charterer covers the costs unless the voyage carrier is liable for the damage under the rules in § 347."
+],
+"10a96c854c26": [
+"Freight for goods no longer in existence",
+"For goods which are no longer in existence at the end of the voyage, freight may not be claimed, unless they have been lost as a result of their own nature, defects in the packaging or fault or neglect on the voyage charterer's side, or the voyage carrier has sold them for the owner's account or has discharged, rendered harmless or destroyed them pursuant to § 342.\nFreight paid in advance shall be repaid if the voyage carrier is not entitled to freight under the first paragraph."
+],
+"672c146f9b82": [
+"The receiver's and the voyage charterer's liability for the freight. Right of retention",
+"By accepting the goods, the receiver becomes liable for freight and other claims under the rules in § 269.\nThe voyage carrier may in all cases claim payment from the voyage charterer under the rules in § 273.\nThe voyage carrier has a right of retention under the rules in § 270."
+],
+"3ee09e8d60a3": [
+"Placing the goods in storage",
+"If the receiver fails to fulfil the conditions for delivery of the goods, or if the receiver delays the discharge so that it cannot be completed at the agreed time or otherwise without unreasonable delay, the voyage carrier has the right to discharge the goods and place them in safe custody for the account of the receiver. The receiver shall be notified of the storage.\nIf the receiver refuses to accept the goods, or if the receiver is not known or cannot be reached, the voyage carrier shall notify the voyage charterer as quickly as possible. If the receiver does not come forward so early that the discharge can be completed at the right time, the voyage carrier shall discharge the goods and place them in storage. The receiver and the voyage charterer are notified of the storage.\nA notice under the first and second paragraphs shall state a reasonable time limit after the expiry of which the voyage carrier may sell or otherwise dispose of the stored goods. § 272 applies to the sale or other disposal of the goods."
+],
+"c2af18cfc20f": [
+"Cargo damage. Delayed delivery",
+"The voyage carrier is liable under the rules in §§ 274 to 285 and 287 to 289 for loss resulting from goods being lost, damaged or delayed while they are in the voyage carrier's custody. The provisions for domestic trade in Norway in § 276 third paragraph and § 280 second paragraph do not apply. The rules in § 286 apply correspondingly.\nA receiver who is not the voyage charterer may also claim compensation under the first paragraph. If the receiver holds a bill of lading issued by the voyage carrier, the receiver may also invoke the rules in § 325."
+],
+"73695d580721": [
+"Cancelling time",
+"If the ship is to be ready to load within a specific time (cancelling time), the voyage charterer may cancel the charter agreement if the ship is not ready to load or has not been reported ready to load before the expiry of the time limit.\nIf the voyage carrier gives notice that the ship will arrive after the expiry of the time limit, and states when the ship will be ready to load, the voyage charterer must cancel the agreement without undue delay. If the agreement is not cancelled, the stated time becomes the new cancelling time."
+],
+"7c2a8de17b8f": [
+"Delay and other breach of contract",
+"The voyage charterer may cancel the charter agreement because of delay or other breach of contract on the voyage carrier's side when the breach of contract is substantial.\nAfter loading has been carried out, the voyage charterer may not cancel the agreement in so far as discharge of the goods will cause substantial damage or inconvenience to other charterers. In the case of consecutive voyages, the voyage charterer may not cancel for a single voyage unless the performance of it is insignificant for the voyage carrier in relation to the remaining voyages.\nIf the voyage charterer wishes to cancel the agreement, the voyage charterer must give notice of this without undue delay after the voyage charterer must be assumed to have become aware of the breach of contract. If the voyage charterer does not do so, the right to cancel is lost."
+],
+"e99233aad751": [
+"Loss of the ship",
+"If the charter agreement concerns a specific ship and this is lost or becomes irreparable, the voyage carrier is not obliged to perform the voyage. In that case the voyage carrier may not demand to perform the voyage with another ship, even if the agreement permits the voyage carrier to substitute a ship other than the one agreed."
+],
+"fea3d1c0fa82": [
+"The voyage carrier's liability for compensation",
+"If, as a result of delay or other breach of contract on the voyage carrier's side, loss arises which is not covered by § 347, §§ 275 and 276 apply correspondingly. The provision for domestic trade in Norway in § 276 third paragraph does not apply."
+],
+"d0bb7e87b6d7": [
+"Withdrawal before loading",
+"If the voyage charterer withdraws from the charter agreement before the loading has begun or if the voyage charterer, on completion of the loading, has not delivered all the goods to which the agreement applies, the voyage carrier may claim compensation for loss of freight and other damage. In the case of consecutive voyages, withdrawal from a single voyage may take place only if the performance of it is insignificant for the voyage carrier in relation to the remaining voyages.\nIn the determination of the compensation, account shall be taken of whether the voyage carrier has without reasonable grounds failed to take on other goods.\nCompensation may not be claimed if the possibility of delivering or carrying the goods or importing them at the place of destination must be regarded as excluded because of circumstances which the voyage charterer ought not to have taken into account when the agreement was concluded, such as a prohibition on export or import or another measure by a public authority, accidental destruction of all goods of the kind to which the agreement applies, or similar circumstances. The same applies if the agreement concerns specific goods which are destroyed by an accident.\nIf the voyage charterer wishes to invoke a circumstance as mentioned in the third paragraph, the voyage charterer shall give notice of it without undue delay. If the voyage charterer does not do so, the voyage charterer is obliged to compensate the damage resulting from this."
+],
+"bff2f4e6dbb2": [
+"Right to cancel",
+"If the voyage charterer may withdraw from the charter agreement without liability for compensation, cf. § 352 third paragraph, the voyage carrier may cancel the agreement when the voyage carrier gives notice of this without undue delay.\nIf the voyage charterer does not deliver all the goods to which the agreement applies, the voyage carrier may set a reasonable time limit for the voyage charterer to pay compensation or to provide security. If this has not been done before the expiry of the time limit, the voyage carrier may cancel the agreement. The voyage carrier may in addition claim compensation under § 352 unless the voyage charterer is without liability for not having delivered the goods that are missing."
+],
+"d4b480911cf1": [
+"Withdrawal after loading",
+"After loading has been carried out, the voyage charterer may not demand that the goods be discharged or the voyage be broken off if this will cause substantial damage or inconvenience to the voyage carrier or other charterers. The provisions in §§ 352 and 353 apply correspondingly."
+],
+"c09c6b2b4e04": [
+"Delayed loading",
+"If the time on demurrage has been agreed and the voyage charterer at the expiry of the loading time has not delivered the goods or has delivered only part of them, the rules in §§ 352 and 353 apply correspondingly. The same applies when the agreement contains the clause liner terms and the laytime has run out.\nIf the length of the time on demurrage has not been agreed, but the loading is so delayed that substantial loss or inconvenience arises for the voyage carrier even if demurrage is paid, the voyage carrier may cancel the agreement or, when some goods have already been delivered, declare the loading completed. In that case the rules in §§ 352 and 353 apply correspondingly."
+],
+"7a96e642ce09": [
+"Other delay",
+"If the ship is delayed after the loading or on the voyage as a result of circumstances on the voyage charterer's side, the voyage carrier may claim compensation unless the delay is not due to fault or neglect on the part of the voyage charterer or anyone for whom the voyage charterer is responsible. The same applies correspondingly when the ship is delayed during the discharge because it is not possible for the voyage carrier to place the goods in storage under § 346.\nIf, in the case of consecutive voyages, freight, demurrage or other claims under the charter agreement are not paid at the right time, the voyage carrier may fix a reasonable time limit for payment. If the claim has not been paid before the expiry of the time limit, the voyage carrier may suspend performance or cancel the agreement. The voyage carrier may claim compensation under general rules of contract law for loss due to the suspension or, if the agreement is cancelled, to the remaining voyages not taking place."
+],
+"47555b92ab4d": [
+"Damage caused by the goods",
+"If the goods have caused loss to the voyage carrier or damage to the ship, the voyage charterer is obliged to pay compensation if the voyage charterer personally or anyone for whom the voyage charterer is responsible has shown fault or neglect. The same applies in the event of damage to other goods on board the ship."
+],
+"047f3f924264": [
+"Danger of war",
+"If it proves, after the charter agreement has been entered into, that the voyage will entail danger to the ship, persons on board or the cargo as a result of war, blockade, rebellion, civil unrest or piracy or other armed violence, or that such a danger has substantially increased, both the voyage carrier and the voyage charterer may cancel the agreement without a duty to pay compensation, even if the voyage has begun. The party that wishes to cancel shall give notice of this without undue delay. If this is not done, that party is obliged to compensate the damage resulting from this.\nIf the danger can be averted by part of the goods being left behind or discharged, the agreement may be cancelled only for this part. The voyage carrier may nevertheless, when it does not cause substantial damage or inconvenience to other charterers, cancel the agreement in its entirety if, on request, compensation is not paid or security is not provided for loss of freight and other damage."
+],
+"985e421fb1f8": [
+"Consecutive voyages",
+"In the case of consecutive voyages, cancellation under § 358 for a single voyage may take place only if the performance of it is insignificant in relation to the remaining voyages.\nIf the charter agreement gives the voyage charterer the right to choose which voyages the ship shall perform, cancellation under § 358 may take place only if the danger is of substantial importance for the performance of the agreement."
+],
+"b7355a53394a": [
+"Costs of delay",
+"If the ship, after loading has begun, is delayed because of danger as mentioned in § 358, either in the port of loading or in another port on the voyage, the costs of the delay shall be regarded as general average costs and be apportioned between ship, freight and cargo under the rules on general average. If the charter agreement is cancelled, this nevertheless does not apply to costs incurred thereafter."
+],
+"84753a204b74": [
+"Expiry of the agreement period in the case of consecutive voyages",
+"If the ship is chartered for as many voyages as it can perform within a stated period and the voyage charterer before the expiry of the period has received notice that the ship is ready to take in cargo, the voyage shall be performed even if this must take place wholly or partly after the agreement period has expired.\nIf it is clear that the ship cannot reach the port of loading and be ready to load before the expiry of the agreement period, the voyage carrier is not obliged to send the ship to the port of loading.\nIf the voyage carrier gives notice that the ship may arrive too late at the port of loading and asks for instructions, the voyage charterer may decide either that the voyage shall be performed under the charter agreement or that the agreement shall cease. The agreement ceases if the voyage charterer does not, without undue delay after having received the notice, demand that the voyage be performed."
+],
+"85ebd2754a17": [
+"Scope",
+"The rules on quantity contracts apply to the carriage by ship of a fixed quantity of goods divided between several voyages within a stated period.\nIf it has been agreed that the voyages shall be performed one after another with a specific ship, the rules nevertheless do not apply."
+],
+"3a5e63b28399": [
+"Right to choose the quantity",
+"If the contract gives a margin for the total quantity of goods to be carried, the charterer has the right to choose.\nIf the contract gives a margin for how large a quantity is to be carried on the individual voyage, it is the carrier who has the right to choose."
+],
+"e333e1d4c2d9": [
+"Shipment programme",
+"The charterer shall draw up a shipment programme for periods of reasonable length having regard to the period to which the contract applies, and notify the carrier of this in good time.\nThe charterer shall ensure that the quantity covered by the contract is reasonably distributed over the contract period. Account shall be taken of the size of the ships to be used."
+],
+"f4c3ef6593fe": [
+"Notice of shipments",
+"The charterer shall give notice of shipments with reasonable advance warning. The notice shall state when the goods will at the latest be ready for loading."
+],
+"0f02f7ad88fd": [
+"Nomination of a ship",
+"When notice of a shipment has been given, the carrier is obliged to provide a ship which is suitable for performing the voyage at the right time. The carrier shall, with reasonable advance warning, give the charterer notice of which ship will perform the voyage, and of its cargo capacity and expected arrival at the port of loading.\nThe carrier is not obliged to provide a ship for goods which are not ready for loading before the expiry of the contract period, unless the overrun is due to circumstances beyond the charterer's control and is not substantial."
+],
+"81d1c581b00b": [
+"Performance of voyages",
+"When the carrier has given notice under § 366, the rules on voyage chartering or the carriage of general cargo apply to the carriage to be performed.\nIf the carrier's duty to perform a single voyage lapses because of circumstances for which the carrier is responsible, the charterer has the right to demand that the goods or a corresponding quantity of new goods be carried.\nIf the loss of the voyage gives reason to expect that later voyages will not be performed without substantial delay, the charterer may cancel the contract for the remaining part."
+],
+"576cdee2970a": [
+"Delayed notice of shipments and shipment programme",
+"If the charterer does not give notice of a shipment in time, the carrier may set a reasonable additional time limit. If the time limit is exceeded, the carrier may either give notice of a ship under § 366 in accordance with the current shipment programme or cancel the contract for the voyage concerned.\nIf the delay gives reason to expect that substantial delay will occur in the notice of later shipments, the carrier may cancel the contract for the remaining part.\nThe carrier may claim compensation unless the delay is due to circumstances as mentioned in § 352 third paragraph.\nIf the charterer does not notify the carrier of the shipment programme in time, the carrier may set a reasonable additional time limit. If the time limit is exceeded, the carrier may cancel the contract for the remaining part. The third paragraph applies correspondingly."
+],
+"26619df83c88": [
+"Delayed nomination of a ship",
+"If the carrier does not give notice of a ship in time, the charterer may set a reasonable additional time limit. If the time limit is exceeded, the charterer may cancel the contract for the voyage concerned.\nIf the delay gives reason to expect that substantial delay will occur in the notice of ships for later shipments, the charterer may cancel the contract for the remaining part.\nThe charterer may claim compensation unless the delay is due to a hindrance beyond the carrier's control which the carrier could not reasonably have been expected to have taken into account at the time of the agreement, or to avoid or overcome the consequences of."
+],
+"b557e66befb8": [
+"Delayed payment of freight, etc.",
+"If freight, demurrage or other claims under the contract are not paid at the right time, the carrier may fix a reasonable time limit for payment. If the claim has not been paid before the expiry of the time limit, the carrier may suspend performance of the contract or, if the delay constitutes a substantial breach of contract, cancel the contract.\nThe carrier may claim compensation under general rules of contract law for loss due to performance being suspended or, if the contract is cancelled, to the remaining voyages not taking place.\nOn the completion of a voyage under the contract, the carrier has a right of retention in the cargo for the claims owed under the contract. In relation to a third party who holds a bill of lading issued by the carrier, this applies only if the claim has been entered on the bill of lading, cf. § 325."
+],
+"f6a544849867": [
+"Danger of war",
+"If, during the contract period, war, warlike conditions or a substantial increase in the danger of war occurs and this is of substantial importance for the performance of the contract, both the carrier and the charterer may cancel the contract without a duty to pay compensation.\nThe party that wishes to cancel the contract shall give notice of this without undue delay. If this is not done, that party is obliged to compensate the damage resulting from this."
+],
+"38410110b252": [
+"The ship's condition and equipment",
+"The time carrier shall place the ship at the time charterer's disposal at the place and at the time agreed.\nOn delivery, the time carrier shall ensure that the ship's condition, required certificates, manning, provisioning and other equipment satisfy the requirements made in ordinary freight trade in the trading area stated in the charter agreement.\nThe ship shall in addition have enough fuel on board to be able to reach the nearest usable bunkering port. The time charterer shall take over the fuel and pay for it at the price in this port."
+],
+"2ba9c07386da": [
+"Survey",
+"On delivery, both the time carrier and the time charterer may demand that a customary survey be made of the ship, its equipment and its stock of fuel.\nThe costs, including loss of time in connection with the survey, are paid one half by each of the parties.\nThe survey report is evidence of the condition of the ship and the equipment and of its stock of fuel unless otherwise proved."
+],
+"e8c493b0fd80": [
+"Delivery of the ship at sea",
+"If the parties have agreed that the ship shall be delivered at sea, the time carrier shall give the time charterer notice of the delivery and state the ship's position and the time of delivery.\nA survey as mentioned in § 373 is made in the first port at which the ship calls after the delivery. If defects are found, freight shall not be paid for the time lost in remedying the defects. If the charter agreement is cancelled by the time charterer under § 376, the time carrier's claim to freight lapses from the delivery."
+],
+"8b9d9043ebc6": [
+"Cancelling time. Delayed delivery",
+"If the ship under the charter agreement is to be ready to load within a specific time (cancelling time), the time charterer may cancel the agreement if the ship is not ready to load or has not been reported ready to load before the expiry of the time limit. The same applies correspondingly if the ship is otherwise to have been delivered within a specific time fixed in the agreement.\nIf the time carrier gives notice that the ship will arrive too late and states when the ship will be ready to load or can be delivered, the time charterer must cancel without undue delay. If the agreement is not cancelled, the stated time becomes the new cancelling time.\nIf the ship is delivered too late in other cases, the time charterer may cancel the agreement if the delay constitutes a substantial breach of contract."
+]
+}
+}

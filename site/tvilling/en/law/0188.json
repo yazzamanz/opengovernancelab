@@ -1,0 +1,523 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"496e4cce00a1": [
+"",
+"I. Scope of the Act. Limitation of liability"
+],
+"399198e30d45": [
+"",
+"II. Definitions"
+],
+"91c2ffcc6603": [
+"",
+"III. Preparation and retention of documentation, etc."
+],
+"231bcd82290b": [
+"",
+"Increase of the share capital"
+],
+"a5346ba38fc5": [
+"",
+"I. Capital increase by subscription for new shares"
+],
+"2c93632f5de9": [
+"",
+"II. Authorisation of the board to increase the capital by subscription for new shares"
+],
+"51fa6b7c6f0c": [
+"",
+"III. Capital increase by bonus issue"
+],
+"ec10f5188e83": [
+"",
+"Financial instruments"
+],
+"f39a0e5c178a": [
+"",
+"I. Loans with a right to require the issue of shares"
+],
+"76d25bf677cd": [
+"",
+"II. Shares with subscription rights"
+],
+"29af40ce3d0f": [
+"",
+"III. Independent subscription rights"
+],
+"2b766bfcaa15": [
+"",
+"IV. Loans on special terms"
+],
+"e036c956fb52": [
+"",
+"Reduction of the share capital"
+],
+"1d8517f0247c": [
+"",
+"Merger (amalgamation of companies)"
+],
+"84cb22c94464": [
+"",
+"I. Scope, etc."
+],
+"ac9922bafa9e": [
+"",
+"II. Resolution on merger"
+],
+"161804692797": [
+"",
+"III. The merger plan and other case documents"
+],
+"07d4bec5ca53": [
+"",
+"IV. Implementation of the merger"
+],
+"7b3d3df6a32b": [
+"",
+"V. Invalid merger"
+],
+"4537c83f14f1": [
+"",
+"VI. Merger between group companies"
+],
+"512330f84fe6": [
+"",
+"VII. Cross-border merger"
+],
+"35878d700591": [
+"",
+"Demerger (division of companies)"
+],
+"5a4fc71bfd38": [
+"",
+"II. Procedure and effect"
+],
+"5e9199a0d4df": [
+"",
+"III. Cross-border demerger"
+],
+"a10296a4f8e7": [
+"",
+"Conversion of a public limited liability company into a limited liability company"
+],
+"940feb1a77d7": [
+"",
+"Dissolution and winding up"
+],
+"1adedb03fd4f": [
+"",
+"I. Dissolution and winding up following a resolution of the general meeting"
+],
+"4951e4978380": [
+"",
+"II. Dissolution and winding up following an order of the district court"
+],
+"416a8cdd8014": [
+"",
+"III. Dissolution and winding up by judgment following a claim by shareholders"
+],
+"b62aa471ff1c": [
+"",
+"Compensation, etc."
+],
+"3ee80af3f1c9": [
+"",
+"Rules on court procedure, etc."
+],
+"3778bfd6eab1": [
+"",
+"Formation of a public limited liability company"
+],
+"f64e6f4c7b53": [
+"",
+"I. The basis for the formation. Subscription for shares"
+],
+"67c2cf24ddf6": [
+"",
+"II. Due date and settlement of claims for share contributions, etc."
+],
+"c4d120cd8b47": [
+"",
+"III. Notification to the Register of Business Enterprises"
+],
+"4deedce900d8": [
+"",
+"Special companies"
+],
+"a36129208426": [
+"",
+"I. Public limited liability shipping companies"
+],
+"d4ca67e991f8": [
+"",
+"II. State-owned public limited liability companies"
+],
+"1910c6095ff4": [
+"",
+"Commencement and transitional provisions"
+],
+"f6b5dca4e4bf": [
+"",
+"The company's capital"
+],
+"71d025162d0d": [
+"",
+"I. Restricted equity"
+],
+"195bdffe31f6": [
+"",
+"II. Requirements for the equity"
+],
+"3e01fac6bbf5": [
+"",
+"III. Distribution"
+],
+"ba32280289a1": [
+"",
+"IV. Transactions between the company and shareholders, etc."
+],
+"326c4b0d5523": [
+"",
+"V. Material agreements between listed companies and related parties"
+],
+"dc8d75d1b2a6": [
+"",
+"The shareholders, transfer of shares, etc."
+],
+"925bf5b3e527": [
+"",
+"I. Shareholders' rights in the company"
+],
+"81e6521a82d0": [
+"",
+"II. The register of shareholders"
+],
+"6606816a677c": [
+"",
+"III. Register of subscription rights"
+],
+"0ea1c1ae7058": [
+"",
+"IV. Transfer and other change of ownership"
+],
+"48e073187bff": [
+"",
+"V. The right to trade in and charge shares"
+],
+"88052e6eb046": [
+"",
+"VI. Provisions of the articles of association on a requirement of consent upon change of ownership"
+],
+"285b9ba44e67": [
+"",
+"VII. Provisions of the articles of association that an acquirer or owner of a share shall have certain characteristics"
+],
+"9b82af072ff2": [
+"",
+"VIII. Provisions of the articles of association on right of first refusal"
+],
+"08e9240d88ac": [
+"",
+"IX. Compulsory transfer of shares"
+],
+"62bebb3b7930": [
+"",
+"The general meeting"
+],
+"54fd23f9bb3c": [
+"",
+"II. Meetings of the general meeting, etc."
+],
+"6d760b90cef3": [
+"",
+"III. Notice and information to the shareholders in connection with the general meeting"
+],
+"d5d8e2293299": [
+"",
+"IV. Rules for meetings"
+],
+"77d8741fb81e": [
+"",
+"V. Majority requirements, etc."
+],
+"a555c2dea551": [
+"",
+"VI. Legal action concerning invalid resolutions"
+],
+"31f0a8b72e45": [
+"",
+"VII. Investigation"
+],
+"99f0e8d17dc6": [
+"",
+"The management of the company"
+],
+"53b754f56076": [
+"",
+"I. Requirement for a board and general manager. Election of the board, term of office, etc."
+],
+"201bc395b8bd": [
+"",
+"II. The duties and procedures of the management, etc."
+],
+"2f089c703882": [
+"",
+"III. The company's external relations"
+],
+"28227a76aa4d": [
+"",
+"IV. Corporate assembly. Special rules for companies that have a corporate assembly"
+],
+"4c55ea65325c": [
+"",
+"V. Audit committee"
+],
+"8fca0fd3cd5c": [
+"",
+"Auditor"
+],
+"f53d3d4e443b": [
+"",
+"I. Election of auditor"
+],
+"8b942b432724": [
+"",
+"II. Sustainability reporting"
+],
+"fe2b6d707685": [
+"",
+"Distribution of dividend and other use of the company's funds"
+],
+"541aa36017e1": [
+"",
+"I. Dividend and group contributions"
+],
+"7410a09b4d97": [
+"",
+"II. Gifts"
+],
+"a92ce7b17dd6": [
+"",
+"III. Credit and provision of security, etc."
+],
+"2bb0a23618c5": [
+"",
+"Own shares"
+],
+"1e1cf418e856": [
+"",
+"I. Subscription for own shares"
+],
+"0b5efe2b6cde": [
+"",
+"II. Acquisition of own shares otherwise than by subscription"
+],
+"4543ff351ad5": [
+"Scope of the Act",
+"(1) This Act applies to public limited liability companies.\n(2) A public limited liability company means any company\n1. in which none of the participants has personal liability for the company's obligations, either in full or for parts which together make up the company's total obligations, and\n2. which is designated in the articles of association as a public limited liability company, and\n3. which is registered as a public limited liability company in the Register of Business Enterprises.\n(3) The King issues regulations on the application of the Act in Svalbard and may lay down special rules having regard to local conditions."
+],
+"7b8848222db6": [
+"Limitation of liability",
+"(1) The shareholders are not liable to the creditors for the company's obligations.\n(2) The shareholders are not obliged to make contributions to the company or, where relevant, to the company's bankruptcy estate to a greater extent than follows from the basis for the subscription for shares."
+],
+"2b2367f8ece8": [
+"Groups",
+"(1) A parent company together with a subsidiary or subsidiaries constitutes a group.\n(2) A public limited liability company is a parent company if, by reason of an agreement or as the owner of shares or company interests, it has a controlling influence over another company. A public limited liability company shall always be deemed to have a controlling influence if the company:\n1. owns so many shares or interests in another company that they represent the majority of the votes in the other company, or\n2. has the right to elect or remove a majority of the members of the board of the other company.\n(3) A company which stands in a relationship as mentioned in the second paragraph to a parent company is deemed to be a subsidiary.\n(4) In calculating voting rights and rights to elect or remove board members, rights held by the parent company and the parent company's subsidiaries shall be included. The same applies to rights held by anyone who acts in their own name but for the account of the parent company or a subsidiary."
+],
+"e7c4d9a32c2f": [
+"Companies treated as equivalent to group companies",
+"(1) The following rules on parent companies also apply when the parent company is a limited liability company: § 3-8, § 6-5, § 6-16 first paragraph, § 6-35 fifth paragraph, § 8-5, §§ 8-7 to 8-10 and § 9-8.\n(2) The following rules on subsidiaries also apply to a subsidiary with a foreign parent company: § 3-8, § 4-25, § 6-16 first paragraph, § 8-7 first and third paragraphs, §§ 8-8 to 8-10, § 9-1 first paragraph and § 9-8. The rules in §§ 4-25 and 6-16 do not apply to a foreign subsidiary."
+],
+"7386124407cc": [
+"Closely related parties",
+"(1) In this Act, a person's closely related parties means:\n1. the spouse and a person with whom the person concerned lives in a relationship resembling marriage;\n2. relatives in the direct ascending or descending line and siblings;\n3. relatives in the direct ascending or descending line and siblings of a person as mentioned in no. 1;\n4. the spouse of, and a person living in a relationship resembling marriage with, anyone mentioned in no. 2;\n5. a company in which the person concerned or anyone mentioned in nos. 1 to 4 has such controlling influence as mentioned in § 1-3.\n(2) In this Act, a person's personally closely related parties means:\n1. the spouse and a person with whom the person concerned lives in a relationship resembling marriage;\n2. minor children of the person concerned, and minor children of a person as mentioned in no. 1 with whom the person concerned lives;\n3. a company in which the person concerned or anyone mentioned in nos. 1 and 2 has such controlling influence as mentioned in § 1-3."
+],
+"3aa47f08fdc3": [
+"Meeting",
+"In this Act, a meeting means a meeting where those who take part are either physically present at the meeting (physical meeting), or take part by the use of electronic means (electronic meeting)."
+],
+"00abbb9b5e4b": [
+"Preparation and retention of documentation, etc.",
+"(1) Documentation required to be prepared under the Public Limited Liability Companies Act shall be prepared and retained in a satisfactorily secure manner. The documentation shall be in legible form and be accessible from Norway.\n(2) Requirements in this Act that notices, etc. shall be or be given in writing do not prevent the use of electronic solutions.\n(3) The Ministry may in regulations issue further provisions on the retention period for particular types of documents, what is regarded as a satisfactorily secure manner of preparation and retention, and the level of security for signatures."
+],
+"3996a63f949e": [
+"Notices, etc.",
+"(1) The company's notices, etc. to the shareholders under this Act are given in the manner decided by the board. The board shall inform the shareholders within a reasonable time before a new method of communication is taken into use. Notices, etc. shall be given in a satisfactorily secure and appropriate manner.\n(2) The shareholders' notices, etc. to the company under this Act may always be sent to the company's business address, and to the digital address and postal address that the company has stated.\n(3) The Ministry may in regulations issue further provisions on requirements for notices, etc. between the company and the shareholders."
+],
+"de5c36d6a3fd": [
+"Notices, etc. to owners of nominee-registered shares",
+"(1) The company's notices, etc. to owners of nominee-registered shares under this Act shall be sent to the nominee. This does not apply if the notice has been sent directly to such an owner. Third parties who under this Act are obliged to send a notice, etc. to owners of nominee-registered shares may require the company to assist with this.\n(2) Nominees and other intermediaries as defined in the Central Securities Depository Act § 4-5 first paragraph shall without delay pass on notices, etc. between the company and owners of nominee-registered shares.\n(3) The Ministry may in regulations issue further provisions on requirements for notices, etc. between the company and owners of nominee-registered shares, including on format and time limits, and on the passing on of notices, etc. under the second paragraph."
+],
+"8e8bb4d762cf": [
+"Memorandum of incorporation",
+"(1) To form a public limited liability company, the person or persons who are to subscribe for shares in the company (the founders) shall draw up a memorandum of incorporation. The memorandum of incorporation shall contain the company's articles of association (§ 2-2) and the provisions mentioned in § 2-3.\n(2) If it is to be possible to make share contributions in assets other than money, if anyone is to be given special rights in connection with the formation, or if the company is to cover expenses of the formation, this must also be provided for in the memorandum of incorporation, cf. §§ 2-4 and 2-5.\n(3) The memorandum of incorporation shall be retained throughout the lifetime of the company."
+],
+"c319c482a341": [
+"Minimum requirements for the articles of association",
+"(1) The articles of association shall at least state:\n1. that the company shall be a public limited liability company;\n2. the company's business name;\n3. the municipality in the realm where the company shall have its registered office;\n4. the company's activity;\n5. the amount of the share capital, cf. § 3-1;\n6. the par value (nominal amount) of the shares, cf. § 3-1;\n7. the number of shares;\n8. the number, or the lowest and highest number, of board members, cf. § 6-1;\n9. whether the company shall have more than one general manager or whether the board or the corporate assembly shall be able to decide that the company shall have more than one general manager, and if so whether several general managers shall function as a collective body;\n10. which matters shall be dealt with at the annual general meeting, cf. § 5-6.\n11. in which central securities depository the shares are registered\n(2) If the purpose of the company's activity is not to be to provide the shareholders with a financial return, the articles of association shall contain provisions on the use of profits and of the assets upon dissolution."
+],
+"1d8c170dbf8c": [
+"Other minimum requirements for the memorandum of incorporation",
+"The memorandum of incorporation shall in addition state:\n1. the founders' name or business name, address and national identity number or organisation number;\n2. the number of shares to be subscribed for by each of the founders;\n3. the amount to be paid for each share (share contribution);\n4. the time for settlement of share contributions, cf. § 2-11;\n5. who shall be members of the company's board, and who shall be the company's auditor."
+],
+"06e2ef6b4faf": [
+"Provisions on special rights",
+"(1) The memorandum of incorporation shall contain any agreement or other provision\n1. that it shall be possible to subscribe for shares with a right or duty to make contributions in assets other than money, that it shall be possible to settle the contribution by set-off, or that it shall be possible to subscribe for shares on other special terms. In that case it shall be stated which assets are concerned, the names and addresses of the contributors, how many shares the company shall give for the contribution, and which terms shall apply;\n2. that the company shall take over assets other than money for consideration other than shares. In that case it shall be stated which assets are concerned, the name and address of the transferor, the consideration to be given by the company, and which terms shall apply;\n3. that the company shall become a party to an agreement, or that anyone shall have special rights against or benefits from the company. In that case it shall be stated which terms shall apply, and the name and address of the beneficiary.\n(2) Instead of including the agreement or the provision in the memorandum of incorporation, the memorandum of incorporation may refer to the agreement or the provision or to a report under § 2-6. In that case the main points of the agreement or the report shall be reproduced in the memorandum of incorporation, and the agreement shall be attached to the memorandum of incorporation.\n(3) An agreement or provision which is not included in the memorandum of incorporation under the first paragraph or reproduced in the memorandum of incorporation under the second paragraph may not be invoked against the company."
+],
+"f14e910e07f4": [
+"Formation expenses covered by the company",
+"(1) The company may cover expenses of the formation to the extent that the expenses do not exceed the share contribution. The memorandum of incorporation shall state which expenses are concerned, how they have been calculated, and the name and address of the beneficiary.\n(2) § 2-4 second and third paragraphs apply correspondingly to an agreement or provision as mentioned in the first paragraph."
+],
+"a7aa4d3fa464": [
+"Report on share contributions in assets other than money and special rights",
+"(1) If the company is to take over assets or become a party to an agreement as mentioned in § 2-4, a report shall be prepared which at least contains\n1. a description of each contribution, acquisition or agreement. If an existing enterprise is to be taken over, the annual accounts, annual report and auditor's report for the enterprise for the last three years shall be included in or attached to the report. Information shall be given on the operating result in the time after the most recent balance sheet date. If there are no annual accounts for the enterprise, information shall be given on the operating result in the last three years;\n2. information on the principles followed in the valuation of the assets the company is to take over;\n3. information on the circumstances that may be of significance for the assessment of an agreement or provision that the company shall take over assets or become a party to an agreement;\n4. a declaration that the assets the company is to take over have a value at least corresponding to the agreed consideration, including the par value of the shares to be issued as consideration, with the addition of any premium. The time of the valuation may at the earliest be four weeks before the formation, cf. § 2-9. The valuation of intangible assets to be taken over as share contributions shall be specifically justified.\n(2) The founders shall ensure that the report is prepared by one or more independent experts. An auditor shall be used as independent expert. The Ministry may in regulations decide that other professional groups may also be used as independent experts. The rules on the auditor's right to make examinations, etc. in the Auditors Act § 2-2 apply correspondingly.\n(3) The report shall be attached to the memorandum of incorporation.\n(4) The King may in regulations make exceptions from the first to third paragraphs for cases where shares are subscribed for against contributions in transferable securities or money market instruments, or against contributions in assets other than money when the value of the contribution appears from audited annual accounts required by law."
+],
+"620578f4ae63": [
+"Contributions in assets other than money",
+"Assets that cannot be entered in the balance sheet under the Accounting Act may not be used as share contributions. A duty to perform work or a service for the company may not in any case be used as a share contribution. Assets which the company receives as share contributions shall be valued at fair value, unless it follows from the Accounting Act that the contribution shall be carried forward at book values."
+],
+"83360cf1deee": [
+"Formation of the company",
+"The founders shall date and sign the memorandum of incorporation. When all the founders have signed the memorandum of incorporation, the shares are subscribed for and the company is formed."
+],
+"8aabbf07409e": [
+"Subscription for shares that is not binding",
+"(1) Subscription for a share in a manner other than that laid down in § 2-9 is not binding on the company or on the subscriber. The same applies to subscription for a share with a reservation that does not accord with the basis for the subscription. The subscription nevertheless becomes binding if the company is registered without the company or the subscriber having notified the Register of Business Enterprises that the subscription is not regarded as binding.\n(2) The provision in the first paragraph third sentence applies correspondingly when the subscription for shares is invalid under general rules on dispositions under the law of property and obligations. The registration nevertheless does not make the subscription binding when it is false, forged, made under gross duress or is contrary to the Guardianship Act.\n(3) If a subscription for shares is not binding, the board may reduce the share capital and cancel the share, unless this would be contrary to § 3-1 first paragraph. If the share capital is reduced under the first sentence, the board may obtain corresponding cover for the share capital by a separate resolution on new subscription. Chapter 12 on reduction of the share capital does not apply to the board's resolution to reduce the share capital under this paragraph."
+],
+"17579815d18b": [
+"Agreement on subsequent acquisition of assets from a founder, etc.",
+"(1) An agreement on the acquisition of assets from a shareholder or founder which is not stated in the memorandum of incorporation under the rules in § 2-4, cf. § 2-6, shall be approved by the general meeting if:\n1. the acquisition takes place after the formation and within two years after the company was registered in the Register of Business Enterprises, and\n2. the company's performance has a fair value that amounts to more than one tenth of the total par value and premium of the shares the company has issued at the time of the acquisition.\n(2) The following are treated as equivalent to a shareholder or founder under the first paragraph:\n1. closely related parties of a shareholder or founder,\n2. anyone acting by agreement with a shareholder or founder.\n(3) The board shall ensure that a report on the agreement is prepared under the rules in § 2-6 first and second paragraphs. The board shall make a declaration that the agreement is in the interest of the company, that there is reasonable correspondence between the value of the consideration the company shall give and the value of the consideration the company shall receive, and that the requirement of adequate equity and liquidity in § 3-4 will be met. The declaration shall be dated and signed by all the board members, with the exception of board members who were disqualified under § 6-27 when the board dealt with the matter. If a person who is to sign has objections to the declaration, the person concerned shall sign with an endorsed reservation and give an account of the objections in the declaration.\n(4) The report and the declaration under the third paragraph shall be attached to the notice of the general meeting and shall without delay be sent to the Register of Business Enterprises.\n(5) An agreement entered into contrary to the first and second paragraphs is not binding on the company if the company proves that the other contracting party understood or ought to have understood that the general meeting has not approved the agreement. Performance under an agreement that does not bind the company shall be returned. § 3-7 second paragraph applies correspondingly.\n(6) The provisions of this section do not apply to:\n1. an agreement entered into as part of the company's ordinary activity and which is based on ordinary commercial terms and principles,\n2. an agreement on the transfer of transferable securities as mentioned in the Securities Trading Act § 2-4 first paragraph at a price according to the quotation on a regulated market,\n3. an agreement approved by the Financial Supervisory Authority under the rules in the Financial Institutions Act chapter 20.\n(7) The Ministry may in regulations issue further rules on the submission of the report and declaration under the third paragraph to the Register of Business Enterprises, publication of information in the report and the declaration, a fee for registering the report and the declaration, and a fee for access."
+],
+"469ea45a55d5": [
+"Due date for the company's claim for share contributions",
+"The company's claim for contributions arises upon the subscription for shares and falls due at the time laid down in the memorandum of incorporation. This time may not be later than the time at which the company is notified to the Register of Business Enterprises, cf. § 2-18."
+],
+"1cac476926e5": [
+"Settlement of claims for contributions",
+"(1) A share contribution may not be lower than the par value of the share. If a share is subscribed for against a lower consideration, the par value of the share shall nevertheless be paid in.\n(2) An agreement to settle the claim for a contribution in ways other than those laid down in the memorandum of incorporation does not discharge the contributor. Even if it is provided in the memorandum of incorporation that the claim may be covered by set-off, such settlement does not discharge the contributor in so far as the set-off may be to the detriment of the company or its creditors."
+],
+"34ffa63d6e35": [
+"Late settlement of claims for contributions",
+"(1) In the event of late settlement of a claim for a contribution in money, the shareholder is obliged to pay interest from the due date under the Act on interest on late payment, etc.\n(2) In the event of late settlement of a claim for a contribution in assets other than money, the shareholder is obliged to compensate the company for interest calculated on the value of the contribution at the formation, cf. § 2-9.\n(3) In the event of delay in the settlement of a claim for a contribution, the board shall give the shareholder notice that the contribution must be settled within seven days calculated from the dispatch of the notice. The board shall use a satisfactorily secure method to ensure that the shareholder receives the notice. In the notice the shareholder shall be made aware of the consequences of failing to meet the time limit, cf. the fifth paragraph. If the shareholder has no known address, the demand for payment shall be announced in the Brønnøysund Register Centre's electronic publication for announcements.\n(4) If the company knows that the share has changed owner or has been charged, the holder of the right shall be notified in the same way as in the third paragraph. The same applies if an execution lien or arrest has been levied on the share.\n(5) If settlement is not made within the time limit set, the board may allow another person to subscribe for the share in return for assuming the obligation to make the contribution. If there is no reasonable prospect that the amount owed can be recovered, or the costs of recovery are not in reasonable proportion to the size of the amount, the board may instead reduce the share capital and cancel the share, unless cancellation would be contrary to § 3-1 first paragraph. If the share capital has been reduced under the second sentence, the board may within six months after the company was registered obtain corresponding cover for the share capital by a separate resolution on new subscription. Chapter 12 does not apply to the board's resolution to reduce the share capital under this paragraph."
+],
+"2516bfc109f5": [
+"Defects in contributions in assets other than money",
+"(1) If at the time of transfer there is a factual or legal defect in a contribution in assets other than money, the shareholder is obliged to compensate the company for its loss due to the defect.\n(2) If a legal defect prevents transfer, the shareholder is obliged to settle the contribution in money."
+],
+"233763568799": [
+"Lapse of claims for contributions through preclusion",
+"If the company's claim for a contribution lapses through preclusion, the board shall adopt a resolution on reduction of the share capital and cancellation of the share and, where relevant, also on new subscription. The rules in § 2-10 third paragraph apply correspondingly."
+],
+"d523ad68f362": [
+"Liability for contributions upon change of ownership of a share",
+"If a share changes owner before the claim for the contribution has been settled, the new and the previous owner become jointly and severally liable for the claim when the acquisition of the share has been notified to the company."
+],
+"6a810c3e1063": [
+"The company's right of disposal over claims for contributions, etc.",
+"The company's claim for contributions may not be transferred. Nor may it be provided as security or be subject to execution for debt."
+],
+"f36bd2cf867b": [
+"Notification of the company to the Register of Business Enterprises",
+"(1) The company shall be notified to the Register of Business Enterprises within three months after the memorandum of incorporation was signed.\n(2) Before the company is notified to the Register of Business Enterprises, share contributions shall have been made in full. This includes that the result of technical assistance, research and development work, etc. shall have been placed at the company's disposal. The notification to the Register of Business Enterprises shall state that the company has received the share contributions. This shall be confirmed by an auditor. If the share contributions are to be settled exclusively in money, the confirmation may also be given by a financial institution in Norway or in an EEA state, a lawyer or a state-authorised accountant.\n(3) If the company has not been notified to the Register of Business Enterprises by the expiry of the time limit, registration may not take place. Obligations under the memorandum of incorporation are then no longer binding. The same applies if registration is refused because of errors that cannot be corrected."
+],
+"bfe7a574b88a": [
+"Liability for notification of paid-up share capital",
+"(1) The members of the board and the person who has given confirmation under § 2-18 second paragraph are jointly and severally liable for whatever may be lacking of share contributions which in the notification to the Register of Business Enterprises are stated and confirmed to have been paid or settled in another way. This applies even if no damage has been caused.\n(2) The liability under the first paragraph does not apply to deficiencies arising from the valuation of contributions in assets other than money."
+],
+"2d0caa780eec": [
+"Rights and obligations before registration in the Register of Business Enterprises",
+"(1) Before the public limited liability company is registered, the company as such may not acquire other rights or incur other obligations towards third parties than those that follow from the memorandum of incorporation or from law.\n(2) For obligations incurred in the company's name before the registration, and for which the company is not liable under the first paragraph, those who have incurred the obligation are personally and jointly and severally liable when nothing else must be regarded as agreed with the creditor. Upon registration the company takes over the obligation.\n(3) If, before the registration, an agreement has been entered into which does not bind the company under the first paragraph, and the other party to the agreement knew that the company was not registered, that party may withdraw from the agreement if the company has not been notified to the Register of Business Enterprises within the time limit in § 2-18 or the notification is rejected before the expiry of the time limit. If the party was unaware that the company was not registered, he or she may withdraw from the agreement until the company is registered. The provisions of this paragraph may be departed from by agreement."
+],
+"a07dbbaccbc4": [
+"Share capital",
+"(1) A public limited liability company shall have a share capital of at least one million Norwegian kroner.\n(2) The share capital shall be divided into one or more shares to which the rights as a shareholder are attached. The shares shall be of equal amount."
+],
+"392ebe3d5662": [
+"Reserve for unrealised gains",
+"(1) The company shall have a reserve for unrealised gains. If the company values assets at fair value, it shall allocate to the reserve a positive difference between the book value of each individual asset or group of assets and their acquisition cost, having regard to the effect of deferred tax. This applies correspondingly to the valuation of debt at fair value. The company shall allocate to the reserve in the same way as under the second sentence if, by value adjustment or in another way, it enters assets in the accounts at a value that exceeds acquisition cost.\n(2) The duty to allocate to the reserve for unrealised gains does not include differences under the first paragraph connected with the valuation of:\n1. financial instruments in accordance with the Accounting Act § 5-8,\n2. monetary items in foreign currency,\n3. other items when this is laid down in regulations issued by the Ministry.\n(3) The reserve may be dissolved when and to the extent that the basis for the allocation no longer exists.\n(4) The Ministry may in regulations issue rules on the calculation of the difference under the first paragraph."
+],
+"99016b474efd": [
+"Reserve for valuation differences",
+"The company shall have a reserve for valuation differences. If the company enters company investments in a subsidiary, associated company or jointly controlled enterprise in the accounts by the equity method or the gross method, the company shall allocate to the reserve a positive difference between the book value of the investments and their acquisition cost. A difference due to a gain on a transaction between the investor and a company entered in the accounts by the equity method, the company may refrain from allocating to the reserve. Such a difference shall at no time be greater than the investor's remaining unrealised gain."
+],
+"39997301295c": [
+"Requirement of adequate equity and liquidity",
+"The company shall at all times have an equity and a liquidity that are adequate in view of the risk and extent of the activity of the company."
+],
+"2e2c15b7d8a9": [
+"Duty to act upon loss of equity",
+"(1) If it must be assumed that the equity is lower than is adequate in view of the risk and extent of the activity of the company, the board shall immediately deal with the matter. The same applies if it must be assumed that the company's equity has become less than half of the share capital. The board shall within a reasonable time convene the general meeting and give it an account of the company's financial position. If the company does not have adequate equity in accordance with § 3-4, the board shall at the general meeting propose measures to remedy this. In cases as mentioned in the second sentence, the general meeting shall be convened within six months at the latest.\n(2) If the board does not find grounds for proposing measures as mentioned in the first paragraph fourth sentence, or such measures cannot be carried out, it shall propose that the company be dissolved."
+],
+"71b8535c6823": [
+"Distribution from the company, etc.",
+"(1) Distribution from the company may only take place under the rules on dividend, capital reduction, merger or demerger of companies, and repayment after dissolution.\n(2) Any transfer of value that directly or indirectly benefits the shareholder is regarded as a distribution. The value shall be calculated according to fair value on the day of the transfer.\n(3) When provisions of this Act set limits as to amount on the right to make distributions from the company, it is the book value of an asset that is decisive in the assessment of whether the value lies within the limits. The Ministry may in regulations lay down that another value may be used as a basis in relation to distributions specified in more detail.\n(4) The Ministry may in regulations issue rules on the calculation of unrestricted and restricted equity when the annual accounts are kept in a currency other than Norwegian kroner."
+],
+"7665b2089114": [
+"Unlawful distributions",
+"(1) If a distribution from the company has taken place contrary to the provisions of the Act, the recipient shall return what has been received. In the case of distribution of dividend or repayment after capital reduction, merger, demerger or dissolution, this nevertheless does not apply if the recipient, when the distribution was received, neither understood nor ought to have understood that it was unlawful.\n(2) A person who on behalf of the company contributes to a decision on or the implementation of an unlawful distribution, and who understood or ought to have understood that the distribution is unlawful, is liable for the distribution being returned to the company. The liability may be reduced under the Act on compensation for damage § 5-2."
+],
+"0b50494aa962": [
+"Agreements between unlisted companies and shareholders or members of the company's management, etc.",
+"(1) This section applies to companies that do not have shares admitted to trading on a regulated market. The Ministry may in regulations lay down that the section shall not apply to companies with shares admitted to trading on a corresponding market outside the EEA or on other types of trading venues.\n(2) The board shall approve agreements between the company and a shareholder, a shareholder's parent company, a board member or the general manager where the company's performance at the time the agreement is entered into has a fair value greater than 2.5 per cent of the balance sheet total in the company's most recently approved annual accounts. The same applies to agreements between the company and:\n1. a closely related party of anyone mentioned in the first sentence,\n2. a person acting by agreement with anyone mentioned in the first sentence.\n(3) The threshold value under the second paragraph first sentence may be based on an interim balance sheet under § 8-2 a first paragraph which has been registered in and announced by the Register of Company Accounts. If the company has not adopted annual accounts or an interim balance sheet, the threshold value is 2.5 per cent of the total par value and premium of the shares the company has issued.\n(4) The board shall ensure that a report on the agreement is prepared under the rules in the Limited Liability Companies Act § 2-6 first and second paragraphs. The board shall make a declaration that the agreement is in the interest of the company, that there is reasonable correspondence between the value of the consideration the company shall give and the value of the consideration the company shall receive, and that the requirement of adequate equity and liquidity in § 3-4 will be met. The report and the declaration shall be dated and signed by all the board members, with the exception of board members who were disqualified under § 6-27 when the board dealt with the matter. If a person who is to sign has objections to the report or the declaration, the person concerned shall sign with an endorsed reservation and give an account of the objections in the report.\n(5) The report and the declaration under the fourth paragraph shall without delay be sent to all shareholders with a known address and to the Register of Business Enterprises.\n(6) An agreement entered into contrary to the second paragraph is not binding on the company if the company proves that the other contracting party understood or ought to have understood that the board has not approved the agreement. Performance under an agreement that does not bind the company shall be returned. § 3-7 second paragraph applies correspondingly.\n(7) The provisions of this section do not apply to:\n1. an agreement entered into as part of the company's ordinary activity and which is based on ordinary commercial terms and principles,\n2. an agreement where the company's performance at the time the agreement is entered into has a fair value that amounts to less than 100,000 kroner,\n3. an agreement entered into in accordance with the rules in § 2-4, cf. § 2-6, § 2-10 a and § 10-2,\n4. an agreement on salary and remuneration to the general manager and an agreement as mentioned in § 6-10,\n5. an agreement on the transfer of transferable securities as mentioned in the Securities Trading Act § 2-4 first paragraph at a price according to the quotation on a regulated market,\n6. an agreement covered by § 8-7 fourth paragraph first sentence nos. 2 and 3, cf. second sentence, if the parent company or the legal person owns all the shares in the company,\n7. an agreement entered into in accordance with the rules laid down in or pursuant to § 8-10,\n8. an agreement approved by the Financial Supervisory Authority under the rules in the Financial Institutions Act chapter 20.\n(8) The Ministry may in regulations issue further rules on the submission of the report and declaration under the fourth paragraph to the Register of Business Enterprises, publication of information in the report and the declaration, a fee for registering the report and the declaration, and a fee for access."
+],
+"e944bcb1ef75": [
+"Intra-group transactions",
+"(1) Transactions between companies in the same group shall be based on ordinary commercial terms and principles. Material agreements between group companies shall be in writing.\n(2) Costs, losses, income and gains that cannot be attributed to any particular group company shall be distributed between the group companies as good business practice indicates.\n(3) Distribution of dividend and group contributions from a group company to the parent company and other companies in the group shall not in any one accounting year in total exceed the limit under § 8-1."
+],
+"0b5c869e3173": [
+"Scope",
+"The provisions of §§ 3-11 to 3-18 apply when a company with shares admitted to trading on a regulated market situated or operating in the EEA is to enter into a material agreement with a related party. The Ministry may in regulations lay down that the provisions shall also apply to companies with shares admitted to trading on a corresponding market outside the EEA or on other types of trading venues. The provisions of § 3-19 apply when a subsidiary of a company as mentioned in the first sentence or in regulations enters into a material agreement with a related party of the parent company."
+],
+"131d8d380afd": [
+"What constitutes a material agreement",
+"(1) A material agreement means an agreement where the company's performance at the time the agreement is entered into has a fair value greater than 2.5 per cent of the balance sheet total in the company's most recently approved annual accounts.\n(2) The threshold value under the first paragraph may be based on an interim balance sheet under § 8-2 a first paragraph which has been registered in and announced by the Register of Company Accounts. If the company has not adopted annual accounts or an interim balance sheet, the threshold value is 2.5 per cent of the total par value and premium of the shares the company has issued.\n(3) In the assessment of whether an agreement is material under the first paragraph, agreements which the company or another undertaking in the same group or group of undertakings, cf. § 8-7 fourth paragraph no. 3, has entered into with the same related party in the same accounting year shall be counted together. An agreement as mentioned in § 3-16 no. 1 and nos. 3 to 10 which the company or an undertaking as mentioned in the first sentence has entered into shall not be included."
+],
+"6c9df4a5b930": [
+"Who is a related party",
+"A related party means anyone stated to be a closely related party in the Accounting Act § 7-30b or in regulations issued pursuant to that provision."
+],
+"61e0ad575ae5": [
+"Approval of the agreement",
+"A material agreement between the company and a related party shall be approved by the general meeting. In the vote, voting rights may not be exercised for shares owned by the related party or by another undertaking in the same group or group of undertakings, cf. § 8-7 fourth paragraph no. 3, as the related party."
+],
+"761d4730c131": [
+"Report on the agreement, etc.",
+"(1) The board shall ensure that a report on the agreement is prepared under the rules in § 2-6 first and second paragraphs. The board shall make a declaration that the agreement is in the interest of the company, that there is reasonable correspondence between the value of the consideration the company shall give and the value of the consideration the company shall receive, and that the requirement of adequate equity and liquidity in § 3-4 will be met. The declaration shall be dated and signed by all the board members, with the exception of board members who were disqualified under § 6-27 when the board dealt with the matter. If a person who is to sign has objections to the declaration, the person concerned shall sign with an endorsed reservation and give an account of the objections in the declaration.\n(2) The report and the declaration under the first paragraph shall be attached to the notice of the general meeting, and shall without delay be sent to the Register of Business Enterprises.\n(3) The Ministry may in regulations issue further rules on the submission of the report and declaration under the first paragraph to the Register of Business Enterprises, publication of information in the report and the declaration, a fee for registering the report and the declaration, and a fee for access."
+],
+"fba621bb845e": [
+"Publication of a notice of the agreement",
+"(1) The board shall ensure that a notice of the agreement is prepared which shall at least give information on:\n1. the name of the related party, the relationship between the company and the related party, the date on which the agreement was entered into and the value of the agreement,\n2. circumstances that may be of significance for assessing whether the agreement is in the interest of the company, and\n3. circumstances that may be of significance for assessing whether the agreement is reasonable for shareholders who are not a party to the agreement.\nThe notice shall be dated and signed by all the board members, with the exception of a board member who was disqualified under § 6-27 when the board dealt with the matter. If a person who is to sign has objections to the notice, the person concerned shall sign with an endorsed reservation.\n(2) The notice shall be published on the company's website without delay after the agreement has been entered into. The company may defer publication of the notice under the rules in the Securities Trading Act § 5-3. The notice shall remain public on the website for as long as the agreement lasts, but nevertheless not for less than five years. Instead of publication on the company's website, the notice may be published under the rules in the Securities Trading Act chapter 5 division I.\n(3) If a notice under the first and second paragraphs is due to agreements having been counted together under § 3-11 third paragraph, the notice shall contain information on all of these agreements. This nevertheless does not apply to an agreement that has previously been published under the second paragraph."
+],
+"99dd288ea94d": [
+"Exceptions",
+"The provisions of §§ 3-13 to 3-15 do not apply to:\n1. an agreement entered into as part of the company's ordinary activity and which is based on ordinary commercial terms and principles,\n2. an agreement where the company's performance at the time the agreement is entered into has a fair value that amounts to less than 250,000 kroner,\n3. an agreement entered into in accordance with the rules in § 2-4, cf. § 2-6, § 2-10 a and § 10-2,\n4. an agreement as mentioned in §§ 6-10 and 6-16 a,\n5. an agreement on the transfer of transferable securities as mentioned in the Securities Trading Act § 2-4 first paragraph at a price according to the quotation on a regulated market,\n6. an agreement covered by § 8-7 fourth paragraph first sentence nos. 2 and 3, cf. second sentence, if the parent company or the legal person owns all the shares in the company,\n7. an agreement entered into in accordance with the rules laid down in or pursuant to § 8-10,\n8. an agreement entered into with a wholly owned subsidiary,\n9. an agreement entered into with a partly owned subsidiary, if none of the company's related parties has an interest in the subsidiary,\n10. an agreement approved by the Financial Supervisory Authority under the rules in the Financial Institutions Act chapter 20."
+],
+"a2d634d7ab58": [
+"Periodic assessment of agreements entered into as part of the company's ordinary activity",
+"The board shall, in the annual report and the half-yearly report under the Securities Trading Act §§ 5-5 and 5-6, state whether an agreement that was covered by § 3-16 no. 1 when the agreement was entered into no longer meets the conditions for exception."
+],
+"261586e24fe0": [
+"Legal effect of contravention",
+"(1) An agreement entered into contrary to § 3-13 is not binding on the company if the company proves that the other contracting party understood or ought to have understood that the general meeting has not approved the agreement.\n(2) Performance under an agreement that does not bind the company under the first paragraph shall be returned. § 3-7 second paragraph applies correspondingly."
+],
+"543ff0d07c0b": [
+"Publication of a notice of material agreements entered into between the company's subsidiaries and the company's related parties",
+"(1) This section applies where a subsidiary of a company with shares admitted to trading on a regulated market enters into a material agreement with a related party of the parent company as mentioned in § 3-12. The Ministry may in regulations lay down that the section shall also apply to subsidiaries of a company with shares admitted to trading on a corresponding market outside the EEA or on other types of trading venues.\n(2) A material agreement in this section means an agreement where the subsidiary's performance at the time the agreement is entered into has a fair value greater than 2.5 per cent of the balance sheet total in the parent company's most recently approved annual accounts. The threshold value under the first sentence may be based on an interim balance sheet which the parent company has had prepared according to the rules in § 8-2 a first paragraph and which has been registered in and announced by the Register of Company Accounts. If the parent company has not adopted annual accounts or an interim balance sheet, the threshold value is 2.5 per cent of the total par value and premium of the shares the parent company has issued.\n(3) In the assessment of whether an agreement is material under the second paragraph, agreements which the subsidiary or another undertaking in the same group or group of undertakings, cf. § 8-7 fourth paragraph no. 3, has entered into with the same related party in the same accounting year shall be counted together. An agreement as mentioned in § 3-16 no. 1 and nos. 3 to 10 which the subsidiary or an undertaking as mentioned in the first sentence has entered into shall not be included.\n(4) The board of the parent company shall ensure that a notice of the agreement is prepared, which shall at least give information on:\n1. who the parties to the agreement are, the relationship between the parent company and the related party, the date on which the agreement was entered into and the value of the agreement,\n2. circumstances that may be of significance for assessing whether the agreement is in the interest of the parent company, and\n3. circumstances that may be of significance for assessing whether the agreement is reasonable for shareholders of the parent company who are not a party to the agreement.\nThe notice shall be dated and signed by all the board members of the parent company, with the exception of a board member who was disqualified under § 6-27 when the board dealt with the matter. If a person who is to sign has objections to the notice, the person concerned shall sign with an endorsed reservation.\n(5) The notice shall be published on the parent company's website without delay after the agreement has been entered into. The parent company may defer publication of the notice under the rules in the Securities Trading Act § 5-3. The notice shall remain public on the website for as long as the agreement lasts, but nevertheless not for less than five years. Instead of publication on the parent company's website, the notice may be published by the parent company under the rules in the Securities Trading Act chapter 5 division I.\n(6) If a notice under the fourth and fifth paragraphs is due to agreements having been counted together under the third paragraph, the notice shall contain information on all of these agreements. This nevertheless does not apply to an agreement that has previously been published under the fifth paragraph.\n(7) The fourth and fifth paragraphs do not apply to an agreement as mentioned in § 3-16 which the subsidiary enters into."
+],
+"e016dc518071": [
+"The principle of equality/share classes",
+"(1) All shares carry equal rights in the company. The articles of association may nevertheless provide that there shall be shares of different kinds (several share classes). In that case the articles of association shall state what distinguishes the share classes, and the total par value of the shares within each class.\n(2) The articles of association may provide that it shall be possible to exchange shares in one share class for shares in another class."
+],
+"985a27aeb7e8": [
+"Entry in the register of shareholders as a condition for exercising shareholder rights",
+"(1) The acquirer of a share may only exercise the rights that belong to a shareholder when the acquisition has been entered in the register of shareholders, or when the acquisition has been notified and proved without this being prevented by the provisions of §§ 4-16 to 4-23. This nevertheless does not apply to the right to dividend and other distributions and the right to new shares upon a capital increase.\n(2) Upon change of ownership, the acquirer and the transferor may agree that the transferor may exercise rights as a shareholder until these pass to the acquirer."
+],
+"04c439613756": [
+"Shares in co-ownership",
+"If several persons own a share in co-ownership, they must appoint a single co-owner to act as shareholder in relation to the company, unless otherwise provided in the articles of association."
+]
+}
+}

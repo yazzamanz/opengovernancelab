@@ -1,0 +1,455 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"816c5c904c2a": [
+"Art 1",
+"Bankruptcy opened in one of the contracting states shall also include the debtor's assets in the other states.\nWith regard to such assets, unless otherwise provided in the following articles, the statutory provisions in force in the first-mentioned state shall apply concerning the restrictions that the bankruptcy entails on the debtor's right to dispose of his assets, concerning what belongs to the estate or may be brought into the estate through avoidance, concerning the debtor's rights and duties during the bankruptcy, concerning the management and administration of the estate, concerning the right of creditors and other holders of rights to satisfaction in the bankruptcy, concerning distributions, concerning composition and concerning the closing of the bankruptcy.\nAssets which, under the law of the state where they are located, cannot serve to satisfy creditors at all, may not be brought into the estate."
+],
+"166b8cfa2175": [
+"Art 2",
+"If a bankruptcy that includes assets in any of the other states has been opened in one of the states, the administration of the bankruptcy estate should without delay announce the bankruptcy order by insertion in the official gazette of that state. In accordance with the law in force there, the administration should also arrange for registration or entry in the land register, ship register or other public register.\nSeparate notification of the bankruptcy should, as soon as possible, be sent to all known creditors in the other states in so far as the claims are not taken into account without being lodged. Creditors in the other states shall likewise be notified of objections raised against their claims."
+],
+"aeed8ce3925d": [
+"Art 3",
+"The courts of the contracting states shall, on the petition of the administration of a bankruptcy estate in one of the other states, arrange for the registration of assets located in the country, for the temporary safekeeping of the items and for the sale of items that cannot suitably be stored.\nOtherwise, the administration of a bankruptcy estate may, with regard to items located in a state other than that in which the bankruptcy has been opened, require assistance from the authorities in the same cases as the administration of a domestic bankruptcy estate.\nThe petition may be addressed directly to the competent authority. Payment of the costs may, if necessary, be required in advance.\nDocuments drawn up in Finnish or Icelandic shall be accompanied by a certified translation into Danish, Norwegian or Swedish."
+],
+"33bd10fef47a": [
+"Art 4",
+"Questions as to whether registration or entry in the land register is necessary for legal transactions which the debtor has undertaken before the bankruptcy concerning real property with appurtenances to be valid against the bankruptcy estate, and questions concerning avoidance of such legal transactions, are decided under the law of the state where the property is situated. The same applies to questions as to whether registration of the bankruptcy is necessary to prevent legal transactions which the debtor undertakes during the bankruptcy with regard to such property from having effect for the estate. The corresponding questions concerning a registered ship, a ship under construction, an aircraft or a share in such are decided under the law of the state where the craft is registered.\nIf registration, recording or other public notice is necessary under the law of one of the states for the transfer or non-possessory pledging of movable property other than that mentioned in the first paragraph to be valid against the bankruptcy estate, the law of that state shall apply to questions as to whether such a legal transaction is invalid or voidable, provided that the item is located there when the bankruptcy is opened.\nQuestions concerning the effect of the bankruptcy on the right acquired by execution or distraint are decided under the law of the state where the proceedings were held."
+],
+"ce83c4a5f5b3": [
+"Art 5",
+"Questions concerning the right of a chargeholder to seek satisfaction from the charged asset during the bankruptcy are decided under the law of the state where the charged asset is located when the bankruptcy is opened. This provision applies correspondingly to questions concerning satisfaction through a right of retention.\nThe effect of the bankruptcy on the right to continue enforcement pursuant to execution or distraint is determined by the law of the state where the proceedings were held."
+],
+"b48d6fb374c0": [
+"Art 6",
+"The procedure for the sale of assets belonging to the bankruptcy estate is determined by the law of the state where the items are located."
+],
+"95fc460dafbd": [
+"Art 7",
+"Questions as to whether a claim has priority for satisfaction from specific items which, when the bankruptcy is opened, are located in another of the states, and questions concerning the ranking between special rights of priority, charges and other security rights in such items, are decided under the law of the state where the items are located when the bankruptcy is opened. The special rights mentioned here rank ahead of general rights of priority.\nNotwithstanding the first paragraph, in Norway, Denmark, Finland and Sweden the choice-of-law rules in the maritime codes of the respective countries apply to priority for rights in ships and ships under construction. The same applies to other effects in relation to third parties.\nQuestions concerning priority for taxes and other public charges imposed in one of the states other than that in which the bankruptcy has been opened are decided under the law of the state where they were imposed. If the right of priority is special, the ranking is determined under the first paragraph. If it is general, the claim is satisfied from the assets in the state where the tax or charge was imposed, less a share of the estate's total preferential claims against the estate and bankruptcy claims with general priority, apart from taxes and other public charges. The share to be deducted is determined by the ratio between the assets in the state where the tax or charge was imposed and the total assets of the bankruptcy estate. As regards the ranking between general priority for taxes and the special rights mentioned in the first paragraph, the law of the state where the tax was imposed applies, notwithstanding what is provided there."
+],
+"32ff83104b5a": [
+"Art 8",
+"In so far as the application of the foregoing provisions depends on where an asset is located, a claim belonging to the bankruptcy debtor shall be deemed to be in the state where the bankruptcy has been opened. If the claim is attached to an instrument of debt or other document which it is necessary to present in order to be able to assert it, it is nevertheless deemed to be in the state where the document is located.\nRegistered ships, ships under construction or aircraft are deemed to be in the state of registration, but not in the application of article 6."
+],
+"8a66d447edac": [
+"Art 9",
+"This Convention does not apply to questions concerning the right or duty of a bankruptcy estate to become a party to an agreement concluded by the debtor which has not been fully performed by both sides when the bankruptcy is opened."
+],
+"63e90f223426": [
+"Art 10",
+"The recognition and enforcement of a judgment or settlement concerning the avoidance or setting aside of the creation of rights on account of a bankruptcy opened in one of the states is governed by the law of the state where recognition or enforcement is sought.\nA final and enforceable decision by which a court in one of the states confirms a composition in bankruptcy shall have binding effect in the other states as well.\nThese provisions apply regardless of whether the bankruptcy includes assets in one or more of the states."
+],
+"279f08e35835": [
+"Art 11",
+"The provisions of the Convention on ships and ships under construction also apply to things which, without being ships or ships under construction, are registered in the ship register or the shipbuilding register of a contracting state.\nThe provision of the Convention on aircraft also applies to spare parts that are encumbered together with the aircraft."
+],
+"4e4df73441c4": [
+"Art 12",
+"This Convention also applies to the public liquidation of banks, provided that the liquidation, under the law of the state where the bank has its registered office, excludes bankruptcy proceedings.\nThe announcement prescribed by article 2 should contain a statement that the liquidation is of such a kind that it is covered by the Convention."
+],
+"978a5f016ee9": [
+"Art 13",
+"If bankruptcy is opened in a contracting state in respect of a debtor who does not have, or at his death did not have, his residence in the state, or in respect of a legal person that does not have its registered office there, this shall be stated in the bankruptcy order. In that case the Convention does not apply to the bankruptcy. It may be continued notwithstanding a bankruptcy subsequently opened in another of the states."
+],
+"61f6dc61a999": [
+"Art 14",
+"The expression the administration of a bankruptcy estate in this Convention also includes the bankruptcy court (the probate court) and the bankruptcy judge."
+],
+"0ac31357f827": [
+"Art 15",
+"Public composition proceedings opened in one of the states preclude the opening of bankruptcy and composition proceedings in the other states and entail there the same restrictions on the right to enforcement as domestic composition proceedings.\nIf the composition proceedings lead to confirmation of a composition, this shall be binding in the other states as well. The rules on avoidance in public composition proceedings that apply in the state where the composition was concluded apply in so far as items in the other states are concerned. Article 4 nevertheless applies correspondingly to items mentioned there.\nThe provisions of articles 2, 10 and 13 apply correspondingly."
+],
+"f922964e4833": [
+"Art 16",
+"If the petition for bankruptcy or composition proceedings was received by the court before the entry into force of the Convention, the Convention does not apply."
+],
+"763b8918d33b": [
+"Art 17",
+"The Convention shall be ratified, and the instruments of ratification shall be deposited in the archives of the Danish Ministry of Foreign Affairs as soon as possible.\nThe Convention enters into force between the ratifying states on the 1 January or the 1 July that occurs when three months have elapsed after at least three of the states have deposited their instruments of ratification. In relation to states ratifying later, the Convention enters into force on the 1 January or the 1 July that occurs when three months have elapsed from the deposit of the instrument of ratification.\nEach of the states may, in relation to each of the others, denounce the Convention with one year's notice, to cease on the following 1 January or 1 July."
+],
+"22e3f732a898": [
+"",
+"I. Inheritance and wills."
+],
+"579b95269ed9": [
+"",
+"II. The deceased's debts."
+],
+"0ca9375fae83": [
+"",
+"III. Administration of estates."
+],
+"50b05c2bc3a1": [
+"Art 1",
+"The provisions of this Convention apply to questions concerning inheritance and wills after a person who at his death was a national of and was resident in a contracting state, unless otherwise provided by Regulation (EU) No 650/2012 of the European Parliament and of the Council on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement of authentic instruments in matters of succession and on the creation of a European Certificate of Succession."
+],
+"dda0aae9118c": [
+"Art 2",
+"When the deceased has not determined otherwise under article 3, questions concerning the right to inherit from him or her are governed by the law of the contracting state where he or she was resident at his or her death.\nIf, exceptionally, it is clear from all the circumstances of the case that the deceased at his or her death manifestly had a closer connection with another contracting state than with the state whose law should apply in accordance with the first paragraph, the law of that other state shall apply to the question of the right to inherit."
+],
+"985788e0fe62": [
+"Art 3",
+"A testator may determine that the right to inherit from him or her shall follow the law of the contracting state of which she or he is a national at the time of the determination or at his or her death.\nA testator who is a national of several contracting states may choose the law of one of the states of which he or she is a national at the time of the determination or at his or her death.\nIf the testator has determined that the law of a non-contracting state shall apply, the validity of the determination is examined in each contracting state under the general rules that apply there."
+],
+"622ae8ea1333": [
+"Art 3a",
+"To be valid, a determination of the applicable law shall be made in the form that applies to a will or be evident from the terms of a will. To be valid, a revocation of the determination shall be made in the form that applies to the revocation of a will. As regards the examination of whether the determination or the revocation is valid, reference is made to article 8."
+],
+"25dce5b61158": [
+"Art 3b",
+"A contracting state may decide that a determination of the applicable law under article 3, made by a testator resident in that state at the time of the determination, applies to the testator's spouse or cohabitant in the administration of an estate in that state only if the determination has been communicated to that spouse or cohabitant."
+],
+"3c350cc33a07": [
+"Art 8",
+"The testator's will is regarded as valid as to form when it satisfies the formal requirements of the law of the place where the will was made or where the testator had his residence either when it was made or at his death, or of a state of which the testator was a national either when it was made or at his death. In so far as the will concerns real property, it shall also be regarded as valid as to form when it satisfies the formal requirements of the law of the place where the property is situated.\nThe rules in the first paragraph apply correspondingly to the amendment or revocation of a will. The revocation shall also be regarded as valid as to form when it meets the requirements of the legislation under which the revoked will was valid as to form according to the rules in the first paragraph.\nIf the testator, under the law of a non-contracting state, had his domicile in that state, this may be relied on instead of residence in the cases covered by the first and second paragraphs.\nIf a question otherwise arises under the first, second or third paragraph of applying the law of a non-contracting state, the general rules that apply in this field in each contracting state are applied instead."
+],
+"5d19f4d77454": [
+"Art 9",
+"A question concerning the testator's capacity to make or revoke a will is assessed under the law of the contracting state whose law under article 2 or 3 shall apply to questions concerning the right to inherit from the deceased. The testator shall also be regarded as having had capacity to make or revoke the will if he or she had such capacity under the law of the contracting state where he or she was resident at the time of the making or the revocation. If the testator was resident in a non-contracting state at the relevant time, the general rules that apply in each contracting state are applied."
+],
+"5fa817b4d5e7": [
+"Art 10",
+"A question concerning the invalidity of the will or the revocation on account of the testator's state of mind or on account of fraud, mistake, duress or other undue influence is assessed under the law of the one of the states where the testator was resident when the will was made or revoked. If the testator was resident in a non-contracting state at the relevant time, the general rules that apply in each contracting state are applied."
+],
+"3d2c6435b436": [
+"Art 11",
+"If a national of a contracting state was resident in Finland or Sweden at his death, the law in force there shall apply to questions concerning the contesting of a will (an heir who wishes to challenge the validity of a will must bring an action within a certain time after the will has been served on him).\nProvisions of Norwegian law to the effect that the right under a will and objections to the validity of a will shall be asserted within certain time limits also apply to a will of a national of another of the states, provided that he or she was resident in Norway at the time of death."
+],
+"60fdda7b7d9f": [
+"Art 12",
+"If the deceased has entered into an inheritance agreement or made a gift mortis causa, or a waiver of inheritance has been given to the deceased, the binding effect of the agreement or the gift shall be assessed under the law of the state which, at the time of the agreement or the gift, under article 2 or 3 applied to the right to inherit from him or her.\nThe same applies to questions as to whether assets that an heir has received from the deceased while the latter was alive shall be regarded as an advance on inheritance.\nIf a question arises under the first or second paragraph of applying the law of a non-contracting state, the general rules that apply to this in each individual contracting state are applied."
+],
+"af70265210df": [
+"Art 13",
+"The special rules that apply in any of the states concerning the right of an heir to real property with appurtenances, or concerning the right of a testator to dispose of such property by will in favour of particular heirs, apply to property in that state.\nThe right to make fideicommissary dispositions of real property by will, or other dispositions of real property in favour of unborn persons, is likewise assessed under the law of the state where the property is situated. This Convention does not apply to the right to make such dispositions of anything other than real property."
+],
+"26921c4befa1": [
+"Art 14",
+"If there are adopted children after a national of one of the states, and the adoption licence was granted in one of these states with a reservation of the right of the adopter to dispose of his estate notwithstanding the adoption, this reservation shall be valid in the other states as well."
+],
+"ecf20f5d258c": [
+"Art 16",
+"Questions concerning limitation of the right to inheritance or a legacy from a deceased person are governed by the law of the state which under article 2 or 3 applies to the right to inherit from him or her."
+],
+"2047fc9200ad": [
+"Art 17",
+"Questions concerning an heir's liability for debts after a national of a contracting state, or for the fulfilment of a legacy or testamentary direction, are governed by the law of the contracting state where he or she was resident at his or her death."
+],
+"938dc5d5d94d": [
+"Art 18",
+"A preclusive notice to creditors issued in the estate does not have effect for known claims when the creditor is resident in one of the other states and has not in time received separate notification of the notice and its effect or in some other way become aware of it."
+],
+"50acb126d924": [
+"Art 19",
+"The administration of a deceased person's estate and the division between the heirs of the deceased and a surviving spouse shall, when the deceased was a national of a contracting state, take place under the law of the contracting state where he or she was resident at his or her death, and shall come under the courts or another authority of that state in so far as the law assigns the administration to the court or the authority.\nIf a surviving spouse who is a national of one of the states has remained in possession of an undivided estate, and the estate is to be divided, the administration takes place under the law of the one of the states where the surviving spouse is, or at his or her death was, resident, and, to the extent that the law so prescribes, with the participation of the courts of that state.\nThe administration of the estate shall also include assets located in the other contracting states."
+],
+"c791e88ed680": [
+"Art 20",
+"A surviving spouse's right on division to take out specific assets with or without consideration is assessed under the law that under article 19 governs the administration of the estate. The same applies to the spouse's right on division to obtain a deferral of payment of a share of the inheritance in return for the heir being given a charge for his claim, but so that a charge on assets located in the other states may be created only under the rules that apply there."
+],
+"2f5a5820956c": [
+"Art 21",
+"A dispute concerning the right to inheritance or a legacy after a person who was a national of one of the states and was resident in one of them, concerning a surviving spouse's rights or concerning a claim asserted against the estate and not against the beneficiaries of the estate personally, comes under the courts of the state whose law under article 19 governs the administration of the estate.\nIf the parties agree, the dispute may be brought in another of the states unless the estate is being administered by a court, an executor, an estate administrator or an estate investigator or division officer appointed by the court, or the dispute concerns a challenge to the division of such an estate. An action concerning the validity of a will of a testator who was resident in Finland or Sweden (contesting of a will) may not be brought in the other states. The same applies to a challenge to the division after a deceased person who was resident in Finland (contesting)."
+],
+"2c5868e042da": [
+"Art 22",
+"If there are assets belonging to the estate in one of the states other than that whose law governs the administration of the estate, the courts of the state where the items are located shall, on petition, arrange for the registration and temporary safekeeping of the items and for the sale of items that cannot suitably be stored. Otherwise, the authorities of the last-mentioned state shall, on petition, provide assistance in the administration of the estate to the extent that this may be required under the law of that state.\nThe petition may be addressed directly to the competent authority. Payment of the costs may, if necessary, be required in advance. Documents drawn up in Finnish or Icelandic shall be accompanied by a certified translation into Danish, Norwegian or Swedish.\nIf the death occurred in a state other than that in which the deceased was resident, the effects left behind shall, even without a petition, be taken into safekeeping under the rules in force at the place."
+],
+"8f8353fc4a50": [
+"Art 23",
+"If a deceased person's estate as mentioned in article 19 is being administered by an estate administrator in Denmark or is under public administration in Iceland or Norway, statutory provisions that restrict a creditor's right to enforcement against the estate shall also apply with regard to assets located in a state other than that in which the estate is being administered. However, this does not apply to the right to recover taxes or other public charges imposed in the state where the items are located, or the right to obtain satisfaction from items in which the creditor has a charge or right of retention."
+],
+"3ded1b4d806b": [
+"Art 24",
+"If a deceased person's estate as mentioned in article 19 is being administered by an estate administrator in Denmark or is under public administration in Iceland or Norway, the provisions of article 7 of the Convention on bankruptcy of 7 November 1933 apply correspondingly in deciding questions concerning priority for claims."
+],
+"cc9e9fe72f48": [
+"Art 25",
+"Statutory provisions in one of the states to the effect that registration is necessary for rights acquired by legal transaction or by execution or distraint to be valid against a deceased person's estate do not apply to assets which at the time of death are located in the other states."
+],
+"a30faef05a07": [
+"Art 26",
+"In so far as the application of the foregoing provisions depends on where an asset is located, a claim that belonged to the deceased shall be deemed to be in the state whose law under article 19 governs the administration of the estate. If the claim is attached to an instrument of debt or other document whose presentation is necessary in order to assert it, it is nevertheless deemed to be in the state where the document is located.\nA registered ship or aircraft is deemed to be in the state where it has its home port."
+],
+"4ce8d01ff2cd": [
+"Art 27",
+"If a court in one of the states has decided that an estate as mentioned in article 19 shall be administered by a court, probate court, estate administrator, executor or estate investigator, or that it shall be left to the beneficiaries of the estate themselves, or be divided with the participation of a division officer, the decision is binding in the other states as well."
+],
+"394a2fb2fcf1": [
+"Art 28",
+"The law of the state where recognition or enforcement is to take place applies to the recognition and enforcement of decisions and settlements concerning the right to inheritance or a legacy, concerning a surviving spouse's rights, concerning the administration of a deceased person's estate and concerning liability for a deceased person's debts."
+],
+"ee16e2ff8505": [
+"Art 29",
+"This Convention does not apply when the deceased died before the entry into force of the Convention, nor when a surviving spouse has remained in possession of an undivided estate and the spouse who died first died before the said time."
+],
+"a608bb2bf616": [
+"Art 30",
+"The Convention shall be ratified, and the instruments of ratification shall be deposited in the archives of the Danish Ministry of Foreign Affairs as soon as possible.\nThe Convention enters into force between the ratifying states on the 1 January or the 1 July that occurs when three months have elapsed after at least three of the states have deposited their instruments of ratification. In relation to states ratifying later, the Convention enters into force on the 1 January or the 1 July that occurs when three months have elapsed from the deposit of the instrument of ratification.\nEach of the states may, in relation to each of the others, denounce the Convention with one year's notice, to cease on the following 1 January or 1 July."
+],
+"438e731667ee": [
+"",
+"If a foreign country restricts or prevents the transfer of means of payment to Norway, the Ministry of Finance may make the provisions found necessary for Norwegian claims in the country concerned to be satisfied by set-off against claims in Norway.\nIf a foreign country, through currency restrictions, places obstacles in the way of the free exchange of goods between that country and Norway, the Ministry of Finance may decide that the country's claims in Norway may be used only to satisfy Norwegian claims in the country concerned, and make the provisions found necessary for the implementation of this."
+],
+"83b401a00a12": [
+"",
+"Contravention of provisions made pursuant to § 1 is punishable by fines or imprisonment for up to 3 months."
+],
+"999744776d95": [
+"",
+"This Act enters into force immediately. – – –."
+],
+"8620b615f079": [
+"",
+"If someone has a debt in money or securities which he is unable to discharge for a reason attributable to the creditor, he may release himself by depositing in Norges Bank in accordance with the rules in this Act.\nThe debtor has the same right if the creditor does not do what the debtor may set as a condition for paying, or there is reason to be in doubt as to who is the creditor and the debtor cannot be blamed for this uncertainty."
+],
+"d81ef069050c": [
+"",
+"If it is money that the debtor is to pay, he deposits by paying the money into a current account in the bank.\nIf the liability is in securities, he deposits by delivering such securities, without seal or lock, to the bank for safekeeping. Interest, instalments and other sums that fall due on such securities are collected by the bank and entered in a current account as money deposited under this Act. The safekeeping fee fixed by the bank is taken by it from the money thus received, and otherwise it shall be paid by the person who claims what has been deposited. The Ministry may issue rules on what else the bank shall do with the securities."
+],
+"0798441d2fa1": [
+"",
+"When the debtor deposits, he shall state the ground for the deposit, what debt it concerns and, if possible, the name of the creditor.\nIf what has been deposited is paid out to the wrong person because the debtor gave incorrect or incomplete information, he is not released from his liability. But the creditor may not claim more than the loss caused by the neglect.\nThe debtor shall notify the creditor that he has made a deposit, if this is at all possible. If he does not do so, he shall be liable for loss that this entails."
+],
+"802d787ea44f": [
+"",
+"What has been deposited shall be paid out to the creditor when he proves his right.\nIf several persons claim what has been deposited, it shall be paid out when it has been finally decided by judgment or in some other way who has the right."
+],
+"c3d68cdf27f8": [
+"",
+"The debtor may not reclaim what has been deposited, except in the case mentioned in § 6, second paragraph.\nWhen the person depositing reserves a more extensive right to reclaim, the case does not fall under this Act."
+],
+"4e9c726d2083": [
+"",
+"The creditor's right to the assets deposited lapses twenty years after the day of deposit.\nWithin one year thereafter, the person who made the deposit may reclaim them.\nIf no such claim is made, they pass to the Treasury."
+],
+"88f618893489": [
+"",
+"Special rules in other Acts on the possibility for the debtor to release himself by deposit continue to apply."
+],
+"47075095439e": [
+"",
+"The foregoing provisions apply correspondingly when dividends, liquidation shares or the like are paid in company matters."
+],
+"4014ea184fec": [
+"",
+"The Ministry of Justice, or the person it authorises, may, for the protection of Norwegian public interests, prohibit anyone who is not a Norwegian national from having access to specified areas in the realm. In the same way it may be decided that access to certain areas shall be conditional on special permission; if such a provision is also to include Norwegian nationals who are resident within the area or have permanent work there, permission as mentioned must not be refused them."
+],
+"9bf4e5a78a94": [
+"",
+"A person who with intent or through gross negligence contravenes a prohibition issued pursuant to § 1 or provisions issued for the implementation thereof is punishable by a fine or imprisonment for up to three months. In the event of repetition, or when there are several acts as mentioned in the first sentence or otherwise aggravating circumstances, the penalty is fines or imprisonment for up to one year.\nA person who lets accommodation or gives lodging for the night to someone who he knows or ought to understand is staying at the place in contravention of a prohibition or other provision under § 1 is punishable by fines or, in the event of repetition, by imprisonment for up to three months.\nA foreign national who acts in contravention of these provisions may be expelled from the realm in accordance with the Immigration Act chapter 8."
+],
+"0b5d546ccd34": [
+"",
+"Chapter I. Prize rules."
+],
+"e7603eab52c4": [
+"",
+"Chapter II. Rules of procedure, etc."
+],
+"a726fa1e8e99": [
+"",
+"Chapter III. Transitional and introductory rules."
+],
+"b027bc36564d": [
+"",
+"When a ship is good prize, the prize court shall adjudge it forfeited to the State.\nA ship that is a merchant ship and that belongs in an enemy state is good prize whatever trade it is engaged in.\nA ship that is a merchant ship and that belongs in a neutral state is not good prize unless it\na. has broken or attempted to break a blockade declared by Norway or by a state that is at war on the same side as Norway,\nb. is carrying contraband of war, cf. § 2, but so that the court may refrain from condemning the ship as prize if the circumstances of the case so warrant."
+],
+"800084420103": [
+"",
+"Contraband of war is:\na. Weapons, ammunition, military aircraft, tanks and other things which by their nature are used as aids in war or for making such aids, and which are on their way to enemy country or to an area that the enemy has occupied,\nb. such supplies and aids of all kinds as are intended to be used by enemy armed forces,\nc. other things that are regarded as contraband of war according to international custom and usage."
+],
+"ed0ecf17ff49": [
+"",
+"When cargo on board a ship is good prize, the prize court shall adjudge it forfeited to the State.\nCargo on board a ship is good prize if it is enemy property, but so that enemy cargo on a neutral ship may not be condemned as prize unless this is in accordance with international custom and usage.\nCargo that is neutral property is good prize if the ship has broken or attempted to break such a blockade as is mentioned in § 1 a or is contraband of war."
+],
+"477322d81656": [
+"",
+"The ministry concerned decides whether officers and crew of the ship that took the prize shall have a share in the gain that falls to the State."
+],
+"ea647d8d7fda": [
+"",
+"When a prize has been taken, the military authorities concerned shall without delay have proceedings brought before a prize court."
+],
+"02582d655243": [
+"",
+"The prize court at first instance is the district court."
+],
+"2fe0fd8456d3": [
+"",
+"A prize case shall be brought at the place to which the prize has been brought in, or where the ship or the goods to which the case relates are at the time the case is brought."
+],
+"168b130b4058": [
+"",
+"The conduct of the case is governed by the rules in the Dispute Act, with the deviations laid down in this Act."
+],
+"e6fe003f765a": [
+"",
+"The county governor decides who shall conduct the case for the State, either an advocate or a senior official of the prosecuting authority.\nIf the opposing party does not appear, the court appoints counsel for him."
+],
+"7e56057f6336": [
+"",
+"Summonses and notices to a party who has no known place of residence in the realm shall be given in the manner that the court considers proper according to the circumstances of the individual case. The same applies when it is impossible to reach the party in the ordinary way."
+],
+"a56a100eb6a3": [
+"",
+"The court shall proceed with a prize case as soon as possible. Court holidays do not apply. There shall be no mediation in the conciliation board."
+],
+"55509933fd9c": [
+"",
+"Ship and cargo shall be kept in safe custody until final judgment has been given in the case, unless the ministry concerned decides otherwise in a particular case.\nWhat is laid down in the first paragraph does not prevent ship and cargo from being expropriated under the rules that apply to Norwegian property.\nThe court may decide that cargo which does not tolerate storage shall be sold through the enforcement authority under the rules on forced sale as far as appropriate or in another proper manner. The provisions of the Enforcement Act § 8-16 first paragraph do not apply in this case. Likewise, after the military authority concerned has stated its opinion, the court may decide that ship or cargo shall be sold, if the judges consider that there is a danger that the enemy may get hold of or have the opportunity to destroy the ship or the cargo.\nThe rules in the preceding paragraph apply in the same way when the owner does not collect a ship or cargo released by final judgment. In such cases ship and cargo may likewise be sold if the owner has not collected them within a reasonable time after the release."
+],
+"1358f245e8b0": [
+"",
+"When ship or cargo is expropriated or sold under the rules in § 12 second to fourth paragraphs, the court shall deposit the proceeds of sale in Norges Bank or, if that is not possible, secure the money in another way according to its best judgement. If the sale was made while the case was pending, the person entitled to the money shall receive it when final judgment has been given."
+],
+"427b4bd7168b": [
+"",
+"This Act enters into force immediately."
+],
+"dc802694c0cb": [
+"",
+"The provisions of the National Insurance Act on occupational injury, see chapter 13, shall apply to employees in Norwegian businesses in Svalbard with the amendments laid down below."
+],
+"20910ebb73f0": [
+"",
+"All persons employed in the business are insured for as long as they are staying in Svalbard and during passage from Norway to Svalbard and back."
+],
+"0b9a1ec8b53b": [
+"",
+"The insurance covers accidents of any kind.\nCompensation is not given for injury that the injured person has himself caused by intent or gross negligence."
+],
+"f9ee5faa2cd9": [
+"",
+"The employer's duty to provide benefits under the Royal Decrees of 5 July 1928 and 11 October 1929 continues to apply.\nHowever, the liability under §§ 8 and 9 of the Royal Decree of 5 July 1928 ceases for accidents that are compensated under this Act.\nDuring treatment of the injury, benefits are provided under the rules in the National Insurance Act chapters 5 and 8. However, the duty to provide benefits for health services under the National Insurance Act chapter 5 arises only when the injured person has returned to Norway."
+],
+"3d3cd799c43e": [
+"",
+"The Directorate of Labour and Welfare lays down, with the approval of the Ministry, the special rules concerning administration, calculation of premiums, notification of accidents and extension of time limits, etc. that are necessary for this insurance on account of the local and other special conditions."
+],
+"2f199e4d4ecb": [
+"",
+"The rules on accidents and disability employment in the Royal Decree of 5 July 1928 § 10 do not apply to cases of injury that fall under this Act."
+],
+"7536d3056347": [
+"",
+"This Act enters into force on 1 July 1947."
+],
+"ba2194a383dc": [
+"",
+"By boycott this Act means a call, agreement or similar measure which, in order to coerce, harm or punish someone, aims to prevent or impede a person's or an enterprise's economic dealings with others."
+],
+"9e2602cb9546": [
+"",
+"A boycott is unlawful:\na. when it has an unlawful purpose or cannot achieve its aim without leading to a breach of the law;\nb. when it is carried out or maintained by unlawful means or in an unnecessarily inflammatory or offensive manner or by untrue or misleading information;\nc. when it will harm essential interests of society or have an undue effect, or when there is no reasonable proportion between the interest to be promoted by the boycott and the harm that it will entail;\nd. when it is carried out without the person against whom the boycott is directed having received reasonable notice, or without an adequate account of the reason for the boycott having been given in advance to him and to those to whom a call for boycott is directed."
+],
+"b4f6b9f634c9": [
+"",
+"If notice of a boycott has been given, legal proceedings may be brought to have it decided whether it is lawful.\nMediation in the conciliation board is not necessary in cases concerning the lawfulness of a boycott or concerning damages for loss caused by a boycott.\nIf a boycott has been carried out or notified, the court may, at the request of the person against whom the boycott is directed, by interim injunction prohibit the boycott until it has been decided whether it is lawful."
+],
+"9f69b3494516": [
+"",
+"When the court is to fix damages for an unlawful boycott, it shall attach weight not only to the extent of the harm, but also to the fault shown and to whether the injured party has himself displayed improper conduct. In circumstances that are particularly extenuating, the damages may lapse entirely."
+],
+"217596a9cd91": [
+"",
+"A person who initiates a boycott that is unlawful under this Act is punishable by fines or by imprisonment for up to 3 months. The Penal Code § 251 does not apply to matters covered by the Act."
+],
+"401555e0e75e": [
+"",
+"This Act enters into force on the day the King determines."
+],
+"b8586bd49634": [
+"",
+"Subject to reciprocity, the King may, with the consent of the Storting, by agreement with the government of a foreign state\n1. with regard to public taxes and charges, lay down rules for the division of the tax bases, including granting such relief in taxation that double taxation is wholly or partly avoided,\n2. adopt provisions to the effect that Norwegian authorities, notwithstanding provisions in force on the duty of confidentiality, shall obtain and communicate information for use by the authorities of the state concerned in the assessment of public taxes and charges, and\n3. adopt provisions to the effect that enforceable claims for public taxes and charges, assessed in the state concerned, shall be binding in the realm, and be recoverable by the Norwegian State under the rules that apply to the recovery and collection of corresponding or similar Norwegian taxes and charges."
+],
+"85cffb1c7f83": [
+"",
+"Provisions in other legislation on the duty to provide information for use by the authorities in the assessment of tax or charges for other persons liable to tax or charges apply correspondingly when, on the basis of an agreement with a foreign state, it is sought to obtain information for use by foreign tax authorities."
+],
+"bbdf306fd9d9": [
+"",
+"The Norwegian War Damage Council shall monitor and coordinate the country's preparedness as regards war damage and war damage compensation and ensure that public and private war damage institutions fulfil their task in the best possible way. In this connection it is in particular incumbent on the Council:\na. to be an adviser to the State and to public and private war damage institutions on questions concerning war damage and war damage compensation;\nb. to put forward proposals for such measures as the Council considers necessary to avert and remedy damage and loss resulting from war and war conditions;\nc. to supervise public and private war damage institutions, and\nd. to decide appeals against decisions of war damage institutions to the extent that it is decided that they may be brought before the Council."
+],
+"be010ad00000": [
+"",
+"The War Damage Council is appointed by the King and shall have as many members and deputy members as he decides at any time. The King decides who shall be chair and deputy chair of the Council.\nFrom among the members of the Council, the King appoints an executive committee of at least 3 and at most 5 members, including the chair of the Council. The executive committee exercises the functions of the Council when the latter is not assembled.\nAt least 2 members of the Council and at least 1 member of the executive committee shall fulfil the conditions for being a Supreme Court justice.\nThe King may, from among the members of the Council, appoint one or more appeals committees to decide appeal cases brought before the Council, cf. § 1, letter d.\nDeputy members may be appointed for the members of the appeals committees. The King may issue further rules on the composition and activities of the committees.\nThe members' term of office and their remuneration are determined by the King.\nThe King may decide that the War Damage Council shall temporarily cease to function if he finds that conditions no longer require it to be in operation. When the War Damage Council is not functioning, the Ministry decides who shall carry out the tasks assigned to the Council, including tasks assigned to the Council's executive committee under the Act of 17 July 1953 no. 2 on compensation for war damage to property and interests."
+],
+"74b882d437f7": [
+"",
+"The War Damage Council holds meetings as often as the chair finds it necessary and when at least three of the members or the Ministry so require. The Council forms a quorum when at least half of the members are present.\nThe executive committee forms a quorum when at least 3 members are present."
+],
+"7ba5d4119f08": [
+"",
+"Public and private war damage institutions that are in operation in this country shall, within 3 months after the end of the financial year, send the War Damage Council annual accounts and a report on their activities. Otherwise, the Council may require from war damage institutions, ordinary insurance companies and public authorities and institutions the information it considers necessary for the performance of its tasks.\nIf the Council receives information on operational or business secrets or other matters that are not generally known, the members and, where applicable, the staff of the Council have a duty, with the limitations that follow from their tasks under the Act, to preserve confidentiality about what has been disclosed."
+],
+"de6a3714477f": [
+"",
+"The War Damage Council shall once a year give a report to the King on its activities."
+],
+"1504b6fb4b94": [
+"",
+"The King lays down instructions for the War Damage Council and the executive committee and issues further rules on their activities.\nWhich establishments are to be regarded as war damage institutions in relation to the provisions of this Act is determined by the King."
+],
+"3a76918a91b6": [
+"",
+"For war damage institutions that are being wound up when this Act enters into force, – – – applies."
+],
+"e2b560ee9f74": [
+"",
+"This Act applies to all who carry on the business of repairing, refurbishing or doing other work on things owned by others."
+],
+"a2c33bf8120f": [
+"",
+"When someone who falls under § 1 is in possession of the thing and has not received the remuneration although more than 3 months have passed since the work was done, the claim has fallen due and a request to redeem the thing has been given, he may sell the thing and take what is his from the proceeds of sale. If it is obvious that the thing has no sales value, he then need no longer take care of the thing."
+],
+"b4df7842101d": [
+"",
+"A request to redeem the thing may not be given before the work has been done and the remuneration has fallen due; it shall at the same time be stated that the thing will otherwise be sold or thrown away.\nSuch a request and statement are deemed to have been given when sent by registered letter to the address that the customer provided, or to another address when the sender knows that it is the correct one.\nIf the address is not known, the request and statement shall be announced by a notice posted at the place in the enterprise where such things are usually received and handed back."
+],
+"068e02fe38ea": [
+"",
+"If proceedings have been brought concerning a question that is of significance for the right to sell or throw away the thing, the right may not be exercised before the case has been finally decided. The same applies when such a question is pending for decision before the enforcement authorities."
+],
+"7d9981c797c9": [
+"",
+"The sale shall take place in a proper manner.\nIf it is necessary in order for rights created in the thing to be deleted from a public register, or for the buyer to be reported as the new owner to a public authority under provisions in or pursuant to an Act, the creditor may require the thing to be sold through the enforcement authority under the rules on forced sale as far as appropriate. The provisions of the Enforcement Act § 8-16 first paragraph do not apply."
+],
+"8d25ffcb506b": [
+"",
+"When the creditor knows that someone other than the person who ordered the work owns the thing, the owner shall, if at all possible, be notified in good time that the thing will be sold or thrown away."
+],
+"f3f7c0b82e25": [
+"",
+"What remains of the proceeds of sale when the costs and the creditor's remuneration have been deducted shall immediately be paid out to the person who ordered the work, unless it is paid to someone who has a better right to the money. If the customer's address is not known, or there is doubt as to who has the right to the money, it shall be deposited in Norges Bank under §§ 1 to 4 of the Act of 17 February 1939 no. 2 on deposit in debt matters. The money passes to the Treasury if it has not been paid out within 3 years after it was deposited, or if proceedings concerning the right to it have not been brought within the said time limit."
+],
+"425b80dce076": [
+"",
+"An advance agreement on deviation from the rules in this Act does not apply to the detriment of a customer or owner who is a consumer."
+],
+"b67978441c3f": [
+"",
+"This Act enters into force on 1 July 1953."
+],
+"62efc5b8e8cc": [
+"",
+"The Act covers those appointed to a position as Attorney General for Civil Affairs or president of the Labour Court before 1 January 2011."
+],
+"7401c6121328": [
+"",
+"For an Attorney General for Civil Affairs and a president of the Labour Court who retire after reaching the age of 67, the period of service shall, in the calculation of pension under the Act on the Public Service Pension Fund, be increased by up to 10 years."
+],
+"107403e3fd94": [
+"",
+"The rules in this Act also apply to former holders of positions as mentioned in § 1 and their survivors."
+],
+"ed2ce839a4c9": [
+"",
+"This Act enters into force immediately. The provision in this Act has effect from 1 July 1956."
+]
+}
+}

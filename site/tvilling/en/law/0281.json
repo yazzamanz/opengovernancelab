@@ -1,0 +1,259 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"8cfae2a7e6e2": [
+"",
+"Depositary"
+],
+"08f2a50f191d": [
+"",
+"Compensation, supervision, penal provisions"
+],
+"777b850f3d65": [
+"",
+"Supervision of foreign management companies with their head office in another EEA state, etc."
+],
+"e5978a2a18b4": [
+"",
+"Management companies"
+],
+"254f30b0081d": [
+"",
+"Cross-border activities of management companies"
+],
+"5586a1ae9ece": [
+"",
+"Securities funds"
+],
+"8de51996b0f1": [
+"",
+"Merger and winding up of securities funds"
+],
+"212e88b33a0a": [
+"",
+"Investment of the assets of the securities fund"
+],
+"9471a3014b23": [
+"",
+"II. Funds investing in a single fund"
+],
+"dbc46fcde96a": [
+"",
+"National funds"
+],
+"2af340d52e66": [
+"",
+"Mandatory information to investors"
+],
+"703245fdba4f": [
+"",
+"Sale and marketing of securities funds"
+],
+"346a802819a5": [
+"Scope",
+"(1) The Act applies to securities funds, the management of securities funds and other activities carried on by management companies under this Act.\n(2) The King may issue regulations on the application of the Act to Svalbard and the continental shelf and may lay down special rules having regard to local conditions."
+],
+"483f1d558d33": [
+"Definitions",
+"(1) In this Act, the following definitions apply:\n1. Securities fund (fund): an independent pool of assets arising from capital contributions from an indefinite group of persons against the issue of units in the fund and which consists essentially of financial instruments and/or deposits with a credit institution.\n2. Management company: a limited liability company or public limited liability company with a licence under § 2-1 or a corresponding foreign company.\n3. Securities fund management: collective portfolio management, administration and marketing, including sale, of securities funds.\n4. UCITS: a securities fund that complies with the rules in chapter 6 or corresponding provisions in Directive 2009/65/EC and that is established in an EEA state.\n5. National funds: securities funds that comply with the rules in chapter 7.\n6. Special funds: securities funds that comply with the rules in §§ 7-2 to 7-7.\n7. Qualifying holding: a direct or indirect holding that represents at least 10 per cent of the share capital or the votes in a management company, or that otherwise makes it possible to exercise significant influence over the management of the company. Shares owned by the shareholder's close associates are regarded as equivalent to the shareholder's own shares.\n8. Transferable securities:\n1. shares and other securities that may be treated as equivalent to shares,\n2. bonds and other debt instruments, and\n3. all other securities that give the right to acquire any such transferable security by subscription or exchange.\n9. Close associates:\n1. a spouse or a person with whom the person concerned lives in a relationship resembling marriage,\n2. minor children of the person concerned, and minor children of a person as mentioned in no. 1 with whom the person concerned lives,\n3. a company within the same group as the person concerned,\n4. a company in which the person concerned or anyone mentioned in no. 1, 2 or 5 has such influence as mentioned in the Limited Liability Companies Act or the Public Limited Liability Companies Act § 1-3 second paragraph or the Partnerships Act § 1-2 second paragraph, or a company in which the person concerned or anyone mentioned in no. 1, 2 or 5 holds or controls at least 20 per cent of the voting rights or the capital of the company, and\n5. anyone with whom the person concerned must be assumed to have a binding cooperation with regard to making use of the rights as owner of a financial instrument.\n10. Durable medium: a device that enables an investor to store information addressed personally to that investor. The information must be accessible for future use for a period of time adequate for the purposes of the information, and it must be possible to reproduce the information unchanged.\n11. Financial instruments: financial instruments as defined in the Securities Trading Act § 2-2 and associated regulations."
+],
+"b7abaae433a7": [
+"Management of securities funds",
+"(1) Securities funds shall be managed by a management company in accordance with the rules in this Act. This entails no restriction on the right of limited liability companies, public limited liability companies and other companies to issue their own shares and units."
+],
+"dd57c6fba13e": [
+"Application of other legislation",
+"(1) The Limited Liability Companies Act, the Public Limited Liability Companies Act and the Co-ownership Act do not apply to securities funds.\n(2) The Ministry may by regulations determine that the Securities Trading Act with regulations shall apply to activities as mentioned in § 2-1 second and third paragraphs no. 1."
+],
+"56274f646a0f": [
+"Authority to issue regulations",
+"(1) The Ministry may by regulations determine that the Act shall apply in whole or in part to the management of funds that invest their assets in assets other than those mentioned in § 1-2 first paragraph no. 1.\n(2) The Ministry may by regulations issue further rules on activities that are subject to this Act.\n(3) The Ministry may by regulations exempt management companies that do not manage UCITS, and that are licensed or registered under the Act on the management of alternative investment funds, from one or more provisions of the Act and regulations issued pursuant to the Act.\n(4) The Ministry may issue regulations on a duty for management companies for securities funds to link to price information in web-based price portals."
+],
+"0bbb5dca6951": [
+"Processing of personal data in connection with authorisation schemes for employees",
+"A trade organisation or affiliated legal entity that provides training to and authorises persons employed by a management company, a tied agent, or a foreign management company as mentioned in §§ 3-3 first paragraph or 3-4 first paragraph, may process such data as mentioned in the General Data Protection Regulation Article 10 as part of the assessment of whether an employee shall be granted authorisation, be deprived of authorisation or be given a warning."
+],
+"6690460dc03a": [
+"Implementation of the Money Market Funds Regulation",
+"(1) The EEA Agreement Annex IX Regulation (EU) 2017/1131 (on money market funds (the Money Market Funds Regulation)) applies as law with the amendments and additions that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.\n(2) Where this Act refers to the Money Market Funds Regulation, this means the Regulation as implemented and amended at any given time under the first or third paragraph.\n(3) The Ministry may lay down supplementary regulations to this provision and may by regulations make amendments to, including lay down exemptions from, the provisions implemented in the first paragraph for the implementation of Norway's obligations under the EEA Agreement."
+],
+"fd016d82eb65": [
+"Regulation on cross-border distribution of funds",
+"Regulation (EU) 2019/1156 on cross-border distribution of funds applies correspondingly to management companies for UCITS funds that are covered by the scope of the Regulation, cf. the AIF Act § 1a-5."
+],
+"7be35bc4c34d": [
+"Licence requirement",
+"(1) Securities fund management may only be carried on by a limited liability company or public limited liability company with a licence from the Financial Supervisory Authority.\n(2) A management company with a licence under the first paragraph may be granted a licence to carry on portfolio management as specified in the Securities Trading Act § 2-3 third paragraph.\n(3) A management company with a licence under the second paragraph may be granted a licence to provide the following ancillary services:\n1. investment advice as mentioned in the Securities Trading Act § 2-1 first paragraph no. 5\n2. safekeeping and administration of fund units.\n(4) The Financial Supervisory Authority may set conditions for the licence. If consideration for the unit holders or the public interest so indicates, the Financial Supervisory Authority may in special cases set new conditions or amend existing conditions for the management company's licence."
+],
+"b3b955285e2e": [
+"Application for a licence",
+"(1) An application for a licence shall contain information showing that the statutory requirements for management companies are met.\n(2) The application shall contain an operating plan with a description of the organisation of the management company, the company's articles of association and an account of the company's internal procedures for matters as mentioned in §§ 2-9, 2-11, 2-12 and 2-13.\n(3) The application shall be decided as soon as possible and no later than six months after a complete application was received."
+],
+"fe84e7536a4b": [
+"Conditions for a licence",
+"(1) It is a condition for a licence that board members and senior employees meet the requirements as to good conduct and experience as mentioned in § 2-7 first and second paragraphs.\n(2) An application for a licence may be refused if a shareholder with a qualifying holding in the company is not considered suitable to ensure sound and prudent management of the company.\n(3) The management company shall have its registered office and head office in Norway.\n(4) The management company's articles of association and amendments to these shall be approved by the Financial Supervisory Authority.\n(5) A licence may only be granted after consultation with the authorities of the EEA state concerned if the applicant is:\n1. a subsidiary of an investment firm, credit institution, management company for securities funds or insurance company licensed in another EEA state,\n2. a subsidiary of a parent company of an undertaking as mentioned in no. 1 licensed in another EEA state, or\n3. controlled by the same natural or legal persons that control an undertaking as mentioned in no. 1 licensed in another member state."
+],
+"9a1ee61fb789": [
+"Related activities that may be carried on by management companies",
+"(1) The Financial Supervisory Authority may consent to a management company carrying on activities that are related to the services for which the company is licensed under § 2-1.\n(2) A management company that is registered under § 1-4 or licensed under § 2-2 of the Act on the management of alternative investment funds may in addition manage alternative investment funds.\n(3) The Ministry may issue further rules on the right of management companies to carry on related activities."
+],
+"7d87fe5eb488": [
+"Acquisition and disposal of a qualifying holding",
+"(1) Acquisition of a qualifying holding in a management company may only be carried out after the acquirer has sent the Financial Supervisory Authority notification of this. The same applies to an acquisition that results in the holding amounting to or exceeding 20 per cent, 33 per cent or 50 per cent of the share capital or the votes in the company.\n(2) The Financial Supervisory Authority may refuse such an acquisition if the shareholder is not considered suitable to ensure sound and prudent management of the management company. A person who acquires a qualifying holding under the rules in the first paragraph shall present an ordinary police certificate of conduct under the Police Databases Act § 40 if the Financial Supervisory Authority so requests.\n(3) Disposal of a qualifying holding in a management company may only be carried out after the transferor has sent the Financial Supervisory Authority notification of this. The same applies to the disposal of a holding that results in the holding falling below 20 per cent, 33 per cent or 50 per cent of the share capital or the votes in the company.\n(4) The Ministry may by regulations issue further rules on the acquisition and disposal of holdings, including rules on a duty of notification for the management company."
+],
+"dd5c3fca0bc5": [
+"Board and general manager",
+"(1) The board of the management company shall have at least five members.\n(2) The unit holders in the securities funds that the company manages elect at least one third of the members of the board. The elections take place at election meetings that are convened and conducted according to rules laid down in the management company's articles of association. At the election meeting, voting rights are adjusted so that unit holders who own equal value have an equal number of votes. The calculation shall be made on the basis of the unit value according to the most recently published price. A unit holder may vote by proxy.\n(3) The board members who are not elected by the unit holders are elected by the general meeting of the management company. The board members who are elected by the general meeting constitute the board of the company until an election has been held at the first election meeting.\n(4) For both groups of board members, at least half as many deputy members are elected.\n(5) A management company shall have a general manager."
+],
+"ae5e626a0e3f": [
+"Requirements for officers and employees of management companies",
+"(1) The person who actually manages the activities of a management company shall have relevant experience from markets for financial instruments. In addition, the general manager and any other person who actually manages the activities shall have been of good conduct and have acted in accordance with good business practice in trading in financial instruments. Board members shall meet necessary requirements as to good conduct and experience. Persons as mentioned in the second and third sentences shall present an ordinary police certificate of conduct under the Police Databases Act § 40.\n(2) The Ministry may by regulations issue further rules on the requirements for board members and senior employees as to independence, conduct and experience.\n(3) A board member elected by the unit holders may not be a shareholder, officer or employee of a management company or of the depositary.\n(4) A management company shall inform the Financial Supervisory Authority of changes of senior employees and board members.\n(5) Employees, officers and persons with controlling influence in a management company have a duty of confidentiality regarding what they learn in the course of their work about the affairs of others, unless otherwise provided by law or regulations. The duty of confidentiality also covers anyone who performs assignments for the management company."
+],
+"0ccdb2fe0f45": [
+"Own funds",
+"(1) A management company shall have own funds that are adequate having regard to the nature and scope of its activities. The own funds shall at all times amount to a sum in Norwegian kroner that corresponds to at least 125,000 euros.\n(2) The Ministry may by regulations issue further rules on what shall be regarded as own funds, set further requirements for own funds, and make exceptions from the capital requirement in the first paragraph."
+],
+"506eda18ec65": [
+"Outsourcing",
+"(1) A management company may outsource the performance of specific tasks to another undertaking according to further rules laid down by regulations by the Ministry.\n(2) The management company shall notify the Financial Supervisory Authority before an agreement on the outsourcing of activities is put into effect."
+],
+"10d94e57a84e": [
+"Tied agents",
+"(1) A management company may use tied agents to market its services and to transmit orders for units in securities funds. Such activity does not require a licence under the Securities Trading Act § 9-1. The agent may be tied to only one management company. The provisions laid down in or pursuant to the Securities Trading Act § 10-22 second to fourth paragraphs apply correspondingly as far as appropriate."
+],
+"5fc07cb7b55b": [
+"Organisation of the activities",
+"(1) A management company shall, having regard to the securities funds under management, arrange its activities so that the company has:\n1. good administrative and accounting procedures and control and security arrangements for electronic data processing, including for networks and systems that are set up and managed under Regulation (EU) 2022/2554, cf. the Act on digital operational resilience in the financial sector § 1,\n2. satisfactory internal control methods, which among other things include rules for personal transactions for the company's employees, and which ensure that the management company manages the assets of securities funds in accordance with the rules of the securities funds and applicable rules.\n(2) The board and the general manager shall draw up internal guidelines in accordance with the first paragraph.\n(3) A management company shall be organised in such a way that the risk of conflicts of interest between the undertaking and its clients, between two clients, between a client and a securities fund or between two securities funds is kept to a minimum.\n(4) A management company with a licence under § 2-1 second paragraph may not invest the client's assets in securities funds managed by the company, unless the client has given written consent to this.\n(5) The Ministry may by regulations issue supplementary rules on the organisation of the management company's activities."
+],
+"70200a2c9b7b": [
+"Risk management",
+"(1) A management company shall have risk management systems that at all times ensure monitoring and measurement of the risk of the positions and their contribution to the overall risk profile of the portfolio.\n(2) The Ministry may by regulations issue further rules on risk management."
+],
+"c82cae1dffed": [
+"Client complaints",
+"(1) A management company shall have internal procedures for handling client complaints.\n(2) The Ministry may by regulations lay down further rules on the handling of complaints, including that management companies shall be affiliated to an out-of-court dispute resolution scheme approved pursuant to law.\n(3) The Financial Institutions Act § 16-3 applies correspondingly to management companies."
+],
+"477307abdd59": [
+"Powers of the management company",
+"(1) The management company makes all dispositions over the fund.\n(2) The management company exercises the rights attached to the financial instruments that the company manages.\n(3) Voting rights for the securities fund's shares may only be exercised under authorisation from the board. A decision on such authorisation is only valid as long as the majority of the board members elected by the unit holders agree to it."
+],
+"e79ffd9465b1": [
+"Good business practice",
+"(1) A management company shall carry on its activities in accordance with good business practice.\n(2) The management company shall ensure that the interests of the securities funds and the unit holders and the integrity of the market are safeguarded in the best possible way by:\n1. acting in an orderly and correct manner in the conduct of its activities,\n2. showing the necessary competence, care and interest in its conduct,\n3. having and effectively using the resources and procedures that are necessary to be able to carry on its activities in a good manner,\n4. endeavouring to avoid conflicts of interest by, among other things, ensuring that the interests of the unit holders and the funds take precedence over those of the management company, and that individual funds or unit holders are not unfairly favoured at the expense of other funds or unit holders.\n(3) The first and second paragraphs apply correspondingly to the company's employees and officers and to persons and companies that have such influence over the management company as mentioned in the Limited Liability Companies Act and the Public Limited Liability Companies Act § 1-3 second paragraph or the Partnerships Act § 1-2 second paragraph.\n(4) The Ministry may by regulations issue further rules on requirements for good business practice."
+],
+"95d963728d62": [
+"Remuneration schemes",
+"(1) The management company shall establish and practise a remuneration scheme that promotes sound and effective risk management and management in accordance with the investment mandates for the securities funds under management. The remuneration scheme shall cover employees of material significance for the risk profile of the management company or funds under management, including senior employees, employees with control tasks and employees with remuneration corresponding to that of senior employees. The remuneration scheme shall be adapted to the nature, scope and complexity of the activities.\n(2) The Ministry may by regulations issue further rules on remuneration schemes."
+],
+"46685dce70fa": [
+"Notification of the activities of Norwegian management companies in another EEA state",
+"(1) A management company that wishes to carry on activities in another EEA state shall notify the Financial Supervisory Authority of this. The notification shall contain information on where the company wishes to carry on activities. The notification shall also contain a business plan describing which services are to be provided, the company's risk management systems and which measures will be implemented in order to be able to make payments to unit holders, redeem units, keep information available and handle client complaints.\n(2) Notification of the establishment of a branch shall in addition contain the following information:\n1. how the branch is to be organised,\n2. the address in the host country where documents may be obtained, and\n3. the names of senior employees of the branch.\n(3) If a management company is to market UCITS in another EEA state without establishing a branch, and the securities fund is managed by the company, notification under § 9-2 is sufficient."
+],
+"1990484a72d1": [
+"Forwarding of notification to the host country authority in another EEA state",
+"(1) In the case of notification under § 3-1 of the conduct of activities directly from a place of business in Norway, the Financial Supervisory Authority shall, within one month after the notification is received, forward it to the authority in the host country. The Financial Supervisory Authority shall provide information on any compensation schemes intended to protect investors. The Financial Supervisory Authority shall notify the management company of the forwarding, and the company may from this time start activities in the host country.\n(2) If the notification covers the conduct of securities fund management, the Financial Supervisory Authority shall enclose a confirmation that the management company is licensed to manage UCITS and of any limitations in the licence.\n(3) In the case of notification of the establishment of a branch in another EEA state, the Financial Supervisory Authority shall, within two months after the notification is received, forward it to the authority in the host country with information and any confirmation as mentioned in the first and second paragraphs. The Financial Supervisory Authority shall notify the management company of the forwarding. The branch may start activities when it receives a communication from the authority in the host country, or two months after the notification of the establishment of a branch has been forwarded to the host country authority.\n(4) Notification of the establishment of a branch shall not be forwarded if the Financial Supervisory Authority assumes that the administrative organisation or financial position of the management company is not good enough in relation to the planned activities. Failure to forward is an individual decision, and reasons shall be given to the management company within two months after the supervisory authority has received all information in the case.\n(5) The management company shall inform the Financial Supervisory Authority and the authority in the host country in writing before it makes changes to the information previously provided. Where a branch has been established, information on a change shall be given at least one month before the change is made. If the change in a branch means that the management company will not comply with the Act, the Financial Supervisory Authority shall, within 15 working days from receipt of a complete notification, inform the management company that the change may not be put into effect, and inform the authority in the host country. If the management company nevertheless makes the change, the Financial Supervisory Authority shall take necessary measures and without undue delay inform the host country.\n(6) The Financial Supervisory Authority shall notify the authority in the host country of changes in compensation schemes that are to protect the clients of the branch and of changes in the management company's licence."
+],
+"81568bae17dd": [
+"Management companies established in another EEA state – activities in Norway",
+"(1) A foreign management company that is covered by the EEA rules corresponding to Council Directive 2009/65/EC (the UCITS Directive) may carry on activities as described in § 2-1 in Norway directly from its place of business in another EEA state or through the establishment of a branch. The undertaking must have the right to carry on such activities in its home country.\n(2) Within two months after the Financial Supervisory Authority has received notification from the authorities in another EEA state of the establishment of a branch, the Financial Supervisory Authority shall prepare the supervision of the management company's activities and inform the company of the rules on good business practice that apply to the activities. The branch may start activities in Norway two months after the Financial Supervisory Authority has received the notification, or on receipt of information under the first sentence.\n(3) The management company may start activities directly from its place of business in another EEA state when the authority in the home country has sent notification to the Financial Supervisory Authority.\n(4) The management company shall inform the Financial Supervisory Authority in writing of changes to information on the activities in Norway before the change is made. Changes to information on the establishment of a branch may not be made until one month after information on the change has been given.\n(5) For a foreign management company that carries on securities fund management connected with UCITS established in Norway, the provisions in chapters 4, 5, 6 and 8 apply.\n(6) For a foreign management company that carries on activities through the establishment of a branch, rules on good business practice laid down in this Act or pursuant to this Act apply.\n(7) If a foreign management company is to market UCITS in Norway without establishing a branch, and the securities fund is managed by the company, notification under § 9-3 is sufficient.\n(8) The Ministry may by regulations issue further rules on the conduct of activities and the establishment of branches in Norway for management companies from other EEA states."
+],
+"2d7e92cccdd5": [
+"Activities of other foreign management companies in Norway",
+"(1) The Financial Supervisory Authority may grant a foreign management company that is not covered by § 3-3 a licence to carry on activities as described in § 2-1 in Norway directly from its place of business abroad or through the establishment of a branch. The company must have the right to carry on such activities in its home country and be subject to adequate supervision there.\n(2) A company that carries on activities directly from its place of business in its home country shall have a representative in Norway with sufficient powers to safeguard the interests of investors in Norway.\n(3) Before the company starts activities in Norway, satisfactory cooperation on supervision shall have been established between the authority in the home country and the Financial Supervisory Authority.\n(4) The provisions of the Act, with the exception of § 2-1 first paragraph, § 2-3 first paragraph, § 2-6, § 2-7 third paragraph and § 11-4 second paragraph, apply to the foreign undertaking. A branch shall have a registered office in Norway.\n(5) The Ministry may by regulations issue further rules on the conduct of activities by foreign management companies and the establishment of branches in Norway."
+],
+"eed16a84fa6b": [
+"Authorisation to establish securities funds",
+"(1) The establishment of a securities fund requires authorisation from the Financial Supervisory Authority. Authorisation is granted for each individual fund. Authorisation to establish UCITS may be granted to a management company licensed by another EEA state. Authorisation to establish national funds may be granted to a manager of alternative investment funds licensed by another EEA state that in its home state is licensed to manage corresponding funds. This provision applies correspondingly when a management company licensed by another EEA state applies to take over the management of a Norwegian UCITS, or when a manager of alternative investment funds licensed by another EEA state applies to take over the management of a national fund.\n(2) An application for authorisation shall contain:\n1. the rules of the fund adopted by the board of the management company,\n2. the agreement with the depositary,\n3. information on any outsourcing agreement.\n(3) Authorisation to establish a securities fund shall be granted if the Financial Supervisory Authority approves that the management company manages the fund in question, and the requirements of the Act for fund rules, depositary and any outsourcing are met.\n(4) In the case of an application from a management company licensed by another EEA state, the Financial Supervisory Authority may ask the relevant authority in the management company's home country for clarification and information concerning the documentation received under the second paragraph, and the notification under § 3-3. The management company must have the right to carry on activities in Norway under the provisions in § 3-3.\n(5) If a Norwegian management company wishes to manage a fund established in another EEA state, the Financial Supervisory Authority shall give the authorities in the fund's home country corresponding information on and clarification of documentation as mentioned in the fourth paragraph no later than ten working days after they have requested it.\n(6) An application to establish a securities fund shall be decided within two months after the Financial Supervisory Authority has received a complete application."
+],
+"80724aa0ea50": [
+"Change of management company",
+"(1) The Financial Supervisory Authority may grant permission for a management company to transfer the management of a securities fund to another management company. The Financial Supervisory Authority may set conditions on the time of implementation, and on how the transfer shall be made public. The provision in § 4-1 third paragraph applies correspondingly."
+],
+"7680ac3b3732": [
+"The right to use the designation securities fund",
+"(1) The designation securities fund (verdipapirfond) shall appear in the name of the fund. Securities funds have the exclusive right to use this designation in their name or when describing their activities. Each fund shall have a name that clearly distinguishes it from other funds."
+],
+"d7028050682e": [
+"Content of the fund rules",
+"(1) A securities fund shall have fund rules that state:\n1. the names of the securities fund and the management company,\n2. rules for the investment of the securities fund's assets under chapter 6 and a statement of the securities fund's risk profile,\n3. guidelines for the distribution and reinvestment of dividends that a securities fund receives, whether it shall be permitted to distribute gains on sales and whether the securities fund shall distribute dividends,\n4. the basis for the calculation of the management fee, and a statement of costs as mentioned in § 4-6 first paragraph that may be claimed covered by the fund,\n5. information on whether the management company shall receive remuneration from the unit holders, and if so how this remuneration shall be calculated and divided among the unit holders,\n6. subscription and redemption fees,\n7. when the fund is open for subscription and redemption,\n8. rules for any distribution of assets from the fund to voluntary organisations, including who may benefit, how large a share of the fund's assets may be distributed, how the distribution is calculated, and the significance for the calculation of the current redemption value of the units,\n9. whether the fund shall have different unit classes and what characterises the individual unit classes.\n(2) The Ministry may by regulations issue further rules on what fund rules shall contain when a securities fund invests assets in derivatives."
+],
+"46ffeffae752": [
+"Equal rights in the fund – unit classes",
+"(1) Each unit in a securities fund gives equal rights in the fund.\n(2) The provision in the first paragraph does not prevent a securities fund from having several unit classes according to further rules laid down by the Ministry in regulations.\n(3) If a securities fund has unit classes, unit holders in one unit class shall not be favoured at the expense of unit holders in another unit class. Costs that are attributable exclusively to one unit class shall not be charged to unit holders in another unit class.\n(4) If a securities fund has unit classes, unit holders in the same unit class shall be treated equally. Units in the same unit class give equal rights in the fund"
+],
+"31cbbc40e258": [
+"Costs",
+"(1) The management fee shall cover all costs of the securities fund management. The following costs may in addition be covered by the fund:\n1. transaction costs of the fund's investments,\n2. payment of any taxes imposed on the fund,\n3. interest on borrowing as mentioned in § 6-10, and\n4. extraordinary costs that are necessary to safeguard the interests of the unit holders.\n(2) For costs as mentioned in the first paragraph no. 4, the following applies:\n1. The board of the management company must decide that the cost may be charged to the fund. A majority of the board members elected by the unit holders must have voted for such a decision.\n2. The management company shall state the nature and extent of costs incurred and expected in the annual report and half-yearly report. The Ministry may by regulations issue rules on information to the unit holders on extraordinary costs.\n(3) When a securities fund invests in units in securities funds managed by the same management company as the investing fund, no subscription or redemption fee may be charged."
+],
+"96f73f849ed2": [
+"Distribution of the securities fund's assets",
+"(1) The securities fund's assets may only be distributed to the unit holders or to voluntary organisations that have a national scope and that meet the conditions in the Taxation Act § 6-50 first paragraph and second paragraph second sentence."
+],
+"31900979a8c4": [
+"Calculation and publication of unit value",
+"(1) The management company shall calculate and publish the unit value at least once a week, and more often if the fund rules so provide.\n(2) The Ministry may by regulations issue further rules on the calculation and publication of unit value, including lay down requirements for more frequent calculation and publication."
+],
+"6454e249e107": [
+"Subscription for units",
+"(1) A securities fund shall be open for subscription for units at least twice a month.\n(2) Units shall be allotted at the price at the first calculation of the subscription price after the subscription. The price shall be published.\n(3) The calculation of the subscription price shall be based on the market value of the fund's portfolio."
+],
+"5c7f9bb9fe04": [
+"Register of unit holders – nominee registration",
+"(1) The management company shall keep a register of unit holders in which the unit holders are identified by name, date of birth or organisation number, address and the number of the units.\n(2) If several persons own a unit jointly, they shall appoint one single person to act as unit holder in relation to the management company.\n(3) The unit holders shall be notified when the units have been registered in the register of unit holders, unless the unit holder waives this right.\n(4) A nominee may be entered in the register mentioned in the first paragraph instead of the unit holder according to further rules issued by the Ministry in regulations. A nominee may not take part in the unit holders' meeting without authorisation from the beneficial owner of the units."
+],
+"4329aff5d640": [
+"Effect of registration in the register of unit holders",
+"(1) The owner of a unit is entitled to receive dividends and take part in election meetings and unit holders' meetings when the person concerned is registered in the register of unit holders."
+],
+"0f7b824bf9cd": [
+"Redemption of units",
+"(1) A securities fund shall be open for redemption at least twice a month.\n(2) A unit holder may demand redemption of their units, unless otherwise follows from an agreement on a defined contribution pension under the Defined Contribution Pensions Act or an individual pension scheme under the Act on Individual Pension Schemes. A unit holder who demands redemption shall have their units redeemed in cash.\n(3) By separate agreement with larger unit holders, the management company may limit the number of units that these may demand redeemed within specified periods.\n(4) Redemption shall take place at the value of the unit at the first calculation of the redemption price after the redemption claim is received, less redemption costs. The price shall be published. The calculation of the redemption price shall be based on the market value of the fund's portfolio.\n(5) A claim for redemption may not be withdrawn without the consent of the management company. This nevertheless does not apply to redemption claims made after the right of redemption has been suspended.\n(6) Settlement shall be carried out as soon as possible and no later than two weeks after the claim for redemption was made.\n(7) During the closure of a stock exchange or other extraordinary circumstances, and in special cases where it is justified having regard to the interests of the unit holders, the management company may, with the consent of the Financial Supervisory Authority, wholly or partly postpone the valuation and the payment of redemption claims.\n(8) If the interests of the unit holders or the general public so indicate, the Financial Supervisory Authority may order the management company to suspend the right of redemption wholly or partly."
+],
+"453079e7ae0b": [
+"Prohibition on issue and redemption in certain cases",
+"(1) Units in the fund may not be issued or redeemed after the management company has made a decision on winding up under § 5-7, or after the authorisation has lapsed or been withdrawn under § 11-5."
+],
+"b194a5d2a52d": [
+"Amendment of the fund rules",
+"(1) Amendments to the rules of the securities fund may only be decided if the majority of the board members of the management company elected by the unit holders have voted for the amendment. This does not apply where securities funds are managed by a management company licensed in another EEA state.\n(2) A decision on amendments to the fund rules as mentioned in § 4-4 first paragraph nos. 2 to 9 must have the consent of the unit holders' meeting under the rules in § 4-17.\n(3) Amendments to the fund rules shall be approved by the Financial Supervisory Authority. The minutes of the board shall be enclosed with an application for amendment of the fund rules. In the case of amendments as mentioned in the second paragraph, the notice of the unit holders' meeting, information to the unit holders and minutes of the unit holders' meeting shall also be enclosed.\n(4) The amendments to the fund rules shall be approved if the requirements of the Act for the content of fund rules and the procedures for amendments to fund rules are met.\n(5) The amendments to the fund rules may not be implemented until they have been made public.\n(6) The unit holders have the right to redemption of their units free of charge in the case of amendments as mentioned in the second paragraph. For an amendment to the fund rules as mentioned in § 4-4 first paragraph no. 9, the right to redemption free of charge applies only to the unit holders who are affected by the amendment. The right applies until five working days before the amendments to the fund rules are implemented."
+],
+"cd61e61842ea": [
+"Information to the unit holders on amendment of the fund rules",
+"(1) For the approval of amendments to the fund rules at a unit holders' meeting, the notice of the unit holders' meeting shall contain information that enables the unit holders to make a well-founded assessment of the proposal.\n(2) The information shall at least include:\n1. an account of what the amendment to the fund rules entails,\n2. the reasons for the amendment to the fund rules and why the amendment is considered to be in the interests of the unit holders,\n3. the consequences for the unit holders, including changes in expected return and risk,\n4. information on the right to redemption free of charge, including the time limit for demanding redemption free of charge.\n5. the expected time of implementation of the amendment to the fund rules."
+],
+"7cb500fd4cd5": [
+"Unit holders' right of disposal and liability",
+"(1) Each unit holder has an undivided share in the securities fund that corresponds to that person's share of the total fund units issued.\n(2) Unit holders may not demand the division or winding up of the securities fund.\n(3) Beyond the unit contribution, the unit holders are not liable for the obligations of the fund.\n(4) Unit holders are not obliged to make further contributions to the fund."
+],
+"d4b10fd8b560": [
+"Unit holders' meeting",
+"(1) The unit holders' meeting shall:\n1. consent to amendments to the fund rules as mentioned in § 4-14 second paragraph, and\n2. consent to a decision on merger, cf. § 5-5.\n(2) At the unit holders' meeting, each unit gives one vote. In securities funds with different unit classes, voting rights are adjusted so that unit holders who own equal value have an equal number of votes. The calculation shall be made on the basis of the unit value according to the most recently published price. A decision on an amendment to the fund rules as mentioned in § 4-14 second paragraph that is exclusively of significance for unit holders in certain unit classes shall be made by unit holders in the unit class or classes affected.\n(3) At least 75 per cent of the units represented at the unit holders' meeting must vote for a decision as mentioned in the first paragraph.\n(4) The unit holders' meeting is convened by the board of the management company with at least two weeks' notice.\n(5) A unit holder has the right to have matters discussed that are notified in writing to the board up to one week before the unit holders' meeting is held. The unit holders' meeting may not make decisions that bind the fund or the management company.\n(6) The Ministry may by regulations issue supplementary rules on the convening and conduct of unit holders' meetings. The Financial Supervisory Authority may in special cases grant exemption from the requirement for a unit holders' meeting in the first paragraph no. 1."
+],
+"77f89b25a28c": [
+"Merger of securities funds",
+"(1) A merger of securities funds is carried out by:\n1. all rights and obligations in one or more transferring funds being transferred to an existing receiving fund, unit holders in the transferring fund receiving units in the receiving fund and the transferring fund being dissolved, or\n2. all rights and obligations in two or more transferring funds being transferred to a newly established receiving fund, unit holders in the transferring funds receiving units in the receiving fund and the transferring funds being dissolved.\n(2) The unit holders in the transferring fund may in both cases be given up to 10 per cent of the unit value in cash."
+],
+"28aae102c074": [
+"Authorisation for merger of securities funds",
+"(1) A merger of securities funds requires authorisation from the Financial Supervisory Authority. The management company for the transferring fund shall apply for authorisation for the merger.\n(2) The following shall be enclosed with an application for authorisation:\n1. a draft merger agreement,\n2. confirmation from depositaries as mentioned in § 5-3 third paragraph,\n3. a draft of the information to be sent to the unit holders, cf. § 5-4,\n4. the prospectus and key information for the receiving fund if it is established in another EEA state,\n5. documentation that an agreement has been entered into with a depositary or auditor on the preparation of confirmation after the merger has been carried out, cf. § 5-6.\n(3) If the Financial Supervisory Authority considers the application to be incomplete, the Financial Supervisory Authority shall send notification of this to the management company within ten working days after the application is received.\n(4) The Financial Supervisory Authority may require changes to the information to be sent to the unit holders if it does not meet the requirements in § 5-4.\n(5) In the case of a cross-border merger where a Norwegian UCITS is the transferring fund, the Financial Supervisory Authority shall forward documentation as mentioned in the second paragraph to the supervisory authority in the home country of the receiving UCITS.\n(6) The application shall be processed within 20 working days after a complete application is received. Authorisation shall be granted if:\n1. the provisions in §§ 5-1 to 5-3 and § 5-6 have been complied with,\n2. the receiving UCITS may be marketed in the same countries as the transferring UCITS, and\n3. the authorities in the home countries of the transferring and receiving funds consider that the information to be sent to the unit holders satisfies the requirements in § 5-4.\n(7) The provisions in this section do not apply to cross-border mergers where a Norwegian UCITS is the receiving fund. Authorisation for such mergers is granted by the supervisory authority in the home country of the transferring UCITS. The Financial Supervisory Authority may request changes to the information to the unit holders in the Norwegian fund within 15 working days after a draft of such information is received."
+],
+"01f18802f130": [
+"Requirements for the merger agreement, etc.",
+"(1) A merger agreement shall be considered by the boards of the management company of the transferring and receiving funds. The majority of board members elected by the unit holders must vote for the merger. This nevertheless does not apply where securities funds are managed by a management company licensed in another EEA state.\n(2) The merger agreement shall contain:\n1. identification of the type of merger and the funds,\n2. the reasons for the merger,\n3. the expected effect for unit holders in the merging funds,\n4. principles for the valuation of the funds' assets and any liabilities,\n5. the method for calculating the exchange ratio,\n6. the planned implementation date,\n7. principles for the transfer of assets and exchange of units,\n8. any fund rules for the newly established receiving fund.\n(3) The depositaries for the transferring and receiving funds shall confirm that information as mentioned in the first paragraph nos. 1, 6 and 7 meets the requirements of the Act and the fund rules."
+],
+"7b58b9a25dfc": [
+"Information to unit holders on merger",
+"(1) Information on merger plans shall be given to the unit holders in the transferring and receiving funds after authorisation for the merger has been granted and at least 30 days before the rights described in § 5-5 second paragraph expire.\n(2) The information shall enable the unit holders to make a well-founded assessment of the merger, including the exercise of voting rights at the unit holders' meeting and rights as described in § 5-5 second paragraph. The information shall include the following:\n1. the reasons for the merger,\n2. the consequences for the unit holders, including changes in investment strategy, costs, expected return, periodic reporting, possible dilution in performance and, if relevant, a clear warning that the merger may entail changes in the tax treatment of the unit holders,\n3. a description of the unit holder's rights in connection with the merger, including the right to receive supplementary information, the right to receive a copy of the confirmation as mentioned in § 5-6, the rights described in § 5-5 second paragraph and the time limit for these,\n4. relevant procedural provisions and the planned implementation date,\n5. key information for the receiving fund.\n(3) If one of the funds has given notification of marketing in another EEA state, the information shall also be given in the language of the country in question or another language approved by the authorities in that country.\n(4) The Ministry may by regulations issue supplementary rules on information to unit holders, including how information shall be given."
+],
+"a8adc8e30a4c": [
+"Implementation of the merger",
+"(1) A merger may be carried out when authorisation has been granted under § 5-2 and the unit holders' meeting in the transferring and receiving funds has consented to the merger, cf. § 4-17.\n(2) The unit holders in the receiving and transferring funds have the right to redemption of their units free of charge or to exchange their units in the fund that is to be merged for units in any other fund with a corresponding investment mandate that is managed by the same management company. The right of redemption and exchange applies until five working days before the implementation date of the merger.\n(3) Administrative costs of the merger may not be charged to the fund or the unit holders.\n(4) The Financial Supervisory Authority may make exceptions from the investment rules in chapter 6 for up to six months after the implementation.\n(5) The implementation of the merger shall be made public. It may not be made public until a depositary or independent approved auditor has given confirmation of the implementation under § 5-6. After the implementation has been made public, no claim may be made that the merger is invalid. The Ministry may by regulations issue further rules on making the merger public."
+],
+"054a3930c3cb": [
+"Confirmation of implementation",
+"(1) The management company for the receiving fund shall ensure that a depositary or independent approved auditor confirms the following after the merger has been carried out:\n1. that the merger has been carried out in line with the principles laid down in the merger agreement for the valuation of the funds' assets and any liabilities, cf. § 5-3 second paragraph no. 4,\n2. any cash payment per unit, cf. § 5-1 second paragraph, and\n3. the method for calculating the exchange ratio and that the actual exchange ratio has been determined in accordance with the method for calculating the exchange ratio laid down in the merger agreement, cf. § 5-3 first paragraph no. 5.\n(2) The auditor of the transferring and the receiving fund shall be regarded as independent under the first paragraph.\n(3) The confirmation shall be available to unit holders and supervisory authorities.\n(4) The Ministry may by regulations lay down further rules on confirmation as mentioned in the first paragraph, including that the confirmation shall cover further matters."
+]
+}
+}

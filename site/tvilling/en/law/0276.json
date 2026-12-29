@@ -1,0 +1,279 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"2262acbafe05": [
+"",
+"Chapter 10 Disclosure of information from the register"
+],
+"04f94e3f8f15": [
+"",
+"Chapter 11 Checking of information"
+],
+"245851f39a5c": [
+"",
+"Chapter 12 Sanctions"
+],
+"35486eb27b36": [
+"",
+"Chapter 13 Commencement and amendments to other Acts"
+],
+"06dd53339964": [
+"",
+"Chapter 2 Persons subject to registration, identification number"
+],
+"f0146803eeb2": [
+"",
+"Chapter 3 What information is registered"
+],
+"05dd7a432052": [
+"",
+"Chapter 4 Who shall be regarded as resident in Norway"
+],
+"c38b576053df": [
+"",
+"Chapter 5 Place of residence"
+],
+"8a0a56632f9c": [
+"",
+"Chapter 6 The individual's duty to notify the Population Register"
+],
+"45713b1d770a": [
+"",
+"Chapter 7 Duty of notification for public authorities and enterprises"
+],
+"bcbe56b5d00c": [
+"",
+"Chapter 8 Registration of information"
+],
+"a29de5f67df7": [
+"",
+"Chapter 9 Rules on case processing"
+],
+"93b1307427c9": [
+"The Population Register",
+"There shall be a central register of persons for Norway, called the Population Register."
+],
+"e94c2cc1dd9c": [
+"Purpose",
+"The purpose of the Act is to facilitate secure, correct and efficient registration of basic personal data about the individual, including which persons are resident in Norway. The Act shall ensure that persons subject to registration are assigned a unique identification number. The Act shall contribute to enabling the information in the Population Register to be used for the tasks of authorities and public administration, research, statistics and to meet basic needs of society."
+],
+"4b9eb86371a6": [
+"Population registration authority",
+"The tax office is the registration authority of first instance. The Directorate of Taxes is the central registration authority and the controller for the register."
+],
+"0ac2b0972972": [
+"Who shall be registered",
+"All persons shall be registered in the Population Register who:\na. are or have been resident in Norway,\nb. were born in Norway or\nc. have been assigned a national identity number or D number."
+],
+"d16011dea13c": [
+"Identification number",
+"On first registration in the Population Register, a person who is resident or born in Norway is assigned a national identity number. A national identity number may also be assigned to a Norwegian national resident abroad. Other persons may be assigned a D number under rules laid down in regulations.\nThe national identity number consists of eleven digits. The first six digits are the person's date of birth in the order two digits for the day, two for the month and two for the year. The last five digits are individual digits and check digits. A D number is constructed in the same way, except that four is added to the first digit.\nThe national identity number shall be changed when the date of birth or sex is changed, or if this has been decided pursuant to the rules in the Police Act. A national identity number may otherwise be changed when the adoption authority has requested a new national identity number where adoption of an infant has been granted under the Adoption Act § 14.\nNational identity numbers may be registered for use in establishing a cover identity for the police or defence personnel, when this has been decided by the competent police or defence authority.\nThe Ministry may issue regulations on the construction of individual digits and check digits, who may be assigned a D number and requirements for documentation and case processing."
+],
+"3c93394e3d82": [
+"What information may be registered",
+"The following information may be registered for each national identity number or D number:\na. name\nb. date of birth\nc. sex\nd. addresses\ne. electronic contact information\nf. contact information for the estate of a deceased person\ng. place of birth\nh. nationality\ni. parents\nj. spouse or registered partner\nk. marital status\nl. children\nm. parental responsibility\nn. adoption\no. family number\np. connection to the electoral roll of the Sámediggi\nq. Sami languages\nr. guardianship\ns. confirmed continuing power of attorney\nt. residence status\nu. foreign identification number\nv. the immigration authorities' identification number\nw. registration status\nx. date of death\nNotes may be registered in connection with each item of information. Historical information may be kept in the register.\nThe Ministry may in regulations lay down rules on which subcategories and additional information may be registered for each item of information."
+],
+"f39979bc3853": [
+"The basis for registered identity",
+"For each national identity number or D number, information may be registered on the basis on which the identity of the person concerned has been registered. It shall be registered whether the identity is unique, verified or not verified.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"ebfc8d172e7c": [
+"Registration of date of birth",
+"For persons born in Norway, the date of birth is registered on the basis of the notification of birth given pursuant to the Children Act § 1.\nFor persons who move to Norway and have not previously been registered in the Population Register, the date of birth is registered on the basis of the passport or corresponding identity document of the person concerned. For persons who need a residence permit, the date of birth is registered on the basis of what has been registered with, or in a decision by, the immigration authorities. This does not apply if the number of available individual digits for the date of birth in question is very low.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"ee6198ed2b29": [
+"Main rule on being resident in Norway",
+"A person who stays lawfully in a Norwegian municipality for at least six months is registered as resident in Norway, unless otherwise provided by the provisions in or pursuant to this chapter.\nThe Ministry may issue regulations providing that persons who stay lawfully in a Norwegian municipality on the basis of an exception from the requirement of a residence permit laid down pursuant to the Immigration Act § 5 third paragraph shall not be regarded as resident in Norway."
+],
+"f6626ce88e38": [
+"Moving to Norway",
+"A person who moves to a Norwegian municipality is registered as resident when he or she is lawfully staying in a Norwegian municipality and intends to remain here for at least six months. A stay of at least six months' duration is regarded as taking up residence, even if the stay is temporary.\nA person who takes up a stay in a Norwegian municipality because of income-generating activity, and who documents commuting from a home in another country within the EEA, may be exempted from registration as resident in Norway. When deciding whether a person meets the conditions for commuting, the provisions for commuters apply correspondingly.\nThe provisions in the first paragraph apply correspondingly when a person who moves to Norway stays alternately on the Norwegian continental shelf and in a Norwegian municipality.\nA person who needs a residence permit may not be registered as resident until a residence permit of at least six months has been granted."
+],
+"4b9e63a17ac6": [
+"Moving from Norway",
+"A person who moves to a country outside the Nordic region to settle there is registered as having emigrated. Factors to be given weight in regarding a person as having emigrated include whether the person concerned:\na. has his or her own independent home in the country moved to\nb. no longer has a permanent home at his or her disposal in a Norwegian municipality\nc. no longer has a work-related connection to a Norwegian municipality\nd. does not have a spouse or children in a Norwegian municipality\ne. does not have anything other than sporadic stays in a Norwegian municipality in the course of the year.\nA foreign national who is no longer lawfully staying in a Norwegian municipality is registered as having emigrated in accordance with notification from the immigration authorities.\nA person who for the last two years has not had a known place of stay in Norway is registered as having emigrated, unless the registration authority assumes that the person is staying here without having a connection to a particular municipality.\nRegistration of a person who moves from a Norwegian municipality to another Nordic country takes place in accordance with the Agreement of 1 November 2004 no. 41 between Denmark, Finland, Iceland, Norway and Sweden on population registration."
+],
+"cfc47393eb14": [
+"Regulations",
+"The Ministry may issue regulations to supplement and implement this chapter, including laying down exceptions from the provisions."
+],
+"6b464b70bbc8": [
+"Main rule on place of residence",
+"A person is registered with a place of residence where the person concerned regularly takes his or her daily rest.\nA person who takes his or her daily rest alternately in two or more places is registered with a place of residence where the person concerned takes the greater part of his or her daily rest in the course of any twelve-month period.\nThe Ministry may issue regulations to supplement and implement this section and may lay down exceptions from the main rule."
+],
+"ddeb10588a6d": [
+"Spouses and children",
+"A person who shares a home with a spouse or children is registered with a place of residence where the spouse or children are resident.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"073a5874b5c8": [
+"Commuters",
+"A stay away from the registered place of residence as a result of work or for other reasons does not change the place of residence, unless the circumstances are otherwise such that the person must be registered with a place of residence at the new place.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"883fa98fc4d6": [
+"Members of the Storting and the Government, etc.",
+"Members of the Storting and the Government who must stay away from their registered place of residence as a result of the political office may keep this home as their registered place of residence. The same applies to state secretaries and political advisers in the ministries and at the Office of the Prime Minister. This home must be situated at least 40 kilometres from the place of work, be of full standard and be at the person's disposal through a genuine ownership or tenancy on ordinary terms.\nThe spouse and children in the person's household shall be registered as resident at the same place, unless they have a particularly weak connection to the home.\nOn moving to another home that also meets the distance requirement, the person and his or her household may be registered there on the same conditions. Persons mentioned in the first paragraph who in the course of their period of office establish themselves in such a home that meets the distance requirement may, on further conditions, be registered as resident there.\nA stay in the Prime Minister's official residence does not change the registered place of residence as long as the Prime Minister has a private home of his or her own at his or her disposal through a genuine ownership or tenancy. The spouse and children in the Prime Minister's household are regarded as resident at the same place, unless they have a particularly weak connection to the private home.\nThe Ministry may issue regulations on the requirements for having a home at one's disposal, including frequency of visits, the requirements for a home of full standard and the conditions for the right under the third paragraph second sentence to establish a place of residence during the period of office."
+],
+"f66af72e814a": [
+"Notification of change of address",
+"Any person who changes place of residence within a Norwegian municipality or between Norwegian municipalities shall notify the tax office of this within eight days after the move."
+],
+"6aed9fee3973": [
+"Notification of moving to Norway",
+"Any person who moves to Norway to settle in a Norwegian municipality shall, within eight days after arrival, notify this in person at the tax office and present a passport or corresponding proof of identity."
+],
+"199eee50dda5": [
+"Notification of moving from Norway",
+"Any person who moves to a country outside the Nordic region to settle there or stay there for at least six months shall notify the tax office of this before departure.\nNotification in connection with moving to another Nordic country is governed by the Agreement of 1 November 2004 no. 41 between Denmark, Finland, Iceland, Norway and Sweden on population registration."
+],
+"3a7d79c03458": [
+"Notification of birth and name",
+"A birth that has taken place without a doctor or midwife being present shall be notified to the tax office by the mother herself, cf. the Children Act § 1.\nThe choice of name for the newborn child shall be notified to the tax office by the person or persons who have parental responsibility for the child, cf. the Personal Names Act § 12."
+],
+"8220e58167be": [
+"Regulations",
+"The Ministry may issue regulations on registration of the date of moving and requirements for notification of change of address, and lay down exceptions from the duty of notification for a foreign national who on entry also has a duty to notify another public authority."
+],
+"ac682fe56e46": [
+"Duty of notification of public authorities and enterprises",
+"Public authorities and enterprises shall, notwithstanding any duty of confidentiality, give the notifications and information that are necessary for keeping the register. The same duty applies when they in their work become aware of information that differs from what is registered in the Population Register.\nPublic authorities and enterprises shall notify the registration authority if they become aware of changes or errors in information previously given.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"54c60b5de1b8": [
+"Entry in the Population Register",
+"The registration authority shall check whether information submitted is in accordance with the rules in this Act or regulations issued under the Act. As soon as the information has been found to be in such accordance, it shall be entered in the register."
+],
+"6a62c8752a5c": [
+"Notifications from public authorities and enterprises",
+"Information notified by public authorities and enterprises is entered in the register after a formal check."
+],
+"a93d6e8917c5": [
+"DNA testing",
+"If it is necessary for the registration to establish that a family relationship exists, documentation by means of a DNA test may be required. This applies only if the other information in the case does not provide a basis for establishing the family relationship with reasonable certainty."
+],
+"e70cca2f08ae": [
+"Regulations",
+"The Ministry may issue regulations on when a DNA test may be required.\nThe Ministry may issue regulations on when factual and legal circumstances that have taken place abroad shall be registered in the Population Register, and what requirements shall be set for documentation."
+],
+"d5a425357f27": [
+"Duty of confidentiality",
+"Any person who processes personal data under this Act has a duty to maintain confidentiality about what he or she becomes aware of in his or her work.\nThe duty of confidentiality does not cover information about a person's full name, date of birth, sex, national identity number and D number, the basis for registered identity under § 3-2, address, contact information for the estate of a deceased person, place of birth, nationality, marital status, guardianship, confirmed continuing power of attorney and date of death, unless such information reveals a client relationship or other circumstances which mean that the information must be regarded as personal. The same applies to historical information about name and address.\nThe Ministry may in regulations lay down exceptions from the duty of confidentiality for information about registration status, cf. § 3-1 first paragraph letter w. The Ministry may in regulations also lay down rules on which further information about guardianship and confirmed continuing power of attorney shall be covered by the duty of confidentiality."
+],
+"1d4789543747": [
+"Correction of errors in the register",
+"The registration authority shall correct registrations when there is an obvious registration error, or when the basis for the registration is wrong.\nRegistered information shall be corrected when there is documentation that makes it more probable than not that the new information is correct. Any correction of information notified by a public authority or enterprise shall be submitted to that authority or enterprise if the correction is of significance to the authority or enterprise concerned.\nInformation notified by a public authority or enterprise shall be corrected in accordance with a corrected notification from the authority or enterprise concerned.\nThe Ministry may issue regulations to supplement and implement this section, including special rules on changing a registered date of birth."
+],
+"5ab032b6c8f6": [
+"Change following a decision on fictitious personal data",
+"When permission has been given under the Police Act to use fictitious personal data, the registration authority shall register the relevant information in accordance with the decision."
+],
+"7324c13e0348": [
+"Compilation, profiling and automated decisions",
+"(1) The population registration authority may compile personal data obtained when this is necessary for its work, including for ID management and for control, guidance, analysis and statistics purposes. The population registration authority may use personal data obtained for profiling for the same purposes, when the profiling is necessary to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.\n(2) The population registration authorities may make decisions that are based solely on automated processing. The processing must safeguard the party's right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.\n(3) The population registration authority may use special categories of personal data as mentioned in the General Data Protection Regulation Articles 9 and 10 in compilation, profiling and automated decisions.\n(4) The Ministry may issue regulations on compilation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed and about whom personal data may be processed."
+],
+"79ade116a0c9": [
+"Use of personal data in the development and testing of IT systems",
+"The population registration authority may process personal data obtained in order to develop and test IT systems if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"540ef06b8a70": [
+"Disclosure of information not subject to a duty of confidentiality",
+"Public authorities and enterprises, private enterprises that perform statutory tasks or tasks on behalf of the public sector, and financial undertakings, may have non-confidential information from the Population Register disclosed to them. The information may be made available electronically through lists based on national identity numbers and D numbers.\nOther private enterprises and actors may have non-confidential information about named identifiable persons disclosed to them. Information about national identity numbers and D numbers is disclosed only if a reasoned need is stated. Information for updating existing registers may nevertheless be made available electronically through lists based on national identity numbers and D numbers.\nThe individual registered person shall have access to information about searches made on his or her own person. This does not apply to searches made by the press, to disclosure of information through lists as mentioned in the first and second paragraphs, and to any other form of disclosure of information for updating existing registers.\nThe Ministry may issue regulations on conditions and payment for disclosure, and may lay down exceptions from the individual's access to information about searches made on his or her own person."
+],
+"b04c1a964891": [
+"Disclosure of confidential information",
+"Confidential information may be disclosed to public authorities and enterprises and to private enterprises that have statutory authority to obtain information from the Population Register notwithstanding the duty of confidentiality. The information may be made available electronically through lists based on national identity numbers and D numbers.\nThe registration authority may disclose to private individuals and administrators of estates confidential information that is necessary in connection with the administration of the estate of a deceased person.\nConfidential information may be disclosed to another state under an agreement which provides that such disclosure may take place notwithstanding the duty of confidentiality.\nThe Ministry may issue regulations on conditions and payment for disclosure."
+],
+"1d0c4be9820f": [
+"Disclosure of information for research",
+"The registration authority may disclose confidential information for research purposes in accordance with the Public Administration Act §§ 13 d and 13 e.\nNon-confidential information about a further specified group of persons may be disclosed for research purposes even if the individual person cannot be named and identified, if this is found reasonable and does not entail a disproportionate disadvantage for other interests."
+],
+"50250b78e038": [
+"Classified information",
+"Registered information that is classified pursuant to the Protection Instructions shall be blocked in the Population Register.\nClassification of information in child welfare cases is decided by the child welfare service. In other cases, the decision on classification is made by the police. A change in a decision on classification shall be registered following notification from the child welfare service or the police.\nInformation classified as strictly confidential may be disclosed only on application, which is decided by the police or the child welfare service.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"5df87a9de0ea": [
+"Alerting users of the register",
+"The registration authority may, notwithstanding the duty of confidentiality, give information to other public authorities and enterprises and to financial undertakings when they may have use for the information in their activities. This includes that the registration authority may alert other public authorities and enterprises and financial undertakings when it suspects that registered personal data are linked to a false or fictitious identity.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"9df4ccf627b5": [
+"Certified extract from the register",
+"Any person over the age of 18 may be issued with a certified extract of the information registered about himself or herself in the Population Register, cf. § 3-1 first paragraph.\nThe Ministry may issue regulations to supplement and implement this section."
+],
+"d0f4132a8ee1": [
+"Certificates",
+"The registration authority may issue:\na. a certificate of residence to a person who is registered as resident in Norway\nb. a birth certificate to a person who was born or adopted in Norway\nc. a certificate that the conditions for marriage are met, cf. the Marriage Act § 10\nd. a certificate for use in contracting a marriage under foreign law\ne. a marriage certificate.\nThe Ministry may issue regulations to supplement and implement this section, and lay down exceptions."
+],
+"8d297bd41728": [
+"Duty to provide information about one's own circumstances",
+"On enquiry from the registration authority, persons over the age of 15 who are staying in Norway have a duty to give the following information about themselves and their household: full name, date of birth, place of birth, sex, marital status, parental responsibility, address, occupation, place of work and nationality.\nIf a person has given incorrect or incomplete notifications or information, he or she has a duty, when called upon, to attend the tax office to give a further explanation of the matter. If there is reason to doubt the correctness of information that is being or has been given, the registration authority may require the person concerned to obtain, at his or her own expense, the certificates or the documentation needed.\nThe registration authority may, if necessary, require the assistance of the police in obtaining information under this Act."
+],
+"bbe0998197b2": [
+"Checking of residential address",
+"If the registration authority suspects that a registered residential address is wrong, or that a place of residence stated in a notification of change of address is wrong, it may\na. ask for a further account from the person concerned of his or her living arrangements\nb. obtain information from a house owner or landlord about who lives or stays on the property\nc. obtain information from a postal service provider, electronic communications provider, grid company and electricity supplier about the customer relationship of the person concerned.\nIn order to uncover errors in the registration of residence, the registration authority may obtain information from a postal service provider about a number of registered persons for electronic comparison with information in the register. Information obtained by such bulk collection shall be deleted as soon as the check has been carried out."
+],
+"45a250e63f28": [
+"Administrative fine",
+"The registration authority may impose an administrative fine on:\na. any person who does not fulfil his or her duty to provide information under § 11-1,\nb. any person who does not fulfil his or her duty to provide information under § 11-2 letters b and c and\nc. any person who breaches conditions for disclosure of information under chapter 10.\nNatural persons may have an administrative fine imposed on them only for intentional or negligent contraventions.\nThe administrative fine for the first paragraph letters a and b shall not amount to more than 15 times the court fee and for letter c not more than 100 times the court fee, cf. the Court Fees Act § 1 second paragraph.\nAn administrative fine may be waived in whole or in part if it is shown to be probable that the failure to comply is due to circumstances beyond the control of the person in contravention or if special reasons of fairness connected with the imposition so indicate.\nA final decision on an administrative fine is a basis for enforcement by execution lien.\nThe administrative fine accrues to the Treasury.\nThe Ministry may issue regulations on the case processing and the determination of the amount of the administrative fine."
+],
+"6638a7b3c40d": [
+"Loss of the right to have information disclosed",
+"In the event of gross or repeated breaches of conditions for disclosure of information under chapter 10, the registration authority may make a decision on loss of the right to have information from the Population Register disclosed. The decision shall apply for a specified period of time not exceeding two years.\nThe Ministry may issue regulations on the case processing and the determination of the period for loss of the right to have information disclosed."
+],
+"a06b0c630be3": [
+"Commencement. Transitional provisions",
+"The Act applies from the time decided by the King.\nFrom the same time, the Act of 16 January 1970 no. 1 on population registration is repealed.\nDecisions on disclosure of information from the Population Register made under the Act of 16 January 1970 no. 1 on population registration lapse one year after this Act enters into force. If the party has within this year applied for corresponding disclosure of information, the decision applies until the registration authority has made a decision in the case."
+],
+"94be9413ec73": [
+"Amendments to other Acts",
+"From the time the Act enters into force, the following amendments are made to other Acts: – – –"
+],
+"8a267deb479e": [
+"",
+"This Act covers goods produced by animal husbandry or crop production, substitutes for these, and products further processed from such goods. The Act also covers products from wild-growing plants. The Act does not cover matters regulated by the Act on food production and food safety, etc. (the Food Act). The King may issue regulations on which goods and products the Act shall apply to."
+],
+"037a86711a34": [
+"",
+"The King may issue the necessary regulations aimed at checking that goods of the aforementioned kinds that are exported, imported, or sold in this country present themselves as well-treated goods of good merchantable quality.\nThe King may in this connection issue regulations aimed at preventing incorrect impressions of the origin, nature, composition, quantity or quality of the goods or which state how the goods shall be produced and packaged, what they must contain or what requirements they shall satisfy in order to be exported, imported or offered for sale under a certain designation. The King may further issue regulations on the division of the individual goods into classes according to treatment, content, quality, quantity, size or other properties, and lay down the requirements that shall be set and the designations and marks that shall be used for each class. Goods that do not satisfy the requirements set may be prohibited from being imported, or exported or sold in this country.\nThe King may issue regulations on internal control and internal control systems to ensure that provisions laid down in or pursuant to this Act are complied with.\nTo cover the expenses of control measures under this Act or regulations issued pursuant to the Act, the King may order the importers, exporters, sellers or producers concerned to pay a levy. The levy may be set on the basis of the quantity, weight or value of the goods that are covered by the regulations and that are imported or exported or sold by the seller or producer. The ministry concerned may issue further regulations on the calculation, collection and payment of the levy and on the control of this, and on a duty to pay interest on levy amounts that are not paid on time. The Ministry may further issue regulations providing that the basis for calculating the levy shall be capable of being set by discretionary assessment when it is not possible, from the returns and information available, to establish what the levy amount shall be. The Ministry may decide that levies imposed on producers may be collected from traders, larger consumers and businesses that buy goods subject to the levy from a producer, or receive them for sale, storage, control, processing or other treatment or that on behalf of the producer receive settlement for goods delivered.\nThe King may issue regulations on fees for work and services performed pursuant to this Act. In the event of late payment of fees, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on late payment, etc. Fees are a basis for enforcement by execution lien."
+],
+"3732414ca6a7": [
+"",
+"The King may issue regulations on the protection and use of product designations and designations of goods, including, among others, geographical designations, and rules on compensation for unlawful use of such designations. This includes that the King may issue regulations that restrict the right of registration pursuant to the Trade Marks Act, and limit rights granted in or pursuant to the same Act if no objection has been received to a designation being protected in accordance with regulations issued pursuant to this Act."
+],
+"6fca4d11e96c": [
+"",
+"The King may order the municipality or public supervisory bodies to carry out control under this Act.\nThe control authority shall have access to any warehouse or stock of the goods mentioned in § 1 and to any place where such goods are kept for sale, packed, dispatched or produced for sale. They have the right to take samples for examination, and may require the information that is necessary for carrying out the control."
+],
+"8863d6efc7ab": [
+"",
+"Contravention of the regulations issued pursuant to the Act is punishable by fines.\nAny person who uses a protected designation in contravention of regulations issued pursuant to § 2 a is punishable by fines or imprisonment for up to 3 months."
+],
+"ebacf74b3317": [
+"",
+"This Act enters into force immediately. – – –"
+],
+"f54db7a149c9": [
+"",
+"The purpose of this Act is to secure, by means of a levy, a financial basis for research connected with agricultural products used for the commercial production of foodstuffs and stimulants."
+],
+"beec059e03e6": [
+"",
+"The levy is imposed on the consumption of Norwegian-produced and imported agricultural products, including feed grain, for any commercial processing or production of foodstuffs and stimulants when the products are purchased from a producer, producers' association, wholesaler or importer or are supplied from the processing business's own production. Imported finished goods and semi-finished goods produced from the aforementioned products are also subject to the levy.\nIn cases of doubt, the Ministry decides with binding effect whether a product falls within the Act."
+],
+"bd33f669b1e7": [
+"",
+"The levy goes to a fund. The fund shall have a board of 7 members with deputy members, who are appointed by the Ministry. The Ministry lays down further rules on how the fund shall be governed."
+],
+"c61ebe683616": [
+"",
+"The Ministry issues further rules on when liability for the levy arises, the size of the levy, the calculation of the levy and its collection, including on who has a duty to pay the levy, on a duty to withhold the levy in settlement with the person liable for the levy, and on a duty to pay interest on levy amounts that are not paid on time. The Ministry may further issue regulations providing that the basis for calculating the levy shall be capable of being set by discretionary assessment when it is not possible, from the returns and information available, to establish what the levy amount shall be. The Ministry may also lay down provisions on exemption from the levy for certain consumers or certain groups of goods and grant exemption from the levy in the individual case.\nThe Ministry decides who shall collect the levy and control the collection. Any person to whom such authority is transferred shall have the right, at the premises of any person who produces, stores or transports goods that fall within this Act, to inspect the accounts and require all information that is necessary for carrying out the control, and shall have access to any place where such goods are produced or stored.\nThe levy is a basis for enforcement by execution lien."
+],
+"bfcd8ac2d39f": [
+"",
+"Any person who intentionally or negligently contravenes this Act or regulations issued pursuant to the Act is punishable by fines or imprisonment for up to 3 months."
+],
+"f978799e3722": [
+"",
+"1. The Act enters into force from the time decided by the King. – – –"
+]
+}
+}

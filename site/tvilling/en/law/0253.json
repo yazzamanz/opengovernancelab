@@ -1,0 +1,295 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"9c74a4f9aa8a": [
+"",
+"I. Scope"
+],
+"335543a76c38": [
+"",
+"III. Mandatory nature, choice of law, etc."
+],
+"ee034a614bdc": [
+"",
+"Settlement of payments"
+],
+"b366682391cb": [
+"",
+"I. The relationship between the payer and the recipient in payment transfers"
+],
+"3929fd7c50d0": [
+"",
+"II. Repayment of credit amounts, etc."
+],
+"5e10e966e4fa": [
+"",
+"III. Assignment of monetary claims (change of creditor)"
+],
+"20f8cb3e3c23": [
+"",
+"IV. Special provisions"
+],
+"2d2a4fad9ded": [
+"",
+"Financial services"
+],
+"8e037c3f0f8c": [
+"",
+"II. Conclusion of agreements"
+],
+"56a251d464c0": [
+"",
+"III. Electronic signature and electronic seal"
+],
+"d5e557641848": [
+"",
+"IV. Duty to provide information on financial services and terms of agreement"
+],
+"0f0ae432aeaa": [
+"",
+"V. Right of withdrawal and reflection period"
+],
+"b27665394f4b": [
+"",
+"VI. Breach and compensation"
+],
+"44733d110cdc": [
+"",
+"VII. Handling of complaints and supervision"
+],
+"adbd317f8635": [
+"",
+"VIII. Financial assignments"
+],
+"0e46d87a2b5c": [
+"",
+"Account agreements and payment services"
+],
+"0406e75533ab": [
+"",
+"I. The right to account agreements and payment services"
+],
+"45caf226fa41": [
+"",
+"II. Execution of authorised payment transactions, etc."
+],
+"f47c6dc67ab5": [
+"",
+"III. General terms on the use of accounts and payment services"
+],
+"d854217f8e9f": [
+"",
+"IV. Unauthorised and incorrectly executed payment transactions. Misuse of accounts and payment instruments"
+],
+"3a7d21a38dd6": [
+"",
+"V. Account switching"
+],
+"f4386d37ae73": [
+"",
+"VI. Termination"
+],
+"83bb7665ae07": [
+"",
+"VII. Special provisions"
+],
+"8dfd0703edc1": [
+"",
+"Credit agreements"
+],
+"7ee4b28c805b": [
+"",
+"I. Duty to explain, credit assessment and duty to refuse"
+],
+"48482ff08dbd": [
+"",
+"II. General terms on credit agreements"
+],
+"87b25c12e1f8": [
+"",
+"III. Termination"
+],
+"3aeb28de83b6": [
+"",
+"IV. Co-debtors"
+],
+"10e191f92bd2": [
+"",
+"V. Special provisions"
+],
+"03948bbeb69d": [
+"",
+"Suretyship"
+],
+"ef01e3d79957": [
+"",
+"I. The credit provider's duties before the conclusion of the agreement"
+],
+"a8844cb6053f": [
+"",
+"II. The suretyship relationship"
+],
+"5737f382bf6b": [
+"",
+"III. The surety's liability and entry into the credit agreement"
+],
+"4a4ec3106d77": [
+"General scope of the Act",
+"(1) The Act applies to financial contracts, cf. § 1-3, unless otherwise provided in or pursuant to statute. The Insurance Contracts Act applies to insurance services.\n(2) The King may in regulations issue further rules on the scope of the Act, including rules that wholly or partly exempt services or agreements that are covered by the Act under § 1-2, special rules for certain agreements that are covered by § 1-2, and rules providing that provisions of the Act shall apply to financial contracts that are exempt from the scope of the Act under § 1-2."
+],
+"2741e856620e": [
+"Scope of chapters 2 to 6",
+"(1) Chapter 2 applies to settlement of payments and monetary claims.\n(2) Chapter 3 applies to all financial services and financial assignments, cf. § 1-3 second and third paragraphs, unless otherwise follows from the sixth paragraph or is otherwise specifically provided.\n(3) Chapter 4 applies to account agreements and payment services, cf. § 1-5 first and eighth paragraphs, unless otherwise follows from the sixth paragraph or is otherwise specifically provided, cf. §§ 4-47 to 4-52.\n(4) Chapter 5 applies to credit agreements, cf. § 1-7 first paragraph, unless otherwise follows from the sixth paragraph or is otherwise specifically provided, cf. §§ 5-22 and 5-23.\n(5) Chapter 6 applies to suretyship, cf. § 1-7 second paragraph, unless otherwise follows from the sixth paragraph or is otherwise specifically provided, cf. § 6-14.\n(6) If the customer is a consumer, the rules in chapters 3 to 6 apply to all service providers, cf. § 1-4, unless otherwise specifically provided. Chapters 3 to 6 also apply to agreements with a consumer when the credit provider or the guarantor is a municipality or county authority. If the customer is not a consumer, the rules in chapters 3 to 6 apply only to services that require special authorisation or are subject to a duty of notification under the Financial Institutions Act and to the intermediation of such services, unless otherwise specifically provided. Chapters 3 to 6 do not apply to services that are received by another service provider without affecting the customer's rights or the service provider's duties under this Act."
+],
+"e8a2b1928630": [
+"Financial contract, financial service and financial assignment",
+"(1) In this Act, financial contract means an agreement on a financial service, a financial assignment, settlement of payment and assignment of monetary claims.\n(2) In this Act, financial service means all banking services, credit services and payment services and all services relating to investment and individual pensions.\n(3) In this Act, financial assignment means the intermediation of a financial service between a customer and a service provider. Intermediation means intermediary activity for remuneration that consists of\na. giving advice on or carrying out preparatory work in connection with the conclusion of agreements on financial services\nb. concluding an agreement for a service provider or assisting in the service provider's administration or performance of agreements on financial services\nc. supplying information on one or more financial services in accordance with the customer's chosen criteria via a website or other media, including the preparation of a ranked list of agreements that covers price and product comparisons or price discounts on a financial service, if the customer is able directly or indirectly to conclude an agreement by using a website or other media."
+],
+"7b612693e2fc": [
+"Consumer, customer and service provider",
+"(1) In this Act, consumer means a natural person when the agreement has a purpose that lies mainly outside the person's business or professional activity. A natural person is also regarded as a consumer under the first sentence in the case of an agreement on credit or suretyship that is secured by a charge or corresponding security in an asset belonging to the person, when the asset is not mainly connected with the person's business activity.\n(2) In this Act, customer means a natural or legal person who is a party to an agreement on or a user of a financial service. A service provider is not regarded as a customer under the first sentence.\n(3) In this Act, service provider means a natural or legal person that offers financial services or financial assignments in the course of business activity. A person who arranges credit in connection with that person's own sale of goods or services, and whose main activity is not to offer or arrange financial services, is nevertheless not regarded as a service provider."
+],
+"1eed01c20a62": [
+"Definitions relating to account agreements and payment services",
+"(1) In this Act, payment service means a service that is subject to a duty of notification or a requirement of special authorisation under the Financial Institutions Act, and that comprises one or more of the following business activities:\na. deposits and withdrawals of cash on an account\nb. activities required to operate an account\nc. payment transactions, including the transfer of funds on an account, executed by\n1. direct debits initiated by the payee, including one-off direct debits\n2. use of a payment card or similar device\n3. the payer's instruction for account payments, including standing orders\nd. execution of payment transactions as mentioned in letter c with funds that are covered by a credit facility (credit limit)\ne. issuing of payment instruments and acquiring of payment transactions\nf. transfer or receipt of funds without an account agreement\ng. payment initiation services\nh. account information services.\n(2) In this Act, payment instrument means a personalised device or a set of procedures agreed between the customer and the payment service provider and used to initiate payment orders.\n(3) In this Act, payment account means an account in the name of one or more customers that is used to execute payment transactions.\n(4) In this Act, funds means banknotes and coins as well as deposits and credit on an account and electronic money as defined in the Financial Institutions Act § 2-4 second paragraph or rules issued under the authority of the Financial Institutions Act § 2-4 third paragraph.\n(5) In this Act, payment order means a request from a payer or payee to a payment service provider to carry out a payment transaction.\n(6) In this Act, payment transaction means an act initiated by the payer or on the payer's behalf or by the payee to pay in, transfer or withdraw funds, irrespective of any underlying obligations between the payer and the payee.\n(7) In this Act, direct debit means a payment service for debiting the payer's account where the payment transaction is initiated by the payee on the basis of consent given to the payer's own payment service provider, the payee's payment service provider or the payee.\n(8) In this Act, account agreement means an agreement that governs the future execution of payment transactions in connection with a payment account in the name of one or more customers, and an agreement on a deposit account with a bank.\n(9) In this Act, payment service provider means a service provider that offers financial services covered by chapter 4.\n(10) In this Act, account provider means a service provider that offers and maintains a payment account for a payer."
+],
+"e8cbaf5750f6": [
+"Definitions relating to services based on authority",
+"(1) In this Act, payment initiation service means a payment service which consists of initiating, at the request of a customer, a payment order from a payment account offered by another payment service provider.\n(2) In this Act, payment initiation service provider means a service provider that offers payment initiation services.\n(3) In this Act, account information service means an internet-based payment service for supplying aggregated account information from one or more payment accounts that the customer has with either another payment service provider or with at least two payment service providers.\n(4) In this Act, account information service provider means a service provider that offers account information services.\n(5) In this Act, service based on authority means a payment initiation service and an account information service."
+],
+"52f31a202f5d": [
+"Definitions relating to credit agreements and suretyship agreements",
+"(1) In this Act, credit agreement means an agreement on credit in the form of deferred payment, a loan, a credit facility or another corresponding form of credit.\n(2) In this Act, suretyship means an agreement in which a party (the surety) assumes towards the credit provider a conditional obligation or guarantee in connection with the performance of a credit agreement under chapter 5 or lease financing mentioned in § 5-23 second paragraph that has been entered into with a third party.\n(3) In this Act, housing loan means\na. a credit agreement that is secured by a mortgage or corresponding provision of security used in an EEA State, in real property that is used for residential purposes or is mainly not used for business purposes, or in a right connected with such property\nb. a credit agreement whose purpose is to acquire or retain ownership of land or of existing or projected buildings.\n(4) In this Act, credit provider means a service provider that offers financial services covered by chapters 5 and 6.\n(5) In this Act, annual percentage rate means the credit costs expressed as a percentage per year of the credit amount, calculated in accordance with a mathematical formula and on the basis of the assumptions laid down by the King in regulations.\n(6) In this Act, available credit amount means the upper limit for or the sum of all amounts made available under a credit agreement.\n(7) In this Act, credit costs means all costs, including interest, commission, fees, taxes and other expenses, that the customer shall pay in connection with the credit.\n(8) In this Act, overdraft facility means an express credit agreement in which a credit provider gives the customer access to funds that exceed the deposit balance on the customer's account.\n(9) In this Act, foreign currency loan means\na. credit where the customer's income and assets are in a currency different from the currency stated in the credit agreement, or\nb. credit where the currency of the EEA State in which the customer is resident is different from the currency stated in the credit agreement."
+],
+"501cbd4865f2": [
+"Other definitions",
+"(1) In this Act, off-premises agreement means an agreement as mentioned in the Right of Withdrawal Act § 5 letter d, cf. letter c.\n(2) In this Act, distance selling means agreements concluded under an organised scheme for sale or the provision of services without the service provider and the customer being physically present at the same time, and where the agreement is concluded exclusively by the use of means of distance communication.\n(3) In this Act, payer means a natural or legal person that fulfils an obligation by the use of funds, including a person who is the holder of a payment account and allows a payment order from that account, or, if there is no payment account, a person who gives a payment order.\n(4) In this Act, payee means a natural or legal person that is the intended recipient of funds that form part of a payment transaction.\n(5) In this Act, nominal interest means a percentage interest rate that is applied on an annual basis to the deposit balance on an account or to the credit amount owed.\n(6) In this Act, business day means a day on which the payer's or payee's payment service provider involved in the execution of a payment transaction is open as required for such execution.\n(7) In this Act, intermediary undertaking means a service provider that offers financial assignments.\n(8) In this Act, authentication means a procedure that makes it possible to confirm an event, specified content or the validity of an electronic signature or an electronic seal, and a procedure that makes it possible for a payment service provider to verify the identity of a customer or the validity of a particular payment instrument, including the use of the customer's personalised security credentials.\n(9) In this Act, strong customer authentication means authentication based on the use of two or more elements categorised as knowledge (something only the user knows), possession (something only the user has) and inherence (something the user is), which are so independent of one another that breach of one criterion does not entail a risk of breach of the others, and which is designed in such a way that the confidentiality of the authentication data is ensured.\n(10) In this Act, personalised security credentials means personalised features that a service provider makes available to a customer or other user for authentication purposes."
+],
+"e97496888fea": [
+"Mandatory nature",
+"(1) The Act may not be departed from by agreement to the detriment of a consumer.\n(2) When the customer is not a consumer, the Act yields to agreement, established practice between the parties or other custom that is regarded as binding between the parties. With the exception of rules that apply only to consumers, the following provisions may not be departed from to the detriment of the customer: chapter 1, § 2-4 first paragraph second sentence, § 2-5, § 3-4, § 3-9, § 3-12, § 3-48, § 3-53 first paragraph, §§ 3-56 to 3-58, § 4-1, § 4-2, § 4-5, § 4-6, § 4-9, § 4-12, § 4-13 second paragraph second and third sentences and third paragraph, § 4-15 first paragraph, § 4-16, § 4-17, § 4-18, § 4-24 with the exception of the time limit of 13 months, § 4-26, § 4-28 second paragraph with the exception of the time limit of 13 months, § 4-29, § 4-42 second paragraph, § 4-45 first and second paragraphs and third paragraph first sentence, § 4-50 fourth paragraph letter c, § 4-52, § 5-2 first paragraph first sentence and § 5-7.\n(3) The rules in chapter 1, § 3-1 first paragraph, in so far as nothing else follows from special rules of law, § 3-55 and chapter 7 may not be departed from by agreement."
+],
+"176d565e4223": [
+"Choice of law",
+"(1) If a consumer who is resident in the Realm has entered into an agreement with a service provider domiciled in another state, Norwegian law shall apply to the agreement if\na. the service provider has made the consumer an offer or marketed the service here in the Realm, and the consumer has here done what is necessary for the agreement to be capable of being concluded,\nb. the service provider or a commission agent, agent or other representative of the service provider or a broker here in the Realm has received the consumer's offer, acceptance or order, or\nc. the agreement has been entered into by the consumer after travelling abroad in connection with the acquisition of real property or a movable item or the financing of the acquisition, and the journey was arranged by the service provider, or by the seller in concert with the service provider.\n(2) It may not be agreed that the rules of law of a state outside the EEA shall be applied to a credit agreement that has a close connection with the territory of the EEA States, if the consumer thereby receives poorer legal protection than under this Act."
+],
+"4013a278700b": [
+"Implementation of EEA rules",
+"(1) The following legal acts apply as law with the adaptations that follow from Annex XII, Protocol 1 to the EEA Agreement and the Agreement otherwise:\na. EEA Agreement Annex XII no. 3 (Regulation (EU) 2021/1230 on cross-border payments in the Union)\nb. EEA Agreement Annex XII no. 3a (Regulation (EU) no. 260/2012 and Regulation (EU) no. 248/2014 on technical and business requirements for credit transfers and direct debits in euro).\n(2) The King may in regulations issue rules implementing Directive (EU) 2019/882 on accessibility requirements for products and services for banking services directed at consumers as mentioned in Article 2 no. 2 letter d.\n(3) The King may in regulations set other amount limits than those that follow from rules in this Act, if this is necessary because of exchange rate changes for the fulfilment of obligations under the EEA Agreement. If the amount limit under § 4-30 second paragraph is changed, it may be laid down that the same amount limit shall also apply under § 3-20."
+],
+"7a5f170b41a8": [
+"Method of settlement. Consumers' right to pay in cash",
+"(1) Payment may be made by transfer of the amount to the recipient's account, unless otherwise agreed or the recipient has asked for payment in legal tender.\n(2) The recipient may give further instructions on the method of payment if this does not entail significant additional expense or other inconvenience for the payer. The first sentence does not apply to a commercial seller's duty to offer consumers the possibility of paying with legal tender when selling goods or services, cf. the third paragraph.\n(3) In sales premises where a trader sells goods or services to consumers on a permanent basis, the consumer shall be offered the possibility of paying with legal tender if the goods or service can be paid for with other payment solutions in or in the immediate vicinity of the sales premises. If the trader has change available, the giving of change in connection with the payment shall also be offered in these cases, but not if there is a clear disproportion between the banknote offered as payment and the amount to be paid. The first and second sentences do not apply to the sale of goods from vending machines, sale in unstaffed sales premises and sale in premises to which only a limited group of persons has access. Nor do the first and second sentences apply when the amount to be paid is higher than 20,000 kroner."
+],
+"517346962722": [
+"Time and place of payment",
+"(1) If the payer has the right to settle by transfer to the recipient's account, payment is deemed to have been made when the amount has been credited to the recipient's payment service provider. In the case of a transfer within the same payment service provider, payment is deemed to have been made when the amount has been credited to the recipient's account. When settlement shall be made by payment in cash, payment is deemed to have been made when the amount has been placed at the recipient's disposal through a payment service provider at the recipient's location and notice of this has reached the recipient.\n(2) Unless otherwise agreed, a fixed time limit for payment is moreover deemed to have been interrupted\na. when a payment service provider has received a payment order from a payer who is a consumer, cf. § 4-5 second paragraph\nb. when the recipient receives and accepts a cheque or means of payment.\n(3) If a payment order received is not to be executed immediately, the interruption of the time limit for payment is reckoned from the agreed payment date.\n(4) The time limit for payment is not interrupted if the payment transaction is not executed and this is due to the payer's own circumstances. The payment service provider shall in that case notify the payer of this in accordance with § 4-6."
+],
+"4c6e7fe824c8": [
+"Currency",
+"(1) Payments shall be made in the currency that has been agreed.\n(2) A payee or another person who at the point of sale offers the payer a currency conversion before a payment transaction is initiated shall inform the payer of fees and of the exchange rate that will be used in the conversion. The payer shall consent to the conversion on this basis."
+],
+"790e492e3ab2": [
+"Fee for use of a payment instrument and means of payment",
+"(1) If a payee charges a fee or gives a discount for the use of a particular payment instrument or means of payment, the payer shall be informed of this before a payment transaction is initiated. The payment service provider may not prevent the payee from charging a fee or giving a discount as mentioned. If a payee charges a consumer a fee for the use of a particular payment instrument or means of payment, the fee may not exceed the payee's actual cost of the use of the payment instrument or means of payment. If the fee also covers the issue and any sending of an invoice to the consumer, this part of the fee may not exceed the payee's actual cost of issuing and sending the invoice. The King may in regulations prohibit or limit the right to charge fees as mentioned in the first and third sentences in order to promote competition and the use of efficient payment instruments.\n(2) If the payment service provider or anyone else charges a fee for the use of a particular payment instrument, the customer shall be informed of this before a payment transaction is initiated.\n(3) The payer is not obliged to pay a fee for the use of a means of payment if the duty to provide information in the first or second paragraph has not been complied with."
+],
+"5106e95d5772": [
+"Allocation of fees",
+"(1) The fees in connection with a payment transaction that falls within the scope of chapter 4 are allocated so that the payer pays the payer's payment service provider the fees charged by that provider, and the payee pays the payee's payment service provider the fees charged by that provider.\n(2) The first paragraph applies only if both the payer's and the payee's payment service provider, or, where applicable, the only payment service provider involved in the payment transaction, are established within the EEA."
+],
+"80221ebe56b0": [
+"Prohibition against charging a fee for the payer's use of a card",
+"(1) A payee may not charge a fee for the use of a payment instrument that is covered by Regulation (EU) 2015/751 on interchange fees for card-based payment transactions chapter II, or for payment services that are covered by Regulation (EU) no. 260/2012 on technical and business requirements for credit transfers and direct debits in euro.\n(2) The first paragraph applies only if both the payer's and the payee's payment service provider, or, where applicable, the only payment service provider involved in the payment transaction, are established within the EEA."
+],
+"050f94527735": [
+"The consumer's objections against the credit provider",
+"(1) When purchasing goods or services, the consumer may assert against a credit provider other than the seller the same objections and monetary claims on the basis of the purchase as could be asserted against the seller, provided that the credit is granted under an agreement between the seller and the credit provider. In addition to giving notice of the complaint to the seller under the rules that apply to the agreement, the consumer must notify the credit provider at the first reasonable opportunity.\n(2) If the consumer has a monetary claim that may be asserted against the credit provider under the first paragraph, the credit provider's liability is limited to the credit amount that the consumer has received from the credit provider in connection with the purchase."
+],
+"94e09de350c3": [
+"Objections from a surety and co-debtor",
+"Terms in a suretyship agreement with a consumer providing that the consumer shall be precluded from asserting objections or counterclaims on the basis of the credit agreement are invalid when nothing else follows from statute. The same applies to corresponding terms in a credit agreement with a co-debtor who is a consumer."
+],
+"06e01e30c57b": [
+"Repayment of credit amount",
+"(1) On repayment of credit, interest, fees and other credit costs shall be paid calculated up to and including the date of payment, cf. however § 2-10.\n(2) When nothing else is specifically provided, the credit amount, accrued interest and other credit costs shall be repaid when the creditor so demands. The amount may be repaid in whole or in part before the agreed time for repayment of the credit.\n(3) If the debtor, on payment of the instalment or other partial repayment, has not stated how the payment shall be set against the outstanding claim, and nothing else is apparent from the context, the payment shall be set against the claim under the credit agreement that fell due earliest.\n(4) The Late Payment Interest Act applies to late payment in connection with the credit agreement, unless terms more favourable to the debtor have been agreed. In the case of housing loans, the Late Payment Interest Act § 4 applies in favour of the debtor even if the debtor is not a consumer."
+],
+"a8a1cd788afe": [
+"Loss and gain on early repayment of fixed-rate credit",
+"(1) On early repayment of credit where one or more interest rates under the agreement are wholly or partly fixed for the duration of the credit agreement or part of the duration of the credit agreement (fixed-rate credit), the creditor may claim coverage of loss resulting from the repayment if this follows from the agreement. The debtor is not liable for more than the amount of interest that would otherwise have been paid when due. The first sentence does not apply\na. if the amount owed is 50,000 kroner or less\nb. if the debtor has not been informed of the creditor's right to coverage of loss under § 3-25 letter g\nc. if the debtor, before the expiry of the acceptance period in a proposal to amend the credit terms, has given notice of early repayment, and the payment is made no later than four weeks after the expiry of the acceptance period. After the expiry of the acceptance period the debtor shall pay market interest on credit used.\n(2) If the creditor under the agreement may claim coverage of loss under the first paragraph, the debtor shall to a corresponding extent be credited with any gain the creditor obtains as a result of early payment. The right to be credited with such gain may be departed from in the agreement even if the debtor is a consumer. The consumer must in that case have been made aware of this before the conclusion of the agreement.\n(3) The King may in regulations issue further rules on the calculation of loss and gain under this provision."
+],
+"c0580ac6e678": [
+"Return of debt instruments, etc.",
+"When the monetary claim has been repaid or has otherwise ceased to exist, the debtor and the surety shall be given confirmation of this in a written document, cf. § 3-2 fourth paragraph. Negotiable debt instruments shall be invalidated and returned to the debtor."
+],
+"8672d3c82de4": [
+"Deletion of charges, etc.",
+"When the monetary claim has been repaid or has otherwise ceased to exist, the creditor shall ensure the deletion or release of charges and other security for the monetary claim, unless otherwise agreed in connection with the repayment."
+],
+"03885d1b8463": [
+"Application of the Act on assignment of monetary claims. Consent and notice",
+"(1) On assignment of a monetary claim that has been created by agreement under chapter 5 on credit agreements or chapter 6 on suretyship agreements, the Act applies correspondingly in the relationship between the debtor and the assignee of the monetary claim, unless otherwise provided by statute.\n(2) When a financial undertaking as mentioned in the Financial Institutions Act § 1-3 or a municipality or county authority is the creditor of a monetary claim as mentioned in the first paragraph, the monetary claim may be assigned only if the debtor specifically consents to the assignment. The consent may be given no earlier than 30 days before the assignment. The requirement of consent in the first sentence nevertheless does not apply if the monetary claim is assigned to a state or municipal body or to a financial undertaking that under the rules in the Financial Institutions Act or rules issued pursuant to the Financial Institutions Act may offer corresponding credit to consumers in Norway.\n(3) The assignor shall notify the debtor of the assignment of the monetary claim. This nevertheless does not apply if the assignor, on the assignment of the monetary claim, has entered into an agreement with the assignee to continue to act as creditor towards the debtor on behalf of the assignee."
+],
+"8ac07d8db465": [
+"The debtor's right to assert objections against the assignee of the monetary claim",
+"(1) On assignment or charging of a monetary claim as mentioned in § 2-13 first paragraph, the debtor may assert against the assignee or chargee the same objections and counterclaims as the debtor could assert against the assignor, unless otherwise provided by statute.\n(2) The creditor of a monetary claim as mentioned in § 2-13 first paragraph may not issue or receive a bill of exchange for a monetary claim against a debtor who is a consumer. The same applies to any other acknowledgement of debt that on assignment or charging may preclude or restrict the consumer's right to assert objections or counterclaims on the basis of the credit agreement or the suretyship agreement."
+],
+"683ddd3ed07a": [
+"Claims arising from gaming or betting",
+"(1) A promise of payment on participation in gaming or betting is not binding, unless the gaming or betting is permitted by statute. Irrespective of whether the gaming or betting is permitted by statute, the same applies to claims for repayment of credit when the credit provider knew that the credit would be used for participation in gaming or betting.\n(2) If the payment has been made, it may be claimed back. A voluntary payment in money is nevertheless binding if the payer knew that he or she was not obliged to pay."
+],
+"c04e1dd12f21": [
+"Recourse",
+"(1) A person who has had to fulfil, or has had the right to fulfil, another debtor's monetary obligation may immediately seek recovery of the outlay from the debtor.\n(2) If several debtors are jointly and severally liable for a monetary obligation and one of them has fulfilled the obligation, that debtor may immediately seek recovery of the outlay from the co-debtors. If coverage is not obtained from a co-debtor, the debtor may seek recovery from the other co-debtors of what should fall on each of them according to the legal relationship between them.\n(3) The provisions of this section may be departed from by agreement, unless otherwise specifically provided."
+],
+"cc41b7e8aef6": [
+"General duties of the service provider",
+"(1) In order to safeguard the customers' interests and the integrity of the market in the best manner, the service provider shall in a reasonable manner identify any conflicts of interest of its own and shall act honestly, fairly and professionally. The service provider shall act in a professionally sound manner on the basis of the duties that apply to the service and what has otherwise been agreed.\n(2) The service provider shall use the agreed form of communication and Norwegian or another language that the parties have agreed. The customer shall receive the information that is necessary to be able to understand, consider and compare available offers. All information shall be clear, and it shall not be misleading. Price information shall be given in Norwegian kroner, unless another currency has been agreed.\n(3) Before an agreement is concluded, the service provider shall identify the customer's requirements and needs on the basis of information obtained from the customer, including information on the customer's financial situation to the extent that it is relevant. The scope of the information shall be adapted to the complexity of the products and services and the type of customer. Offers and recommendations shall be in accordance with the customer's requirements and needs. The service provider shall as needed guide the customer in the choice between the various products and services offered. A personal recommendation to the customer shall be included in a written document, cf. § 3-2 fourth paragraph, which the service provider shall give to the customer. The terms of the offer must not entail unjustified differential treatment of the customer compared with terms the service provider offers corresponding customers. The service provider shall moreover in a reasonable manner make sure that the customer understands the most important information and any warning about risk associated with the agreement.\n(4) Service providers and employees who give advice on financial services must have sufficient knowledge of their duties in connection with such advice in accordance with further rules issued pursuant to the seventh paragraph.\n(5) The service provider may not demand separate remuneration for the fulfilment of duties to provide information or give notice under this Act or regulations issued pursuant to the Act. To the extent that it has been agreed, reasonable fees in accordance with the service provider's actual costs may nevertheless be charged for additional or more frequent information or notices, etc., or for information being made available in another manner than that required by statute or regulations.\n(6) The second to fifth paragraphs do not apply to services that are covered by the Securities Trading Act, the Securities Funds Act or the Crowdfunding Act.\n(7) The King may in regulations lay down further rules on the service provider's duties under the first to fifth paragraphs, including requirements for professional qualifications for the enterprise and employees of the enterprise, requirements for documentation of the qualifications and rules on supervision of these requirements."
+],
+"a8164cc0016d": [
+"Electronic communications, notices and written document",
+"(1) Communications, etc. under this Act may be sent to or made available to the recipient by the use of electronic communication if this is done in a secure manner. The service provider shall, on the conclusion of the agreement or when electronic communication is used for the first time, inform the recipient that he or she may opt out of this form of communication and of the legal effects of the choice, cf. the second paragraph. In the case of communications concerning termination for breach, termination by notice, blocking, enforcement or similar matters of which it is crucial that the recipient gains knowledge, the service provider shall make sure that the recipient has gained knowledge that the communication has been received.\n(2) When under rules of contract law legal effects are attached to a communication under this Act having arrived, an electronic communication to the service provider is deemed to have arrived from the time when the communication was in a secure manner sent to or made available to the service provider. An electronic communication from the service provider is deemed to have arrived only when the recipient has gained knowledge that the communication has been received. If the recipient has consented to electronic communication, the communication is nevertheless deemed to have arrived when it has reached the recipient in the agreed manner.\n(3) If this Act requires that someone shall be notified, the notice or a message about the notice shall be sent directly to the recipient.\n(4) If this Act requires the use of a document, paper shall be used or another durable medium that for the recipient is suitable for storing the information contained in the document, and that makes possible unaltered reproduction of the stored information for use for a period sufficient for the purpose. Written means that written characters have been used.\n(5) The King may in regulations issue further rules on what shall be regarded as a secure manner under this section."
+],
+"72df586c6b0b": [
+"Information in general terms and in marketing",
+"(1) Information on the service provider's general terms shall be easily available on the service provider's website and in sales premises. A consumer shall on request be given the terms on paper. The terms shall be consistent in their form, linguistically clear and easily legible in Norwegian. Price information shall be given in Norwegian kroner.\n(2) Marketing of financial contracts shall be carried out in accordance with the rules of the Marketing Control Act.\n(3) The King may in regulations issue further rules on requirements for information and other content in the service provider's general terms. The King may in regulations also issue rules on the marketing of financial contracts, including on marketing that shall be regarded as an unfair commercial practice under the Marketing Control Act § 6."
+],
+"a8e1e5932b76": [
+"Persons with a guardian",
+"(1) When a service provider shall give information to a customer under provisions laid down in or pursuant to this Act, and the customer has a guardian, the following applies when nothing else is specifically provided:\na. If the customer is under 18 years of age, the information shall be given to the customer's guardian or guardians, unless otherwise follows from § 4-52. The service provider shall give customers who have reached the age of 12 access to information on their own customer relationship when the minor customer asks for it.\nb. If the customer has reached the age of 18, the information shall be given to both the customer and the guardian.\n(2) The first paragraph applies correspondingly to information that a service provider shall give to a customer under an agreement that is covered by this Act.\n(3) The King may in regulations provide that information as mentioned in the first and second paragraphs shall also be given to the county governor. The regulations may lay down further rules on how the duty to provide information shall be fulfilled, including exceptions from the rules in this section."
+],
+"8c48e2ad55f8": [
+"General burden of proof",
+"(1) Unless otherwise specifically provided, the burden of proof for a factual circumstance shall be borne by the party that has the best opportunity and reason to secure evidence of that circumstance.\n(2) The service provider nevertheless always has the burden of proving that the service provider's duties under statute and regulations have been fulfilled."
+],
+"d104d1f4328b": [
+"Burden of proof and standard of proof for electronic conclusion of agreements",
+"(1) If the person who has the right to use an electronic signature that can be used to conclude an agreement on a financial service denies having consented to the conclusion of an agreement electronically or claims that the agreement was not validly concluded, the service provider has the burden of proving that the conclusion of the agreement was authenticated, correctly validated, recorded and not affected by technical failure or other errors connected with the conclusion of the agreement.\n(2) If a qualified validation service for qualified electronic signatures has been used, the qualified provider of the trust service has, within the limits of its area of responsibility, the burden of proving that the qualified electronic signature was correctly validated in accordance with requirements laid down in Regulation (EU) no. 910/2014 and not affected by technical failure or other errors connected with the trust service for which it is responsible.\n(3) If the person who has the right to use an electronic signature that can be used to conclude an agreement on a financial service denies having consented to the conclusion of an agreement electronically, the use of electronic signature creation data, cf. §§ 3-16 to 3-21, is not in itself sufficient to prove that the agreement was concluded with the consent of the right holder, or that the right holder has acted fraudulently or has intentionally or by gross negligence failed to fulfil one or more of his or her duties under § 3-19. The service provider, including any qualified trust service provider, shall present documentation in order to be able to prove that there has been fraudulent conduct, intent or gross negligence on the part of the right holder.\n(4) A clear preponderance of probability is required to prove that a consumer has consented to the electronic conclusion of an agreement or has fraudulently or intentionally failed to fulfil one or more of the duties under § 3-19."
+],
+"773300f90cab": [
+"Burden of proof and standard of proof for payment transactions",
+"(1) If a customer denies having authorised an executed payment transaction or claims that the payment transaction was not correctly executed, the payment service provider has the burden of proving that the payment transaction was authenticated, correctly recorded and entered in the accounts and was not affected by technical failure or other errors in the payment service provided.\n(2) If the payment transaction was initiated through a payment initiation service provider, it is the payment initiation service provider that, within the limits of its area of responsibility, has the burden of proving that the payment transaction was authenticated and correctly recorded and was not affected by technical failure or other errors connected with the payment service for which it is responsible.\n(3) If a customer denies having authorised an executed payment transaction, the use of a payment instrument that is recorded by the payment service provider, including any payment initiation service provider, is not in itself sufficient to prove that the payment transaction was authorised by the payer, or that the payer has acted fraudulently or has intentionally or by gross negligence failed to fulfil one or more of his or her duties under § 4-23 first paragraph and § 4-24 first paragraph. The payment service provider, including any payment initiation service provider, shall present documentation in order to be able to prove that there has been fraudulent conduct, intent or gross negligence on the part of the customer.\n(4) A clear preponderance of probability is required to prove that a consumer has consented to a payment transaction or has fraudulently or intentionally failed to fulfil one or more of the duties under § 4-23 first paragraph and § 4-24 first paragraph."
+],
+"bed41edcc7e9": [
+"Discontinuation",
+"(1) Irrespective of the rules otherwise applicable on termination by notice and termination for breach, the service provider may block further use of or otherwise discontinue an agreement on financial services in so far as this is necessary for the service provider to be able to fulfil duties laid down in statute, rules issued pursuant to statute or orders from a public authority or court. The right to block or discontinue under the first sentence applies only in so far as the service provider cannot instead terminate the agreement under rules on termination by notice.\n(2) The service provider shall in a written document notify the customer that the service provider is not able to offer the service in question to the customer, and of the discontinuation, and shall give a more detailed statement of reasons if this will not be contrary to duties imposed on the service provider under the first paragraph. Information shall also be given on the right to complain and on the possibility of dispute resolution in an established complaints body under § 3-54. The notice shall if possible be given to the customer before discontinuation is put into effect, unless the service provider because of factual or legal circumstances will be prevented from giving such notice. Notice shall in that case be given immediately once the obstacle has ceased to exist, unless it is clearly regarded as unnecessary to give notice at that time.\n(3) When nothing else follows from the service provider's duties as mentioned in the first paragraph or rules on termination for breach, the rules on the service provider's termination of account agreements in § 4-42 third paragraph and the rules on termination of a credit agreement in § 5-13 second and third paragraphs apply correspondingly as far as appropriate to the discontinuation of an account agreement or a credit agreement.\n(4) The customer may assert claims against the service provider under the rules in this Act as a result of discontinuation only if the service provider at the time of the agreement\na. understood or must have understood that the agreement would be contrary to the circumstances that later lead to discontinuation of the agreement under the first paragraph, and\nb. understood or must have understood that the circumstances would lead to discontinuation of the agreement.\nThe service provider is not liable to the customer for discontinuation that is due to circumstances for which the customer can be blamed."
+],
+"85a623813fc4": [
+"Conclusion of the agreement",
+"(1) Unless otherwise specifically provided, an agreement on a financial service shall be concluded in a written document.\n(2) On the conclusion of the agreement the service provider shall ensure\na. that the content of the agreement at that time is available in its entirety to the customer in a written document\nb. that a secure authentication method is used to confirm the conclusion of an agreement with the customer and with the specified content\nc. that the agreement is signed if the customer is a consumer.\n(3) The agreement and the terms of the agreement are binding on the customer only if the agreement has been concluded in accordance with the first and second paragraphs. This nevertheless does not apply\na. if the customer does not wish to invoke the absence of a binding agreement, or\nb. if the service provider, having regard to the nature of the agreement and the significance of the terms for the customer, proves that the customer has nevertheless given consent to be bound by the terms of the agreement.\nLetter b does not apply to suretyship agreements that do not contain information on the surety's liability under § 3-36 second paragraph. If the customer is a consumer, letter b also does not apply to an initial agreement on credit or suretyship that has not been signed under the second paragraph letter c.\n(4) After the agreement has been concluded, the service provider shall on request immediately give the customer access to a written document with the terms of the agreement as mentioned in the second paragraph letter a, cf. also § 3-22 fourth paragraph. A customer who is a consumer may demand that the terms of the agreement be given on paper."
+],
+"edf39cbb6be9": [
+"Special provision on individual financial services",
+"§ 3-9 first to third paragraphs do not apply to individual financial services that are covered by an initial agreement on such financial services, when the initial agreement has been concluded in accordance with § 3-9 first to third paragraphs."
+],
+"9b4a3d242ab0": [
+"When the service provider has several counterparties in the same agreement",
+"(1) When the service provider concludes an agreement on a financial service with two or more consumers in the same agreement, each consumer is regarded as one customer with respect to the service provider's duties under this Act, unless otherwise specifically provided.\n(2) In the case of agreements as mentioned in the first paragraph, consent is required from each consumer who becomes bound by dispositions in connection with the agreement, unless otherwise specifically provided. This section does not prevent a customer, in connection with payment services, from giving a third person authority or the right to make dispositions in accordance with the rules in § 4-2.\n(3) The rules in § 3-2, § 3-9 and §§ 3-12 to 3-14 apply correspondingly as far as appropriate to agreements in connection with a financial service between the service provider and a counterparty who is a consumer without being regarded as the service provider's customer."
+],
+"8823164739c9": [
+"Requirements for the content of the agreement",
+"(1) Information on terms that shall be given to the customer under § 3-22 first paragraph before the conclusion of the agreement shall be regarded as part of the agreement in so far as the information is relevant to one or more of the agreed financial services. The service provider shall ensure that the terms are included in the written agreement.\n(2) In the case of agreements under chapters 4, 5 and 6, the service provider shall ensure that the written agreement contains information as mentioned in the Anti-Money Laundering Act § 12 first paragraph when the customer is a natural person, and § 13 first paragraph when the customer is a legal person."
+]
+}
+}

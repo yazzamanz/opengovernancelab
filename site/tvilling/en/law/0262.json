@@ -1,0 +1,275 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"9d9453b5e447": [
+"",
+"Allocation of allowances"
+],
+"0dad99c1a92a": [
+"",
+"The Norwegian Emissions Trading Registry – Settlement of the obligation to surrender allowances"
+],
+"740496558f13": [
+"",
+"Monitoring and reporting of emissions"
+],
+"c11369d80bae": [
+"",
+"Chapter 4 A. Supervision"
+],
+"37ba0d015f2d": [
+"(purpose of the Act)",
+"The purpose of this Act is to limit emissions of gases and other particles that may affect the climate, in a cost-effective manner through monitoring and reporting emissions and participating in international systems for emission reductions.\nThe Act applies subject to the limitations that may follow from customary international law or agreements binding on Norway."
+],
+"84f06eff5ef8": [
+"(geographical scope of the Act)",
+"The Act applies in the realm, except in Svalbard, and on the Norwegian continental shelf.\nThe Act also applies to the following activities:\na. aviation activities within and to and from the EEA\nb. other international aviation activities\nc. maritime transport activity within and to and from the EEA\nd. transport of greenhouse gases within and to and from the EEA\nThe King may by regulations decide that the Act shall apply in Svalbard, and lay down further provisions on the geographical scope of the Act otherwise."
+],
+"4ad3c6dc8e8c": [
+"(definitions)",
+"Installation operator means the person that operates or controls an installation with activities covered by § 3, or the person that under Norwegian law has decisive economic influence over the technical operation of the installation.\nAircraft operator means the person that operates an aircraft with which aviation activities covered by §§ 3 or 3 a are performed, or the owner of the aircraft if the person operating the aircraft is unknown or is not identified by the owner.\nShip operator means the owner of a ship with activity covered by §§ 3 or 3 a, or any other organisation or person that has assumed responsibility for the technical operation of the ship from the owner, and that is stated to be responsible for operation in the ship's safety management certificate, cf. the Ship Safety and Security Act § 7 third paragraph letter b.\nFuel operator means any natural or legal person that carries out the activity of making fuel available for consumption that is covered by § 3.\nOperator means installation operator, aircraft operator, ship operator and fuel operator."
+],
+"3066f87b81f6": [
+"(activities and emissions covered by the EU Emissions Trading System)",
+"The Act applies to the following activities that are covered by the EU Emissions Trading System:\na. activities in installations, aviation and maritime transport\nb. making fuel available for consumption.\nThe King may issue regulations on which activities, actors and emissions of gases and particles that may affect the climate are wholly or partly covered by the Act.\nThe King may issue regulations providing\na. that emissions of greenhouse gases from production units with a capacity below a specified limit shall be exempt from the Act\nb. that several production units that are located at the same site and are closely connected operationally, or that are not located at the same site but are closely connected operationally and physically, shall be considered as one when calculating the capacity\nc. that certain transport activities, such as transport activities that do not exceed certain activity or emission limits, shall be exempt from the Act.\nThe King may issue regulations on which aircraft operators, ship operators and installation operators shall deal with Norwegian administering authorities."
+],
+"aeb7a23ab66c": [
+"(emissions from aviation activities and maritime transport activity not covered by the EU Emissions Trading System)",
+"The King may issue regulations on the monitoring and reporting of emissions of greenhouse gases from international aviation activities that are not covered by the obligation to surrender allowances under § 4, including on the emissions trading authority's case processing and control, and requirements for third-party verification.\nThe King may issue regulations on compensation for increased emissions of greenhouse gases from international aviation activities that are not covered by the obligation to surrender allowances under § 4.\nThe King may issue regulations on the monitoring and reporting of emissions of greenhouse gases from maritime transport activities that are not covered by the obligation to surrender allowances under § 4, including on approval of monitoring plans, processing and control of emission reports, requirements for third-party verification and on which ship operators shall deal with Norwegian administering authorities.\nFor activities covered by this section, the provisions of chapter 4 A and § 18 also apply.\nThe King may issue regulations on fees for case processing and control carried out by the emissions trading authority under regulations issued pursuant to this section."
+],
+"c543d5a50299": [
+"(obligation to surrender allowances)",
+"Operators responsible for emissions subject to the obligation to surrender allowances from activities mentioned in regulations issued pursuant to § 3 must surrender allowances corresponding to those emissions in accordance with the provisions of § 12. The number of allowances to be surrendered shall correspond to the emission figure for the preceding reporting year. The King may issue regulations on the scope of the obligation to surrender allowances."
+],
+"2ad8aff23b34": [
+"(permit and requirement for an approved monitoring plan)",
+"Installation operators and fuel operators are required to have a permit under the Pollution Control Act § 11 second paragraph for activities mentioned in regulations issued pursuant to § 3, with the exception of activities that are subject only to requirements for measurement and reporting. Aircraft operators and ship operators that have emissions subject to the obligation to surrender allowances are required to have a plan for monitoring emission and activity data that has been approved by the emissions trading authority."
+],
+"bcafda99ac36": [
+"(application for a permit and allocation of allowances)",
+"The King may issue regulations on applications for a permit under the Pollution Control Act § 11 second paragraph and on applications for the allocation of allowances free of charge. The emissions trading authority may in the individual case determine which information or investigations the applicant must provide for.\nThe Ministry may issue regulations on case processing rules supplementing the rules in the Services Act for applications for the allocation of allowances free of charge and for control of reported greenhouse gas emissions under § 15, including on the time limit for case processing and the legal effects of exceeding the time limit. Exceptions from the Services Act § 11 second paragraph may only be made when this is justified by overriding reasons in the public interest, including the legitimate interests of private individuals."
+],
+"581bcb8f941d": [
+"(liability for costs of the obligation to surrender allowances for maritime transport activity)",
+"If a person other than the ship operator has by contract been given decisive influence over decisions that affect the ship's emissions subject to the obligation to surrender allowances, the ship operator has the right to claim reimbursement from that person of the costs of fulfilling the obligation to surrender allowances."
+],
+"dd504ed221f7": [
+"(fees and costs)",
+"The King may issue regulations on payment of fees for the opening and operation of accounts, decisions on the allocation of allowances, the issue of allowances, control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with, and for the approval of monitoring plans. Such fees are enforceable by attachment of assets. The King may issue regulations providing that costs in connection with the emissions trading authority's control of emission reports and reports containing allocation data shall be covered by the operator."
+],
+"cc49ae7e0aee": [
+"(duty to notify)",
+"The King may issue regulations providing that operators have a duty to notify the emissions trading authority of planned changes in operation, ownership and activity and to give information on the implementation of such changes."
+],
+"82bf6924b013": [
+"(sale of allowances)",
+"The King may lay down further provisions on the organisation and conduct of the sale of allowances."
+],
+"4fe8d77b0e20": [
+"(allocation of allowances free of charge)",
+"The King may issue regulations on the allocation of allowances free of charge, including provisions on the alteration of decisions on allocation on the basis of our obligations under international law or on the basis of changes in activity level or operation that affect the basis for the allocation."
+],
+"6fedc0ae9984": [
+"(The Norwegian Emissions Trading Registry)",
+"The Norwegian Emissions Trading Registry shall contain information on the issue, distribution, holding, transfer of ownership, transfer for settlement and cancellation of allowances.\nThe King designates an authority responsible for the establishment and operation of the emissions trading registry. The King may issue regulations on the design and operation of the emissions trading registry. This includes provisions that restrict the right to transfer allowances, if this is necessary in accordance with Norway's obligations under international law.\nPublic authorities have the right to be given access to information from the emissions trading registry to the extent that this is necessary to further their tasks in or pursuant to statute.\nNotwithstanding a statutory duty of confidentiality, access may be given to information in accordance with the EEA Agreement Annex XX no. 21."
+],
+"2fa83dccebe2": [
+"(duty to transfer allowances for settlement)",
+"An operator responsible for emissions subject to the obligation to surrender allowances shall each year transfer a number of allowances corresponding to the obligation under § 4 to a specified settlement account in the emissions trading registry. For installation, aircraft and ship operators, the annual settlement deadline is 30 September. For fuel operators, the annual settlement deadline is 31 May.\nThe King may by regulations lay down further provisions on which types of allowances may be approved as settlement of the obligation to surrender allowances, and the procedures for this. Each allowance surrendered shall represent emissions of one tonne of CO 2 equivalents.\nIf the party subject to the obligation to surrender allowances has not deposited a sufficient number of allowances in the settlement account within the time limit under the first paragraph, installation, aircraft and ship operators shall by 1 October, and fuel operators by 1 June, of the year after the settlement should have taken place, place allowances in the specified settlement account corresponding to the deficit from the previous year. In addition, an administrative fine shall be imposed under § 19."
+],
+"cefb76a682e5": [
+"(issue of allowances on the basis of emission-reducing projects in domestic sectors not subject to the obligation to surrender allowances)",
+"The King may by regulations lay down further provisions on the issue of allowances on the basis of emission-reducing projects in domestic sectors that are not subject to the obligation to surrender allowances."
+],
+"0e85f7f147fc": [
+"(monitoring and reporting)",
+"The operator shall each year, within a time limit set by the emissions trading authority, report the preceding year's emissions to the emissions trading authority.\nThe King may issue regulations or make individual decisions on monitoring and reporting, including on what shall be reported, how the emissions shall be calculated or measured and on the monitoring and reporting of the effects on the climate of emissions of gases and other particles that may affect the climate."
+],
+"68cbecc9fbd0": [
+"(the emissions trading authority's control of emission reports)",
+"The emissions trading authority shall control reporting under § 14. The King may issue regulations on the emissions trading authority's control and processing of the emission reports.\nThe King may issue regulations or make individual decisions providing that the operator's emission reporting shall be verified by an independent third party before submission. The King may issue regulations on requirements for and accreditation of verification bodies, including on the preparation and content of verification statements."
+],
+"86e4fba87ecf": [
+"(the emissions trading authority's supervisory tasks)",
+"The emissions trading authority shall supervise that the Act and decisions made pursuant to the Act are complied with, and through control and guidance work to promote the purpose of the Act."
+],
+"472fdf0fcfa2": [
+"(information and investigations)",
+"The emissions trading authority may issue regulations or orders providing that operators or public authorities shall, notwithstanding the duty of confidentiality, give the emissions trading authority or other public bodies the information necessary for the performance of tasks under this Act. The emissions trading authority may decide in what form the information shall be given.\nWhen special reasons so indicate, the emissions trading authority may issue regulations or orders providing that information as mentioned in the first paragraph shall also be given by others who perform services or work within the activities covered by the Act. The emissions trading authority may order operators to arrange or pay for investigations or similar measures that may reasonably be required in order to establish whether requirements for the calculation or measurement, monitoring or reporting of emissions or allocation data have been complied with."
+],
+"c7e633817789": [
+"(right of inspection)",
+"The emissions trading authority shall have unhindered access to property where activities covered by this Act take place or may take place. The authority shall also have access to the operator's business premises when this is necessary for tasks under this Act.\nThe emissions trading authority may carry out necessary sampling of sources of emissions subject to reporting and control of, among other things, measuring instruments and equipment that are regulated pursuant to this Act.\nThe emissions trading authority may require to have produced, and may examine, documents and other material that may be of significance for the authority's tasks under this Act.\nIn the case of on-site supervision, the emissions trading authority shall first contact representatives of the management of the enterprise operating the activity. If someone else is responsible for surrendering allowances for this activity, that person shall be notified of the supervision at the same time.\nUnless weighty considerations indicate otherwise, the emissions trading authority shall give the enterprise a written report on the result of the control."
+],
+"e0e583964543": [
+"(duty to provide assistance and information)",
+"During the emissions trading authority's exercise of supervision, the party being supervised shall provide necessary assistance and information. The King may issue regulations on further requirements for the duty to provide assistance and information.\nThe King may issue regulations providing that the duty to provide assistance and information as mentioned in the first paragraph shall also apply in relation to foreign and international supervisory authorities, and on further requirements for such a duty to provide assistance and information."
+],
+"848a4c6abfd5": [
+"(internal control)",
+"The emissions trading authority may issue regulations on internal control and internal control systems to ensure that requirements laid down in or pursuant to this Act are complied with."
+],
+"6e5ffc6736b2": [
+"(suspension of the right to transfer allowances)",
+"If an installation, aircraft or ship operator has not by 31 March, or a fuel operator has not by 30 April, of the individual year reported its emissions in accordance with the provisions laid down in or pursuant to § 14, the emissions trading authority shall suspend the operator concerned from the right to transfer allowances in the emissions trading registry until satisfactory reporting is available."
+],
+"7c1c2270fab1": [
+"(order to rectify)",
+"If an operator acts in contravention of provisions laid down in or pursuant to this Act or decisions made under the authority of the Act, the emissions trading authority may order the operator to rectify the matter within a specified time limit."
+],
+"5fcb2cda66e6": [
+"(coercive fine)",
+"To ensure that the provisions of this Act or decisions made pursuant to the Act are implemented, the emissions trading authority may make a decision on a coercive fine payable to the state. The coercive fine begins to run if the time limit set by the emissions trading authority for rectifying the matter is exceeded. It may be determined that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention.\nThe coercive fine shall be imposed on the operator."
+],
+"ea675ea32f03": [
+"(administrative fine)",
+"If the operator has not complied with its obligations under § 12 first paragraph, the emissions trading authority imposes an administrative fine payable to the Treasury. The administrative fine shall correspond to 100 euros at the due date for each tonne of greenhouse gas emissions subject to reporting for which allowances have not been placed in the specified settlement account in accordance with § 12 first paragraph. The amount of the administrative fine shall be index-adjusted in line with the European consumer price index. The fine falls due for payment 14 days after a demand for payment. In the event of late payment, interest shall be paid under the Act of 17 December 1976 no. 100 on interest on overdue payments etc. A decision on an administrative fine is enforceable by attachment of assets. The King may by regulations change the amount of the administrative fine.\nInformation on who has had an administrative fine imposed on them and the extent of the contravention shall be made available to the public."
+],
+"dbd821319e0c": [
+"(coercive measures against maritime transport activity)",
+"When a ship operator has in the preceding two reporting years not complied with the duty to transfer allowances for settlement under § 12 or to report under § 14, the emissions trading authority may by individual decision\na. expel foreign ships under the ship operator's responsibility from a Norwegian port\nb. detain Norwegian ships under the ship operator's responsibility in a Norwegian port\nc. refuse foreign ships under the ship operator's responsibility access to a Norwegian port.\nDecisions under the first paragraph apply until the ship operator has complied with its obligations under §§ 12 and 14.\nThe King may issue regulations on coercive measures against maritime transport activity."
+],
+"de82f61f0117": [
+"(penalties)",
+"Any person who intentionally or negligently contravenes the provisions on the duty to notify in § 8 and the duty to report laid down in or pursuant to § 14 of this Act shall be punished by fines or imprisonment for up to 3 months or both. Complicity is not punishable."
+],
+"0dd2a42cbd70": [
+"(the emissions trading authority)",
+"The King decides who is the authority under this Act. The Ministry may decide in individual cases and issue regulations providing that private legal entities, foreign and international authorities may exercise supervisory authority under the Act."
+],
+"ffd466196a2f": [
+"(amendments to other Acts)",
+"The following amendments are made to the Act of 13 March 1981 no. 6 on protection against pollution and on waste: – – –"
+],
+"72b4cb4d3019": [
+"(commencement)",
+"The Act applies from 1 January 2005."
+],
+"ff743fb87bb4": [
+"",
+"Chapter II. Allocation of educational support"
+],
+"10903e284b10": [
+"",
+"Chapter III. Repayment"
+],
+"5b82607c2ef6": [
+"",
+"Chapter IV. Administration"
+],
+"5cffa35682f6": [
+"",
+"Chapter V Processing of personal data"
+],
+"610490ecfbaf": [
+"Purpose",
+"The purpose of the educational support scheme is to contribute to\n- equal opportunities for education irrespective of geographical circumstances, age, gender, functional ability, economic and social circumstances\n- securing society and working life access to competence\n- the education taking place under satisfactory working conditions, so that study work can be effective."
+],
+"527e3f941ad1": [
+"Rights",
+"Applicants who fulfil the conditions in this Act and regulations issued pursuant to the Act have the right to educational support."
+],
+"1a050d3bd17b": [
+"Scope",
+"The Act applies to education in Norway, including Svalbard, provided that nothing else follows from regulations issued by the King. Support may also be given for education abroad if the education is approved under § 4.\nThe Act applies to Norwegian nationals and to EEA nationals or EFTA nationals who have an employment connection, or an EEA national who has another particular connection to Norway. The Act also applies to foreign nationals who because of work, education, marriage, kinship or other circumstances have a particular connection to Norway, or who have come to the country for political or humanitarian reasons, or who are taking part in special educational programmes approved by the Ministry.\nThe Ministry issues regulations on who is covered by the educational support schemes."
+],
+"cee37f88bd73": [
+"Education for which support is given",
+"Educational support is given only for an education that is approved for educational support. Decisions on approval for educational support are made by the Ministry or the body the Ministry decides.\nThe Ministry issues regulations on conditions for the approval."
+],
+"93a3e092c380": [
+"Forms of support",
+"Educational support may be given as grants and loans. Exemption from interest during education may also be regarded as educational support.\nThe Storting determines the educational support and how large a part shall be given as a grant, as well as the cost norm and rates for support for living expenses.\nThe Ministry issues regulations on the allocation of educational support, including on requirements for admission and the right to sit examinations, academic requirements, limits on the number of years for which support may be allocated, application deadlines and age limits."
+],
+"b66e47284533": [
+"Other benefits",
+"In addition to support for living expenses, grants and/or loans may be given for other expenses in connection with the education, including tuition fees and travel support. Support may also be given for expenses for the maintenance of dependants, conversion of loans into grants in the event of birth or illness, grants to refugees, or other support for particular groups.\nThe Ministry issues regulations on conditions for receiving support as mentioned in the first paragraph."
+],
+"96977832ca06": [
+"Means testing",
+"The educational support may be means-tested against the finances of the applicant, the applicant's spouse or cohabitant and the applicant's providers. In the means testing, weight may also be given to the finances of the provider's spouse or cohabitant.\nThe educational support may lapse or be reduced if the applicant receives support through other support schemes.\nThe Ministry issues regulations on means testing, including amount limits and which groups the means testing shall apply to."
+],
+"007223d52fe1": [
+"Repayment",
+"A repayment plan shall be set for the individual borrower.\nThe total repayment period, counted from the time when the loan becomes interest-bearing, shall as a rule not be longer than 20 years.\nThe borrower may be charged a fee when notices of instalments due are sent out, as well as fees for late payment. The borrower may in addition be charged fees and costs in connection with the collection of educational loans.\nDeferment of payment of whole instalments may be granted for up to 3 years, or up to 6 years in the case of deferment of half instalments. In special cases, deferment may be granted beyond these limits. Exemption from interest may be granted in connection with further education, military service, illness, unemployment or care obligations when the borrower's income is below set limits, or where other circumstances mean that the collection of interest would seem unreasonable.\nThe Ministry issues regulations on the repayment of loans, including on rates and fees, exemption from interest and deferment of payment of instalments."
+],
+"1d6002885760": [
+"Interest",
+"The Norwegian State Educational Loan Fund (Lånekassen) charges interest on the loan when the education has been completed or discontinued or when the borrower no longer receives support from Lånekassen. For special schemes, Lånekassen may charge interest on the educational loan from the time of disbursement, if this has been determined by the Storting.\nLånekassen charges interest under rules determined by the Storting. The Ministry issues supplementary regulations on the determination and charging of interest, and on the charging of interest for special schemes under the first paragraph second sentence."
+],
+"0756415f0753": [
+"Remission",
+"The debt is remitted on the borrower's death.\nThe debt is remitted, wholly or partly, when this is found reasonable because of disability or prolonged illness.\nThe debt may be remitted, wholly or partly, within limits determined by the Storting, including when the borrower is resident in and practises an occupation in the action zone in Finnmark and Nord-Troms or other specified parts of the country.\nIf the basis for remission has ceased to exist and no more than ten years have passed since the decision was made, the debt may be reactivated.\nThe Ministry issues regulations with further conditions for the remission of debt and reactivation of debt."
+],
+"a20e7baaef93": [
+"Basis for enforcement by attachment of assets",
+"Claims for repayment of educational support are enforceable by attachment of assets."
+],
+"5d529533c5c6": [
+"Enforcement authority",
+"Claims as mentioned in § 11 are collected by the Collection Authority unless the Ministry decides otherwise."
+],
+"6e734231af54": [
+"Transfer of claims to the Collection Authority",
+"In the event of persistent and gross default, the borrower's debt may be transferred to the Collection Authority. A transfer of the claim to the Collection Authority entails loss of rights granted in or pursuant to this Act. This nevertheless does not apply to remission of debt on the borrower's death."
+],
+"0ebcab66d408": [
+"Loss of rights",
+"An applicant or borrower who has intentionally or negligently given incorrect information or failed to give information, and for that reason has received or attempted to receive support to which the person concerned was not entitled, may wholly or partly lose rights granted in or pursuant to this Act.\nA borrower who defaults on his or her payment obligation may wholly or partly lose rights granted in or pursuant to this Act.\nThe Ministry issues regulations on the basis for loss of rights."
+],
+"3d61fc548c53": [
+"The Norwegian State Educational Loan Fund",
+"Lånekassen administers the educational support in accordance with the provisions laid down in or pursuant to this Act. Lånekassen is subordinate to the Ministry."
+],
+"f469c8c2f4c5": [
+"Collection",
+"The Collection Authority may administer parts of the rules on repayment under this Act with regulations. For cases the Collection Authority processes under this Act, the Ministry has the authority to issue instructions."
+],
+"d88f161a5b7e": [
+"Appeals board",
+"The Ministry appoints an appeals board that is the appeals body for individual decisions under this Act, including decisions on the allocation of educational support, charging of interest and repayment. The Ministry may issue regulations on the appeals board and on the processing of cases by the board."
+],
+"eecaad841dfb": [
+"Accounts, audit and control",
+"The Ministry supervises Lånekassen and the Norwegian National Collection Agency in respect of the cases processed under this Act. Lånekassen each year, in accordance with the Ministry's further provisions, sends a report and accounts for the preceding year. The Office of the Auditor General audits Lånekassen's accounts and administration."
+],
+"c850c7875317": [
+"Processing of personal data",
+"Lånekassen may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to administer rights or duties laid down in or pursuant to this Act. If Lånekassen is to obtain personal data from others than the applicant or borrower himself or herself, the conditions in § 21 must be fulfilled.\nLånekassen may make decisions based solely on automated processing of personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10. The decision may not be based on discretionary conditions in statute or regulations, unless the decision is beyond doubt. The processing must safeguard the party's right to proper case processing, and it must be compatible with the right to protection of personal data. The data subject has the right to manual review of the decision.\nThe Ministry issues regulations on the processing of personal data in Lånekassen, including on the purpose of the processing, which types of personal data may be processed, whom personal data may be processed about, the use of automated decisions, and the right to further processing and disclosure."
+],
+"7761cedcfc55": [
+"Obtaining personal data",
+"If it is necessary to administer the applicant's or borrower's rights or duties laid down in or pursuant to this Act, Lånekassen may obtain personal data from others. Lånekassen shall be given necessary information notwithstanding the duty of confidentiality.\nThe Ministry issues regulations on the obtaining of personal data, including which personal data may be obtained, where they may be obtained from and about which persons."
+],
+"054b01d5ca43": [
+"Disclosure to other countries' public educational support authorities",
+"Lånekassen may, notwithstanding the duty of confidentiality, disclose information to public educational support authorities in an EEA state, in the Faroe Islands and in Greenland when this is necessary to check whether a person has received educational support from Lånekassen and another country's public educational support scheme at the same time. Lånekassen may disclose information on name, customer number, national identity number and which academic year and semester the information applies to.\nThe disclosure from Lånekassen may take place notwithstanding the duty of confidentiality."
+],
+"aeb71176ebff": [
+"Financing",
+"Educational support schemes under this Act, the expenses of remission of loans, and write-offs for losses on claims are financed by funds appropriated over the annual national budget and by borrowing from the state."
+],
+"66c1a9c2a4f7": [
+"Requirement to assist",
+"Norwegian educational institutions with persons who are entitled to educational support have a duty to assist in the implementation of the schemes in accordance with further provisions laid down by the Ministry and Lånekassen."
+],
+"3770fb51a850": [
+"Minimum amount",
+"A minimum limit may be set for the payment of amounts to which the applicant or borrower is otherwise entitled. When support is allocated, the limit may be up to NOK 50 per month in loans, and up to NOK 20 per month in grants. For other payment or crediting, the limit may be set at up to NOK 50."
+],
+"ac560cfab9b1": [
+"Commencement",
+"The Act applies from the time the King decides. The King may bring the individual provisions into force at different times."
+],
+"add9374959bb": [
+"Repeal of other Acts",
+"From the commencement of the Act, the Act of 26 April 1985 no. 21 on educational support for pupils and students is repealed."
+],
+"df64f604a4e3": [
+"Transitional rules",
+"For borrowers who have loans from before 1 July 1985, interest is not charged on interest debt accrued before 1 January 1990. The Ministry may otherwise lay down necessary transitional provisions."
+]
+}
+}

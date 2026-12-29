@@ -1,0 +1,363 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"e49f424f918e": [
+"",
+"Notification of birth"
+],
+"3b59f1ee02fb": [
+"",
+"On the application of the Children Act when any of the parties has a connection with a foreign country."
+],
+"a3d094949d45": [
+"",
+"Final provisions."
+],
+"a1f99b9bdb6f": [
+"",
+"Who are the parents of the child"
+],
+"f216122333ac": [
+"",
+"The tasks of the Labour and Welfare Administration in paternity cases"
+],
+"be561ed163bc": [
+"",
+"Legal proceedings in paternity cases."
+],
+"7e3ab17e6d30": [
+"",
+"Legal proceedings in kinship cases other than paternity cases."
+],
+"7cf1d4e6bf45": [
+"",
+"Parental responsibility and where the child shall live permanently."
+],
+"b0b1ea4123e0": [
+"",
+"Right of contact, etc."
+],
+"12b68ecab002": [
+"",
+"Procedure in cases concerning parental responsibility, moving with the child out of the country, with whom the child shall live permanently, and contact"
+],
+"4cf62aab5edb": [
+"",
+"I. Introductory provisions"
+],
+"b956e9bab2f5": [
+"",
+"II. Mediation and decisions on the enforceability of agreements"
+],
+"b76dbe7fb165": [
+"",
+"III. Procedure before the court"
+],
+"78f457be7291": [
+"",
+"IV. Procedure before the court concerning parental responsibility, etc. after a death"
+],
+"325e5a0d6ffe": [
+"",
+"V. Enforcement"
+],
+"3088c1002ada": [
+"",
+"Duty to maintain."
+],
+"e08a5ef2ebb5": [
+"Notification of birth.",
+"When a child is born, the doctor or midwife shall give notification of the birth to the National Population Register authority. The notification shall state who is the father of the child in accordance with § 3 or § 4, or whom the mother has named as the father of the child in cases where paternity has not yet been established. The notification shall also state whether the parents live together. The notification shall in addition contain the information that the Ministry lays down.\nWhen the child is born without a doctor or midwife being present, the mother shall herself give notification of the birth to the National Population Register authority within one month. If she gives birth to the child while staying temporarily abroad, she shall notify the National Population Register authority within one month after the child has come to Norway.\nNotification of birth shall also be given when the child is stillborn.\nIn cases where paternity has not yet been established or the parents do not live together, the notification of birth shall be sent both to the National Population Register authority and to the maintenance enforcement officer."
+],
+"c95fe8dd3aa3": [
+"Who is the mother of the child.",
+"The woman who has given birth to the child shall be regarded as the mother of the child.\nAn agreement to give birth to a child for another woman is not binding."
+],
+"e092e3b984dc": [
+"Paternity or co-maternity by marriage",
+"The man to whom the mother is married at the time of the birth shall be regarded as the father of the child.\nThe woman to whom the mother is married at the time of the birth shall be regarded as the co-mother of the child when the child was conceived by assisted reproduction within an approved health institution and with the woman's consent to the reproduction. In the case of assisted reproduction within an approved health institution abroad, the identity of the sperm donor must be known.\nIf the spouses were separated by licence or judgment at the time of the birth, the first and second paragraphs do not apply.\nIf the mother is a widow, the spouse shall be regarded as the father or co-mother if the mother may have become pregnant before the spouse died."
+],
+"1f9943c302d4": [
+"Declaration of paternity or co-maternity",
+"When paternity does not follow from the rules in § 3, the father may declare paternity during the pregnancy or after the child is born.\nThe father shall declare paternity in writing, either digitally to the Labour and Welfare Administration or by appearing in person before\na. a midwife or doctor at an antenatal check-up or birth,\nb. the National Population Register authority,\nc. the maintenance enforcement officer, the judge or the Labour and Welfare Administration, or\nd. a posted foreign service employee, if the father is abroad.\nPaternity may also be declared by returning a form from the Directorate of Labour and Welfare, cf. § 11 second paragraph. The Directorate of Labour and Welfare must send the form by registered letter or by means of electronic communication if a satisfactory method has been used to ensure that the form has been received. The declaration applies only when it is given by the person whom the mother has named as the father, or when the mother has accepted the declaration in writing. In the case of a digital declaration, both the mother and the father must identify themselves electronically in a secure manner. The digital declaration is valid only if the child is born in Norway.\nIf the person who wishes to declare paternity is under 18 years of age, those who have parental responsibility for him must also sign the declaration.\nIf a child is born after assisted reproduction, the mother's female cohabitant may declare co-maternity under the rules in this section. The assisted reproduction must have taken place within an approved health institution, and the mother's female cohabitant must have given consent to the reproduction. Only persons who are of full age and legal capacity may give such consent. The rule in § 3 second paragraph second sentence applies correspondingly.\nIf it is necessary in order to establish the paternity of a child born abroad, the authorities may request a suitable sample for DNA analysis for the child and for the man who wishes to declare himself the father, if\na. the child, the mother or the man who wishes to declare himself the father cannot prove their identity, or\nb. there is reason to believe that, in order to obtain Norwegian citizenship for the child, incorrect information has been given about who is the father.\nIt is also a condition that the information in the case does not otherwise provide a basis for establishing paternity with reasonable certainty. If DNA analysis proves that the man cannot be the father of the child, he may not declare paternity. The same applies if he refuses a request for DNA analysis.\nThe Ministry may by regulations issue supplementary rules on the implementation of the rules in the fifth paragraph."
+],
+"68baaf7970ca": [
+"Co-maternity of the child",
+"The mother's female spouse or cohabitant shall be regarded as the co-mother of the child if co-maternity follows from marriage, declaration or judgment.\nA child cannot have both a father and a co-mother.\nRules in Acts or regulations that apply concerning or to a father apply in the same way concerning or to a co-mother. The rules on the establishment and change of paternity in §§ 6 to 9 and chapters 3 and 4 apply as far as appropriate to the establishment and change of co-maternity.\nThe Ministry may by regulations issue supplementary rules on the establishment of co-maternity under §§ 3 and 4 of this Act."
+],
+"808a05f1a13c": [
+"The responsibility of the public authorities for having parenthood established",
+"If the child has neither a father nor a co-mother in accordance with the rules in §§ 3 and 4, the public authorities shall see to it that it is established who is the father or the co-mother, cf. chapters 3 and 4.\nIf a foreign paternity or co-maternity is not recognised under § 85, the public authorities have responsibility under the first paragraph.\nThe public authorities shall clarify who is the mother of the child when this is not known.\nThe Ministry may by regulations issue supplementary rules on the implementation of the rules in this section."
+],
+"65918da353fd": [
+"Change before the courts of paternity under §§ 3 and 4",
+"The child, each of the parents and a third party who believes that he is the father of a child who already has a father may always bring an action before the courts concerning paternity by marriage or declaration. If the child is a minor, the action is brought by an appointed guardian. If the child has reached the age of 15, the guardian may not bring an action without the consent of the child. When special reasons so indicate, the Directorate of Labour and Welfare may bring the action."
+],
+"1a045c53cf3f": [
+"The child's right to obtain knowledge of his or her biological father",
+"From reaching the age of 18, the child has the right to obtain knowledge of who is the biological father, cf. the second paragraph, without this changing the paternity.\nThe child may require the Directorate of Labour and Welfare to issue an order to provide a suitable sample for DNA analysis under § 11 first paragraph, and has the right to be told the result of the analyses. If anyone does not comply with the order, the court may make a decision under § 24 third paragraph.\nThe Ministry may by regulations issue supplementary rules on the implementation of the rules in this section."
+],
+"515aabd75735": [
+"Change of paternity under §§ 3 and 4 when another man declares paternity",
+"Paternity in accordance with § 3 or § 4 may be changed by another man declaring paternity in accordance with § 4, when the declaration has been accepted in writing by the mother and the person who has until then been regarded as the father. Such a declaration nevertheless applies only when the Directorate of Labour and Welfare finds that DNA analysis proves that the other man is the father of the child. If the child has reached the age of 18, paternity may not be changed under this section without the consent of the child."
+],
+"d35b8af030bd": [
+"Paternity or co-maternity may not be reviewed in other cases",
+"Courts or administrative bodies may not review paternity or co-maternity in cases other than those mentioned in §§ 6 and 7. A court or administrative body may not in other cases take as a basis that a man is the father or a woman the co-mother without this having been established under this Act."
+],
+"5b2711f80112": [
+"The conditions for giving judgment in a paternity case.",
+"If a man is identified as the father by DNA analysis, judgment shall be given that he is the father. If there is no DNA analysis, or there is reason to believe that the DNA analysis is flawed, or if close relatives also appear as possible fathers, the rules in the second and third paragraphs apply.\nIf a man has had sexual intercourse with the mother at the time when she may have become pregnant with the child, judgment shall be given that he is the father, unless it is unlikely that he is the father of the child.\nIf the mother has had sexual intercourse with several men during the time when she may have become pregnant with the child, judgment for paternity shall nevertheless be given only when it is considerably more likely that one of them is the father than any of the others.\nIf assisted reproduction has been carried out on the mother, and her husband or cohabitant has given his consent to this, judgment shall be given that he is the father, unless it is unlikely that the child was conceived by assisted reproduction.\nThe sperm donor may not be adjudged to be the father. This nevertheless does not apply if assisted reproduction has been carried out with sperm from the husband or cohabitant."
+],
+"06e776b2aa6d": [
+"The tasks of the maintenance enforcement officer",
+"When the maintenance enforcement officer receives a notification of birth under § 1 fourth paragraph because paternity has not been established, he shall notify the named father. If the latter does not declare paternity in accordance with § 4, the maintenance enforcement officer shall if possible get him to say what his view is on the question of paternity. If he declares paternity, the maintenance enforcement officer shall notify the National Population Register authority of this. Otherwise, the Labour and Welfare Administration shall deal with the case further.\nThe maintenance enforcement officer shall on his own initiative inform both the mother and the named father of the financial and other rights and duties they have with regard to the child.\nThe Ministry designates the maintenance enforcement officer."
+],
+"c4ce2b38b1c9": [
+"Procedure in the Labour and Welfare Administration",
+"The Directorate of Labour and Welfare may require the mother and the person or persons who may be the father of the child to give a statement, and may order them and the child to provide a suitable sample for DNA analysis. In special cases, the person who may be the father may be ordered to provide a suitable sample for DNA analysis before the child is born.\nThe Directorate of Labour and Welfare shall request the man whom the analysis identifies as the father to declare paternity.\nIf the child dies shortly after birth or other strong reasons so indicate, the Directorate of Labour and Welfare may discontinue the case when the mother agrees to this.\nIf the Directorate of Labour and Welfare discontinues the case, the child, the mother or the man who believes that he is the father of the child may themselves bring an action concerning paternity before the courts.\nThe Ministry may by regulations issue supplementary rules on sampling, suitable biological material and DNA analysis for use in cases concerning paternity or kinship."
+],
+"b54d4cd60444": [
+"When the case goes to court, etc.",
+"The Directorate of Labour and Welfare shall send a writ of summons to the district court for a ruling under chapter 4 if the man who has been named as the father has not declared paternity or the mother has not accepted a declaration in writing, and the case has not been discontinued under § 11 third paragraph.\nIf a court case ends without paternity being established, and it is not established later either, the Directorate of Labour and Welfare may send the case to the court again if new information emerges which suggests that the father may be a man who has not previously been a party to the case."
+],
+"c1e5be2a3e00": [
+"Relationship to the general rules of legal procedure.",
+"The rules in this chapter, the Courts of Justice Act and the Dispute Act apply to paternity cases."
+],
+"6792ea66f836": [
+"Which court the case comes under.",
+"The action shall be brought at the general venue of the child. If the child is not alive or lives outside the realm, the action shall be brought at the general venue of the mother. If she too is dead or resident outside the realm, the action shall be brought at the general venue of the named father.\nIf the mother or the child lives at a protected address, cf. Act of 9 December 2016 no. 88 on population registration with regulations, or permission to use fictitious personal data for the mother or the child has been applied for or granted, cf. Act of 4 August 1995 no. 53 on the police § 14 a, the action may be brought before Oslo District Court."
+],
+"95dbe7185fa0": [
+"Which questions may be raised in a paternity case.",
+"In a paternity case, other disputes may be raised only when they concern a consequence of the paternity or of the paternity case."
+],
+"20acab33e34b": [
+"The parties to the case.",
+"In paternity cases, the child, the mother and every man who is regarded as the father or may be the father are all parties to the case.\nIf a man who may be the father of the child dies, his estate or his heirs shall be made a party.\nIf information emerges which suggests that someone else may be the father, the court shall by a procedural document make him a defendant."
+],
+"5655a983ec2e": [
+"Temporary guardian for the child.",
+"If no guardian has been appointed for the child, the court shall see to the appointment of a temporary guardian when the mother does not state who the father is, or when there is information which suggests that the father may be someone other than the person the mother has named."
+],
+"a383210c9da1": [
+"Notice of the writ of summons and summoning.",
+"When notice is given to anyone under the Courts of Justice Act § 181, the names of other parties shall be made known only when the court so decides for special reasons."
+],
+"e4d2d9cd63a3": [
+"Statements from parties and witnesses.",
+"Both the mother and the person who may be the father of the child have a duty to give evidence in the case under the rules for witnesses and with the same liability as witnesses.\nThe court decides whether a party shall be allowed to listen while another party gives evidence during the preparation of the case.\nIn paternity cases, no one may refuse to answer questions because the answer may lead to a substantial loss of social reputation or other substantial loss of welfare for the person concerned, cf. the Dispute Act § 22-9.\nWhen a witness has given evidence during the preparation of the case, the witness need not be summoned to the main hearing when the court considers a new examination unnecessary and the parties do not require a new examination."
+],
+"b69d6478baf4": [
+"Absence.",
+"The case is not halted if any of the parties or all the parties fail to appear.\nA statement given during the preparation of the case may be read out during the main hearing where the person concerned does not appear, unless special reasons indicate otherwise."
+],
+"a2117edb1e14": [
+"Sampling and DNA analysis",
+"The court may order the mother, the child and every man who is a party to the case to provide a suitable sample for DNA analysis. If there is reason to believe that a man who is not a party has had sexual intercourse with the mother at the time when she may have become pregnant with the child, the court may decide on such an examination of him as well, once he has first been allowed to state his opinion. The municipal medical officer designates a doctor who has a duty to take the samples that are needed.\nIf a man who may be the father of the child is dead or unavailable for another reason, the court may, as evidence in a paternity case, obtain and make use of biological material or samples previously taken from him. The Ministry may by regulations issue supplementary rules on the obtaining and use of such material.\nIf anyone fails to comply with an order under the first paragraph or § 11 first paragraph to attend, in person or with a child for whom the person concerned has care, for sampling and DNA analysis, the court may by order decide that the person concerned shall be apprehended by the police and brought to a doctor for sampling."
+],
+"b091aaf005cc": [
+"Judgment without a main hearing.",
+"The court may give judgment in a paternity case without a main hearing when a DNA test either identifies a man as the father or shows that he cannot be the father of the child, provided nevertheless that the parties shall be given the opportunity to comment on the condition for giving judgment without a main hearing having been held.\nWith the consent of the mother of the child, the court may give judgment in favour of all the men who are parties to the case, when the court, after the examination of blood samples and statements from parties and witnesses have been completed, finds it clear that it is not possible to give judgment for paternity."
+],
+"605498f92f26": [
+"Discontinuance of the case",
+"The court may discontinue the case by order when\na. a man declares in accordance with § 4 that he is the father of the child, or\nb. the named father lives abroad and it is impossible to obtain sufficient information to establish paternity."
+],
+"963b34c24736": [
+"Extended legal force.",
+"A final and enforceable judgment in a paternity case applies for and against everyone and shall be taken as a basis in all matters where paternity is of significance."
+],
+"edabe914e5d0": [
+"Special rules for appeal cases",
+"All the parties to the case at first instance continue to be parties to the appeal case. A person in whose favour judgment has been given under § 25 first paragraph is nevertheless a party only when the court or any of the other parties brings him into the case. If information that emerges in the appeal case suggests that someone else may be the father, the court shall either make him a party by a procedural document or set aside the judgment and send the case for a new hearing in the district court."
+],
+"ecc11e95009b": [
+"Special rules on reopening",
+"If there was no DNA analysis in the case, reopening of a final and enforceable ruling may be demanded without regard to the conditions in the Dispute Act §§ 31-3 to 31-6. If reopening is demanded, the court shall order a blood sample and DNA analysis. When the DNA analysis is available, the rule in § 25 first paragraph applies.\nIn other paternity cases, the time limit in the Dispute Act § 31-6 second paragraph for demanding reopening of the case does not apply."
+],
+"61b597920d27": [
+"The costs of the case.",
+"The State bears the costs that the court has in connection with the case, including the costs of obtaining information that the court finds necessary."
+],
+"15a4f3d0b193": [
+"Scope and relationship to the general rules of legal procedure",
+"The rules in this chapter apply to actions before the courts concerning kinship in a direct ascending or descending line (kinship case), other than paternity.\nIn a kinship case, other disputes may be raised only when they follow from the kinship or the kinship case.\nThe rules in the Courts of Justice Act and the Dispute Act apply unless otherwise stated."
+],
+"4047e94cfe6c": [
+"Who may be a party to a kinship case",
+"Only those who are alleged to be related may bring a kinship case between themselves. The action must be brought against the person or persons alleged to be most closely related.\nIn order to safeguard public interests, the Labour and Welfare Administration has the right to appear in a kinship case and to appeal or demand reopening of the case. The court shall notify the Labour and Welfare Administration of the case and if any of the parties do not appear.\nWhen it is necessary in order to fulfil the duties under § 5 third paragraph, the Directorate of Labour and Welfare may bring an action concerning who is the mother of the child.\nIf someone who claims to be more distantly related has brought an action, the direct descendants of a relative who is no longer alive have the right to intervene in the case and to appeal or demand reopening of the case.\nIf a party dies before judgment has been given, the closest relatives in a direct ascending or descending line of the deceased may continue the case. If a party dies after judgment has been given, those mentioned in the first sentence, the estate, or heirs if the judgment affects their interests, may appeal or demand that the case be reopened."
+],
+"c067b7bc49ad": [
+"The position of the guardian",
+"The guardian may not bring a kinship case for a person under guardianship who has reached the age of 15 without the consent of the person, unless the person is not capable of understanding what consent entails."
+],
+"366330c1a312": [
+"Extended legal force",
+"A final and enforceable judgment in a kinship case applies for and against everyone and shall be taken as a basis in all cases where the kinship is of significance.\nIf the action has been brought between persons who are alleged to be more distantly related, the judgment applies against a closer relative or his or her direct descendants only if the person concerned has intervened in the case or been notified of it.\nThe same applies to a person who himself or herself claims to be a parent or the person whom the kinship case concerns."
+],
+"3481f14fc6ab": [
+"Reopening",
+"The time limit for reopening the case under the Dispute Act § 31-6 second paragraph does not apply in kinship cases."
+],
+"8377f98ba9c7": [
+"The content of parental responsibility.",
+"The child is entitled to care and consideration from those who have parental responsibility. They have the right and duty to make decisions for the child in personal matters within the limits set by §§ 31 to 33. If the parents have joint parental responsibility, they shall make the decisions together. Parental responsibility shall be exercised on the basis of the child's interests and needs.\nThose who have parental responsibility are obliged to give the child a proper upbringing and maintenance. They shall see to it that the child receives an education according to ability and aptitude.\nThe child must not be subjected to violence or in any other way be treated so that his or her physical or mental health is exposed to harm or danger. This also applies when the violence is used as part of the upbringing of the child. The use of violence and frightening or troublesome conduct or other inconsiderate behaviour towards the child is prohibited.\nThe rules in the Guardianship Act apply to the right to make decisions for the child in financial matters."
+],
+"0ea1e8ff0559": [
+"Agreement on marriage.",
+"An agreement on marriage that parents or others enter into on behalf of the child is not binding."
+],
+"79e21bdecf9e": [
+"Right of the child to take part in decisions",
+"As the child becomes able to form his or her own views on what the matter concerns, the parents shall hear what the child has to say before they make a decision on personal matters for the child. They shall attach weight to what the child thinks according to how old and mature the child is. The same applies to others with whom the child lives or who have dealings with the child.\nA child who has reached the age of seven, and younger children who are able to form their own views, shall be given information and the opportunity to state their opinion before a decision is made on personal matters for the child, including on parental responsibility, where the child shall live permanently and contact. The child's opinion shall be given weight according to age and maturity. When the child has reached the age of 12, great weight shall be attached to what the child thinks."
+],
+"179aea9cf9bc": [
+"Education, membership of associations.",
+"Children who have reached the age of 15 decide for themselves questions concerning the choice of education and joining or leaving associations."
+],
+"47969a0ef4a8": [
+"The child's right of self-determination",
+"The parents shall give the child a steadily greater right of self-determination with age and until the child reaches the age of 18."
+],
+"26eb3ce3a5c2": [
+"Parental responsibility when the parents are or have been married",
+"Parents who are married have parental responsibility together for their joint children.\nParents who separate or divorce may agree that they shall have parental responsibility together or that one of them shall have it alone. Until there is an agreement or a ruling on parental responsibility, they have the responsibility together."
+],
+"a76ac3b0d099": [
+"Parental responsibility when the parents are not married",
+"Parents who are not married have parental responsibility together for their joint children. If the parents do not live together, and the mother wishes to have parental responsibility alone, she may give notice to the National Population Register authority within one year from when paternity was established. The same applies where the father does not wish to have joint parental responsibility. When one of the parents has given such notice, the mother has parental responsibility alone.\nFor cohabiting parents who move apart, the rules in § 34 second paragraph apply correspondingly."
+],
+"a013295dfa31": [
+"Where the child shall live permanently",
+"The parents may agree that the child shall live permanently with both of them or with one of them.\nIf the parents disagree, the court must decide that the child shall live permanently with one of them. If there are special reasons, the court may nevertheless decide that the child shall live permanently with both of them."
+],
+"1588e4fc7c23": [
+"Decisions that may be made by the person with whom the child lives permanently.",
+"If the parents have joint parental responsibility, but the child lives permanently with only one of them, the other may not oppose the parent with whom the child lives making decisions that concern substantial aspects of the care of the child, including the question of whether the child shall attend a kindergarten, where in the country the child shall live and other major decisions about daily life."
+],
+"041c103f9385": [
+"Parental responsibility after a death",
+"If one of the parents who have parental responsibility together dies, the surviving parent has parental responsibility alone. If the surviving parent is charged with or indicted for having intentionally caused the death of the other parent, the court shall make an interim decision on parental responsibility under the rules in § 64 b.\nIf a parent who has parental responsibility alone dies, the surviving parent has parental responsibility if the child lived with both of them at the time of the death. This does not apply in cases where the surviving parent has been charged, indicted or convicted as mentioned in the first paragraph second sentence.\nThe surviving parent and others may claim parental responsibility under the rules in §§ 64 to 64 d."
+],
+"ac6cbb603f9f": [
+"Notification of parental responsibility, etc.",
+"An agreement or Norwegian ruling on parental responsibility shall be notified to the National Population Register authority. An agreement on parental responsibility that has not been notified to the National Population Register authority is not valid. If paternity or co-maternity has been established, and the parents are registered in the population register at the same address in this country or declare in a notification to the National Population Register authority that they live together here, the National Population Register authority shall register that the parents have parental responsibility together.\nAn agreement under the first paragraph must have been entered into in accordance with Norwegian law between the parents and concern joint children."
+],
+"4e0b225b6c10": [
+"The child's moving out of the country and stays outside the country",
+"If one of the parents has parental responsibility alone, the other may not oppose the child moving out of the country.\nIf the parents have parental responsibility together, both must consent to the child moving out of the country or staying outside the country beyond short trips abroad, cf. § 41. The same applies where an agreed stay is extended or changed, for example where the child is left behind.\nChildren who have reached the age of 12 must consent to a decision under the first and second paragraphs if the child moves or stays without a parent with parental responsibility.\nIf the parents disagree about who shall have parental responsibility, moving with the child out of the country, or with whom the child shall live permanently, the child must not move out of the country before the case has been decided."
+],
+"651ca29f3b8f": [
+"Trips abroad for the child",
+"A person who has joint parental responsibility may take or send the child on short trips abroad. If the parents have joint parental responsibility, the court may by order prohibit trips abroad for the child if it is uncertain whether the child will return. The prohibition may apply to a single journey or generally, and may also be imposed in a case concerning parental responsibility, with whom the child shall live permanently, or right of contact. The court may make an interim decision for the period until the case has been finally decided.\nIn a case where a travel ban is imposed, the child shall be removed from the passport of the person who wishes to leave the country, or the child's passport shall be withdrawn, or the child may be placed with others in a proper manner until the case has been decided.\nIf there is a danger that the child will not return, the police may impose an interim ban on leaving the country until the case can be dealt with by the court. The second paragraph applies correspondingly. An interim ban on leaving the country may not be appealed.\nThe parent who does not have parental responsibility may not travel out of the country with the child without the consent of the person who has parental responsibility. The court may nevertheless, at the request of the person who wishes to travel, give consent to a trip abroad with the child when it is obvious that the child will return. The first paragraph third and fourth sentences apply correspondingly to the consent.\nChildren who have reached the age of 12 must consent to a decision to go on a trip abroad without a parent with parental responsibility."
+],
+"1e4ac466c02a": [
+"The child's right to contact.",
+"The child has the right to contact with both parents, even if they live apart. The parents have a mutual responsibility for the right of contact being fulfilled.\nThe child is entitled to care and consideration from the person who is with the child. The person who is with the child may make decisions that concern the care of the child during the contact."
+],
+"30ef041cfd63": [
+"Notice and mediation before moving",
+"If one of the parents wishes to move within Norway or out of the country, and there is an agreement or a ruling on contact, the person who wishes to move shall notify the other at the latest three months before the move.\nIf the parents do not agree on the move, the parent who wishes to move with the child must request mediation under § 51."
+],
+"79a75417a3a5": [
+"Extent of the contact, etc.",
+"The parent with whom the child does not live has the right to contact with the child unless otherwise agreed or determined. The extent of the right of contact should be agreed in more detail. If contact is not in the best interests of the child, the court must decide that there shall be no contact.\nThe parents themselves agree on the extent of the right of contact on the basis of what they believe is best for the child. § 31 second paragraph applies to the parents. In an agreement or a ruling on contact, weight shall be attached, among other things, to the consideration of the best possible overall contact with the parents, how old the child is, the degree to which the child is attached to the local community, the travelling distance between the parents and the interests of the child otherwise. If \"ordinary right of contact\" is agreed or determined, it gives the right to be with the child one afternoon a week with an overnight stay, every other weekend, for a total of three weeks in the summer holidays, and every other autumn, Christmas, winter and Easter holiday.\nConditions for contact may be set in an agreement or in a judgment. If supervision is set as a condition, the court may designate a person who shall supervise during the contact, or ask the parents to do so. The parent who is to have contact covers the costs of the measures that are set as conditions for contact under this provision.\nThe other parent shall be notified within a reasonable time in advance when the contact cannot take place as determined, or when the time for the contact must be agreed in more detail.\nIf the person who has parental responsibility or with whom the child lives prevents a right of contact from being exercised, the person who has the right of contact may demand a new ruling on who shall have parental responsibility or with whom the child shall live, cf. § 63."
+],
+"6a4ca3170bd5": [
+"Contact under the supervision of a publicly appointed person",
+"If supervision is set as a condition for the contact, the court may, in special cases and where consideration for the child's needs so indicates, order the municipal child welfare service or the Ministry to appoint a person who shall supervise during contact. The court may order protected supervision or supported supervision.\nThe order shall lay down the necessary conditions for the contact, including the number of hours and limited duration.\nThe municipal child welfare service appoints the persons who shall supervise, and follows up the case, in the case of an order for protected supervision. The Ministry appoints the persons who shall supervise, and follows up the case, in the case of supported supervision.\nBefore the decision is made, the court shall obtain a specific assessment from the municipal child welfare service or the Ministry of how the order can be carried out.\nAn order may follow from a judgment, an interim decision under § 60 or an in-court settlement. The court shall give reasons for a judgment and an interim decision as mentioned in the Dispute Act § 19-6. If the case is concluded by an in-court settlement, the court shall give an account of the purpose of the supervision and the needs of the child.\nThe public authorities cover the costs of the measures under this provision.\nA person who is to be appointed to carry out the supervision under the second paragraph shall present a satisfactory police certificate as mentioned in the Police Databases Act § 39 first paragraph.\nThe Ministry may issue regulations with further provisions on, among other things, the appointment of persons who shall carry out the supervision, the exercise of the supervision, remuneration, reporting and the requirement of a police certificate."
+],
+"7b282db72f80": [
+"Contact in the event of a contact ban or a restraining order",
+"A person who is prohibited from contact with a child under the Penal Code § 57 or the Criminal Procedure Act § 222 a may not have contact with the child under an agreement or a ruling. This nevertheless does not apply if the prohibition, according to more detailed provisions, allows it."
+],
+"34f70e2cc53b": [
+"Travel costs in connection with contact.",
+"The travel costs in connection with contact shall be divided between the parents according to the size of their incomes where the parents do not agree on something else. The costs that shall be divided are costs of the child's travel, the parents' necessary costs of travel in connection with collecting or bringing the child to the contact, and the contact parent's costs of his or her own travel when the contact takes place where the child lives. The rules in § 70 seventh paragraph apply as far as appropriate.\nIf special reasons make it reasonable, the court may determine a different division of the travel costs. If the parents agree on it, a case concerning the travel costs may instead go to the Labour and Welfare Administration. If the child has reached the age of 15, a case concerning travel costs may go to the Labour and Welfare Administration even if only one of the parents requests it. The rules in § 63 apply correspondingly. The decision of the Labour and Welfare Administration is a basis for enforcement by execution lien.\nWhen both parents request it, the Labour and Welfare Administration may determine that a written agreement on the division of travel costs shall be enforceable by attachment under the Enforcement Act chapter 7."
+],
+"bf7b4f00b9c9": [
+"Right of contact for persons other than the parents",
+"When one of the parents or both are dead, the relatives of the child or others who are closely attached to the child may demand that the court determine whether they shall have the right to be with the child, and what extent the right of contact shall have.\nIn a case concerning right of contact between the parents, a parent who is refused contact may demand that the deciding body determine whether his or her parents shall have the right to be with the child and what extent the right of contact shall have. Contact for grandparents may be determined only on condition that the person who has been refused contact is not allowed to meet the child.\nThe rules in chapter 7 also apply to these cases. It is not required that the parties have attended mediation before they bring an action."
+],
+"c0115bd3045b": [
+"Right to be heard before a decision on the future of the child.",
+"A person who has a right of contact with the child shall, as far as possible, be allowed to express his or her views before the person who has parental responsibility makes decisions that will make it impossible or substantially more difficult to exercise the right of contact."
+],
+"52b66a02adbb": [
+"Right to information about the child",
+"Parents who have parental responsibility have the right to information about the child when they ask for it. If one of the parents has parental responsibility alone, that parent shall give the other information about the child when asked for it. The other parent also has the right to receive information about the child from kindergartens, schools, the health and social services and the police, unless the duty of confidentiality applies in relation to the parents. Such information may be refused if it may be harmful to the child.\nA refusal of a demand for information under the first paragraph third sentence may be appealed to the county governor. Parents with parental responsibility have a corresponding right of appeal. The rules in the Public Administration Act chapter VI apply as far as appropriate, even if the refusal has been given by private parties.\nIn special cases, the county governor may decide that the person who does not have parental responsibility shall lose the right to information under this section."
+],
+"cc9378e41633": [
+"The best interests of the child",
+"Decisions on parental responsibility, moving with the child out of the country, with whom the child shall live permanently and contact, and the procedure in such cases, shall first and foremost be guided by what is best for the child.\nWhen the decision is made, regard shall be had to the fact that the child must not be subjected to violence or in any other way be treated so that his or her physical or mental health is exposed to harm or danger."
+],
+"28d8d43263ef": [
+"Lawyers",
+"Lawyers who have cases under this chapter should consider whether it is possible for the parties to arrive at an agreed solution. The lawyer shall inform the parents of the opportunity for mediation."
+],
+"c115a0763383": [
+"Duty of confidentiality",
+"A person who mediates under § 51 and § 61 first paragraph no. 2 has a duty of confidentiality regarding what emerges about personal matters in connection with the assignment. Act of 19 June 1997 no. 62 on family counselling offices §§ 6, 7, 9 and 10 apply correspondingly.\nA person who performs services under § 61 first paragraph no. 1, 3, 4 or 7 has a duty of confidentiality regarding what emerges about personal matters in connection with the assignment. He or she may, without hindrance from the duty of confidentiality, give the principal the information he or she has received in connection with the assignment. Act of 19 June 1997 no. 62 on family counselling offices §§ 6, 7, 9 and 10 apply correspondingly.\nA person who performs services under § 61 first paragraph no. 5 has a duty of confidentiality regarding what emerges about personal matters in connection with the assignment. The court may lift the duty of confidentiality at the request of the lawyer or the representative."
+],
+"8573b06ef1c4": [
+"Who shall attend mediation",
+"Parents with joint children under 16 years of age must attend mediation before an action is brought concerning parental responsibility, moving with the child out of the country, where the child shall live permanently or contact.\nMarried parents with joint children under 16 years of age must, in order to obtain a separation licence or divorce licence under the Marriage Act §§ 20 and 22, have attended mediation at a family counselling office or with another approved mediator, cf. the Marriage Act § 26.\nCohabitants with joint children under 16 years of age shall attend mediation when the cohabitation ends.\nParents who do not agree that the child shall move must attend mediation.\nThe Ministry may issue regulations on mediation, including on exceptions from the duty to attend in special cases."
+],
+"d0153fd11ed7": [
+"The purpose and content of the mediation",
+"The purpose of the mediation is to get the parents to arrive at a written agreement on parental responsibility, on where the child shall live permanently and on contact. The parties should be made aware of the most important financial consequences that the agreement entails."
+],
+"9dcb92ee8de6": [
+"Attendance",
+"The parents shall attend mediation in person and at the same time. The mediator may nevertheless decide that they shall attend separately if this is expedient. The mediator may in special cases give permission for one or both parties to attend together with an authorised representative."
+],
+"c4a27ecf98da": [
+"Police certificate for the mediator",
+"A person who is to be approved as a mediator shall present a police certificate as mentioned in the Police Databases Act § 39.\nThe Ministry may in regulations issue further rules on the requirement of a police certificate."
+],
+"20c22c923582": [
+"Mediation certificate",
+"A mediation certificate shall be issued when the parties have attended one hour of mediation with a mediator. If the parents do not agree, they shall be encouraged to mediate for up to three hours. They may be offered mediation for a further three hours if the mediator finds that this may lead to the parties being able to arrive at an agreement. The mediation certificate is valid for six months."
+],
+"a0645e751e7a": [
+"Decision on the enforceability of agreements",
+"When both parents request it, the county governor may determine that a written agreement on parental responsibility, residence and contact shall be enforceable under the rules in § 65. The condition is that the agreement is first and foremost guided by what is best for the child. If necessary, experts, the child welfare service or the social services should give their opinion before the county governor decides the question.\nA condition for bringing a case before the county governor under the first paragraph is that the parents can present a valid mediation certificate.\nThe case must be brought before the county governor where the child has his or her general venue at the time when the case is brought."
+],
+"c179299b68e2": [
+"Conditions for bringing an action",
+"If the parents disagree about who shall have parental responsibility, with whom the child shall live permanently, or contact, each of them may bring an action before the court. A parent may also bring an action concerning parental responsibility when it is impossible to arrive at an agreement because the other parent does not live in the country and cannot be traced. An action concerning moving with the child out of the country may be brought by a parent with parental responsibility or by a parent who at the same time brings an action concerning parental responsibility.\nA condition for bringing an action under the first paragraph is that the parents can present a valid mediation certificate. This does not apply where a parent has been convicted of serious violence or abuse against his or her own children under the Penal Code or in such cases has been transferred to compulsory mental health care or sentenced to compulsory care. The Ministry may by regulations issue supplementary rules on which cases are covered by the exception in the second sentence."
+],
+"c5848eb296fd": [
+"Where the action shall be brought",
+"An action under § 56 must be brought before the court where the child has his or her general venue at the time when the action is brought. If the case concerns siblings with different general venues, a joint action for the children may be brought where one of the children has his or her general venue. If the child lives at a protected address, cf. Act of 9 December 2016 no. 88 on population registration with regulations, or permission to use fictitious personal data for the child has been applied for or granted, cf. Act of 4 August 1995 no. 53 on the police § 14 a, the action may be brought before Oslo District Court."
+],
+"f46945e37e1d": [
+"Writ of summons and notice of defence",
+"The writ of summons shall contain the names and addresses of the parents and the children, and shall show whether the disagreement concerns parental responsibility, moving with the child out of the country, where the child shall live permanently or the contact, and give a brief account of the basis for the disagreement and the claimant's prayer for relief. The mediation certificate shall be enclosed. The writ of summons may be submitted on an approved form.\nThe court shall serve the writ of summons on the defendant. The notice of defence shall give an account of which points in dispute there is disagreement about, and give a brief account of how the defendant views the case. In addition, the notice of defence must contain the defendant's prayer for relief. The notice of defence may be submitted on an approved form.\nThe court may ask the parties for a further account of the case if this is needed in order for the case to be sufficiently clarified."
+],
+"5b8ef10a5a2a": [
+"Procedure",
+"The judge shall expedite the case as much as possible.\nThe judge shall at each stage of the case consider whether it is possible to achieve a settlement between the parties, and facilitate this.\nThe Courts of Justice Act and the Dispute Act apply to the court's procedure in cases under this chapter, unless otherwise provided by the rules here."
+],
+"638755d86e19": [
+"Interim decision",
+"The court may, at the request of a party, make an interim decision on parental responsibility, moving with the child out of the country, with whom the child shall live permanently, and contact. An action for an interim decision on moving with the child out of the country may be brought by a parent with parental responsibility and by a parent who at the same time brings an action concerning parental responsibility. Such a decision may apply for a certain period or until the case has been finally decided. The court may also make an interim decision before an action has been brought, if special reasons so indicate. At the request of a party, the court shall in all cases make an interim decision if there is a risk that the child will be subjected to violence or in any other way treated so that his or her physical or mental health is exposed to harm or danger.\nThe court may at the same time prohibit the other parent from coming to the property or the dwelling house where the child is staying. If a decision is not needed immediately, the court shall as far as possible give the other the opportunity to express his or her views.\nWhen a decision has been made before an action has been brought, the court shall set a time limit for bringing legal proceedings. The time limit may be extended by decision of the judge. If legal proceedings have not been instituted within the time limit, decisions made lapse.\nThe decisions are made by order. It is not necessary to hold an oral hearing in advance."
+],
+"93b7b0bd4414": [
+"Decisions during the preparation of the case",
+"The court sets a time for the main hearing immediately or after one or more of the measures in nos. 1 to 7 below have been carried out.\n1. The court shall as a general rule summon the parties to one or more preparatory hearings in order, among other things, to clarify the points in dispute between them, discuss the further handling of the case and, where relevant, mediate between the parties where the case is suited to it. The court may appoint an expert to take part in the preparatory hearings. The court may also ask the expert to hold conversations with the parents and the children and make investigations in order to clarify the circumstances of the case, unless the parents oppose this. The court determines what the expert shall do, after the parties have been given the opportunity to express their views.\n2. The court may refer the parties to mediation with an approved mediator or another person with insight into the points in dispute that the case concerns. §§ 52 and 53 apply correspondingly. If the mediator concludes that the parties cannot reach an agreement through further mediation, he or she shall immediately notify the court of this.\n3. Where necessary, the court should appoint an expert to give an opinion on one or more of the questions that the case raises. Where allegations have been made of violence, abuse, substance abuse or mental illness and the case has not been sufficiently clarified in another way, the court may appoint an expert.\n4. The judge may conduct conversations with the child, cf. § 31. The court may appoint an expert or another suitable person to assist it, or let an expert have a conversation with the child alone. Where the child has conveyed his or her opinion, the judge or the person the judge designates shall inform the child of the outcome of the case and how the child's opinion has been taken into account.\n5. The court may in special cases, including when there is reason to believe that the child is subjected to violence or in any other way is treated so that his or her physical or mental health is exposed to harm or danger, appoint a lawyer or another representative to safeguard the interests of the child in connection with the legal proceedings. The person appointed may talk with the child and shall give such information and support as is natural. The lawyer or representative shall receive the case documents. He or she may make proposals on the handling of the case and, in writing or in a court hearing, give advice on how the procedure can best safeguard the interests of the child. The court decides whether and, if so, for how long he or she shall be present during the court hearings in the case. When the lawyer or representative is present in the court hearings, he or she may put questions to parties and witnesses.\n6. The court should obtain statements from the child welfare service and the social services where necessary.\n7. The court may give the parties the opportunity to try out a provisional agreement for a further specified period. The court may appoint an expert or another suitable person to guide the parents during the trial period.\n8. The court may give judgment without a main hearing provided that the parties consent to it and the court considers it justifiable.\nThe State bears the costs of the measures mentioned in the first paragraph nos. 1, 2, 3, 4, 5 and 7. An expert who is appointed under the first paragraph shall be remunerated under Act of 21 July 1916 no. 2 on the remuneration of witnesses and experts, etc. If a lawyer is to be appointed for the child under the first paragraph no. 5, the child is entitled to free legal representation without means testing, cf. the Legal Aid Act § 16 first paragraph no. 6. The Ministry may by regulations lay down rules on remuneration for others who perform services under this section.\nAn expert who is appointed by the court under this section shall present a police certificate as mentioned in the Police Databases Act § 39. The same applies to lawyers or others who are appointed as representatives for the child. If the appointment is urgent, appointment may take place before a police certificate has been obtained."
+],
+"9778fa1145f2": [
+"Exemption from the duty of confidentiality for the child welfare service",
+"The child welfare service may, without hindrance from the duty of confidentiality under the Child Welfare Act § 13-1, give information to the court in a case concerning parental responsibility, where the child shall live permanently and contact."
+],
+"5ea93e3ae5df": [
+"Regulations on requirements for the mandates and reports of experts",
+"The Ministry may issue regulations on the formulation of the mandates given to the experts and of their reports."
+]
+}
+}

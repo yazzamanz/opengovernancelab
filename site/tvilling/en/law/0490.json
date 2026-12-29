@@ -1,0 +1,279 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"7c3b2c207c0f": [
+"",
+"Chapter I. Scope, etc."
+],
+"2f706c088ec0": [
+"",
+"Chapter II. The assignment."
+],
+"4407b8a16738": [
+"",
+"Chapter III. Delay in the service."
+],
+"64d3604499df": [
+"",
+"Chapter IV. Defects in the service."
+],
+"c360222eb1b3": [
+"",
+"Chapter V. The service provider's liability for compensation."
+],
+"bd53b33d1d04": [
+"",
+"Chapter VI. The consumer's performance (payment, cooperation)."
+],
+"4f99fcb9644a": [
+"",
+"Chapter VII. Cancellation by the consumer."
+],
+"96a49b15a017": [
+"",
+"Chapter VIII. Delay on the part of the consumer."
+],
+"fd2b5ace07b6": [
+"",
+"Chapter IX. Commencement."
+],
+"9d2e5bca855c": [
+"General scope.",
+"(1) The Act applies to agreements or assignments concerning specific services (repairs, maintenance, installations, conversion, etc.) entered into between service providers in the course of their business activity and consumers.\n(2) Consumer means a natural person who is not acting mainly in the course of business activity.\n(3) Organisations or public bodies that provide services for remuneration are also regarded as providing services in the course of business activity.\n(4) The following services are covered by the Act:\na. work on things, but not the treatment of live animals.\nb. work on real property, except the new construction of buildings for residential purposes and other work carried out directly as part of such construction."
+],
+"1ec1e3abd926": [
+"Delimitation in relation to sale.",
+"The Act does not apply to work that is to be carried out in connection with the ordering, delivery or rectification of the thing or the property, when the agreement as a whole must be regarded as a sale."
+],
+"989846eb6904": [
+"Mandatory nature.",
+"Terms that are less favourable to the consumer than what follows from the provisions of this Act may not be agreed or invoked."
+],
+"267f1a9190e0": [
+"The risk in sending notices.",
+"If a party gives notice in accordance with the Act and sends it in a manner that is proper in the circumstances, and nothing else is apparent, the sender may invoke that the notice has been given in time even if it is delayed or does not arrive correctly."
+],
+"71c6e480e8fd": [
+"Performance and materials.",
+"(1) The service provider shall perform the service in a professional manner and otherwise safeguard the consumer's interests with due care. To the extent that the circumstances so indicate, the service provider shall advise or consult with the consumer.\n(2) The performance includes supply of the materials that are needed, when nothing else follows from agreement or the circumstances. Materials supplied shall be of ordinary good quality, when nothing else follows from agreement.\n(3) If the price has not been agreed and the service can be performed satisfactorily in several ways, the service provider shall perform it in the least expensive way if no instructions to the contrary have been received. If the service provider fails to do this, the price is reduced under § 32 (4)."
+],
+"e34ca4cfe4cf": [
+"Public safety requirements.",
+"The service shall be performed in accordance with safety requirements laid down in or pursuant to statute."
+],
+"43871e533751": [
+"Duty to advise against.",
+"(1) If the service provider, before an agreement has been entered into or before the work has begun, must assume that the price of a repair will be disproportionate to what the thing is worth in repaired condition, or otherwise that the service will not be of reasonable benefit to the consumer, the service provider shall inform the consumer of this.\n(2) If the service provider, during the performance, gets reason to assume that the price will be considerably higher than the consumer had to expect, or reason to doubt whether the consumer still has an interest in having the service performed as presupposed, the service provider shall contact the consumer. If the consumer cannot be reached or the service provider for other reasons does not receive instructions, the service provider shall stop the work if this must be assumed to be in the consumer's interest."
+],
+"5006be157ab3": [
+"Failure to advise against.",
+"(1) If the service provider has not notified the consumer or stopped the work in accordance with § 7, and it must be assumed that the consumer would otherwise have refrained from ordering or would have cancelled the service, the service provider may not claim payment to a greater extent than if the consumer had refrained from ordering or had cancelled.\n(2) Costs that are not covered under the first paragraph may nevertheless be claimed by the service provider so far as this is reasonable and the total payment does not exceed the value that the work performed has for the consumer."
+],
+"047527f7882c": [
+"Additional work.",
+"(1) If, during the performance, a need becomes apparent for work outside the assignment which it is practical to perform together with the assignment (additional work), the service provider shall contact the consumer.\n(2) If the consumer cannot be reached, or the service provider for other reasons does not receive instructions within a reasonable time, the additional work may nevertheless be performed if\na. the consumer must be assumed to want the additional work performed, and\nb. the price of the additional work is insignificant in itself, or it is low in relation to the price of the agreed service.\n(3) The service provider is obliged, to a reasonable extent, to perform additional work that cannot be postponed without risk of substantial damage to the consumer.\n(4) § 33 applies to price supplements for additional work."
+],
+"f60a24b4ff91": [
+"The time for performance.",
+"(1) The service shall be completed within the time that has been agreed or that is reasonable, particularly in relation to what is usual when performing corresponding services.\n(2) The service provider shall also comply with agreed time limits for the start of the service or the progress of the work."
+],
+"269065dd2309": [
+"The consumer's claims in the event of delay.",
+"If the service provider has not completed the service or complied with time limits in accordance with § 10, and this is not due to circumstances on the consumer's side, the consumer may\na. withhold payment under § 13.\nb. demand performance of the service under § 14 or terminate the agreement under § 15, and\nc. claim compensation under § 28."
+],
+"7a0ec21aa682": [
+"Notice of complaint.",
+"If the service has been completed, the agreement may not be terminated or compensation claimed unless, within a reasonable time after the consumer learned of the completion, the service provider is notified that the delay is being invoked."
+],
+"0fc47bb12d82": [
+"Right to withhold payment.",
+"(1) The consumer may withhold as much of the payment as will secure the claims the consumer has as a result of the delay.\n(2) If payment has been agreed at the start of the work or as the service is performed, the consumer may also withhold this payment until the work is begun or performed."
+],
+"3b14cad1d9fb": [
+"Right to have the service performed.",
+"(1) The consumer may maintain the agreement and demand that the service provider perform the service when this can be done without unreasonable cost or inconvenience to the service provider in relation to the consumer's interest in the service provider performing the service.\n(2) A consumer who waits an unreasonably long time before making the claim loses the right to demand that the service be performed."
+],
+"3cbc436c4126": [
+"Termination.",
+"(1) The consumer may terminate the agreement if the delay is of material significance. A consumer who has demanded performance may nevertheless not terminate the agreement if the service is performed within a reasonable time or within the time limit the consumer has set.\n(2) If a not insignificant part of the service has been performed, the consumer may terminate only for the part that remains. If the purpose of the service is substantially defeated as a result of the delay, the consumer may nevertheless terminate the whole agreement.\n(3) If, before the time for performance or during the performance, it is clear that the service will not be performed without a delay that gives the consumer a right of termination, the consumer may terminate the agreement even before the time for fulfilment."
+],
+"9c906dcca0a1": [
+"The effects of termination.",
+"(1) If the consumer terminates the whole agreement, the service provider is not entitled to payment. The service provider is entitled to have materials, etc. returned to the extent that this is possible without significant inconvenience or cost to the consumer. For what cannot be returned, the service provider may claim reasonable remuneration up to the value this has for the consumer.\n(2) If the agreement is terminated only for a part that remains, the service provider is entitled to the price of the whole service less what it normally costs to have the remaining part performed.\n(3) If the service provider is to repay the remuneration in whole or in part, interest shall be paid under the Act of 17 December 1976 no. 100 on interest on overdue payments, etc. from the day the service provider received the payment."
+],
+"985a71674c1b": [
+"When there is a defect.",
+"(1) There is a defect if the service does not lead to the result which the consumer is entitled to demand in accordance with §§ 5, 6 and 9 (3) or which has otherwise been agreed. There is nevertheless no defect if the deviation is due to circumstances on the consumer's side.\n(2) There is a defect even if the service provider has only undertaken to perform the service provisionally, as well as possible or with similar reservations, and the result is substantially poorer than the consumer had to expect in view of the price and the circumstances otherwise."
+],
+"096e22cad6a9": [
+"Information about the service.",
+"(1) There is also a defect when the result does not correspond to information of significance for the assessment of the characteristics or suitability of the service which has been given in connection with the conclusion of the agreement or in marketing\na. by the service provider or on the service provider's behalf, or\nb. by someone else in the capacity of, or on behalf of, a supplier of materials or an earlier link in the chain of sale.\n(2) The first paragraph applies only when the information has not been corrected in time in a clear manner and may be assumed to have influenced the agreement."
+],
+"cca3edcb43b5": [
+"Lack of information.",
+"There is, moreover, a defect when the service provider, before the agreement was entered into, has failed to give information about material circumstances relating to the characteristics or suitability of the service which the service provider must have known of, and which the consumer had reason to expect to receive. This nevertheless applies only when the omission may be assumed to have influenced the agreement. In the event of failure to notify under § 7 (1), § 8 applies to the effect of failure to advise against."
+],
+"9cd6357abbaf": [
+"The time for assessment of defects.",
+"(1) Whether the service has a defect is assessed on the basis of the circumstances at the time when the assignment must be regarded as completed. In the case of services concerning things that have been handed over to or are otherwise with the service provider, the assignment is regarded as completed only when the thing has been taken over by the consumer.\n(2) If the service has been performed, but the assignment cannot be completed in due time because of circumstances on the consumer's side, the time when the assignment should have been completed is applied. This nevertheless does not apply to consequences of an accidental event that occurs while the thing to which the service relates is with the service provider and the event is not due to characteristics of the thing itself.\n(3) Faults that arise later are also regarded as defects if\na. the fault is due to breach of contract on the part of the service provider, or\nb. the service provider has, by guarantee or in another manner, undertaken to rectify the fault or has other responsibility for the result of the service for a certain time, and the fault arises during this time."
+],
+"c16728c04cd2": [
+"The consumer's claims in the event of defects.",
+"(1) In the event of a defect, the consumer may\na. withhold payment under § 23,\nb. demand that the defect be rectified under § 24, or, if the defect is not rectified, claim a price reduction under § 25 or terminate the agreement under § 26, and\nc. claim compensation under § 28.\n(2) § 27 applies to claims against persons other than the service provider."
+],
+"758b6c897a94": [
+"Notice of complaint.",
+"(1) The consumer loses the right to invoke a defect if the service provider is not notified that the defect is being invoked within a reasonable time after the consumer discovered or ought to have discovered the defect.\n(2) In the case of work on things, notice of complaint may be given at the latest within two years from the completion of the assignment. If the result of the service or parts of it is intended, with ordinary use, to last substantially longer, and in the case of work on real property, the maximum time limit is five years. The time limits under this paragraph do not apply in so far as the service provider, by guarantee or other agreement, has assumed responsibility for defects for a longer time.\n(3) The service provider may not invoke that notice of complaint has been given too late under (1) or (2) if the service provider has acted with gross negligence or otherwise contrary to honesty and good faith.\n(4) The right to invoke the defect may also be lost under the rules of the Limitation Act on limitation."
+],
+"5f9e0e5b505b": [
+"Right to withhold payment.",
+"The consumer may withhold as much of the payment as will secure the consumer's claims as a result of the defect."
+],
+"bfc3e78a3ac4": [
+"Rectification of defects.",
+"(1) The consumer may demand that the service provider rectify a defect in the service when this can be done without unreasonable cost or inconvenience to the service provider.\n(2) Even if the consumer does not demand it, the service provider may rectify a defect when this can be done without substantial inconvenience to the consumer, and the consumer does not otherwise have particular reason to oppose the work either.\n(3) Rectification shall take place within a reasonable time after the consumer has complained of the defect and given the service provider an opportunity to rectify it.\n(4) Rectification takes place at the service provider's expense. The service provider may nevertheless claim a price supplement for work and materials that are not covered by the price and that would have been necessary even if the service had been performed without defects from the outset."
+],
+"453d73ca5a25": [
+"Price reduction.",
+"(1) If the defect is not rectified in accordance with § 24, the consumer may claim a price reduction. This does not apply if the consumer refuses rectification which the consumer is obliged to accept.\n(2) The price reduction is set at what it would cost the consumer to have the defect rectified, apart from costs as mentioned in § 24 (4) second sentence. If the costs will be unreasonable in relation to the significance of the defect for the consumer, the price reduction shall correspond to the significance of the defect."
+],
+"45ae0996d69d": [
+"Termination.",
+"(1) Instead of a price reduction, the consumer may terminate the agreement if the purpose of the service is substantially defeated as a result of the defect.\n(2) If it is clear before the service has begun that it will have a defect of material significance, the consumer may terminate the agreement before the time for fulfilment. The same applies to a part of the service that remains, if it is clear before the service has been completed that it will have such a defect. If, after the service has begun but before it has been completed, it is clear that it will have a defect which means that the purpose of the service is substantially defeated, the consumer may terminate the whole agreement.\n(3) § 16 applies correspondingly to the effects of termination."
+],
+"e95a2ce9f2c5": [
+"Claims against earlier links in the supply chain, etc.",
+"(1) The consumer may assert a claim resulting from a defect in materials against an earlier commercial link in the supply chain to the extent that a corresponding claim on account of the defect can be asserted by the service provider or another person who acquired the materials from the earlier link in the supply chain.\n(2) An agreement at an earlier link in the supply chain which restricts the claim of the service provider or another acquirer may not be invoked against the consumer to a greater extent than what could have been agreed between the consumer and the service provider.\n(3) In the case of claims against an earlier link in the supply chain, the rules on notice of complaint in § 22 apply correspondingly in the relationship between the consumer and the supplier.\n(4) The consumer may, on the same conditions as in (1) to (3), assert a claim resulting from a defect in the work against a person carrying on a trade or profession who, by agreement with the service provider, has performed the work or the part of it to which the defect relates.\n(5) To the extent that the consumer asserts claims against the service provider which could also have been asserted against an earlier commercial link in the supply chain or another person carrying on a trade or profession under the rules in (1) to (4), the time limit for notice of complaint in § 22 (2) applies to further claims for defects from the service provider against the earlier link, if nothing else follows from the agreement between the service provider and the earlier link. This rule applies correspondingly to further claims between earlier links that follow from the consumer having asserted claims for defects.\n(6) A person who does not have liability for defects under the preceding paragraphs, and who, on behalf of the service provider or in the capacity of or on behalf of an earlier link in the supply chain, has given such information about the service as is mentioned in § 18, is liable to the consumer under the rules in § 28. The rules on notice of complaint in § 22 apply correspondingly in the relationship between the consumer and the person liable under this paragraph."
+],
+"d61ade59d06e": [
+"Liability for compensation for delay and defects.",
+"(1) The consumer may claim compensation for loss resulting from delay or defects. This nevertheless does not apply to the extent that it is proved that the loss is due to an impediment which is beyond the service provider's control, and which the service provider could not reasonably be expected to have taken into consideration at the time of the agreement or to avoid or overcome the consequences of.\n(2) If the loss is attributable to a third party whom the service provider uses to perform the service, the service provider is free from liability only if the third party would also have been exempt under the rule in (1).\n(3) For damage to something other than the thing or part of the property to which the service relates, or to something other than what has a close and direct connection with what the thing or part of the property is presupposed to be used for, the consumer may claim compensation unless the service provider proves that the loss is not due to fault or neglect on the part of the service provider."
+],
+"30c17c2c46b6": [
+"Other liability for compensation.",
+"(1) The rules in § 28 apply correspondingly if a thing or property has been damaged while it was in the service provider's care or otherwise under the service provider's control.\n(2) For other loss in connection with the service assignment that is not a consequence of delay or defects, the service provider is liable when the loss is due to fault or neglect on the part of the service provider."
+],
+"c64600cbb3af": [
+"Extent of liability.",
+"(1) The compensation shall correspond to the financial loss the consumer has suffered (outlays, price difference, loss of earnings, damage to things, etc.). This nevertheless applies only to loss that could reasonably have been foreseen as a possible consequence of the circumstance.\n(2) If the consumer fails to limit the loss through reasonable measures, the consumer must bear the corresponding part of the loss.\n(3) The liability may be reduced if it would have an unreasonable effect on the service provider in view of the size of the loss in relation to the loss that usually arises in similar cases, and in view of the circumstances otherwise.\n(4) The rules on compensation in this chapter do not apply to loss in business activity."
+],
+"0d73ed7a4861": [
+"Standard compensation for delay.",
+"(1) The agreement may set a standard compensation which the service provider shall pay as compensation for loss and inconvenience resulting from delay. Such agreed standard compensation must cover the loss and the inconvenience that the circumstance usually entails for the consumer. Even if it has not been agreed, the consumer may claim standard compensation in accordance with general practice in the trade.\n(2) If the service provider has acted with gross negligence or otherwise contrary to honesty and good faith, has failed to limit the loss, or there are other particular reasons, the consumer may instead claim compensation assessed under § 30."
+],
+"b8c4e4b3cd42": [
+"Setting of the price.",
+"(1) To the extent that the price does not follow from the agreement, it shall be calculated in the usual way for corresponding services at the time of the agreement (current price), unless this price is unreasonable. If there is no such current price, the consumer shall pay what is reasonable in view of the nature, extent and performance of the service and the circumstances otherwise.\n(2) If a price estimate has been given, the price shall not exceed the stated amount substantially, and in any event not by more than 15 per cent. This nevertheless does not apply if another price limit has been expressly agreed or the service provider is entitled to a price supplement under § 33.\n(3) In the event of disagreement, it is for the service provider to prove whether a statement of price is a binding fixed price, a maximum price, a price estimate or only a non-binding indication of price. A statement of price is regarded as including value added tax and other public charges, unless it must be assumed that the consumer knew that the charge was not included.\n(4) If the service provider has acted contrary to § 5 (3), the price shall be calculated as if the service had been performed in the least expensive way. Costs that are not covered under this calculation may nevertheless be claimed by the service provider so far as this is reasonable, provided that the total payment does not exceed the value that the work performed has for the consumer."
+],
+"d829c1517189": [
+"Price supplement.",
+"The service provider may claim a price supplement calculated under § 32 for\na. additional work, when it is proved that the work is not covered by the assignment and has been performed in accordance with § 9,\nb. extra materials and work due to unforeseen circumstances on the consumer's side."
+],
+"2ca789cdf708": [
+"Preliminary examination, etc.",
+"If a preparatory examination or similar work is to be carried out to clarify whether a service is to be ordered, the consumer shall pay for the work only if this has been stated or a reservation to that effect has been made in advance."
+],
+"d241c5f3e9e2": [
+"Payment in the event of accidents.",
+"The consumer shall not pay for work or materials that are lost or damaged by an event that is not due to circumstances on the consumer's side, and that occurs before the time for assessment of defects under § 20 (1) and (2)."
+],
+"a7c92692eb0a": [
+"Invoice and fees.",
+"(1) The consumer may demand that the service provider write an invoice. The invoice shall make it possible for the consumer to assess the nature and extent of the work and materials that have been used. To the extent that the service has not been performed at a fixed price, it shall also state how the price has been calculated. Price supplements under § 33 shall be specified separately.\n(2) The service provider may not claim a booking fee, order fee, handling fee, fee for writing and sending an invoice or the like in addition to the price of the service.\n(3) A consumer who has received an invoice is bound by the price that is stated, if the consumer does not give notice within a reasonable time that the price is not accepted. This nevertheless does not apply when a lower price follows from agreement or the price stated is unreasonable."
+],
+"0a5b09414498": [
+"Time of payment.",
+"(1) If the time of payment does not follow from the agreement, the consumer shall pay when the service provider demands it after the service has been performed.\n(2) A consumer who in sufficient time before the due date has demanded an itemised invoice under § 36 is not obliged to pay before the invoice has been received."
+],
+"f29a42f9048e": [
+"The consumer's cooperation, etc.",
+"The consumer shall\na. provide such cooperation as it is reasonable to expect in order for the service provider to be able to perform the service\nb. take over things that are with the service provider by collecting or receiving them."
+],
+"bcf9e52586d6": [
+"The right to cancel.",
+"(1) The consumer may revoke the assignment in whole or in part. If the work has begun, the consumer may demand that the service provider discontinue the work in whole or in part as soon as possible.\n(2) The service provider may nevertheless perform the work so far as this is necessary to secure the right of retention and right of sale under §§ 46 and 47 (2), if the consumer does not pay or provide adequate security for the service provider's claim under § 40."
+],
+"e709f8787275": [
+"Liability on cancellation.",
+"(1) For the part of the service that has been performed or is performed in accordance with § 39, the service provider may claim remuneration corresponding to what the price would amount to if the assignment had covered only this part (cf. § 32).\n(2) The service provider may further claim compensation for loss resulting from the cancellation. This also applies to loss of profit so far as it is proved that it was not possible to obtain a corresponding profit from assignments for others. In the assessment of the compensation, the rules in § 30 (1) to (3) otherwise apply correspondingly. Compensation under this paragraph may nevertheless not be claimed if it is proved that\na. the consumer has no use for the service because the thing or property to which the service relates is lost or substantially damaged on account of unforeseen circumstances beyond the consumer's control,\nb. statute, intervention by a public authority or other corresponding unforeseen circumstances beyond the consumer's control prevent the consumer from making use of the service, or\nc. the consumer cannot pay or provide the necessary cooperation on account of an unforeseen impediment beyond the consumer's control.\n(3) The agreement may instead set a standard compensation (cancellation fee) to be paid if the consumer revokes the assignment or demands that the work be discontinued, provided that the compensation is reasonable in the light of the rules in (1) and (2). The exceptions from the duty to pay compensation in (2) fourth sentence for work that is not performed apply correspondingly."
+],
+"b30262b6830b": [
+"The service provider's claims in the event of delay.",
+"In the event of delayed payment or cooperation from the consumer that is not due to circumstances on the service provider's side, the service provider may\na. stop the work and claim compensation for the costs and other loss resulting from the stoppage under § 42,\nb. terminate under § 43 for the part of the service that remains, and demand settlement on termination under § 44,\nc. claim interest and compensation for loss of interest for loss on account of delayed payment under § 45, and\nd. retain and, where relevant, sell under §§ 46 and 47 the thing to which the work relates, and claim compensation for the costs of care."
+],
+"527e0833c45a": [
+"Stopping the work.",
+"(1) If payment is to be made in advance or in instalments during the performance of the service, and the consumer does not pay in due time, the service provider may stop the work pending payment. If the performance has begun, the service provider shall nevertheless, to a reasonable extent, perform work that cannot be postponed without risk of substantial damage to the consumer.\n(2) If the service provider stops the work, compensation may be claimed for the costs and other loss in connection with the stoppage. This nevertheless does not apply to the extent that it is proved that the delay is due to an unforeseen impediment beyond the consumer's control. In the assessment of the compensation, the rules in § 30 (1) to (3) apply correspondingly.\n(3) The rules in (1) and (2) apply correspondingly if the consumer does not provide the necessary cooperation in the performance of the service."
+],
+"cc709f507635": [
+"Termination.",
+"(1) In the event of delayed payment or cooperation from the consumer, the service provider may terminate the agreement for the part of the service that remains, if\na. the delay is of material significance,\nb. the consumer does not pay or cooperate within a reasonable additional time limit which the service provider has set for fulfilment, or\nc. it is already clear in advance that the delay will be of material significance or last beyond the additional time limit.\n(2) When the service has been paid for, the service provider may not terminate the agreement unless the consumer is notified of this before or immediately after the service provider learned of the payment or the cooperation."
+],
+"159577939699": [
+"Settlement on termination.",
+"(1) If the service provider terminates the agreement under § 43, the consumer shall pay as in the case of cancellation of the service on the day the termination took place (§ 40).\n(2) § 16 (3) on payment of interest applies correspondingly to repayment of remuneration that has been received."
+],
+"885369c7dd83": [
+"Interest and compensation for loss of interest.",
+"If the price or another outstanding amount is not paid in time, the service provider may, in the event of delayed payment, claim interest and compensation for loss of interest under the Act of 17 December 1976 no. 100 on interest on overdue payments, etc."
+],
+"f7979a542003": [
+"Right of retention.",
+"If the service relates to a thing that has been handed over to or is otherwise with the service provider, and the consumer does not pay in due time what the service provider may claim under the assignment, the service provider may retain the thing until the consumer pays or provides adequate security for the claim."
+],
+"cd7a450e0e96": [
+"Duty of care and right of sale.",
+"(1) The service provider shall take due care of things that are retained under § 46 or that are not taken over in due time by the consumer. The service provider may claim to have reasonable costs of the care covered by the consumer.\n(2) The service provider may sell things as mentioned under the rules in the Act of 29 May 1953 no. 1 on the right of craftsmen and others to sell things that are not collected."
+],
+"358e2f618e4e": [
+"Commencement.",
+"(1) The Act enters into force from the day the King decides.\n(2) The Act applies only to agreements that are entered into after the Act has entered into force."
+],
+"d99996544831": [
+"",
+"The rules in this Act apply when two or more unmarried persons over 18 years of age have lived together in a household, and the joint household ends by the death of one of them, or the joint household ends in another manner than by death. The rules nevertheless apply only when the parties have lived together for at least two years, or they have, have had or are expecting a child together."
+],
+"6a5e6b581a2d": [
+"",
+"If one of the household members dies, the survivor may, when particular reasons so indicate, be granted the following rights to the household members' joint home in relation to the deceased's heirs:\n1. a right to take over, on payment, a unit, share or bond which belonged to the deceased, and to which the right to the joint dwelling is attached, or\n2. a right to take over residential property or to take over a share of residential property which belonged to the deceased and which has exclusively or mainly served as the joint dwelling, and\n3. a right to take over ordinary household contents or a share of them.\nIf more than two persons lived together, a right under the first paragraph may be granted to one or to several jointly. The heirs' right to have the rights assigned to them to cover debt does not entail any restriction of the survivor's right under the rules in this section. The Inheritance Act § 106, § 107 and § 115 second sentence apply correspondingly to valuation for the division, settlement and the time of valuation.\nThe provisions of the Tenancy Act apply to the survivor's right to take over a tenancy of the joint dwelling.\nIf the estate is divided publicly, the district court decides whether the survivor shall be granted rights under the first or second paragraph."
+],
+"a5dc765199c8": [
+"",
+"If the joint household is dissolved in another manner than by death, one of the parties may, when strong reasons so indicate, be granted the following rights to their joint home:\n1. a right to take over a tenancy agreement or an agreement on the right to enter into a tenancy agreement, even if the tenancy agreement or the agreement has been entered into in the name of another of the parties,\n2. a right to take over, on payment, a unit, share or bond which belongs to another of the parties and to which the right to the joint dwelling is attached,\n3. a right to take over residential property or a share of residential property which belongs to another of the parties and which has exclusively or mainly served as the joint dwelling, unless the other has allodial rights to the property, or it has been acquired from his or her family by inheritance or gift, and\n4. a right to take over ordinary household contents or a share of them.\nWhen particular reasons so indicate, one of the parties may be granted a right of use of a dwelling mentioned in the first paragraph no. 2 or 3. This applies even if the other party has allodial rights to the property, or it has been acquired from his or her family by inheritance or gift.\nIf more than two persons lived together, a right under the first or second paragraph may be granted to one or to several jointly.\nThe Marriage Act § 69 first paragraph and second paragraph second sentence and § 70 second and fourth paragraphs and the Inheritance Act § 106 apply correspondingly to settlement and valuation for the division."
+],
+"62df0d41ab3e": [
+"",
+"If cohabitation between two persons as mentioned in the Inheritance Act § 2 third paragraph ends while both are alive, and both cohabitants demand it, a public division shall be made of all the cohabitants' assets and debts. The rules in the Marriage Act chapter 18 then apply correspondingly as far as they are appropriate."
+],
+"89433fa279ec": [
+"",
+"In the assessment of whether a household member is to be granted rights under this Act, agreements between the parties shall also be taken into consideration."
+],
+"efdd19bf53fc": [
+"",
+"The Act enters into force from the time the King decides. From the same time the following amendments are made to other Acts: – – –"
+],
+"3b665d463e18": [
+"",
+"Inspections may be carried out of installations and areas which the State does not itself own or have at its disposal, in accordance with the Treaty on Conventional Armed Forces in Europe of 19 November 1990.\nThe King may impose on the landowner or other holders of rights duties that are necessary for the conduct of the inspection."
+],
+"33a99a253e84": [
+"",
+"The persons who under the Treaty on Conventional Armed Forces in Europe are to enjoy immunity and privileges are granted immunity and privileges in accordance with the provisions of the said treaty notwithstanding Norwegian law.\nThe King may issue further rules on the implementation of provisions on immunity and privileges."
+],
+"372e68a682e9": [
+"",
+"This Act also applies to Svalbard."
+],
+"07ff706a3a6a": [
+"",
+"Any person who intentionally or negligently obstructs an inspection covered by the Treaty on Conventional Armed Forces in Europe, or contravenes decisions made pursuant to this Act, is punished by fines."
+],
+"a37761028ce6": [
+"",
+"This Act enters into force at the time when the Treaty on Conventional Armed Forces in Europe enters into force."
+]
+}
+}

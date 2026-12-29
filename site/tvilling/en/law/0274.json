@@ -1,0 +1,315 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"b0a56f008e8a": [
+"",
+"Enduring powers of attorney, etc."
+],
+"a24bd6398698": [
+"",
+"Cases connected with foreign countries"
+],
+"14d703ebc459": [
+"",
+"Commencement and transitional provisions. Amendments to other Acts"
+],
+"200ab493c39f": [
+"",
+"The guardianship authority"
+],
+"20d02507169a": [
+"",
+"Guardianship for minors"
+],
+"51b8f2d7cec6": [
+"",
+"Guardianship for adults"
+],
+"8b78896601e2": [
+"",
+"Appointment of guardians, etc."
+],
+"e0df4f994722": [
+"",
+"The guardian's performance of the guardianship assignment"
+],
+"86fdd3a79f04": [
+"",
+"The county governor's management of financial assets"
+],
+"2a3129a8bccc": [
+"",
+"Rules of procedure for the guardianship authority"
+],
+"09d914b10a01": [
+"",
+"Rules of procedure for the courts"
+],
+"67d2f9e30e99": [
+"Substantive scope of the Act",
+"The Act applies to persons under guardianship and their right to perform legal acts themselves or to dispose of their funds. The Act also applies to guardians for persons under guardianship and to the guardian's competence to perform legal acts or dispose of funds on behalf of the person for whom he or she is guardian. For guardians for minors, the Act nevertheless applies only to the extent that the competence is not covered by parental responsibility under the Children Act.\nThe Act also applies to authorisation relationships as mentioned in chapter 10.\nThe Act applies only to the extent that competence as mentioned in the first and second paragraphs is not specifically regulated in another Act."
+],
+"0a566e7d42a9": [
+"Definitions",
+"Persons under guardianship means\na. persons under 18 years of age,\nb. persons who have reached the age of 18 and for whom guardianship has been decided under chapter 4.\nPersons who have been placed under guardianship means persons for whom guardianship has been decided under chapter 4.\nPersons of full legal capacity means persons who have reached the age of 18 and who have not been wholly or partly deprived of legal capacity.\nCohabitants means, in this Act, two persons who live together in a relationship resembling marriage."
+],
+"05a1eb28f087": [
+"Application of the Act to Svalbard",
+"The Act applies to Svalbard. The King may in regulations determine that certain provisions of the Act shall not apply, and may lay down special rules for Svalbard having regard to the local conditions."
+],
+"931f1ff74325": [
+"The guardianship authority",
+"The county governor is the local guardianship authority. On Svalbard, the Governor of Svalbard is the local guardianship authority. The body designated by the King is the central guardianship authority."
+],
+"8b52719ec21d": [
+"Division into districts",
+"The area of each county governor constitutes a guardianship district. Svalbard is a separate guardianship district.\nThe county governor may in special cases decide that the district shall be served by one or more offices, and determines the area for which the individual office shall be responsible.\nThe King may issue further rules on the guardianship districts and the establishment of offices within the individual guardianship district."
+],
+"2f404787cdb2": [
+"The local guardianship authority",
+"The county governor deals with cases under this Act at first instance. The county governor shall supervise the guardians in his or her area.\nThe county governor shall give the guardians in his or her district the necessary training, guidance and assistance.\nThe King may in regulations issue further rules on the county governor's duties under the first and second paragraphs, including rules on the extent of the duty of supervision."
+],
+"aab685476d6e": [
+"The central guardianship authority",
+"The central guardianship authority shall deal with appeals against the county governor's decisions and shall supervise the county governor's tasks under the Guardianship Act.\nThe King may in regulations issue further rules on the central guardianship authority, including rules on the extent of the duty of supervision, the right of access and the power to issue orders."
+],
+"6f913e1286ef": [
+"Minors",
+"Persons who have not reached the age of 18 are minors."
+],
+"334040fe2215": [
+"The minor's legal capacity",
+"A minor may not himself or herself perform legal acts or dispose of his or her funds, unless otherwise specifically provided."
+],
+"a3cf35acbf95": [
+"The minor's right to enter into employment contracts",
+"A minor who has reached the age of 15 may himself or herself enter into an employment contract. A minor who is under 15 years of age may enter into an employment contract with the consent of the guardian. A minor may, regardless of age, himself or herself give notice to terminate an employment contract.\nThe guardian may not enter into an employment contract on the minor's behalf. If consideration for the minor so requires, the guardian may with reasonable notice cancel the employment contract on behalf of the minor."
+],
+"926d7ebfc898": [
+"The minor's right to carry on business activity",
+"The guardian may, with the consent of the county governor, give permission for a minor who has reached the age of 15 to carry on a particular business activity. The county governor may consent to the minor in that connection also being given the right to dispose of funds that are under the county governor's management under chapter 7. A minor who has been given permission to carry on business activity may on his or her own undertake the dispositions that fall within the scope of the activity. This nevertheless does not apply to dispositions that under chapter 6 require the consent of the county governor.\nThe guardian shall see to it that the minor does not act outside the permission that has been given.\nThe guardian may, with the consent of the county governor, withdraw the permission if consideration for the minor so requires. In that case, the guardian decides, with the consent of the county governor, whether the activity shall continue for the minor's account or be wound up. Withdrawal under the first sentence has effect for a third person only if that person knew or ought to have known that the permission had been withdrawn."
+],
+"0d4511820548": [
+"Right to dispose of funds that the minor has earned or been given at his or her own disposal",
+"A minor himself or herself disposes of funds that he or she has earned by his or her own work or activity after reaching the age of 15, or that the guardian or others have let the minor have at his or her own disposal, as well as the normal return on such funds.\nThe right of disposal does not give the minor the right to undertake dispositions that under chapter 6 require the consent of the county governor.\nIf consideration for the minor so requires, the guardian may deprive the minor of the right to dispose of funds as mentioned in the first paragraph. If the minor has reached the age of 15, the consent of the county governor is required to deprive the minor of the right of disposal."
+],
+"b687f0fa3731": [
+"Minors with their own household",
+"A minor who has his or her own household may undertake dispositions that are usual in a household or for the upbringing of his or her own children, except entering into an agreement on the rental of housing. The minor is nevertheless not bound if the other party understood or ought to have understood that the agreement was not necessary.\nIf the minor misuses his or her right of disposition under the first paragraph, the guardian may, with the consent of the county governor, deprive the minor of the right of disposition."
+],
+"218decf81076": [
+"The effect of the minor having acted beyond his or her right",
+"If a minor has made a disposition with money that he or she has in his or her possession, the other party may enforce the agreement against the minor even if the minor lacked the right to dispose of the money. This nevertheless does not apply if the other party knew that the minor lacked the right to dispose of the money, or the other party did not exercise the care that he or she ought to have exercised in the circumstances.\nIf a disposition is not binding on the minor, the guardian, the county governor or the minor himself or herself, on attaining full legal capacity, may approve the disposition. An approved disposition has effect from the time when the disposition was made.\nIf the other party did not understand and ought not to have understood that the minor did not have the right to bind himself or herself, the other party may declare himself or herself not bound. The declaration may be given to the minor or the guardian. The other party may not declare himself or herself not bound by an agreement that has already been performed with binding effect for the minor.\nIf the other party understood or ought to have understood that the minor did not have the right to bind himself or herself, the other party may withdraw from his or her obligations only after the expiry of any time limit that may have been set in the agreement, or that must reasonably be assumed to be needed to obtain approval from the guardian or the county governor. If the guardian has refused to approve the disposition, the other party is not bound."
+],
+"9018b8f5cf21": [
+"The parties' duty to return what has been received",
+"If a disposition is not made binding on the minor under § 14 second paragraph, each of the parties shall return what they have received. If this cannot be done, the value of what was received shall be compensated. The minor is not obliged to pay compensation for what he or she has received beyond what has been of benefit to him or her.\nIf the minor has given incorrect information about his or her right of disposition and thereby misled the other party, the minor may be ordered to compensate the loss to the extent that is reasonable."
+],
+"7baa3b2987bf": [
+"Who is guardian for the minor",
+"The guardian for a minor is the person who has parental responsibility for the minor under the rules in the Children Act, and who has full legal capacity. If the minor is without a functioning guardian, the county governor shall appoint a new or temporary guardian."
+],
+"46854a0a95c4": [
+"The guardian's tasks. The duty to hear the minor, etc.",
+"Unless otherwise provided, the guardian acts on the minor's behalf in financial matters and where it otherwise follows from other legislation.\nIf no one has parental responsibility for the minor, the guardian makes the decisions that rest with the person who has parental responsibility, cf. the Children Act § 30. The same applies when the person who has parental responsibility is unable to safeguard the minor's interests.\nAn appointed guardian shall as far as possible consult the person or persons who have parental responsibility before decisions of importance are made.\nIf the minor is over 7 years of age, and otherwise when the minor's age and maturity so indicate, the guardian shall hear what the minor thinks before decisions are made. The minor's opinion shall be given weight in accordance with age and maturity. The minor's right of co-determination in personal matters is governed by the rules in the Children Act § 31.\nA minor who disagrees with the guardian's decision may bring the question before the county governor."
+],
+"493318404ce4": [
+"The relationship between the guardians",
+"Unless otherwise specifically provided, the minor's guardians shall act jointly. If the guardians do not agree on a question of importance to the minor, the county governor makes the decision.\nA guardian may authorise the other guardian to act alone as guardian. The authorisation may be general or apply to particular questions.\nIf one of the guardians is unable to safeguard the minor's interests for a certain time or in certain cases, the county governor may decide that the other guardian shall have the task of guardian alone.\nIf the minor does not live together with both guardians, the county governor may decide that one of the guardians alone shall have control of a bank account belonging to the minor. The county governor shall notify the financial institution of the decision.\nIf only one guardian appears when both guardians have been duly notified of a step in court proceedings, the guardian who appears is deemed to have authority from the other guardian to act as guardian alone, unless other information is given. The same applies if the guardian on behalf of the minor signs a document to the relevant authority."
+],
+"beb16ddd5828": [
+"Cessation of the task as guardian",
+"If consideration for the best interests of the minor so indicates, the court may, on a petition from the county governor or from the other guardian, deprive a person who has parental responsibility of the guardianship. § 71 applies to the court's procedure. When the minor is over 7 years of age, and otherwise when the minor's maturity and age indicate that he or she is able to form an opinion on the matter, the minor shall be heard before a decision is made. The minor's opinion shall be given weight in accordance with age and maturity.\nWhen the case is brought by the county governor, the State bears all the costs of the case. Liability for the other party's legal costs is not imposed unless strong grounds so indicate. The judgment shall be served on the county governor and the other guardian, both of whom may appeal against the judgment without having been a party to the case. The county governor or the court may make a temporary decision on deprivation of the guardianship. In that case § 61 applies correspondingly.\nIf special circumstances apply, the county governor may, at the request of a person who has parental responsibility, release that person from the guardianship wholly or partly."
+],
+"9b66e13fe045": [
+"Conditions for ordinary guardianship",
+"If there is a need for it, guardianship may be established for a person who has reached the age of 18 and who, owing to mental disorder, including dementia, intellectual disability, substance abuse, serious gambling addiction or seriously impaired health, is unable to safeguard his or her interests.\nThe guardianship is a voluntary support measure. A person who wishes to have a guardian shall consent in writing to the establishment of the guardianship, the extent of the guardianship and who shall be guardian. If the person is not able to form, maintain or communicate his or her wishes, the best interpretation of the person's will and preferences shall be used as a basis in the assessment of whether he or she wishes to have the guardianship, and in the assessment of the extent of the guardianship and who shall be guardian. In the interpretation, weight shall be given to, among other things, what the person expresses, the person's values, philosophy of life, previous wishes and views, the person's understanding, and how anyone who has had lasting and regular contact with the person interprets the person's will and preferences. Guardianship may not be established if, on an overall assessment, it is found that this would be contrary to the person's wishes. The person has the right to reasonable accommodation.\nGuardianship may also be established for persons under 18 years of age under the rules in the first and second paragraphs, when in the circumstances it is considered necessary that the guardianship continue without interruption when the person reaches the age of majority."
+],
+"6fbb61791231": [
+"Content and extent of the guardianship",
+"The guardianship entails that a guardian is appointed for the person who has been placed under guardianship, cf. § 32. To the extent that the person retains his or her legal capacity, cf. § 22, he or she may himself or herself perform legal acts and dispose of his or her funds. He or she may also revoke a disposition made by the guardian, as long as no one has acquired a right under it.\nThe guardianship may cover financial and personal matters.\nA decision on guardianship shall expressly determine the extent of the guardianship, including whether it shall be limited in substance or in time. The guardianship shall not be made more extensive than necessary.\nThe guardianship may not cover the competence to vote in elections, enter into marriage, acknowledge paternity, consent to the donation of organs, make or revoke a will, consent to coercion, or competence in other particularly personal matters, without specific statutory authority."
+],
+"c1f1790096c2": [
+"Special conditions for guardianship with deprivation of legal capacity",
+"A person who is in a condition as mentioned in § 20 first paragraph may be deprived of his or her legal capacity under the rules in the second and third paragraphs.\nA person may be deprived of legal capacity in financial matters if this is necessary to prevent him or her from exposing his or her assets or other financial interests to the risk of being substantially impaired, or from being financially exploited in an improper manner. The deprivation of legal capacity may be limited to apply to particular assets or particular dispositions.\nA person may be deprived of legal capacity in personal matters in particular areas if there is a considerable risk that he or she will act in a way that will to a substantial degree be liable to harm his or her interests."
+],
+"c3baaca6c357": [
+"Right of disposition for a person who has been deprived of legal capacity",
+"Unless otherwise expressly provided, a person who has been wholly or partly deprived of legal capacity under § 22 retains the right to undertake the dispositions mentioned in § 10 first paragraph first sentence, § 12 first paragraph and § 13 first paragraph. § 10 second paragraph, § 12 second and third paragraphs and § 13 second paragraph apply correspondingly."
+],
+"3f7930dbc9dd": [
+"The effect of a person who has been deprived of legal capacity having acted beyond his or her right",
+"The provisions of §§ 14 and 15 apply correspondingly when a person who has been wholly or partly deprived of legal capacity under § 22 has entered into an agreement that could not be made with binding effect on his or her own."
+],
+"c4b2490d826f": [
+"Appointment of a guardian",
+"When a decision on guardianship has been made, or the court has given judgment on deprivation of legal capacity, the guardian is appointed by the county governor who has authority under § 55.\nA mandate shall be laid down for the guardian which states the limits of the guardianship assignment, cf. § 21 third paragraph.\nThe county governor shall notify the National Population Register and the Register of Mortgaged Movable Property of who has been appointed as guardian, and of the content of the guardianship."
+],
+"af8a1cf6216e": [
+"Permanent guardians",
+"The county governor may engage permanent guardians. A person who is engaged as a permanent guardian shall present a police certificate. The information from the police certificate shall form part of the assessment of suitability under § 28 first paragraph first sentence. The certificate shall note whether the person has been charged, indicted, has accepted a fine by optional penalty writ or has been convicted for contravention of penal provisions on economic crime and the penal provisions covered by the children's certificate under the Police Databases Act § 39 first paragraph. The certificate shall be exhaustive in accordance with the Police Databases Act § 41 no. 1. The King issues in regulations further rules on the requirement for a police certificate, including which penal provisions on economic crime shall be covered by the certificate, and may also issue rules on qualification requirements, organisation and remuneration for permanent guardians."
+],
+"721ffc26c586": [
+"Temporary appointment of a guardian",
+"If an appointed guardian is unable to perform his or her tasks for a certain time or for certain cases, or if it entails considerable problems for the guardian to perform them, a temporary guardian may be appointed."
+],
+"7a9693d2aa60": [
+"Who may be appointed as guardian. Number of guardians",
+"A person who is appointed as guardian must be suitable for the office and must consent to the appointment. A person who is himself or herself under guardianship may not be a guardian.\nA person who is to be appointed as guardian shall present a police certificate as mentioned in § 26. This nevertheless does not apply where close relations as mentioned in § 94 second paragraph or siblings are appointed as guardian. If the appointment is urgent, the appointment may take place before a police certificate has been obtained.\nA spouse or cohabitant may be appointed as guardian if it must be assumed to be unobjectionable. If the person in need of a guardian has children who are not also the children of the spouse or cohabitant, these children shall if possible be heard, and the spouse or cohabitant should not be appointed if any of these children is opposed to the appointment. In the same way, account shall be taken of the opinion of a spouse or cohabitant if it is relevant to appoint such a child as guardian.\nIf a mother or father has stated in writing who shall be the guardian of his or her child after he or she has died, this person should be chosen in preference to others.\nIf it is appropriate, two guardians may be appointed for the person who has been placed under guardianship. The provision in § 18 first paragraph second sentence applies correspondingly."
+],
+"37f23dc78e6b": [
+"Cessation of the office of guardian",
+"An appointed guardian may, with reasonable notice to the county governor, demand to be released from the office of guardian. The county governor shall then appoint a new guardian.\nThe county governor may, on a petition from the person for whom a guardian has been appointed, revoke the appointment of the guardian. If the person needs assistance in submitting such a petition, it may be submitted by a relative who may petition for guardianship under § 56 first paragraph letter b, provided that the petition is in accordance with the person's wishes or the best interpretation of the person's wishes. A person who may submit a petition under the second sentence may on the same conditions appeal against the decision on revocation of the appointment of the guardian. The county governor may on the same conditions revoke the appointment of a guardian on his or her own initiative. The county governor shall remove an appointed guardian from the office if consideration for the person makes this necessary. If the guardian is removed from the office, a new guardian shall be appointed."
+],
+"35788ce5dd86": [
+"Remuneration for the guardianship assignment and coverage of expenses",
+"The guardian is entitled to remuneration for the work as guardian and has the right to have necessary expenses in connection with the guardianship assignment covered. If the guardian is a parent, child, spouse or cohabitant of the person for whom he or she is guardian, remuneration for the work may be given only if special grounds so indicate. Remuneration and expenses under the first and second sentences are covered by the person who has a guardian. If he or she has an income and assets that are lower than the limits laid down by the King in regulations, the remuneration and expenses shall nevertheless be covered by the county governor.\nThe King may in regulations issue further rules on rates for remuneration and coverage of expenses under the first paragraph and may also determine what shall be regarded as special grounds under the first paragraph second sentence. The King may also issue further rules that the county governor shall cover remuneration and expenses in cases other than those mentioned in the first paragraph fourth sentence in cases where it would appear manifestly unreasonable that the person himself or herself must cover the costs."
+],
+"714ba4d4ae91": [
+"The guardian's task",
+"The guardian shall, within the limits of his or her mandate, safeguard the interests of the person who is under guardianship."
+],
+"4459e0460caa": [
+"The guardian's competence",
+"Within the limits of his or her mandate, the guardian performs legal acts and disposes of funds on behalf of the person for whom he or she is guardian, unless otherwise provided by law or by a deceased person leaving an inheritance or a donor."
+],
+"38b5cb94bba2": [
+"The guardian's duty to hear the person who has been placed under guardianship, etc.",
+"The guardian shall as far as possible hear the person who has been placed under guardianship before dispositions of major importance are made and also when this otherwise appears natural.\nIf the person has not been deprived of legal capacity, the guardian shall give support to the person's exercise of legal capacity in accordance with the person's wishes. If the person is not able to form, maintain or communicate his or her wishes, the best interpretation of the person's will and preferences shall be used as a basis in the assessment of what he or she wishes. In the interpretation, weight shall, when this is relevant, be given to, among other things, what the person expresses, the person's values, philosophy of life, previous wishes and views, the person's understanding, and how anyone who has had lasting and regular contact with the person interprets the person's will and preferences. The guardian may not perform the act if, on an overall assessment, it must be found that it is contrary to the person's wishes. The county governor, or the guardian with the county governor's consent, may obtain a medical certificate in order to clarify whether the person concerned is able to understand what the act entails.\nIf the person who has been placed under guardianship has been deprived of legal capacity, the guardian shall give weight to his or her opinion. The spouse or cohabitant shall be given the opportunity to express an opinion. If the person who has been placed under guardianship disagrees with the guardian's decision, he or she may bring the question before the county governor."
+],
+"c0eb0afdb8bc": [
+"Disqualification of the guardian",
+"A guardian is disqualified from acting for the person who is under guardianship when the guardian or someone closely connected to the guardian has an interest in the matter that conflicts with the interests of the person who is under guardianship. The following persons shall always be regarded as closely connected to the guardian:\na. the guardian's spouse or cohabitant,\nb. the guardian's relatives in the direct ascending and direct descending line and siblings,\nc. relatives in the direct ascending and direct descending line and siblings of a person as mentioned in letter a,\nd. the spouse or cohabitant of anyone mentioned in letter b,\ne. a person whom the guardian represents.\nIf the guardian is disqualified, a temporary guardian (substitute guardian) shall be appointed under § 27.\nA father or mother may, as guardian for his or her own child, safeguard the child's interests in relation to others of his or her children and in relation to others as mentioned in the first paragraph."
+],
+"9bc3e80672b0": [
+"Registration of assets and debts, etc.",
+"The county governor may order the guardian to carry out a registration and valuation of the assets and debts of the person who is under guardianship, and to send the statement to the county governor.\nThe guardian shall ensure that financial assets that are to be managed by the county governor under chapter 7 are transferred to or placed at the disposal of the county governor.\nThe guardian has a duty to keep accounts to the extent that this follows from regulations under § 53."
+],
+"fc910a4019b4": [
+"The guardian's management of assets",
+"The guardian shall ensure that the assets that are not managed by the county governor are kept in good condition and are secured, stored and, where relevant, insured in a satisfactory and customary manner.\nAssets that can yield a return shall be operated or invested in a customary manner.\nMoney that is not to be managed by the county governor shall be deposited by the guardian in a bank account in the owner's name. The county governor may enter into an agreement with the financial institution on how much the guardian has the right to withdraw at any given time. The guardian may, by agreement with the financial institution, be given access to ordinary payment instruments linked to the account of the person who is under guardianship."
+],
+"86c0fe9b6bf8": [
+"The guardian's use of income",
+"The guardian covers the expenses of the person who is under guardianship with the income that person has. This also applies to income from funds managed by the county governor. If at the turn of the year the guardian has at his or her disposal more than what has been laid down under § 49 first paragraph, the excess is paid to the county governor. The county governor may consent to such a payment being omitted.\nThe county governor may set an amount that the guardian must not exceed, and decide that part of the income from funds managed by the county governor shall not be paid out to the guardian.\nIf the income is not sufficient, the capital may be used wholly or partly. Use of the capital requires the consent of the county governor."
+],
+"0dc07a88801b": [
+"Operation of business activity",
+"If the person who has been placed under guardianship is the owner of or a participant in a business activity that he or she is not fit to run on his or her own, the guardian may, with the consent of the county governor, decide whether the activity shall continue or be wound up."
+],
+"e79407ad19c1": [
+"Dispositions over real property, movable property and life insurance, etc. and lending of funds to the guardian",
+"The guardian shall have the county governor's consent\na. to acquire or dispose of real property or a right attached to real property, and to assert or waive an allodial right or another right in real property,\nb. to mortgage real property or encumber it with an easement,\nc. to lease as agricultural property or let real property, including a dwelling,\nd. to terminate a tenancy agreement or an agreement on agricultural lease,\ne. to demand proceedings under the Land Consolidation Act,\nf. for the operation of real property,\ng. to apply for permission for change of use, subdivision, etc. of real property,\nh. to acquire life insurance, an annuity or a life interest in the form of support from a farm,\ni. to dispose of movable property where this is of major value, is of an unusual nature or can otherwise be said to be of special interest to the person who is under guardianship, or to that person's immediate family,\nj. to lend funds belonging to the person who is under guardianship to the guardian himself or herself, or to persons who stand in such a relationship to the guardian as mentioned in § 34. The King may in regulations issue further rules on the conditions for such loans.\nWhat is provided for real property in the first paragraph applies correspondingly to a unit or share in a housing company as far as appropriate."
+],
+"33621a0c7069": [
+"Incurring of debt, etc.",
+"The guardian shall have the county governor's consent to incur debt on behalf of the person who is under guardianship. Consent is also required for the charging of that person's assets as security.\nThe requirement of consent does not apply to loans for education from a state lending institution. The guardian disposes of the loan funds for the benefit of the person who is under guardianship, unless the guardian lets the person who is under guardianship have the right of disposal himself or herself. The first and second sentences apply correspondingly to grants awarded by such an institution.\nThe person who is under guardianship may not be made subject to liability as guarantor, and his or her assets may not be provided as security for the debt of others. The guardian may, with the county governor's consent, make exceptions from the first sentence if there are special grounds."
+],
+"c625f8de2141": [
+"Gifts, advances on inheritance and undivided estate",
+"The guardian may not give gifts or support on behalf of the person who is under guardianship beyond what follows from custom. A minor over 15 years of age must consent to such a gift. If larger amounts are concerned, the consent of the county governor is required, even if such a gift follows from custom.\nWith the county governor's consent, the guardian may give an advance on inheritance to an heir of the body if there is a special need for it, or if there are written notes or other indications that such an advance is in accordance with the wish of the person who is under guardianship.\nThe guardian may on behalf of the person under guardianship petition for retention of an undivided estate (cf. the Inheritance Act §§ 14 and 32) or demand division of the undivided estate (cf. the Inheritance Act §§ 28 and 39) only with the consent of the county governor."
+],
+"ea3496ff9f27": [
+"Renunciation of inheritance and refusal of a gift",
+"The guardian shall have the county governor's consent to refuse a gift or renounce an inheritance on behalf of the person who is under guardianship, unless the gift or the inheritance must be considered to have an insignificant value."
+],
+"655421715416": [
+"Dispositions connected with business activity that has been inherited",
+"If the person who is under guardianship is an heir to business activity or part of such activity, the guardian must have the consent of the county governor in order, on that person's behalf, to participate in the activity or to take over shares in a limited liability company or public limited liability company formed to continue the activity."
+],
+"888284203b21": [
+"Special rules on management when a spouse or cohabitant has been appointed as guardian",
+"If the spouse or cohabitant of the person who has been placed under guardianship has been appointed as guardian, the rules in this chapter on the county governor's consent do not apply. Dispositions as mentioned in § 39 first paragraph letters a and b and § 40 shall nevertheless have the county governor's consent. Financial assets as mentioned in chapter 7 shall be managed by the guardian and not by the county governor. The spouse or cohabitant is not subject to the county governor's supervision under § 47 first paragraph."
+],
+"19979b41f6ec": [
+"Prior consent. Full or partial performance of the agreement",
+"If a disposition requires the consent of either the county governor or the person who is under guardianship, and the guardian has not obtained it in advance, the guardian shall reserve a suitable time limit for obtaining the consent.\nIf such an agreement has been wholly or partly performed, and consent is not given, the rules in § 15 first paragraph first and second sentences apply correspondingly. The same applies if the agreement has been entered into in contravention of the first paragraph, and the other party withdraws from it."
+],
+"d2f7faa87242": [
+"Duty of confidentiality for an appointed guardian",
+"An appointed guardian is obliged to prevent others from gaining access to or knowledge of what he or she learns in the course of the guardianship assignment about any person's personal matters or about technical devices and procedures as well as operational or business matters which it will be of competitive importance to keep secret out of consideration for the person whom the information concerns. The duty of confidentiality also applies after the guardianship assignment has ended. Nor may the guardian make use of such information in his or her own activity or service or in work for others.\nThe information that a person has had a guardian appointed, and who the guardian is, is not subject to a duty of confidentiality, and may be made known when needed. Information about the limits of the guardianship assignment may be made known only to those who have statutory authority to receive such information, or if it is necessary out of consideration for the person himself or herself or to ensure that the guardianship assignment can be performed in a good manner.\nIf the person who is under guardianship is unable to express his or her own view, the duty of confidentiality does not apply in relation to that person's spouse, cohabitant, children, grandchildren, parents and siblings to a greater extent than must be assumed to be in accordance with his or her wish. The duty of confidentiality yields to a duty to provide information and a duty to notify laid down by law. The Public Administration Act § 13 second paragraph first sentence and § 13 a apply correspondingly.\nThe Penal Code § 209 applies only in relation to permanent guardians who breach the duty of confidentiality under this provision."
+],
+"ec1e7285af3e": [
+"The guardian's relationship to the county governor. Right of appeal",
+"The guardian is subject to supervision by the county governor and is obliged to give the county governor the information about the guardianship that the county governor asks for.\nThe guardian should consult the county governor when he or she is in doubt, and in the case of decisions of particular importance to the person who is under guardianship.\nThe guardian may appeal against the county governor's decisions to the central guardianship authority."
+],
+"ab1a430056c4": [
+"Financial assets that are to be managed by the county governor",
+"Financial assets owned by persons under guardianship are managed by the county governor, unless otherwise follows from law or another valid provision.\nA person who has been placed under guardianship but has not been deprived of legal capacity must give consent to the county governor managing the funds. Consent is nevertheless not required if he or she is not able to understand what the consent entails.\nFinancial assets means money, bank deposits, other monetary claims, interests in companies with limited liability, life insurance policies and financial instruments.\nFinancial instruments means the same as under the Act of 29 June 2007 no. 75 on securities trading § 2-2."
+],
+"686b571bfbd3": [
+"Financial assets that are not to be managed by the county governor",
+"If the financial assets of a person under guardianship constitute an amount that is lower than a limit laid down by the King in regulations, the assets shall instead be managed by the guardian. When special grounds so indicate, the county governor may refrain from taking funds that exceed the set amount limit under management. The county governor may also, when special grounds so indicate, take funds that are below the set amount limit under management.\nFinancial assets that a deceased person leaving an inheritance or a donor has determined shall be managed separately under § 95 shall not be managed by the county governor.\nIf the spouse or cohabitant of the person who has been placed under guardianship has been appointed as guardian, § 44 applies."
+],
+"564cfa7cdd05": [
+"Conversion of financial assets",
+"The county governor may convert financial assets other than money and bank deposits into cash funds.\nFinancial assets other than money and bank deposits that are of a special nature, or to which the owner must be assumed to have a special attachment, should not be sold unless it is necessary on the basis of the owner's needs.\nThe guardian, and if possible also the owner, shall be heard before conversion takes place."
+],
+"e9ffb9fac4a6": [
+"The management of financial assets",
+"Financial assets that are to be managed by the county governor and, if necessary, have been converted into cash funds under § 50 first paragraph shall be placed as bank deposits in individual accounts in a bank.\nThe central guardianship authority shall negotiate the deposit terms on behalf of the county governor and determines which financial institutions shall be used for deposit purposes. The King may in regulations issue further rules on the organisation of the management in banks, including rules on the right to choose the placement of the funds.\nFinancial assets that are not converted into cash funds, cf. § 50 second paragraph, shall be managed individually by the county governor. The county governor may give an administrator the task of managing such financial assets in return for separate remuneration from the return on the funds, provided that such a solution best serves the interests of the owner. The rules in chapter 6 and § 53 apply as far as appropriate to the administrator's management of the assets.\nThe first to third paragraphs apply correspondingly to financial assets that by law shall be managed in the same way as funds belonging to persons under guardianship, or that under a valid provision made by a deceased person leaving an inheritance or a donor shall be managed by the county governor, cf. §§ 95 and 96."
+],
+"2702d9241821": [
+"Payment on cessation of guardianship",
+"On cessation of the guardianship, the county governor shall without undue delay send the funds that have been managed under the rules in this chapter to the owner together with final accounts.\nBefore the funds are paid out, the owner may request that the funds nevertheless continue to be managed by the county governor. The right to continued management ceases at the end of the year in which the owner of the funds reaches the age of 25. The county governor is obliged to inform about the possibility of continued management.\nIf at the time of payment the owner is not willing to receive assets or give a receipt for them, or delivery and receipt are not possible for other reasons, the county governor shall, unless special grounds indicate otherwise, convert the funds into money, which is deposited in Norges Bank under the rules in the Act of 17 February 1939 no. 2 on deposit in debt relationships.\nSale may be petitioned for through the enforcement authorities under rules on forced sale as far as appropriate. The provisions of the Enforcement Act § 8-16 first paragraph, § 10-6, cf. § 8-16 first paragraph, § 11-20 and § 12-6, cf. § 11-20, on the lowest bid that can be accepted, do not apply in these cases.\nThe owner shall be notified by the county governor that the assets may be sold. The county governor may set a time limit for the owner to receive the assets or give a receipt for them if sale is to be avoided. The notification is given in a manner that the county governor finds satisfactory."
+],
+"922340f92376": [
+"Duty to report and keep accounts",
+"The King issues in regulations further rules on the guardian's and the county governor's duty to report and keep accounts, including the auditing of accounts."
+],
+"c941e9aae591": [
+"Duty to provide information for institutions, etc.",
+"The King may in regulations issue rules that, when a minor or a person who has been deprived of legal capacity receives assets, public administrative bodies, financial undertakings, insurance undertakings, pension undertakings, fund management companies, central securities depositories and guardians shall notify the county governor of this.\nInstitutions and persons as mentioned in the first paragraph have, notwithstanding any duty of confidentiality, a duty to provide and hand over information to the guardian and the guardianship authority concerning persons who have a guardian, or for whom a petition has been made for the establishment of guardianship. The King may in regulations lay down rules that the disclosure of information to the guardianship authority under this provision may take place in the form of direct searches, and issue further rules on the duty to provide and hand over information.\nThe guardian and the guardianship authority have, notwithstanding any duty of confidentiality, the right of access to information held by the tax authorities on persons who have a guardian, and on persons for whom a petition has been made for the establishment of guardianship, when such access is necessary for the guardian and the guardianship authority to be able to perform their tasks under this Act. The tax authorities shall notify the central guardianship authority of minors' financial assets about which the tax authorities have obtained information from third parties, when the value of these assets exceeds the limit that follows from regulations under the Guardianship Act § 49 first paragraph first sentence. The King may in regulations issue further rules on the implementation of the duty to notify, including on the extent of the duty to notify."
+],
+"114b7df6ce07": [
+"The county governor's competence, etc.",
+"The county governor deals with cases under this Act at first instance, including cases concerning guardianship where the person is not deprived of legal capacity.\nThe case is dealt with by the county governor in the guardianship district where the person whom the guardianship case concerns is domiciled. If domicile in a particular district cannot be established, the case is dealt with by the county governor in the district to which the person has the strongest connection.\nThe Public Administration Act applies to the activity of the guardianship authority unless otherwise follows from this Act."
+],
+"ef3c14d1aa40": [
+"Right to petition for guardianship",
+"The county governor makes a decision on the establishment or alteration of guardianship on his or her own initiative or on a petition from\na. the person himself or herself,\nb. the person's spouse, cohabitant, parents, nearest heir of the body or siblings,\nc. the guardian, if the person is already under guardianship,\nd. the attending doctor or supervising doctor at a health institution where the person has been admitted or lives.\nA petition as mentioned in the first paragraph shall state the grounds on which it is based.\nIf a person as mentioned in the first paragraph letter b or c petitions for guardianship or alteration of it, that person becomes a party to the case. Persons as mentioned in the first paragraph letter b may later join as a party to the case.\nThe King may in regulations issue further provisions on the petition."
+],
+"d40e959cbaa2": [
+"Duty to notify for institutions and others",
+"If it must be assumed that there is a need for guardianship for a person who has been admitted to an institution, the institution shall notify the county governor. The duty to notify also applies to the person responsible for the municipality's social services and the municipality's health and care services outside institutions. The notification shall state the grounds on which it is based.\nThe King may in regulations issue further rules on the duty to notify."
+],
+"6a91dcf1a167": [
+"Advance notice",
+"As soon as the case has been initiated, advance notice under the Public Administration Act § 16 shall be sent to the person whom the guardianship case concerns. Advance notice may be omitted if\na. the person is not able to understand what the case concerns,\nb. the person has already in another way become aware that a decision is to be made, or\nc. advance notice is not practically possible."
+],
+"79e409245c62": [
+"The basis for the county governor's decision",
+"The county governor shall ensure that the case is clarified as well as possible before a decision is made. The county governor shall, among other things, base the decision on:\na. a statement from a doctor or other expert on whether the person, owing to circumstances as mentioned in § 20, is unable to safeguard his or her interests, and on whether the person understands what consent to guardianship entails,\nb. a statement from relatives who have petitioned for guardianship, cf. § 56,\nc. a statement from an institution or service that has given notification under § 57, and from an institution to which the person has been admitted,\nd. a declaration of consent where this is required, cf. § 20,\ne. a conversation between the case officer and the person whom the guardianship case concerns, unless it is considered impossible. The conversation may on behalf of the case officer be conducted by someone who knows the person.\nHealth personnel and employees of the social services and the child welfare service may give necessary and relevant information to the county governor or an appointed expert notwithstanding the duty of confidentiality.\nThe King may in regulations issue further rules on the implementation of the provisions of the first and second paragraphs, including rules that the county governor may require the presentation of such documentation as is mentioned in the first paragraph letters a and c."
+],
+"db178111c231": [
+"Notification of close family members",
+"When a petition has been made for the establishment of guardianship for a person, the county governor shall inform the person's spouse or cohabitant and any children over 18 years of age of the petition. They shall be informed of the decision in the case, of any appeal and of any petition for alterations of the guardianship. If the person does not have close family members as mentioned in the first sentence, the parents shall be informed in the same way.\nIf the person whom the guardianship case concerns so wishes, the county governor shall refrain from informing the person's separated spouse, children over 18 years of age and parents under the first paragraph.\nExceptions may be made from the first and second paragraphs if this is necessary to protect life or health."
+],
+"1027bf646dd0": [
+"Temporary decision",
+"If it is necessary to avert substantial harm or disadvantage to the person whom the petition for guardianship concerns, and the conditions under § 20 are assumed to be met, the county governor may make a temporary decision on guardianship until there is a final decision in the case. If the conditions in § 22 are assumed to be met, the county governor may, on the same conditions as mentioned in the first sentence, make a temporary decision on full or partial deprivation of legal capacity.\nThe rules in § 59 first paragraph letter e and § 58 on advance notice shall be followed, unless there is an imminent risk that the purpose of the temporary decision would then not be achieved.\nWhen a temporary decision has been made under the first paragraph, the decision shall immediately be sent for official registration or recording, cf. § 77.\nThe county governor shall immediately bring a decision on temporary deprivation of legal capacity before the district court."
+],
+"9031e7f6b404": [
+"Dismissal",
+"A petition for guardianship may be dismissed by the county governor if it is apparent from the petition that the circumstances relied on cannot give grounds for the establishment of guardianship. The same applies when the petition has been rejected previously and the new petition does not contain new information of importance."
+],
+"2421f1ec63c1": [
+"Revocation or alteration of the guardianship",
+"A decision on guardianship shall be revoked or altered if the conditions for the guardianship are no longer met or the circumstances so indicate. If a person who has been placed under guardianship with his or her own consent withdraws the consent, the guardianship shall be revoked.\nIf the guardianship has been laid down by judgment, a claim for alteration of the judgment is decided by a new action, cf. § 75. If the county governor finds it unobjectionable, and the person or persons who have brought the guardianship case before the court do not oppose it, the county governor may decide that the person shall no longer be under guardianship or be deprived of legal capacity."
+],
+"c99a0baf98ba": [
+"Appeal",
+"The county governor's decision on the establishment of the guardianship may be appealed to the central guardianship authority by the person who has been placed under guardianship, by that person's guardian, by the person who has petitioned for the guardianship, and by those who may petition for guardianship under § 56 first paragraph letter b."
+],
+"216a128d3a80": [
+"Exceptions from the duty of confidentiality",
+"The information that a person has had a guardian appointed, and who the guardian is, is not subject to a duty of confidentiality, and may be made known when needed. Information about the limits of the guardianship assignment may be made known to those who have statutory authority to receive such information, and otherwise if it is necessary out of consideration for the person himself or herself, or to ensure that the guardianship assignment can be performed in a good manner.\nThe guardianship authority shall, notwithstanding any duty of confidentiality, give necessary information to the Supervisory Authority for Advocates if an advocate or an associate advocate has a guardian appointed.\nThe King may in regulations issue further rules on the sharing of information about guardianship, including on the right to receive, process and disclose information on who is a guardian, for whom that person is guardian, and the limits of the guardianship assignment."
+],
+"618e705ec7df": [
+"Personal data",
+"The guardianship authority may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when it is necessary to exercise authority or perform other tasks under this Act. The data may be used for administration and case processing and to prepare statistics, and they may as part of this be exchanged between the county governors and between the county governors and the central guardianship authority. To the extent necessary, relevant data on the person who has been placed under guardianship may be disclosed to the guardian. Disclosure may otherwise take place where it follows from law.\nThe guardianship authority may, notwithstanding any duty of confidentiality, obtain from the National Population Register the data that are necessary to perform tasks under this Act. The guardianship authority shall also have access to data in the register for analysis and the production of statistics."
+]
+}
+}

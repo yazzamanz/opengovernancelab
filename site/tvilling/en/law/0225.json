@@ -1,0 +1,319 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"7f00a13b8df4": [
+"",
+"The General Data Protection Regulation"
+],
+"a19ae3cb9090": [
+"",
+"REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) [PVF, GDPR]"
+],
+"d154a0b524b3": [
+"",
+"CHAPTER I General provisions"
+],
+"f3578d671168": [
+"",
+"CHAPTER X Delegated acts and implementing acts"
+],
+"e4b7c0142c37": [
+"",
+"CHAPTER XI Final provisions"
+],
+"3b45021b7ecd": [
+"",
+"CHAPTER II Principles"
+],
+"d47f5bc881c5": [
+"",
+"CHAPTER III Rights of the data subject"
+],
+"657e115ae0b6": [
+"",
+"Section 1 Transparency and modalities"
+],
+"37804fb7cbb6": [
+"",
+"Section 2 Information and access to personal data"
+],
+"d97c698b4dba": [
+"",
+"Section 3 Rectification and erasure"
+],
+"0bab19028110": [
+"",
+"Section 4 Right to object and automated individual decision-making"
+],
+"926ed16657cd": [
+"",
+"Section 5 Restrictions"
+],
+"2643bd9b6d62": [
+"",
+"CHAPTER IV Controller and processor"
+],
+"1f89c334d10c": [
+"",
+"Section 1 General obligations"
+],
+"242237bcc8d3": [
+"",
+"Section 2 Security of personal data"
+],
+"dca24dcfcb91": [
+"",
+"Section 3 Data protection impact assessment and prior consultation"
+],
+"7efbfeb1dcf9": [
+"",
+"Section 4 Data protection officer"
+],
+"0493909a8b82": [
+"",
+"Section 5 Codes of conduct and certification"
+],
+"63f3b2fc9a1e": [
+"",
+"CHAPTER V Transfers of personal data to third countries or international organisations"
+],
+"3821b2244d7d": [
+"",
+"CHAPTER VI Independent supervisory authorities"
+],
+"7a9e00057e6f": [
+"",
+"Section 1 Independent status"
+],
+"acc0aaf6262f": [
+"",
+"Section 2 Competence, tasks and powers"
+],
+"c4eefb6efd03": [
+"",
+"CHAPTER VII Cooperation and consistency"
+],
+"738d9721d60b": [
+"",
+"Section 1 Cooperation"
+],
+"1a681868a544": [
+"",
+"Section 2 Consistency1"
+],
+"613e36492eb0": [
+"",
+"Section 3 The European Data Protection Board"
+],
+"05cd09ad5c71": [
+"",
+"CHAPTER VIII Remedies, liability and penalties"
+],
+"4a936ad48361": [
+"",
+"CHAPTER IX Provisions relating to specific processing situations"
+],
+"ad160872825e": [
+"",
+"Material and territorial scope of the Act"
+],
+"884992e14470": [
+"",
+"Supplementary rules on the processing of personal data"
+],
+"9a51742d9e67": [
+"",
+"Exceptions from the rights of the data subject"
+],
+"55cc2919b9ee": [
+"",
+"Data protection officers"
+],
+"9bbfd303fceb": [
+"",
+"Supervision and appeals"
+],
+"5475aee702f9": [
+"",
+"Fake camera surveillance equipment, etc."
+],
+"08eca5fd9a21": [
+"",
+"Commencement. Transitional provisions. Amendments to other Acts"
+],
+"c5c149fb4d23": [
+"Implementation of the General Data Protection Regulation",
+"The EEA Agreement, Annex XI no. 5e (Regulation (EU) 2016/679) on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) applies as law with the adaptations that follow from Annex XI, Protocol 1 and the Agreement otherwise."
+],
+"008b20305cce": [
+"Material scope and relationship to other Acts",
+"The Act and the General Data Protection Regulation apply to the processing of personal data wholly or partly by automated means and to the processing other than by automated means of personal data which form part of or are intended to form part of a filing system. The Act and the General Data Protection Regulation do not apply when otherwise provided in or pursuant to an Act.\nThe Act and the General Data Protection Regulation do not apply\na. to the processing of personal data carried out by a natural person in the course of purely personal or household activities\nb. to cases that are dealt with or decided pursuant to the Acts on the administration of justice (the Courts of Justice Act, the Criminal Procedure Act, the Dispute Act and the Enforcement Act, etc.).\nArticle 56 and Chapter VII of the General Data Protection Regulation apply only within the scope of the EEA Agreement.\nIn the event of conflict, the provisions of the General Data Protection Regulation take precedence over provisions in another Act that regulate the same matter, cf. § 2 of the EEA Act.\nThe King may issue regulations providing that the Act or parts of it shall not apply to particular institutions and subject areas."
+],
+"ed036073a772": [
+"Relationship to freedom of expression and information",
+"To the extent necessary for the exercise of the right to freedom of expression and information, the General Data Protection Regulation and this Act do not apply to the processing of personal data for journalistic purposes or for the purposes of academic, artistic or literary expression. In the assessment of the extent to which the General Data Protection Regulation and this Act apply to the processing, particular regard shall be had to\na. the interest of society in the processing or the expression to which it leads\nb. codes of conduct, ethical guidelines and self-regulation schemes or the like that contribute to safeguarding the privacy of the data subject in the processing\nc. negative consequences that an application of provisions of the General Data Protection Regulation or this Act may have for the exercise of freedom of expression and information\nd. the consequences the processing may have for the data subject, and whether the data subject has a particular need for protection.\nIrrespective of what follows from the first paragraph, no exceptions may be made from Articles 24, 26, 28, 29, 32, 33 no. 2 and 40 to 43 of the General Data Protection Regulation, cf. Chapters I, VI, VIII, X and XI and chapters 1, 2, 6 and 7 of this Act.\nWhen media covered by the Media Liability Act process personal data solely for the purposes mentioned in the first paragraph, only the provisions mentioned in the second paragraph apply."
+],
+"9f8782269e1d": [
+"Territorial scope",
+"The Act and the General Data Protection Regulation apply to the processing of personal data carried out in the context of the activities of an establishment of a controller or a processor in Norway, regardless of whether or not the processing takes place in the EEA.\nThe Act and the General Data Protection Regulation apply to the processing of personal data concerning data subjects who are in Norway, carried out by a controller or processor not established in the EEA, where the processing is related to\na. the offering of goods or services to such data subjects in Norway, irrespective of whether or not payment is required from the data subject, or\nb. the monitoring of their behaviour, to the extent that their behaviour takes place in Norway.\nThe Act and the General Data Protection Regulation also apply to the processing of personal data carried out by a controller not established in Norway, but in a place where Norwegian law applies by virtue of international law.\nThe King may by regulations decide that the Act and the General Data Protection Regulation shall apply in whole or in part to Svalbard and Jan Mayen, and lay down special rules on the processing of personal data for these areas."
+],
+"ca1e7e8608b7": [
+"Children's consent in relation to information society services",
+"The age limit is 13 years for consent under Article 6 no. 1 letter a of the General Data Protection Regulation in connection with purposes as mentioned in Article 8 no. 1 of the General Data Protection Regulation."
+],
+"16855f110b24": [
+"Processing of special categories of personal data in employment relationships",
+"Personal data as mentioned in Article 9 no. 1 of the General Data Protection Regulation may be processed when it is necessary in order to carry out obligations or exercise rights under employment law."
+],
+"a9d1d45329a1": [
+"Processing of special categories of personal data under a permit or regulations",
+"The Data Protection Authority may in special cases grant a permit to process personal data as mentioned in Article 9 no. 1 of the General Data Protection Regulation if processing is necessary for reasons of substantial public interest. The Data Protection Authority shall lay down conditions to protect the fundamental rights and interests of the data subject.\nThe King may by regulations allow the processing of personal data as mentioned in Article 9 no. 1 of the General Data Protection Regulation when it is necessary for reasons of substantial public interest. Such regulations shall lay down suitable and specific measures to protect the fundamental rights and interests of the data subject."
+],
+"985eb9e2a7ff": [
+"Processing of personal data for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes",
+"Personal data may be processed on the basis of Article 6 no. 1 letter e of the General Data Protection Regulation if it is necessary for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes. The processing shall be subject to necessary safeguards in accordance with Article 89 no. 1 of the General Data Protection Regulation."
+],
+"4b55afa3ea63": [
+"Processing of special categories of personal data without consent for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes",
+"Personal data as mentioned in Article 9 no. 1 of the General Data Protection Regulation may be processed without the consent of the data subject if the processing is necessary for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes and the interest of society in the processing taking place clearly exceeds the disadvantages for the individual. The processing shall be subject to necessary safeguards in accordance with Article 89 no. 1 of the General Data Protection Regulation.\nBefore processing is carried out on the basis of the first paragraph, the controller shall consult the data protection officer under Article 37 of the General Data Protection Regulation or another person who satisfies the conditions in Article 37 nos. 5 and 6 and Article 38 no. 3 first and second sentences of the General Data Protection Regulation. In the consultation it shall be assessed whether the processing will satisfy the requirements of the General Data Protection Regulation and other provisions laid down in or pursuant to this Act. The duty to consult nevertheless does not apply if a data protection impact assessment has been carried out under Article 35 of the General Data Protection Regulation.\nThe King may issue regulations on the processing of special categories of personal data for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes."
+],
+"84a4de75182a": [
+"Duty to consult before processing special categories of personal data for research purposes on the basis of consent",
+"The duty to consult under § 9 second paragraph applies correspondingly when personal data as mentioned in Article 9 no. 1 of the General Data Protection Regulation are to be processed for scientific or historical research purposes on the basis of the consent of the data subject."
+],
+"d01deb9a09cc": [
+"Processing of personal data relating to criminal convictions and offences, etc.",
+"Article 9 no. 2 letter a and letters c to f of the General Data Protection Regulation and §§ 6, 7 and 9 of this Act apply correspondingly to the processing of personal data as mentioned in Article 10 of the General Data Protection Regulation that is not carried out under the control of an official authority. Comprehensive registers of criminal convictions may only be kept under the control of an official authority.\nThe duty to consult under § 9 second paragraph also applies correspondingly when personal data as mentioned in Article 10 of the General Data Protection Regulation are to be processed for scientific or historical research purposes on the basis of\na. the consent of the data subject, regardless of whether or not the processing is carried out under the control of an official authority\nb. § 8 of this Act, if the processing is carried out under the control of an official authority."
+],
+"f616206e90a3": [
+"Use of national identity numbers and other unique means of identification",
+"National identity numbers and other unique means of identification may only be processed when there is an objective need for secure identification and the method is necessary to achieve such identification.\nThe King may issue regulations on the use of national identity numbers and other unique means of identification."
+],
+"b481bad85c37": [
+"Power of public authorities to disclose personal data in the work against work-related crime",
+"Public authorities may disclose personal data to each other when it is necessary in order to prevent, detect, avert or sanction work-related crime. The first sentence does not apply to personal data as mentioned in Article 9 of the General Data Protection Regulation. The Ministry may by regulations lay down further rules on which public authorities may exchange personal data under this provision.\nThe first paragraph does not apply where otherwise provided in or pursuant to an Act and does not permit the disclosure of information that is subject to a statutory duty of confidentiality."
+],
+"788bb9d10931": [
+"Regulations on the transfer of personal data to third countries or international organisations",
+"The King may issue regulations on the transfer of personal data to third countries or international organisations."
+],
+"b6155617f172": [
+"Regulations on prior consultation and prior authorisation",
+"The King may issue regulations on prior consultation with the Data Protection Authority and on prior authorisation from the Data Protection Authority."
+],
+"ebd3d7beea89": [
+"Regulations on the implementation of delegated acts and implementing acts",
+"The King may issue regulations on the implementation of delegated acts and implementing acts."
+],
+"1443ad2f19eb": [
+"Exceptions from the right to information and access and the duty to give notification of personal data breaches",
+"The right to information and access under Articles 13, 14 and 15 of the General Data Protection Regulation does not include information that\na. is of significance for Norway's foreign policy interests or national defence and security interests, when the controller may exempt the information under §§ 20 or 21 of the Freedom of Information Act\nb. it is necessary to keep secret for the purposes of the prevention, investigation, detection and prosecution of criminal acts\nc. it must be regarded as inadvisable for the data subject to become aware of, out of regard for the health of the person concerned or the relationship to persons close to the person concerned\nd. is subject to a duty of confidentiality in an Act or pursuant to an Act\ne. is found solely in text drawn up for internal case preparation, and which has not been disclosed to others either, to the extent that it is necessary to refuse access in order to ensure sound internal decision-making processes\nf. it would be contrary to obvious and fundamental private or public interests to provide information about.\nInformation as mentioned in the first paragraph letter c may nevertheless on request be made known to a representative of the data subject when special reasons do not weigh against it.\nAnyone who refuses to give access pursuant to the first paragraph must give reasons for this in writing and give a precise reference to the legal basis for the exception. If access is refused on the basis of the first paragraph letter f, it shall also be stated which considerations justify the secrecy.\nThe duty to notify the data subject of a personal data breach under Article 34 of the General Data Protection Regulation does not apply to the extent that such notification will reveal information as mentioned in the first paragraph letters a, b and d.\nThe King may issue regulations on exceptions from and further conditions for the right to information and access and notification of personal data breaches."
+],
+"cc8f9ee9f157": [
+"Exceptions from the rights of the data subject in the processing of personal data for archiving purposes in the public interest, scientific or historical research purposes and statistical purposes",
+"The right of access under Article 15 of the General Data Protection Regulation does not apply to the processing of personal data for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes in accordance with Article 89 no. 1 of the General Data Protection Regulation in so far as\na. it will require a disproportionate effort to give access or\nb. a right of access is likely to render impossible or seriously impair the achievement of the objectives of the processing.\nThe right to rectification and restriction of processing under Articles 16 and 18 of the General Data Protection Regulation does not apply to processing for archiving purposes in the public interest, purposes relating to scientific or historical research or statistical purposes in accordance with Article 89 no. 1 of the General Data Protection Regulation in so far as the rights are likely to render impossible or seriously impair the achievement of the objectives of the processing.\nThe first and second paragraphs do not apply if the processing has legal effects or direct factual effects for the data subject."
+],
+"92d93900ab58": [
+"Duty of confidentiality of the data protection officer",
+"Data protection officers have a duty to prevent others from gaining access to or knowledge of what they, in connection with the performance of their tasks, come to know about\na. any person's personal matters\nb. technical devices, production methods, commercial analyses and calculations and trade secrets otherwise when the information is of such a nature that others may exploit it in their own business activities\nc. security measures under Article 32 of the General Data Protection Regulation\nd. reports by individuals of infringements of this Act.\nThe duty of confidentiality does not apply if the data protection officer obtains consent from the person to whom the information relates to present it, or this is necessary for the performance of the data protection officer's statutory tasks.\nThe duty of confidentiality also applies after the data protection officer has ended the service or work. Nor may information as mentioned in this section be exploited in the person's own activities or in service or work for others."
+],
+"d7d3986a48ff": [
+"Regulations on the duty to designate a data protection officer",
+"The King may issue regulations on the duty to designate a data protection officer."
+],
+"f15f41a9abf4": [
+"The Data Protection Authority",
+"The Data Protection Authority is the supervisory authority under Article 51 of the General Data Protection Regulation and is an independent administrative body administratively subordinate to the King and the Ministry. The Data Protection Authority may not be instructed on the handling of individual cases or on its professional activities otherwise. The King and the Ministry may not reverse the decisions of the Data Protection Authority.\nThe Data Protection Authority is headed by a director who is appointed by the King. The King may issue regulations providing that the director of the Data Protection Authority shall be employed for a fixed term, and on the length of the fixed term and on the possibility of reappointment.\nThe powers of the Data Protection Authority under Article 58 of the General Data Protection Regulation apply correspondingly to supervision of compliance with\na. provisions of this Act and of regulations issued pursuant to this Act\nb. provisions on the processing of personal data in other Acts and regulations, in so far as the processing falls within the scope of the Act and the General Data Protection Regulation under § 2.\nThe King may issue regulations on the coverage of the costs of the Data Protection Authority in connection with inspections."
+],
+"638de498aa22": [
+"Annual report from the Data Protection Authority",
+"The Data Protection Authority shall send its annual report under Article 59 of the General Data Protection Regulation to the King, who presents the report to the Storting."
+],
+"503efdc3ca48": [
+"The Privacy Appeals Board",
+"The Privacy Appeals Board is an independent administrative body administratively subordinate to the King and the Ministry. The Board may not be instructed on the handling of individual cases or on its professional activities otherwise. The King and the Ministry may not reverse the decisions of the Board.\nThe Privacy Appeals Board decides appeals against the decisions of the Data Protection Authority unless otherwise specifically provided. Decisions of the Data Protection Authority under Article 56 and Chapter VII of the General Data Protection Regulation may not be appealed to the Privacy Appeals Board.\nThe Privacy Appeals Board has seven members with personal deputy members. The members and deputy members are appointed by the King for four years, with the possibility of reappointment for a further four years. There shall be a chair and a deputy chair, both of whom shall hold a Norwegian law degree (juridisk embetseksamen) or a master's degree in law.\nThe Privacy Appeals Board may decide that appeals that must be decided quickly shall be able to be decided by the chair or the deputy chair together with two other members of the Board.\nThe Privacy Appeals Board shall inform the King annually of its activities.\nThe King may issue regulations on the organisation and case processing of the Privacy Appeals Board."
+],
+"82e0b023acbc": [
+"Access to information",
+"The Data Protection Authority shall exercise its investigative powers under Article 58 no. 1 of the General Data Protection Regulation without being hindered by a duty of confidentiality.\nThe Privacy Appeals Board may exercise powers under Article 58 no. 1 letter a of the General Data Protection Regulation. This shall take place without being hindered by a duty of confidentiality.\nProcessing of personal data that is necessary out of regard for the security of the realm or of its allies, the relationship to foreign powers or other vital national security interests is exempt from Article 58 no. 1 of the General Data Protection Regulation. In the event of disagreement between the controller and the Data Protection Authority on the extent of the first sentence, the question is decided by the Privacy Appeals Board."
+],
+"1a62760f0972": [
+"Duty of confidentiality",
+"The provisions on the duty of confidentiality in § 13 et seq. of the Public Administration Act apply to employees of the Data Protection Authority, the members of the Privacy Appeals Board and all others who perform services or work for the Data Protection Authority or the Privacy Appeals Board. The duty of confidentiality also covers information on security measures under Article 32 of the General Data Protection Regulation and reports by individuals of infringements of this Act.\nThe Data Protection Authority may, without being hindered by the duty of confidentiality under the first paragraph, give information to foreign supervisory authorities when it is necessary in order for a supervisory authority covered by the Regulation to be able to make decisions as part of its supervisory activities."
+],
+"a67f64d3740a": [
+"Status as a party",
+"The Data Protection Authority acts as a party on behalf of the State in legal actions connected with its supervisory activities.\nLegal actions concerning the validity of the decisions of the Privacy Appeals Board are brought against the State represented by the Privacy Appeals Board."
+],
+"862062024646": [
+"Administrative fines",
+"Article 83 no. 4 of the General Data Protection Regulation applies correspondingly to infringements of Article 10 and Article 24 of the General Data Protection Regulation.\nThe Data Protection Authority may impose administrative fines on public authorities and bodies under the rules in Article 83 of the General Data Protection Regulation, cf. Article 83 no. 7."
+],
+"8c175078ffa2": [
+"Time limit for payment and judicial review in cases concerning administrative fines",
+"The time limit for payment under a decision on an administrative fine is four weeks from when the decision is final.\nThe court may review all aspects of cases concerning administrative fines. The court may give judgment on the merits of the case if it finds this appropriate and justifiable."
+],
+"df26668b9642": [
+"Limitation",
+"The power to impose an administrative fine is time-barred five years after the infringement has ceased. The time limit is interrupted by the Data Protection Authority giving advance notice of or making a decision on an administrative fine."
+],
+"cc326f4433dd": [
+"Coercive fines",
+"In the case of orders under this Act, the Data Protection Authority may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.\nThe King may by regulations lay down further provisions on coercive fines, including on the size and duration of the coercive fine, the setting of a coercive fine and the waiver of a coercive fine that has accrued."
+],
+"de4f7887cd89": [
+"Compensation for non-economic damage",
+"Anyone who is liable to pay compensation under the rules in Article 82 of the General Data Protection Regulation may also be ordered to pay such compensation for damage of a non-economic nature (redress) as seems reasonable."
+],
+"7964385087df": [
+"Fake camera surveillance equipment, etc.",
+"When camera surveillance would be contrary to the General Data Protection Regulation or this Act, it is also not permitted to use fake camera surveillance equipment or, by signs, notices or the like, to give the impression that camera surveillance is taking place. Chapter VI and Article 83 no. 4 of the General Data Protection Regulation and chapter 6, § 26 second paragraph and §§ 27 to 29 of this Act apply correspondingly.\nCamera surveillance means continuous or regularly repeated surveillance of persons by means of a remotely operated or automatically functioning surveillance camera or other similar equipment that is permanently mounted. Fake camera surveillance equipment means equipment that can easily be confused with a real camera solution."
+],
+"19289d254bf5": [
+"Commencement",
+"The Act enters into force from the time decided by the King. From the same time, the Act of 14 April 2000 no. 31 on the processing of personal data is repealed.\nThe different provisions may be brought into force and repealed at different times."
+],
+"6a6dc422a559": [
+"Transitional provisions",
+"The rules on the processing of personal data that applied at the time of the act shall be applied when a decision on an administrative fine is made. The legislation at the time of the decision shall nevertheless be applied when this leads to a more favourable result for the person responsible.\nThe King may lay down further transitional provisions."
+],
+"a7f7754242e3": [
+"Amendments to other Acts",
+"From the time this Act enters into force, the following amendments are made to other Acts:\n– – –"
+],
+"0ca0f49943d0": [
+"Subject matter and objectives",
+"1. This Regulation lays down rules on the protection of natural persons with regard to the processing of personal data and rules on the free movement of personal data.\n2. This Regulation ensures the protection of the fundamental rights and freedoms of natural persons, in particular their right to the protection of personal data.\n3. The free movement of personal data within the Union shall be neither restricted nor prohibited for reasons connected with the protection of natural persons with regard to the processing of personal data."
+],
+"11c75bfa0f59": [
+"Material scope",
+"1. This Regulation applies to the processing of personal data wholly or partly by automated means and to the processing other than by automated means of personal data which form part of or are intended to form part of a filing system.\n2. This Regulation does not apply to the processing of personal data carried out\na. in the course of an activity which falls outside the scope of Union law,\nb. by the Member States when carrying out activities which fall within the scope of Title V Chapter 2 of the TEU,\nc. by a natural person in the course of purely personal or household activities,\nd. by competent authorities for the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including the safeguarding against and the prevention of threats to public security.\n3. Regulation (EC) no. 45/2001 applies to the processing of personal data carried out by the Union institutions, bodies, offices and agencies. Regulation (EC) no. 45/2001 and other Union legal acts applicable to such processing of personal data shall be adapted to the principles and rules of this Regulation in accordance with Article 98.\n4. This Regulation does not affect the application of Directive 2000/31/EC, in particular the rules on the liability of intermediary service providers in Articles 12-15 of that Directive."
+],
+"9084cc0656b9": [
+"Territorial scope",
+"1. This Regulation applies to the processing of personal data carried out in the context of the activities of an establishment of a controller or a processor in the Union, regardless of whether or not the processing takes place in the Union.\n2. This Regulation applies to the processing of personal data concerning data subjects who are in the Union, carried out by a controller or processor not established in the Union, where the processing is related to\na. the offering of goods or services to such data subjects in the Union, irrespective of whether or not payment is required from the data subject, or\nb. the monitoring of their behaviour, to the extent that their behaviour takes place in the Union.\n3. This Regulation applies to the processing of personal data carried out by a controller not established in the Union, but in a place where the national law of a Member State applies by virtue of international law."
+],
+"8b9dcb4ba402": [
+"Definitions",
+"For the purposes of this Regulation:\n1. \"personal data\" means any information relating to an identified or identifiable natural person (\"the data subject\"); an identifiable natural person is a person who can be identified, directly or indirectly, in particular by means of an identifier, e.g. a name, an identification number, location data, an online identifier or one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person,\n2. \"processing\" means any operation or set of operations which is performed on personal data, whether or not by automated means, e.g. collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or any other form of making available, alignment or combination, restriction, erasure or destruction,\n3. \"restriction of processing\" means the marking of stored personal data with the aim of limiting their processing in the future,\n4. \"profiling\" means any form of automated processing of personal data which involves using personal data to evaluate certain personal aspects relating to a natural person, in particular to analyse or predict aspects concerning that natural person's performance at work, economic situation, health, personal preferences, interests, reliability, behaviour, location or movements,\n5. \"pseudonymisation\" means the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information, provided that such additional information is kept separately and is subject to technical and organisational measures which ensure that the personal data cannot be attributed to an identified or identifiable natural person,\n6. \"filing system\" means any structured set of personal data which are accessible according to specific criteria, whether the set is located centrally, is decentralised or is dispersed on a functional or geographical basis,\n7. \"controller\" means a natural or legal person, a public authority, an agency or any other body which, alone or jointly with others, determines the purpose of the processing of personal data and the means to be used; where the purpose and means of the processing are laid down in Union law or in the national law of the Member States, the controller, or the specific criteria for its nomination, may be laid down in Union law or in the national law of the Member States,\n8. \"processor\" means a natural or legal person, public authority, agency or any other body which processes personal data on behalf of the controller,\n9. \"recipient\" means a natural or legal person, public authority, agency or any other body to which personal data are disclosed, whether a third party or not. However, public authorities which may receive personal data in the framework of a particular inquiry in accordance with Union law or the national law of the Member States shall not be regarded as recipients; the processing of such data by those public authorities shall be in accordance with the applicable rules on the protection of personal data according to the purpose of the processing,\n10. \"third party\" means any natural or legal person, public authority, agency or any other body other than the data subject, the controller, the processor and the persons who, under the direct authority of the controller or processor, are authorised to process personal data,\n11. \"consent\" of the data subject means any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or a clear affirmation, gives his or her consent to the processing of personal data relating to him or her,\n12. \"personal data breach\" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unlawful dissemination of or access to personal data transmitted, stored or otherwise processed,\n13. \"genetic data\" means personal data relating to the inherited or acquired genetic characteristics of a natural person which give unique information about the physiology or the health of that natural person and which result, in particular, from an analysis of a biological sample from the natural person in question,\n14. \"biometric data\" means personal data resulting from specific technical processing relating to the physical, physiological or behavioural characteristics of a natural person, and which allow or confirm the unique identification of that natural person, e.g. facial images or fingerprint data,\n15. \"data concerning health\" means personal data relating to the physical or mental health of a natural person, including on the provision of health care services, which give information about his or her health status,\n16. \"main establishment\" means:\na. as regards a controller with establishments in more than one Member State, the place of its central administration in the Union, unless the decisions on the purposes and means of the processing of personal data are taken in another establishment of the controller in the Union and the latter establishment has the power to have such decisions implemented, in which case the establishment which has taken such decisions shall be considered to be the main establishment,\nb. as regards a processor with establishments in more than one Member State, the place of its central administration in the Union or, if the processor has no central administration in the Union, the establishment of the processor in the Union where the main part of the processing activities in the context of the activities of an establishment of a processor takes place, to the extent that the processor is subject to specific obligations under this Regulation,\n17. \"representative\" means a natural or legal person established in the Union who has been designated in writing by the controller or processor pursuant to Article 27 and who represents the controller or processor with regard to the obligations they have under this Regulation,\n18. \"enterprise\" means a natural or legal person engaged in an economic activity, irrespective of the legal form of the enterprise, including partnerships or associations regularly engaged in an economic activity,\n19. \"group of undertakings\" means an undertaking which exercises control and its controlled undertakings,\n20. \"binding corporate rules\" means policies for the protection of personal data which a controller or processor established on the territory of a Member State adheres to in connection with a transfer or a set of transfers of personal data to a controller or processor in one or more third countries within a group of undertakings, or a group of enterprises engaged in a joint economic activity,\n21. \"supervisory authority\" means an independent public authority which is established by a Member State pursuant to Article 51,\n22. \"supervisory authority concerned\" means a supervisory authority which is concerned by a processing of personal data because\na. the controller or processor is established on the territory of the Member State of that supervisory authority,\nb. data subjects residing in the Member State of that supervisory authority are substantially affected or likely to be substantially affected by the processing, or\nc. a complaint has been lodged with that supervisory authority,\n23. \"cross-border processing\" means\na. processing of personal data which takes place in the context of activities in establishments of a controller or processor in more than one Member State, where the controller or processor is established in more than one Member State, or\nb. processing of personal data which takes place in the context of activities in the only establishment of a controller or processor in the Union, but which substantially affects or is likely to substantially affect data subjects in more than one Member State.\n24. \"relevant and reasoned objection\" means an objection to a draft decision as to whether there is an infringement of this Regulation or as to whether a planned measure relating to the controller or processor is in accordance with this Regulation, and which clearly demonstrates the significance of the risks posed by the draft decision as regards the fundamental rights and freedoms of the data subjects and, where relevant, the free flow of personal data within the Union,\n25. \"information society service\" means a service as defined in Article 1 no. 1 letter b) of Directive (EU) 2015/1535 of the European Parliament and of the Council,\n26. \"international organisation\" means an organisation and its subordinate bodies governed by international law, or any other body established by, or on the basis of, an agreement between two or more States."
+],
+"c8ce232e29e9": [
+"Principles relating to processing of personal data",
+"1. Personal data shall\na. be processed lawfully, fairly and in a transparent manner in relation to the data subject (\"lawfulness, fairness and transparency\"),\nb. be collected for specified, explicit and legitimate purposes and not be further processed in a manner that is incompatible with those purposes; further processing for archiving purposes in the public interest, for purposes relating to scientific or historical research or for statistical purposes shall, in accordance with Article 89 no. 1, not be considered incompatible with the initial purposes (\"purpose limitation\"),\nc. be adequate, relevant and limited to what is necessary for the purposes for which they are processed (\"data minimisation\"),\nd. be accurate and, where necessary, kept up to date; every reasonable step must be taken to ensure that personal data that are inaccurate, having regard to the purposes for which they are processed, are erased or rectified without delay (\"accuracy\"),\ne. be stored in such a way that it is not possible to identify the data subjects for longer periods than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods if they will be processed solely for archiving purposes in the public interest, for purposes relating to scientific or historical research or for statistical purposes in accordance with Article 89 no. 1, provided that appropriate technical and organisational measures required under this Regulation are implemented in order to safeguard the rights and freedoms of the data subjects (\"storage limitation\"),\nf. be processed in a manner that ensures adequate security of the personal data, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organisational measures (\"integrity and confidentiality\").\n2. The controller is responsible for, and shall be able to demonstrate, compliance with no. 1 (\"accountability\")."
+],
+"6f4092216025": [
+"Lawfulness of processing",
+"1. Processing is lawful only if and to the extent that at least one of the following conditions is met:\na. the data subject has consented to the processing of his or her personal data for one or more specific purposes,\nb. the processing is necessary for the performance of a contract to which the data subject is party, or in order to take steps at the request of the data subject prior to entering into a contract,\nc. the processing is necessary for compliance with a legal obligation to which the controller is subject,\nd. the processing is necessary in order to protect the vital interests of the data subject or of another natural person,\ne. the processing is necessary for the performance of a task in the public interest or in the exercise of official authority vested in the controller,\nf. the processing is necessary for purposes relating to the legitimate interests pursued by the controller or a third party, unless the interests or fundamental rights and freedoms of the data subject take precedence and require protection of personal data, in particular where the data subject is a child.\nNo. 1 letter f) does not apply to processing carried out by public authorities in the performance of their tasks.\n2. Member States may maintain or introduce more specific provisions to adapt the application of the rules on processing in this Regulation with a view to ensuring compliance with no. 1 letters c) and e) by determining more precisely more specific requirements for the processing and other measures which aim to ensure lawful and fair processing, including in connection with other specific processing situations as mentioned in Chapter IX.\n3. The basis for the processing referred to in no. 1 letters c) and e) shall be laid down in\na. Union law or\nb. the national law of the Member State to which the controller is subject.\nThe purpose of the processing shall be laid down in that legal basis or, as regards the processing referred to in no. 1 letter e), be necessary for the performance of a task in the public interest or in the exercise of official authority vested in the controller. That legal basis may contain specific provisions to adapt the application of the rules of this Regulation, including the general conditions that shall govern the lawfulness of the controller's processing, the type of data to be processed, the data subjects concerned, the entities to which the personal data may be disclosed and the purposes of this, purpose limitation, storage periods, and processing activities and processing procedures, including measures to ensure lawful and fair processing, such as those laid down with a view to other specific processing situations as mentioned in Chapter IX. Union law or the national law of the Member States shall meet an objective in the public interest and be proportionate to the legitimate aim pursued.\n4. Where the processing for a purpose other than that for which the personal data have been collected is not based on the data subject's consent or on Union law or the national law of the Member States which constitutes a necessary and proportionate measure in a democratic society to safeguard the achievement of the objectives referred to in Article 23 no. 1, the controller shall, in order to ascertain whether the processing for another purpose is compatible with the purpose for which the personal data were initially collected, take into account, among other things, the following:\na. any link between the purposes for which the personal data have been collected and the purposes of the intended further processing,\nb. the context in which the personal data have been collected, in particular regarding the relationship between the data subjects and the controller,\nc. the nature of the personal data, in particular whether special categories of personal data are processed, pursuant to Article 9, or whether personal data relating to criminal convictions and offences are processed, pursuant to Article 10,\nd. the possible consequences of the intended further processing for the data subjects,\ne. whether necessary safeguards exist, which may include encryption or pseudonymisation."
+],
+"a385367f52b5": [
+"Conditions for consent",
+"1. Where the processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to the processing of personal data relating to him or her.\n2. If the data subject's consent is given in the context of a written declaration which also concerns other matters, the request for consent shall be presented in a manner which makes it clearly distinguishable from those other matters, in an intelligible and easily accessible form and in clear and plain language. Parts of such a declaration which are contrary to this Regulation shall not be binding.\n3. The data subject shall have the right to withdraw his or her consent at any time. If the consent is withdrawn, this shall not affect the lawfulness of the processing based on the consent before it is withdrawn. Before consent is given, the data subject shall be informed of this. It shall be as easy to withdraw as to give consent.\n4. When assessing whether consent has been given freely, the utmost account shall be taken of, among other things, whether the performance of a contract, including the provision of a service, has been made conditional on consent to the processing of personal data that is not necessary for the performance of that contract."
+],
+"f27429c066d4": [
+"Conditions for a child's consent in relation to information society services",
+"1. Where Article 6 no. 1 letter a) applies in connection with the offer of information society services directly to a child, the processing of the personal data of a child is lawful if the child is at least 16 years old. If the child is below the age of 16 years, such processing is lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility for the child. For these purposes Member States may by law set a lower age limit, provided that it is not lower than 13 years.\n2. In such cases the controller shall take reasonable measures to verify that consent is given or authorised by the holder of parental responsibility for the child, taking into consideration available technology.\n3. No. 1 shall not affect the general contract law of Member States, e.g. the rules on the validity, formation or effect of a contract in relation to a child."
+]
+}
+}

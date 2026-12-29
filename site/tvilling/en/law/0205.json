@@ -1,0 +1,315 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"6447f4a883cb": [
+"",
+"III. Preparation and storage of documentation, notices, etc."
+],
+"0f5e483f08af": [
+"",
+"Merger (amalgamation of limited liability companies)"
+],
+"83ecba00ec33": [
+"",
+"Demerger (division of a limited liability company)"
+],
+"e15b138a08e3": [
+"",
+"Conversion of a limited liability company into a public limited liability company"
+],
+"e4cb0a8411a2": [
+"",
+"Formation of a limited liability company"
+],
+"e83c25d0c4ac": [
+"",
+"II. Due date and settlement of claims for share contributions, etc."
+],
+"136c319f7360": [
+"",
+"I. Shipping limited liability companies"
+],
+"ad3c21291883": [
+"",
+"II. State-owned limited liability companies"
+],
+"d7a168446efc": [
+"",
+"Commencement and transitional provisions. Amendments to other Acts"
+],
+"7532bc2b3a6b": [
+"",
+"II. The register of shareholders"
+],
+"2196191eaebd": [
+"",
+"III. Transfer and other change of ownership"
+],
+"f7d0afce6942": [
+"",
+"IV. The right to trade in shares"
+],
+"a456d33780d2": [
+"",
+"V. Requirement of consent on change of ownership"
+],
+"5d278d6f3799": [
+"",
+"VI. Provisions of the articles of association that an acquirer or owner of a share shall have certain characteristics"
+],
+"5868ec90b6fe": [
+"",
+"VII. Right of pre-emption, etc."
+],
+"07c07168b3af": [
+"",
+"VIII. Withdrawal and exclusion. Compulsory transfer of shares"
+],
+"e12c417af00b": [
+"",
+"II. Simplified general meeting procedure"
+],
+"4247f92960b9": [
+"",
+"III. Holding of the general meeting"
+],
+"b7374da558a2": [
+"",
+"IV. Majority requirements, etc."
+],
+"74c0f36c7d4f": [
+"",
+"V. Legal actions concerning invalid resolutions"
+],
+"98e618dd4556": [
+"",
+"VI. Investigation"
+],
+"ec6452d4dd61": [
+"",
+"IV. Corporate assembly"
+],
+"9571bdbfd884": [
+"",
+"II. Exceptions from the audit obligation"
+],
+"dc2511e047d0": [
+"",
+"III. Sustainability reporting"
+],
+"1a34721a6b5e": [
+"Scope of the Act",
+"(1) This Act applies to limited liability companies.\n(2) A limited liability company means any company in which none of the participants has personal liability for the company's obligations, jointly and severally or for parts which together make up the company's total obligations, unless otherwise provided by statute.\n(3) The Act does not apply to:\n1. public limited liability companies;\n2. companies which do not have an economic purpose, unless the company is designated as a limited liability company in the basis for its formation;\n3. Cooperative undertakings.\n(4) The King issues regulations on the application of the Act in Svalbard and may lay down special rules having regard to the local conditions."
+],
+"f1130df2a491": [
+"Groups of companies",
+"(1) A parent company constitutes, together with a subsidiary or subsidiaries, a group of companies.\n(2) A limited liability company is a parent company if, by reason of an agreement or as the owner of shares or company interests, it has a controlling influence over another company. A limited liability company shall always be considered to have a controlling influence if the company:\n1. owns so many shares or interests in another company that they represent the majority of the votes in the other company, or\n2. has the right to elect or remove a majority of the members of the other company's board.\n(3) A company which stands in a relationship as mentioned in the second paragraph to a parent company is considered a subsidiary.\n(4) In the calculation of voting rights and rights to elect or remove board members, rights held by the parent company and the parent company's subsidiaries shall be included. The same applies to rights held by someone acting in their own name, but for the account of the parent company or a subsidiary."
+],
+"76f7b27869fa": [
+"Companies which are treated as equivalent to group companies",
+"(1) The following rules on parent companies also apply when the parent company is a public limited liability company: § 3-8, § 6-5, § 6-16 first paragraph, § 8-5, §§ 8-7 to 8-10 and § 9-8.\n(2) The following rules on subsidiaries also apply to a subsidiary with a foreign parent company: § 3-8, § 4-26, § 6-16 first paragraph, § 8-7 first and second paragraphs, §§ 8-8 to 8-10, § 9-1 first paragraph and § 9-8. The rules in §§ 4-26 and 6-16 do not apply to a foreign subsidiary."
+],
+"7090e0b210c8": [
+"Preparation and storage of documentation",
+"(1) Documentation which is required to be prepared under the Limited Liability Companies Act shall be prepared and stored in a satisfactory and secure manner. The documentation shall be in legible form and be accessible from Norway.\n(2) Requirements in this Act that notices, etc. shall be, or shall be given, in writing do not prevent the use of electronic solutions.\n(3) The Ministry may by regulations issue further provisions on the storage period for particular types of document, what is considered a satisfactory and secure manner of preparation and storage, and the security level for signatures."
+],
+"755a87486a34": [
+"Notices, etc.",
+"(1) The company's notices, etc. to the shareholders under this Act are given in the manner decided by the board. The board shall inform the shareholders within a reasonable time before a new method of communication is taken into use. Notices, etc. shall be given in a satisfactory, secure and appropriate manner.\n(2) The shareholders' notices, etc. to the company under this Act may always be sent to the company's business address, and to the digital address and postal address which the company has stated.\n(3) For notices, etc. between the company and owners of nominee-registered shares, § 1-8 of the Public Limited Liability Companies Act applies.\n(4) The Ministry may by regulations issue further provisions on requirements for notices, etc. between the company and the shareholders."
+],
+"12d880ccf4bf": [
+"Memorandum of association",
+"(1) To form a limited liability company, the person or persons who are to subscribe for shares in the company (the founders) shall draw up a memorandum of association. The memorandum of association shall contain the company's articles of association (§ 2-2) and the provisions mentioned in § 2-3. The memorandum of association may be drawn up as a paper document or through electronic solutions for the formation of limited liability companies which are approved by the registrar, cf. § 4-9 of the Business Enterprises Register Act. The rules in this Act do not prevent electronic formation as mentioned in the third sentence.\n(2) If it is to be possible to make share contributions in assets other than money, if anyone is to be given special rights in connection with the formation, or if the company is to cover expenses of the formation, this must also be provided for in the memorandum of association, cf. §§ 2-4 and 2-5.\n(3) The memorandum of association shall be kept for the entire lifetime of the company."
+],
+"d8c973e7ff51": [
+"Minimum requirements for the articles of association",
+"(1) The articles of association shall as a minimum state:\n1. the company's business name,\n2. the company's activity,\n3. the amount of the share capital, cf. § 3-1,\n4. the par value (nominal amount) of the shares, cf. § 3-1.\n(2) If the purpose of the company's activity is not to be to provide the shareholders with financial gain, the articles of association shall contain provisions on the use of profits and of the assets on dissolution."
+],
+"1a0962c85321": [
+"Other minimum requirements for the memorandum of association",
+"The memorandum of association shall in addition state:\n1. the founders' names or business names, addresses and national identity numbers or organisation numbers;\n2. the number of shares to be subscribed for by each of the founders;\n3. the amount to be paid for each share (share contribution);\n4. the time for settlement of share contributions, cf. § 2-11;\n5. who are to be members of the company's board;\n6. who is to be the company's auditor if the company's annual accounts are to be audited, cf. § 7-6 fifth paragraph."
+],
+"e97c964884a9": [
+"Statement on share contributions in assets other than money and special rights",
+"(1) If the company is to take over assets or become a party to an agreement as mentioned in § 2-4, a statement shall be prepared which as a minimum contains\n1. a description of each contribution, acquisition or agreement. If an existing enterprise is to be taken over, the annual accounts, annual report and auditor's report for the enterprise for the last three years shall be included in or attached to the statement. Information shall be given on the operating result in the period after the most recent balance sheet date. If there are no annual accounts for the enterprise, information shall be given on the operating result in the last three years;\n2. information on the principles followed in the valuation of the assets the company is to take over;\n3. information on the circumstances that may be of significance for the assessment of an agreement or provision that the company is to take over assets or become a party to an agreement;\n4. a declaration that the assets the company is to take over have a value which at least corresponds to the agreed consideration, including the par value of the shares to be issued as consideration, with the addition of any premium. The time of the valuation may at the earliest be four weeks before the formation, cf. § 2-9. Valuation of intangible assets which are to be taken over as share contributions shall be specifically justified.\n(2) The founders shall ensure that the statement is prepared. The founders shall date and sign the statement. The statement shall be confirmed by an auditor. The rules on the auditor's right to make examinations, etc. in § 2-2 of the Auditors Act apply correspondingly.\n(3) The statement shall be attached to the memorandum of association.\n(4) The King may by regulations make exceptions from the first to third paragraphs for cases where shares are subscribed for against contributions in transferable securities or money market instruments, or against contributions in assets other than money when the value of the contribution appears from audited, statutory annual accounts."
+],
+"c0f3128d4b4f": [
+"Rights and obligations before registration in the Register of Business Enterprises",
+"(1) Before the limited liability company is registered, the company as such may not acquire other rights or incur other obligations towards third parties than those that follow from the memorandum of association or from statute.\n(2) For obligations which have been incurred in the company's name before the registration, and for which the company is not liable under the first paragraph, those who have incurred the obligation are personally and jointly and severally liable when nothing else must be considered to have been agreed with the creditor. On registration, the company takes over the obligation.\n(3) If, before the registration, an agreement has been entered into which does not bind the company under the first paragraph, and the other party to the agreement knew that the company was not registered, that party may withdraw from the agreement if the company has not been notified to the Register of Business Enterprises within the time limit in § 2-18 or the notification is rejected before the expiry of the time limit. If the party was unaware that the company was not registered, he or she may withdraw from the agreement until the company is registered. The provisions of this paragraph may be departed from by agreement."
+],
+"d6d42fe0e8bc": [
+"Share capital",
+"(1) A limited liability company shall have a share capital of at least 30,000 Norwegian kroner.\n(2) The share capital shall be divided into one or more shares to which the rights as a shareholder attach. The shares shall be of equal amount."
+],
+"b9657a1ed226": [
+"Duty to act on loss of equity",
+"(1) If it must be assumed that the equity is lower than is adequate in view of the risk and the extent of the company's activity, the board shall immediately consider the matter. The board shall within a reasonable time call the general meeting and give it an account of the company's financial position. If the company does not have adequate equity in accordance with § 3-4, the board shall at the general meeting propose measures to remedy this.\n(2) If the board does not find grounds for proposing measures as mentioned in the first paragraph third sentence, or such measures cannot be carried out, it shall propose that the company be dissolved."
+],
+"e43a76002ba1": [
+"Agreements with shareholders or members of the company's management, etc.",
+"(1) The board shall approve agreements between the company and a shareholder, a shareholder's parent company, a board member or the general manager where the company's performance at the time the agreement is entered into has a fair value which is greater than 2.5 per cent of the balance sheet total in the company's most recently approved annual accounts. The same applies to agreements between the company and:\n1. a related party of someone mentioned in the first sentence,\n2. a person who acts by agreement with someone mentioned in the first sentence.\n(2) The threshold value under the first paragraph first sentence may be based on an interim balance sheet under § 8-2 a first paragraph which has been registered in and announced by the Register of Company Accounts. If the company has not adopted annual accounts or an interim balance sheet, the threshold value is 2.5 per cent of the total par value and premium of the shares which the company has issued.\n(3) The board shall ensure that a statement on the agreement is prepared according to the rules in § 2-6 first and second paragraphs. The board shall give a declaration that the agreement is in the company's interest, that there is reasonable correspondence between the value of the consideration the company is to provide and the value of the consideration the company is to receive, and that the requirement of adequate equity and liquidity in § 3-4 will be met. The statement and the declaration shall be dated and signed by all the board members, with the exception of board members who were disqualified under § 6-27 in the board's consideration of the matter. If a person who is to sign has objections to the statement or the declaration, that person shall sign with a reservation noted and give an account of the objections in the statement.\n(4) The statement and the declaration under the third paragraph shall without delay be sent to all shareholders with a known address and to the Register of Business Enterprises.\n(5) An agreement entered into in breach of the first paragraph is not binding on the company if the company proves that the other contracting party understood or ought to have understood that the board has not approved the agreement. Performance under an agreement which does not bind the company shall be returned. § 3-7 second paragraph applies correspondingly.\n(6) The provisions of this section do not apply to:\n1. an agreement which is entered into as part of the company's ordinary activity and which is based on ordinary commercial terms and principles,\n2. an agreement where the company's performance at the time the agreement is entered into has a fair value which amounts to less than 100,000 kroner,\n3. an agreement entered into in accordance with the rules in § 2-4, cf. § 2-6, and § 10-2,\n4. an agreement on salary and remuneration for the general manager and an agreement as mentioned in § 6-10,\n5. an agreement on the transfer of transferable securities as mentioned in § 2-4 first paragraph of the Securities Trading Act at a price according to the quotation on a regulated market,\n6. an agreement covered by § 8-7 fourth paragraph first sentence nos. 2 and 3, cf. second sentence, if the parent company or the legal person owns all the shares in the company,\n7. an agreement entered into in accordance with the rules laid down in or under § 8-10,\n8. an agreement which has been approved by the Financial Supervisory Authority of Norway under the rules in chapter 20 of the Financial Institutions Act.\n(7) The Ministry may by regulations issue further rules on the submission of the statement and declaration under the third paragraph to the Register of Business Enterprises, publication of information in the statement and the declaration, a fee for registering the statement and the declaration, and a fee for access."
+],
+"a4bdb67645e5": [
+"Entry in the register of shareholders as a condition for exercising shareholder rights",
+"(1) The acquirer of a share may only exercise the rights belonging to a shareholder when the acquisition has been entered in the register of shareholders, or when the acquisition has been notified and proved without being prevented by restrictions on transferability under the articles of association or the Act. This does nevertheless not apply to the right to dividend and other distributions and the right to new shares in a capital increase.\n(2) On a change of ownership, the transferor may exercise rights as a shareholder if these have not passed to the acquirer."
+],
+"87aab40b34a9": [
+"Registration of shares in a central securities depository",
+"(1) It may be provided in the articles of association that the company's shares shall be registered in a central securities depository which is authorised under or recognised under the Central Securities Depositories Regulation (Regulation (EU) 909/2014). In that case it shall also be laid down in the articles of association in which central securities depository the shares are registered.\n(2) If the company's shares are registered in a central securities depository, the rules of the Public Limited Liability Companies Act on such registration apply to the shares, including § 4-10 on nominee registration. The same applies to § 4-5 of the Public Limited Liability Companies Act on public access to information on shareholders, nevertheless so that § 4-5 second, third and fifth paragraphs of the Public Limited Liability Companies Act only apply to companies with nominee-registered shares.\n(3) For the conduct of general meetings in companies with shares registered in a central securities depository, the following special rules apply:\na. The rules on the record date in § 5-2 first paragraph of the Public Limited Liability Companies Act apply correspondingly.\nb. The rules on advance notice to the company in order to attend the general meeting in § 5-3 of the Public Limited Liability Companies Act apply correspondingly.\nc. The notice of the general meeting shall state the time of the record date and the time limit for advance notice in accordance with the provisions of § 5-10 first paragraph third and fourth sentences of the Public Limited Liability Companies Act.\nd. The notice of the general meeting shall have been sent no later than two weeks before the meeting is to be held, unless the articles of association set a longer time limit.\nThe first sentence letters c and d may be departed from under the rules on simplified general meeting procedure, cf. § 5-7."
+],
+"6d967a91388d": [
+"Requirements for the register of shareholders",
+"(1) When a limited liability company has been formed, the board shall without delay ensure that a register of shareholders is established for the company. The register of shareholders shall be kept in a satisfactory and secure manner and may be kept electronically.\n(2) In the register of shareholders, the shareholders shall be entered in alphabetical order with a statement of name, date of birth, digital address and residential address, or – for legal persons – business name, organisation number or similar identification number, digital address, business address and any postal address.\n(3) For each shareholder, the number of shares and the numbers of the shares shall be stated. If the company has several share classes, it shall be stated to which class the shares belong."
+],
+"31c303face95": [
+"Right of access to the register of shareholders",
+"Information in the register of shareholders shall be accessible to everyone. This does nevertheless not apply to the shareholders' digital address. The King may issue rules on the right of access under the first and second sentences, and may decide that the company shall on request provide a printout of the register of shareholders in return for a specified payment."
+],
+"0c123b0d5ab1": [
+"Change of ownership, etc.",
+"(1) When a new owner has notified and proved their acquisition of a share, the company is obliged without delay to enter the new owner in the register of shareholders and state the date of the entry. This does not apply if the acquisition is prevented by provisions as mentioned in § 4-15 second and third paragraphs.\n(2) If the company becomes aware in another way that a share has been transferred, this shall be noted in the register of shareholders, as far as possible with information on the acquirer's name and address.\n(3) The company shall keep information on former shareholders for at least ten years."
+],
+"b338bdff22c8": [
+"Charges on shares",
+"(1) Shares may be charged when nothing else is laid down in the articles of association. The agreement may provide that dividend shall be paid to the chargee without the restrictions that follow from § 8-3 second paragraph.\n(2) A contractual charge on a share obtains legal protection against third parties by the company receiving notice of the charging. § 1-4 of the Mortgages and Pledges Act does not apply.\n(3) If the company receives notice of a charge on shares, the notice shall without delay be entered in the register of shareholders with a statement of the date of the entry. The chargee's name and address, or – for a legal person – business name, organisation number and address, shall be stated. When the chargee so requests, the company shall issue a declaration that the charge has been entered.\n(4) In the case of a forced sale of shares subject to a charge, the rules on change of ownership in this chapter apply."
+],
+"f179b4b5370c": [
+"Capital increase",
+"In the case of a capital increase, the board shall ensure that the new shares are entered in the register of shareholders from the time the shares confer rights in the company, cf. § 10-11."
+],
+"5d5a1786c794": [
+"Share certificate",
+"(1) When a shareholder has been entered in the register of shareholders, the company shall give the shareholder notice of this.\n(2) The notice shall be dated and state what has been entered about the shareholder and his or her shareholding. If what has been entered is changed, the shareholder shall have notice of this."
+],
+"4d17187c8833": [
+"Transition from a register of shareholders to shareholder registration in a central securities depository and vice versa",
+"(1) If a limited liability company has decided that the company's shares shall be registered in a central securities depository, the company shall give notice that the person stated in the register of shareholders as shareholder will be registered as owner of the number of shares shown by the register of shareholders, unless it is proved that another person is the shareholder. The notice shall state the time of the registration.\n(2) The notice under the first paragraph shall no later than two months before the registration be sent to all who according to the register of shareholders are shareholders, and be announced in the Brønnøysund Register Centre's electronic publication for announcements.\n(3) If a limited liability company has decided that the company's shares shall no longer be registered in a central securities depository, the company shall give notice that the person stated as shareholder in the shareholder registry of the depository will be entered in the register of shareholders as owner of the number of shares shown by the shareholder registry of the depository, unless it is proved that another person is the shareholder. The notice shall state the time of the entry. The second paragraph applies correspondingly. Rights in a share which is registered in a central securities depository are, on the transition to the register of shareholders, considered to have been notified to the company with the priority the rights have according to the registration in the central securities depository.\n(4) The King may issue regulations on the procedure for transition from a register of shareholders to a shareholder registry in a central securities depository, and for transition from a shareholder registry in a central securities depository to a register of shareholders."
+],
+"d97d1a2e29a8": [
+"Duty of notification on change of ownership",
+"The acquirer of a share shall immediately send notice to the company of their acquisition of shares."
+],
+"3c6a272f45f9": [
+"Rules on evidence of title and legal protection on change of ownership, etc.",
+"(1) When a share is disposed of, the acquirer does not obtain a better right in relation to the person from whom the transferor derives their right than the transferor had, unless otherwise follows from special legal rules.\n(2) If a share is disposed of to several persons who are all in good faith, the right of which the company first receives notice takes precedence.\n(3) If a share is disposed of, the right to the share may only be asserted against the transferor's creditors when the company has received notice of the disposal from the acquirer or the transferor.\n(4) The relationship under company law between the company and the owner or acquirer of a share is determined by the articles of association."
+],
+"0c7bc3f4ad43": [
+"Payments from the company",
+"(1) The acquirer of a share does not obtain a better right than the transferor to dividend and other distributions from the company.\n(2) Payment to an acquirer who has proved their acquisition to the company discharges the company even if the recipient was not entitled to receive payment, if the company does not know this and acts with the care that it ought to in the circumstances."
+],
+"223056b54537": [
+"Transferability of shares",
+"(1) Shares may change owner by transfer and in other ways in so far as not otherwise provided by statute, the company's articles of association or an agreement between the shareholders.\n(2) Acquisition of a share is conditional on consent from the company unless it is laid down in the articles of association that consent is not required, cf. §§ 4-16 and 4-17.\n(3) The shareholders have the right to take over a share which has changed owner unless otherwise laid down in the articles of association, cf. §§ 4-19 to 4-23.\n(4) To restrictions on transferability which are laid down in the articles of association or an agreement between the shareholders, § 36 of the Contracts Act applies correspondingly.\n(5) The provisions of the first to fourth paragraphs, cf. §§ 4-16 to 4-23, apply correspondingly to subscription rights to shares."
+],
+"7a9d75529be5": [
+"The company's decision",
+"(1) When acquisition of a share is conditional on consent, a decision shall be made as soon as possible after the acquisition has been notified to the company, cf. § 4-12. It is for the board to decide whether consent shall be given, unless the articles of association provide otherwise.\n(2) Consent may only be refused when there is an objective reason for it. Consent may not be refused on a change of ownership by inheritance or in another way when the acquirer is a personal related party of the former owner or a relative in the direct ascending or descending line. Further conditions for refusing consent may be laid down in the articles of association.\n(3) The acquirer shall without delay be notified of the decision. If consent is not given, the reasons shall be stated, and the acquirer shall in addition be informed of what is required to put the matter in order, cf. § 4-17.\n(4) If the acquirer has not been notified that consent is refused within two months after notice of the acquisition was received by the company, consent is considered to have been given."
+],
+"628a44af479b": [
+"Effect of consent being refused",
+"(1) If the board refuses to give consent to the acquisition, the acquirer may\n1. rescind the agreement with the transferor, unless otherwise laid down in the agreement;\n2. dispose of the share;\n3. bring a legal action concerning the validity of the refusal;\n4. demand that the share be redeemed under the rules in the third to sixth paragraphs.\n(2) Measures under the first paragraph must have been initiated within two months after the acquirer received notification that consent to the acquisition was refused, unless the articles of association have a longer time limit. If the time limit is exceeded, the board may demand that the share be sold through the enforcement authorities under the rules on forced sale. The provisions of § 10-6 of the Enforcement Act, cf. § 8-16, on the lowest bid that may be accepted do not apply to the sale. If a legal action has been brought concerning the validity of a refusal, forced sale may at the earliest take place two months after there is a final and enforceable judgment. The same applies if a legal action has been brought with a claim for redemption under the third to sixth paragraphs.\n(3) When the board has refused consent to an acquisition of shares, the acquirer may demand that the company redeem the shares under the rules on acquisition of own shares or reduction of the share capital. This may nevertheless not be demanded if\n1. the company designates another person who is willing to take over the shares on the same terms as the acquirer, or\n2. redemption would cause material harm to the company's activity or otherwise have an unreasonable effect on the company.\n(4) A claim for redemption must be made no later than two months after the acquirer received notification that consent to the acquisition was refused. If the agreement has been rescinded under the first paragraph no. 1, the claim for redemption may instead be made by the transferor, nevertheless so that the transferor's time limit for claiming redemption expires at the earliest one month after the rescission.\n(5) The redemption price shall be fixed according to the fair value of the share at the time the claim was made. A provision of the articles of association which states the amount or how the redemption price shall be calculated may be set aside or modified under § 36 of the Contracts Act.\n(6) If agreement is not reached on the redemption claim, this is decided by judicial valuation, unless otherwise agreed."
+],
+"b094590e58ea": [
+"Special requirements for acquirers of shares and shareholders",
+"(1) If it is laid down in the articles of association that acquirers of shares or shareholders shall have certain characteristics, the board shall refuse to have an acquirer of shares who does not satisfy the requirements entered in the register of shareholders.\n(2) If the acquirer has not within three months\n1. rescinded the agreement,\n2. disposed of the shares, or\n3. brought a legal action to have it decided whether the requirements of the articles of association are satisfied,\nthe rules on forced sale in § 4-17 second paragraph apply.\n(3) If a shareholder no longer satisfies the requirements of the articles of association, the board may give the shareholder a time limit of at least three months to put the matter in order. The rules in the second paragraph apply correspondingly. The shareholder may also demand that the shares be redeemed by the company under the rules in § 4-17 third to sixth paragraphs."
+],
+"4bc3b38e4ee4": [
+"Right of pre-emption, etc.",
+"(1) The shareholders have the right to take over a share which has changed owner unless otherwise laid down in the articles of association. The provisions of §§ 4-20 to 4-23 apply unless otherwise laid down in the articles of association.\n(2) It may be laid down in the articles of association that the shareholders have the right to take over a share which is to be disposed of or otherwise change owner, and it may be laid down in the articles of association that persons other than the shareholders have the right to take over a share which has changed owner, or which is to be disposed of or otherwise change owner. If such provisions are laid down in the articles of association, §§ 4-20 to 4-23 apply as far as appropriate and unless otherwise laid down in the articles of association."
+],
+"f2c85748d301": [
+"Notice to the holders of the right",
+"The company shall immediately notify the holders of the right when it receives notice of a change of ownership under § 4-12, or if a shareholder notifies the company that a share has been disposed of."
+],
+"2882515e5ca9": [
+"Exercise of the right of pre-emption",
+"(1) The right of pre-emption is asserted by notice to the company. The notice must have reached the company no later than two months after the company received notice of the change of ownership as mentioned in § 4-20.\n(2) The redemption price is fixed under the rules in § 4-17 fifth and sixth paragraphs. The holder of the right must within the time limit of two months in the first paragraph have done what is necessary to have the redemption price bindingly fixed according to a procedure stated in the articles of association or, as the case may be, by demanding judicial valuation. If agreement is not reached on the redemption price, this shall be decided by judicial valuation unless otherwise agreed.\n(3) The redemption price shall be paid within one month after the claim of the right of pre-emption was made or, as the case may be, within two weeks after a dispute about the redemption price has been bindingly decided.\n(4) The time limits in this section may not be extended by a provision of the articles of association."
+],
+"58851192489d": [
+"Right to withdraw from the company",
+"(1) The court shall, following a legal action by a shareholder, order redemption of the shareholder's shares when weighty reasons indicate that the shareholder should be given the right to withdraw from the company as a result of the fact that\n1. a company body or others representing the company have acted in breach of §§ 5-21 and 6-28,\n2. another shareholder in the company has abused their influence in the company, or\n3. a serious and lasting conflict has arisen between the shareholder and other shareholders in the company concerning the running of the company.\n(2) A claim for redemption may not be allowed if this would cause material harm to the company's activity or otherwise have an unreasonable effect on the company. Nor may the claim be allowed if the company designates another person who is willing to take over the shares for a consideration which at least corresponds to the redemption price. An action with a claim for redemption must be brought within a reasonable time.\n(3) The redemption price is fixed under the rules in § 4-17 fifth paragraph.\n(4) The redemption shall be carried out by cancelling the shares under the rules on reduction of the share capital. The shares may nevertheless be taken over by the company without cancellation and capital reduction if the consideration to be provided for the shares is within the limits of the funds the company may use for distribution of dividend under § 8-1. § 9-6 second paragraph applies correspondingly to the shares the company takes over."
+],
+"78ef9a7b1e3e": [
+"Exclusion of a shareholder",
+"(1) The court shall, following a legal action by the company, exclude a shareholder from the company if\n1. the shareholder has by default materially violated the company relationship, or\n2. a serious and lasting conflict has arisen between the shareholder and other shareholders in the company concerning the running of the company, or there are other weighty reasons which indicate that the shareholder should be excluded.\n(2) A resolution that the company shall bring an action for exclusion is passed by the general meeting on a proposal from the board.\n(3) § 4-24 third and fourth paragraphs apply correspondingly. The claim for exclusion may not be allowed if the shareholder is willing to transfer the shares to another person designated by the company for a consideration which at least corresponds to the exclusion price. At the request of the company, the court may by order decide that the defendant may not exercise the rights as a shareholder while the case is being heard."
+],
+"77ed2de98e10": [
+"Compulsory transfer of shares in a subsidiary, etc.",
+"(1) If a limited liability company, alone or through a subsidiary, owns nine tenths or more of the shares in another limited liability company and has a corresponding part of the votes that may be cast at the general meeting, the board of the parent company may decide that the parent company shall take over the remaining shares in the subsidiary. Each of the other shareholders in the subsidiary has the right to demand that the parent company take over the shares.\n(2) In the absence of an amicable agreement or acceptance of an offer under the third paragraph third sentence, the redemption price is fixed by judicial valuation at the parent company's expense. When special reasons so indicate, it may be decided that the expenses shall be covered in whole or in part by the other party. The valuation proceedings are held in the judicial district where the company has its registered office.\n(3) The parent company shall give the shareholders an offer of a redemption price. If the offer is addressed in writing to each individual shareholder, a time limit may be set for the individual shareholder to make objections to or reject the offer. If a time limit as mentioned in the second sentence is to be set and not all the shareholders have a known address, the offer must in addition be announced in the Brønnøysund Register Centre's electronic publication for announcements. If an objection under the second sentence does not reach the company before the expiry of the time limit, the shareholder is considered to have accepted the offer. The time limit may not be set shorter than two months. In the notice with the offer of a redemption price and in the announcement, the shareholders shall be made aware of the time limit and the consequences of exceeding it.\n(4) Even if a shareholder is considered bound under the third paragraph fourth sentence, the court may, on a claim from the shareholder, set the agreement aside under the rules in § 36 of the Contracts Act. The company shall bear the costs of the case. The second paragraph second and third sentences apply correspondingly.\n(5) When a parent company has decided to take over shares under the first paragraph, the parent company shall be entered as owner of the shares in the register of shareholders. At the same time, the parent company shall pay the total amount of the offer into a separate account in a bank that may carry on activity in Norway.\n(6) If the subsidiary is a public limited liability company, § 4-25 of the Public Limited Liability Companies Act applies. The same applies when the parent company is a public limited liability company.\n(7) The provisions of the first to fifth paragraphs apply correspondingly when a shareholder which is not a limited liability company or a public limited liability company owns as large a part of the shares in a limited liability company as laid down in the first paragraph."
+],
+"e4aeea6c7474": [
+"Authority of the general meeting",
+"(1) Through the general meeting, the shareholders exercise the highest authority in the company.\n(2) When the company has a corporate assembly, or when it has been agreed that the company shall not have a corporate assembly, the rules in § 6-35 apply, cf. § 5-1 second paragraph of the Public Limited Liability Companies Act."
+],
+"78949aee3b1b": [
+"The shareholders' right to attend the general meeting. Proxy",
+"(1) The shareholders have the right to attend the general meeting, either in person or by a proxy of their own choice. The right to attend the general meeting may not be restricted in the articles of association.\n(2) The proxy shall present a written authorisation. The authorisation shall be signed and dated. The authorisation is considered to apply only to the next general meeting unless it is clearly apparent that something else is intended. The shareholder may at any time revoke the authorisation. The first and second sentences apply correspondingly to revocation of the authorisation.\n(3) Shareholders have the right to attend with an adviser, and may give one adviser the right to speak.\n(4) If all the shareholders consent to it, exceptions may be made from the requirements in the second paragraph first and second sentences."
+],
+"63709cf25a5c": [
+"Voting rights. Disqualification",
+"(1) Each share carries one vote when nothing else follows from the Act or the articles of association. The articles of association may contain provisions on restriction of voting rights linked to a person. It may also be laid down in the articles of association that the shares in a share class shall not carry voting rights or shall have limited voting weight.\n(2) A restriction of voting rights which is linked to a share or person is of no significance in relation to provisions of this Act which give rights to each shareholder or to shareholders who own or represent a certain part of the share capital. The same applies in relation to provisions which – for a resolution to be passed – require the support of a certain part of the share capital represented at the general meeting.\n(3) Voting rights may not be exercised for a share belonging to the company itself or a subsidiary. Such a share shall not be included when a resolution requires consent from all the shareholders or a certain part of the share capital, or when a right may be exercised only by the owners of a certain part of the company's share capital.\n(4) No one may in person or by proxy or as a proxy take part in a vote at the general meeting on a legal action against themselves or on their own liability towards the company, nor on a legal action against others or on the liability of others if he or she has a material interest in the matter which may be contrary to that of the company."
+],
+"24caab5330ee": [
+"The management's right and duty to attend the general meeting",
+"(1) If the general meeting is held as a meeting, the chair of the board and the general manager shall attend. If the general meeting is held as a physical meeting, the chair of the board and the general manager shall attend physically. In the case of valid absence, a substitute shall be designated. If all the shareholders consent, exceptions may be made from the first to third sentences. Other board members may attend the general meeting when the general meeting is held as a meeting. If the general meeting is held as a physical meeting, such board members may attend electronically.\n(2) The board members and the general manager have the right to speak at the general meeting."
+],
+"c3d4c1242314": [
+"Ordinary general meeting",
+"(1) Within six months after the end of each financial year, the company shall hold an ordinary general meeting.\n(2) At the ordinary general meeting, the following matters shall be considered and decided:\n1. approval of the annual accounts and any annual report, including distribution of dividend;\n2. other matters which under the Act or the articles of association are the business of the general meeting.\n(3) The annual accounts and any annual report and auditor's report shall no later than one week before the general meeting be sent to each shareholder with a known address."
+],
+"e64ffb37a42d": [
+"Extraordinary general meeting",
+"(1) The board may decide that an extraordinary general meeting shall be called.\n(2) The board shall call an extraordinary general meeting when an auditor who audits the company's annual accounts, or shareholders representing at least one tenth of the share capital, demand it in writing in order to have a specifically stated subject considered. The board shall ensure that the general meeting is held within one month after the demand was made.\n(3) If all the shareholders consent to an extraordinary general meeting being held, the general meeting may be held without a decision by the board under the first paragraph."
+],
+"14370734ca92": [
+"Simplified general meeting",
+"If no shareholders oppose it, a matter may be considered at the general meeting under the rules in this provision. The general meeting may be held without a physical meeting, including by electronic means. For the conduct of a simplified general meeting, the following rules apply:\n1. All the shareholders shall be given the opportunity to take part in the consideration of the matter in a suitable manner.\n2. The board members and any general manager shall be given the opportunity to express their views on the matter. The same applies to the auditor, if the matter is of such a nature that this must be considered necessary. The board members may demand that the matter be considered by the general meeting in a meeting.\n3. The chair of the board or the person the general meeting elects to lead the general meeting procedure shall ensure that minutes are kept, cf. § 5-7 a.\n4. The general meeting may be held without following the requirements in §§ 5-8 to 5-16."
+],
+"645af3b7180c": [
+"Minutes in simplified general meeting procedure",
+"(1) The minutes shall state that the matter has been considered under § 5-7, and the time of the consideration.\n(2) The general meeting's resolution shall be included in the minutes. In a company with more than one shareholder, the minutes shall state the number of votes cast and how many shares have voted for and against the resolution. To the extent that this is relevant, it shall also be stated what proportion of the share capital the votes cast represent. A list of the shareholders who have taken part in the consideration of the matter shall be included in or attached to the minutes.\n(3) The minutes shall be dated and signed by the person who is the chair of the board at the time of signing or by the person designated by the general meeting. The minutes shall be sent to all the shareholders.\n(4) The minutes and the list of shareholders as mentioned in the second paragraph fourth sentence shall be kept for the entire lifetime of the company. The minutes shall be kept available to the shareholders at the company."
+],
+"12ea10ba6d8b": [
+"Authority to call the general meeting",
+"(1) The general meeting is called by the board.\n(2) If the board does not call a general meeting which is to be held under the Act, the articles of association or an earlier resolution of the general meeting, the district court shall do so as soon as possible when it is demanded by a board member, the general manager, an auditor who audits the company's annual accounts, or a shareholder. The expenses are covered by the company."
+],
+"0a1bf2cd751d": [
+"Requirements for the notice of the meeting",
+"(1) The general meeting is called by written communication to all shareholders with a known address. The notice shall state the time and place of the meeting. The company may not demand any form of payment for sending out the notice.\n(2) The notice of the general meeting shall have been sent no later than one week before the meeting is to be held, unless the articles of association set a longer time limit. Such a provision of the articles of association does not apply to a notice given on the basis of a demand under § 5-6 second paragraph.\n(3) The notice shall state the form of the meeting, and, where applicable, the procedure for attending and voting electronically. In companies which allow voting before the general meeting under § 5-11 b, the notice shall state the procedure for this.\n(4) The notice shall in a proposed agenda specifically state the matters to be considered at the general meeting. Proposals to amend the articles of association shall be reproduced in the notice. The board shall prepare a proposed agenda in accordance with what is provided in the Act and the articles of association.\n(5) In companies with a provision in the articles of association as mentioned in § 5-11 a, the notice shall state the internet address and other information the shareholders must have to gain access to the documents on the company's website, and information on where the shareholders may apply to have the documents sent to them."
+],
+"9aafd3407ca5": [
+"The shareholders' right to have matters considered at the general meeting",
+"A shareholder has the right to have questions considered at the general meeting. The question shall be notified in writing to the board within seven days before the time limit for giving notice of the general meeting, together with a proposed resolution or a statement of the reasons for putting the question on the agenda. If the notice has already been given, a new notice shall be given if the time limit for giving notice of the general meeting has not expired. A shareholder also has the right to put forward proposed resolutions."
+],
+"926665ecc6b7": [
+"Right to use advance voting",
+"It may be laid down in the articles of association that the shareholders shall be able to cast their vote in writing, including by the use of electronic communication, in a period before the general meeting. For such voting, a satisfactory and secure method of authenticating the sender shall be used. Further requirements for such voting may be laid down in the articles of association."
+],
+"c85ac65e352d": [
+"Opening of the meeting. Chair of the meeting",
+"(1) The general meeting is opened by the chair of the board or by the person the board has designated. If it is laid down in the articles of association who shall be the chair of the meeting, cf. the second paragraph second sentence, the general meeting is instead opened by the chair of the meeting. If the general meeting has been called by the district court, the district court designates the person who shall open the meeting. The court's decision under the third sentence may not be appealed. If the general meeting is held as a physical meeting, the person who opens the meeting shall attend physically.\n(2) The general meeting shall elect a chair of the meeting, who does not need to be a shareholder. The articles of association may lay down who shall be the chair of the meeting. If the general meeting is held as a physical meeting, the chair of the meeting shall attend physically. If the general meeting elects the chair of the meeting, this person must be elected from among those who are physically present at the general meeting."
+],
+"a94a81f1b251": [
+"Matters not on the agenda",
+"(1) Matters which have not been notified to the shareholders under the rules on calling the general meeting may not be decided at the meeting unless all shareholders consent.\n(2) The fact that the matter is not stated in the notice does nevertheless not prevent\n1. the ordinary general meeting from deciding matters which under the Act or the articles of association shall be considered at the meeting;\n2. the ordinary general meeting from deciding a proposal for an investigation under § 5-25 first paragraph or a proposal for simplified auditor control under § 7-7;\n3. a resolution being passed to call a new general meeting to decide proposals put forward at the meeting."
+],
+"c66c7396cccb": [
+"The management's duty to provide information",
+"(1) A shareholder may demand that board members and the general manager at the general meeting provide available information on circumstances that may affect the assessment of\n1. the approval of the annual accounts and the annual report;\n2. matters which have been submitted to the shareholders for decision;\n3. the company's financial position, including on the activity in other companies in which the company participates, and other matters which the general meeting shall consider, unless the information demanded cannot be given without disproportionate harm to the company.\n(2) If information must be obtained, so that an answer cannot be given at the general meeting, a written answer shall be prepared within two weeks after the meeting. The answer shall be sent to all shareholders with a known address."
+],
+"f8fa88f6dd91": [
+"Qualified majority requirement",
+"(1) The support of owners of shares making up more than nine tenths of the share capital represented at the general meeting, and in addition a majority as for an amendment of the articles of association, is required for a resolution which for issued shares entails that the shareholders' right to dividend or to the company's assets is reduced in another way than by a provision as mentioned in § 2-2 second paragraph.\n(2) In a company where the shares may change owner without consent from the company under § 4-15 second paragraph, a majority as mentioned in the first paragraph is also required for a resolution which entails that issued shares may only be acquired with consent from the company. In a company where the shares may change owner unhindered by rules on the right of pre-emption under § 4-15 third paragraph, the same majority requirement applies to a resolution which for issued shares entails that the shareholders shall have the right to take over a share which has changed or is to change owner (right of pre-emption). The majority requirement in the second paragraph applies in addition to a resolution which for issued shares entails that acquirers of shares or shareholders shall have certain characteristics, cf. § 4-18."
+],
+"55233d3cc93c": [
+"Requirement of unanimity, etc.",
+"(1) A resolution requires the support of all the shareholders when for issued shares it entails\n1. that the shareholders' obligations in relation to the company are increased;\n2. that other restrictions are to be introduced in a company on the right to transfer or acquire shares than such restrictions as are mentioned in § 5-19 second paragraph;\n3. that shares may be subject to compulsory redemption;\n4. that the legal relationship between shares previously ranking equally is changed;\n5. that the shareholders' right to dividend or to the company's assets is reduced by a provision as mentioned in § 2-2 second paragraph.\n(2) If such a resolution only affects some of the shareholders, the resolution requires the support of all affected shareholders and in addition a majority as for an amendment of the articles of association."
+],
+"505bb27e380f": [
+"Authority to bring a legal action concerning invalidity",
+"A shareholder, a board member or the general manager may bring a legal action claiming that a resolution of the general meeting is invalid because it has come about in an unlawful manner or is otherwise contrary to the Act or the company's articles of association. Such a legal action may also be brought by a majority of the employees or alternatively by trade unions which comprise two thirds of the employees."
+]
+}
+}

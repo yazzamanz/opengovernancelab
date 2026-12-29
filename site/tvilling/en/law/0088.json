@@ -1,0 +1,299 @@
+{
+"generated_by": "Claude Opus 5.6",
+"generated_on": "2026-12-29",
+"review_status": "unreviewed",
+"law": {
+"ceeb7fddb60d": [
+"",
+"Chapter 10 Control"
+],
+"31afaed85964": [
+"",
+"Chapter 11 Orders on bookkeeping, auditing and retention of accounting records"
+],
+"87bb4731b7e4": [
+"",
+"Chapter 12 Amendment without appeal"
+],
+"c0fe9b213ddf": [
+"",
+"Chapter 13 Appeals"
+],
+"2e758c3626df": [
+"",
+"Chapter 14 Administrative sanctions and penalties"
+],
+"1d12c30cf465": [
+"",
+"Chapter 15 Legal proceedings, etc."
+],
+"aca61d97c6ba": [
+"",
+"Chapter 16 Commencement, transitional provisions and amendments to other Acts"
+],
+"6d7c06e4c651": [
+"",
+"Chapter 2 Tax authorities"
+],
+"ce1a3df85bf2": [
+"",
+"Chapter 3 Duty of confidentiality"
+],
+"559f9776db87": [
+"",
+"Chapter 4 Impartiality"
+],
+"3a7bc11f8f13": [
+"",
+"Chapter 5 General rules on case processing"
+],
+"c7f310707802": [
+"",
+"Chapter 6 Binding advance rulings"
+],
+"443a63cd5879": [
+"",
+"Chapter 7 Duty of third parties to provide information"
+],
+"4895aa486262": [
+"",
+"Chapter 8 Duty of taxpayers, parties obliged to withhold tax, etc. to provide information"
+],
+"d5c4badf9464": [
+"",
+"Chapter 9 Assessment"
+],
+"50c3133b50f0": [
+"Scope of the Act",
+"The Act applies to the assessment of\na. tax on wealth and income, tonnage tax, natural resource tax and resource rent tax under the Taxation Act and national insurance contributions under the National Insurance Act chapter 23 (wealth and income tax)\nb. tax on wealth and income under the Svalbard Tax Act (Svalbard tax)\nc. tax on income under the Jan Mayen Tax Act (Jan Mayen tax)\nd. tax on income under the Artists' Tax Act (artists' tax)\ne. tax on wealth and income under the Petroleum Taxation Act (petroleum tax)\nf. value added tax under the Value Added Tax Act (value added tax)\ng. employer's national insurance contributions under the National Insurance Act chapter 23 (employer's contributions)\nh. excise duties under the Excise Duties Act (excise duties)\ni. taxes under the Motor Vehicle and Boat Tax Act (motor vehicle taxes)\nj. compensation of value added tax for municipalities, county authorities, etc. under the VAT Compensation Act (value added tax compensation)\nk. financial activities tax on wages under the National Insurance Act chapter 23 (financial activities tax on wages)\nl. top-up tax under the Top-Up Tax Act."
+],
+"9fc3912c633f": [
+"Definitions",
+"In this Act, the following terms mean\na. tax: taxes, duties and value added tax compensation as mentioned in § 1-1\nb. taxpayer: a natural or legal person who shall pay tax or be compensated for tax\nc. tax authorities: authorities as mentioned in chapter 2\nd. individual decision: a determination made by the tax authorities pursuant to this Act which determines rights or duties of a specific taxpayer, third party or party obliged to withhold tax."
+],
+"cc8c12284a15": [
+"Relationship to the Public Administration Act",
+"The Public Administration Act does not apply to the processing of cases under this Act, with the following exceptions:\na. The Public Administration Act § 15 a on electronic communication and regulations issued pursuant to that provision apply to the processing of cases under this Act. The Ministry may issue regulations as specified in the Public Administration Act § 15 a third paragraph for the processing of cases under this Act.\nb. The Public Administration Act chapter VII on regulations applies to the processing of cases under this Act."
+],
+"4d14f90a1a88": [
+"Wealth and income tax, Jan Mayen tax, artists' tax, employer's contributions, financial activities tax on wages, value added tax and top-up tax",
+"The Tax Office, the Directorate of Taxes, the Tax Appeals Board and the secretariat of the Tax Appeals Board are authorities for wealth and income tax, Jan Mayen tax, artists' tax, employer's contributions, financial activities tax on wages, value added tax and top-up tax."
+],
+"dc5cd19e438b": [
+"Petroleum tax",
+"The Petroleum Tax Office and the Petroleum Tax Appeals Board are authorities for tax on wealth in and income from activities under the Petroleum Taxation Act § 5. The tax authorities mentioned in § 2-1 are the authority for tax on other wealth and income under the Petroleum Taxation Act."
+],
+"6eaf0e4ad2c6": [
+"Svalbard tax",
+"The Tax Office, the Directorate of Taxes and the Tax Appeals Board for Svalbard are authorities for Svalbard tax."
+],
+"7a2518e5de7c": [
+"Value added tax compensation",
+"The Tax Office and the Directorate of Taxes are authorities for value added tax compensation."
+],
+"ad44f568e45f": [
+"Excise duties",
+"The Tax Office and the Directorate of Taxes are authorities for excise duties."
+],
+"8ba3ab279137": [
+"Motor vehicle taxes",
+"The Tax Office and the Directorate of Taxes are authorities for motor vehicle taxes."
+],
+"f0397ca4a4dc": [
+"Tax authority of first instance",
+"The Tax Office and the Petroleum Tax Office are tax authorities of first instance."
+],
+"4f82d0816f9a": [
+"Appointment of board members, composition of the boards and organisation of the work of the boards",
+"(1) The Ministry appoints members of the Tax Appeals Board and the Petroleum Tax Appeals Board.\n(2) The Longyearbyen Community Council appoints members of the Tax Appeals Board for Svalbard.\n(3) The Ministry may issue regulations on the appointment of board members, the composition of the boards and the organisation of the work of the boards."
+],
+"35bfb8dcedf5": [
+"Independent position of the boards",
+"(1) The Ministry, the Directorate of Taxes, the Tax Office and the Petroleum Tax Office may not, either generally or in individual cases, instruct the Tax Appeals Board, the Tax Appeals Board for Svalbard and the Petroleum Tax Appeals Board.\n(2) The Ministry, the Directorate of Taxes, the Tax Office and the Petroleum Tax Office may not amend decisions of the Tax Appeals Board, the Tax Appeals Board for Svalbard and the Petroleum Tax Appeals Board. The first sentence does not apply to amendments to the tax assessment under § 12-1 third paragraph.\n(3) The Ministry, the Directorate of Taxes and the Tax Office may not, either generally or in individual cases, instruct the secretariat of the Tax Appeals Board."
+],
+"c57241e3b13e": [
+"Grounds for exclusion",
+"The following are excluded from serving as a member of a board as mentioned in §§ 2-1 to 2-3:\na. the Director of Public Prosecutions, public prosecutors, senior police officials, police prosecutors and assistant police prosecutors\nb. employees of the Ministry of Finance, officials of the Directorate of Taxes, at the tax offices and in the secretariat of the Tax Appeals Board\nc. any person who in the course of the last ten years has been punished for violation of this Act, the Tax Assessment Act, the Value Added Tax Act, the Tax Payment Act, the Debt Collection by the State Act, the Penal Code §§ 378 to 380 and 406, the Accounting Act or the Bookkeeping Act\nd. any person who in the course of the last ten years has been subjected to aggravated additional tax under § 14-6."
+],
+"5c75f563cf26": [
+"Simultaneous offices",
+"No one may simultaneously be a member of, or deputy member of, more than one board as mentioned in §§ 2-1 to 2-3."
+],
+"5ea91b99639a": [
+"Engaged assistance",
+"The tax authorities may engage expert assistance for the preparation of cases at all stages. An engaged expert may be given leave to attend board meetings. The expert may also be authorised to make decisions under chapter 10."
+],
+"f87265b4c15a": [
+"Authority for other bodies",
+"The Ministry may issue regulations providing that bodies other than those mentioned in this chapter may exercise authority under this Act. The Ministry may issue regulations on which case processing rules shall then apply, including making exceptions from the Tax Administration Act."
+],
+"68533654510f": [
+"Main rule on the duty of confidentiality",
+"(1) Any person who holds or has held an office, position or assignment connected with the tax authorities shall prevent unauthorised persons from gaining access to or knowledge of what the person concerned has learned in the course of his or her work about anyone's wealth or income or other financial, business or personal circumstances. A person who takes up an office, position or assignment shall make a written declaration that he or she is aware of and will comply with the duty of confidentiality.\n(2) The duty of confidentiality does not cover\na. the content of tax lists that under § 9-7 shall be made available for public inspection, or subsequent changes to these\nb. information that a trader is or is not registered in the Value Added Tax Register, under the simplified registration scheme for value added tax or pursuant to the Excise Duties Act\nc. State aid subject to registration under the Act on national procedural rules in cases concerning State aid § 7 first paragraph."
+],
+"bee575eac3ab": [
+"Relationship to the right of access to case documents",
+"The duty of confidentiality under § 3-1 does not prevent the information in a case from being made known under § 5-4."
+],
+"619c6e6dc686": [
+"Disclosure of information to public authorities",
+"(1) The duty of confidentiality does not prevent information from being disclosed to other public authorities if this is necessary to perform the tasks of the receiving body under statute, or to prevent activity from being carried on in an unjustifiable manner.\n(2) The disclosure must not be disproportionate in view of the disadvantages it entails in the form of interference with privacy and the risk of information of competitive significance going astray.\n(3) The Ministry may issue regulations on the disclosure of information to other public authorities in their interest, including on to whom information shall be disclosed, which information may be disclosed, which criteria shall be given weight in assessing whether the disclosure is proportionate and that it shall in certain cases always be possible to disclose information."
+],
+"3ce400ca0341": [
+"Disclosure of information to financial institutions, etc.",
+"The duty of confidentiality under § 3-1 does not prevent information on the national identity number and D number of a personal taxpayer or the organisation number of a non-personal taxpayer, name, address, tax class, assessed net wealth and net income, taxes and duties from being given to financial institutions (cf. the Financial Institutions Act), insurance activities (cf. the Insurance Activity Act) and credit information activities. Credit information activities means activities that consist of giving notifications that shed light on creditworthiness and financial reliability. The use of the information by these enterprises shall comply with the rules in the Personal Data Act."
+],
+"255803496e92": [
+"Disclosure of information on petroleum activities",
+"(1) Information that the tax authorities receive about companies or persons who are liable to tax under the Petroleum Taxation Act may, notwithstanding the duty of confidentiality, be made available to another public authority to the extent this is necessary for work on estimating future taxes and duties from the petroleum activities on the Norwegian continental shelf in connection with the preparation of reports and propositions to the Storting.\n(2) Information that the tax authorities receive in accordance with § 8-10 may be given to the Ministry of Energy notwithstanding the duty of confidentiality."
+],
+"d27eee6f1407": [
+"Disclosure of information for use in work on pensions",
+"(1) The duty of confidentiality under § 3-1 does not prevent the joint body under the AFP Grants Act § 18 from being given access to information on gross earned income for employees who are covered by an agreement on a contractual early retirement pension.\n(2) The duty of confidentiality under § 3-1 does not prevent a pension institution that has a public occupational pension or an occupational pension under the Company Pensions Act, the Defined Contribution Pensions Act or the Occupational Pensions Act from being given access to necessary pay information that has been provided under § 7-2, and pensionable income for persons who receive a disability pension or contractual early retirement pension from the institution.\n(3) The duty of confidentiality under § 3-1 does not prevent a private pension institution from being given access to necessary pay information that has been provided under § 7-2, for use in the work on pension schemes under the Defined Contribution Pensions Act, the Company Pensions Act or the Occupational Pensions Act.\n(4) The duty of confidentiality under § 3-1 does not prevent a pension institution from being given access to necessary pay information that has been provided under § 7-2 and pensionable income, for use in the work on contractual early retirement pensions in the municipal sector for employees born in 1963 or later.\n(5) The duty of confidentiality under § 3-1 does not prevent a pension institution from being given access to necessary pay information that has been provided under § 7-2, and information on pensionable income, for use in the work on early retirement pensions and special age supplements and subsequent settlement in the municipal sector for employees born in 1963 or later."
+],
+"b2c6964af6c6": [
+"Limitations on the duty of confidentiality when there is no need for protection",
+"The duty of confidentiality under § 3-1 does not prevent\na. information from being made known to the extent that those who are entitled to confidentiality consent\nb. information from being used when the need for protection must be considered to be met by the information being given in statistical form or by identifying characteristics being omitted in another way\nc. information from being used when it is generally known or generally available elsewhere."
+],
+"09521a88a5c3": [
+"Information for use in research",
+"The Directorate of Taxes may, notwithstanding the duty of confidentiality under § 3-1, approve that information be given for research purposes in accordance with the Public Administration Act § 13 d."
+],
+"41f720387d85": [
+"Disclosure of information to the Supervisory Authority for Legal Practice",
+"The duty of confidentiality under § 3-1 does not prevent information from being given to the Supervisory Authority for Legal Practice for use for supervisory purposes."
+],
+"4c467c34033a": [
+"Disclosure of information to the deceased's spouse, cohabitant and heirs",
+"The duty of confidentiality under § 3-1 does not prevent information from being given to the deceased's spouse, cohabitant and heir, cf. the Inheritance Act § 2 first and third paragraphs, when the person concerned can demonstrate an objective need for access, or to the person who holds an authorisation as mentioned in the Inheritance Act § 92 first to third paragraphs. When the form of administration of the estate has been chosen, it is the person or persons who represent the estate, cf. the Inheritance Act §§ 118 and 134, who have the right of access."
+],
+"234e4d26df50": [
+"Transferred duty of confidentiality",
+"If information is given in cases as mentioned in §§ 3-2, 3-3, 3-5, 3-6, 3-8 or 3-9 to someone who does not himself or herself have a duty of confidentiality under another Act, or to the Ministry of Finance, the duty of confidentiality under § 3-1 applies correspondingly to the person who receives the information. The person who gives the information shall at the same time draw attention to this. The information may nevertheless be used for the purpose that was the reason for its being given."
+],
+"7e2ca6f77cbe": [
+"Impartiality",
+"(1) An official and any other person who performs services or work for the tax authorities is disqualified from taking part in preparing the basis for a determination and in determining a case when\na. the case concerns the person himself or herself or someone to whom the person is related by blood or marriage in the ascending or descending line, or in the collateral line as close as first cousins\nb. the case concerns someone to whom the person is or has been married or engaged or with whom the person is or has been cohabiting, or the case concerns a child of someone to whom the person is married or engaged or with whom the person is cohabiting\nc. the case concerns the person's foster father, foster mother or foster child\nd. the case concerns someone for whom the person is or has been a guardian or authorised representative\ne. the case concerns a company, association, institution, business undertaking or estate in which the person himself or herself or someone as mentioned in letters a to d has a not insignificant financial interest, or where the person himself or herself, his or her spouse or cohabitant is a member of the board, supervisory board or corporate assembly\nf. the case concerns the person's client, employer, someone who is the person's direct subordinate or superior in an employment relationship outside the tax administration, someone who is employed in the person's own service, or someone with whom the person is in direct competition\ng. a direct superior official is disqualified in the case\nh. the person has taken part in an earlier determination in the case as a member of a board or\ni. other special circumstances exist that are liable to weaken confidence in the person's impartiality.\n(2) The first paragraph letter g does not prevent officials of the tax authorities from preparing the case.\n(3) The first paragraph does not apply if it is obvious that the connection to the case or to those it concerns will not be able to influence the position of the person concerned, and neither public nor private interests indicate that the person should stand down."
+],
+"19143390f13b": [
+"Determination of the question of impartiality",
+"(1) The official, etc. determines the question of impartiality himself or herself. The person concerned shall submit the question to his or her immediate superior for determination if the person whom the case concerns so requires, and it can be done without significant loss of time, or if the official himself or herself finds reason to do so.\n(2) Boards determine themselves whether a member is disqualified, but the member does not take part in the determination. If there is a question of disqualification of several members in the same case, none of them takes part in the determination of the questions of impartiality. If this means that the body cannot make a decision, all members shall nevertheless take part in the determination of questions of impartiality. A member shall give notice in good time of circumstances that disqualify or may disqualify him or her. Before the question is determined, a deputy representative or other substitute should be summoned and take part in the determination if it can be done without significant loss of time or cost."
+],
+"99536f992fd2": [
+"Provisional determination",
+"Even if an official is disqualified, he or she may process or make a provisional determination in a case if postponement cannot take place without significant inconvenience or harmful effect."
+],
+"035090087ee0": [
+"Substitute",
+"When an official is disqualified, a substitute for the person concerned shall if necessary be appointed or elected. If having a substitute appointed involves particular inconvenience, the Ministry may in the individual case decide that the case shall be transferred to a parallel or superior tax authority."
+],
+"c52ab14dcc1f": [
+"Duty to provide guidance",
+"(1) The tax authorities shall on request provide guidance on the completion of notifications, etc. When the work situation permits, the tax authorities shall provide guidance on Acts, regulations and usual practice that are of significance for the rights and duties of the person concerned, and if possible point out circumstances that may be of particular significance.\n(2) Any person who so wishes shall, when no special reasons weigh against it, be given the opportunity to discuss his or her tax liability or duty to provide information with an employee of the tax authorities. If a taxpayer in such discussions gives new information of significance for the case, the information shall as far as possible be recorded in writing.\n(3) If someone contacts a body other than the one that shall process the case, the body that receives the enquiry shall if possible refer the person concerned to the right body or on its own initiative forward the enquiry to the right body. The sender shall be informed if the enquiry is forwarded.\n(4) If an enquiry contains errors, misunderstandings, inaccuracies or other defects that the sender should correct, the tax authorities shall if necessary give notice of this. The tax authorities should at the same time set a time limit for correcting the defect and, where relevant, provide guidance on how this can be done."
+],
+"fe563ae85ec7": [
+"Case processing time, provisional reply",
+"(1) The tax authorities shall prepare and determine the case without undue delay.\n(2) If it must be expected that it will take a disproportionately long time before an enquiry can be answered, the body that received the enquiry shall as soon as possible give a provisional reply. The reply shall explain the reason why the enquiry cannot be processed earlier, and as far as possible state when a reply can be expected. A provisional reply may be omitted if it must be considered obviously unnecessary."
+],
+"9646e7bab0bb": [
+"Authorised representative",
+"(1) Any person who has rights or duties in relation to the tax authorities has the right to be assisted or represented by an authorised representative at all stages of the case processing.\n(2) An authorised representative shall present a written authorisation when the tax authorities ask for it.\n(3) Notifications and communications from the tax authorities shall be directed to the authorised representative when the matter is clearly covered by the authorisation. When consideration for the person who gave the authorisation so indicates, notifications and communications may be directed to that person directly. The authorised representative shall be made aware of such communications when it may be of significance to him or her.\n(4) The third paragraph does not prevent tax returns, tax withholding notices, tax settlement notices and similar mass mailings from being sent directly to a taxpayer who has an authorised representative."
+],
+"432677a758bc": [
+"Access of parties to case documents",
+"(1) Any person has the right to acquaint himself or herself with the case documents in his or her own case.\n(2) The tax authorities may nevertheless withhold a document\na. that has been prepared for the preparation of the case by the body itself, a superior, subordinate or parallel body or by an appointed or engaged adviser or expert or\nb. when consideration for the control work of the tax authorities so indicates.\n(3) Even if a document or parts of it are exempted under the second paragraph letter a, the person concerned has the right to acquaint himself or herself with those parts of it that contain factual information or summaries or other treatment of the facts. This nevertheless does not apply to factual information of no significance for the determination, nor when the information or the treatment is found in another document to which the person requesting access has access.\n(4) When there is a right to make exceptions from access, the tax authorities shall nevertheless consider granting access in full or in part. Access should be granted if consideration for the person requesting access outweighs the need for an exception.\n(5) The person requesting access is not entitled to acquaint himself or herself with information that concerns the technical devices, production methods, business analyses and calculations and other trade secrets of others, when the information is of such a nature that others may exploit it in their own business activities.\n(6) The tax authorities decide, on the basis of the consideration of proper case processing, how the document or parts of the document shall be made known to the person requesting access. On request, a copy of a document shall be given. If the person concerned is entitled to access to parts of a document, the information may be given by way of an extract.\n(7) If a request to acquaint oneself with a specific document or specific information is refused, information shall be given on the provision on which the refusal is based. The refusal shall give information on the right to appeal under the eighth paragraph and the time limit for appeals.\n(8) A refusal of a request for access may be appealed in accordance with the rules in chapter 13. The time limit for appeals is nevertheless three weeks."
+],
+"676a64bc6c29": [
+"Calculation of time limits, etc.",
+"(1) Unless otherwise provided, time limits under this Act or regulations pursuant to the Act begin to run from the time the notification has arrived.\n(2) The time limit is calculated in accordance with the Courts of Justice Act §§ 148 and 149.\n(3) The Ministry may issue regulations on the interruption of time limits and the specification of the expiry date of time limits."
+],
+"874639bfa19b": [
+"Advance notice",
+"(1) Before an individual decision is made, the person at whom the decision is directed shall be notified with a suitable time limit for commenting on the case. A person who has a right of appeal under § 13-2 shall be notified of decisions as mentioned in this provision. The time limit for commenting is six months in cases concerning Safe Harbour rules issued pursuant to the Top-Up Tax Act chapter 8.\n(2) The advance notice shall explain what the case concerns and otherwise contain what is considered necessary for the person at whom the decision is directed to be able to safeguard his or her interests in a proper manner.\n(3) Advance notice may be omitted if\na. notice will entail a risk that the decision cannot be implemented\nb. the person at whom the decision is directed has no known address, and tracing will require more time or work than is reasonable in view of the interests of the person concerned and the significance of the notice or\nc. the person at whom the decision is directed has already, by application, appeal or in another way, become aware that a decision is to be made and has had reasonable occasion and time to comment, or notice must for other reasons be considered obviously unnecessary.\n(4) Advance notice shall be omitted for decisions as mentioned in § 9-2 third paragraph.\n(5) If an individual decision has been made without mandatory notice having been given, the person at whom the decision is directed may by appeal bring the decision before the same authority for reconsideration.\n(6) If advance notice has been sent and it is clear that a decision will nevertheless not be made, the person who has received the notice shall be informed of the outcome of the case."
+],
+"3811fde6d7d5": [
+"Statement of reasons",
+"(1) Reasons shall be given for individual decisions. This nevertheless does not apply to decisions as mentioned in § 9-2 third paragraph.\n(2) The scope and content of the statement of reasons shall be adapted to the nature and importance of the decision. The statement of reasons shall refer to the rules and the facts on which the decision is based, unless this must be considered unnecessary. If the facts have been described by the taxpayer or the third party himself or herself or in a document that has been made known to the person concerned, a reference to the earlier account is sufficient. If the decision is in accordance with advance notice from the tax authorities, and the taxpayer or the third party has had no objections, a reference to the notice is sufficient.\n(3) A statement of reasons may be omitted to the extent that it cannot be given without revealing information with which the taxpayer or the third party is not entitled under § 5-4 fifth paragraph to acquaint himself or herself."
+],
+"2ef9ff273fc7": [
+"Notification of individual decisions",
+"(1) The tax authorities shall give notification of an individual decision to the person at whom the decision is directed.\n(2) The notification shall give information on any right of appeal, time limit for appeals, appeals body and the procedure for appeals, on the right under § 5-4 to see the documents in the case and on any time limit for legal proceedings. On amendment of an earlier decision, information shall be given on the right to claim coverage of case costs under § 5-9, unless it is unlikely that the person at whom the decision is directed has had significant case costs, or it must be assumed that the person concerned is aware of the right. If conditions for bringing legal proceedings have been set under § 15-5, information shall be given on this."
+],
+"d0e0f3864169": [
+"Case costs",
+"(1) When an individual decision of the tax authorities is amended in favour of the person at whom the decision is directed, the person concerned shall be awarded coverage of significant costs that have been necessary to have the decision amended. This nevertheless does not apply if the amendment is due to the person's own circumstances or circumstances beyond the control of the person concerned and the tax authorities, or other special circumstances weigh against it.\n(2) The question of coverage of case costs is determined by the authority that amends the decision. The question is nevertheless determined by\na. the Tax Office when the amending decision has been made by the Tax Appeals Board\nb. the Petroleum Tax Office when the amending decision has been made by the Petroleum Tax Appeals Board.\n(3) The time limit for submitting a claim for coverage of case costs is six weeks after notification of the amending determination has arrived.\n(4) A determination on case costs may be appealed in accordance with the rules on appeals against individual decisions on tax assessment in chapter 13."
+],
+"96e415c89c4a": [
+"Effect of procedural errors",
+"If the rules on procedure in this Act have not been complied with in the processing of a case concerning an individual decision, the decision is nevertheless valid when there is reason to assume that the error cannot have had a decisive effect on the content of the decision."
+],
+"e965ceb31e9c": [
+"Collation, profiling and automated decisions",
+"(1) The tax authorities may collate personal data obtained when it is necessary for their work on the assessment of tax, including for control, guidance, analysis and statistical purposes. The tax authorities may use the personal data they have obtained to carry out profiling for the same purposes, when the profiling is necessary to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.\n(2) The tax authorities may make decisions that are based solely on automated processing. The processing must safeguard the party's entitlement to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.\n(3) The tax authorities may use special categories of personal data as mentioned in the General Data Protection Regulation articles 9 and 10 in collation, profiling and automated decisions.\n(4) The Ministry may issue regulations on collation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed and about whom personal data may be processed."
+],
+"ab7ea31368e6": [
+"Use of personal data in the development and testing of IT systems",
+"(1) The tax authorities may process personal data they have already obtained in order to develop and test IT systems if it will be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.\n(2) The Ministry may in regulations lay down further rules on processing under the first paragraph."
+],
+"c9b57fd596d5": [
+"Binding advance rulings",
+"(1) The tax authorities may, at the request of a taxpayer, etc., give a binding advance ruling on the tax effects of a specific planned transaction before it is initiated. This applies only when it is of significant importance to the taxpayer to have the effects clarified before initiation, or the question is of general interest.\n(2) The Petroleum Tax Office may on request give a binding advance ruling on what shall be included as taxable income under the Petroleum Taxation Act § 5 first paragraph on realisation of natural gas. This applies only to transactions between parties with a community of interest, cf. the Taxation Act § 13-1. The first sentence applies correspondingly when a taxpayer under § 5 withdraws natural gas from activities subject to special tax. The Ministry may decide that this paragraph shall not apply to certain types of natural gas.\n(3) An advance ruling given under the first paragraph shall be applied as binding in the assessment if the person whom the ruling concerns so requires, and the actual transaction has been carried out in accordance with the assumptions of the ruling. An advance ruling given under the second paragraph shall be applied as binding in the assessment if the taxpayer has given correct and complete information, and the actual implementation is in accordance with the assumptions of the ruling. An assessment determined with binding effect in an advance ruling given under the second paragraph may not be appealed."
+],
+"95a0288aca09": [
+"Appeals and judicial review",
+"(1) A binding advance ruling under § 6-1 first paragraph may be appealed in accordance with the rules on appeals against individual decisions on tax assessment in chapter 13. The decision of the tax authorities not to give a binding advance ruling may not be appealed.\n(2) A binding advance ruling may not be reviewed in a separate case before a court. An assessment in which a binding advance ruling under § 6-1 first paragraph has been applied may nevertheless be brought before a court under the provisions otherwise in force."
+],
+"c70a68d422df": [
+"Fee",
+"A fee shall be paid for a binding advance ruling under § 6-1 first paragraph."
+],
+"ba442f55e156": [
+"Regulations",
+"The Ministry may issue regulations on who shall give binding advance rulings, who may request a binding advance ruling, requirements for the content of the request, fees, case processing, appeals and amendment."
+],
+"e48074aef83c": [
+"General provisions",
+"A person who has a duty to provide information under this chapter shall arrange his or her bookkeeping in such a way that the information can be provided and verified. The Ministry may issue regulations on how the bookkeeping shall be arranged."
+],
+"df78629fabf9": [
+"Pay information, etc.",
+"(1) A person who personally or through others has in the course of a calendar month paid out or provided a benefit as mentioned in this paragraph shall, under the rules in the Employer Reporting Act, provide information on everything that has been provided to the individual recipient. The information shall cover\na. pay and other remuneration for work\nb. pension, disability benefit under the National Insurance Act chapter 12, disability benefits from other schemes, introduction benefit under the Integration Act, qualification benefit under the Social Services Act, retired farmer's or forester's life-estate benefits in agriculture and forestry, life annuity as part of a pension scheme in an employment relationship, lump-sum and commutation amounts for such benefits, parental benefit, daily unemployment benefit, sickness benefit and similar benefits that shall be regarded as taxable income for the recipient.\nc. tips in the amount that shall be included in the calculation of the tax to be withheld\nd. gratuities, profit-based bonuses and remuneration to a member of a board or supervisory board or to another elected representative\ne. travel, subsistence and entertainment allowances and other remuneration to cover expenses in the performance of work, assignments or offices as mentioned in letters a to f\nf. a lay or share in fishing or in sealing and whaling activities\ng. remuneration to members of permanent work teams that perform work for their own account\nh. remuneration for childminding, also when this takes place in the childminder's home as part of self-employed business activity\ni. consideration to an employee in connection with the end of an employment relationship following summary dismissal, notice of dismissal or agreement with the employer\nj. lump-sum payments to a rights holder, beneficiary, estate or heir under the Act of 27 June 2008 no. 62 on individual pension schemes or under an insurance certificate or pension capital certificate issued from an individual pension agreement under the Taxation Act (IPA). The same applies to lump-sum payments under the Defined Contribution Pensions Act.\n(2) If an employee in a service relationship receives a benefit as mentioned in the first paragraph from someone other than the person who has the employee in his or her service, the duty to provide information under this provision nevertheless rests on the person who has the employee in his or her service.\n(3) The pay information shall cover\na. deductions made from the payments of pay, such as member contributions to an occupational pension scheme, deductible trade union dues, etc. The same applies to deductible trade union dues that the wage earner proves to have paid directly to his or her trade union.\nb. income deductions given in the assessment, such as the seafarers' deduction, etc."
+],
+"990ea125fde6": [
+"Financial matters and insurance policies",
+"(1) The following have a duty to provide information on financial matters and insurance policies:\na. banks, cf. the Financial Institutions Act § 2-7\nb. credit institutions, cf. the Financial Institutions Act § 2-8\nc. finance companies, cf. the Financial Institutions Act § 2-9\nd. e-money institutions, cf. the Financial Institutions Act § 2-11\ne. insurance undertakings, cf. the Financial Institutions Act § 2-12, and the holding companies of insurance undertakings\nf. pension funds, cf. the Financial Institutions Act § 2-16\ng. loan brokering undertakings, cf. the Loan Brokering Act § 2-2\nh. investment firms, cf. the Securities Trading Act § 2-7 first paragraph\ni. central securities depositories\nj. securities funds and management companies, cf. the Securities Funds Act § 1-2 first paragraph nos. 1 and 2\nk. alternative investment funds and managers, cf. the AIF Act § 1-2 letters a and b\nl. an entity that primarily, and as part of its business activities, invests, administers or manages financial assets or money on behalf of others\nm. an entity whose gross income is primarily attributable to investment, reinvestment or trading in financial assets, when the entity is directed, managed or in another way led by another entity covered by this paragraph\nn. others who have money under management or carry on lending activities or loan brokering as a business, and others who take part in the management of or trading in financial instruments or other financial products on behalf of others as part of their business activities.\nThe Ministry may issue regulations on the duty of those obliged to provide information to register with foreign tax authorities.\n(2) Information shall be provided on, among other things,\na. deposit accounts and loan accounts\nb. contributions to securities funds and alternative investment funds\nc. contributions to and other interests in entities as mentioned in the first paragraph letters l and m\nd. financial instruments and other financial products\ne. insurance policies\nf. individual pension agreements and agreements on individual pension savings\ng. defined contribution pension schemes\nh. specified electronic money products\ni. digital central bank money.\nThe information shall show, among other things, balance or value, return, payments, acquisitions and realisation. Payments connected with individual pension agreements and defined contribution pension schemes follow the rules in § 7-2. The same applies to payments of disability benefits connected with agreements on individual pension savings. The Ministry may issue regulations on the duty to provide information when certain payments are intermediated, and providing that those obliged to provide information as mentioned in the first paragraph letter a shall provide information on account numbers that are relevant for the transfer of any amounts due following the tax settlement.\n(3) Information as mentioned in the second paragraph shall be provided for, among others, the individual account holder, authorised user of the account, investor, policyholder, insured person and recipient of payments and beneficial owner. Those obliged to provide information shall identify account holders, etc. as mentioned in the first sentence. The Ministry may issue regulations on the procedure for such identification, including on obtaining a self-declaration of tax residence, etc. Regulations may be issued on the consequences of the procedure not being followed, including that an account agreement may be blocked, terminated or may not be entered into. Regulations may also be issued providing that those obliged to provide information shall retain information and documentation used in connection with identification.\n(4) If a person obliged to provide information under this provision makes arrangements to avoid information being exchanged under an agreement with a foreign state, the duties under this provision shall nevertheless apply. A person obliged to provide information who has reason to believe that an account holder or another person has made arrangements to avoid information being exchanged under an agreement with a foreign state shall make enquiries to disprove or confirm the suspicion. If the suspicion cannot be disproved, the person obliged to provide information shall provide the information that is available, including on the circumstances that have given rise to suspicion."
+],
+"566a1dbc4169": [
+"Claims and debts in company relationships",
+"A limited liability company, public limited liability company and an equivalent company and association as mentioned in the Taxation Act § 10-1, and a company assessed at partner level, cf. the Taxation Act § 10-40, are obliged to provide information on debts and interest payments to a personal taxpayer. The information is itemised so that the loan balance at the start of each calendar month is shown. The provision does not apply to loans connected with mass-issued debt instruments and bank deposits."
+],
+"ba23b113ba29": [
+"Purchase, sale, intermediation, leasing, payments, etc.",
+"(1) A person who has leased real property that is not exclusively to serve his own housing needs shall provide information on accrued rent and payments in the last year to the individual lessor, regardless of whether the lessee has made the payment himself.\n(2) Commons shall provide information on what each person with rights of use has received from the common in the last year in timber, in cash, discounts or other benefits and at the same time state how large a part of what has been distributed is taxed in the hands of the common.\n(3) The Norwegian System of Patient Injury Compensation shall provide information on payments in the last year to injured parties. A payer of compensation for personal injury and loss of a provider shall provide information on such payments in the last year, except when natural persons are the payer.\n(4) The Market Equalisation Fund of the Fur Farming Industry shall submit an annual statement of the balance of and movements in the member accounts.\n(5) Traders who carry on business by purchasing or trading in agricultural products, including live animals, shall provide information on all trade with the producers.\n(6) An approved sales organisation for fish, cf. the Fish Sales Organisations Act § 8, shall provide information on all trade in raw fish that has been sold first-hand, or approved as sold, through the sales organisation.\n(7) An intermediary of taxi services and the party responsible for the operation of control equipment shall provide information from the shift record for licence holders who are connected to the enterprise or the control equipment. The Ministry may issue regulations providing that intermediaries of taxi services that use digital platforms shall have duties under § 7-11.\n(8) For a person who acts as intermediary for the letting of real property where payment for the intermediation is linked to completed transactions, the duty to provide information under § 7-11 applies correspondingly if the intermediation has not taken place through a digital platform. The same applies to a person who on behalf of a lessor enters into a contract on the letting of real property where payment for the service is linked to completed transactions.\n(9) The duty to provide information under the fourth, fifth, sixth and seventh paragraphs applies regardless of whether the person concerned makes or receives payments himself or herself."
+],
+"689656a9072f": [
+"Contractors and employees",
+"(1) Traders and public bodies that give a person resident abroad or a company domiciled abroad an assignment in the realm or on the continental shelf shall provide information on the assignment and any sub-assignments. The duty covers information on the main client in the contract chain, one's own client and contractors limited to two levels down in the contract chain. The contractor has a duty to provide information on its own employees who are used to perform the assignment.\n(2) The Ministry may decide that the duty to provide information under the first paragraph shall also apply to assignments to certain groups of contractors who are not resident or domiciled abroad."
+],
+"159b6b1277d1": [
+"Shareholders, etc.",
+"(1) A limited liability company and a public limited liability company shall provide information on matters of significance for the taxation of the shareholders, including on\na. the size of the share capital and the number and size of the shares, including changes in the course of the tax period as a result of formation, share issues, merger, demerger, etc.\nb. owners of shares as at 1 January in the assessment year, identified by national identity number, organisation number or D number, changes in the composition of shareholders in the course of the tax period, dividends distributed and other information that may be of significance for the taxation of the individual shareholder on realisation of shares\nc. the wealth tax value of the shares, if the shares are not listed on a stock exchange.\n(2) The Tax Office may order the company to submit a new notification of the shareholders and their tax municipalities when the valuation of the company's shares has been changed.\n(3) The provisions in the first and second paragraphs apply correspondingly to savings banks, mutual insurance companies and self-owned finance companies that have issued equity certificates, cf. the Financial Institutions Act chapter 10, to cooperative undertakings of borrowers and to companies and associations in which the members have limited liability, and in which someone owns shares of the wealth or from which someone receives shares of the income, except housing companies where the unit holders are taxed under the Taxation Act § 7-3.\n(4) The Ministry may issue regulations providing that information shall be provided on matters as mentioned for earlier years and limiting the duty under the first and second paragraphs for companies as mentioned in the third paragraph."
+],
+"4b4596cd6758": [
+"Inheritance",
+"Public authorities that administer the division of estates, and executors of wills, are obliged, without regard to any duty of confidentiality, to provide the information on which the Ministry issues regulations, for the control of the tax assessment."
+],
+"e0ed2339cad2": [
+"Public authorities",
+"(1) The Ministry may issue regulations providing that public authorities, etc. shall provide information as mentioned in § 10-5 first paragraph and second paragraph letters a, b, c and h on an unnamed person, estate, company or entity.\n(2) The Collection Authority shall provide information to the tax authorities on the debts of persons liable to pay maintenance in connection with mandatory maintenance and other outstanding accounts with the Collection Authority.\n(3) The tax authorities shall, notwithstanding the duty of confidentiality of the National Population Register authority, have access to information from the National Population Register that is necessary for the assessment of tax.\n(4) The tax authorities shall, notwithstanding the duty of confidentiality of the Directorate of Fisheries, have access to information from the Directorate of Fisheries that is necessary for the assessment of excise duty."
+],
+"ead57a3ba0d0": [
+"Other duty of third parties to provide information",
+"(1) Information shall be provided to the tax authorities by\na. institutes that conduct scientific research or vocational training, on grants that give the donor a right to a deduction under the Taxation Act § 6-42\nb. institutions that receive payment for the minding and care of children, on costs incurred in the year by parents and other guardians for the minding and care of children\nc. companies, foundations and associations as mentioned in the Taxation Act § 6-50, on gifts that give the donor a right to a deduction under the said provision, with information on the donor's name and national identity number or organisation number\nd. housing companies and jointly owned housing properties covered by the Taxation Act §§ 7-3 and 7-11, on the distribution of income, costs, wealth and debts between the unit holders or the co-owners\ne. a person who personally or through others has paid consideration for services of a technical, craft, legal, accounting or other nature\nf. Enova on amounts that shall be given as a settlement deduction for energy efficiency measures in one's own home\ng. a person who personally or through others has paid a fee or other remuneration to the author of an intellectual work\nh. a company in the start-up and growth phase on options granted to and exercised by employees under the scheme in the Taxation Act § 5-14 second paragraph\ni. an electricity supplier on the income of private electricity customers from the sale and transfer of electricity from installations for the production of renewable energy in homes and holiday properties.\n(2) The duty to provide information under the first paragraph letter e also covers consideration for goods or other performances delivered in connection with such services."
+],
+"9e1c831757ce": [
+"Sale of services and letting through digital platforms",
+"(1) Digital platforms shall provide information on the sale of services, letting of real property and hire of means of transport that are intermediated through the platform for consideration. Information shall be provided on, among other things, the lessor or the service provider, what the intermediation concerns and the consideration.\n(2) Digital platforms shall identify lessors and service providers. The Ministry may issue regulations on the procedure for such identification, including on which information the platform shall obtain. Regulations may be issued on the consequences of the digital platform not receiving information from the lessor or the service provider, including on a duty for the platform to exclude that lessor or service provider from the service or to withhold consideration. Regulations may also be issued providing that the digital platform shall retain information and documentation used in connection with identification."
+]
+}
+}
