@@ -526,12 +526,12 @@ const some = (n) => (n ? nf(n) : null),
   },
   /* The beginning of a text, whole paragraphs until there is enough to say what it is about */
   start3 = (t) => {
-    const L = t.split("\n");
+    const L = (t || "").split("\n");
     let n = 1;
     while (n < L.length && L.slice(0, n).join("").length < 160) n++;
     return prose(L.slice(0, n).join("\n"));
   },
-  prose = (t) => t.split("\n").map((p) => el("p", {}, p));
+  prose = (t) => (t || "").split("\n").map((p) => el("p", {}, p));
 function lawText(i, F) {
   return F.s.map((s, j) =>
     el(
