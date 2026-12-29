@@ -170,10 +170,28 @@ def test_the_copy_counts_the_links_that_may_be_affected_and_are_not_listed(linke
 
 
 def test_ledd_that_are_not_counted_for_sure_are_said_on_the_page_and_in_both_copies(linked):
-    assert all(NOT_COUNTED in linked[place] for place in ("effects", "wording", "paper", "pack"))
+    assert all(NOT_COUNTED in linked[place] for place in ("effects", "above", "paper", "pack"))
+    assert NOT_COUNTED not in linked["wording"]                                         # on the page it stands on its own line above the box, not in it
     assert "telle leddene i Prøveloven § 2 " not in linked["effects"] and linked["wide"] <= 375
 
 
 def test_a_reference_that_names_the_ledd_in_words_only_is_judged(linked):
     assert "1 kobling må rettes" in linked["effects"] and "Viser til andre ledd, som er borte i forsøket." in linked["paper"]
     assert "Laben har ikke lest alle tekstene" not in linked["paper"]
+
+
+def test_the_amending_text_names_the_law_by_its_own_number_and_never_writes_nr_0(told):
+    fvl, bare, kommune, regulation, bad_date, other = told["named"]
+    assert fvl == bare == {"formal": "lov 10. februar 1967 (forvaltningsloven)", "numbered": False, "dated": True}   # the packs give it no number
+    assert kommune == {"formal": "lov 22. juni 2018 nr. 83 (kommuneloven)", "numbered": True, "dated": True}
+    assert regulation["formal"] == "forskrift 15. desember 2006 nr. 1456 (byggesaksforskriften)" and regulation["numbered"]
+    assert bad_date == {"formal": "Rar", "numbered": False, "dated": False} and other["formal"] == "Annet"
+    assert told["amended_named"][0].startswith("I lov 10. februar 1967 (forvaltningsloven) gjøres følgende endringer:")
+    assert told["amended_named"][2].startswith("I lov 22. juni 2018 nr. 83 (kommuneloven) gjøres følgende endringer:")
+    assert not any(re.search(r"nr\. ?0\b", text) for text in told["amended_named"])
+    assert "Vi har ikke lovnummeret til lov 10. februar 1967 (forvaltningsloven)" in told["no_number_note"] and "nr. 0" not in told["no_number_note"]
+
+
+def test_lovlab_builds_the_law_name_from_the_model_and_nowhere_else():
+    page = (ROOT / "site" / "portal" / "src" / "lab_field.js").read_text(encoding="utf-8")
+    assert "F.lawName(id, name)" in page and not re.search(r'" nr\. " \+ Number\(', page)

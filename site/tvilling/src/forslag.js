@@ -76,7 +76,9 @@ const kim = () => {
       f = qOf()?.act;
     return f ? [...L].sort((a, b) => (f.includes(b.id) ? 1 : 0) - (f.includes(a.id) ? 1 : 0)) : L;
   },
-  focus = () => acts().filter((a) => S.focus.has(a.id));
+  focus = () => acts().filter((a) => S.focus.has(a.id)),
+  // An action is KI's own finding when it says so, or when every row of its surface is something KI believes it has found (``findings``).
+  isKI = (a) => !!a.ki || !!A.findings;
 const F0 = (w, go) => {
   $("foc").hidden = false;
   $("foc").replaceChildren(el("span", {}, w), el("button", { type: "button", class: "btn", onclick: go }, "Vis alt igjen"));
@@ -185,7 +187,10 @@ function suggest(one) {
       "Dette tror KI kan være verdt å undersøke. " + (tick ? "Kryss av for det du vil følge opp." : "Prøv forslagene i modellen."),
     ),
     ...picks.map(([a, c]) => {
-      const L = actOf(a);
+      const L = actOf(a),
+        // What KI says it has found is KI's, never a fact (AGENTS.md, rule 4; issue #1314): it stands in the KI block, with model and date, and not under "Fakta".
+        mine = isKI(a),
+        by = a.ki?.length ? a.ki : mine && A.mark ? A.mark.slice(2) : [a.when || undefined];
       return el(
         "div",
         { class: "sug", id: "sug-" + a.id },
@@ -194,7 +199,7 @@ function suggest(one) {
           "div",
           {},
           a.idea ? el("h3", { style: "margin-top:0" }, a.name(L)) : el("label", { for: "s-" + a.id }, a.name(L)),
-          a.fact(L)
+          a.fact(L) && !mine
             ? el(
                 "dl",
                 {},
@@ -214,9 +219,17 @@ function suggest(one) {
             el(
               "div",
               { class: "aih" },
-              kib(a.alts ? "KI har lest kildene og skrevet spørsmålet og alternativene." : null, a.when || undefined),
-              el("h3", {}, "Hvorfor det betyr noe"),
+              kib(
+                a.alts
+                  ? "KI har lest kildene og skrevet spørsmålet og alternativene."
+                  : mine
+                    ? "KI har lest reglene og pekt på det som kan være feil. Ordene fra regelen er hentet fra kilden."
+                    : null,
+                ...by,
+              ),
+              el("h3", {}, mine ? "Hva KI har funnet" : "Hvorfor det betyr noe"),
             ),
+            mine ? [el("p", {}, a.fact(L), " ", el("span", { class: "soft" }, "Ikke validert.")), el("h3", {}, "Hvorfor det betyr noe")] : null,
             el("p", {}, a.read),
             a.alts
               ? [

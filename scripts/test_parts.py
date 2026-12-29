@@ -36,6 +36,9 @@ PACK_TESTS: dict[str, tuple[str, ...]] = {
     # the rule that names a section, in the API and in the page
     "tests/test_portal_reader_words.py::test_no_section_in_lovdatas_two_packs_has_the_paragraph_sign_before_a_name_that_is_not_a_section_number":
         ("core/publish/ogl_publish/api.py", "site/portal/src/core.js"),
+    # the quotes on the citizen's workbench and in the appeal rules, and how the build reads a section and an amending act
+    "tests/test_citizen_deadlines.py::test_the_quoted_rules_and_coming_wordings_stand_in_the_pinned_pack":
+        ("site/portal/src/workbench_citizen.js", "core/publish/drafts/appeal_rules.jsonl", "core/publish/ogl_publish/"),
 }
 
 

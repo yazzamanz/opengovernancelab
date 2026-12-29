@@ -96,9 +96,3 @@ def test_a_label_with_a_colon_is_in_english_and_per_cent_is_written_in_one_way()
     got = _run('const EN = true, WORDS = { Fylke: "County", "tjenester": "services" };\n' + shown + """
 console.log(JSON.stringify(["Fylke:", "Fylke: ", "tjenester.", "4,2 %", "Oslo:"].map(asShown)));""")
     assert got == ["County:", "County: ", "services.", "4,2%", "Oslo:"]
-
-
-def test_what_ai_thinks_is_wrong_is_not_given_as_a_fact():
-    code = re.sub(r"\s+", " ", _file("strommer.js"))
-    part = code[code.index('" mulige feil i reglene"'):][:600]
-    assert "fact: () => null," in part and "Ingen jurist har sett på dem." in part

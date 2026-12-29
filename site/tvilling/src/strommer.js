@@ -192,13 +192,15 @@ function sixSurfaces() {
     id: "feil",
     name: "Feil",
     title: "Hvor er det feil i lover og regler, og hvordan kan de rettes?",
-    about: "Hver prikk er en feil KI har funnet. Trykk på en for å se ordene som er feil, og et forslag til retting.",
-    src: "Ordene er hentet fra Lovdata og utgiverne. KI har funnet feilene og skrevet forslagene. Ingen jurist har sett på dem.",
+    about: "Hver prikk er et sted der KI mener det kan være en feil. Ingen har kontrollert dem. Trykk på en for å se ordene, hva KI mener er galt, og et forslag til retting.",
+    src: "Ordene er hentet fra Lovdata og utgiverne. KI har pekt på de mulige feilene og skrevet forslagene. Ingen jurist har sett på dem.",
     rows: faults,
+    // Every row is a fault KI believes it has found, so what the actions count is KI's and is never shown under "Fakta" (issue #1314).
+    findings: 1,
     kinds: TY,
     kindLabel: "Slags feil",
     kpis: (rows) => [
-      [nf(rows.length), "feil i utvalget", null, "svc"],
+      [nf(rows.length), "mulige feil i utvalget", null, "svc"],
       [nf(rows.filter((r) => r.b).length), "har et ferdig forslag til ny tekst", null, "guide"],
       [nf(new Set(rows.map((r) => r.law)).size), "lover, forskrifter og andre tekster", null, "law"],
     ],
@@ -212,8 +214,8 @@ function sixSurfaces() {
     ],
     sort: 3,
     views: [
-      ["Departement", "bars", "Hvor mange feil som er funnet i reglene til hvert departement. Fargen er slags feil."],
-      ["Slags feil", "groups", "Hver prikk er en feil."],
+      ["Departement", "bars", "Hvor mange mulige feil KI har funnet i reglene til hvert departement. Fargen er slags feil."],
+      ["Slags feil", "groups", "Hver prikk er en mulig feil."],
     ],
     group: (r) => (S && A.views[S.view][1] === "bars" ? depName(r.dep) : TY[r.kind][0]),
     facts: (r) => [
@@ -226,33 +228,33 @@ function sixSurfaces() {
     ],
     lists: (r) => (r.doc ? [["Regelen", [r.doc]]] : []),
     mark: [
-      "KI har funnet feilene",
+      "KI har pekt på mulige feil",
       "KI har lest lovene, sammenlignet dem og skrevet forslagene. Ordene fra loven er hentet fra kilden.",
       ...madeBy("six.json feil", "27. desember 2026"),
     ],
     actions: [
       {
         id: "bredt",
-        name: (L) => nf(L.length) + " feil står i regler mye annet bygger på",
+        name: (L) => nf(L.length) + " mulige feil står i regler mye annet bygger på",
         rows: (r) => r.doc && r.doc.size >= 50,
-        fact: (L) => nf(L.length) + " av feilene står i lover og forskrifter med minst 50 dokumenter under seg.",
-        read: "En feil her kan bli kopiert videre til veiledere, skjemaer og vedtak.",
+        fact: (L) => nf(L.length) + " av de mulige feilene står i lover og forskrifter med minst 50 dokumenter under seg.",
+        read: "Er det en feil her, kan den bli kopiert videre til veiledere, skjemaer og vedtak.",
         ask: "Rett disse først. De små kan tas i neste samlelov.",
       },
       {
         id: "klar",
-        name: (L) => nf(L.length) + " feil har en ny tekst klar",
+        name: (L) => nf(L.length) + " mulige feil har en ny tekst klar",
         rows: (r) => !!r.b,
-        fact: (L) => "KI har skrevet den nye teksten, ord for ord, for " + nf(L.length) + " feil.",
+        fact: (L) => "KI har skrevet den nye teksten, ord for ord, for " + nf(L.length) + " mulige feil.",
         read: "En henvisning til en regel som har byttet navn eller nummer, krever lite utredning.",
         ask: "La en jurist gå gjennom en bunke om gangen i Lovlab, og send dem samlet.",
       },
       {
         id: "motsier",
-        name: (L) => nf(L.length) + " feil gjelder tall eller regler som ikke går opp",
+        name: (L) => nf(L.length) + " mulige feil gjelder tall eller regler som ikke går opp",
         rows: (r) => r.kind === 3 || r.kind === 5,
-        fact: (L) => nf(L.length) + " steder stemmer ikke tallene eller reglene med hverandre.",
-        read: "Her kan folk få feil svar. Det er alvorligere enn en gal henvisning.",
+        fact: (L) => "KI mener at tallene eller reglene ikke stemmer med hverandre på " + nf(L.length) + " steder.",
+        read: "Stemmer det, kan folk få feil svar. Det er alvorligere enn en gal henvisning.",
         ask: "Be det ansvarlige departementet si hva som skal gjelde, og legg det ut.",
       },
     ],
@@ -581,7 +583,7 @@ function sixSurfaces() {
       ["Årsverk", r.fte ? nf(r.fte) : "Ikke oppgitt"],
       ["Lover og forskrifter", nf(r.laws) + " og " + nf(r.regs)],
       ["Tjenester", nf(r.svcs)],
-      ["Feil funnet av KI i reglene", nf(r.faults)],
+      ["Mulige feil KI har funnet i reglene", nf(r.faults)],
     ],
     lists: () => [],
     actions: [
@@ -738,14 +740,16 @@ function sixSurfaces() {
               {
                 id: "feil",
                 idea: 1,
-                name: () => "KI har funnet " + nf(d.faults) + " mulige feil i reglene",
-                fact: () => null,
-                read:
-                  "KI har pekt ut " +
+                // What KI found is KI's, not a fact (issue #1314): forslag.js shows it in the KI block, with model and date.
+                ki: madeBy("six.json feil", "27. desember 2026"),
+                name: () => "KI har pekt på " + nf(d.faults) + " mulige feil i reglene",
+                fact: () =>
+                  "KI har pekt på " +
                   nf(d.faults) +
-                  " mulige feil i departementets regler, for eksempel en henvisning til en opphevet lov. Ingen jurist har sett på dem. Noen kan gi feil svar.",
+                  " steder i departementets regler som kan være feil, for eksempel en henvisning til en opphevet lov. Ingen har kontrollert dem.",
+                read: "Er noen av dem feil, kan folk få feil svar.",
                 go: [
-                  "Se feilene",
+                  "Se de mulige feilene",
                   () => {
                     store.s.feil = { dep: DEP[m.d], desc: true };
                     open.keep = 1;

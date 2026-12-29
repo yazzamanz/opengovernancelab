@@ -63,6 +63,19 @@ const labFieldModel = (() => {
     return [...by].map(([law, texts], i) => (by.size > 1 ? (ROMAN[i] || i + 1) + "\n\n" : "") + "I " + law + " gjøres følgende endringer:\n\n" + texts.join("\n\n")).join("\n\n");
   }
 
+  // The law or regulation as an amending act names it: "lov 22. juni 2018 nr. 83 (kommuneloven)". The date and the number come from the id the
+  // build gives, which is read from Lovdata's open packs. Where the packs give no number, the id ends in "-0" (or has no number at all): then the
+  // name has no number, and `numbered` is false so the page can say so. A number is never made up, and "nr. 0" is never written.
+  const MONTHS = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+  function lawName(id, name) {
+    const m = /^(law|forskrift):(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?$/.exec(String(id || "")), plain = String(name || "");
+    if (!m || !MONTHS[Number(m[3]) - 1]) return { formal: plain || String(id || ""), numbered: false, dated: false };
+    const no = Number(m[5] || 0), told = (m[1] === "law" ? "lov " : "forskrift ") + Number(m[4]) + ". " + MONTHS[Number(m[3]) - 1] + " " + m[2] + (no > 0 ? " nr. " + no : "");
+    return { formal: told + (plain ? " (" + plain.charAt(0).toLowerCase() + plain.slice(1) + ")" : ""), numbered: no > 0, dated: true };
+  }
+  // What the page says above the amending text about a law whose number is not in the data.
+  const noNumberNote = formal => "Vi har ikke lovnummeret til " + formal + " i dataene fra Lovdata. Derfor står det ikke noe nummer i endringsteksten. Legg det til selv hvis loven har et nummer.";
+
   // ---- the package for the reader's own AI, and the gate the whole answer comes through in one paste -------------------------------------
   const WAYS = {
     talk: ["Snakk med meg steg for steg", ["Ta ett steg om gangen, og vent på svar fra meg før du går videre.",
@@ -120,5 +133,5 @@ const labFieldModel = (() => {
     if (!found.length && !ideas.length && !held.length && !missing.length) return { error: body.lovlab === 1 ? "Dette svaret gjelder én paragraf. Åpne paragrafen i Lovlab og lim det inn der." : "Svaret er tomt: vi fant ingen funn og ingen forslag i det." };
     return { model: said(body.modell, 60) || "ikke oppgitt", found, ideas, held, missing };
   }
-  return { numbersOf, sentences, pairs, left, find, amendment, WAYS, MOST_SOURCES, numbered, pack, readAnswer, sameNumbers };
+  return { numbersOf, sentences, pairs, left, find, amendment, lawName, noNumberNote, WAYS, MOST_SOURCES, numbered, pack, readAnswer, sameNumbers };
 })();

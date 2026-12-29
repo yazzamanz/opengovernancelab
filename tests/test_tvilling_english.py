@@ -118,3 +118,8 @@ def test_the_warning_is_in_sight_while_a_law_is_read():
     assert re.search(r'dialog::backdrop \{\s*inset: var\(--un, 26px\) 0 0;', style) and "margin-top: calc(var(--un, 26px) + 6px);" in style
     phone = style[style.index("@media (max-width: 760px)"):]
     assert re.search(r"#unoff \{[^}]*position: sticky;", phone), "it does not scroll away"
+
+
+def test_a_letter_alone_is_a_letter():
+    """The "I" of Ida, one of the people in front of Stortinget, was read as the Norwegian for "in"."""
+    assert not [word for word in english.read(SITE)["shown"] if len(word) == 1]

@@ -42,8 +42,8 @@ const labField = (() => {
     const read = await Promise.all(docs.map(async id => {
       const [head, listed] = await Promise.all([api("/documents/" + enc(id)).catch(notThere), all("/documents/" + enc(id) + "/sections").catch(notThere)]);
       if (!head || !listed) return { id, missing: true };
-      const bodies = await Promise.all(listed.data.map(s => api("/sections/" + enc(s.id)))), d = head.data, m = /^(law|forskrift):(\d{4}-\d{2}-\d{2})-(\d+)$/.exec(id), name = docName(d.title, d.short_title);
-      return { id, name, body: head, formal: m ? (m[1] === "law" ? "lov " : "forskrift ") + new Date(m[2] + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" }) + " nr. " + Number(m[3]) + " (" + name.charAt(0).toLowerCase() + name.slice(1) + ")" : name,
+      const bodies = await Promise.all(listed.data.map(s => api("/sections/" + enc(s.id)))), d = head.data, name = docName(d.title, d.short_title), named = F.lawName(id, name);
+      return { id, name, body: head, formal: named.formal, noNumber: named.dated && !named.numbered,
         sections: bodies.map(b => b.data).filter(s => s.text).map(s => ({ id: s.id, document: { id }, text: s.text, ledd: s.ledd, own: s, title: s.title, name: name + " " + sectionName(s.number), short: sectionName(s.number) })) };
     }));
     return { laws: read.filter(r => !r.missing), missing: read.filter(r => r.missing).map(r => r.id) };
@@ -86,8 +86,11 @@ const labField = (() => {
     const save = () => keep.set(KEPT_AS + docs.join("+"), JSON.stringify({ ...st, title: titleOf() }));
     // The changed sections whose ledd are not counted for sure: the page and every copy say so, as the page for one section does.
     const uncounted = parts => [...parts.keys()].filter(id => !base(id).sure && base(id).ledd.length).map(id => "Vi kan ikke telle leddene i " + byId.get(id).name + " sikkert. Laben sier derfor ikke om en henvisning dit treffer feil ledd, og leddnumrene i endringen kan være feil.");
-    // The change as an amending act writes it, with those warnings first.
-    const amended = parts => { const text = F.amendment([...parts.values()]); return text ? [...uncounted(parts), text].join("\n\n") : text; };
+    // A changed law whose number is not in the data: the amending text names it without a number, and says so.
+    const unnumbered = parts => [...new Set([...parts.keys()].map(id => lawOf.get(byId.get(id).document.id)).filter(l => l.noNumber))].map(l => F.noNumberNote(l.formal));
+    const warnings = parts => [...unnumbered(parts), ...uncounted(parts)];
+    // The change as an amending act writes it, with those warnings first in every copy. On the page they stand above the box.
+    const amended = parts => { const text = F.amendment([...parts.values()]); return text ? [...warnings(parts), text].join("\n\n") : text; };
     const rowsOf = id => base(id).ledd.map((words, i) => ({ from: i + 1, words }));
     const partOf = id => now().parts[id] || (now().parts[id] = { base: base(id).ledd, rows: rowsOf(id) });
     const changes = t => new Map(st.sections.filter(id => t.parts[id]).map(id => [id, { id, name: byId.get(id).short, law: lawOf.get(byId.get(id).document.id).formal, change: M.changeOf(base(id).ledd, t.parts[id].rows) }]).filter(([, p]) => p.change.any));
@@ -271,10 +274,10 @@ const labField = (() => {
         ...(st.ai.length ? ["", "Det KI-en fant:", ...st.ai.map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " " + f.source + ": «" + f.quote + "»")] : []), "", sourceLine()].filter(l => l !== null).join("\n");
     }
     function drawEnd(r) {
-      const all = st.tries.map(t => ({ t, r: t === now() ? r : reckon(t) })), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x.r)))), text = amended(r.parts);
+      const all = st.tries.map(t => ({ t, r: t === now() ? r : reckon(t) })), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x.r)))), text = F.amendment([...r.parts.values()]);
       fill(end, st.tries.length > 1 ? el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("td"), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "lab-tried" }, writtenBy(x.t)), notReviewed()] : null)))),
           el("tbody", {}, line("Paragrafer endret", x => number(x.parts.size)), line("Lignende regler som står som før", x => number(x.left.length)), line("Koblinger som må rettes", x => number(x.count("break"))), line("Koblinger som må leses", x => number(x.count("read")))))) : null,
-        text ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), el("p", {}, now().by ? [el("strong", {}, writtenBy(now())), " ", notReviewed(), byHand(now()) ? " Du har endret ordlyden etterpå." : ""] : ["Satt sammen av et program ut fra det du har skrevet. ", notReviewed()]), el("div", { class: "text" }, text)] : el("p", {}, "Du har ikke endret noe i dette forsøket ennå."));
+        text ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), warnings(r.parts).map(w => el("p", { class: "note" }, w)), el("p", {}, now().by ? [el("strong", {}, writtenBy(now())), " ", notReviewed(), byHand(now()) ? " Du har endret ordlyden etterpå." : ""] : ["Satt sammen av et program ut fra det du har skrevet. ", notReviewed()]), el("div", { class: "text" }, text)] : el("p", {}, "Du har ikke endret noe i dette forsøket ennå."));
     }
 
     const step3 = el("section", { class: "group", id: "felt-endre" }, el("h2", { class: "small" }, "3. Skriv én samlet endring"), el("p", { class: "soft" }, "Ett forsøk kan endre flere lover. Det du skriver, blir bare lagret i nettleseren din."), changedLaw.length ? el("p", { class: "note" }, "Loven er endret siden sist: " + [...new Set(changedLaw)].join(", ") + ". Se over forsøkene dine.") : null, tries, origin, editors);

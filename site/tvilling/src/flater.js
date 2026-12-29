@@ -281,6 +281,9 @@ function surfaces() {
   });
   const grew = (r) => (r.years["2023"] && r.years["2025"] && r.years["2023"][0] >= 1 ? r.years["2025"][0] / r.years["2023"][0] - 1 : 0),
     bn = (L) => L.reduce((n, r) => n + (r.years["2025"] || [0])[0], 0),
+    // v is in milliards. Under half a milliard it is said in millions, so that a small amount is never read as nothing.
+    mrdWords = (v) => (v < 0.5 ? nf(v * 1000, v < 0.01 ? 1 : 0) + " millioner" : nf(v, v < 10 ? 1 : 0) + " milliarder"),
+    support = ocRows.filter((r) => r.group === "stotte"),
     top1 = (L) => [...L].sort((a, b) => b.size - a.size)[0],
     admAll = bn(ocRows.filter(isAdm)),
     admGrew = admAll / ocRows.filter(isAdm).reduce((n, r) => n + (r.years["2023"] || [0])[0], 0) - 1,
@@ -699,21 +702,22 @@ function surfaces() {
           read: "Noen er frivillige tilbud uten egen hjemmel. For andre kan koblingen mangle hos oss.",
           ask: "Be en fagperson avgjøre om tjenesten er lovpålagt eller frivillig. Det avgjør om den kan endres.",
         },
-        {
+        // Left out when the build has no amount for it.
+        bn(support) > 0 && {
           id: "stotte",
           idea: 1,
-          name: () => "Kontor, økonomi, personal og IT koster " + nf(bn(ocRows.filter((r) => r.group === "stotte"))) + " milliarder",
+          name: () => "Kontor, økonomi, personal og IT koster " + mrdWords(bn(support)),
           fact: () =>
             "Det er lønnen til " +
-            nf(ocRows.filter((r) => r.group === "stotte").reduce((n, r) => n + (r.years["2025"] || [0, 0])[1], 0)) +
+            nf(support.reduce((n, r) => n + (r.years["2025"] || [0, 0])[1], 0)) +
             " årsverk i stat, fylker og kommuner i 2025. All administrasjon koster " +
-            nf(admAll) +
-            " milliarder.",
+            mrdWords(admAll) +
+            ".",
           src: ["SSB, tabell 11418", "https://www.ssb.no/statbank/table/11418"],
           read: "Bak nesten hver tjeneste ligger det samme arbeidet: søknad, vedtak, arkiv, regnskap. SSB sier ikke hvor mye som hører til hver tjeneste.",
           ask: "Velg tre tjenester som ligner, og kartlegg hvor mye tid som går til saksbehandling i dag.",
         },
-      ],
+      ].filter(Boolean),
     },
     {
       id: "administrasjon",
@@ -826,7 +830,7 @@ function surfaces() {
         },
         {
           id: "kontor",
-          name: (L) => "Kontor, økonomi, personal og IT koster " + nf(bn(L)) + " milliarder",
+          name: (L) => "Kontor, økonomi, personal og IT koster " + mrdWords(bn(L)),
           rows: (r) => r.group === "stotte",
           fact: (L) =>
             nf(L.length) + " yrker med til sammen " + nf(L.reduce((n, r) => n + (r.years["2025"] || [0, 0])[1], 0)) + " årsverk i 2025.",

@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
+import tarfile
+from pathlib import Path
 
 import pytest
 
@@ -17,6 +20,7 @@ from test_portal_reader import NODE, ROOT
 pytestmark = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
 SRC = ROOT / "site/portal/src"
 PAGE = (SRC / "workbench_citizen.js").read_text("utf-8")
+FOLKETRYGDLOVEN, AMENDING_ACT = "1997-02-28-19", "nl/nl-20250620-038.xml"
 WAYS = re.search(r"const workbenchWays = .+?\n}\)\(\);\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
 QUOTED = re.search(r"async function quotedRule.+?\n}\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
 HEALTH, SOCIAL, CHILD = "law:1999-07-02-63", "law:2009-12-18-131", "law:2021-06-18-97"
@@ -139,6 +143,99 @@ def test_the_appeal_rules_of_the_service_pages_have_both_wordings_too():
     passages = [p for r in line["rules"] for part in ("deadline", "send_to") for p in r[part]["passages"]]
     assert len(passages) == 4 and all("coming_quote" in p and "anke" not in p["coming_quote"] and p["coming_quote"] != p["quote"] for p in passages)
     assert all(p["coming_quote"] in AFTER for p in passages)
+
+
+def one_line(text: str) -> str:
+    """Whitespace as the page's quote check folds it: quotedRule looks the words up with replace(/\\s+/g, " ")."""
+    return " ".join(text.split())
+
+
+def pack_member(lov_id: str) -> str:
+    date, number = lov_id.rsplit("-", 1)
+    year, month, day = date.split("-")
+    return f"nl/nl-{year}{month}{day}-{int(number):03d}.xml"
+
+
+def letter_rules() -> dict:
+    """citizenLetter.RULES from the page's own source, not a copy of the sentences."""
+    block = re.search(r"const RULES = \{.*?\n  \};", PAGE, re.S)
+    assert block, "citizenLetter.RULES is not in the page"
+    done = run_node(block.group(0) + "\nconsole.log(JSON.stringify(RULES));")
+    assert done.returncode == 0, done.stderr[-1500:]
+    return json.loads(done.stdout)
+
+
+def section_texts(pack: Path, section_ids: set[str]) -> dict[str, str]:
+    """The text of each named section, as the build joins the paragraphs of the pack."""
+    from law_graph_agent.parser import parse_law_html
+    from ogl_publish.steps.lawgraph import _line
+
+    wanted: dict[str, set[str]] = {}
+    for section_id in section_ids:
+        wanted.setdefault(section_id.split(":")[1], set()).add(section_id)
+    found: dict[str, str] = {}
+    with tarfile.open(pack) as archive:
+        for lov_id, ids in wanted.items():
+            html = archive.extractfile(pack_member(lov_id)).read().decode("utf-8")
+            graph = parse_law_html(html, source=pack_member(lov_id), validate=False)
+            paragraphs: dict[str, list[tuple[int, str]]] = {section_id: [] for section_id in ids}
+            for node in graph["nodes"]:
+                if node["type"] == "paragraph" and node["section_id"] in paragraphs and node.get("text"):
+                    if line := _line(node):
+                        paragraphs[node["section_id"]].append((int(node.get("ordinal") or 0), line))
+            for section_id, lines in paragraphs.items():
+                found[section_id] = "\n".join(text for _, text in sorted(lines))
+    return found
+
+
+def coming_wording_of_21_12(pack: Path) -> str:
+    """Lov 20.6.2025 nr. 38 part II: the amending act's own words for folketrygdloven § 21-12, as comingchanges reads them."""
+    from ogl_publish.steps.comingchanges import read_file
+
+    with tarfile.open(pack) as archive:
+        markup = archive.extractfile(AMENDING_ACT).read().decode("utf-8")
+    found = read_file((AMENDING_ACT, markup))
+    assert found and found["document"] == "law:2025-06-20-38"
+    words = [line for change in found["changes"] if any(path.startswith(f"lov/{FOLKETRYGDLOVEN}/§21-12") for path in change["paths"]) for line in change["words"]]
+    assert words, "the pinned pack has no wording for folketrygdloven § 21-12 in lov 20.6.2025 nr. 38"
+    return "\n".join(words)
+
+
+def coming_quotes() -> list[tuple[str, str, str]]:
+    """Every coming wording in the appeal rules, with the act and the section it is for."""
+    quotes = []
+    for line in map(json.loads, (ROOT / "core/publish/drafts/appeal_rules.jsonl").read_text("utf-8").splitlines()):
+        for rule in line["rules"]:
+            for part in ("body", "deadline", "send_to", "no_appeal", "instead", "also"):
+                if part in rule:
+                    quotes.extend((p["document"], p["section"], p["coming_quote"]) for p in rule[part]["passages"] if "coming_quote" in p)
+    return quotes
+
+
+def test_the_quoted_rules_and_coming_wordings_stand_in_the_pinned_pack():
+    """QA on PR 1329: the quotes are held against Lovdata's pinned pack, not against a copy of the same sentences."""
+    pack = Path(os.environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2")
+    if not pack.exists():
+        pytest.skip("Lovdata's pack of laws is not here")
+    rules = letter_rules()
+    current, coming = [], []
+    for rows in rules.values():
+        for section_id, wordings, _lead in rows:
+            first, *rest = [wordings] if isinstance(wordings, str) else wordings
+            current.append((section_id, first))
+            coming.extend((section_id, words) for words in rest)
+    quotes = coming_quotes()
+    # Pinned, so that a rule the reader above misses, or one that is taken away, is seen. Change the numbers with the rules.
+    assert (len(current), len(coming), len(quotes)) == (26, 2, 4)
+    # The amending act is read for § 21-12 only: a coming wording for another section needs its own act read here.
+    assert {section_id for section_id, _ in coming} == {SECTION_21_12}
+    assert {(document, section) for document, section, _ in quotes} == {(f"LOV-{FOLKETRYGDLOVEN}", "21-12")}
+    texts = section_texts(pack, {section_id for section_id, _ in current})
+    missing = [(section_id, words) for section_id, words in current if one_line(words) not in one_line(texts.get(section_id) or "")]
+    assert missing == [], missing
+    wording = coming_wording_of_21_12(pack)
+    gone = [words for *_, words in (*coming, *quotes) if one_line(words) not in one_line(wording)]
+    assert gone == [], gone
 
 
 def test_the_reader_is_told_when_the_words_on_the_time_limit_are_gone():

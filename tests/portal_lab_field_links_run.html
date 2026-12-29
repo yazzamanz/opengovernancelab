@@ -15,7 +15,7 @@ async function run() {
   every("#felt-endre button").find(b => b.getAttribute("aria-label") === "Fjern andre ledd i Prøveloven § 2").click();
   const box = every(".field-section")[0].querySelector("textarea"); tell(box, box.value + " Noe nytt.");
   await wait(() => !words(at("#felt-igjen")).includes("henter"), "the texts");
-  out.effects = words(at("#felt-igjen")); out.wording = words(at("#felt-sammen .text")); out.wide = frame.contentDocument.documentElement.scrollWidth;
+  out.effects = words(at("#felt-igjen")); out.wording = words(at("#felt-sammen .text")); out.above = every("#felt-sammen p.note").map(words).join(" "); out.wide = frame.contentDocument.documentElement.scrollWidth;
   out.paper = await copied("Kopier forsøket"); out.pack = await copied("Kopier pakken");
 }
 run().catch(e => { out.error = String(e && e.stack || e); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); document.title = "done"; });
