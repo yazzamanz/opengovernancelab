@@ -154,6 +154,12 @@ def test_a_register_nobody_read_does_not_say_a_kommune_is_not_on_it(own: dict[st
     assert kommuner.on_robek(own) is said
 
 
+def test_the_robek_list_has_its_day_and_the_name_of_the_copy():
+    register = {"as_of": "2026-10-09", "read_from": "A copy", "read_from_url": "https://copy.example", "register_url": "https://register.example", "listed": False}
+    assert kommuner.robek_of({"robek": register}) == {"robek_on": "2026-10-09", "robek_from": ["A copy", "https://copy.example", "https://register.example"]}
+    assert kommuner.robek_of({"robek": None}) == {"robek_on": None, "robek_from": None}
+
+
 # --- the day a source was read
 
 def test_a_publisher_has_a_day_only_when_every_input_has_one(tmp_path: Path):
