@@ -60,3 +60,13 @@ html[lang="en"] #rail #qs.qn {
   padding-left: 12px;
   border-left: 3px solid var(--line);
 }
+/* A window over the page does not dim the one line that says who translated it */
+@media (min-width: 761px) {
+  html[lang="en"] dialog::backdrop {
+    inset: 26px 0 0;
+  }
+  html[lang="en"] dialog.big[open] {
+    margin-top: 34px;
+    max-height: calc(100dvh - 44px);
+  }
+}
