@@ -598,3 +598,10 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
   - Start a long batch only through the tool's own background mode (`run_in_background`), which tells QA when it ends.
   - A minute after starting one, check that `pytest` is running (`pgrep -af pytest`) and that its log grows.
 - **Later the same night:** P29e, started with `run_in_background`, was stopped after 30 minutes. That is the tool's default time limit for a background command, and a full batch takes about 45 minutes. Give every batch `timeout: 7200000`.
+
+## 29 Dec 2026: a sole owner's name in the barnehage register (#1209)
+- **What happened:** the tvilling pack's filter caught only «v/», «ENK» and «familieb». Utdanningsdirektoratet's register also writes a sole owner's full name straight after the barnehage's name («<sted> barnehage <Fornavn Etternavn>»). A partial make put 7 such names, with child counts and exact places, into `lag-bhg.json`. One shelter record held a person's name and street address.
+- **Check:**
+  - For every new place layer from an outside register, run `people.without_people` over every string field of a real make, and count the hits.
+  - The privacy scan must cover every new export folder.
+- **Also:** a tester's report quoted the names. Before posting any review, grep it for the hits and mask them. Leave the names out entirely, not only the person's part: a barnehage's own name identifies its sole owner.
