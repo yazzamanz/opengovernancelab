@@ -896,7 +896,7 @@ function setDay() {
     await addSolutions();
     U.push(...sixSurfaces());
     addForms();
-    if (LIFE) U.push(lifeSurface(), impSurface());
+    if (LIFE) U.push(lifeSurface(), impSurface(), protoSurface());
     else
       NAV.splice(
         NAV.findIndex((n) => n[0] === "Borgerreisen"),
@@ -934,7 +934,7 @@ function setDay() {
           type: "button",
           "data-u": w,
           onclick: (e) => {
-            if (e.currentTarget.hasAttribute("aria-current") && FG[w]) return navPop(e.currentTarget);
+            if (e.currentTarget.hasAttribute("aria-current") && FG[w] && !IMPS.includes(A.id)) return navPop(e.currentTarget);
             if (w === "Forvaltningen" && depOne()) {
               location.hash = depOne().id;
               return;

@@ -591,7 +591,7 @@ function aspBar() {
   if (A.id === "kommune") {
     if (places().length) return itemChips(b);
   }
-  if (A.alt || A.dept || A.id === "tvillingen" || A.id === "borgerreisen" || A.id === "forbedring") return kindChips(b);
+  if (A.alt || A.dept || A.id === "tvillingen" || A.id === "borgerreisen" || /^(forbedring|prototyper)$/.test(A.id)) return kindChips(b);
   if (rowsMode()) return altChips(b);
   b.className = "";
   const has = ASP.slice(2, -1).filter((a) => aspCols(a).length); // one theme alone is no choice

@@ -477,31 +477,45 @@ const mk = (t, w) => {
 // At the top of the left side: which part of the surface, or which department.
 function subRail() {
   const n = NAV.find((x) => x[1].includes(partOf(A.id))),
-    B2 = $("sub");
+    B2 = $("sub"),
+    has = !!surf("forbedring"),
+    imp = has && IMPS.includes(A.id),
+    btn = (id, on, go, [w, sign]) =>
+      el(
+        "button",
+        { type: "button", "aria-pressed": on, "aria-label": PART[id], title: PART[id], onclick: go },
+        ico(sign, 20),
+        el("span", {}, w),
+      ),
+    to = (id) => () => {
+      location.hash = id;
+    },
+    L = (n?.[1] || []).filter((x) => (!IMPS.includes(x) || (!has && !!surf(x))) && (!x.startsWith("alt-") || x === A.id)),
+    can2 = has && IMPHOMES.includes(n?.[0]);
   B2.replaceChildren(
-    ...(n && (!n[1].some((x) => x.startsWith("alt-")) || n[1].length > 2 || A.alt) && n[1].length > 1
+    ...(n && (L.length > 1 || can2)
       ? [
           el(
             "div",
             { class: "seg", role: "group", "aria-label": n[0] },
-            n[1]
-              .filter((x) => !x.startsWith("alt-") || x === A.id)
-              .map((id) =>
-                el(
-                  "button",
-                  {
-                    type: "button",
-                    "aria-pressed": A.id === id,
-                    "aria-label": PART[id],
-                    title: PART[id],
-                    onclick: () => {
-                      location.hash = id;
-                    },
-                  },
-                  ico(PARTI[id][1], 20),
-                  el("span", {}, PARTI[id][0]),
-                ),
+            L.map((id) =>
+              btn(
+                id,
+                !imp && (A.id === id || partOf(A.id) === id),
+                to(imp && impGo.from && partOf(impGo.from) === id ? impGo.from : id),
+                PARTI[id],
               ),
+            ),
+            can2 ? btn("forbedring", imp, () => imp || impGo(), ["Forbedre", "up"]) : null,
+          ),
+        ]
+      : []),
+    ...(imp
+      ? [
+          el(
+            "div",
+            { class: "seg in", role: "group", "aria-label": "Forbedre" },
+            IMPS.filter((id) => surf(id)).map((id) => btn(id, A.id === id, to(id), PARTI[id])),
           ),
         ]
       : []),

@@ -139,7 +139,7 @@ function impRows() {
     F.sort((a, b) => a.w - b.w);
     put("rydding", {
       name: "Rett " + (F.length === 1 ? "feilen" : nf(F.length) + " feil") + " i " + (d == null ? F[0].law : lawN2(DATA.docs[d][0])),
-      kk: svc.length ? [1, 2] : [1],
+      kk: [1, ...(svc.length ? [2] : []), ...(svc.some((k) => evOf.has(k)) ? [0] : [])],
       step: ready === F.length ? 2 : 1,
       docs: d == null ? [] : [d],
       svc,
@@ -374,6 +374,25 @@ function impSurface() {
     ],
   };
 }
+/* The ones that can be tried, as a surface of their own */
+function protoSurface() {
+  const X = impSurface();
+  return {
+    ...X,
+    id: "prototyper",
+    name: "Prototyper",
+    title: "Hvordan kan det se ut når det er enklere?",
+    about: "Prototyper du kan prøve nå. Sakene er oppdiktet, reglene er ekte. Ingen av dem er i drift.",
+    rows: [],
+    kpis: (rows) => [
+      [nf(rows.length), "prototyper i utvalget", null, "sol"],
+      [nf(rows.filter((r) => r.step === 4).length), "går hele veien fra start til vedtak", null, "svc"],
+      [nf(rows.filter((r) => r.sign).length), "gjelder en livshendelse Digdir arbeider med", null, "law"],
+    ],
+    views: [["Galleri", "gallery", ""], ...X.views.slice(1)],
+    actions: X.actions.filter((a) => a.id === "digdir"),
+  };
+}
 /* The improvements rest on the ties of the journey, which are read when somebody asks for them */
 async function impReady() {
   if (!A) open("tvillingen");
@@ -381,6 +400,7 @@ async function impReady() {
   const X = surf("forbedring");
   if (!X || X.rows.length) return;
   X.rows.push(...impRows());
+  surf("prototyper").rows.push(...X.rows.filter((r) => r.step >= 3));
   for (const r of X.rows) {
     if (r.imp === "ide") continue; // an idea about a hundred rules says little of each of them
     for (const n of [
@@ -401,12 +421,23 @@ function impSoon() {
   impSoon.on = 1;
   impReady().then(() => sel && !osel && detail());
 }
-/* ---- The button at the left, the same on every surface: it leads to the one workbench, seen from where one stands ---- */
-let IMPFROM = null;
+/* ---- The way in: "Forbedre" stands in the switch of five of the surfaces, and leads to the one workbench, seen from where one stands. The workbench has four parts: all the
+   improvements, the errors in the rules, the prototypes and Lovlab. They belong to the surface one came from, so that the switch at the top still shows where one is. ---- */
+const IMPS = ["forbedring", "feil", "prototyper", "lovlab"],
+  IMPHOMES = ["Borgerreisen", "Lovverk", "Tjenester", "Forvaltningen", "Kommune"];
+function impHome(name) {
+  const at = NAV.findIndex((n) => n[1].includes("forbedring")),
+    to = NAV.findIndex((n) => n[0] === (name || store.imph));
+  if (name) store.imph = name;
+  if (at < 0 || to < 0 || at === to) return;
+  NAV[at][1].splice(0, 99, ...NAV[at][1].filter((x) => !IMPS.includes(x)));
+  NAV[to][1].push(...IMPS);
+}
 function impGo() {
   const way = A.dept ? null : IMPWAY[partOf(A.id)], // a ministry has a part in all of them
     dep = A.dept ? A.name : null;
-  IMPFROM = { id: A.id, name: PARTI[A.id]?.[0] || A.name };
+  impHome(navN());
+  impGo.from = A.id;
   addEventListener(
     "hashchange",
     () => {
@@ -424,24 +455,6 @@ function impGo() {
     { once: true },
   );
   location.hash = "forbedring";
-}
-function impBtn() {
-  let b = $("impb");
-  if (!b) {
-    b = el("div", { id: "impb" });
-    $("sub").after(b);
-  }
-  const here = A.id === "forbedring";
-  b.hidden = !surf("forbedring") || !!A.sim;
-  b.replaceChildren(
-    here
-      ? el(
-          "button",
-          { type: "button", class: "btn", onclick: () => (location.hash = IMPFROM?.id || "tvillingen") },
-          "← Tilbake til " + (IMPFROM?.name || "Tvillingen"),
-        )
-      : el("button", { type: "button", class: "impb", onclick: impGo }, ico("bulb", 20), el("span", {}, "Forbedre og forenkle")),
-  );
 }
 /* ---- The workbench as a picture: one column for each step ---- */
 const isBench = () => A?.views[S.view]?.[1] === "bench";
@@ -527,6 +540,104 @@ function benchDraw() {
             : null,
         );
       }),
+    ),
+  );
+}
+/* ---- The prototypes as a gallery: what it is today, what it can be, and a way to try it. Last stands what could be built next. ---- */
+const isGallery = () => A?.views[S.view]?.[1] === "gallery",
+  impTry = (r) => (r.liv0 != null ? protoGo(r.liv0) : openWin(r.sol[0]));
+/* Services that people meet in the most events, where they must send something in, and that no whole prototype is made for */
+function nextToBuild() {
+  const n = new Map(),
+    has = new Set(
+      surf("prototyper")
+        .rows.filter((r) => r.step === 4)
+        .flatMap((r) => r.svc),
+    );
+  LIV.forEach((e, i) => evFlow(i).K.forEach((k) => n.set(k, [...(n.get(k) || []), i])));
+  return [...n]
+    .filter(([k]) => !has.has(k) && asks(DATA.services[k][4]).how === "s")
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, 8);
+}
+function galleryDraw() {
+  const on = isGallery();
+  let box = $("gal");
+  $("stage").classList.toggle("gl", on);
+  if (!on) {
+    if (box) box.hidden = true;
+    return;
+  }
+  if (!box) {
+    box = el("section", { id: "gal", "aria-label": "Prototyper" });
+    $("stage").append(box);
+  }
+  box.hidden = false;
+  const key = vis.map((r) => r.id).join();
+  if (box.dataset.key === key) {
+    box.querySelectorAll(".gc").forEach((c) => c.classList.toggle("on", !!sel && c.dataset.r === sel.id));
+    return;
+  }
+  box.dataset.key = key;
+  const pair = (a, z, w) => el("span", {}, el("b", {}, nf(a) + " → " + nf(z)), " " + w);
+  box.replaceChildren(
+    el("header", {}, el("h3", {}, "Prøv dem")),
+    el("p", { class: "soft" }, "Tallene er i dag → målet, for én person på det meste. KI har talt."),
+    el(
+      "div",
+      { class: "gcs" },
+      vis
+        .toSorted((a, b) => b.step - a.step || b.rank - a.rank)
+        .map((r) => {
+          const b = r.liv0 != null ? burden(r.liv0) : null;
+          return el(
+            "article",
+            { class: "gc" + (sel === r ? " on" : ""), "data-r": r.id },
+            el(
+              "button",
+              { type: "button", class: "gm", onclick: () => choose(r) },
+              el("span", { class: "gs" }, r.liv0 != null ? nsign("h" + r.liv0, 26) : rsign("svc", 26)),
+              el("small", {}, r.liv0 != null ? LIV[r.liv0].w + (r.sign ? " · Digdir" : "") : "Tjeneste"),
+              el("b", {}, r.name),
+              el(
+                "span",
+                { class: "gn" },
+                b
+                  ? [pair(b.forms, 1, "skjemaer"), pair(b.co + 1, 1, "organer")]
+                  : el(
+                      "span",
+                      {},
+                      el("b", {}, nf(r.holes.length || r.asks.length)),
+                      r.holes.length ? " hull funnet i reglene" : " spørsmål må avgjøres",
+                    ),
+              ),
+            ),
+            el(
+              "button",
+              { type: "button", class: r.step === 4 ? "pri" : "btn", onclick: () => impTry(r) },
+              r.step === 4 ? "Prøv hele" : "Prøv",
+            ),
+          );
+        }),
+    ),
+    el("header", {}, el("h3", {}, "Neste å bygge")),
+    el("p", { class: "soft" }, "Tjenestene folk møter i flest livshendelser, som krever et skjema og ikke har en hel prototype ennå."),
+    el(
+      "div",
+      { class: "gcs nx" },
+      nextToBuild().map(([k, I]) =>
+        el(
+          "article",
+          { class: "gc" },
+          el(
+            "button",
+            { type: "button", class: "gm", onclick: () => openWin(surf("tjenester").rows[k]) },
+            el("small", {}, impMun(k) ? "Kommunal tjeneste" : "Statlig tjeneste"),
+            el("b", {}, DATA.services[k][0]),
+            el("span", { class: "gn" }, times(I.length, "livshendelse", "livshendelser")),
+          ),
+        ),
+      ),
     ),
   );
 }

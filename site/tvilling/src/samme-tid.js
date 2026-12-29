@@ -1263,7 +1263,7 @@ const FG = {
             : r.temas || [],
   fltOn = () => Object.entries(flt(navN())).filter(([k, v]) => v.length && fltHas(k) && !(k === "dep" && A.dept)),
   fltOk = (r, skip) => {
-    if (!ORG || A.sim) return true;
+    if (!ORG || A.sim || (IMPS.includes(A.id) && navN() !== "Lovverk")) return true; // the filters of a surface do not follow into the improvements
     for (const [k, v] of fltOk.on || (fltOk.on = fltOn())) {
       if (
         k === skip ||

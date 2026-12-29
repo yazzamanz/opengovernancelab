@@ -9,12 +9,17 @@ const pkNow = () => (PK && PK.a === A.id && PK.v === S.view ? PK : null),
     return p?.ids ? vis.filter((r) => p.ids.has(r.id)) : vis;
   },
   rowOn = (r) => (pkNow()?.mark ? PK.mark === r.id : sel === r);
+/* While the timeline plays, the table under a pointer stands still. A press is an answer the reader waits for, so it is drawn all the same. */
+function drawRows() {
+  table.id = "";
+  table();
+}
 function pkOff() {
   if (!PK) return;
   PK = null;
   shown = 60;
   pills();
-  table();
+  drawRows();
 }
 /* `rows`: what belongs to the thing that was pressed. With none of them in the table, the table stays as it is. */
 function pkSet(w, rows) {
@@ -24,7 +29,7 @@ function pkSet(w, rows) {
   PK = { a: A.id, v: S.view, w, ids: new Set(L.map((r) => r.id)) };
   shown = 60;
   pills();
-  table();
+  drawRows();
   $("rows").scrollTop = 0;
 }
 /* The row is marked, and the table is moved to it when it is out of sight. The page itself does not move. */
@@ -40,7 +45,7 @@ function seeRow(r, mark) {
   if (i < 0) return;
   if (i >= shown) {
     shown = i + 20;
-    table();
+    drawRows();
   }
   const R = $("rows"),
     T = [...R.querySelectorAll("tbody tr")];
@@ -76,7 +81,7 @@ function pkFrom(r) {
   if (!r) return;
   if (r.dep != null && r.ghost && String(r.id).startsWith("st"))
     return pkSet(
-      depName(r.dep),
+      depName(r.dep).replace(/departementet$/, "dep."),
       A.rows.filter((x) => x.dep === r.dep),
     );
   const v = r.lag?.k === "folk" && FOLK?.s.find((q) => q.n === r.lag.name);

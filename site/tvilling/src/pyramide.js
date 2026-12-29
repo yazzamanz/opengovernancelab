@@ -901,7 +901,7 @@ function context() {
   const V = shownCols()
       .map((i) => A.cols[i])
       .filter((c) => c !== SOURCE),
-    L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : vis,
+    L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : tabRows(),
     cell = (x) =>
       String(x ?? "")
         .replace(/\|/g, "/")
@@ -1159,7 +1159,7 @@ async function route() {
     try {
       const o = await unpack64(h);
       if (o.i === "borgerreisen") await lifeReady();
-      if (o.i === "forbedring") await impReady();
+      if (o.i === "forbedring" || o.i === "prototyper") await impReady();
       if (!A) open(o.i);
       putView(o);
     } catch {
@@ -1168,7 +1168,7 @@ async function route() {
     }
   } else {
     if (h === "borgerreisen") await lifeReady();
-    if (h === "forbedring") await impReady();
+    if (h === "forbedring" || h === "prototyper") await impReady();
     open(h);
   }
 }
@@ -1356,7 +1356,7 @@ function folkTable() {
 }
 function sheet() {
   const V = A.cols.filter((c, i, L) => !c.mo && L.findIndex((q) => q.h === c.h) === i),
-    L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : vis,
+    L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : tabRows(),
     q = (x) => {
       let s = String(x ?? "");
       if (/^[=+\-@\t]/.test(s) && !/^-?[\d.,]+$/.test(s)) s = "'" + s;
@@ -1967,7 +1967,7 @@ const fit = new ResizeObserver(() => {
 const NAV = [
     ["Tvillingen", ["tvillingen"]],
     ["Borgerreisen", ["borgerreisen"]],
-    ["Lovverk", ["lover", "lovendringer", "stortinget", "feil", "lovlab"]],
+    ["Lovverk", ["lover", "lovendringer", "stortinget", "forbedring", "feil", "prototyper", "lovlab"]],
     ["Tjenester", ["tjenester", "skjemaer", "losninger"]],
     ["Forvaltningen", ["departement"]],
     ["Kommune", ["kommune"]],
@@ -1982,6 +1982,10 @@ const NAV = [
     tjenester: "Tjenester",
     skjemaer: "Skjemaer",
     losninger: "Løsninger",
+    borgerreisen: "Livshendelsene",
+    departement: "Departementene",
+    forbedring: "Alle forbedringer",
+    prototyper: "Prototyper",
   },
   ROLES = [
     [

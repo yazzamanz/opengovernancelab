@@ -1,29 +1,11 @@
 /* The way to the workbench for improvements, and the workbench */
-#impb {
-  margin: 0 0 12px;
+#sub .seg.in {
+  margin-top: 6px;
+  background: none;
+  border-style: dashed;
 }
-#impb .impb {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(90deg, #0a7a5c, #0b62c4);
-  cursor: pointer;
-}
-#impb .impb:hover {
-  filter: brightness(1.1);
-}
-#impb .impb svg {
-  flex: none;
-}
-#stage.bn > :not(#bench, #views, #vp) {
+#stage.bn > :not(#bench, #views, #vp),
+#stage.gl > :not(#gal, #views, #vp) {
   display: none !important;
 }
 #bench {
@@ -37,7 +19,7 @@
 #bench[hidden] {
   display: none;
 }
-#stage.bn #views {
+#stage:is(.bn, .gl) #views {
   z-index: 7;
 }
 #bench header {
@@ -124,4 +106,92 @@
     flex: 0 0 100%;
     line-height: 38px;
   }
+}
+/* The prototypes as a gallery */
+#gal {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-bottom: 16px;
+  background: var(--stage);
+}
+#gal[hidden] {
+  display: none;
+}
+#gal header {
+  padding: 14px 18px 10px;
+}
+#gal h3 {
+  margin: 0;
+  font-size: 19px;
+}
+#gal > p {
+  margin: -6px 18px 10px;
+}
+#gal .gcs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 12px;
+  padding: 0 18px;
+}
+#gal .gc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+#gal .gc:hover,
+#gal .gc.on {
+  border-color: var(--accent);
+}
+#gal .gm {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  align-content: start;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+#gal .gs {
+  color: var(--accent);
+}
+#gal .gs svg {
+  fill: currentColor;
+}
+#gal small {
+  font-size: 13px;
+  color: var(--soft);
+}
+#gal .gm > b {
+  font-size: 16px;
+  line-height: 1.3;
+}
+#gal .gn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+#gal .gn b {
+  color: var(--ink);
+}
+#gal .gc > :is(.pri, .btn) {
+  align-self: start;
+}
+#gal header:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--stage);
 }

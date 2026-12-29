@@ -55,7 +55,7 @@ console.log(JSON.stringify([a.length, [..."lsk"].map((t) => a.some((x) => x[0] =
 
 def test_the_journey_is_a_choice_on_every_surface_with_rows_and_marks_what_ai_tied():
     pictures = (SRC / "flere-bilder.js").read_text("utf-8")
-    assert 'if (!/^(simnorge|borgerreisen|forbedring)$/.test(u.id)) u.views.push(...RSTYLE.map(([k, w]) => [w, "reise", "", "life", k]));' in pictures
+    assert 'if (!/^(simnorge|borgerreisen|forbedring|prototyper)$/.test(u.id)) u.views.push(...RSTYLE.map(([k, w]) => [w, "reise", "", "life", k]));' in pictures
     rooms = (SRC / "reise-rom.js").read_text("utf-8")
     assert 'L.push("Stiplet: KI har koblet dem");' in rooms and "x.way ? [2, 7] : x.ki ? [9, 6] : []" in rooms and "hot.ki || hot.way ? [10, 6] : []" in rooms.replace("(hot.ki || hot.way)", "hot.ki || hot.way")
     assert '" KI har koblet dem. Ikke validert."' in rooms
@@ -196,7 +196,7 @@ def test_borgerreisen_is_one_table_with_what_two_boards_had():
     assert {"Alder", "I året", "Skjemaer", "Koordineringer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde for én", "Byrde i året", "Timer i året", "Forslaget", "Prototype",
             "Takt", "I det nå", "Blir i, år", "Organer", "Overleveringer i året", "Tjenester", "Lover og forskrifter", "Feil funnet av KI", "Om 30 år"} <= heads
     assert '["Borgerreisen", ["borgerreisen"]],' in (SRC / "pyramide.js").read_text("utf-8")
-    assert "if (LIFE) U.push(lifeSurface(), impSurface());" in (SRC / "om.js").read_text("utf-8"), "without the numbers there is no button that leads nowhere"
+    assert "if (LIFE) U.push(lifeSurface(), impSurface(), protoSurface());" in (SRC / "om.js").read_text("utf-8"), "without the numbers there is no button that leads nowhere"
 
 
 def test_the_quality_of_life_leads_only_to_events_that_are_here_and_says_that_ai_tied_them():

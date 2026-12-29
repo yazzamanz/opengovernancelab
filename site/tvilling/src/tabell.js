@@ -276,7 +276,7 @@ function pills() {
       f &&
       !(
         c.role === "kind" &&
-        (A.id === "min" || A.alt || A.dept || A.id === "tvillingen" || A.id === "borgerreisen" || A.id === "forbedring")
+        (A.id === "min" || A.alt || A.dept || A.id === "tvillingen" || A.id === "borgerreisen" || /^(forbedring|prototyper)$/.test(A.id))
       )
     )
       if (c.h !== SOLH) P2.push([c.h, fWords(c, f), () => setF(c, null), c]);
@@ -309,7 +309,7 @@ function pills() {
     ...(P2.length ||
     S.cf?.[SOLH] ||
     pkNow()?.ids ||
-    ((A.id === "min" || A.alt || A.id === "borgerreisen" || A.id === "forbedring") && S.kinds.size < A.kinds.length) ||
+    ((A.id === "min" || A.alt || A.id === "borgerreisen" || /^(forbedring|prototyper)$/.test(A.id)) && S.kinds.size < A.kinds.length) ||
     S.only === "lit" ||
     whoN() ||
     fltOn().length ||

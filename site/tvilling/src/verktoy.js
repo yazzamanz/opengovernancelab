@@ -19,6 +19,8 @@ const old = (at) => new URL("../#" + at, location.href).href,
   TOOLS = {
     tvillingen: ["konsekvens", "landet", "stortinget"],
     borgerreisen: ["innbygger", "horing", "paragraf"],
+    forbedring: ["innbygger", "horing", "paragraf"],
+    prototyper: ["innbygger", "horing", "paragraf"],
     lover: ["konsekvens", "jurist", "paragraf"],
     lovendringer: ["horing", "naering", "stortinget"],
     stortinget: ["stortinget", "horing"],
