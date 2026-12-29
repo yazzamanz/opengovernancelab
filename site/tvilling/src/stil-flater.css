@@ -2447,6 +2447,58 @@ td .kib {
   gap: 3px;
   align-items: center;
 }
+/* The other language, and what the English page says of itself */
+#unoff {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: var(--t1);
+  white-space: nowrap;
+  overflow: hidden;
+  color: #3a2c00;
+  background: #ffe08a;
+}
+#unoff ~ #app {
+  height: calc(100dvh - 26px);
+}
+#top .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--t2);
+  color: #dbe6f5;
+  text-decoration: none;
+}
+#top .lang:hover {
+  background: #ffffff1c;
+}
+#top .lang i {
+  display: flex;
+}
+#top .lang svg {
+  border-radius: 2px;
+}
+@media (max-width: 760px) {
+  #unoff {
+    display: block;
+    height: auto;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+  #unoff ~ #app {
+    height: auto;
+  }
+  #top .lang {
+    padding: 0 6px;
+  }
+}
 #top #fbb,
 #top #omb {
   display: inline-flex;
@@ -2950,4 +3002,8 @@ th .kim {
 }
 #app:has(#subk:not([hidden])) {
   --th: clamp(256px, 33vh, 366px);
+}
+/* English words are longer in some of the buttons */
+html[lang="en"] #rail #qs.qn {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }

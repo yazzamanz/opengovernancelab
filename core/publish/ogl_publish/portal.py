@@ -17,23 +17,25 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
 
 PARTS = "parts"  # the folder of the parts that come later
 INCLUDE = re.compile(r"^<!-- include: ((?:portal/)?[A-Za-z0-9_-]+\.(?:css|js)) -->\n", re.M)
 LATER = re.compile(r"^<!-- later: ([a-z]+) -->\n(.*?)^<!-- later ends -->\n", re.M | re.S)
 LATER_MARK = re.compile(r"^<!-- later(?:: [a-z]+| ends) -->\n", re.M)
+Change = Callable[[str, str], str]  # (the name of a part, its text) -> its text, for a page in another language
 LATER_LIST = "const LATER = {};\n"  # in core.js: where the page keeps the names of the files
 
 
-def join(src: Path) -> str:
+def join(src: Path, change: Change | None = None) -> str:
     """The page made from ``src/page.html`` and the parts it names. A part named twice, or missing, is an error."""
-    return LATER_MARK.sub("", _included(src))
+    return LATER_MARK.sub("", _included(src, change))
 
 
-def split(src: Path) -> tuple[str, dict[str, str]]:
+def split(src: Path, change: Change | None = None) -> tuple[str, dict[str, str]]:
     """The page without the parts that come later, and those parts as files: ``{"parts/sim-1a2b3c4d5e.js": text}``."""
-    joined, texts = _included(src), {}
+    joined, texts = _included(src, change), {}
     names: dict[str, list[str]] = {}
     # A line of its own begins the style of the page, and another the script: what stands before the script is style.
     script = joined.index("<script>") if "<script>" in joined else len(joined)
@@ -55,9 +57,11 @@ def split(src: Path) -> tuple[str, dict[str, str]]:
     return page, files
 
 
-def _included(src: Path) -> str:
+def _included(src: Path, change: Change | None = None) -> str:
     """``src/page.html`` with each part in the place of its line."""
     page = (src / "page.html").read_text("utf-8")
+    if change:
+        page = change("page.html", page)
     seen: set[str] = set()
 
     def part(match: re.Match[str]) -> str:
@@ -66,6 +70,8 @@ def _included(src: Path) -> str:
             raise ValueError(f"portal part {name} is included twice")
         seen.add(name)
         text = (src.parents[1] / "portal" / "src" / name[7:] if name.startswith("portal/") else src / name).read_text("utf-8")
+        if change:
+            text = change(name, text)
         return text if text.endswith("\n") else text + "\n"
 
     joined = INCLUDE.sub(part, page)

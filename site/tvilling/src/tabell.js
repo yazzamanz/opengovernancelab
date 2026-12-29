@@ -705,7 +705,7 @@ function table() {
           "Merket ",
           kim(),
           ": " +
-            [...kis.map((c) => c.h), ...(air ? ["rader"] : [])].join(", ") +
+            [...kis.map((c) => asShown(c.h)), ...(air ? ["rader"] : [])].join(", ") +
             ". Laget eller koblet av KI (" +
             MIXED +
             ", " +

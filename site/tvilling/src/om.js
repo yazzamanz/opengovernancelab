@@ -391,7 +391,7 @@ const KAP = () => LAG.kabel?.links || [],
   kTime = () => {
     const d = new Date(LAG.kabel.t);
     return d
-      .toLocaleString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+      .toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
       .replace(" kl. ", " kl. ");
   },
   kDir = (v) => (Math.abs(v) < 1 ? "står stille" : v > 0 ? "ut av Norge" : "inn til Norge"),
@@ -623,7 +623,7 @@ function kBody(l) {
     V = l.m.slice((y0 - kY0()) * 12).map((m) => (m ? m[0] - m[1] : null)),
     h0 = new Date(LAG.kabel.h0),
     hr = (i) => new Date(+h0 + i * 36e5),
-    HF = (d) => d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short", day: "numeric", month: "short", hour: "2-digit" }),
+    HF = (d) => d.toLocaleString(LOC, { timeZone: "Europe/Oslo", weekday: "short", day: "numeric", month: "short", hour: "2-digit" }),
     pc = Math.round((Math.abs(l.now) / l.cap[l.now > 0 ? 0 : 1]) * 100),
     leg = () => el("p", { class: "klg" }, el("i", { class: "ut" }), "Ut av Norge", el("i", { class: "inn" }), "Inn til Norge");
   return [
@@ -649,7 +649,7 @@ function kBody(l) {
       "Flyten hver time de siste sju døgnene",
       (i) =>
         hr(i).getUTCHours() === 23 && i > 4 && i < 160
-          ? hr(i + 1).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", weekday: "short" })
+          ? hr(i + 1).toLocaleString(LOC, { timeZone: "Europe/Oslo", weekday: "short" })
           : "",
       (i, v) => HF(hr(i)) + ": " + nf(Math.abs(v)) + " MW" + (v > 0 ? " ut" : v < 0 ? " inn" : ""),
     ),
@@ -689,7 +689,7 @@ function kBody(l) {
               y +
                 (LAG.kabel.since?.startsWith(y + "-") ? ", fra " + say(num(LAG.kabel.since)).replace(" " + y, "") : "") +
                 (y === new Date(LAG.kabel.t).getFullYear()
-                  ? ", til " + new Date(LAG.kabel.t).toLocaleDateString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "long" })
+                  ? ", til " + new Date(LAG.kabel.t).toLocaleDateString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "long" })
                   : "") +
                 kHole(l, y),
             ),
@@ -827,7 +827,7 @@ const kLeg = () => {
     w = !LAG.kabel?.t
       ? ""
       : kNow()
-        ? d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+        ? d.toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
         : ((m) => M[m % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
   return [
     [C.accent, "Strøm ut, " + w],
@@ -962,6 +962,7 @@ function setDay() {
         ico("info", 17),
         el("span", {}, "Om"),
       ),
+      langLink(),
       el("button", {
         type: "button",
         id: "dn",

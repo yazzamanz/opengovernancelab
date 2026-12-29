@@ -7,7 +7,7 @@ const TX = () => {
   short = (d) =>
     A.yearly
       ? iso(d).slice(0, 4)
-      : new Date(T0 + d * 864e5).toLocaleDateString("nb-NO", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+      : new Date(T0 + d * 864e5).toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
   snap = (d) =>
     A.yearly
       ? A.yearly

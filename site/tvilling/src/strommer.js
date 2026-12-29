@@ -1187,6 +1187,7 @@ function squares(L, x, y, w, h) {
   return out;
 }
 function lines2(w, max, font) {
+  w = asShown(w);
   g.font = font;
   const W2 = w.split(" "),
     L = [];

@@ -262,7 +262,7 @@ function folkTies(id, add) {
     DATA.services.forEach((_, k) => {
       const w = (ORG.a[k] || []).find((x) => A2.has(x)),
         v = FOLK.s.find((q) => USESVC[q.id]?.[0].includes(DATA.services[k][4])); // counted users say more than the group it is meant for
-      if (w != null && (!v || useN(v, y, "", n) > 500)) add("s" + k, "for " + ORG.an[w].toLowerCase(), RG.svcKom.get(k)?.length || 0, 1);
+      if (w != null && (!v || useN(v, y, "", n) > 500)) add("s" + k, "for " + asShown(ORG.an[w]).toLowerCase(), RG.svcKom.get(k)?.length || 0, 1);
     });
     post(SEGMON[n]);
     if (n) add("g" + (n - 1), "livet før", 2);
@@ -295,7 +295,7 @@ function folkTies(id, add) {
     SEG.forEach((_, k) => {
       const w = (ORG.a[n] || []).find((x) => au(k).includes(x));
       if (v) useN(v, y, "", k) > 500 && add("g" + k, about(useN(v, y, "", k)) + " " + v.many, useN(v, y, "", k), 1);
-      else if (w != null) add("g" + k, "for " + ORG.an[w].toLowerCase(), segN(k, y), 1);
+      else if (w != null) add("g" + k, "for " + asShown(ORG.an[w]).toLowerCase(), segN(k, y), 1);
     });
   }
   if (id[0] === "k" && FOLK.k[id.slice(1)]) {

@@ -32,7 +32,7 @@ const lit = (r) =>
       : A.notime || r.still || A.yearly || r.wait || r.hits.some((h) => h >= S.from && h <= S.t),
   weight = (r) => (A.weight ? A.weight(r, S.t) : 1);
 /* What the reader has set is kept in this browser: for each surface its choices, picture, columns and ticked rows, and which surface was open. A period with a name is kept by its name, so "the last 12 months" stays the last 12. */
-const STORE = "lovgraf.tvilling-valg",
+const STORE = "lovgraf.tvilling-valg" + (EN ? "-en" : ""),
   periods = () =>
     A.clk === "life"
       ? [
@@ -597,7 +597,7 @@ function narrow(jump) {
   vis = base.filter(
     (r) =>
       (!F || F.has(r)) &&
-      (!q || r.name.toLowerCase().includes(q) || (r.area || "").toLowerCase().includes(q) || (r.who || "").toLowerCase().includes(q)) &&
+      (!q || (EN ? asShown(r.name) + " " + r.name : r.name).toLowerCase().includes(q) || (r.area || "").toLowerCase().includes(q) || (r.who || "").toLowerCase().includes(q)) &&
       (S.only !== "lit" || lit(r)) &&
       (S.only !== "checked" || checked.has(r.id)) &&
       (!A.only || lit(r)),

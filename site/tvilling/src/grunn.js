@@ -1,3 +1,23 @@
+/* The English page is this one with other texts, put in when it is built (ogl_publish/english.py). WORDS holds what can only be changed when it is shown: a text that is also a
+   value in the data, or a name in the code. */
+const EN = false,
+  WORDS = {};
+const LOC = EN ? "en-GB" : "nb-NO";
+const asShown = (t) => {
+  if (!EN || typeof t !== "string") return t;
+  const k = t.trim(),
+    one = (s) => (Object.hasOwn(WORDS, s) ? WORDS[s] : /\p{L}/u.test(s) ? null : s);
+  if (!k) return t;
+  let to = one(k);
+  if (to == null) {
+    const k0 = k.split(/( · |, |: | \(|\)|\s?…$| ↗$| (?=[\d−+–])|(?<=\d) )/);
+    const P = k0.map((s, i) => (i % 2 ? s : one(s)));
+    // Of a list, what is known is changed and the rest stands
+    const n = P.filter((s) => s == null).length;
+    to = !n ? P.join("") : k.length < 200 && n * 4 <= P.length + 1 ? P.map((s, i) => s ?? k0[i]).join("") : null;
+  }
+  return to == null || to === k ? t : t.replace(k, () => to);
+};
 const $ = (i) => document.getElementById(i),
   el = (t, a = {}, ...k) => {
     const e = document.createElement(t);
@@ -8,8 +28,8 @@ const $ = (i) => document.getElementById(i),
   },
   /* A number in words. One that is not nought is never written as "0": what is too small for the decimals asked for, gets one figure of its own (0,03). */
   nf = (n, d = 0) => {
-    const w = n.toLocaleString("nb-NO", { maximumFractionDigits: d });
-    return (Math.abs(n) > 1e-12 && !/[1-9]/.test(w) ? n.toLocaleString("nb-NO", { maximumSignificantDigits: 1 }) : w).replace(
+    const w = n.toLocaleString(LOC, { maximumFractionDigits: d });
+    return (Math.abs(n) > 1e-12 && !/[1-9]/.test(w) ? n.toLocaleString(LOC, { maximumSignificantDigits: 1 }) : w).replace(
       /\u00a0/g,
       " ",
     );
@@ -22,7 +42,7 @@ const T0 = Date.UTC(2014, 0, 1),
   M = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
   say = (d) => {
     const x = new Date(T0 + d * 864e5);
-    return x.getUTCDate() + ". " + M[x.getUTCMonth()] + " " + x.getUTCFullYear();
+    return x.getUTCDate() + (EN ? " " : ". ") + M[x.getUTCMonth()] + " " + x.getUTCFullYear();
   };
 // "Today" is the day the laws in this build were read (om.json), and the reader's own day until that is known. Every "last year" and
 // "from today" on the page is counted from it. NY is the first of January the page looks towards: the next one, and in January the one just past.
