@@ -50,7 +50,7 @@ If the person charged is acquitted, he shall be released immediately. The same a
 @@ 10 § 187a
 A person who is remanded in custody shall be released as soon as the court or the prosecuting authority finds that the reason for the remand in custody no longer exists, or when the time limit for remand in custody has expired.
 @@ 11 § 188
-Instead of remand in custody, the court may decide on a measure as mentioned in § 181, or on the provision of security by surety, deposit or charge.
+Instead of remand in custody, the court may decide on a measure as mentioned in § 181, or on the provision of security by surety, deposit or a charge over property.
 Instead of remand in custody, the court may decide on placement in an institution or a municipal housing unit. Such placement may only take place if the institution or the municipality consents.
 Consent to a decision under the second paragraph is nevertheless not necessary when the person charged at the time of the remand in custody has a severely deviant state of mind or a mental disability and is assumed to be exempt from punishment under Penal Code § 20 second paragraph letter a or c, cf. third paragraph. The assessment of whether the person charged is assumed to be exempt from punishment under Penal Code § 20 second paragraph letter a, cf. third paragraph must be based on an unambiguous expert report. The regional health authority in the region where the person charged is resident should be given the opportunity to state its views before the decision is made. The regional health authority otherwise decides in which institution the person charged shall stay. If the person charged has a mental disability, placement shall be in the specialist unit for compulsory care, cf. Penal Code § 63.
 When the person charged is to stay in an institution or a municipal housing unit, the court may determine that it shall be possible to hold the person charged there against his will and to bring him back if he absconds, if necessary by force and with assistance from a public authority.
@@ -79,7 +79,7 @@ When someone is suspected on reasonable grounds of an act that by law may carry 
 The same applies when someone is suspected of contravening Penal Code §§ 162, 323, 326, 334 or 353.
 A personal search may be made of persons other than the suspect when the suspicion concerns an act that by law may carry a penalty of imprisonment for more than 6 months, and special circumstances indicate that such a search should be made.
 @@ 18 § 196
-A search under the foregoing provisions may be made even if the suspect cannot be sentenced to a penalty because of the rules in Penal Code § 20. This also applies when the condition has meant that the suspect has not shown guilt.
+A search under the foregoing provisions may be made even if the suspect cannot be sentenced to a penalty because of the rules in Penal Code § 20. This also applies when the condition has meant that the suspect has not acted culpably.
 @@ 19 § 197
 Without the written consent of the person concerned, a search under §§ 192, 194 and 195 may only be made following a decision by the court.
 If there is danger in delay, the decision may be made by the prosecuting authority. In the case of a search of editorial premises or the like, such a decision shall be made by the public prosecutor, and only if it is probable that the investigation will suffer substantially if one were to wait for the court's decision.
@@ -90,7 +90,7 @@ Without a decision as mentioned in § 197, a police officer may make a search:
 2. when the suspect is found or pursued in the act or on a fresh trail, or
 3. when there is strong suspicion of an act that by law may carry a penalty of imprisonment for more than 6 months, and there is an imminent risk that the purpose of the search will otherwise be defeated.
 A personal search of persons other than the suspect may nevertheless not be made without consent or a decision as mentioned in § 197. The first paragraph number 3 does not apply to a search of editorial premises or the like.
-A police officer who, according to the decision of the prosecuting authority or the court, is to arrest a suspect may for this purpose make a search of his home or premises, or at a place where there is particular reason to assume that he is staying.
+A police officer who, according to the decision of the prosecuting authority or the court, is to arrest a suspect may for this purpose make a search of his home or premises, or at a place where there is particular reason to assume that he is present.
 @@ 21 § 199
 The search is carried out by the police as far as possible in the presence of a witness, who must not be disqualified under the rules in Courts of Justice Act § 110 second paragraph.
 A report on the search shall be drawn up on the spot or as soon as possible, and it shall be countersigned by the witness.
@@ -112,7 +112,7 @@ When the time limit for deferred notification has expired and has not been exten
 When the police request the court's consent under this provision, § 216 d second paragraph applies correspondingly. If there is a great risk that the investigation will suffer from delay, an order from the prosecuting authority may take the place of an order of the court, but not beyond 24 hours. § 197 second paragraph second sentence and third paragraph and § 216 d apply correspondingly.
 Otherwise the provisions in chapter 15 apply as far as appropriate.
 @@ 25 § 201
-The search is made as considerately as the circumstances permit. Only in urgent cases should it be made on public holidays or at night (between 21:00 and 06:00), unless it concerns buildings or rooms to which there is general access also at such times.
+The search is made as considerately as the circumstances permit. Only in urgent cases should it be made on Sundays or public holidays or at night (between 21:00 and 06:00), unless it concerns buildings or rooms to which there is general access also at such times.
 When consideration for decency so indicates, a personal search shall be carried out by a person of the same sex as the person whom the search concerns.
 @@ 26 § 202
 Examinations for the purposes of investigation at a place of a kind other than that mentioned in § 192 may, without the consent of the owner or possessor, be made following a decision by the court, the prosecuting authority or – if there is danger in delay – an officer of the police.
@@ -121,7 +121,7 @@ When someone is suspected on reasonable grounds of an act or an attempt at an ac
 When the police make a determination under this provision, § 216 d second paragraph applies correspondingly.
 @@ 28 § 202c
 When someone is suspected on reasonable grounds of an act or an attempt at an act that by law may carry a penalty of imprisonment for 10 years or more, or that is covered by Penal Code §§ 121, 123, 125, 126, 127 cf. 123, § 128 first sentence, §§ 129, 130, 136, 136 a, 136 b, 145, 146 or 254, or that is covered by the Act on control of the export of strategic goods, services and technology, etc. § 5, the court may by order give the police permission to
-a. place technical tracking equipment in clothes or objects that the suspect is wearing,
+a. place technical tracking equipment in clothes or objects that the suspect has on his person,
 b. place technical tracking equipment in a bag or other hand luggage that the suspect is carrying, or
 c. break in to place technical tracking equipment as mentioned in this provision or in § 202 b.
 § 202 b first paragraph second sentence applies correspondingly.
@@ -147,12 +147,12 @@ Continuous or regularly repeated covert camera surveillance may be directed at p
 a. that by law may carry a penalty of imprisonment for 10 years or more, or
 b. that is covered by Penal Code §§ 121, 123, 125, 126, 127 cf. 123, § 128 first sentence, §§ 129, 130, 136, 136 a, 231, 254, 257, 311, 332 cf. 231, 335 cf. 231, 337 cf. 231 or 340 cf. 231, by the Act on control of the export of strategic goods, services and technology, etc. § 5 or by the Act on the entry of foreign nationals into the Realm and their stay here § 108 fifth paragraph.
 Permission is given by the court by order.
-Permission may only be given for a place where it must be assumed that the suspect will be staying.
+Permission may only be given for a place where it must be assumed that the suspect will be present.
 Permission may only be given if it must be assumed that such surveillance will be of substantial importance for clearing up the case, and that clearing it up will otherwise be made substantially more difficult.
 The rules in § 202 e second paragraph apply correspondingly.
 @@ 32 § 202g
 Permission may not be given to carry out surveillance of anyone's private home under the rules in this chapter.
-Permission for covert camera surveillance of a place where a lawyer, doctor, priest or others by experience conduct conversations of a highly confidential nature, or of editorial premises or a similar place where an editor or journalist conducts conversations of a professional nature, may only be given when there are special reasons, provided that the person concerned is not himself a suspect in the case. Such permission may only be given under the rules in §§ 202 e or 202 f.
+Permission for covert camera surveillance of a place where a lawyer, doctor, priest or others, as experience shows, conduct conversations of a highly confidential nature, or of editorial premises or a similar place where an editor or journalist conducts conversations of a professional nature, may only be given when there are special reasons, provided that the person concerned is not himself a suspect in the case. Such permission may only be given under the rules in §§ 202 e or 202 f.
 Permission for covert camera surveillance under §§ 202 e and 202 f is given for a specific period that may not be longer than strictly necessary, and that in any event may not exceed 4 weeks at a time.
 Unless otherwise decided in the determination on covert camera surveillance under §§ 202 e and 202 f, the police may pursuant to these provisions break in to place or remove equipment that is necessary to carry out the camera surveillance.
 A determination on covert camera surveillance is made without the suspect or the person otherwise affected by the determination being given the opportunity to state their views, and the determination is not communicated to them. In the case of permission under § 202 f, the suspect and the person who has control of the place shall nevertheless be notified of the surveillance when it has ended. The rules in § 216 j apply correspondingly.
@@ -167,7 +167,7 @@ The prohibition in the first paragraph does not apply to documents or anything e
 @@ 35 § 205
 Seizure of things that the possessor will not surrender voluntarily is decided by the prosecuting authority. The decision shall as far as possible be in writing and state what the case concerns, the purpose of the seizure and what it is to cover. An oral decision shall be written down as soon as possible. The rules in § 200 first paragraph apply correspondingly.
 When the prosecuting authority finds that there are special reasons, it may bring the question of seizure before the court. The rules in the first paragraph second to fourth sentences of this section and § 209 apply correspondingly to the court's decision on seizure. The provisions in § 208 first and third paragraphs also apply when seizure has been decided by the court under this paragraph.
-Documents or anything else about which the possessor is not obliged to testify except by special order of the court may not be seized without an order of the court, unless such a direction has already been given. If the police wish to take documents to the court for a determination of whether a seizure may be made, the documents shall be sealed in a closed envelope in the presence of a representative of the possessor.
+Documents or anything else about which the possessor is not obliged to testify except by special direction of the court may not be seized without an order of the court, unless such a direction has already been given. If the police wish to take documents to the court for a determination of whether a seizure may be made, the documents shall be sealed in a closed envelope in the presence of a representative of the possessor.
 @@ 36 § 206
 Without a decision by the prosecuting authority, a police officer may make a seizure when he carries out a decision on search or arrest, and otherwise when there is danger in delay. A seizure may be made by anyone when the suspect is found or pursued in the act or on a fresh trail.
 The seizure shall be reported to the prosecuting authority immediately. If the latter finds that the seizure should be maintained, it shall issue a written decision with such content as is mentioned in § 205 first paragraph second sentence.

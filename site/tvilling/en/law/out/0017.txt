@@ -136,7 +136,7 @@ If the aircraft is in distress, the commander shall do everything in his power t
 A person who serves as pilot of an aircraft or performs other service on an aircraft shall obey the orders of his superiors in the service, show care for the aircraft, the persons on board and the goods, and otherwise conscientiously perform his duties.
 @@ 32 § 6-11
 # Influence of alcohol etc.
-No one must serve or attempt to serve as pilot of an aircraft or on board when he or she is under the influence of alcohol or another intoxicating or narcotic substance, or when illness, medicinal products, fatigue or a similar cause makes the person unfit to perform the service in a safe manner.
+No one may serve or attempt to serve as pilot of an aircraft or on board when he or she is under the influence of alcohol or another intoxicating or narcotic substance, or when illness, medicinal products, fatigue or a similar cause makes the person unfit to perform the service in a safe manner.
 A person is in all cases regarded as under the influence of alcohol if he or she has
 1. an alcohol concentration in the blood that is greater than 0.2 per mille, or an amount of alcohol in the body that may lead to such a high alcohol concentration in the blood, or
 2. a greater alcohol concentration in exhaled breath than 0.1 milligrams per litre of air.
@@ -183,7 +183,7 @@ The Ministry may in regulations decide that §§ 6-11, 6-12 and 6-13 shall apply
 The Ministry may by regulations specify which types of personnel are covered by the first paragraph.
 @@ 41 § 7-4b
 # Implementation of convention provisions on liability for compensation
-The King may issue regulations that implement convention provisions on liability for compensation for providers of air navigation services and for persons who perform work for them.
+The King may issue regulations that implement convention provisions on the liability for compensation of providers of air navigation services and of persons who perform work for them.
 Rules issued under the first paragraph take precedence over other Norwegian legal rules on liability for compensation.
 @@ 42 § 7-5
 # Licence for landing sites

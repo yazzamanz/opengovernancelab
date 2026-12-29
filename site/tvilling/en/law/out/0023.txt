@@ -177,7 +177,7 @@ For a person who is not a Norwegian national or equated with a Norwegian nationa
 The prohibition of processing covers all further work on the catch on board the vessel after the catch has, where relevant, been bled, gutted and headed. Freezing without further work being done on the catch is nevertheless not regarded as processing.
 The prohibition of packing does not cover packing that is natural because the catch is to be frozen on board and then transported by the vessel. The packaging shall in that case be unsuitable for sale to consumers or other end users.
 The Directorate of Fisheries may make exceptions from the prohibition of processing, packing and transhipment when special reasons so indicate.
-For fish caught by Norwegians, the Directorate of Fisheries may also make exceptions from the prohibition of processing, packing and transhipment when consideration for sales conditions so indicates and consideration for production at the processing plants does not weigh against it. Exceptions may be granted only for a specific quantity, a specific case, a specific fish species or a specific period.
+For Norwegian-caught fish, the Directorate of Fisheries may also make exceptions from the prohibition of processing, packing and transhipment when consideration for sales conditions so indicates and consideration for production at the processing plants does not weigh against it. Exceptions may be granted only for a specific quantity, a specific case, a specific fish species or a specific period.
 @@ 43 § 23d
 # Exceptions from the prohibitions in specific areas
 In special cases the King may by regulations make exceptions from the provisions of this chapter for specific areas. The King may issue provisions that fishing activity granted such an exception shall wholly or partly not be subject to Norwegian legislation.
@@ -236,7 +236,7 @@ Local organisations have the right to make proposals when local regulations are 
 In committee areas the Directorate of Fisheries may appoint supervisors who by guidance and warnings shall work to prevent breaches of provisions laid down in or pursuant to the Act, and help to maintain peace and order on harvesting grounds.
 @@ 54 § 34
 # Duty to facilitate control on board vessels
-To facilitate control of provisions laid down in or pursuant to the Act or other marine resources legislation, the Ministry may by regulations prohibit or issue orders on
+To facilitate control of compliance with provisions laid down in or pursuant to the Act or other marine resources legislation, the Ministry may by regulations prohibit or issue orders on
 a. having on board or using gear
 b. how gear that is not in use shall be stored
 c. having on board or using equipment that may be used for sorting, grinding, dumping, discarding etc. of catches
@@ -304,7 +304,7 @@ d. that vessels that have not paid imposed inspector or observer costs may be re
 Claims under decisions under the second paragraph letter c are basis for enforcement by execution lien.
 @@ 68 § 48
 # The control tasks of the sales organisations
-Fish sales organisations under the Fish Sales Organisations Act shall control that provisions laid down in or pursuant to the Act are complied with. The control shall be limited to information that naturally follows from the sales organisation's activity under the Fish Sales Organisations Act, in particular control that catch removals and landed catches are in accordance with provisions laid down in or pursuant to this Act. The Ministry may order the sales organisations to control information on catches that do not fall within the sales organisation's right to first-hand sale.
+Fish sales organisations under the Fish Sales Organisations Act shall check that provisions laid down in or pursuant to the Act are complied with. The control shall be limited to information that naturally follows from the sales organisation's activity under the Fish Sales Organisations Act, in particular checking that catch removals and landed catches are in accordance with provisions laid down in or pursuant to this Act. The Ministry may order the sales organisations to check information on catches that do not fall within the sales organisation's right to first-hand sale.
 In conducting the control, the sales organisation may demand unimpeded access to harvesting or transport vessels and to the offices, warehouses and production plants of the buyer or recipient. The same applies when catches are transferred from or to net enclosures or net pens. In this connection the sales organisation may demand unimpeded access to the catch logbook, landing journal, notes and accounts. The Ministry may by regulations set requirements for how the sales organisation organises the control activity.
 Those who are subject to control have a duty to cooperate in the control.
 The Ministry may lay down regulations on the conduct of control mentioned in this section, and on reporting and control routines.
@@ -316,7 +316,7 @@ The Directorate of Fisheries shall, notwithstanding a duty of confidentiality, h
 The King may lay down further regulations on the exchange of information under this section.
 @@ 70 § 49a
 # Fisheries inspection
-When it is necessary to implement an agreement with a foreign state, the King may by regulations issue provisions that Norwegian fisheries inspection shall be able to control and enforce agreed fisheries rules, including bringing vessels to land and instituting legal proceedings, and that foreign fisheries inspection outside the territorial waters shall have the opportunity to control and enforce agreed fisheries rules in respect of Norwegian vessels, including bringing vessels to land and instituting legal proceedings.
+When it is necessary to implement an agreement with a foreign state, the King may by regulations issue provisions that Norwegian fisheries inspection shall be able to check compliance with and enforce agreed fisheries rules, including bringing vessels to land and instituting legal proceedings, and that foreign fisheries inspection outside the territorial waters shall have the opportunity to check compliance with and enforce agreed fisheries rules in respect of Norwegian vessels, including bringing vessels to land and instituting legal proceedings.
 @@ 71 § 50
 # Prohibition of landing of catches
 The Ministry may prohibit the landing of wild living marine resources caught with vessels that are not Norwegian, or with vessels that are not at the disposal of a Norwegian national or someone equated with a Norwegian national, when

@@ -68,7 +68,7 @@ A claim for repayment under the first to third paragraphs shall be submitted unl
 Amounts incorrectly paid that have been received in good faith and with due care may be reclaimed, limited to the amount that remains when the person concerned becomes aware of the error. In the assessment of whether this amount shall be reclaimed in whole or in part, weight is given, among other things, to the size of the amount incorrectly paid, how long a time has passed since the incorrect payment took place and whether the person concerned has acted in reliance on it.
 Recovery under this section may be omitted if the amount incorrectly paid is less than four times the court fee. This nevertheless does not apply if the person who has received the payment (the recipient), or someone who acted on behalf of the recipient, has acted intentionally or with gross negligence.
 The National Appeals Body for the Health Service is the appeals body for decisions on recovery under this section made by the Directorate of Health or the body that the Directorate of Health decides.
-A decision on recovery under this section is a basis for enforcement of attachment of assets. The claim may be recovered by deductions from future national insurance benefits or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
+A decision on recovery under this section is a basis for enforcement by attachment of assets. The claim may be recovered by deductions from future national insurance benefits or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
 Incorrect payments under direct settlement arrangements are reclaimed under the rules in § 22-15 a.
 @@ 6 § 22-15a
 # Recovery of payments under a direct settlement arrangement
@@ -77,7 +77,7 @@ To the extent that an incorrect payment was due to treatment that was not necess
 If the incorrect payment can be attributed in whole or in part to the Labour and Welfare Administration, the Directorate of Health or a body subordinate to the Directorate of Health, the claim for repayment may be reduced or lapse. When the recipient or someone who acted on behalf of the recipient understood or must have understood that there was an error, the claim shall nevertheless always be made, and the amount may not be reduced.
 A claim under the first paragraph shall be directed against the recipient of the incorrect payment. If the claim is not covered, it may be directed against someone who has acted on behalf of the recipient.
 The National Appeals Body for the Health Service is the appeals body for decisions on recovery under this section made by the Directorate of Health or the body that the Directorate of Health decides.
-A decision on recovery under this section is a basis for enforcement of attachment of assets. The repayment amount may be covered by deductions from future settlements or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
+A decision on recovery under this section is a basis for enforcement by attachment of assets. The repayment amount may be covered by deductions from future settlements or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
 @@ 7 § 22-16
 # Set-off of incorrect payments due to income that is too high
 When a benefit as mentioned in the second paragraph is paid in too high an amount because the recipient's income is higher than assumed when the benefit was determined, the amount that, under the rules on means testing against income, the duty to notify and the reduction of benefits on account of changed circumstances, has been overpaid shall be set off by deductions from future benefits. If the incorrect payment can be attributed in whole or in part to the Labour and Welfare Administration, the claim may be reduced.
@@ -229,7 +229,7 @@ An administrative fine may be imposed when correct information has not been give
 A coercive fine may be imposed after a reminder has been sent and a new time limit has been given for rectifying the matter. Notice must at the same time be given that a coercive fine will run if the new time limit is not met. The fine shall amount to half a court fee for each omission for each day after the expiry of the new time limit until correct information has been delivered. The total coercive fine may not exceed 50 times the court fee.
 An administrative fine and a coercive fine under this section may not be imposed at the same time as an administrative fine or a coercive fine is imposed under §§ 10 and 11 of the Employer Reporting Act for the same matter in the same period.
 An imposed administrative fine or coercive fine may be set off against an employer's or a principal's claim under § 22-3 for reimbursement of benefits under chapters 8, 9 and 14.
-An imposed administrative fine and coercive fine are a basis for enforcement of attachment of assets. The Collection Authority may collect the administrative fine and the coercive fine.
+An imposed administrative fine and coercive fine are a basis for enforcement by attachment of assets. The Collection Authority may collect the administrative fine and the coercive fine.
 An imposed administrative fine or coercive fine may be remitted in whole or in part if it is shown to be probable that the obligation has not been complied with as a result of circumstances outside the control of the person with the duty to provide information, or if special reasons of fairness connected with the imposition so indicate.
 The Ministry may issue regulations on administrative fines and coercive fines; provisions may, among other things, be laid down on
 a. what shall be regarded as an omission
@@ -282,7 +282,7 @@ When case documents are lent out, a time limit should be set. If the case docume
 Notwithstanding the duty of confidentiality and without remuneration, the Labour and Welfare Administration has a duty, at the request of occupational pension schemes and insurance companies, to give information on expected earned income under § 17 A-6.
 @@ 38 § 25-10
 # The employer's and the principal's duty to provide information
-The Ministry may issue regulations providing that employers and principals shall, without being asked, give information as mentioned in § 21-4 under the rules in the Employer Reporting Act. The same applies to information that employers and principals are ordered to give pursuant to other Acts under which tasks are assigned to the Labour and Welfare Administration.
+The Ministry may issue regulations providing that employers and principals shall, without being asked, give information as mentioned in § 21-4 under the rules in the Employer Reporting Act. The same applies to information that employers and principals are required to give pursuant to other Acts under which tasks are assigned to the Labour and Welfare Administration.
 The Ministry may issue regulations providing that the employer or the principal shall state whether the payment or the advantage to the employee or the freelancer is for a deviating period.
 @@ 39 § 25-11
 # Duty to provide information to the child welfare service
@@ -296,8 +296,8 @@ e. when there is reason to believe that a child is being or will be exploited fo
 Everyone who serves in the national insurance bodies also has a duty to give information upon an order in accordance with § 13-4 of the Child Welfare Act.
 @@ 40 § 25-12
 # Penalty for giving incorrect information and for not giving necessary information
-Anyone who, against better knowledge, gives incorrect information, or withholds information that is important for rights or duties under this Act, is punished by fines if the matter does not come under a stricter penal provision.
-Anyone who pursuant to this Act has been ordered to give information and notifications, but who intentionally or negligently omits to do so, is punished in the same way.
+Anyone who knowingly gives incorrect information, or withholds information that is important for rights or duties under this Act, is punished by fines if the matter does not come under a stricter penal provision.
+Anyone who pursuant to this Act is required to give information and notifications, but who intentionally or negligently omits to do so, is punished in the same way.
 @@ 41 § 25-13
 # Trial activity – departure from the Act
 The Ministry may consent to departures from the provisions in this Act in connection with trial activity. The trial activity must be well founded professionally and financially.

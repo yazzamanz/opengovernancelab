@@ -141,8 +141,8 @@ There shall be a record showing how much the individual employee has worked. The
 (5) The Ministry may by regulations lay down a distribution of the days off that departs from the rules in the fourth paragraph.
 @@ 22 § 10-9
 # Breaks
-(1) An employee shall have at least one break if the daily working time exceeds five and a half hours. The breaks shall together amount to at least half an hour if the daily working time is at least eight hours. If the employee cannot freely leave the workplace during the break, or where there is no satisfactory break room, the break shall be regarded as part of the working time. When circumstances make it necessary, the break may be postponed.
-(2) When an employee works more than two hours after the end of normal working time, the employee shall be given a break of at least half an hour. The break is regarded as part of the working time. A break placed after the end of normal working time is remunerated as overtime work, but is not included in the number of hours of overtime it is permitted to work under § 10-6. When circumstances make it necessary, the break may be shortened or postponed.
+(1) An employee shall have at least one break if the daily working time exceeds five and a half hours. The breaks shall together amount to at least half an hour if the daily working time is at least eight hours. If the employee cannot freely leave the workplace during the break, or where there is no satisfactory break room, the break shall be regarded as part of the working time. When circumstances make it necessary, the break may be moved to another time.
+(2) When an employee works more than two hours after the end of normal working time, the employee shall be given a break of at least half an hour. The break is regarded as part of the working time. A break placed after the end of normal working time is remunerated as overtime work, but is not included in the number of hours of overtime it is permitted to work under § 10-6. When circumstances make it necessary, the break may be shortened or moved to another time.
 @@ 23 § 10-10
 # Work on Sundays
 (1) There shall be off-duty time from 1800 hours on the day before a Sunday or public holiday until 2200 hours on the day before the next working day. On Christmas Eve, Easter Eve and Whitsun Eve there shall be off-duty time from 1500 hours until 2200 hours on the day before the next working day. Work within these periods is regarded as work on Sundays and public holidays.
@@ -299,7 +299,7 @@ In the event of an outbreak or danger of an outbreak of a communicable disease h
 @@ 49 § 13-2
 # What the chapter covers
 (1) The provisions of this chapter apply to all aspects of the employment relationship, including:
-a. advertising of a position, appointment, relocation and promotion,
+a. advertising of a position, appointment, reassignment and promotion,
 b. training and other competence development,
 c. pay and working conditions,
 d. termination.

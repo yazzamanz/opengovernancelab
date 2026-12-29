@@ -95,7 +95,7 @@ Licensees and others participating in petroleum activities shall have the necess
 The licensee is in addition obliged to ensure that anyone performing work for it complies with the provisions of the first paragraph.
 @@ 18 § 10-1
 # Requirements for prudent petroleum activities
-Petroleum activities pursuant to this Act shall be conducted in a prudent manner and in accordance with the rules in force for such petroleum activities. The petroleum activities shall attend to the safety of personnel, the environment and the financial assets that facilities and vessels represent, including operational availability.
+Petroleum activities pursuant to this Act shall be conducted in a prudent manner and in accordance with the rules in force for such petroleum activities. The petroleum activities shall attend to the safety of personnel, the environment and the economic value that facilities and vessels represent, including operational availability.
 The petroleum activities must not unnecessarily or to an unreasonable extent impede or hinder shipping, fishing, aviation or other activities, or cause damage or danger of damage to pipelines, cables or other subsea facilities. All reasonable measures shall be taken to avoid damage to animal and plant life in the sea and to cultural heritage on the seabed, and to avoid pollution and littering of the seabed, its subsoil, the sea, the air or on land.
 When there are special reasons, the Ministry may order that the petroleum activities be suspended to the extent necessary or set special conditions for their continuation.
 When a decision as mentioned in the third paragraph is based on circumstances not attributable to the licensee, the Ministry may, on application, extend the period for which the permit applies and, to a reasonable extent, ease the obligations resting on the licensee.
@@ -106,7 +106,7 @@ To ensure compliance with the first paragraph, the Ministry may in the individua
 The licensee shall ensure that conditions are arranged so that trade union activities among its own employees and the personnel of contractors and subcontractors can take place in accordance with Norwegian practice.
 @@ 20 § 10-3
 # Supervision of the petroleum activities
-The Ministry supervises that the provisions issued in or pursuant to this Act are complied with by all who conduct petroleum activities covered by the Act. The Ministry may issue the orders that are necessary for the implementation of the provisions issued in or pursuant to this Act.
+The Ministry supervises compliance with the provisions issued in or pursuant to this Act by all who conduct petroleum activities covered by the Act. The Ministry may issue the orders that are necessary for the implementation of the provisions issued in or pursuant to this Act.
 The Ministry may, when considered necessary, issue an order that a vessel or a mobile facility or part of a facility shall be brought to a Norwegian port or to another place.
 Expenses relating to the supervision may be claimed from the licensee or from the party at whom the supervision is directed in the individual case or on whose premises it takes place. A sector charge may also be claimed to cover expenses of other follow-up tasks directed at all or parts of the petroleum activities.
 @@ 21 § 10-4
@@ -154,7 +154,7 @@ If incorrect information has been given in an application for a permit, or infor
 A permit may be revoked if the security that the licensee is obliged to provide pursuant to § 10-7 is substantially weakened, or if the company or other association holding the permit is dissolved or becomes subject to composition or bankruptcy proceedings.
 @@ 31 § 10-14
 # Consequences of revocation, surrender of rights or lapse for other reasons
-Revocation of a permit, surrender of rights or lapse of rights for other reasons does not release from the financial obligations that follow from this Act, regulations issued pursuant to it or particular conditions. If a work obligation or other obligation has not been fulfilled, the Ministry may demand payment, wholly or partly, of the amount that fulfilment of the obligation would have cost. The amount is fixed with binding effect by the Ministry.
+Revocation of a permit, surrender of rights or lapse of rights for other reasons does not give release from the financial obligations that follow from this Act, regulations issued pursuant to it or particular conditions. If a work obligation or other obligation has not been fulfilled, the Ministry may demand payment, wholly or partly, of the amount that fulfilment of the obligation would have cost. The amount is fixed with binding effect by the Ministry.
 @@ 32 § 10-15
 # Immunity etc. for officials of another state
 The King may, notwithstanding Norwegian law, grant officials of another state immunity and special privileges in connection with measures to prevent and intervene against unlawful acts that entail a security threat to the petroleum activities.
@@ -164,7 +164,7 @@ When an order has been issued in or pursuant to this Act, the authority that has
 The King may waive a coercive fine that has been imposed when this is considered reasonable.
 In the event of a serious contravention or repeated contraventions of Acts and regulations, conditions set or orders issued, the Ministry may order a temporary suspension of the activities.
 The Ministry may take necessary measures at the licensee's expense and risk if an order is not complied with. Expenses for such measures are a basis for enforcement by execution lien.
-Vessels or aircraft that contravene provisions or orders issued in or pursuant to this Act may be directed, turned away or brought into a Norwegian port.
+Vessels or aircraft that contravene provisions or orders issued in or pursuant to this Act may be reprimanded, turned away or brought into a Norwegian port.
 @@ 34 § 10-17
 # Penal provisions
 Intentional or negligent contravention of provisions or decisions made in or pursuant to this Act is punishable by fines or imprisonment for up to 3 months. In particularly aggravating circumstances, imprisonment for up to 2 years may be applied. These provisions do not apply if the matter is covered by a more severe penal provision.

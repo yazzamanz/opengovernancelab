@@ -163,7 +163,7 @@ The demand is made either orally or in writing and shall state the grounds on wh
 When a judge sitting alone or a presiding judge is in a situation mentioned in § 106 or § 107, he shall himself take the necessary steps.
 Other officials who are in such a situation shall inform the presiding judge in good time.
 @@ 39 § 113
-If a judge finds that he is in a position which gives the parties the right to demand that he be excluded under § 108, and the circumstance must not be assumed to be generally known, he should ensure that the parties learn of it as soon as possible. If the court has several members, he should inform the presiding judge, who decides what further is to be done.
+If a judge finds that he is in a position which gives the parties the right to demand that he be excluded under § 108, and it cannot be assumed that the circumstance is generally known, he should ensure that the parties learn of it as soon as possible. If the court has several members, he should inform the presiding judge, who decides what further is to be done.
 If a court witness, a keeper of the court record or another senior or other official is in such a position, he shall inform the presiding judge.
 @@ 40 § 115
 Before the proceedings in the individual case begin, the presiding judge shall make the lay judges aware that they are excluded from serving if they are in any situation mentioned in § 106 or § 107, or if in their case there are such circumstances as are dealt with in § 108, and he shall call on them and the parties to say so if that should be the case.
@@ -190,14 +190,14 @@ A person who is excluded may carry out such acts as do not admit of postponement
 @@ 47 § 121a
 Outside activities means membership, offices or other engagements in or for undertakings, organisations, associations or bodies of the state, a county authority or a municipality.
 @@ 48 § 121b
-A judge in the Supreme Court, the courts of appeal, the district courts and the land consolidation courts may not provide legal aid on a regular basis or for remuneration.
+A judge in the Supreme Court, the courts of appeal, the district courts and the land consolidation courts may not provide legal assistance on a regular basis or for remuneration.
 @@ 49 § 121c
 A judge in the Supreme Court, the courts of appeal, the district courts and the land consolidation courts must apply for approval of outside activities
 1. which may result in the judge being disqualified more than occasionally
 2. which may result in the work in the position as judge being hindered or delayed
 3. in collegiate administrative bodies where it is probable that the decision may be brought before the courts for review
 4. in private or public business activity
-5. concerning official inquiries
+5. concerning inquiries
 6. in private dispute resolution boards and
 7. as a member of an arbitral tribunal
 Exempt from approval are
@@ -322,5 +322,5 @@ The rules that are given on experts apply to the appointment of a court interpre
 The position of court interpreter may be combined with the position of keeper of the court record or court witness.
 @@ 78 § 139
 The daily working hours of the courts should not in general exceed eight hours.
-On public holidays court hearings may not be held except in urgent cases.
+On Sundays and public holidays court hearings may not be held except in urgent cases.
 Disregard of the rules in this section does not result in the proceedings being invalid, or in a person who has been summoned being able to refuse to appear.

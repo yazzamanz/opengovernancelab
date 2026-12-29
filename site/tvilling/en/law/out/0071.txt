@@ -4,7 +4,7 @@ a. continued hearing of civil claims under the rules of the Dispute Act, cf. § 
 b. separate appeal concerning civil claims under the rules of the Dispute Act, cf. § 434 eighth paragraph,
 c. retrial of civil claims in a reopened case under the rules of the Dispute Act, cf. § 435 second paragraph.
 @@ 1 § 107f
-Instead of a publicly appointed counsel for the aggrieved party under § 107 b, a person who is entitled to counsel for the aggrieved party under § 107 a may choose to be assisted by a private lawyer whom the person concerned has engaged at their own expense. In such cases the rules of the Act on counsel for the aggrieved party apply correspondingly to the private lawyer, except for § 107 d.
+Instead of a publicly appointed counsel for the aggrieved party under § 107 b, a person who is entitled to counsel for the aggrieved party under § 107 a may choose to be assisted by a private lawyer whom the person concerned has engaged at their own expense. In such cases the rules of this Act concerning counsel for the aggrieved party apply correspondingly to the private lawyer, except for § 107 d.
 Also outside the cases described in § 107 a, the aggrieved party or bereaved relatives have the right to be assisted by a lawyer at their own expense. In such cases the privately engaged lawyer may only exercise the rights that the aggrieved party or the bereaved relatives themselves have.
 @@ 2 § 107g
 The Norwegian Courts Administration engages a sufficient number of lawyers to serve as permanent public counsel for aggrieved parties.
@@ -44,9 +44,9 @@ If a person who has been deprived of liberty is summoned, the authority that dec
 If a witness under 18 years of age is summoned, the parents or guardians shall as a general rule be notified by a copy.
 A person who has been notified of the witness summons has a duty to ensure that the witness as far as possible is given an opportunity to appear, and shall immediately give notice if this cannot be done.
 @@ 13 § 115
-The court may decide that a witness who fails to appear or leaves the venue without valid absence shall be fetched to the same or a later court sitting. In special cases it may decide that a witness shall be held in custody until he or she can be examined.
+The court may decide that a witness who fails to appear or leaves the venue without a valid reason for absence shall be fetched to the same or a later court sitting. In special cases it may decide that a witness shall be held in custody until he or she can be examined.
 If a witness appears in an intoxicated state, the court may decide that the witness shall be held in custody until he or she becomes sober.
-If there is reason to fear that a witness will fail to appear without valid absence at a main hearing to which he has been lawfully summoned, and failure to appear will lead to a not insignificant delay of the case, the court may immediately make a decision under the first paragraph. § 88 second paragraph second, third and fourth sentences applies correspondingly.
+If there is reason to fear that a witness will, without a valid reason for absence, fail to appear at a main hearing to which he has been lawfully summoned, and failure to appear will lead to a not insignificant delay of the case, the court may immediately make a decision under the first paragraph. § 88 second paragraph second, third and fourth sentences applies correspondingly.
 @@ 14 § 116
 The court may order a witness to bring documents or other things that the witness has a duty to produce.
 The court may order a witness to refresh his or her knowledge of the case, e.g. by examining recorded accounting information, accounting material, letters, documents and objects to which the witness has access without particular difficulty, and to make notes and bring these to court.
@@ -206,7 +206,7 @@ When an inspection is carried out by experts to whom the prosecuting authority h
 Inspection of a house or other private area may be carried out without the consent of the owner or possessor when the conditions for search or other examination under the rules in chapter 15 are met.
 @@ 60 § 157
 A person who with just cause is suspected of an act that under the law may entail a custodial sentence may be subjected to a physical examination when this is assumed to be of importance for the clarification of the case and does not appear to be a disproportionate intervention. A blood sample may be taken and other examinations carried out that can be done without danger or considerable pain.
-These rules apply even if punishment cannot be imposed because of the rules in § 20 of the Penal Code. This also applies when the condition has meant that the suspect has not shown guilt.
+These rules apply even if punishment cannot be imposed because of the rules in § 20 of the Penal Code. This also applies when the condition has meant that the suspect has not acted culpably.
 Without the consent of the suspect, an examination may only be carried out by order of the court. As far as possible and advisable, he shall be given an opportunity to express his views before the decision is made.
 If the purpose of the examination could otherwise be frustrated, an order from the prosecuting authority may take the place of an order of the court. The order shall be in writing and state the grounds. If there is danger in delay, the order may be given orally, but it shall then be put in writing as soon as possible.
 The samples obtained shall only be used in the administration of criminal justice. The King may nevertheless by regulations decide that forensic toxicological analysis data may also be used for research purposes, and issue further rules on such use.

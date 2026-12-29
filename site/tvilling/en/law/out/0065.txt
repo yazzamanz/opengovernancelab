@@ -37,7 +37,7 @@ c. The undertaking may not take on new commitments or increase earlier commitmen
 d. Payment to creditors may not take place without the approval of the Financial Supervisory Authority.
 e. The Creditors' Recovery Act and the Financial Collateral Act apply correspondingly. The reference date is the day of the decision to place the undertaking under administration.
 f. Creditors with claims that arose before the decision on public administration may not levy execution or in any other way obtain security for such claims in assets belonging to the undertaking.
-(2) Obligations that have arisen during the administration shall be regarded as preferential debts of the estate. The same applies to remuneration to an auditor for assignments carried out pursuant to § 21-3 second paragraph.
+(2) Obligations that have arisen during the administration shall be regarded as claims against the estate. The same applies to remuneration to an auditor for assignments carried out pursuant to § 21-3 second paragraph.
 (3) The Ministry may give the administration board permission to call upon the undertaking's creditors by a preclusive notice to creditors. The notice may not include tax claims. The time limit and the manner of announcement are laid down in the permission.
 @@ 7 § 21-13
 # Administration board and auditor
@@ -69,7 +69,7 @@ The provisions of §§ 21-17 to 21-20 apply to insurance undertakings and pensio
 @@ 12 § 21-18
 # Insurance obligations
 (1) After a decision on public administration has been made, the insurance undertaking may not write new insurance policies or renew insurance policies. When special reasons so indicate, the Financial Supervisory Authority may nevertheless permit this to be done.
-(2) When an insurance undertaking is under public administration, claims arising from an insurance contract relating to direct insurance, including interest, shall be covered before other claims, except preferential claims against the estate.
+(2) When an insurance undertaking is under public administration, claims arising from an insurance contract relating to direct insurance, including interest, shall be covered before other claims, except claims against the estate.
 (3) The priority of life insurance claims applies to a total amount at least corresponding to the value of the technical provisions in the undertaking.
 @@ 13 § 21-19
 # Termination of non-life insurance policies and certain life insurance policies

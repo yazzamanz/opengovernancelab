@@ -17,13 +17,13 @@ Chapter VIII. Final provisions.
 @@ 8 § 1
 # Scope of the Act.
 This Act applies to all traffic with motor vehicles. It also applies to other movement of traffic, but then only on a road or in an area which has general traffic with motor vehicles.
-In this Act, traffic or movement also includes being present on a road or in an area to which there is general access and where driving a motor vehicle is usual.
+In this Act, traffic or movement also includes being present on a road or in an area where there is general access for driving a motor vehicle and where such driving is usual.
 The King may decide that the Act shall apply in whole or in part to an area other than those mentioned in this section, or that it shall not apply in whole or in part to such an area.
 For Svalbard and Jan Mayen the Act applies with the amendments that the King may lay down in view of the local conditions.
 @@ 9 § 2
 # Definitions.
 In this Act, road also means a street and a square, including a storage area, parking area, stopping place, bridge, ferry quay or other quay which is directly connected to a road.
-Vehicle means a device which is intended to run on the ground without rails. Motor vehicle means a vehicle which is propelled by an engine.
+Vehicle means a device which is intended to run on the ground without rails. Motor vehicle means a vehicle which is propelled by a motor.
 The Ministry may decide that another device shall also be regarded as a vehicle under this Act. Correspondingly, the Ministry may decide that a device which is a vehicle under the preceding paragraph shall not be covered by the Act. The Ministry may also decide that a vehicle which is a motor vehicle under the preceding paragraph shall nevertheless not be regarded as a motor vehicle under this Act.
 The King may lay down the extent to which provisions in or pursuant to this Act shall apply to traffic with trams or other rail vehicles which run on or across a road.
 @@ 10 § 3
@@ -194,7 +194,7 @@ The Ministry issues further provisions on the examinations mentioned in the prec
 @@ 38 § 22b
 # Obligatory abstinence
 A person who drives a motor vehicle in a position or occupation which involves the conveyance of persons or goods may not, during the period of duty, consume alcohol or take another intoxicating or narcotic substance.
-The period of duty covers the period from the time when the person concerned, in accordance with his official duties, begins to perform such work as the position requires and until the work is ended. The prohibition also applies during a period of 8 hours before the period of duty begins.
+The period of duty covers the period from the time when the person concerned, in accordance with the duties of his work, begins to perform such work as the position requires and until the work is ended. The prohibition also applies during a period of 8 hours before the period of duty begins.
 @@ 39 § 22c
 # Testing by the Norwegian Customs for the influence of alcohol or drugs
 The Norwegian Customs may carry out an alcohol test (preliminary breath test) and a preliminary test of whether the driver of the motor vehicle is under the influence of another intoxicating or narcotic substance when the motor vehicle has been stopped in a check under the Movement of Goods Act § 8-1 first paragraph, cf. § 8-2 letter b.
@@ -237,7 +237,7 @@ The Ministry may issue regulations on practice driving and may on conditions per
 In practice driving, the instructor or accompanying person is regarded as the driver of the motor vehicle. What is provided in or pursuant to chapter II and §§ 21, 22 and 22 a) nevertheless also applies to the learner.
 @@ 46 § 27
 # Training institutions for training aimed at a driving licence, etc.
-Training aimed at a driving licence for remuneration may be given only by the public school system and approved enterprises with approved driving instructors and an approved professional manager. A person who is to be approved as a driving instructor must present an ordinary police certificate of conduct showing that the person concerned is suited to the task.
+Training for remuneration aimed at a driving licence may be given only by the public school system and approved enterprises with approved driving instructors and an approved professional manager. A person who is to be approved as a driving instructor must present an ordinary police certificate of conduct showing that the person concerned is suited to the task.
 The Ministry may in regulations:
 a. issue rules on the approval and operation of enterprises under the first paragraph, make exceptions from the requirement for approval under the first paragraph and issue further rules on the conduct of training aimed at a driving licence, including setting limitations on the categories and subjects in which training may be given,
 b. set requirements for the person who is to give training for remuneration and the professionally responsible person, including conditions for the approval, requirements for age, education, driving licence, sobriety and health, additional requirements for teaching in certain categories, subjects or certain tasks, requirements for re-approval and continuing education, and lay down transitional arrangements,

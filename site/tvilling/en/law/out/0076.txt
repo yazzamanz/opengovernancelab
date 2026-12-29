@@ -51,7 +51,7 @@ b. when special circumstances give reason to fear that publicity will make it di
 c. when a person charged is under 18 years of age, the posthumous reputation of the aggrieved person so requires or a witness asks for it for reasons that the Commission finds satisfactory.
 The Commission or a person acting on its behalf may examine the person charged and witnesses under the rules on police interviews.
 @@ 10 § 398b
-The Commission may petition for the taking of evidence under the rules in § 43 second paragraph and §§ 44 et seq. of the Courts of Justice Act. The Commission may also submit a petition to the district court for a personal examination and observation under chapter 13 and for the use of coercive measures under chapters 14-16.
+The Commission may petition for the taking of evidence under the rules in § 43 second paragraph and §§ 44 et seq. of the Courts of Justice Act. The Commission may also submit a petition to the district court for a social inquiry and observation under chapter 13 and for the use of coercive measures under chapters 14-16.
 The Commission may issue production orders under § 210 first sentence, appoint experts under the rules in chapter 11, and carry out inspections under the rules in chapter 12.
 The Commission may in special cases request the prosecuting authority to carry out specified investigative steps.
 The Commission may, notwithstanding any duty of confidentiality, obtain from the National Population Register authority the information that is necessary for the performance of tasks under this Act.
@@ -163,7 +163,7 @@ In a case concerning compensation or redress following a criminal prosecution th
 As regards costs of the case in proceedings before the court, the rules in chapter 20 of the Dispute Act apply, but in such a way that the claimant may be ordered to compensate the State's costs of the case only if the action was groundless.
 @@ 38 § 451
 The Ministry may demand repayment of compensation that has been paid to the person charged under the rules in this chapter, if the prosecution against the person charged is later resumed and the person charged is convicted, and it follows from the content of the judgment that compensation should not have been paid.
-A decision under the first paragraph is a basis for enforcement by execution lien. In the event of an appeal or an action concerning the attachment under the rules in the Enforcement Act, the court may fully try the size of the repayment claim.
+A decision under the first paragraph is a basis for enforcement by execution lien. In the event of an appeal or an action concerning the execution lien under the rules in the Enforcement Act, the court may fully try the size of the repayment claim.
 @@ 39 § 452
 A judgment shall be executed as soon as it is final and enforceable, when not otherwise specifically provided. The same applies to an order that imposes a penalty or costs of the case or other compensation to the State.
 If a final and enforceable judgment is challenged by appeal, or if a petition for reopening has been granted, the court that is to hear the case may by order decide that execution shall be wholly or partly deferred.
@@ -178,7 +178,7 @@ The public prosecutor makes the decision on execution of a judgment. The decisio
 Execution of an unconditional sentence of deprivation of liberty and a community sentence is put into effect by the correctional service. Execution of a youth sentence, youth follow-up, mediation by the National Mediation Service and follow-up by the National Mediation Service is put into effect by the National Mediation Service. Execution of other sanctions is put into effect by the police.
 @@ 43 § 456
 Fines and other monetary claims awarded in a public criminal case are collected by the Collection Authority unless the Ministry decides otherwise. The same applies to compensation and other monetary claims awarded to an aggrieved person or another injured person in a public criminal case, if the person entitled so wishes.
-A fine that is not paid or cannot be recovered by deduction from wages or other enforcement shall be executed by serving the alternative imprisonment when the person fined has the ability to pay the fine or considerations of general deterrence so indicate. The decision on serving is made by the police.
+A fine that is not paid or cannot be recovered by deduction from wages or other enforcement shall be executed by serving the alternative imprisonment when the person fined has the ability to pay the fine or considerations of public interest so indicate. The decision on serving is made by the police.
 Under further rules laid down by the Ministry of Justice, persons fined may be ordered to pay interest and fees on unpaid fines and any other expenses incurred in enforced recovery. Corresponding rules may be laid down for confiscation imposed. A judgment or optional penalty writ imposing a fine or confiscation is also a basis for enforcement of additional claims under this paragraph.
 @@ 44 § 457
 The King issues further rules on the recovery of fines and other monetary claims.

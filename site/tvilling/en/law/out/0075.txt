@@ -28,11 +28,11 @@ If a question of acquittal is raised because the matter described in the indictm
 In a case that concerns several criminal acts or several defendants, the court may decide that the hearing shall take place separately for each individual act or defendant.
 When the hearing of one part of the case has been completed, the court may deliver judgment on this part if it finds it unobjectionable.
 @@ 7 § 288
-When there is doubt about the defendant's state of mind or other reasons make it desirable, the court may decide that there shall be a separate hearing on the question of guilt or individual parts of it.
+When there is doubt about the defendant's mental state or other reasons make it desirable, the court may decide that there shall be a separate hearing on the question of guilt or individual parts of it.
 When such a separate hearing has been held, the court may:
 1. conclude the case by judgment provided that the result is acquittal, or
 2. make an order that the defendant is guilty or that he has committed the unlawful act to which the indictment relates. If the indictment also covers matters of which the court finds that the defendant must be acquitted, it may decide on that in the order. The order does not need to state grounds and may not be appealed against.
-An order as mentioned shall always be made if the conditions for it are otherwise met and the further hearing must be adjourned so that the defendant can be subjected to mental observation in cases where the decision on this has been deferred under the rules in § 165 third paragraph. When an order as mentioned has been made, the further hearing may be adjourned in order to have the defendant's state of mind examined or to obtain other information needed for deciding the question of penalty and other legal consequences. Adjournment shall always be to a later court sitting, which is scheduled at the same time.
+An order as mentioned shall always be made if the conditions for it are otherwise met and the further hearing must be adjourned so that the defendant can be subjected to mental observation in cases where the decision on this has been deferred under the rules in § 165 third paragraph. When an order as mentioned has been made, the further hearing may be adjourned in order to have the defendant's mental state examined or to obtain other information needed for deciding the question of penalty and other legal consequences. Adjournment shall always be to a later court sitting, which is scheduled at the same time.
 When judgment is delivered in the case, the order may be departed from in favour of the defendant, but not to his detriment. If there has been a separate vote on the question whether the defendant has committed the unlawful act, and a vote is later taken on the question of criminal guilt, the judges who have voted for acquittal do not take part, but are deemed to vote in favour of the defendant.
 If no decision is made under the second paragraph, the hearing continues with a view to deciding the case as a whole.
 @@ 8 § 289
@@ -192,7 +192,7 @@ The decision on referral shall be served on a person who has had claims as menti
 If, for the same matter, an appeal has been made by the same or different parties against both the assessment of evidence in relation to the question of guilt and other aspects of the judgment, the court first considers the question of referral of the appeal on the evidence. The court may nevertheless refrain from taking a position on the question of referring an appeal on the evidence to an appeal hearing if, under the provisions in § 322, there is a basis for setting aside or acquittal without an appeal hearing.
 If the appeal on the evidence is referred to an appeal hearing, but is withdrawn or dismissed, the case shall nevertheless proceed to an appeal hearing if there is still an appeal on another ground.
 @@ 50 § 327
-An appeal hearing is prepared and conducted under the rules that apply to the hearing at first instance, as far as they are appropriate and not otherwise provided below. For cases in the Supreme Court, the provisions in § 275 first paragraph second sentence and second paragraph second sentence do not apply.
+An appeal hearing is prepared and conducted under the rules that apply to the hearing at first instance, as far as they are appropriate and unless otherwise provided below. For cases in the Supreme Court, the provisions in § 275 first paragraph second sentence and second paragraph second sentence do not apply.
 Decisions as mentioned in § 54, with the exception of the taking of evidence under § 338 second paragraph, may during the preparation of the case for the Supreme Court be made by the judge who prepares the appeal hearing or, on that judge's recommendation, by the Appeals Selection Committee of the Supreme Court.
 @@ 51 § 328
 When an appeal has been referred, defence counsel shall be appointed immediately.
@@ -251,7 +251,7 @@ Irrespective of the ground of appeal, the court may nevertheless:
 2. in favour of the person charged, review the decision on a penalty or legal consequence as mentioned in § 2 first paragraph no. 1,
 3. set aside the judgment because of a procedural error that is presumed to have been capable of affecting its content to the detriment of the person charged,
 4. according to the circumstances, set aside the judgment because of an error as mentioned in § 343 second paragraph.
-In favour of the person charged, the court may give effect to an error also for parts of the case that are not covered by the appeal, if the error is of significance for these too. The same applies correspondingly if the error is of significance for other persons charged who have been sentenced in the same case, but who are not covered by the appeal.
+In favour of the person charged, the court may give effect to an error also for parts of the case that are not covered by the appeal, if the error is of significance for these too. The same applies correspondingly if the error is of significance for other persons charged who have been convicted in the same case, but who are not covered by the appeal.
 @@ 66 § 343
 Errors in the procedure are taken into consideration only when it is presumed that the error may have affected the content of the judgment.
 The following errors shall unconditionally be given effect:

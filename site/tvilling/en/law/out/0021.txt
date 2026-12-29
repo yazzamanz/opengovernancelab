@@ -68,7 +68,7 @@ e. the safety investigation authority shall have at its disposal, either directl
 1. All accidents and serious incidents involving aircraft other than those specified in Annex II to Regulation (EC) No 216/2008 of the European Parliament and of the Council of 20 February 2008 on common rules in the field of civil aviation and establishing a European Aviation Safety Agency shall be the subject of a safety investigation in the Member State in whose territory the accident or serious incident occurred.
 2. Where an aircraft other than those specified in Annex II to Regulation (EC) No 216/2008, which is registered in a Member State, is involved in an accident or serious incident at a place which cannot definitely be regarded as belonging to the territory of any State, the safety investigation shall be conducted by the safety investigation authority of the Member State in which the aircraft is registered.
 3. The extent of the safety investigations referred to in nos. 1, 2 and 4 and the procedure to be followed in conducting such safety investigations shall be determined by the safety investigation authority, taking into account the lessons it expects to draw from these investigations for the improvement of aviation safety, including for aircraft with a maximum permitted take-off mass of no more than 2,250 kg.
-4. Where they may be expected to draw lessons of significance for aviation safety, the safety investigation authorities may decide, in accordance with the national law of the Member States, to investigate occurrences other than those referred to in nos. 1 and 2, and accidents or serious incidents concerning other types of aircraft.
+4. Where they may be expected to draw lessons of significance for aviation safety, the safety investigation authorities may decide, in accordance with the national law of the Member States, to investigate incidents other than those referred to in nos. 1 and 2, and accidents or serious incidents concerning other types of aircraft.
 5. The safety investigations referred to in nos. 1, 2 and 4 shall in no way apportion blame or liability. They shall be independent of, separate from and without prejudice to any judicial or administrative proceedings to apportion blame or liability.
 @@ 6 § luftl3-a6
 # Cooperation between safety investigation authorities
@@ -99,12 +99,12 @@ b. as an adviser designated pursuant to this Regulation to assist the accredited
 a. visit the scene of the accident and examine the wreckage,
 b. suggest areas of questioning and obtain information from witnesses,
 c. receive copies of all relevant documents and obtain relevant factual information,
-d. participate in the read-out of recorded media, except cockpit voice or image recorders,
+d. participate in the read-out of recorded media, except recordings from cockpit voice or image recorders,
 e. participate in investigation activities carried out at places other than the scene of the accident, such as component examinations, tests and simulations, technical briefings and meetings on the progress of the investigation, except where this is related to the determination of the causes or the drawing up of safety recommendations.
 3. EASA and the national civil aviation authorities shall support investigations in which they participate, by contributing the information, advisers and equipment requested by the safety investigation authority in charge.
 @@ 9 § luftl3-a9
 # Obligation to notify accidents and serious incidents
-1. Any person involved who has knowledge that an accident or serious incident has occurred shall without delay notify the competent safety investigation authority of the State of occurrence of it.
+1. Any person involved who has knowledge that an accident or serious incident has occurred shall without delay report it to the competent safety investigation authority of the State of occurrence.
 2. The safety investigation authority shall without delay, and in accordance with international standards and recommended practices, inform the Commission, EASA, the International Civil Aviation Organization (ICAO) and the Member States and third countries concerned of all accidents and serious incidents of which it has been notified.
 @@ 10 § luftl3-a10
 # Participation of the Member States in safety investigations

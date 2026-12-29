@@ -42,7 +42,7 @@ f. quality control of the police's registers, or
 g. the tasks of the police under the Passport Act or the ID Card Act.
 Disclosure may take place in the form of direct searches.
 For the processing of fingerprints pursuant to the Dublin cooperation, cf. § 32 fourth paragraph, the rules in § 101 apply.
-Biometric data taken under the first paragraph may be reused in connection with the registration of return decisions and entry bans in SIS under §§ 7 and 8 of the SIS Act and the regulations mentioned in § 1 no. 2 and no. 3 of the SIS Act, as well as Article 22 of the regulation on police cooperation mentioned in § 1 no. 1 of the SIS Act. Biometric data taken under the first paragraph may also be used for processing under Regulation (EU) 2017/2226 Articles 26, 27 and 35 and Regulation (EU) 2024/1356, cf. § 8 first paragraph nos. 2 and 6 of the Border Act.
+Biometric data taken under the first paragraph may be reused in connection with the registration of return decisions and entry bans in SIS under §§ 7 and 8 of the SIS Act and the EU Regulations mentioned in § 1 no. 2 and no. 3 of the SIS Act, as well as Article 22 of the EU Regulation on police cooperation mentioned in § 1 no. 1 of the SIS Act. Biometric data taken under the first paragraph may also be used for processing under Regulation (EU) 2017/2226 Articles 26, 27 and 35 and Regulation (EU) 2024/1356, cf. § 8 first paragraph nos. 2 and 6 of the Border Act.
 The chief of police, or the person authorised by the chief of police, may decide that fingerprints and a facial image shall be taken by force. The foreign national may demand that the question of the lawfulness of such a coercive intervention be brought before the court. The police shall ensure that the foreign national is made aware of this right.
 The King may in regulations issue further rules on whom biometric data shall be taken from and on the processing of the data.
 @@ 6 § 100a
@@ -75,7 +75,7 @@ a. simplify the visa application procedures,
 b. avoid circumvention of the criteria on which the determination of which member state is responsible for processing the application is based,
 c. facilitate the fight against forgery,
 d. facilitate checks at the external borders of the member states and within the territory of the member states,
-e. facilitate the identification of persons who do not meet the conditions for entry to or stay in the territory of the member states,
+e. facilitate the identification of persons who do not meet the conditions for entry to or stay in the territory of the member state,
 f. facilitate the application of Regulation (EU) 2024/1351 on asylum and migration management, cf. § 32 fourth paragraph, and
 g. contribute to averting threats to the internal security of the individual member state.
 @@ 11 § 102b
@@ -149,7 +149,7 @@ The rules in the Criminal Procedure Act §§ 204 (prohibition of seizure), 207 (
 A foreign national may be ordered to report or to stay at a designated place of residence when
 a. the foreign national is not cooperating in clarifying their identity pursuant to § 21 or § 83 of the Act, or there are specific grounds for assuming that the foreign national is giving a false identity,
 b. there are specific grounds for assuming that the foreign national will evade the implementation of a decision that imposes a duty to leave the realm, cf. § 90. The same applies during the processing of a case that may lead to such a decision,
-c. the foreign national is an asylum seeker or is staying unlawfully and has been sentenced to a penalty for a criminal offence or is caught in the act of committing a criminal offence, which may lead to a penalty more severe than imprisonment for six months,
+c. the foreign national is an asylum seeker or is staying unlawfully and has had a penalty imposed for a criminal offence or is caught in the act of committing a criminal offence, which may lead to a penalty more severe than imprisonment for six months,
 d. the sole basis for staying in the realm is the protection against removal under § 73,
 e. the foreign national's application for protection has been or most likely will be refused examination on its merits under § 32 first paragraph letter a or d or fifth paragraph,
 f. the foreign national's application for protection is presumed to be manifestly unfounded and shall be processed within 48 hours, or
@@ -225,8 +225,8 @@ The foreign national has the right, among other things, to receive visits, to ma
 When it is necessary in order to maintain peace, order or security, or to ensure the implementation of a decision that imposes a duty to leave the realm, cf. § 90, the police may
 a. search the foreign national's person, room and belongings, as well as other objects, rooms and areas on the premises of the centre,
 b. temporarily deprive the foreign national of money and other objects and keep them in custody,
-c. control and restrict the foreign national's visits, telephone calls and postal items,
-d. control and restrict the foreign national's physical activity, time outdoors, religious practice and practice of a life stance, or
+c. monitor and restrict the foreign national's visits, telephone calls and postal items,
+d. monitor and restrict the foreign national's physical activity, time outdoors, religious practice and practice of a life stance, or
 e. search visitors and others who are on the premises of the centre.
 Measures under letters a, b and c may also be implemented in respect of a foreign national when there is reason to believe that the person concerned is concealing or withholding information about their own or another foreign national's identity or place of stay. Telephone monitoring under letter c may not be carried out unless the parties to the call have been notified in advance. Measures under letter e may also be implemented to examine whether the person concerned is concealing information about a foreign national's identity. Measures under this paragraph may not be implemented in respect of the foreign national's counsel or representatives of a public authority.
 When it is strictly necessary in order to maintain peace, order or security, or to ensure the implementation of a decision that imposes a duty to leave the realm, cf. § 90, and other, less intrusive measures have been tried in vain or would obviously be insufficient, the police may

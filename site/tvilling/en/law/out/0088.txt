@@ -130,7 +130,7 @@ The duty of confidentiality under § 3-1 does not prevent information on the nat
 (2) The duty of confidentiality under § 3-1 does not prevent a pension institution that has a public occupational pension or an occupational pension under the Company Pensions Act, the Defined Contribution Pensions Act or the Occupational Pensions Act from being given access to necessary pay information that has been provided under § 7-2, and pensionable income for persons who receive a disability pension or contractual early retirement pension from the institution.
 (3) The duty of confidentiality under § 3-1 does not prevent a private pension institution from being given access to necessary pay information that has been provided under § 7-2, for use in the work on pension schemes under the Defined Contribution Pensions Act, the Company Pensions Act or the Occupational Pensions Act.
 (4) The duty of confidentiality under § 3-1 does not prevent a pension institution from being given access to necessary pay information that has been provided under § 7-2 and pensionable income, for use in the work on contractual early retirement pensions in the municipal sector for employees born in 1963 or later.
-(5) The duty of confidentiality under § 3-1 does not prevent a pension institution from being given access to necessary pay information that has been provided under § 7-2, and information on pensionable income, for use in the work on early retirement pensions and special age supplements and final settlement in the municipal sector for employees born in 1963 or later.
+(5) The duty of confidentiality under § 3-1 does not prevent a pension institution from being given access to necessary pay information that has been provided under § 7-2, and information on pensionable income, for use in the work on early retirement pensions and special age supplements and subsequent settlement in the municipal sector for employees born in 1963 or later.
 @@ 37 § 3-7
 # Limitations on the duty of confidentiality when there is no need for protection
 The duty of confidentiality under § 3-1 does not prevent
@@ -188,7 +188,7 @@ When an official is disqualified, a substitute for the person concerned shall if
 (1) Any person who has rights or duties in relation to the tax authorities has the right to be assisted or represented by an authorised representative at all stages of the case processing.
 (2) An authorised representative shall present a written authorisation when the tax authorities ask for it.
 (3) Notifications and communications from the tax authorities shall be directed to the authorised representative when the matter is clearly covered by the authorisation. When consideration for the person who gave the authorisation so indicates, notifications and communications may be directed to that person directly. The authorised representative shall be made aware of such communications when it may be of significance to him or her.
-(4) The third paragraph does not prevent tax returns, tax deduction notices, tax settlement notices and similar mass mailings from being sent directly to a taxpayer who has an authorised representative.
+(4) The third paragraph does not prevent tax returns, tax withholding notices, tax settlement notices and similar mass mailings from being sent directly to a taxpayer who has an authorised representative.
 @@ 49 § 5-4
 # Access of parties to case documents
 (1) Any person has the right to acquaint himself or herself with the case documents in his or her own case.
@@ -213,7 +213,7 @@ b. when consideration for the control work of the tax authorities so indicates.
 (3) Advance notice may be omitted if
 a. notice will entail a risk that the decision cannot be implemented
 b. the person at whom the decision is directed has no known address, and tracing will require more time or work than is reasonable in view of the interests of the person concerned and the significance of the notice or
-c. the person at whom the decision is directed has already, by application, appeal or in another way, become aware that a decision shall be made and has had reasonable occasion and time to comment, or notice must for other reasons be considered obviously unnecessary.
+c. the person at whom the decision is directed has already, by application, appeal or in another way, become aware that a decision is to be made and has had reasonable occasion and time to comment, or notice must for other reasons be considered obviously unnecessary.
 (4) Advance notice shall be omitted for decisions as mentioned in § 9-2 third paragraph.
 (5) If an individual decision has been made without mandatory notice having been given, the person at whom the decision is directed may by appeal bring the decision before the same authority for reconsideration.
 (6) If advance notice has been sent and it is clear that a decision will nevertheless not be made, the person who has received the notice shall be informed of the outcome of the case.
@@ -239,13 +239,13 @@ b. the Petroleum Tax Office when the amending decision has been made by the Petr
 If the rules on procedure in this Act have not been complied with in the processing of a case concerning an individual decision, the decision is nevertheless valid when there is reason to assume that the error cannot have had a decisive effect on the content of the decision.
 @@ 56 § 5-11
 # Collation, profiling and automated decisions
-(1) The tax authorities may collate personal data obtained when it is necessary for their work on the assessment of tax, including for control, guidance, analysis and statistical purposes. The tax authorities may use personal data obtained for profiling for the same purposes, when the profiling is necessary to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.
+(1) The tax authorities may collate personal data obtained when it is necessary for their work on the assessment of tax, including for control, guidance, analysis and statistical purposes. The tax authorities may use the personal data they have obtained to carry out profiling for the same purposes, when the profiling is necessary to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.
 (2) The tax authorities may make decisions that are based solely on automated processing. The processing must safeguard the party's entitlement to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
 (3) The tax authorities may use special categories of personal data as mentioned in the General Data Protection Regulation articles 9 and 10 in collation, profiling and automated decisions.
 (4) The Ministry may issue regulations on collation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed and about whom personal data may be processed.
 @@ 57 § 5-12
 # Use of personal data in the development and testing of IT systems
-(1) The tax authorities may process personal data obtained in order to develop and test IT systems if it will be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+(1) The tax authorities may process personal data they have already obtained in order to develop and test IT systems if it will be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
 (2) The Ministry may in regulations lay down further rules on processing under the first paragraph.
 @@ 58 § 6-1
 # Binding advance rulings
@@ -270,7 +270,7 @@ A person who has a duty to provide information under this chapter shall arrange 
 (1) A person who personally or through others has in the course of a calendar month paid out or provided a benefit as mentioned in this paragraph shall, under the rules in the Employer Reporting Act, provide information on everything that has been provided to the individual recipient. The information shall cover
 a. pay and other remuneration for work
 b. pension, disability benefit under the National Insurance Act chapter 12, disability benefits from other schemes, introduction benefit under the Integration Act, qualification benefit under the Social Services Act, retired farmer's or forester's life-estate benefits in agriculture and forestry, life annuity as part of a pension scheme in an employment relationship, lump-sum and commutation amounts for such benefits, parental benefit, daily unemployment benefit, sickness benefit and similar benefits that shall be regarded as taxable income for the recipient.
-c. tips in the amount that shall be included in the calculation of tax deductions
+c. tips in the amount that shall be included in the calculation of the tax to be withheld
 d. gratuities, profit-based bonuses and remuneration to a member of a board or supervisory board or to another elected representative
 e. travel, subsistence and entertainment allowances and other remuneration to cover expenses in the performance of work, assignments or offices as mentioned in letters a to f
 f. a lay or share in fishing or in sealing and whaling activities
@@ -365,4 +365,4 @@ i. an electricity supplier on the income of private electricity customers from t
 @@ 72 § 7-11
 # Sale of services and letting through digital platforms
 (1) Digital platforms shall provide information on the sale of services, letting of real property and hire of means of transport that are intermediated through the platform for consideration. Information shall be provided on, among other things, the lessor or the service provider, what the intermediation concerns and the consideration.
-(2) Digital platforms shall identify lessors and service providers. The Ministry may issue regulations on the procedure for such identification, including on which information the platform shall obtain. Regulations may be issued on the consequences of the digital platform not receiving information from the lessor or the service provider, including on a duty for the platform to exclude the latter from the service or to withhold consideration. Regulations may also be issued providing that the digital platform shall retain information and documentation used in connection with identification.
+(2) Digital platforms shall identify lessors and service providers. The Ministry may issue regulations on the procedure for such identification, including on which information the platform shall obtain. Regulations may be issued on the consequences of the digital platform not receiving information from the lessor or the service provider, including on a duty for the platform to exclude that lessor or service provider from the service or to withhold consideration. Regulations may also be issued providing that the digital platform shall retain information and documentation used in connection with identification.

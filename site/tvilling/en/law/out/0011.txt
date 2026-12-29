@@ -1,8 +1,8 @@
 @@ 0 § 14-7
 # Calculation of parental benefit
-Parental benefit for each of the parents is calculated on the basis of the income of the person concerned under the same rules as for sickness benefit from the National Insurance, see chapter 8. Parental benefit for self-employed persons is nevertheless paid at 100 per cent of the calculation basis. The calculation basis must amount to at least half of the National Insurance basic amount. Parental benefit is not paid for the part of the income that exceeds six times the National Insurance basic amount. Parental benefit is calculated at the time when the withdrawal of the person concerned begins. The basis for parental benefit does not change during the benefit period.
+Parental benefit for each of the parents is calculated on the basis of the income of the person concerned under the same rules as for sickness benefit from the National Insurance, see chapter 8. Parental benefit for self-employed persons is nevertheless paid at 100 per cent of the calculation basis. The calculation basis must amount to at least half of the National Insurance basic amount. Parental benefit is not paid for the part of the income that exceeds six times the National Insurance basic amount. Parental benefit is calculated at the time when the person concerned begins to draw it. The basis for parental benefit does not change during the benefit period.
 For a member who receives work assessment allowance when the benefit period for parental benefit starts, work assessment allowance paid, including child supplement, shall be included in the calculation basis.
-For a woman who receives unemployment benefit or sickness benefit under § 8-49 when the benefit period for parental benefit starts, the calculation basis shall be determined on the basis of the income in the best six of the last ten calendar months before her withdrawal begins, see § 14-10 first and second paragraphs, if this gives a higher basis than under the first paragraph.
+For a woman who receives unemployment benefit or sickness benefit under § 8-49 when the benefit period for parental benefit starts, the calculation basis shall be determined on the basis of the income in the best six of the last ten calendar months before she begins to draw parental benefit, see § 14-10 first and second paragraphs, if this gives a higher basis than under the first paragraph.
 For a member who performs military service or compulsory civil defence service during the qualifying period under § 14-6, the calculation basis shall correspond to at least an annual income of three times the National Insurance basic amount, if the service has lasted or was intended to last more than 28 days.
 Parental benefit is paid for all days of the week except Saturday and Sunday.
 @@ 1 § 14-8
@@ -15,30 +15,30 @@ In the case of adoption, the benefit period is 230 benefit days (46 weeks) at th
 Full rate means that parental benefit is paid at 100 per cent of the calculation basis. Reduced rate means that parental benefit is paid at 80 per cent of the calculation basis. The benefit recipient chooses the rate at the beginning of the benefit period, and the choice applies to the entire benefit period. If both parents receive parental benefit, they must choose the same rate.
 In the case of twin births, or if two children are adopted at the same time, the benefit period is extended by 85 benefit days (17 weeks) if the full rate has been chosen. If the reduced rate has been chosen, the extension is 106 benefit days (21 weeks and 1 day). In the case of births of three or more children, or if three or more children are adopted at the same time, the benefit period is extended by 230 benefit days (46 weeks) if the full rate has been chosen. If the reduced rate has been chosen, the extension is 288 benefit days (57 weeks and 3 days). The provisions of § 14-10 first and sixth paragraphs apply correspondingly.
 The benefit period may be shared between the parents when both fulfil the conditions for entitlement to parental benefit under § 14-6. When the parents choose the full rate, 15 weeks are reserved for the father (the paternal quota) and 15 weeks are reserved for the mother (the maternal quota). These weeks are exempt from sharing, see § 14-12. Correspondingly, 19 weeks are reserved for each of the parents when they choose the reduced rate.
-Exempt from sharing are the last 15 benefit days (3 weeks) before and the first 30 benefit days (6 weeks) after the birth, which is the part of the benefit period that is reserved for the mother in the case of birth. The first 6 weeks after birth that are reserved for the mother are included in the maternal quota. The maternal quota may not be withdrawn before birth. The father may nevertheless withdraw up to 10 benefit days (2 weeks) in connection with the birth. These 10 days are included in the period to which the father is otherwise entitled, see this section and § 14-14.
-If the child dies during the benefit period, parental benefit may be withdrawn for up to 30 benefit days (6 weeks) of the remaining part of the benefit period.
+Exempt from sharing are the last 15 benefit days (3 weeks) before and the first 30 benefit days (6 weeks) after the birth, which is the part of the benefit period that is reserved for the mother in the case of birth. The first 6 weeks after birth that are reserved for the mother are included in the maternal quota. The maternal quota may not be drawn before birth. The father may nevertheless draw up to 10 benefit days (2 weeks) in connection with the birth. These 10 days are included in the period to which the father is otherwise entitled, see this section and § 14-14.
+If the child dies during the benefit period, parental benefit may be drawn for up to 30 benefit days (6 weeks) of the remaining part of the benefit period.
 @@ 3 § 14-10
-# General provisions on withdrawal of parental benefit
-In the case of birth, parental benefit may be withdrawn at the earliest from 60 benefit days (12 weeks) before the birth. The mother may begin the withdrawal at the latest 15 benefit days (3 weeks) before the birth. This applies regardless of whether the full rate or the reduced rate has been chosen, see § 14-9 third paragraph. The father may not withdraw parental benefit during the first 30 benefit days (6 weeks) after the birth. This nevertheless does not apply where only the father fulfils the conditions for entitlement to parental benefit, see § 14-14, or to the extension in the case of multiple births, see § 14-9 fourth paragraph. The father may withdraw up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph.
-In the case of adoption, withdrawal of parental benefit may begin at the earliest when the parents take over the care of the child.
-The parental benefit must be withdrawn within three years after the birth or the taking over of care. Benefit days that have not been withdrawn lapse when the benefit period for a new child starts. If the parents have children at an interval of 48 weeks or less, a woman who gives birth to a child may nevertheless withdraw 22 benefit weeks before or after birth. A woman who adopts a child shall in such cases be entitled to withdraw 8 benefit weeks. A father shall in such cases be entitled to withdraw 8 benefit weeks.
-It is a condition for withdrawal of parental benefit that the recipient has the care of the child. For the mother, this condition nevertheless does not apply during the first 30 benefit days (6 weeks) after the birth.
-It is further a condition for withdrawal of parental benefit that the recipient is not working, see nevertheless § 14-16.
-The parents' simultaneous withdrawal of parental benefit may not exceed 100 % of the chosen rate, see § 14-9 third paragraph. This nevertheless does not apply where the father withdraws up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph, to the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, or in the case of withdrawal of the quotas, see § 14-12 second paragraph.
+# General provisions on drawing of parental benefit
+In the case of birth, parental benefit may be drawn at the earliest from 60 benefit days (12 weeks) before the birth. The mother may begin the drawing at the latest 15 benefit days (3 weeks) before the birth. This applies regardless of whether the full rate or the reduced rate has been chosen, see § 14-9 third paragraph. The father may not draw parental benefit during the first 30 benefit days (6 weeks) after the birth. This nevertheless does not apply where only the father fulfils the conditions for entitlement to parental benefit, see § 14-14, or to the extension in the case of multiple births, see § 14-9 fourth paragraph. The father may draw up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph.
+In the case of adoption, drawing of parental benefit may begin at the earliest when the parents take over the care of the child.
+The parental benefit must be drawn within three years after the birth or the taking over of care. Benefit days that have not been drawn lapse when the benefit period for a new child starts. If the parents have children at an interval of 48 weeks or less, a woman who gives birth to a child may nevertheless draw 22 benefit weeks before or after birth. A woman who adopts a child shall in such cases be entitled to draw 8 benefit weeks. A father shall in such cases be entitled to draw 8 benefit weeks.
+It is a condition for drawing of parental benefit that the recipient has the care of the child. For the mother, this condition nevertheless does not apply during the first 30 benefit days (6 weeks) after the birth.
+It is further a condition for drawing of parental benefit that the recipient is not working, see nevertheless § 14-16.
+The parents' simultaneous drawing of parental benefit may not exceed 100 % of the chosen rate, see § 14-9 third paragraph. This nevertheless does not apply where the father draws up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph, to the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, or in the case of drawing of the quotas, see § 14-12 second paragraph.
 @@ 4 § 14-10a
 # Extended benefit period for parental benefit in the case of premature birth
 In the case of birth before week 33 of pregnancy, the benefit period is extended by the number of days from the date of birth up to and including the day before the due date. The number of days with attendance allowance under chapter 9 is deducted from the extension.
 @@ 5 § 14-11
-# Postponement of withdrawal of parental benefit
-Withdrawal of parental benefit may be postponed. The part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph, may nevertheless be postponed only if the mother, because of illness or injury, is wholly dependent on help to take care of the child or has been admitted to a health institution, or if the child has been admitted to a health institution. The circumstance must be documented by a medical certificate.
+# Postponement of drawing of parental benefit
+Drawing of parental benefit may be postponed. The part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph, may nevertheless be postponed only if the mother, because of illness or injury, is wholly dependent on help to take care of the child or has been admitted to a health institution, or if the child has been admitted to a health institution. The circumstance must be documented by a medical certificate.
 @@ 6 § 14-12
-# Withdrawal of the quotas
+# Drawing of the quotas
 If both parents fulfil the conditions for entitlement to parental benefit, 75 benefit days (15 weeks) of the benefit period are reserved for the father (paternal quota) and 75 benefit days (15 weeks) of the benefit period are reserved for the mother (maternal quota) when the parents choose the full rate. At the reduced rate, 95 benefit days (19 weeks) are correspondingly reserved for each of the parents.
-The father may withdraw the paternal quota regardless of whether the conditions in § 14-13 first paragraph are fulfilled. The quotas may also be withdrawn at the same time as the other parent withdraws graduated parental benefit of up to 50 % of the chosen rate, see § 14-16.
-Exceptions may be made from the provisions of the first paragraph if the parent who is to withdraw parental benefit is, because of illness or injury, wholly dependent on help to take care of the child or has been admitted to a health institution. Circumstances as mentioned in the first sentence must be documented by a medical certificate.
+The father may draw the paternal quota regardless of whether the conditions in § 14-13 first paragraph are fulfilled. The quotas may also be drawn at the same time as the other parent draws graduated parental benefit of up to 50 % of the chosen rate, see § 14-16.
+Exceptions may be made from the provisions of the first paragraph if the parent who is to draw parental benefit is, because of illness or injury, wholly dependent on help to take care of the child or has been admitted to a health institution. Circumstances as mentioned in the first sentence must be documented by a medical certificate.
 @@ 7 § 14-13
-# General conditions for the father's withdrawal of parental benefit
-The father may withdraw parental benefit only if the mother, after the birth or the taking over of care,
+# General conditions for the father's drawing of parental benefit
+The father may draw parental benefit only if the mother, after the birth or the taking over of care,
 a. goes out to work,
 b. undertakes publicly approved education full-time,
 c. undertakes publicly approved education in combination with work which in total amounts to full-time,
@@ -47,26 +47,26 @@ e. has been admitted to a health institution,
 f. participates full-time in an introduction programme under the Integration Act chapter 4,
 g. participates full-time in a qualification programme under the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration,
 If the mother works part-time after the birth or the taking over of care, the father's parental benefit is reduced correspondingly to the reduction in the mother's working hours. If the mother's percentage of full-time employment is at least 75 per cent of full working hours, the father nevertheless receives parental benefit calculated in accordance with his own percentage of full-time employment.
-If the mother receives graduated parental benefit, see § 14-16, the father's withdrawal of parental benefit under letter a may not constitute a larger part of the full benefit than corresponds to the mother's percentage of full-time employment.
+If the mother receives graduated parental benefit, see § 14-16, the father's drawing of parental benefit under letter a may not constitute a larger part of the full benefit than corresponds to the mother's percentage of full-time employment.
 The father's right under the first paragraph letters d and e also applies during the first 30 benefit days (6 weeks) after the birth.
 Circumstances as mentioned in letters d and e must be documented by a medical certificate.
-The paternal quota, see § 14-12, and the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, may be withdrawn notwithstanding the conditions in this provision.
+The paternal quota, see § 14-12, and the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, may be drawn notwithstanding the conditions in this provision.
 @@ 8 § 14-14
 # Special rules where only the father has earned entitlement to parental benefit
-If only the father has earned entitlement to parental benefit, the benefit period is limited upwards to the benefit period after birth or the taking over of care, cf. § 14-9. Both in the case of birth and in the case of adoption, a deduction shall be made for the part of the benefit period that is reserved for the mother after the birth, cf. § 14-9 sixth paragraph. It is a precondition that the conditions in § 14-13 are fulfilled during the period and within the benefit period after the birth or the taking over of care, see § 14-9 first and second paragraphs. The father's benefit period is reduced continuously when the conditions in § 14-13 are not fulfilled.
-The father may withdraw parental benefit only when the conditions in § 14-13 are fulfilled.
-The father may, notwithstanding the conditions in § 14-13, withdraw parental benefit for 50 benefit days (10 weeks). The father may, notwithstanding the conditions in § 14-13, withdraw parental benefit for the same number of benefit days as the paternal quota, see § 14-12 first paragraph, if the mother receives disability benefit from the National Insurance scheme.
+If only the father has earned entitlement to parental benefit, the benefit period is limited to a maximum of the benefit period after birth or the taking over of care, cf. § 14-9. Both in the case of birth and in the case of adoption, a deduction shall be made for the part of the benefit period that is reserved for the mother after the birth, cf. § 14-9 sixth paragraph. It is a precondition that the conditions in § 14-13 are fulfilled during the period and within the benefit period after the birth or the taking over of care, see § 14-9 first and second paragraphs. The father's benefit period is reduced continuously when the conditions in § 14-13 are not fulfilled.
+The father may draw parental benefit only when the conditions in § 14-13 are fulfilled.
+The father may, notwithstanding the conditions in § 14-13, draw parental benefit for 50 benefit days (10 weeks). The father may, notwithstanding the conditions in § 14-13, draw parental benefit for the same number of benefit days as the paternal quota, see § 14-12 first paragraph, if the mother receives disability benefit from the National Insurance scheme.
 @@ 9 § 14-15
-# Withdrawal where the mother or father has sole care of the child and in the case of breakdown of cohabitation
-If one of the parents has or comes to have sole care of the child, he or she may withdraw parental benefit for the remaining part of the benefit period.
-In the case of a breakdown of cohabitation, the parents may agree on how the remaining part of the benefit period shall be divided. If the parents do not agree, each of them may claim withdrawal of parental benefit for the weekdays on which they have the care of the child, if the other conditions for this are fulfilled. Otherwise, the first paragraph applies.
+# Drawing where the mother or father has sole care of the child and in the case of breakdown of cohabitation
+If one of the parents has or comes to have sole care of the child, he or she may draw parental benefit for the remaining part of the benefit period.
+In the case of a breakdown of cohabitation, the parents may agree on how the remaining part of the benefit period shall be divided. If the parents do not agree, each of them may claim drawing of parental benefit for the weekdays on which they have the care of the child, if the other conditions for this are fulfilled. Otherwise, the first paragraph applies.
 @@ 10 § 14-16
-# Graduated withdrawal of parental benefit
-In the case of partial work, graduated parental benefit is paid. The withdrawal shall correspond to the difference between a 100 per cent position and the recipient's percentage of full-time employment, see nevertheless § 14-13.
-Exempt from graduated withdrawal is the part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph.
-The parents may withdraw graduated parental benefit at the same time in accordance with the provisions of § 14-10 sixth paragraph and § 14-13 third paragraph.
-If the withdrawal is less than 100 per cent of the chosen rate, see § 14-9 third paragraph, the withdrawal is extended correspondingly.
-It is a condition for graduated withdrawal that there is a written agreement with the employer on partial work. Each of the parents may make graduated withdrawal only on the basis of an agreement with one employer at a time. For self-employed persons and freelancers, it is a condition for graduated withdrawal that there is a written payment agreement with the Labour and Welfare Service.
+# Graduated drawing of parental benefit
+In the case of partial work, graduated parental benefit is paid. The drawing shall correspond to the difference between a 100 per cent position and the recipient's percentage of full-time employment, see nevertheless § 14-13.
+Exempt from graduated drawing is the part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph.
+The parents may draw graduated parental benefit at the same time in accordance with the provisions of § 14-10 sixth paragraph and § 14-13 third paragraph.
+If the drawing is less than 100 per cent of the chosen rate, see § 14-9 third paragraph, the drawing is extended correspondingly.
+It is a condition for graduated drawing that there is a written agreement with the employer on partial work. Each of the parents may draw graduated benefit only on the basis of an agreement with one employer at a time. For self-employed persons and freelancers, it is a condition for graduated drawing that there is a written payment agreement with the Labour and Welfare Service.
 @@ 11 § 14-17
 # Lump-sum grant
 To a woman who gives birth to a child or adopts a child under 15 years of age, but is not entitled to parental benefit, a lump-sum grant is paid for each child. To a man who adopts alone, a lump-sum grant is paid for each child if he is not entitled to parental benefit. Persons who under the first or second sentence are entitled to parental benefit may instead choose to receive a lump-sum grant. The benefit recipient may not later reverse the choice that has been made. Adoption of the spouse's child does not give entitlement to a lump-sum grant.
@@ -133,7 +133,7 @@ The Ministry may issue regulations on the length of the exclusion period.
 Transitional benefit under this chapter lapses to the extent that the person concerned receives subsistence benefits from the National Insurance scheme in the form of adjustment allowance as a surviving spouse under chapter 17, pension or transitional benefit as a surviving spouse, disability benefit or corresponding benefits from abroad. The same applies when the person concerned receives a contractual early retirement pension for which pension points are credited, see § 3-19.
 @@ 24 § 17-1
 # Purpose
-The purpose of benefits under this chapter is to secure income for surviving spouses and to give help to self-help, so that the survivor, after an adjustment period following the death, may become able to support himself or herself by his or her own work.
+The purpose of benefits under this chapter is to secure income for surviving spouses and to help them to help themselves, so that the survivor, after an adjustment period following the death, may become able to support himself or herself by his or her own work.
 The purpose is also to secure income during an adjustment period for single members who have been family carers, and who cannot support themselves after the care relationship has ceased.
 @@ 25 § 17-1a
 # Relationship to provisions on international social security coordination
@@ -205,11 +205,11 @@ The Ministry may in regulations lay down further rules on the conditions for and
 @@ 35 § 17-10a
 # Supplementary benefits and benefits for school fees, etc.
 To a survivor who fulfils the conditions in § 17-2 to § 17-4, and who is undertaking education or training under § 17-7 first paragraph letter c, supplementary benefits and benefit for school fees, etc. may be granted which wholly or partly cover
-a. expenses for daily travel in connection with assessment for or completion of the education
+a. expenses for daily travel in connection with assessment for or undertaking of the education
 b. expenses for journeys home in connection with the education
 c. necessary expenses for moving from the home area in connection with the education or in connection with work after the education has been completed
-d. necessary expenses for childcare in connection with assessment for or completion of the education
-e. necessary additional expenses for housing in connection with assessment for or completion of the education
+d. necessary expenses for childcare in connection with assessment for or undertaking of the education
+e. necessary additional expenses for housing in connection with assessment for or undertaking of the education
 f. necessary expenses for learning materials.
 Benefit under this provision may be granted only for periods in which the survivor is entitled to adjustment allowance, cf. § 17-5.
 Benefit for moving under the first paragraph letter c may also be granted to a survivor who must move from the home area in order to start work in another place. Moving benefit is granted only when the survivor has moved during a period in which he or she is entitled to adjustment allowance, or within six months after the adjustment allowance lapsed.
@@ -220,7 +220,7 @@ The Ministry may in regulations lay down further rules on the conditions for and
 @@ 36 § 17-11
 # Lapse of benefits
 The entitlement to benefits under this chapter lapses when the survivor
-a. reaches the age of 67 years or withdraws old-age pension under this Act,
+a. reaches the age of 67 years or draws old-age pension under this Act,
 b. becomes entitled to disability benefit for full disability,
 c. receives a time-limited contractual early retirement pension in the period between reaching the ages of 62 and 67 years from a public occupational pension scheme or
 d. remarries, see § 1-5.

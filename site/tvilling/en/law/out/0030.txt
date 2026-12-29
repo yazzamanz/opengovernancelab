@@ -11,7 +11,7 @@ Protection against discrimination
 @@ 5 heading
 Appointment, etc.
 @@ 6 heading
-Chapter 14 A. Non-competition agreements in employment relationships
+Chapter 14 A. Agreements restricting competition in employment relationships
 @@ 7 heading
 Termination of employment relationships
 @@ 8 heading
@@ -44,7 +44,7 @@ Information and consultation
 # Purpose of the Act
 The purpose of the Act is:
 a. to secure a working environment that provides a basis for a health-promoting and meaningful working situation, that affords full safety against harmful physical and mental effects, and that has a standard of welfare at all times consistent with the technological and social development of society,
-b. to secure safe conditions of employment and equal treatment in working life,
+b. to ensure secure employment relationships and equal treatment in working life,
 c. to facilitate a good climate for freedom of expression in the undertaking,
 d. to facilitate adaptations in the employment relationship connected with the individual employee's capabilities and life situation,
 e. to provide a basis on which the employer and the employees of undertakings may themselves safeguard and develop their working environment in cooperation with the social partners and with the necessary guidance and supervision from public authorities,
@@ -60,7 +60,7 @@ The Ministry may issue regulations on exceptions from the Act for civil aviation
 (4) The King may issue regulations providing that parts of the public administration shall be wholly or partly exempt from the Act when the activity is of such a special nature that it is difficult to adapt it to the provisions of the Act.
 @@ 23 § 1-3
 # Offshore activities
-(1) The Act applies to activities in connection with exploration for and exploitation of natural resources on the seabed or in its subsoil, in Norwegian internal waters, Norwegian sea territory and the Norwegian part of the continental shelf.
+(1) The Act applies to activities in connection with exploration for and exploitation of natural resources on the seabed or in its subsoil, in Norwegian internal waters, the Norwegian territorial sea and the Norwegian part of the continental shelf.
 (2) The Act applies to activities in connection with renewable energy production and the transformation and transmission of electrical energy offshore.
 (3) The Act applies to activities as mentioned in the first and second paragraphs in the area outside the Norwegian part of the continental shelf if this follows from a separate agreement with a foreign state or from international law otherwise.
 (4) The Ministry may issue regulations providing that activities as mentioned in the first to third paragraphs shall be wholly or partly exempt from the Act. The Ministry may also issue regulations providing that the Act shall wholly or partly apply to activities as mentioned in the first paragraph in areas outside the Norwegian part of the continental shelf if exploration for or exploitation of natural resources on the seabed or in its subsoil is carried out from an installation registered in a Norwegian ship register, or if manned underwater operations are carried out from an installation or a vessel registered in a Norwegian ship register. The Ministry may also issue regulations providing that the Act shall apply during the relocation of an installation or vessel as mentioned.
@@ -148,7 +148,7 @@ b. in accordance with the undertaking's whistleblowing routines
 c. in accordance with a duty to notify
 d. via a safety representative, an elected employee representative or a lawyer.
 (2) An employee may always blow the whistle externally to a public supervisory authority or another public authority.
-(3) An employee may blow the whistle externally to the media or the public otherwise if
+(3) An employee may blow the whistle externally to the media or the public at large if
 a. the employee is acting with due care and in good faith as to the content of the report,
 b. the report concerns censurable conditions that are of public interest, and
 c. the employee has first blown the whistle internally, or has reason to believe that internal whistleblowing will not be appropriate.
@@ -280,10 +280,10 @@ d. support and help at work.
 (1) When chemicals or biological material are handled, the working environment shall be arranged so that the employee is protected against accidents, injury to health and particular discomfort. Chemicals and biological material shall be produced, packed, used and stored so that the employee is not exposed to health hazards.
 (2) Chemicals and biological material that may involve health hazards shall not be used if they can be replaced by others or by another process that is less hazardous to the employees.
 (3) The undertaking shall have the necessary routines and equipment to prevent or counteract injury to health due to chemicals or biological material.
-(4) The undertaking shall keep a file of hazardous chemicals and biological material. The file shall, among other things, give information on physical, chemical and harmful properties, preventive protective measures and first-aid treatment. Containers and packaging for chemicals and biological material shall be clearly marked with the name, composition and a warning in Norwegian.
+(4) The undertaking shall keep a file of hazardous chemicals and biological material. The file shall, among other things, give information on physical and chemical properties and properties harmful to health, preventive protective measures and first-aid treatment. Containers and packaging for chemicals and biological material shall be clearly marked with the name, composition and a warning in Norwegian.
 (5) The Labour Inspection Authority may in the individual case wholly or partly make exceptions from the rules of this section in connection with research and analysis work and the like.
 (6) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section, and may in this connection decide that a register shall be kept of employees who are exposed to specified chemicals or biological material.
-(7) The Ministry may by regulations issue further provisions on the use, registration, assessment, approval, reporting, information, restriction and other treatment of chemicals.
+(7) The Ministry may by regulations issue further provisions on the use, registration, assessment, approval, reporting, information, restriction and other handling of chemicals.
 @@ 51 § 4-6
 # Particularly concerning adaptation for employees with reduced capacity for work
 (1) If an employee's capacity for work has been reduced as a result of accident, illness, strain or the like, the employer shall, as far as possible, implement the necessary measures to enable the employee to keep or be given suitable work. The employee shall preferably be given the opportunity to continue in his or her usual work, where appropriate after special adaptation of the work or the working hours, changes in work equipment, completion of work-oriented measures or the like.
@@ -310,7 +310,7 @@ b. illness that is or may be caused by the work or the conditions at the workpla
 # Medical practitioners' duty to report
 (1) Any medical practitioner who through his or her work learns that an employee is suffering from an occupational disease that is equated with occupational injury under § 13-4 of the National Insurance Act, or another illness that the medical practitioner assumes to be due to the employee's working situation, shall report this in writing to the Labour Inspection Authority.
 (2) If the employee gives his or her consent, the employer shall be notified of the illness.
-(3) The Ministry may by regulations issue further provisions on the scope and implementation of the duty to report, including that it shall cover further specified illnesses that may be assumed to be due to the nature of the work or the conditions at the workplace.
+(3) The Ministry may by regulations issue further provisions on the scope and implementation of the duty to report, including that it shall cover specified illnesses that may be assumed to be due to the nature of the work or the conditions at the workplace.
 @@ 55 § 5-4
 # Manufacturers and importers of chemicals and biological material
 (1) Anyone who manufactures or imports chemicals or biological material that is to be used or is expected to be used in undertakings that come under this Act shall:
@@ -321,7 +321,7 @@ d. ensure proper packaging so that accidents and injury to health are prevented,
 e. mark the packaging with the name of the chemical or material, the name of the manufacturer or importer and a clear warning in Norwegian. The label for marking shall be sent together with the report under letter c.
 (2) Foodstuffs and substances that come under the Food Act and medicinal products are exempt from the duty to report and the duty to mark under these provisions.
 (3) The Ministry may by regulations issue further provisions on the duties of manufacturers and importers under this section, including on exceptions in cases where importers use the imported chemicals or biological material. The Ministry may by regulations lay down that the provisions in or pursuant to this section shall wholly or partly apply to dealers, or that the duties of the manufacturer or importer under this section shall instead rest on the dealer.
-(4) The Ministry may by regulations issue further provisions on the production, import, registration, assessment, approval, reporting, information, restriction and other treatment of chemicals.
+(4) The Ministry may by regulations issue further provisions on the production, import, registration, assessment, approval, reporting, information, restriction and other handling of chemicals.
 @@ 56 § 5-5
 # Manufacturers, suppliers and importers of machinery and other work equipment
 (1) Anyone who manufactures, imports, sells, hires out or lends machinery and other work equipment that is to be used or is expected to be used in undertakings that come under the Act shall, before the work equipment is delivered for use, ensure that it is constructed and provided with protective devices in accordance with the requirements of the Act.

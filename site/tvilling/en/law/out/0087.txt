@@ -49,7 +49,7 @@ The regional health authority shall draw up an emergency preparedness plan under
 @@ 9 § 2-1c
 # Assistance in the event of accidents and other emergencies
 If circumstances so indicate, the health service of the regional health authority shall provide assistance to other regional health authorities in the event of accidents and other emergencies. A request for assistance is made by the regional health authority that needs the assistance.
-The regional health authority that receives assistance under the first paragraph shall provide compensation for expenses incurred to the regional health authority that contributes help, unless otherwise agreed.
+The regional health authority that receives assistance under the first paragraph shall compensate the regional health authority that contributes help for expenses incurred, unless otherwise agreed.
 @@ 10 § 2-1d
 # The regional health authority's power to deploy health personnel in certain emergencies
 In the event of accidents and other emergencies that cause an extraordinary influx of patients, the regional health authority may order health personnel serving in the regional health authority and in institutions that the regional health authority owns to perform specifically assigned work.
@@ -161,7 +161,7 @@ The Ministry may in regulations set conditions for the use of the designation ho
 The Ministry may lay down rules on an administrative fine for a person who intentionally or negligently uses the designation hospital in breach of conditions laid down in regulations under the first paragraph.
 @@ 32 § 3-9
 # Management in hospitals
-Hospitals shall be organised so that there is one responsible manager at all levels. The Ministry may in regulations require the manager to have particular qualifications.
+Hospitals shall be organised so that there is one responsible manager at every level. The Ministry may in regulations require the manager to have particular qualifications.
 If the requirement of sound practice makes it necessary, medical advisers shall be designated.
 @@ 33 § 3-10
 # Training, continuing education and further education

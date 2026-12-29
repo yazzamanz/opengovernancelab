@@ -266,7 +266,7 @@ The Ministry may issue regulations providing that the Public Administration Act 
 @@ 60 § 12-2
 # Parents' rights as parties and the child welfare service's duty to give information about decisions
 The child welfare service shall always assess whether the parents are parties to the case, cf. the Public Administration Act § 2 letter e. This also applies when the parents do not live together.
-The child welfare service shall inform parents with parental responsibility of all decisions that are made. A statutory duty of confidentiality does not prevent the child welfare service from giving such information. The child welfare service may refrain from informing parents with parental responsibility of decisions if doing so may expose the child or other persons to danger or harm. Information about decisions may also be omitted in cases where the parent is not available.
+The child welfare service shall inform parents with parental responsibility of all decisions that are made. A statutory duty of confidentiality does not prevent the child welfare service from giving such information. The child welfare service may refrain from informing parents with parental responsibility of decisions if giving such information may expose the child or other persons to danger or harm. Information about decisions may also be omitted in cases where the parent is not available.
 @@ 61 § 12-3
 # Children's rights as parties
 Children who have reached the age of 15 are parties to the case. In cases concerning measures for children who expose their development to risk or measures for children who are subjected to human trafficking, the child is always a party. To exercise rights as a party, the child must understand what the case concerns.

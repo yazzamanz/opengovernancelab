@@ -6,7 +6,7 @@ The appointment and the election may be withdrawn if a member is not able or not
 The Supervisory Committee may make a decision on disciplinary measures when a judge of the Supreme Court, the court of appeal, the district court or the land consolidation court intentionally or negligently breaches the duties that the position entails, or otherwise acts contrary to good judicial conduct.
 As a disciplinary measure, a judge may be given criticism or a warning.
 The Supervisory Committee may issue a statement on what constitutes good judicial conduct, without a disciplinary measure being imposed on the judge.
-The Supervisory Committee may not consider matters that may be reviewed under the rules in the procedural legislation otherwise.
+The Supervisory Committee may not consider matters that may be reviewed under the other rules in the legislation on court procedure.
 @@ 2 § 237
 The right to bring a complaint against a judge before the Supervisory Committee is held by
 1. parties, counsel, experts, witnesses and other persons who consider that a judge has breached the provisions of § 236 and who have themselves been directly affected by this
@@ -14,7 +14,7 @@ The right to bring a complaint against a judge before the Supervisory Committee 
 3. the Courts Administration
 4. the head of the court to which the judge is attached and
 5. the Norwegian Bar Association or others who have a particular interest in obtaining the Supervisory Committee's assessment of the judge's conduct.
-Only the Ministry, the Courts Administration and the head of the court to which the judge is attached have the right to bring a complaint against a judge before the Supervisory Committee on account of matters outside the service.
+Only the Ministry, the Courts Administration and the head of the court to which the judge is attached have the right to bring a complaint against a judge before the Supervisory Committee on account of matters outside the judge's official duties.
 The Supervisory Committee may take up a case for consideration following an approach from others than those who have a right of complaint under the first paragraph, or on its own initiative.
 The complaint against the judge must be brought before the Supervisory Committee within three months after the matter that is the basis for the complaint took place, or after the complainant became aware or ought to have become aware of this matter. The Supervisory Committee may not take up a disciplinary case for consideration following a complaint or on its own initiative when more than one year has passed since the matter took place. The King may in regulations determine another point in time for the calculation of the time limit.
 The Supervisory Committee may not consider matters for which a judge has previously been convicted of a criminal offence.
@@ -70,7 +70,7 @@ The King may decide to what extent this Act shall apply on Norwegian ships and m
 @@ 18 § 4
 # Definitions
 a. Construction works means buildings, structures and installations.
-b. Dangerous goods means goods defined in the recommendations of the United Nations on the transport of dangerous goods in force at any time.
+b. Dangerous goods means goods defined in the United Nations recommendations on the transport of dangerous goods as in force from time to time.
 c. Dangerous substance means in this Act:
 - flammable substance: a solid, liquid or gaseous substance, a mixture of substances, as well as a substance that occurs in combinations of such states, which by virtue of its flash point, contact with other substances, pressure, temperature or other chemical properties represents a danger of fire,
 - explosive substance: a solid, liquid or gaseous substance, a mixture of substances, as well as a substance that occurs in a combination of such states, which by virtue of its properties could easily cause an explosion on impact, friction, or on contact with ignition sources or other substances,
@@ -141,12 +141,12 @@ e. may order the owner or user of property that has been exposed to fire, explos
 The powers in the first paragraph apply correspondingly to the person who, in place of the head, is in command of the response at the scene of the fire or accident.
 The Ministry may issue regulations on powers and duties of the head of the fire service in the event of fire, explosion and other accidents.
 @@ 27 § 13
-# Special fire objects
+# Special fire-risk sites
 The municipality shall identify and keep a list of construction works, stores, areas, tunnels, enterprises, etc. where fire may entail the loss of many lives or major damage to health, the environment or material assets.
 The municipality shall ensure that supervision is carried out in construction works, etc. as mentioned in the first paragraph to see to it that these are adequately protected against fire. The supervision shall cover all matters of significance for fire safety, including structural, technical, equipment-related and organisational fire safety measures and matters of significance for the carrying out of firefighting and other rescue response.
 The municipality shall be able to document to the central supervisory authority how supervision of construction works, etc. as mentioned in the first paragraph, which the municipality owns or uses, has been carried out, and how any orders have been followed up.
 The municipality may by individual decision determine that supervision shall be carried out of construction works, etc. other than those covered by the first paragraph. The municipal council itself may lay down local regulations on supervision of construction works, etc. other than those covered by the first paragraph.
-The Ministry may issue regulations on supervision of special fire objects.
+The Ministry may issue regulations on supervision of special fire-risk sites.
 @@ 28 § 14
 # Further safety measures and preparedness
 The municipality may in individual cases order necessary fire protection measures for any construction works, stores, areas, tunnels, etc.

@@ -199,7 +199,7 @@ The Ministry may issue regulations on a national appeals body for tertiary vocat
 # Final assessment, examinations and grading
 The board shall ensure that the students' knowledge, skills and general competence are tested and assessed in an impartial and academically sound manner. The assessment shall ensure the academic level of the programme in question. There shall be an external evaluation of the assessment or the assessment arrangements.
 The board appoints an examiner for examinations, tests, evaluations of assignments or other work when the result is included in the diploma or counted in a grade for the programme.
-The grading shall be ready within three weeks after an examination, test or assignment or other work has been carried out, if special reasons do not make it necessary to use more time. If the grading cannot be given within three weeks, the student shall be notified of this and at the same time be told when the grading can be expected. The board itself may make exceptions for individual examinations and set a longer time limit when it is not possible to obtain the number of qualified examiners necessary to carry out the grading in three weeks.
+The grading shall be ready within three weeks after an examination, test or assignment or other work has been carried out, unless special reasons make it necessary to use more time. If the grading cannot be given within three weeks, the student shall be notified of this and at the same time be told when the grading can be expected. The board itself may make exceptions for individual examinations and set a longer time limit when it is not possible to obtain the number of qualified examiners necessary to carry out the grading in three weeks.
 For regrading under §§ 22 and 23, one or more examiners are used. At least one examiner shall be external. The grade may be changed both in favour of and to the detriment of the appellant. If a grade has been determined on the basis of both a written and an oral test and the grade is changed after regrading of the written part of the examination, a new oral test shall be held in order to determine the final grade.
 The board itself issues regulations on the conduct of examinations, tests and other work. This includes conditions for resitting an examination or test, the right to a new period of practical training and registration. The board may delegate to a department at the tertiary vocational college the issuing of supplementary regulations on matters that are particular to the individual examination.
 @@ 38 § 22
@@ -275,7 +275,7 @@ Tertiary vocational colleges may charge fees to students only when it has not be
 All private tertiary vocational colleges shall use public grants and fees from the students for the accredited education and within the purpose of the Act.
 Private tertiary vocational colleges that receive public grants shall let grants and student fees benefit the students. Private tertiary vocational colleges that receive public grants may not make distributions.
 Private tertiary vocational colleges that do not receive public grants may not make distributions which result in the equity becoming lower than 20 per cent of the assets.
-The Ministry may issue regulations on the disposal of public grants and student fees, including on winding up.
+The Ministry may issue regulations on the use of public grants and student fees, including on winding up.
 @@ 48 § 30
 # Agreements with related parties
 Private tertiary vocational colleges may not carry out agreements with related parties or transfer funds to related parties on other terms than those that would have been laid down between independent parties.
@@ -304,7 +304,7 @@ The Ministry may issue regulations on requirements for the accounts, documentati
 If the Ministry uncovers breaches of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may order the tertiary vocational college to rectify this within a given time limit.
 @@ 53 § 35
 # Claim for repayment of grants
-If public grants are disposed of in breach of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may claim repayment of the grant. A decision on repayment of public grants is a basis for enforcement by execution lien.
+If public grants are used in breach of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may claim repayment of the grant. A decision on repayment of public grants is a basis for enforcement by execution lien.
 @@ 54 § 36
 # Coercive fine
 To ensure that orders issued under § 34 are complied with, the Ministry may decide that the party to whom the order is directed shall pay a coercive fine to the state. The coercive fine is set as a running daily fine from the expiry of the time limit set in the order, and until the matter has been rectified.
@@ -321,7 +321,7 @@ The Ministry may issue regulations on case processing in connection with withdra
 @@ 57 § 39
 # Relationship to the Public Administration Act
 When the tertiary vocational colleges process cases under this Act, the provisions in the Public Administration Act on impartiality in §§ 6 to 10 and on the duty of confidentiality in §§ 13 to 13 e apply.
-If nothing else is decided, the Public Administration Act chapters III to VI and VIII apply to decisions on admission, final assessment, annulment of examinations, suspension, exclusion, suitability assessment, credit transfer, and exemption under this Act.
+Unless otherwise provided, the Public Administration Act chapters III to VI and VIII apply to decisions on admission, final assessment, annulment of examinations, suspension, exclusion, suitability assessment, credit transfer, and exemption under this Act.
 The Ministry may issue regulations providing that the Public Administration Act chapter VI shall not apply to decisions by NOKUT on accreditation of tertiary vocational education.
 @@ 58 § 39a
 # Processing of personal data by the tertiary vocational colleges

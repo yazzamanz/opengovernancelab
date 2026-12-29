@@ -94,7 +94,7 @@ When it is decisive for whether a permit is to be granted under this chapter whe
 # Exceptions from the right to family immigration
 If it would be contrary to the premises for the reference person's residence permit to grant a residence permit to the applicant under this chapter, a permit may be refused.
 A residence permit under the provisions of this chapter may be refused if the reference person, upon request, does not consent to the applicant being granted a permit, or if it is likely that the marriage has been contracted against the will of one of the parties.
-A residence permit under the provisions of this chapter may be refused if family life may be exercised in a safe country to which the family, viewed as a whole, has a stronger connection, and the reference person has
+A residence permit under the provisions of this chapter may be refused if family life can be exercised in a safe country to which the family, viewed as a whole, has a stronger connection, and the reference person has
 a. a residence permit as a refugee, cf. § 28,
 b. a residence permit following an entry permit as a resettlement refugee, cf. § 35 third paragraph, or
 c. collective protection in a situation of mass flight, cf. § 34.
@@ -180,7 +180,7 @@ The King may issue further rules in regulations.
 A foreign national who for the last three years has stayed in the realm with a temporary residence permit that forms a basis for a permanent residence permit has upon application the right to a permanent residence permit if the following is fulfilled:
 a. the foreign national has not during the last three years stayed outside the realm for more than seven months in total
 b. the foreign national still fulfils the conditions for a temporary residence permit that forms a basis for a permanent residence permit
-c. there are no circumstances as mentioned in § 66, a requirement of additional time has been laid down under § 60 sixth paragraph first sentence or § 70 second paragraph first sentence that is still running
+c. there are no circumstances as mentioned in § 66, and no requirement of additional time has been laid down under § 60 sixth paragraph first sentence or § 70 second paragraph first sentence that is still running
 d. the foreign national has passed an oral test in Norwegian
 e. the foreign national has passed a test in social studies in a language he or she understands
 f. the foreign national has been self-supporting for the last twelve months.
@@ -244,7 +244,7 @@ A foreign national who has a temporary residence permit may be expelled:
 a. when the foreign national less than five years ago has served or been given a penalty abroad for an offence that under Norwegian law may lead to a sentence of imprisonment for more than one year. The same applies correspondingly where a special criminal sanction has been imposed as a result of a criminal offence as mentioned,
 b. when the foreign national less than one year ago has in this realm served or been given a penalty or special criminal sanction for an offence that may lead to a sentence of imprisonment for more than one year,
 c. when the foreign national less than one year ago has in this realm served or been given a penalty or special criminal sanction for violation of one of the following penal provisions in the Penal Code:
-§ 168 (breach of residence order or restraining order)
+§ 168 (breach of an exclusion order or restraining order)
 § 182 first paragraph (riot)
 § 189 (unlawfully carrying weapons in a public place)
 § 231 second paragraph (negligent drug offence)
@@ -284,7 +284,7 @@ If a criminal act was committed before the foreign national was granted a perman
 @@ 32 § 69
 # Protection against expulsion for Norwegian nationals and foreign nationals born in the realm
 A Norwegian national may not be expelled.
-A foreign national who was born in the realm and who has since continuously had his or her permanent residence here may not be expelled.
+A foreign national who was born in the realm and who has since continuously had his or her permanent home here may not be expelled.
 @@ 33 § 70
 # Requirement of proportionality, etc.
 A foreign national may not be expelled if, in view of the seriousness of the matter and the foreign national's connection to the realm, it will be a disproportionate measure against the foreign national himself or herself or the closest family members. In cases that affect children, the best interests of the child shall be a fundamental consideration.

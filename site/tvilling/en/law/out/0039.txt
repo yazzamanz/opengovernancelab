@@ -28,7 +28,7 @@ The Ministry may in regulations issue further provisions on registration in the 
 The pollution control authority may by regulations or individual decision lay down that investigations and analyses that are carried out pursuant to decisions under the Act shall be undertaken as the pollution control authority decides or must be undertaken by someone whom the pollution control authority has approved.
 @@ 5 § 52a
 # (fees)
-The pollution control authority may issue regulations on fees for the processing of permits under this Act, or regulations laid down under the Act, and for control measures that are carried out to ensure that the Act or decisions under the Act are complied with. The fees are set so that in total they do not exceed the pollution control authority's costs of the case processing or the control scheme.
+The pollution control authority may issue regulations on fees for the processing of permits under this Act, or under regulations laid down under the Act, and for control measures that are carried out to ensure that the Act or decisions under the Act are complied with. The fees are set so that in total they do not exceed the pollution control authority's costs of the case processing or the control scheme.
 The fee constitutes basis for enforcement by execution lien.
 @@ 6 § 52b
 # Internal control
@@ -40,7 +40,7 @@ Decisions of the Brønnøysund Register Centre on whether an organisation shall 
 @@ 8 § 53
 # (substantive scope)
 This chapter applies to the duty to pay compensation for pollution damage, in so far as the question of liability is not specially regulated in other legislation or in contract.
-Pollution damage means damage, nuisance or loss caused by pollution (cf. § 6). Regardless of what has been decided under § 6, light and other radiation that is or may be to the damage, loss or nuisance of the environment is also regarded as pollution here.
+Pollution damage means damage, nuisance or loss caused by pollution (cf. § 6). Regardless of what has been decided under § 6, light or other radiation that causes or may cause damage, loss or nuisance to the environment is also regarded as pollution here.
 The provisions of the chapter apply correspondingly to damage, nuisance or loss caused by waste (cf. § 27).
 Irrespective of any provision in or under § 5, this chapter also applies to pollution and waste from permanent transport installations and from the individual means of transport, cf. § 5 fourth paragraph.
 @@ 9 § 54
@@ -98,7 +98,7 @@ The pollution control authority may issue regulations on a duty to provide secur
 The King may issue provisions on the establishment of special compensation schemes that shall cover claims covered by the chapter, including on financing, duty to contribute, right to bring legal action and settlement of claims.
 @@ 19 § 64
 # (venue in the event of joinder of claims)
-Legal action for compensation or claims that concern real property may be brought collectively in any judicial district where there is venue for one of the claims, provided that the basis for the claims is the same or substantially similar. On the same conditions, claims may be brought by several injured parties or against several tortfeasors jointly.
+Legal action for compensation or claims that concern real property may be brought together in any judicial district where there is venue for one of the claims, provided that the basis for the claims is the same or substantially similar. On the same conditions, claims may be brought by several injured parties or against several tortfeasors jointly.
 @@ 20 § 73
 # (coercive fine for matters in contravention of the Act)
 To ensure that the provisions of this Act or decisions under the Act are implemented, the pollution control authority may make a decision on a coercive fine payable to the state.
@@ -144,7 +144,7 @@ If the contravention has caused danger of great damage or nuisance, or there are
 @@ 26 § 79
 # (criminal liability for unlawful handling of waste)
 A penalty of fines or imprisonment for up to 1 year or both shall be imposed on any person who intentionally or negligently
-a. leaves or empties collected waste, large discarded objects or special waste, so that it may be unsightly or be to the damage or nuisance of the environment
+a. leaves or dumps collected waste, large discarded objects or special waste, so that it may be unsightly or cause damage or nuisance to the environment
 b. fails to comply with an order on measures against waste under § 37.
 In regulations under §§ 30 to 33 it may be laid down that intentional or negligent contravention of the regulations is punishable by fines.
 A penalty of fines or imprisonment for up to 2 years shall be imposed on any person who intentionally or negligently imports or exports waste in contravention of provisions on transboundary shipments of waste in regulations under § 32 b.
@@ -177,7 +177,7 @@ The right to impose an administrative fine becomes time-barred 2 years after the
 # (the pollution control authorities)
 The pollution control authorities are:
 a. at national level: the King, the Ministry and the Norwegian Environment Agency,
-b. at county level: the county authority and the county governor or the person decided by the Ministry,
+b. at county level: the county authority and the county governor or whoever the Ministry decides,
 c. at municipal level: the municipality.
 The King lays down which pollution control authority may make decisions under the Act. For the authority of the municipality and the county authority, § 82 applies. The Ministry may further lay down that decisions under the Act may be made by others than the pollution control authorities, including a private legal person.
 The King orders the other pollution control authorities to perform tasks under this Act. For the tasks of the municipality and the county authority, § 82 applies.

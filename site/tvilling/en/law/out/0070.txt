@@ -42,7 +42,7 @@ If the case is withdrawn after the main hearing has begun, either because of the
 When a prosecution is otherwise discontinued, written notification is given to the person charged and to an aggrieved person who has acted as complainant.
 @@ 10 § 74
 If prosecution of a person charged has been discontinued because of the state of the evidence, it may be resumed if evidence of weight is later discovered. If the prosecution of a person charged has been discontinued under § 72 first paragraph second sentence second alternative, the prosecution may be resumed when the reason why the case was discontinued has ceased to exist.
-If prosecution has been waived under § 69, the prosecution may be resumed if a charge is brought for another offence committed before the waiver of prosecution. In that event an indictment must have been issued or a petition for judgment on a confession submitted within one year after the waiver of prosecution. If the person charged is not found guilty of the other offence, the waiver of prosecution stands, when the court does not find that he must be acquitted.
+If prosecution has been waived under § 69, the prosecution may be resumed if a charge is brought for another offence committed before the waiver of prosecution. In that event an indictment must have been issued or a petition for judgment on a confession submitted within one year after the waiver of prosecution. If the person charged is not found guilty of the other offence, the waiver of prosecution stands, unless the court finds that he must be acquitted.
 If conditions have been set for the waiver of prosecution, the prosecution may also be resumed if the conditions are not complied with. The same applies if the person charged evades supervision that has been imposed or disregards orders from the supervisory authority. In that event an indictment must have been issued or a petition for judgment on a confession submitted within three months after the end of the probation period.
 If prosecution has been waived under § 70, the prosecution may be resumed if the person charged is not convicted of the criminal act or acts that were prosecuted.
 If the prosecution has been discontinued because a necessary request for prosecution or another prerequisite for proceeding with the case was lacking, it may be resumed if the defect is remedied.
@@ -89,7 +89,7 @@ If the person charged is an undertaking, the rights of a party lie with the pers
 The person charged has a duty, after being lawfully summoned, to attend
 a. the main hearing,
 b. other court sittings when the court finds his attendance necessary in view of the state of the case, and
-c. pronouncement of judgment or service by personal attendance under the Courts of Justice Act § 159 a.
+c. service at delivery of judgment or service by personal attendance under the Courts of Justice Act § 159 a.
 If the person charged has been arrested or is in custody, he shall be brought before any court sitting which he would have had a duty to attend had he been at liberty.
 @@ 22 § 86
 The person charged is summoned to a court sitting by service of a writ of summons. The writ of summons shall state the court, the place of the sitting, the time of attendance, what the case concerns and the purpose of the summons. An oral summons at a court sitting takes the place of a writ of summons.
@@ -193,7 +193,7 @@ b. suspension of execution of sentence, cf. the Penal Code § 39 second paragrap
 c. release on probation from a sentence of imprisonment, cf. the Execution of Sentences Act § 44 second paragraph,
 d. release on probation from preventive detention, cf. the Penal Code § 46 first paragraph, or
 e. a community sentence, cf. the Penal Code § 52 first paragraph letter a.
-If it is relevant to fix or execute a more lenient penalty, the court may appoint a public defence counsel for the convicted person when special grounds speak in favour of it.
+If there is a question of fixing or executing a more lenient penalty, the court may appoint a public defence counsel for the convicted person when special grounds speak in favour of it.
 The convicted person shall have a public defence counsel in cases concerning the revocation or alteration of conditions for release on probation from preventive detention under the Penal Code § 45 sixth paragraph. In other cases concerning alteration of conditions or extension of a probation period, cf. the Penal Code §§ 39 first paragraph, 45 fifth paragraph and 60 third paragraph, the court may appoint a public defence counsel for the convicted person when special grounds speak in favour of it.
 @@ 47 § 100d
 When the court deals with a petition for a ban on a criminal association, cf. § 222 e, a public defence counsel shall be appointed for the association. The court may refrain from appointing defence counsel if it finds this unobjectionable and the association expressly waives defence counsel.

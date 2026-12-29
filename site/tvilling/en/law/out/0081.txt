@@ -134,7 +134,7 @@ The Ministry may in regulations lay down further provisions on the form and cont
 @@ 32 § 16
 # Organisation of enterprises that provide health and care services
 An enterprise that provides health and care services shall be organised in such a way that the health personnel are able to comply with their statutory duties.
-The Ministry may in regulations lay down further provisions on the ordering of medicinal products through the procedures of the enterprise which shall be able to replace a doctor's or dentist's individual ordering for individual patients.
+The Ministry may in regulations lay down further provisions on the prescribing of medicinal products through the procedures of the enterprise which shall be able to replace a doctor's or dentist's individual prescribing for individual patients.
 @@ 33 § 17
 # Information about circumstances that may entail danger for patients or users
 Health personnel shall on their own initiative give the supervisory authorities information about circumstances that may entail danger to the safety of patients or users. Information subject to the duty of confidentiality shall not be given.
@@ -224,7 +224,7 @@ The information may nevertheless be made available if weighty reasons speak in f
 @@ 47 § 29a
 # Information to the management of the enterprise
 The duty of confidentiality does not prevent information from being made available to the management of the enterprise when the purpose is health care, internal control, internal quality improvement of the service or the preparation of statistics. In the case of cooperation on treatment-oriented health registries under the Patient Records Act § 9, such information may also be made available to the management of the cooperating enterprise.
-Nor does the duty of confidentiality prevent the management of another enterprise from having information made available to it that concerns the patients of this enterprise, when the purpose is quality improvement of courses of treatment.
+Nor does the duty of confidentiality prevent the management of another enterprise from having information made available to it that concerns the patients of that other enterprise, when the purpose is quality improvement of courses of treatment.
 Information made available under the first and second paragraphs shall be relevant and necessary for the purpose in question. Personal identification shall not take place to a greater extent than is necessary to meet the purpose. The information shall, as far as possible, be made available without the patient's name or national identity number being shown.
 @@ 48 § 29b
 # Information as an expert
@@ -244,7 +244,7 @@ a. the information is to be used for an expressly stated purpose connected with 
 b. it is impossible or difficult to obtain consent from a sufficient sample of the data subjects
 c. the recipient has given an account of what appropriate technical and organisational measures are to be put into effect to safeguard information security
 d. the processing of the information is of substantial interest to society.
-No more information shall be made available than is necessary for the purpose. The information shall be made available without names, national identity numbers or other directly unique personal characteristics unless such information is necessary for special reasons.
+No more information shall be made available than is necessary for the purpose. The information shall be made available without names, national identity numbers or other characteristics that directly and uniquely identify a person unless such information is necessary for special reasons.
 The Ministry may set as a condition for making information available that the recipient puts into effect special measures to protect the fundamental rights and interests of the data subject.
 The information may only be made available if this is unobjectionable on the basis of ethical, medical and health-related considerations. For information to be made available for medical and health research, the recipient shall have obtained prior approval from the regional committee for medical and health research ethics, cf. the Health Research Act § 9. If making information available may threaten society's ability to protect fundamental values and functions and put life and health in danger, the information shall not be made available.
 The authority under the first paragraph may be delegated to a subordinate administrative body or assigned to the regional committee for medical and health research ethics.
@@ -273,7 +273,7 @@ In health institutions, a person shall be designated who shall be responsible fo
 Anyone who provides health care shall in their work be alert to circumstances that may lead to measures by the child welfare service.
 Health personnel shall, notwithstanding the duty of confidentiality, report to the child welfare service without undue delay
 a. when there is reason to believe that a child is being or will be ill-treated, exposed to serious deficiencies in daily care or other serious neglect,
-b. when there is reason to believe that a child has a life-threatening or other serious illness or injury and is not being brought for examination or treatment,
+b. when there is reason to believe that a child has a life-threatening or other serious illness or injury and is not attending for examination or treatment,
 c. when there is reason to believe that a child with a disability or a child in special need of assistance is not having his or her particular need for treatment or education met,
 d. when a child has shown serious behavioural difficulties by committing serious or repeated offences, by problematic use of intoxicating substances, or by having shown another form of markedly norm-breaking behaviour,
 e. when there is reason to believe that a child is being or will be exploited for human trafficking.
@@ -289,7 +289,7 @@ A doctor, psychologist or optician may, notwithstanding the duty of confidential
 The Ministry may issue regulations on how notifications under the first paragraph shall be given and dealt with by the recipient. The Ministry may also issue regulations providing that the first paragraph shall apply correspondingly to others who perform duties of significance for safety at sea or on rail vehicles.
 @@ 60 § 34b
 # Right to give information in connection with failure in the keeping of animals
-Health personnel may, notwithstanding the duty of confidentiality, notify the Norwegian Food Safety Authority or the police when there is reason to believe that animals are being exposed to such ill-treatment or serious failure as regards environment, supervision and care that it is considered lawful.
+Health personnel may, notwithstanding the duty of confidentiality, notify the Norwegian Food Safety Authority or the police when there is reason to believe that animals are being exposed to such ill-treatment or serious failure as regards environment, supervision and care that giving notification is considered lawful.
 @@ 61 § 35
 # Notification of births
 A doctor or midwife shall give notification of a birth to the population registry authority. The notification shall state who is the father of the child under the rules in the Children Act §§ 3 and 4, or whom the mother has stated to be the father of the child in cases where paternity has not been established. The Ministry may in regulations decide that such notifications shall also contain other information.

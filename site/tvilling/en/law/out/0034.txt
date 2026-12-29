@@ -26,7 +26,7 @@ Legal safeguards in the use of coercion and force against certain persons with i
 # Purpose of the Act
 The purpose of the Act is in particular to:
 1. prevent, treat and facilitate coping with illness, injury, disorder and reduced functional ability,
-2. promote social security, improve the living conditions of disadvantaged persons, contribute to equal worth and equality and prevent social problems,
+2. promote social safety, improve the living conditions of disadvantaged persons, contribute to equal worth and equality and prevent social problems,
 3. ensure that the individual has the opportunity to live and reside independently and to have an active and meaningful life in community with others,
 4. ensure the quality of the services provided and that the services provided are of equal worth,
 5. ensure interaction and that the services become accessible to patients and users, ensure necessary training of patients, users and next of kin, and ensure that the services are adapted to the needs of the individual,
@@ -185,7 +185,7 @@ The municipality shall receive and register notifications concerning health pers
 The Ministry may in regulations lay down further provisions on what information shall be given, when it shall be given and how it shall be registered and passed on to a central register.
 @@ 43 § 5-8
 # Duty to report to the municipal administration
-The municipality may order personnel who provide services under this Act to give information for use in the planning, management and development of the municipal health and care service. Disclosure of information subject to a duty of confidentiality under the first sentence may only take place with the consent of the person to whom the information relates, unless otherwise provided in or pursuant to statute.
+The municipality may order personnel who provide services under this Act to give information for use in the planning, management and development of the municipal health and care service. Disclosure under the first sentence of information subject to a duty of confidentiality may only take place with the consent of the person to whom the information relates, unless otherwise provided in or pursuant to statute.
 Orders under this provision shall be objectively justified and shall not cover more information than is necessary having regard to the purpose.
 @@ 44 § 5-9
 # Duty to provide information to the Norwegian Board of Health Supervision and the county governor
@@ -284,7 +284,7 @@ The use of coercion or force under the rules in this chapter means measures that
 # Right to participation and information
 The services shall as far as possible be arranged and carried out in cooperation with the user or patient.
 The user, the patient, next of kin and guardian shall be heard before a decision is made on the use of coercion and force under the rules in this chapter and be given information on the opportunity to express their views in cases that are to be reviewed, the right of appeal and the right to bring the decision before the supervisory authority and the district court.
-If a guardian has not already been appointed where the municipality considers it relevant to make a decision on the use of coercion and force under the rules in this chapter, a guardian shall be appointed. The municipality shall petition for the appointment of a guardian unless appointment has been petitioned for by others who may submit such a petition, cf. the Guardianship Act § 56. Information on personal matters that the guardian receives may only be passed on if this is necessary to perform the task of guardian.
+If a guardian has not already been appointed where the municipality considers that a decision on the use of coercion and force under the rules in this chapter may be called for, a guardian shall be appointed. The municipality shall petition for the appointment of a guardian unless appointment has been petitioned for by others who may submit such a petition, cf. the Guardianship Act § 56. Information on personal matters that the guardian receives may only be passed on if this is necessary to perform the task of guardian.
 Next of kin means the person who is defined as next of kin in the Patients' and Users' Rights Act § 1-3 letter b.
 @@ 63 § 9-4
 # Requirement of prevention

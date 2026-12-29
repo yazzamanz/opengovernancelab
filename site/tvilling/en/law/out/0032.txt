@@ -20,13 +20,13 @@ If an employee or job applicant presents information that gives reason to believ
 @@ 5 § 13-9
 # Effects of breach of the prohibition of discrimination
 (1) A person who has been discriminated against in contravention of § 13-1 may claim redress and compensation irrespective of whether the employer can be blamed for the discrimination. The compensation shall cover financial loss resulting from the discrimination. Redress for non-financial damage is set at the amount that is reasonable in view of the extent and nature of the damage, the circumstances of the parties and the circumstances otherwise.
-(2) Provisions in collective agreements, employment agreements, regulations, articles of association, etc. that are contrary to this chapter are invalid.
+(2) Provisions in collective agreements, employment agreements, internal rules, articles of association, etc. that are contrary to this chapter are invalid.
 @@ 6 § 13-10
 # Right of organisations to act as agent
 An organisation whose purpose is, wholly or partly, to work against discrimination on grounds mentioned in § 13-1 first paragraph may be used as agent in administrative cases under this chapter.
 @@ 7 § 14-1
 # Information on vacant posts in the enterprise
-The employer shall inform the employees of vacant posts in the enterprise. Hired employees shall be informed correspondingly.
+The employer shall inform the employees of vacant posts in the enterprise. Hired-in employees shall be informed correspondingly.
 @@ 8 § 14-1b
 # Full-time and part-time appointment
 (1) As a main rule, employees shall be appointed full-time.
@@ -43,8 +43,8 @@ The employer shall inform the employees of vacant posts in the enterprise. Hired
 (8) The sixth paragraph does not apply in the event of bankruptcy, public administration of the insolvent estate of a deceased person or transfer of an enterprise after debt negotiations have been opened.
 @@ 10 § 14-3
 # Preferential right of part-time employees
-(1) Part-time employees have a preferential right to an extended post rather than the employer making a new appointment or hiring in the enterprise. The preferential right may also apply to part of a post.
-(2) Part-time employees have a preferential right to extra shifts and the like in the enterprise rather than the employer appointing or hiring employees for this work. After discussions with the employees' elected representatives, the employer may limit the area within which the preferential right under this paragraph may be exercised to one or more units with a total of at least 30 employees. By agreement with the elected representatives, a different or narrower area may be laid down. The preferential right under this paragraph also applies to temporary part-time employees.
+(1) Part-time employees have a preferential right to an extended post rather than the employer making a new appointment or hiring in labour in the enterprise. The preferential right may also apply to part of a post.
+(2) Part-time employees have a preferential right to extra shifts and the like in the enterprise rather than the employer appointing or hiring in employees for this work. After discussions with the employees' elected representatives, the employer may limit the area within which the preferential right under this paragraph may be exercised to one or more units with a total of at least 30 employees. By agreement with the elected representatives, a different or narrower area may be laid down. The preferential right under this paragraph also applies to temporary part-time employees.
 (3) A preferential right under this section is conditional on the employee being qualified and on the exercise of the preferential right not involving significant inconvenience for the enterprise.
 (4) Before the employer makes a decision on appointment to a post to which an employee claims a preferential right under the first paragraph, the question shall, as far as is practicable, be discussed with the employee, unless the employee himself or herself does not wish this.
 (5) A preferential right under § 14-2, with the exception of § 14-2 first paragraph second sentence and second paragraph first sentence, takes precedence over the preferential right of part-time employees.
@@ -135,9 +135,9 @@ e. with athletes, sports coaches, referees and other leaders within organised sp
 (1) Hiring of an employee from an enterprise whose purpose is to hire out labour is permitted to the same extent as temporary appointment may be agreed under § 14-9 second paragraph letters b to e.
 (2) In an enterprise that is bound by a collective agreement entered into with a trade union with the right of nomination under the Labour Disputes Act, the employer and elected representatives who together represent a majority of the category of employees to which the hiring relates may enter into a written agreement on time-limited hiring notwithstanding what is laid down in the first paragraph. The enterprise and the temporary-work agency shall, at the request of the Labour Inspection Authority, present documentation that the hiring enterprise is bound by a collective agreement entered into with a trade union with the right of nomination and that an agreement has been entered into with the elected representatives as mentioned in the first sentence.
 (3) An employee who has been continuously hired under this section for more than three years has the right to permanent appointment with the hirer, so that the rules on termination of employment relationships by notice apply. In the calculation, no deduction shall be made for the employee's absence.
-(4) In assessing whether an assignment agreement between two enterprises involves hiring of labour, particular weight shall be given to whether the client has the management of the work and responsibility for the result. Other relevant factors include whether it is mainly labour that is to be supplied, whether the work takes place in close connection with the client's enterprise, whether the work covers a continuing need for labour on the part of the client and whether the work takes place within the client's core or main activity.
-(5) The Ministry may by regulations prohibit the hiring of certain groups of employees or in certain areas when important public interests so indicate.
-(6) The Ministry may by regulations issue rules on time-limited hiring of health personnel in order to ensure the proper operation of the health and care services, and on time-limited hiring of specialist expertise, that depart from the provision in the first paragraph.
+(4) In assessing whether an assignment agreement between two enterprises involves hiring-in of labour, particular weight shall be given to whether the client has the management of the work and responsibility for the result. Other relevant factors include whether it is mainly labour that is to be supplied, whether the work takes place in close connection with the client's enterprise, whether the work covers a continuing need for labour on the part of the client and whether the work takes place within the client's core or main activity.
+(5) The Ministry may by regulations prohibit the hiring-in of certain groups of employees or hiring-in in certain areas when important public interests so indicate.
+(6) The Ministry may by regulations issue rules on time-limited hiring-in of health personnel in order to ensure the proper operation of the health and care services, and on time-limited hiring-in of specialist expertise, that depart from the provision in the first paragraph.
 @@ 23 § 14-12a
 # Equal treatment as regards pay and working conditions on hiring out from a temporary-work agency
 (1) The temporary-work agency shall ensure that an employee who is hired out is at least guaranteed the conditions that would have applied if the employee had been employed by the hirer to perform the same work, with regard to:
@@ -168,18 +168,18 @@ f. pay and coverage of expenses.
 (1) Hiring from an enterprise whose purpose is not to hire out labour is permitted when the hired employee is permanently employed by the enterprise hiring out. For the enterprise to be regarded as not having the purpose of hiring out labour, it is a condition that the hiring out takes place within the same fields that constitute the main occupation of the enterprise hiring out and that the hiring-out activity does not include more than 50 per cent of the permanent employees of the enterprise hiring out. The hirer shall hold discussions with elected representatives who together represent a majority of the category of employees to which the hiring relates before a decision on hiring is made.
 (2) For hiring that exceeds 10 per cent of the employees of the hirer, but not fewer than three persons, or that has a duration in excess of one year, a written agreement shall be entered into with elected representatives who together represent a majority of the category of employees to which the hiring relates. This does not apply to hiring within the same group of companies.
 (3) At the demand of elected representatives who represent the category of employees to which the hiring relates, the employer shall document that the conditions for hiring under the first paragraph are satisfied.
-(4) The Ministry may by regulations prohibit the hiring of certain groups of employees or in certain areas when important public interests so indicate.
+(4) The Ministry may by regulations prohibit the hiring-in of certain groups of employees or hiring-in in certain areas when important public interests so indicate.
 (5) § 14-12 fourth paragraph applies correspondingly.
 @@ 27 § 14-13a
 # Hiring of relief workers from farm relief associations
 The Ministry may issue regulations providing that the rules on hiring from temporary-work agencies shall not apply when agricultural undertakings hire relief workers from farm relief associations, and on special rules for such hiring.
 @@ 28 § 14-14
-# Effects of unlawful hiring of employees
+# Effects of unlawful hiring-in of employees
 (1) If there is a breach of the provisions of § 14-12, the court shall, on the claim of the hired employee, give judgment that the hired employee has a permanent employment relationship with the hirer in accordance with § 14-9 first paragraph. In special cases, the court may nevertheless, on the claim of the hirer, decide that the hired employee does not have a permanent employment relationship if, after weighing the interests of the parties, it finds that this would be clearly unreasonable.
 (2) In the event of breach of the provisions of § 14-12, the hired employee may claim compensation from the hirer. The compensation is determined in accordance with § 15-12 second paragraph.
 @@ 29 § 14-14a
 # Discussion of appointments, etc.
-The employer shall at least once a year, or when one of the parties so demands, discuss with the employees' elected representatives the use of part-time work, temporary appointment, hiring of labour, independent contractors and purchase of services from other enterprises that is of significance for staffing. The discussion shall include, among other things, the basis, the extent and the consequences for the working environment. In the case of hiring from a temporary-work agency, the practice of the requirement of equal treatment shall also be discussed, cf. § 14-12 a.
+The employer shall at least once a year, or when one of the parties so demands, discuss with the employees' elected representatives the use of part-time work, temporary appointment, hiring-in of labour, independent contractors and purchase of services from other enterprises that is of significance for staffing. The discussion shall include, among other things, the basis, the extent and the consequences for the working environment. In the case of hiring from a temporary-work agency, the practical application of the requirement of equal treatment shall also be discussed, cf. § 14-12 a.
 @@ 30 § 14-15
 # Payment of pay and holiday pay
 (1) Unless otherwise agreed, pay shall be paid at least twice a month. The time of payment of holiday pay is regulated by the Holidays Act.
@@ -241,7 +241,7 @@ The rules in §§ 14-16 to 14-19 apply correspondingly when amendments or additi
 (3) On written request from the employee, the employer shall within four weeks give a written statement of whether and to what extent a customer clause will be invoked. The statement shall in that event specify which customers are to be covered by the customer clause. § 14 A-2 second to fifth paragraphs apply correspondingly.
 @@ 40 § 14A-5
 # Exception for the chief executive of the enterprise
-The rules on non-competition clauses and customer clauses in this chapter do not apply to the chief executive of the enterprise if he or she has in a written agreement waived such rights in return for pay after termination of employment before leaving.
+The rules on non-competition clauses and customer clauses in this chapter do not apply to the chief executive of the enterprise if he or she has, before leaving, waived such rights in a written agreement in return for pay after termination of employment.
 @@ 41 § 14A-6
 # Non-recruitment clauses
 (1) In this chapter, non-recruitment clause means an agreement between an employer and other enterprises that prevents or limits the employee's opportunities to take up employment in another enterprise.

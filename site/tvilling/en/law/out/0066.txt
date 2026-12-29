@@ -27,7 +27,7 @@ Part Four – Common rules for primary and lower secondary education and upper s
 @@ 13 heading
 Chapter 10 The best interests of the pupil, participation, school democracy, cooperation with parents, school rules and the duty to take part
 @@ 14 heading
-Chapter 11 Adapted education and individual accommodation
+Chapter 11 Adapted education and individual adaptation
 @@ 15 heading
 Chapter 12 The pupils' school environment
 @@ 16 heading
@@ -47,7 +47,7 @@ Chapter 18 Right to preparatory education and upper secondary education for adul
 @@ 23 heading
 Chapter 19 The content and organisation of preparatory and upper secondary education for adults
 @@ 24 heading
-Chapter 20 Participation, learning environment, local rules of conduct and expulsion in education for adults
+Chapter 20 Participation, learning environment, local rules of conduct and suspension in education for adults
 @@ 25 heading
 Chapter 21 Transport, travel escorts and lodging for participants in education for adults
 @@ 26 heading
@@ -148,7 +148,7 @@ When at least ten pupils at one of the year levels 1 to 10 in a municipality wan
 If the school structure in the municipality means that pupils must be transferred to a school with a primary form other than the one the pupils had at the 1st to 4th year levels, they have the right to use and to be taught in the primary form they had. They have the right to teaching in the subject Norwegian in a separate group, regardless of how many they are.
 @@ 53 § 3-2
 # Teaching of and in Sami in primary and lower secondary school
-Sami pupils have the right to teaching in either Northern Sami, Southern Sami or Lule Sami.
+Sami pupils have the right to be taught either Northern Sami, Southern Sami or Lule Sami.
 All pupils who live in language development municipalities or language vitalisation municipalities under § 3-1 of the Sami Act have the right to be taught Sami and to be taught in Sami. Language development municipalities and language vitalisation municipalities may issue regulations providing that the pupils shall have basic teaching in Sami language and Sami culture.
 If at least ten pupils in a municipality other than language development municipalities and language vitalisation municipalities under § 3-1 of the Sami Act demand to be taught Sami and to be taught in Sami, they have the right to this. The right remains in force as long as there are at least six pupils left who want such teaching.
 The parents of the pupils choose whether they shall be taught Sami and whether they shall be taught both Sami and in Sami. Pupils at the 8th to 10th year levels choose for themselves whether they shall have such teaching.
@@ -240,7 +240,7 @@ The Ministry may require the county authority to have an upper secondary educati
 # Content, assessment and documentation in upper secondary education
 Upper secondary education shall be in accordance with the objectives and principles for education, cf. §§ 1-4 first and second paragraphs and 1-5 second and third paragraphs, the structure of programmes offered, cf. § 1-6 third paragraph, and the distribution of subjects and teaching hours, cf. § 1-6 fourth and fifth paragraphs.
 The pupils, the external candidates, the experience-based trade certificate candidates and those who have a training period in an enterprise have the right to individual assessment and documentation of the education. The Ministry shall issue regulations on individual assessment, on appeals against assessment and on documentation. The Ministry may issue regulations providing that a lack of basis for assessment or a high level of absence may lead to loss of the right to individual assessment with a grade in the subject.
-The Ministry may issue regulations on crediting and approval of previously completed education or practice.
+The Ministry may issue regulations on crediting and approval of previously completed education or practical experience.
 @@ 70 § 5-5
 # Right to change programme
 Pupils and those who have a training period in an enterprise have the right to change programme as many times as they wish, within the application deadline for admission in the calendar year they reach the age of 19. Those who have not used the right to change programme before this deadline have the right to one change later.
@@ -257,14 +257,14 @@ Upper secondary education shall be free of charge. The county authority may neve
 The Ministry may issue regulations providing that pupils shall provide their own teaching materials and digital equipment.
 @@ 74 § 5-9
 # Right to upper secondary education for those who do not have a residence permit
-It is a condition for the right to upper secondary education that the person is lawfully resident in the country. Those who are staying lawfully in the country while they wait for an answer to an application for a residence permit have the right to upper secondary education to the end of the school year that begins in the year they reach the age of 18. Those whose application for a residence permit is refused have the right to upper secondary education only until the date of the final decision.
+It is a condition for the right to upper secondary education that the person is staying lawfully in the country. Those who are staying lawfully in the country while they wait for an answer to an application for a residence permit have the right to upper secondary education to the end of the school year that begins in the year they reach the age of 18. Those whose application for a residence permit is refused have the right to upper secondary education only until the date of the final decision.
 @@ 75 § 6-1
 # Bokmål and Nynorsk for the pupils in upper secondary education
 The pupils shall be taught Bokmål and Nynorsk. The Ministry may issue regulations on exemption from teaching in one of the forms of written Norwegian for pupils who receive teaching under §§ 6-2, 6-3 or 6-5.
 The pupils choose for themselves whether they shall use Bokmål or Nynorsk as their primary form in their written work, and whether the teaching materials shall be in Bokmål or Nynorsk.
 @@ 76 § 6-2
 # Teaching of Sami in upper secondary education
-Sami pupils have the right to teaching in either Northern Sami, Southern Sami or Lule Sami.
+Sami pupils have the right to be taught either Northern Sami, Southern Sami or Lule Sami.
 All pupils who have been taught Sami or in Sami in primary and lower secondary school have the right to be taught Sami in upper secondary education.
 The county authority shall offer part of the education in a Sami-speaking environment if this is necessary for the teaching of Sami to be pedagogically satisfactory.
 @@ 77 § 6-3
@@ -288,7 +288,7 @@ The county authority may make a decision on introductory education for a pupil f
 This chapter applies to the upper secondary education that is given as a training period in an enterprise.
 Where the Act refers to someone who has or is to have a training period in an enterprise, the rule applies to apprentices, certificate of practice candidates, training candidates and candidates for a trade certificate on the job alike.
 The rules for pupils apply to apprentices, certificate of practice candidates and training candidates if the county authority is responsible for the training.
-An apprentice is a person who has signed an apprenticeship contract with a view to a trade examination or journeyman's examination in subjects that have a training period under regulations issued pursuant to § 5-4. A certificate of practice candidate is a person who has signed a training contract with a view to a certificate of practice examination. A training candidate is a person who has signed a training contract with a view to a less extensive examination than a trade or journeyman's examination. A candidate for a trade certificate on the job is a person who has signed a contract on training on the basis of varied practice and non-formal competence with a view to a trade or journeyman's examination.
+An apprentice is a person who has signed an apprenticeship contract with a view to a trade examination or journeyman's examination in subjects that have a training period under regulations issued pursuant to § 5-4. A certificate of practice candidate is a person who has signed a training contract with a view to a certificate of practice examination. A training candidate is a person who has signed a training contract with a view to a less extensive examination than a trade or journeyman's examination. A candidate for a trade certificate on the job is a person who has signed a contract on training on the basis of varied practical experience and prior learning and experience with a view to a trade or journeyman's examination.
 The Ministry may issue regulations on the different training schemes for upper secondary education in an enterprise.
 @@ 82 § 7-2
 # Entering into and amending a contract on training
@@ -310,7 +310,7 @@ Those who are to have a training period in an enterprise shall have an employmen
 During the first six months of the employment relationship, the employment contract may nevertheless be terminated under the rules in §§ 15-3 and 15-6 of the Working Environment Act if a contract on full training in an enterprise has been entered into. The contract on training lapses if the employment contract is terminated.
 The employment contract lapses when the training period is over, or if the contract on training is terminated or rescinded.
 The second paragraph second sentence, the third paragraph and the fourth paragraph do not apply to employment contracts that the parties have entered into independently of the contract on training.
-Training candidates have the right to individual accommodation under §§ 11-4 to 11-6. §§ 11-7 to 11-11 and § 11-13 apply to this accommodation.
+Training candidates have the right to individual adaptation under §§ 11-4 to 11-6. §§ 11-7 to 11-11 and § 11-13 apply to this adaptation.
 @@ 85 § 7-5
 # Approval of training enterprises
 The county authority shall approve training enterprises that fulfil the requirements in § 7-6.
@@ -362,7 +362,7 @@ Matters that affect vocational education and training shall be submitted to the 
 The Ministry may issue regulations on the composition and tasks the board shall have.
 @@ 95 § 8-3
 # Appeals board for trade and journeyman's examinations
-The Ministry appoints appeals boards for appeals against decisions that a trade or journeyman's examination has not been passed. Each board shall be appointed for four years, with a chair, a deputy chair and one further member. At least two of the members shall have vocational training in the trade, and all shall have personal deputies.
+The Ministry appoints appeals boards for appeals against decisions that a trade or journeyman's examination has not been passed. Each board shall be appointed for four years, with a chair, a deputy chair and one further member. At least two of the members shall have vocational training, and all shall have personal deputies.
 The vocational council for the trade shall give a recommendation on the composition of each board.
 @@ 96 § 9-1
 # Right to transport to and from school for pupils in upper secondary education
@@ -432,7 +432,7 @@ The municipality and the county authority shall ensure that the education is ada
 @@ 113 § 11-2
 # Satisfactory benefit from the education
 The municipality and the county authority shall ensure that the teachers follow the development of the pupils and notify the head teacher if there is doubt as to whether a pupil has a satisfactory benefit from the education. If necessary, the school shall implement suitable measures, cf. §§ 11-1 and 11-3.
-The school shall assess whether the measures are enough to give the pupil a satisfactory benefit from the education, or whether the pupil may need individual accommodation under the rules in §§ 11-4, 11-5 and 11-6.
+The school shall assess whether the measures are enough to give the pupil a satisfactory benefit from the education, or whether the pupil may need individual adaptation under the rules in §§ 11-4, 11-5 and 11-6.
 @@ 114 § 11-3
 # Intensive teaching at the 1st to 4th year levels
 At the 1st to 4th year levels, the municipality shall ensure that pupils who are at risk of not having the expected progress in reading, writing or arithmetic quickly receive suitable intensive teaching. If it is best for the pupil, the intensive teaching may for a short period be given as one-to-one teaching.
@@ -440,8 +440,8 @@ At the 1st to 4th year levels, the municipality shall ensure that pupils who are
 # Personal assistance
 Pupils have the right to the personal assistance they need to be able to take part in the education and to receive a satisfactory benefit from it.
 @@ 116 § 11-5
-# Physical accommodation and technical aids
-Pupils have the right to the technical aids and the physical accommodation they need to be able to take part in the education and to receive a satisfactory benefit from it. The pupils also have the right to the necessary training in the use of such equipment.
+# Physical adaptation and technical aids
+Pupils have the right to the technical aids and the physical adaptation they need to be able to take part in the education and to receive a satisfactory benefit from it. The pupils also have the right to the necessary training in the use of such equipment.
 Pupils who are blind or severely visually impaired have the right to the necessary training in mobility so that they can get to and from school and find their way at school and in the home environment.
 @@ 117 § 11-6
 # Individually adapted education

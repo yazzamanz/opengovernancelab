@@ -235,11 +235,11 @@ The sick and injured may be taken into treatment to the extent necessary.
 The Ministry may issue further regulations on the requirements in the first and second paragraphs, including on who may carry out the treatment.
 @@ 37 § 28
 # Safety representatives and working environment committee
-On ships, protection and environment work shall be organised. Safety representatives shall be elected by and from among those who work on board, and a working environment committee shall be established.
-The Ministry may issue regulations on protection and environment work, including on:
+On ships, safety and working environment work shall be organised. Safety representatives shall be elected by and from among those who work on board, and a working environment committee shall be established.
+The Ministry may issue regulations on safety and working environment work, including on:
 a. the tasks and rights of safety representatives,
 b. the composition and tasks of the working environment committee,
-c. coordination of the protection and environment work,
+c. coordination of the safety and working environment work,
 d. exceptions from the provisions in the first paragraph for certain ships.
 @@ 38 § 28a
 # Duties of the employer under this chapter
@@ -254,14 +254,14 @@ The master shall contribute to ensuring that:
 a. the ship has the necessary devices and equipment and that necessary safety measures and other precautions have been taken to ensure life, health and a fully satisfactory working environment for those who work on board, cf. § 21 and regulations issued pursuant to that provision,
 b. the accommodation and recreational environment and the catering are in accordance with §§ 25 and 26 and regulations issued pursuant to those provisions,
 c. the ship is equipped with the necessary medicines, etc., cf. § 27 and regulations issued pursuant to that provision,
-d. the protection and environment work on board is organised and carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
+d. the safety and working environment work on board is organised and carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
 The Ministry may issue further regulations on the requirements imposed on the master under the first and second paragraphs.
 @@ 40 § 30
 # Duties under this chapter of others who work on board
 Others who work on board shall, to the extent that this follows from the position of the person concerned, contribute to ensuring that:
 a. necessary safety measures are taken to safeguard the life and health of those who work on board, cf. § 21 first paragraph and regulations issued pursuant to that provision,
 b. the work on board is arranged so that it can be performed in a manner that is satisfactory in terms of safety and that the requirements for the working environment are safeguarded, cf. § 22 and regulations issued pursuant to that provision,
-c. the protection and environment work is carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
+c. the safety and working environment work is carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
 The Ministry may issue regulations with further provisions on the requirements in the first paragraph for others who work on board.
 @@ 41 § 31
 # Prohibition of pollution
@@ -391,7 +391,7 @@ a. construction of a ship,
 b. conversion of a ship,
 c. purchase of a ship.
 The company or the master shall give the authority the King decides notification and a report in the event of injury or illness affecting a person who works on board. If the injury is due to an occupational accident or ship accident covered by the rules on maritime accidents in chapter 18 section II of the Act of 24 June 1994 no. 39 on shipping (Maritime Code), notification and reporting of the injury shall take place under rules laid down in or pursuant to § 475 of the Maritime Code.
-The company shall also report on other matters that it is important for the supervisory authority to know of, including on protection and environment work.
+The company shall also report on other matters that it is important for the supervisory authority to know of, including on safety and working environment work.
 The Ministry may issue regulations on the duty to notify and report under this section.
 @@ 59 § 48
 # Fees

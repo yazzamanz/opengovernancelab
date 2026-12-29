@@ -40,7 +40,7 @@ c. Rules of good practice for product safety that apply in the area in question.
 d. The current state of technical development.
 e. The level of safety that can reasonably be expected by the user.
 The first and second paragraphs apply correspondingly when assessing whether consumer services are deemed to be safe, cf. § 2 a sixth paragraph.
-The provisions of this section do not prevent decisions from being made under §§ 4, 6 and 6 a in cases where it proves that the consumer product or consumer service, despite conformity with the criteria set out in the first and second paragraphs, is not safe.
+The provisions of this section do not prevent decisions from being made under §§ 4, 6 and 6 a in cases where it turns out that the consumer product or consumer service, despite conformity with the criteria set out in the first and second paragraphs, is not safe.
 @@ 7 § 4
 # Powers of the King.
 When it is found necessary in order to prevent a product from having an effect as mentioned in § 1, the King may make decisions on:

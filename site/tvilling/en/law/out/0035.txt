@@ -54,7 +54,7 @@ The enterprise shall in addition send a report on the incident to the county gov
 # Special provisions concerning stays in institutions
 An institution shall be run in such a way that the residents themselves can decide in personal matters and have such contact with others as they themselves wish, as far as this is compatible with the purpose of the stay and with the institution's responsibility for its operation.
 The residents shall be given the opportunity to move about both inside and outside the institution, subject to the limitations that the institution lays down out of regard for the need for security and well-being.
-It is not permitted to use locking in a room alone or other coercive measures, or to monitor the residents' correspondence, unless this is permitted by an Act or by regulations as mentioned in the fourth paragraph.
+It is not permitted to lock residents alone in a room, to use other coercive measures or to monitor the residents' correspondence, unless this is permitted by an Act or by regulations as mentioned in the fourth paragraph.
 The King may issue regulations on the implementation of stays at institutions. These may include rules on the laying down of house rules, drug and alcohol testing of the patient's or user's biological material, management of the patient's or user's funds, the patient's or user's rights and duties, case processing and complaints, and protection of the patient's or user's personal integrity. Rules may also be issued on the following coercive measures:
 a. checking of the patient's or user's post
 b. prohibition of drugs and alcohol, medicinal products, harmful substances and dangerous objects in the institution
@@ -78,7 +78,7 @@ The Ministry may issue regulations on requirements and conditions for the approv
 a. the quality of the services offered
 b. patient safety
 c. ensuring the health personnel resources necessary for adequate public provision of specialist health services or municipal health and care services
-d. public security
+d. public safety
 e. emergency preparedness.
 The Ministry may withdraw approval when the enterprise that has been granted the approval does not meet the requirements set in regulations.
 A person that has been granted approval is obliged to give the Ministry the information that the Ministry requires in order to be able to perform its tasks. The Ministry may carry out investigation in the form of an on-site examination (inspection).
@@ -172,7 +172,7 @@ The Ministry may issue regulations on the right to separate off smaller areas wi
 @@ 37 § 18
 # Provisions on grants
 In accordance with guidelines laid down by the Storting, the Ministry may lay down provisions on the distribution of and conditions for payment and administration of grants under the Agricultural Agreement or similar grants, including withholding and reduction of grants, exclusion from a scheme, and interest on claims for repayment.
-If a grant has been given under the authority of provisions under the first paragraph, and a final decision has been made to repay the grant, the decision is a basis for enforcement by execution lien.
+If a grant has been given under the authority of provisions under the first paragraph, and a final decision has been made that the grant is to be repaid, the decision is a basis for enforcement by execution lien.
 @@ 38 § 19
 # Supervision
 The municipality and the county governor shall supervise that the provisions issued in or pursuant to §§ 8 to 12 are complied with.
@@ -183,4 +183,4 @@ A coercive fine may be set when a breach of the Act itself or of a decision unde
 The coercive fine is a basis for enforcement by execution lien.
 @@ 40 § 21
 # Penalty
-Any person who intentionally breaches the prohibition of conversion in § 9, or the order to restore the areas in § 10, shall be punished by fines. Complicity is not punished.
+Any person who intentionally breaches the prohibition of conversion in § 9, or the requirement to restore the areas in § 10, shall be punished by fines. Complicity is not punished.

@@ -193,7 +193,7 @@ The King may lay down that Act of 10 February 1967 on procedure in cases concern
 @@ 42 § 4-10
 # Area fee, production fee, etc.
 For production licences, the licensee shall, after the expiry of the period laid down pursuant to § 3-9 first paragraph first sentence, pay a fee per km 2 (area fee).
-The licensee shall furthermore pay a fee calculated on the basis of the quantity and value of petroleum produced at the shipment point of the production area (production fee). For petroleum that is injected, exchanged or stored before delivery for landing or consumption, the production fee is calculated on the basis of the quantity and value at the shipment point for the original production area at the time when the petroleum is contractually delivered for landing or consumption. Production fee shall nevertheless not be paid for petroleum produced from deposits where the development plan is approved or the requirement of a plan for development and operation is waived after 1 January 1986.
+The licensee shall furthermore pay a fee calculated on the basis of the quantity and value of produced petroleum at the shipment point of the production area (production fee). For petroleum that is injected, exchanged or stored before delivery for landing or consumption, the production fee is calculated on the basis of the quantity and value at the shipment point for the original production area at the time when the petroleum is contractually delivered for landing or consumption. Production fee shall nevertheless not be paid for petroleum produced from deposits where the development plan is approved or the requirement of a plan for development and operation is waived after 1 January 1986.
 When a production licence is granted, a one-time fee (cash bonus) may be required and a fee may be laid down which shall be calculated on the basis of the size of the production (production bonus).
 The Ministry may, with 6 months' notice, decide that production fee shall wholly or partly be paid in the form of produced petroleum. In such cases the Ministry may require that the licensee shall ensure that such petroleum is transported, treated, stored and made available at prices, with priority and on other conditions that are not less favourable than those that apply to the licensee's petroleum from the production area concerned. The Ministry may, with 6 months' notice, decide that the fee shall again be paid in money.
 Petroleum that the State has the right to take out as production fee and the State's right to transport, treatment and storage of such petroleum may be transferred to others. Such transfer may not entail liability for the State for future obligations.
@@ -253,7 +253,7 @@ Act of 7 June 1935 no. 2 on registration of title, chapters 2 and 3, applies cor
 # Charging of licences
 The Ministry may consent to the licensee charging the entire licence or to the individual licensee charging its share in it as part of the financing of the activities connected with the licence. In special cases the Ministry may consent to the financing including activities under a licence other than the one that is charged.
 When consent to charging is given under the first paragraph, the Ministry may give an undertaking that forced sale and forced use under Act of 26 June 1992 no. 86 on enforcement will be able to take place without the conditions of the licence being changed.
-A charge under this section is given legal protection by registration in the Petroleum Register.
+A charge under this section is given legal protection against third parties by registration in the Petroleum Register.
 @@ 54 § 6-3
 # The extent of the charge, etc.
 When the entire licence is charged under § 6-2, the charge covers the rights that at any time follow from the licence as well as the chargor's other rights connected with activities carried out under the licence.
@@ -263,7 +263,7 @@ When a share in a licence is charged under § 6-2, the charge covers the chargor
 @@ 55 § 6-4
 # The right of the chargee, etc.
 The Ministry shall give the chargee written notice of revocation or surrender of a licence or of a share in it, with information that the charge lapses if a forced sale is not petitioned for without undue delay. If a forced sale has been petitioned for in time, a new licence may not be granted in conflict with the right of the chargee.
-A charge as mentioned in the first paragraph may not be transferred or charged without the consent of the Ministry. Nor may it, without such consent, be subject to an execution lien, arrest or debt settlement proceedings or form part of the chargee's bankruptcy estate.
+A charge as mentioned in the first paragraph may not be transferred or charged without the consent of the Ministry. Nor may it, without such consent, be subject to an execution lien, precautionary attachment (arrest) or debt settlement proceedings or form part of the chargee's bankruptcy estate.
 @@ 56 § 7-1
 # Definition
 Pollution damage means damage or loss caused by pollution as a consequence of effusion or discharge of petroleum from a facility, including a well, and expenses for reasonable measures to avert or limit such damage or such loss, as well as damage or loss caused by such measures. Damage or loss suffered by a fisherman due to reduced fishing opportunities is also considered to be pollution damage.

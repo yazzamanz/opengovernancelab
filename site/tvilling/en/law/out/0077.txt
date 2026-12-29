@@ -48,7 +48,7 @@ The Ministry may issue further regulations on who is covered by this provision.
 The police may carry out an alcohol test (preliminary breath test) and a preliminary test of whether a person is under the influence of another intoxicating or narcotic substance when
 1. there is reason to believe that the person has contravened the provisions of § 3 a or § 3 b,
 2. the person, whether or not at fault, is involved in a railway accident or railway incident, or
-3. it is required as part of a control of railway operations.
+3. it is required as part of a check on railway operations.
 If the test result or other circumstances give reason to believe that the provisions of § 3 a or § 3 b have been contravened, the police may carry out a special examination of whether there are signs or symptoms of the influence of alcohol or drugs, and present the person for a breath sample, blood sample, saliva sample and clinical medical examination in order to seek to establish the influence. Such presentation shall as a rule take place when the person refuses to cooperate in an alcohol test or a preliminary test of whether the person is under the influence of another intoxicating or narcotic substance.
 Breath samples are taken by the police. Blood samples and saliva samples may be taken by a doctor, nurse, medical secretary or biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of the influence of substances other than alcohol or other special reasons so indicate.
 The Ministry may issue further regulations on examinations as mentioned in this section.
@@ -138,9 +138,9 @@ The regulations under the first paragraph may contain rules on formats and proce
 @@ 29 § 7c
 # (Passenger rights)
 The Ministry may issue regulations on the implementation and supplementing of rules incorporated into the EEA Agreement on rail passenger rights.
-The Ministry may issue regulations on the establishment of an appeals body for the resolution of disputes between passengers and railway enterprises and decide that a party operating railway infrastructure, and a party carrying on train operations in, to or from Norway, shall be covered by the scheme. The Ministry may also issue regulations providing that other service providers that have obligations towards passengers in connection with transport shall be subject to the scheme. The decisions of the appeals body shall not be legally binding.
+The Ministry may issue regulations on the establishment of a complaints body for the resolution of disputes between passengers and railway enterprises and decide that a party operating railway infrastructure, and a party carrying on train operations in, to or from Norway, shall be covered by the scheme. The Ministry may also issue regulations providing that other service providers that have obligations towards passengers in connection with transport shall be subject to the scheme. The decisions of the complaints body shall not be legally binding.
 The Ministry may issue regulations providing that the complaints scheme shall be wholly or partly financed through fees from the railway enterprises, any other service providers subject to the scheme, and the complainants, and on the collection of fees from those covered by the scheme.
-The Ministry may lay down regulations on the appointment, remit, composition, organisation, case processing and financing of the appeals body, and on the relationship to arbitration clauses, in accordance with § 10-44 second paragraph nos. 1 to 3 and nos. 5 and 6 of the Aviation Act.
+The Ministry may lay down regulations on the appointment, remit, composition, organisation, case processing and financing of the complaints body, and on the relationship to arbitration clauses, in accordance with § 10-44 second paragraph nos. 1 to 3 and nos. 5 and 6 of the Aviation Act.
 The rules in § 10-45, § 10-46 and § 10-47 of the Aviation Act apply correspondingly.
 @@ 30 § 7d
 # (Public passenger transport by rail)

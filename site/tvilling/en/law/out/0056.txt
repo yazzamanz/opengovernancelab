@@ -259,7 +259,7 @@ c. transactions for the account of the undertaking or of the customers in the mo
 d. other banking services.
 @@ 95 § 2-8
 # Licence as a credit undertaking
-A permit to carry on activities as a credit undertaking gives the right to receive repayable funds other than deposits from the public and to grant credit and provide guarantees for its own account. The permit may also cover the following types of activity:
+A permit to carry on activities as a credit undertaking gives the right to receive from the public repayable funds other than deposits, and to grant credit and provide guarantees for its own account. The permit may also cover the following types of activity:
 a. other financing activity,
 b. transactions for the account of the undertaking in the money, foreign exchange and securities markets, including investment services and investment activities under the Securities Trading Act § 2-1 and ancillary services under the Securities Trading Act § 2-6,
 c. issuing of electronic money,
@@ -323,7 +323,7 @@ e. The undertaking is not entitled to use agents.
 (3) In this Act, credit insurance undertakings are regarded as non-life insurance undertakings unless otherwise provided.
 @@ 105 § 2-16
 # Licence as a pension fund
-(1) A permit to carry on activities as a pension fund gives the right to take over collective pension schemes for undertakings and a municipality that have established and participate in the pension fund. The permit may also give a pension fund the right to carry on activities as a group pension fund, an intermunicipal pension fund or a joint pension fund under the rules in the Insurance Activity Act § 2-2.
+(1) A permit to carry on activities as a pension fund gives the right to take over collective pension schemes for undertakings and municipalities that have established and participate in the pension fund. The permit may also give a pension fund the right to carry on activities as a group pension fund, an intermunicipal pension fund or a joint pension fund under the rules in the Insurance Activity Act § 2-2.
 (2) Municipal pension schemes and pension schemes established in accordance with the Company Pensions Act, the Defined Contribution Pensions Act and the Occupational Pensions Act, as well as other collective pension schemes, are regarded as collective pension schemes. A pension scheme established by members of an association of self-employed persons and, where applicable, their employees (association pension scheme) is also regarded as a collective pension scheme.
 (3) The permit may give a pension fund the right either to take over pension schemes that are regarded as life insurance, or to take over pension schemes without an insurance element. The permit also gives the right to take over pension schemes under the Act of 27 June 2008 no. 62 on individual pension schemes for members of a collective pension scheme in the pension fund.
 (4) A pension fund with a permit to take over pension schemes that are regarded as life insurance may not take over pension schemes without an insurance element. If the pension fund has taken over a pension scheme with a company pension for an undertaking or a group undertaking that has a joint pension scheme in the pension fund, the pension fund may take over a pension scheme with a defined contribution pension without an insurance element for the same undertaking or for an undertaking that forms part of the same group.
@@ -339,11 +339,11 @@ e. The undertaking is not entitled to use agents.
 # Business names of banks
 (1) A bank shall use the word "bank", with or without an addition, in its business name.
 (2) A bank founded as a savings bank shall use the word "sparebank" (savings bank) or similar compounds with the word "spare" (save) in its business name. After conversion of a savings bank, the bank may continue to use "sparebank" or "spare" in its business name if the savings bank foundation established upon the conversion owns at least ten per cent of the shares in the bank or the bank's parent company.
-(3) Undertakings other than banks may not, without authority in or pursuant to statute or with the consent of the Ministry, use the word "bank" in their business name or when referring to or marketing their activities. Undertakings other than banks as mentioned in the second paragraph may not, without authority in or pursuant to statute or with the consent of the Ministry, use the word "sparebank" or similar compounds with the word "spare" in their business name or when referring to or marketing their activities.
+(3) Undertakings other than banks may not, without authority in or pursuant to statute or the consent of the Ministry, use the word "bank" in their business name or when referring to or marketing their activities. Undertakings other than banks as mentioned in the second paragraph may not, without authority in or pursuant to statute or the consent of the Ministry, use the word "sparebank" or similar compounds with the word "spare" in their business name or when referring to or marketing their activities.
 @@ 108 § 2-20
 # Business names of insurance undertakings
 (1) Insurance undertakings shall use the word "forsikring" (insurance) or another term with the same meaning, with or without an addition, in their business name.
-(2) Undertakings other than insurance undertakings may not, without authority in or pursuant to statute or with the consent of the Ministry, use such terms in their business name or in references or marketing, unless the undertaking carries on business activity that is linked to insurance activity.
+(2) Undertakings other than insurance undertakings may not, without authority in or pursuant to statute or the consent of the Ministry, use such terms in their business name or in references or marketing, unless the undertaking carries on business activity that is linked to insurance activity.
 @@ 109 § 2-21
 # General requirements for the use of names
 (1) Financial institutions shall use business names and other distinguishing marks that make it clear to customers and others which undertaking they are dealing with, and what kind of activity the undertaking carries on.

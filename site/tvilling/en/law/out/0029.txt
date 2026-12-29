@@ -72,7 +72,7 @@ Information obtained on a voluntary basis and under § 10 may be used by Statist
 (2) The Ministry may issue regulations on public authorities' access to information for use for official statistics.
 @@ 19 § 14
 # Access to information for statistical results and analyses
-(1) Statistics Norway may give access to information for the preparation of statistical results and analyses, including research, when this does not entail disproportionate inconvenience for other interests.
+(1) Statistics Norway may give access to information for the preparation of statistical results and analyses, including research, when this does not entail disproportionate disadvantage to other interests.
 (2) The information shall not contain identification to a greater extent than is necessary for the purpose in question. The degree of identification must also be seen in connection with the risk of use contrary to the purpose and the general trust in Statistics Norway.
 (3) The information shall as a general rule not contain characteristics that directly identify persons or undertakings. Statistics Norway may in special cases make directly identifiable information available for compilation and other processing if this does not give cause for concern out of regard for the person to whom the information relates. Characteristics that directly identify persons or undertakings shall be erased as soon as the processing has been carried out.
 (4) Statistics Norway may set conditions for access to and use of information. Such conditions shall be proportionate and objective.

@@ -245,7 +245,7 @@ The purpose of the education in § 1-3 and the overall objectives and principles
 @@ 51 § 18-2
 # Right to preparatory education for adults
 Persons who need preparatory education in subjects or in basic skills, but no longer have the right to primary and lower secondary education under § 2-1, have the right to preparatory education for adults.
-Applicants have, among other things, the right to preparatory education if they have not received satisfactory education before, if they need education in subjects or basic skills that were not part of the curriculum when they received primary and lower secondary education, and if they need new education because of injury or illness. When assessing whether an applicant needs preparatory education, account shall be taken of the applicant's own views.
+Applicants have the right to preparatory education, among other cases, where they have not received satisfactory education before, where they need education in subjects or basic skills that were not part of the curriculum when they received primary and lower secondary education, and where they need new education because of injury or illness. When assessing whether an applicant needs preparatory education, account shall be taken of the applicant's own views.
 Persons who have the right to upper secondary education under chapter 5 do not have the right to preparatory education under this section.
 @@ 52 § 18-3
 # Right to upper secondary education for adults
@@ -279,8 +279,8 @@ The Ministry may issue regulations on assessment of prior learning and experienc
 The rules in §§ 2-5 and 5-8 on free education also apply to preparatory education and upper secondary education for adults.
 @@ 59 § 18-10
 # Right to education for adults who do not have a residence permit
-It is a condition for the right to preparatory education that the person is lawfully resident in the country. Persons who are above compulsory education age, and who are lawfully staying in the country while they await a reply to an application for a residence permit, have the right to preparatory education until the end of the school year that begins in the year they reach the age of 18. Persons whose application for a residence permit is rejected only have the right to preparatory education until the date of the final decision.
-It is a condition for the right to upper secondary education that the applicant is lawfully resident in the country. Persons who are lawfully staying in the country while they await a reply to an application for a residence permit nevertheless do not have the right to upper secondary education for adults.
+It is a condition for the right to preparatory education that the person is lawfully staying in the country. Persons who are above compulsory education age, and who are lawfully staying in the country while they await a reply to an application for a residence permit, have the right to preparatory education until the end of the school year that begins in the year they reach the age of 18. Persons whose application for a residence permit is rejected only have the right to preparatory education until the date of the final decision.
+It is a condition for the right to upper secondary education that the applicant is lawfully staying in the country. Persons who are lawfully staying in the country while they await a reply to an application for a residence permit nevertheless do not have the right to upper secondary education for adults.
 @@ 60 § 18-11
 # Duty of attendance and active participation in education for adults
 Adult participants in preparatory education and upper secondary education have a duty to attend the education and participate actively.
@@ -400,7 +400,7 @@ t. § 25-5 on a register of children in primary and lower secondary education
 u. § 27-2 on prohibition of the use of garments that cover the face
 The Local Government Act § 25-1 on internal control also applies to private primary and lower secondary schools.
 Where the Act assigns responsibility, tasks or duties to the municipality, the responsibility at a private school lies with the highest body of the school.
-The home municipality shall ensure that the pupils have the same access to the educational and psychological counselling service as the pupils in the public school.
+The home municipality shall ensure that the pupils have the same access to the educational and psychological counselling service as the pupils in the publicly run school.
 @@ 84 § 22-3
 # Exceptions from certain requirements for foreign and international primary and lower secondary schools
 The Ministry may make exceptions from the requirements in § 22-2 first paragraph for foreign and international primary and lower secondary schools provided that the exceptions do not weaken the fundamental rights of the pupils.
