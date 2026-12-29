@@ -1,0 +1,477 @@
+@@ 0 heading
+Other provisions
+@@ 1 heading
+Duties of the company. Safety management
+@@ 2 heading
+Technical and operational safety
+@@ 3 heading
+Working environment and personal safety
+@@ 4 heading
+Environmental safety
+@@ 5 heading
+Security and counter-terrorism preparedness
+@@ 6 heading
+Supervision
+@@ 7 heading
+Administrative measures
+@@ 8 heading
+Administrative sanctions
+@@ 9 § 1
+# Purpose of the Act
+The Act shall safeguard life and health, the environment and material assets by facilitating good ship safety and safety management, including preventing pollution from ships, ensuring a fully satisfactory working environment and safe working conditions on board the ship, as well as good and up-to-date supervision.
+@@ 10 § 2
+# Material scope of the Act
+The Act applies to Norwegian and foreign ships. Nevertheless, the Act does not apply to ships of less than 24 metres in overall length that are used outside commercial activity.
+The King may issue regulations providing that the Act, in addition to ships as mentioned in the first paragraph, shall also apply to:
+a. drilling platforms and other mobile installations for exploration for, or exploitation, storage or transport of, subsea natural resources, as well as mobile installations that assist such activity,
+b. floating cranes, dredgers and similar floating installations,
+c. ships as mentioned in the first paragraph second sentence where someone works on board.
+The King may also issue regulations providing that the Act, in whole or in part, shall not apply to:
+a. ships of less than 24 metres in overall length,
+b. ships that can carry up to twelve passengers,
+c. special purpose ships,
+d. ships used exclusively on rivers and lakes,
+e. ships that are protected as heritage,
+f. ships that belong to the Armed Forces or that are used in their service,
+g. other state-owned ships used outside commercial activity,
+h. foreign ships.
+For ships as mentioned in the third paragraph, the King may lay down special rules on safety management, safety, the environment, security and counter-terrorism preparedness and supervision, as well as administrative measures and administrative sanctions, that depart from the rules in this Act.
+@@ 11 § 3
+# Geographical scope of the Act
+The Act applies to Norwegian ships wherever they are.
+Subject to the limitations that follow from international law, the Act applies to foreign ships:
+a. in Norway's territorial waters, including off Svalbard and Jan Mayen,
+b. in the Norwegian Exclusive Economic Zone,
+c. on the Norwegian continental shelf.
+The King may issue regulations on the application of the Act to foreign ships also outside the areas mentioned in the second paragraph, to the extent that international law permits.
+@@ 12 § 4
+# The company
+The company means the person who, in the safety management certificate that the ship shall have under provisions laid down in or pursuant to § 7, cf. § 5 of this Act, is stated to be the company responsible for operation.
+If the ship is not subject to a requirement for a safety management certificate as mentioned in the first paragraph, or if the safety management certificate has become invalid or has been withdrawn, the owner of the ship is regarded as the company. If the ship is registered, the registered owner is regarded as the owner of the ship. If the owner of the ship, in cases as mentioned in the first sentence, has submitted documentation in accordance with § 5 with the consent of the person responsible for operation or the person responsible for construction, that person shall be deemed to be the company under this Act.
+The second paragraph applies correspondingly if the person stated to be the company responsible for operation in the ship's safety management certificate does not exist.
+The Ministry may issue regulations on who shall be deemed to be the "company" under the rules in the first to third paragraphs.
+@@ 13 § 5
+# Duty to submit information
+If the owner of the ship leaves responsibility for the operation of the ship to another person, the name of the person responsible for operation shall be stated and other necessary information shall be given to the body the Ministry decides. The person responsible for operation shall receive confirmation that the information has been received and is complete. The first and second sentences apply correspondingly during the construction of the ship if the owner of the ship leaves responsibility for the construction of the ship to another person.
+The Ministry may issue regulations with further provisions on the duty to provide information under the first paragraph.
+@@ 14 § 6
+# General duties of the company
+The company has an overall duty to see to it that the construction and operation of the ship take place in accordance with the rules laid down in or pursuant to this Act, including that the master and others who work on board comply with the rules.
+The company shall ensure that the requirements of the Act are met, except in cases where the master is given an independent duty in the Act to ensure this. The company shall ensure that conditions are arranged so that all those who work on board have the opportunity to fulfil their obligations under the Act.
+The Ministry may issue regulations with further provisions on the duties of the company under this provision.
+@@ 15 § 7
+# The company's duty to establish, implement and further develop a safety management system
+The company shall ensure the establishment, implementation and further development of a documentable and verifiable safety management system in the company's organisation and on the individual ship, in order to identify and control risk and to ensure compliance with requirements laid down in or pursuant to law or in the safety management system itself. The content, scope and documentation of the safety management system shall be adapted to the needs of the company and the activity it carries on.
+The company shall ensure that the master and others who work on board are given the opportunity to participate in the establishment, implementation and further development of the safety management system.
+The Ministry may issue further regulations on the requirements for a safety management system, including on:
+a. content, scope and documentation,
+b. safety management certificates for ships,
+c. documents of compliance for safety management for companies,
+d. the power to depart from the requirement for a safety management system for certain ships and the power to depart from the first and second paragraphs when this is necessary as a result of implementation of the EEA Agreement.
+@@ 16 § 8
+# Duty of the master and others who work on board to participate
+The master shall participate in the establishment, implementation and further development of a safety management system under § 7, and shall further contribute to ensuring that the safety management system is followed on board and functions as intended.
+Others who work on board shall, to the extent that this follows from the position of the person concerned, contribute to ensuring that the safety management system is followed on board.
+The Ministry may issue regulations on the duty to participate, including the power to depart from the first and second paragraphs when this is necessary as a result of implementation of the EEA Agreement.
+@@ 17 § 9
+# Technical safety
+A ship shall be designed, constructed and equipped in such a way that, in view of the ship's purpose and trade area, it provides satisfactory safety for life and health, the environment and material assets.
+The Ministry may issue regulations on how ships shall be designed, constructed and equipped in order to satisfy the requirements under the first paragraph, including on:
+a. hull strength and watertight integrity,
+b. stability and buoyancy,
+c. machinery and electrical installations,
+d. fire protection,
+e. navigational equipment,
+f. communications equipment,
+g. life-saving appliances.
+@@ 18 § 10
+# Tonnage measurement of ships
+A ship shall be measured and be provided with a tonnage certificate.
+The Ministry may issue regulations on measurement, including on:
+a. which ships are subject to measurement,
+b. remeasurement,
+c. who shall carry out the measurement,
+d. the tonnage certificate and other documentation concerning measurement,
+e. recognition of foreign tonnage certificates.
+@@ 19 § 11
+# Operation and maintenance
+A ship shall be operated and maintained in such a way that, in view of the ship's purpose and the trade area for which it is intended, it provides satisfactory safety for life and health, the environment and material assets.
+The Ministry may issue regulations with further provisions on how a ship shall be operated and maintained in order to satisfy the requirements in the first paragraph.
+@@ 20 § 12
+# Cargo and ballast
+A ship shall be loaded or ballasted in such a way that its stability and buoyancy are not endangered, and so that the safety of life and health, the environment and material assets is not threatened in any other way. The Ministry may issue regulations with further provisions on cargo and ballast, including on dangerous cargo, securing of cargo, freeboard and load lines.
+Loading and unloading shall take place in such a way that the safety of life and health, the environment and material assets is not threatened. The Ministry may issue regulations on loading and unloading, including on loading and unloading appliances.
+@@ 21 § 13
+# Certificates
+The Ministry may by regulations require the ship to have certificates issued by the supervisory authority or the body the Ministry decides, as documentation that the ship at the time of issue satisfies requirements laid down in or pursuant to the Act.
+Certificates may contain special conditions, and shall be available on board at all times.
+The Ministry may issue regulations on requirements for certificates, including on:
+a. which certificates a ship shall be provided with,
+b. issue, validity and conditions,
+c. the power to depart from the requirements in the first and second paragraphs,
+d. recognition of foreign certificates.
+@@ 22 § 14
+# Navigation
+A ship shall be navigated so that no danger arises to life and health, the environment or material assets.
+The Ministry may issue regulations on requirements for safe navigation, including on:
+a. rules for preventing collisions at sea,
+b. use of navigational aids,
+c. ship's books and other ship's papers,
+d. measures where the ship or another ship is in distress at sea,
+e. measures to safeguard the ship during war, danger of war and similar circumstances.
+@@ 23 § 15
+# Manning and watchkeeping
+A ship shall be manned in a manner that is satisfactory in terms of safety.
+The watchkeeping on board shall be sufficient to maintain safe navigation and other safety and operational functions.
+The Ministry may issue further regulations on the requirements for manning and watchkeeping.
+@@ 24 § 16
+# Qualification requirements and personal certificates
+Any person who works on board must have the qualifications and any certificates required for the position in question or the work to be performed. The certificate shall show that the necessary requirements were met at the time the certificate was issued, including requirements as to age, service, state of health, education, language and training for the position.
+The Ministry may issue regulations with further provisions on positions for which a certificate is required and on qualifications, including on:
+a. issue and grading of certificates,
+b. necessary documentation,
+c. recognition of foreign certificates,
+d. verification of qualifications,
+e. the power to withdraw certificates,
+f. the power to depart from the requirements under the first paragraph,
+g. signing on and signing off.
+@@ 25 § 17
+# Health requirements
+Any person who works on board must be physically and mentally fit for the service and not constitute a danger to others on board. The person concerned shall present a medical certificate showing that the conditions in the first sentence are met, and has a duty to be examined by a doctor when the master finds reason to require it.
+The Ministry may issue further regulations on the requirements in the first paragraph as to physical and mental fitness, medical certificates and medical examinations, including on:
+a. minimum requirements as to health, sight and hearing for different positions,
+b. medical certificates,
+c. approval of doctors,
+d. an appeals board,
+e. reporting of occupational injuries and occupational diseases,
+f. the power to depart from the requirements under the first paragraph.
+@@ 26 § 18
+# Minimum age
+Any person who works on board must have reached the age of 16. The Ministry may issue regulations on minimum age, including on:
+a. a higher minimum age for certain trade areas, ships and positions,
+b. special conditions for persons between 16 and 18 years of age to be able to serve on board, and special protective measures for them,
+c. the power to depart from the requirements under the first paragraph.
+@@ 27 § 19
+# Duties of the master under this chapter
+The master shall ensure that:
+a. the ship is loaded and ballasted in a manner that is satisfactory in terms of safety and that loading and unloading of the ship take place in a safe manner, cf. § 12, § 131 first paragraph of the Maritime Code and regulations issued pursuant to those provisions,
+b. the navigation of the ship and the keeping of ship's books take place in accordance with § 14, cf. §§ 132 and 133 of the Maritime Code and regulations issued pursuant to those provisions,
+c. the watchkeeping on board is satisfactory in terms of safety, cf. § 15 second paragraph and regulations issued pursuant to that provision,
+d. others who work on board, on taking up their duties or on being assigned tasks, are given the necessary knowledge of the ship, of their duties, of basic environmental and safety provisions and of measures in the event of a maritime accident.
+The master shall contribute to ensuring that:
+a. the operation and maintenance of the ship are at all times satisfactory in terms of safety, cf. § 11 and regulations issued pursuant to that provision,
+b. the ship has the certificates required, cf. § 13 and regulations issued pursuant to that provision,
+c. the manning of the ship is satisfactory in terms of safety, cf. § 15 first paragraph and § 131 first paragraph of the Maritime Code, as well as regulations issued pursuant to those provisions,
+d. the master and others who work on board are duly qualified and have a valid medical certificate, cf. § 16 and § 17 and regulations issued pursuant to those provisions.
+The Ministry may issue further regulations on the requirements imposed on the master in the first and second paragraphs.
+@@ 28 § 20
+# Duties under this chapter of others who work on board
+Others who work on board shall, to the extent that this follows from the position of the person concerned, contribute to ensuring that:
+a. the operation and maintenance of the ship are at all times satisfactory in terms of safety, cf. § 11 and regulations issued pursuant to that provision,
+b. the ship is loaded or ballasted in a manner that is satisfactory in terms of safety and that loading and unloading of the ship take place in a safe manner, cf. § 12 and regulations issued pursuant to that provision,
+c. the navigation of the ship takes place in a safe manner and that the keeping of ship's books takes place in a correct manner, cf. § 14 and regulations issued pursuant to that provision,
+d. the watchkeeping on board is satisfactory in terms of safety, cf. § 15 second paragraph and regulations issued pursuant to that provision,
+e. the person concerned is duly qualified and has a valid medical certificate, cf. § 16 and § 17 and regulations issued pursuant to those provisions.
+The Ministry may issue further regulations on the requirements in the first paragraph for others who work on board.
+@@ 29 § 21
+# Safety devices and equipment
+A ship shall have the necessary devices and equipment, and such safety measures and other precautions shall be taken as are necessary to avoid or reduce danger to life and health and to ensure a fully satisfactory working environment for those who work on board.
+The Ministry may issue further regulations on the requirements in the first paragraph, including on:
+a. lighting conditions,
+b. climate,
+c. pollution,
+d. physical factors,
+e. escape routes,
+f. protective and safety devices.
+@@ 30 § 22
+# Arrangement and performance of the work on board
+The work on board shall be arranged and performed so that consideration for life, health and the working environment is safeguarded in a good and appropriate manner. In arranging the work, account shall be taken of the individual's capacity to perform the work in a manner that is satisfactory in terms of safety.
+The Ministry may issue regulations with further provisions on the requirements imposed under the first paragraph in order to avoid or reduce dangers connected with the work or to ensure a fully satisfactory working environment, including on:
+a. identification of the dangers and implementation of appropriate measures,
+b. necessary measures for training and drills and for instruction of those who work on board,
+c. availability of appropriate safety and protective equipment,
+d. a duty to inform those who work on board of, and discuss with them, dangers connected with the work and safety,
+e. arrangement of the work situation for those who work on board in order to give opportunity for variation, for professional and personal development and for self-determination,
+f. necessary information, participation and competence development during restructuring processes,
+g. measures to ensure a good psychosocial working environment,
+h. a duty to cooperate with others on the working environment on board,
+i. a duty to facilitate whistleblowing.
+@@ 31 § 22a
+# Certificate for working and living conditions
+A ship shall have a certificate for working and living conditions as documentation that the ship at the time of issue satisfies requirements for working and living conditions laid down in or pursuant to this Act and the Ship Labour Act.
+The certificate is issued by the supervisory authority or the body the Ministry decides and shall be available on board at all times. The certificate may contain special conditions.
+The Ministry may issue regulations on requirements for the certificate, including on:
+a. which ships shall be provided with a certificate,
+b. issue, validity and conditions,
+c. a declaration of compliance with relevant conventions for ships and fishing vessels,
+d. the power to depart from the requirements in the first and second paragraphs,
+e. recognition of foreign certificates.
+@@ 32 § 23
+# Working hours
+Normal working hours shall be 8 hours per day, with one day of rest in each week and rest on public holidays.
+The Ministry may issue regulations on working hours, including on exceptions from the provisions in the first paragraph, either generally or for certain positions, and on extra work resulting from safety-related circumstances.
+@@ 33 § 24
+# Hours of rest
+Hours of rest shall be at least 10 hours in the course of any period of 24 hours, and 77 hours in any period of 168 hours. Hours of rest may be divided into two periods, one of which shall be of at least 6 hours. The interval between consecutive periods of rest shall not exceed 14 hours.
+The provisions in the first paragraph do not apply in emergencies or to work resulting from musters or drills ordered in or pursuant to law. Nor do the provisions in the first paragraph apply to watchkeeping personnel or personnel who have special tasks connected with safety, emergency preparedness or prevention of pollution in the case of work resulting from overriding operational circumstances.
+Exceptions from the provisions in the first paragraph may be laid down in a binding collective agreement. In laying them down, account shall be taken of the health and safety of the seafarers, including the need for rest.
+For seafarers who form part of a bridge watch or engine-room watch, or who have special tasks connected with safety, emergency preparedness or prevention of pollution, exceptions from the first paragraph may be laid down in a collective agreement only on the following conditions:
+a. The weekly hours of rest may be reduced to 70 hours in periods of up to two weeks' duration. The interval between two periods of exception shall be at least twice as long as the period of exception.
+b. For up to two days per week, the daily hours of rest may be divided into up to three periods, one of which shall be at least six hours, and neither of the other two less than one hour. The interval between two consecutive periods of rest shall not exceed 14 hours.
+For personnel on passenger ships with a shift system in trade areas 1 and 2, the supervisory authority may lay down exceptions from the first paragraph beyond the limitations mentioned in the fourth paragraph. Further conditions may be laid down for the exception, and a reasoned statement from the seafarers' and shipowners' organisations affected shall be available before an exception is laid down.
+The Ministry may issue regulations on hours of rest, including exceptions from the first paragraph for personnel on fishing, sealing and whaling vessels.
+@@ 34 § 25
+# Accommodation and recreational environment
+Those who work on board shall have a satisfactory accommodation and recreational environment. There shall be sufficient cabins, day rooms, mess rooms, rooms for preparing food, rooms for personal hygiene and sick bays. All rooms shall be sufficiently large, and fitted out and equipped so that a good working environment is ensured.
+The Ministry may issue further regulations on the requirements in the first paragraph, having regard to how many people work on board and the ship's size, construction, trade area and other circumstances.
+@@ 35 § 26
+# Catering
+Those who work on board shall receive good and sufficient food, which shall be in accordance with the Act of 19 December 2003 no. 124 on food production and food safety, etc. (Food Act) and regulations issued pursuant to that Act.
+The Ministry may issue further regulations on the requirements in the first paragraph, including requirements for provision stores, cold stores and freezer rooms.
+@@ 36 § 27
+# Medicines and right to treat the sick
+A ship shall be equipped with medicines and other items necessary for the treatment of the sick and injured and for the prevention of disease on board.
+The sick and injured may be taken into treatment to the extent necessary.
+The Ministry may issue further regulations on the requirements in the first and second paragraphs, including on who may carry out the treatment.
+@@ 37 § 28
+# Safety representatives and working environment committee
+On ships, protection and environment work shall be organised. Safety representatives shall be elected by and from among those who work on board, and a working environment committee shall be established.
+The Ministry may issue regulations on protection and environment work, including on:
+a. the tasks and rights of safety representatives,
+b. the composition and tasks of the working environment committee,
+c. coordination of the protection and environment work,
+d. exceptions from the provisions in the first paragraph for certain ships.
+@@ 38 § 28a
+# Duties of the employer under this chapter
+If the employer is someone other than the company, the employer shall contribute to ensuring that the ship has a fully satisfactory working environment under the rules in this chapter.
+The Ministry may issue further regulations on the requirements imposed on the employer under the first paragraph, including on a duty to cooperate with others on the working environment on board.
+@@ 39 § 29
+# Duties of the master under this chapter
+The master shall ensure that:
+a. the work on board is arranged so that it can be performed in a manner that is satisfactory in terms of safety and that the requirements for the working environment are safeguarded, cf. § 22 and regulations issued pursuant to that provision,
+b. the hours of rest laid down are observed, cf. § 24 and regulations issued pursuant to that provision.
+The master shall contribute to ensuring that:
+a. the ship has the necessary devices and equipment and that necessary safety measures and other precautions have been taken to ensure life, health and a fully satisfactory working environment for those who work on board, cf. § 21 and regulations issued pursuant to that provision,
+b. the accommodation and recreational environment and the catering are in accordance with §§ 25 and 26 and regulations issued pursuant to those provisions,
+c. the ship is equipped with the necessary medicines, etc., cf. § 27 and regulations issued pursuant to that provision,
+d. the protection and environment work on board is organised and carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
+The Ministry may issue further regulations on the requirements imposed on the master under the first and second paragraphs.
+@@ 40 § 30
+# Duties under this chapter of others who work on board
+Others who work on board shall, to the extent that this follows from the position of the person concerned, contribute to ensuring that:
+a. necessary safety measures are taken to safeguard the life and health of those who work on board, cf. § 21 first paragraph and regulations issued pursuant to that provision,
+b. the work on board is arranged so that it can be performed in a manner that is satisfactory in terms of safety and that the requirements for the working environment are safeguarded, cf. § 22 and regulations issued pursuant to that provision,
+c. the protection and environment work is carried out in a satisfactory manner, cf. § 28 and regulations issued pursuant to that provision.
+The Ministry may issue regulations with further provisions on the requirements in the first paragraph for others who work on board.
+@@ 41 § 31
+# Prohibition of pollution
+Pollution of the external environment by discharge or dumping from the ship, or by incineration of harmful substances or in any other way in connection with the operation of the ship, is prohibited, unless otherwise provided by law or by regulations laid down under statutory authority.
+The prohibition of discharge or dumping laid down pursuant to this chapter does not apply:
+a. to discharge of harmful substances or dumping that is necessary for the safety of ships, the health of those on board or to save life, or
+b. to discharge of harmful substances or dumping that is due to damage to ships, when all reasonable precautions have been taken both before and after the accident to prevent or limit the discharge.
+This chapter and regulations issued pursuant to it do not apply to pollution that is due exclusively to exploration for, and extraction and exploitation at sea of, subsea natural resources.
+The Ministry may issue regulations on what shall be deemed to be:
+a. harmful substances, including organisms,
+b. discharge,
+c. dumping,
+d. incineration.
+@@ 42 § 32
+# Technical environmental safety
+A ship shall be designed, constructed and equipped so that no pollution of the external environment from the ship occurs in contravention of § 31.
+The Ministry may issue regulations with further requirements for how a ship shall be designed, constructed and equipped in order to avoid pollution.
+@@ 43 § 33
+# Operation of the ship
+The operation of a ship shall be planned and carried out so that no pollution of the external environment from the ship occurs in contravention of § 31.
+The Ministry may issue regulations with further requirements for how a ship shall be operated in order to avoid pollution, including on:
+a. discharge, dumping and incineration,
+b. bunkers and bunkering,
+c. ballast handling,
+d. environmental certificates,
+e. record-keeping of the handling of harmful substances.
+@@ 44 § 34
+# Emergency preparedness, notification and reporting
+A ship shall have the necessary emergency preparedness, including an emergency preparedness plan, to be able to avert or, where applicable, limit the effects of pollution of the external environment from the ship.
+In the event of pollution or danger of pollution, notification shall be given immediately of the incident and of the measures that have been or will be taken to avert or limit the effects. A subsequent report on the accident shall be sent to the supervisory authority.
+The Ministry may issue further regulations on the requirements in the first and second paragraphs, including on:
+a. the emergency preparedness the ship shall have,
+b. what an emergency preparedness plan shall contain,
+c. how and to whom notification and reporting shall take place,
+d. exceptions from the provision in the first paragraph for certain ships.
+@@ 45 § 35
+# Delivery of harmful substances to reception facilities
+A ship shall deliver harmful substances to special reception facilities on shore, to the extent that such substances cannot be handled in a satisfactory manner on board or cannot be delivered to others for satisfactory handling.
+The Ministry may issue further regulations on the requirements in the first paragraph, including on a duty to notify.
+@@ 46 § 36
+# Ships permanently taken out of operation
+A ship that is to be permanently taken out of operation shall be handled in a satisfactory manner, so that no danger arises to life, health or the environment.
+The Ministry may issue further regulations on the requirements in the first paragraph, including on a duty to notify and on removal of harmful substances on board.
+@@ 47 § 37
+# Duties of the master under this chapter
+The master shall ensure that:
+a. notification is given immediately of pollution or danger of pollution and reasonable measures are implemented to prevent such pollution or limit its effect, and that a subsequent report is submitted, cf. § 34 second paragraph and regulations issued pursuant to that provision,
+b. harmful substances are handled in accordance with § 35 and regulations issued pursuant to that provision.
+c. record books as mentioned in § 33 second paragraph letter e are kept in a correct manner.
+The master shall contribute to ensuring that:
+a. the ship's equipment is suited to preventing pollution, cf. § 32 and regulations issued pursuant to that provision,
+b. the operation of the ship is planned and carried out so that pollution is prevented, cf. § 33 and regulations issued pursuant to that provision,
+c. the ship has the necessary emergency preparedness to avert or limit pollution from the ship, cf. § 34 first paragraph and regulations issued pursuant to that provision.
+The Ministry may issue further regulations on the requirements for the master in the first and second paragraphs.
+@@ 48 § 38
+# Duties under this chapter of others who work on board
+Others who work on board shall, to the extent that this follows from the position of the person concerned, contribute to ensuring that the operation of the ship is planned and carried out so that pollution is prevented, cf. § 33 and regulations issued pursuant to that provision.
+The Ministry may issue further regulations on the requirements that the first paragraph imposes on others who work on board.
+@@ 49 § 39
+# Preventive measures against attacks, etc. on ships
+Measures shall be taken to prevent, and protect the ship against, acts of terrorism, piracy, stowaways and other unlawful acts.
+Those who work on board shall be provided with an identity document.
+The Ministry may issue regulations with further provisions on the requirements for security and counter-terrorism preparedness on ships, including on:
+a. which ships shall be covered by the rules,
+b. a duty to carry out a vulnerability assessment,
+c. a duty to have an approved security and counter-terrorism preparedness plan for the ship,
+d. a duty to designate and train special personnel with responsibility for security and counter-terrorism preparedness on the ship and in the company,
+e. a terrorism alert system on the ship,
+f. checks of persons and objects that are on board or are to be taken on board the ship,
+g. issue and design of identity documents,
+h. security and counter-terrorism preparedness certificates.
+@@ 50 § 40
+# Use of force
+When it is necessary in order to prevent or protect against acts as mentioned in § 39 first paragraph, measures may be implemented and force may be used on the part of the ship.
+In other situations where this is necessary to maintain peace and order on board, measures and force as mentioned in the first paragraph may be used, to the extent that they are proportionate.
+The right to implement measures and use force lies with the master. Everyone who is on board has a duty to assist and to respect the measures taken.
+The Ministry may issue regulations on the use of measures and force in accordance with the first and second paragraphs.
+@@ 51 § 41
+# Supervisory authority
+The King determines who shall have supervisory authority under the Act.
+The Ministry may enter into an agreement with one or more classification societies that supervisory authority may be delegated to the institution concerned. The agreement shall regulate the scope of and the conditions for such delegation.
+The Ministry may issue regulations with further provisions on requirements for recognised classification societies, etc.
+The Ministry may issue regulations or enter into an agreement providing that supervision or supervisory authority in individual cases or in limited areas may be delegated to private parties or to foreign or international authorities.
+@@ 52 § 41a
+# Authority conferred on the EFTA Surveillance Authority and the EFTA Court
+The EFTA Surveillance Authority and the EFTA Court may impose on undertakings or associations of undertakings financial sanctions as mentioned in Article 6 of Regulation (EC) No 391/2009 of 23 April 2009 on common rules and standards for ship inspection and survey organisations, as incorporated into Annex XIII, Chapter V, point 55e of the EEA Agreement.
+The Ministry may issue regulations on the implementation of provisions that supplement the provision mentioned in the first paragraph.
+@@ 53 § 42
+# Supervision of safety management systems
+Supervision shall be carried out of safety management systems, cf. § 7. The supervision may, among other things, include the following elements:
+a. system audit of the documentation that the company has established necessary and appropriate systematic measures,
+b. verification that the systematic measures under letter a are in place and function in practice and that the activity relating to such measures is in accordance with requirements laid down in law and regulations.
+The supervision under the first paragraph may take place through interviews with the management and staff at various levels in the company, by inspections or in any other appropriate manner.
+The Ministry may issue further regulations on the conduct of the supervision of safety management systems.
+@@ 54 § 43
+# Supervision of Norwegian ships
+Supervision shall be carried out of Norwegian ships, including of working conditions and the working environment for those who work on board.
+The Ministry may decide by regulations that supervision shall not take place, in whole or in part, unless Norway's obligations under international law preclude such an exception.
+The supervision under the first and second paragraphs may cover matters as mentioned in the Ship Labour Act and in chapters 3, 4, 5 and 6 of this Act and shall have as its purpose to ascertain whether the requirements set out in or pursuant to these Acts are met.
+The company has a duty to request supervision under the first paragraph when this is necessary to meet requirements in or pursuant to the Ship Labour Act or this Act.
+The Ministry may issue regulations on the supervision, including on:
+a. frequency, content and scope, including survey,
+b. practical implementation, including survey,
+c. the right of any person who works on board to demand supervision, including survey.
+@@ 55 § 44
+# Supervision of foreign ships
+Supervision may be carried out of foreign ships, including of working conditions and the working environment for those who work on board.
+The Ministry may issue regulations with further provisions on such supervision, including on:
+a. the frequency, content and scope of the supervision,
+b. the practical implementation of the supervision.
+@@ 56 § 45
+# Duty to assist in the supervision
+The company, the employer, the master and others who work on board shall assist in the supervision under this chapter, and shall, among other things:
+a. give all information necessary for the exercise of the supervision,
+b. hand over ship's books, reports, drawings and other material.
+A duty to assist as mentioned in the first paragraph also rests on others, to the extent that such assistance does not conflict with their duty of confidentiality under law or agreement.
+The supervisory authority shall at all times have access to the ship and to the offices of the company and the employer.
+The Ministry may issue regulations with further provisions on the content, scope and implementation of the assistance and on the supervisory authority's access to the ship and to the offices of the company and the employer.
+@@ 57 § 46
+# Duty to provide assistance
+The company, the employer and the master shall provide assistance to foreign and international supervisory authorities in such a manner and to such an extent as follows from Norway's obligations under international law.
+The Ministry may issue regulations on the duty to provide assistance under the first paragraph.
+@@ 58 § 47
+# The company's duty to notify and report
+The company shall notify the supervisory authority when it has entered into an agreement on:
+a. construction of a ship,
+b. conversion of a ship,
+c. purchase of a ship.
+The company or the master shall give the authority the King decides notification and a report in the event of injury or illness affecting a person who works on board. If the injury is due to an occupational accident or ship accident covered by the rules on maritime accidents in chapter 18 section II of the Act of 24 June 1994 no. 39 on shipping (Maritime Code), notification and reporting of the injury shall take place under rules laid down in or pursuant to § 475 of the Maritime Code.
+The company shall also report on other matters that it is important for the supervisory authority to know of, including on protection and environment work.
+The Ministry may issue regulations on the duty to notify and report under this section.
+@@ 59 § 48
+# Fees
+The supervisory authority's expenses for supervision, issue of certificates, measurement and the like may be required to be covered by the company or by the person who requests the service concerned, by means of a fee. A fee laid down under the authority of the first paragraph is a basis for enforcement by execution against assets.
+The Ministry may issue further regulations on fees and the collection of these.
+@@ 60 § 49
+# Orders to take measures
+If requirements that follow from law or regulations have not been complied with, the supervisory authority may order the company or the employer to implement necessary measures within a specified time limit.
+If an order has not been complied with within the time limit set, measures as mentioned in § 50 to § 54 may be implemented.
+The Ministry may issue regulations with further provisions on the duty of the company and the employer to implement measures under the first paragraph.
+@@ 61 § 50
+# Coercive fine
+If the company or, where applicable, the employer has not complied with an order under § 49 within the time limit set, the supervisory authority may make a decision on a coercive fine to ensure that the order is complied with. In the decision on a coercive fine, a new time limit shall be set for complying with the order under § 49, so that the coercive fine begins to run only when the order has not been complied with within this new time limit.
+The coercive fine may be set as a single amount or as a running fine. In setting the amount of the coercive fine, weight shall be given, among other things, to the importance of the rights and the considerations of safety, the environment and the working environment that the order is to safeguard and to the costs of complying with the order.
+The coercive fine accrues to the Treasury.
+The Ministry may issue regulations with further provisions on coercive fines, including on the amount and duration of the coercive fine.
+@@ 62 § 51
+# Withdrawal of certificates
+If the company or the employer does not comply with an order under § 49 or pay fees in accordance with § 48 within the time limit set, the supervisory authority may withdraw relevant certificates.
+The Ministry may issue regulations with further provisions on withdrawal of certificates.
+@@ 63 § 52
+# Coercive measures against ships
+The supervisory authority may prohibit a ship from leaving port or order it to proceed to port or lay down other necessary measures against the ship, if necessary with the use of force, within the limits that follow from international law, provided that:
+a. the ship does not meet requirements in law or regulations for technical, operational or environmental safety or for the working environment and personal safety, and the deficiencies clearly constitute a danger to the interests that the requirement concerned is set to protect,
+b. there are serious breaches of provisions of the Ship Labour Act, the General Application of Collective Agreements Act or regulations issued pursuant to those Acts,
+c. the ship does not have the necessary certificates on board,
+d. the company or anyone in its service prevents the supervisory authority from boarding the ship to carry out supervision that has not been complied with under § 45.
+A decision under the first paragraph shall contain any orders that the ship must comply with in order for prohibitions, orders or other measures as mentioned in the first paragraph to be able to be lifted or amended. If the supervisory authority has given an order as mentioned in the first sentence, and this is not complied with, the supervisory authority may if necessary arrange for the order to be carried out at the expense and risk of the company.
+The Ministry may issue further regulations on decisions as mentioned in the first paragraph, including on the orders that the ship must comply with and on the conditions for the use of force, as well as on the carrying out of orders at the expense and risk of the company.
+@@ 64 § 53
+# Stopping and boarding of ships under way
+When there are grounds for suspecting that a ship has acted in contravention of relevant international provisions or requirements laid down in or pursuant to law or regulations that apply to the ship, cf. § 3, the supervisory authority may, within the limits that follow from international law, stop and board the ship under way for survey with a view to examining the matter more closely, if necessary with the use of force. The Ministry may issue regulations with further provisions on survey as mentioned in the first sentence, including on when such survey may take place and on the conditions for the use of force.
+@@ 65 § 54
+# Refusal of access to Norwegian territorial waters for foreign ships
+If a foreign ship does not meet the requirements imposed on it under relevant international provisions, law or regulations, it may be refused access to Norwegian territorial waters.
+The Ministry may issue regulations on implementation under the first paragraph, including provisions on refusal of calls at Norwegian ports on the basis of previous detentions, circumstances relating to the ship's flag state and other safety-related circumstances.
+@@ 66 § 55
+# Administrative fine
+The supervisory authority may impose an administrative sanction (administrative fine) on any person who on behalf of the company intentionally or negligently contravenes provisions laid down in or pursuant to §§ 6, 9, 11, 12 and 13, § 15 first paragraph, § 16, §§ 21, 22 and 24, §§ 32 to 36, § 39 or § 45.
+The supervisory authority may impose an administrative fine on a master who, in breach of the master's duties under §§ 19, 29 and 37, intentionally or negligently contravenes provisions laid down in or pursuant to § 12, § 14, § 15 second paragraph, § 16, § 22, § 24, §§ 32 to 35 or § 45.
+The supervisory authority may in addition impose an administrative fine on others who work on board who, in breach of their duties under provisions laid down in or pursuant to § 20 first paragraph letters c, d and e and § 38, intentionally or negligently contravene provisions laid down in or pursuant to § 14, § 15 second paragraph, § 16 or § 33.
+An administrative fine may be imposed at fixed rates or be assessed in the individual case. Where fixed rates are to be used, these must be set out in regulations issued pursuant to the Act. If fixed rates are not to be used, regulations shall state which factors are to be given particular weight in the assessment, and a maximum shall be laid down. The time limit for payment of an administrative fine is four weeks from when the decision was made.
+The Ministry may issue further regulations on the imposition of administrative fines, including on:
+a. fixed rates for the administrative fine,
+b. which factors shall be given weight in the assessment when fixed rates are not used, and maximum amounts for such cases,
+c. the power to set, in an individual decision, a shorter time limit for payment than in the fourth paragraph, or to extend the time limit,
+d. interest and an additional fee if the administrative fine is not paid when due.
+@@ 67 § 56
+# Administrative fine against undertakings
+If someone who has acted on behalf of the company has contravened a provision as mentioned in § 55 first to third paragraphs, the supervisory authority may impose an administrative fine on the company. This applies even if an administrative fine cannot be imposed on any individual person.
+The supervisory authority may also impose an administrative fine on the employer and the company for failure to pay wages in accordance with a decision on general application for employees on ships, cf. § 5 of the General Application of Collective Agreements Act.
+In deciding whether an administrative fine shall be imposed on the company or the employer, and in assessing the fine, particular weight shall be given to:
+a. how serious the contravention is
+b. whether the company, through the safety management system or by instruction, training, control or other measures, could have prevented the contravention
+c. whether the contravention was committed to further the interests of the company or the employer
+d. whether the company or the employer has had or could have obtained any advantage from the contravention
+e. whether there is repetition
+f. the financial capacity of the company or the employer.
+The company is also jointly and severally liable for administrative fines imposed on the master or others who work on board, under provisions laid down in or pursuant to § 55.
+The Ministry may issue regulations on administrative fines against the company or the employer under the first to third paragraphs and on the joint and several liability under the fourth paragraph.
+@@ 68 § 57
+# Recovery of administrative fines
+A decision on an administrative fine is a basis for enforcement by execution against assets.
+To secure payment of an administrative fine under §§ 55 and 56 that has been, or is presumed will be, imposed on the company, the employer, the master or others who work on board, the supervisory authority may prohibit the ship from leaving port, order it to proceed to port or lay down other necessary measures until the administrative fine has been paid, or sufficient security has been provided for the amount. The supervisory authority may require that, before measures under the first sentence are ended, the company shall provide sufficient security for or pay the expenses of the measure.
+@@ 69 § 58
+# Breach of the company's duties with regard to safety management systems
+Any person who on behalf of the company intentionally or negligently materially fails to establish, implement and further develop a safety management system in accordance with § 7 and regulations issued pursuant to that provision is punishable by fines or imprisonment for up to 2 years.
+@@ 70 § 59
+# Breach of the company's duties with regard to technical and operational safety on board
+Any person is punishable by fines or imprisonment for up to 2 years who on behalf of the company intentionally or with gross negligence:
+a. materially contravenes provisions laid down in or pursuant to § 9, cf. § 6 on the design, construction and equipping of the ship,
+b. materially contravenes provisions laid down in or pursuant to § 11, cf. § 6 on the operation and maintenance of the ship,
+c. materially contravenes provisions laid down in or pursuant to § 13, cf. § 6 on certificates,
+d. materially contravenes provisions laid down in or pursuant to § 15 first paragraph, cf. § 6 on the manning of the ship,
+e. materially contravenes provisions laid down in or pursuant to § 16, cf. § 6 with requirements to see to it and ensure that those who work on board have the necessary qualifications and certificates.
+@@ 71 § 60
+# Breach of the master's duties with regard to technical and operational safety on board
+A master is punishable by fines or imprisonment for up to 2 years who intentionally or negligently materially contravenes the master's duties under provisions laid down in or pursuant to § 19 first paragraph letter b to ensure that the navigation of the ship takes place in a safe manner or that the keeping of ship's books takes place in a correct manner in accordance with the requirements in § 14 with regulations.
+A master is punishable by fines or imprisonment for up to 1 year who intentionally or negligently materially contravenes the master's duties under provisions laid down in or pursuant to § 19 first paragraph letter c to ensure that the watchkeeping on board is satisfactory in terms of safety in accordance with the requirements in § 15 second paragraph with regulations.
+A master is punishable by fines or imprisonment for up to 1 year who intentionally or with gross negligence:
+a. materially contravenes the master's duty under provisions laid down in or pursuant to § 19 first paragraph letter a to ensure that the ship is loaded or ballasted in a manner that is satisfactory in terms of safety in accordance with the requirements in § 12 first paragraph with regulations,
+b. materially contravenes the master's duty under provisions laid down in or pursuant to § 19 second paragraph letter a to contribute to ensuring that the operation and maintenance of the ship are at all times satisfactory in terms of safety in accordance with the requirements in § 11 with regulations,
+c. materially contravenes the master's duty under provisions laid down in or pursuant to § 19 second paragraph letter d to contribute to ensuring that the master and others who work on board are duly qualified in accordance with the requirements in § 16 with regulations.

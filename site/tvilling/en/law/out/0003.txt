@@ -1,0 +1,301 @@
+@@ 0 § 9-4
+# Recognition of academic equivalence for a completed degree from foreign higher education
+Institutionally accredited universities and university colleges may recognise a degree completed at foreign universities or university colleges as academically equivalent to a programme of study at the institution. If the degree is recognised, the applicant has the right to use the title laid down for the programme of study to which the foreign education is equivalent.
+@@ 1 § 9-5
+# Academic recognition of undocumented foreign higher education
+Institutionally accredited universities and university colleges may recognise foreign higher education which wholly or partly cannot be documented, if the applicant has achieved learning outcomes corresponding to those laid down for the relevant programme of study at the recognising institution. The institution may require the applicant to take a test to verify the learning outcomes.
+@@ 2 § 9-6
+# Fee for academic assessment of a foreign doctoral degree
+Universities and university colleges may demand a fee from applicants to cover the institution's expenses for academic assessment of a foreign doctoral degree. Such a fee may not be demanded when the person is applying for an advertised post at the institution for which a doctoral degree is required for appointment.
+@@ 3 § 9-7
+# General recognition of foreign higher education
+The Ministry may grant general recognition of foreign higher education on application from individuals if the education is equal in level and scope to accredited Norwegian higher education, cf. §§ 3-2, 3-7 and 3-8.
+Decisions on general recognition of foreign higher education shall be in accordance with the Lisbon Convention and UNESCO's Global Convention.
+Decisions on general recognition of foreign higher education may only be appealed by the applicant.
+@@ 4 § 9-8
+# Processing of applications for general recognition of foreign higher education
+When processing applications for general recognition of foreign higher education under § 9-7, personal data may be processed, including personal data referred to in the General Data Protection Regulation Articles 9 and 10.
+Decisions on general recognition may be made by wholly or partly automated case processing. The applicant may demand that the decision be reviewed manually.
+National identity numbers, D numbers and information that a person has a recognition decision under § 9-7 may be shared automatically with a portal for the sharing of diplomas and documentation of competence, cf. § 15-1. Decisions may be shared only when the data subject has so decided.
+@@ 5 § 9-9
+# Coordination of decisions on recognition of foreign higher education
+All those who make decisions on recognition of foreign higher education under §§ 9-3 to 9-5 and 9-7 shall coordinate their practice for the recognition of foreign higher education.
+Decisions on recognition shall be registered in a register for the coordination of recognition of foreign higher education. The Ministry may issue regulations on the register and on the processing of personal data, including on the purpose of the processing, responsibility as controller, which data may be registered, and about whom, and on collection, further processing, disclosure of and access to personal data.
+@@ 6 § 9-10
+# Regulations on recognition
+The Ministry may issue regulations on recognition of Norwegian and foreign higher education, other education and documented prior learning and experience. The Ministry may also issue regulations on case processing and the processing of appeals.
+@@ 7 § 10-1
+# The learning environment at universities and university colleges
+Universities and university colleges shall ensure that the learning environment at the institution is satisfactory on the basis of an overall assessment of considerations of the students' health, safety and welfare.
+The learning environment is the conditions that affect the students' opportunities to acquire knowledge, and that are of significance for the students' physical and psychosocial health. The learning environment includes physical, digital, organisational, pedagogical and psychosocial conditions.
+The institution's work on the learning environment shall be documented and form part of the institution's internal quality assurance system under § 3-5.
+The institution shall cooperate with the student welfare organisation on facilitating a good learning environment and good student welfare.
+The Ministry may issue regulations on requirements for the learning environment.
+@@ 8 § 10-2
+# Universal design
+Universities and university colleges shall ensure that the general functions of the institution are universally designed. The duty of universal design covers the institution's physical surroundings and the information and communication technology (ICT), including the digital learning environment.
+The duty does not apply to design that entails a disproportionate burden for the institution, cf. the Equality and Anti-Discrimination Act §§ 17 and 18.
+@@ 9 § 10-3
+# Duty to prevent and preclude harassment and sexual harassment
+Universities and university colleges shall work to prevent and preclude harassment and sexual harassment in the learning environment, cf. the Equality and Anti-Discrimination Act § 13 sixth paragraph.
+@@ 10 § 10-4
+# Right to report and prohibition of retaliation
+Students have the right to report censurable conditions at the university or university college. Retaliation against students who report is prohibited.
+@@ 11 § 10-5
+# Individual accommodation for students
+Students with disabilities and students with special needs have the right to suitable individual accommodation in respect of place of study, teaching, practical training, learning materials and examinations.
+The right does not apply to accommodation that entails a disproportionate burden for the institution. When the institution is to assess whether the accommodation entails a disproportionate burden, particular weight shall be given to
+a. the effect of the accommodation
+b. the costs of the accommodation
+c. the institution's resources.
+The accommodation must not lead to a reduction of the academic requirements set for the individual programme of study. In order to pass, the students must achieve the learning outcomes required for the programme of study.
+The duty to provide accommodation for students taking part in studies in Svalbard applies as far as is possible and reasonable.
+@@ 12 § 10-6
+# Accommodation for pregnant students and right to parental leave
+Pregnant students have the right to a deferred examination if the examination date is in the period between three weeks before the due date and six weeks after the birth. The child's other parent has the right to a deferred examination if the examination date is in the period between the birth and two weeks after the birth.
+A student who has a child during the studies has the right to leave from the studies during pregnancy and to leave to care for the child. During the period of leave, the student retains the right to study and the right to sit examinations at the institution. After the end of the leave, the student has the right to resume the studies at a level corresponding to that before the leave, and universities and university colleges shall make arrangements so that the student can resume the studies as quickly as possible.
+The rules in the Working Environment Act §§ 12-1 to 12-5 and § 12-7 apply as far as appropriate.
+The institutions may issue regulations on accommodation under this section.
+@@ 13 § 10-7
+# Leave from studies
+Students have the right to leave from the studies when they are in service under the Defence Act § 17, when they hold office in student political or popularly elected bodies, and when there are other special reasons. The students shall be given leave for as long as the need indicates.
+During the period of leave, the student retains the right to study and the right to sit examinations at the institution.
+The institutions may issue regulations on leave.
+@@ 14 § 10-8
+# Student ombud
+Universities and university colleges shall ensure that all the students have access to a student ombud.
+The student ombud shall give students advice and help in matters connected with their study situation, and contribute to safeguarding the students' legal protection in relation to the institution.
+The student ombud may not be instructed in the performance of his or her work. The student ombud may decide for himself or herself whether the ombud shall assist a student in a case. The student ombud does not have authority to decide cases himself or herself.
+The student ombud has a duty of confidentiality concerning information about any person's personal circumstances of which the ombud becomes aware in connection with his or her work. The Public Administration Act §§ 13 to 13 e and 13 g apply correspondingly.
+@@ 15 § 10-9
+# Supervision of the learning environment
+The Labour Inspection Authority shall supervise that the physical and psychosocial learning environment is satisfactory, cf. § 10-1 first paragraph. The Working Environment Act chapter 18 on supervision and coercive measures etc. applies as far as appropriate.
+The Norwegian Digitalisation Agency shall supervise the digital learning environment.
+The Ministry may issue regulations on supervision of the learning environment.
+@@ 16 § 10-10
+# Learning environment committee
+Universities and university colleges shall have at least one learning environment committee.
+The learning environment committee shall contribute to compliance with § 10-1, and ensure that the students can participate in the processes concerning the learning environment.
+The students and the institution shall have an equal number of representatives on the learning environment committee. The committee shall elect a chair each year. The chair shall be elected every other year from among the institution's representatives and every other year from among the students' representatives.
+@@ 17 § 10-11
+# Student bodies
+The students may establish a student body to safeguard the students' interests and promote the students' views to the board of the university or university college. Correspondingly, the students at the individual department or basic unit may establish a student body for the department or basic unit. Representatives to the student bodies shall be elected from among the students.
+Universities and university colleges shall make arrangements so that the student bodies can carry out their work. The institution shall document the extent of the arrangements.
+The student bodies shall be consulted in all matters that concern the students.
+@@ 18 § 10-12
+# The students' representation in the bodies of universities and university colleges
+Students shall make up at least 20 per cent of the members of all collegiate bodies at universities and university colleges that have decision-making authority. If 20 per cent does not amount to more than one member, the students may attend with one additional student with the right to speak and submit proposals.
+The first paragraph may be departed from if the body that has delegated authority to the collegiate body unanimously so decides.
+@@ 19 § 11-1
+# Programme description
+Universities and university colleges shall lay down programme descriptions for the academic content and the learning outcomes of the programmes of study.
+The institutions may issue regulations on the students' progression as a condition for the right to study.
+@@ 20 § 11-2
+# Credits and academic year
+Credits are a measure of the students' workload, such that one full-time academic year corresponds in scope and learning outcomes to 60 credits.
+The academic year shall be 10 months unless there are special reasons for having a different length of the academic year. The universities and university colleges determine the teaching terms.
+@@ 21 § 11-3
+# Academic follow-up – individual education plan
+Universities and university colleges shall ensure good academic follow-up of the students.
+Students who take programmes of study that give 60 credits or more shall have an individual education plan prepared by the institution in cooperation with the student.
+The education plan shall contain the institution's responsibilities and obligations towards the student and the student's obligations towards the institution.
+The Ministry may issue regulations on the content of the education plan.
+@@ 22 § 11-4
+# Right to sit examinations
+Any person who meets the requirements for admission under §§ 8-1 and 8-2, and who has paid the semester fee under the Student Welfare Organisations Act § 10 second paragraph, has the right to sit examinations. This also applies to persons who have not been admitted as students to the relevant programme of study. The rules in §§ 11-5 to 11-12 then apply correspondingly.
+Universities and university colleges may issue regulations on other activities that are compulsory for the students to be able to sit examinations.
+The institutions may also issue regulations on the opportunity to sit examinations and the registration deadline for persons who have not been admitted as students to the relevant programme of study, and on an examination fee. The examination fee shall cover the institution's additional expenses in holding examinations for this group.
+@@ 23 § 11-5
+# Written language in examinations
+Students may choose to receive written examination papers in either Bokmål or Nynorsk. The Ministry may issue regulations on written language in examinations, including on exceptions from this section.
+@@ 24 § 11-6
+# Conduct of examinations
+Universities and university colleges shall ensure that the students' knowledge and skills are tested and assessed in an impartial and academically sound manner. The assessment shall ensure the academic level of the programme of study. The institutions shall either have an external examiner for the marking of the individual examination or an external evaluation of the examination and marking arrangements.
+The oral part of an examination shall be public unless considerations relating to the conduct of the examination indicate otherwise. An institution may make exceptions from the rule on public examinations if there are special reasons for doing so.
+The institutions issue regulations on the conduct of examinations, conditions for resitting examinations and for access to a new period of practical training.
+@@ 25 § 11-7
+# Conduct of marking
+Universities and university colleges shall appoint examiners for examinations. The mark awarded shall be pass or fail, or a graded scale with five steps from A to E for pass and F for fail.
+There shall be at least two examiners, of whom at least one external, for the marking of the students' independent work at higher degree level. There shall be two examiners for the marking of bachelor's theses or similar independent work at lower degree level, examinations that cannot be verified afterwards, and examinations that alone account for 15 credits or more.
+The institutions shall prepare written marking guidelines for all examinations. The marking guidelines shall be available to the students after the mark has been determined.
+The marking results shall be available within 15 working days after the examination was taken, unless special reasons make it necessary to use more time. The institutions may issue temporary regulations on a longer time limit for particular examinations if it is not possible to obtain the number of qualified examiners needed to complete the marking within 15 working days. The institutions may issue regulations on a longer time limit than 15 working days for major written works.
+@@ 26 § 11-8
+# Right to an explanation of the mark
+A student has the right to receive an explanation of his or her marking decision. The student must demand an explanation within one week after the marking decision has been made known to the student.
+In the case of oral, performing or practical examinations, the student must demand an explanation immediately after the marking decision has been communicated to the student.
+The student shall receive an explanation of the mark within two weeks after the student has asked for it. The explanation shall contain the general principles on which the marking decision was based, and the assessment of the student's performance.
+@@ 27 § 11-9
+# Appeals concerning procedural errors in examinations
+A student who has sat an examination may appeal concerning procedural errors within three weeks after the student became or should have become aware of the procedural error.
+If the institution considers that an error has been made that may have had significance for the student's performance or for the marking decision, the institution shall set aside the marking decision. If the error can be rectified by re-marking of submitted works, the institution shall carry out re-marking. If the error cannot be rectified by re-marking of submitted works, the institution shall hold a new examination with new examiners. The student may appeal under the rules in § 11-10 against the mark determined by the re-marking.
+If the institution considers that no error has been made that may have had significance for the student's performance or for the marking decision, the case shall be sent to the appeals body for assessment.
+If the institution considers that procedural errors have been made and it is reasonable to assume that this may have had significance for other students' performance or marking decisions, the institution may set aside the marking decision also for students other than the one who has appealed concerning procedural errors. The institution may then decide on re-marking or a new examination. Students who have not appealed concerning procedural errors, but who are nevertheless affected by the institution's decision, may appeal against the decision.
+The appeals body may set aside the marking decision and decide on re-marking or a new examination for the person who has appealed concerning procedural errors. The appeals body may not set aside the marking decision or decide on re-marking or a new examination for anyone other than the person who has appealed concerning procedural errors. If the appeals body considers that the institution's assessment of the case is inadequate, the appeals body may send the case back to the institution for a new assessment.
+If a student has demanded an explanation under § 11-8 or appealed against the mark under § 11-10, the time limit for appealing concerning procedural errors runs from when the student has received the explanation of the mark or the result of the appeal against the mark.
+The board itself or the institution's board for student matters, cf. § 14-1, is the appeals body for the institution's decisions under this section.
+@@ 28 § 11-10
+# Appeals against marks
+A student may appeal in writing against his or her marking decision within three weeks after the examination result has been made known. If the student has demanded an explanation under § 11-8 or appealed concerning procedural errors under § 11-9, the time limit for appeal runs from when the student has received the explanation of the mark or the result of the appeal concerning procedural errors.
+There is an individual right of appeal in group examinations. A change of mark following an appeal in a group examination will apply only to the person who has appealed.
+Where continuous assessment is used, the institution may decide whether the student may appeal against the mark for the individual performance, or whether the student may only appeal against the marking decision for the course.
+The marking of oral performance, practical training and the like which by its nature cannot be verified afterwards may not be appealed.
+@@ 29 § 11-11
+# Conduct of appeal marking
+If a student appeals against the mark, universities and university colleges shall carry out appeal marking without undue delay.
+There shall be at least two new examiners, of whom at least one external, for the appeal marking. The examiners shall not be given the original mark, the original examiner's explanation of it or the student's grounds for the appeal.
+In the appeal marking, the mark may be changed both in favour of and to the disadvantage of the student. If the mark in the appeal marking differs by two or more marks from the mark in the original marking, the institution shall assess the case again before the final mark is determined.
+If the original marking decision was determined on the basis of both a written and an oral examination and the mark for the written part of the examination is changed by re-marking, the institution shall hold a new oral examination in order to determine the final mark.
+@@ 30 § 11-12
+# Diplomas and other documentation of results
+Universities and university colleges shall issue diplomas for degrees obtained and other completed education.
+An institution may issue a diploma only if at least 60 of the credits that are to form part of the basis for the diploma have been taken at the institution. The Ministry may issue regulations on exceptions from the requirement of at least 60 credits.
+It shall be stated in the diploma if the education has been provided in cooperation with other institutions, cf. § 3-8 second paragraph.
+The institutions shall, together with the diploma, issue a diploma supplement that describes the individual's qualifications in more detail for use in the recognition of the qualifications abroad.
+The institutions shall on request provide documentation of results to students who have not completed the education.
+For persons who have not been admitted as students to the relevant programme of study, the institution shall state on the diploma or in other documentation of the result whether the knowledge and skills have been tested in a different manner than for students who have been admitted to the programme of study.
+The institutions may make arrangements so that information about diplomas and other documentation of results can be shared automatically via a portal for the sharing of diplomas and documentation of competence, cf. § 15-1.
+@@ 31 § 12-1
+# False documents
+Any person who has applied for admission to studies, recognition of education or recognition of competence by using false documents shall have the documents confiscated and shall not be granted admission or have education recognised. A quarantine period of up to one year may be imposed. If admission or recognition of an education has been granted on the basis of false documents, the admission or recognition shall be annulled.
+Examinations and compulsory activities may be annulled if a student has had them approved or gained access to them by means of false documents. A student who has acted with intent or gross negligence may be excluded from the institution and deprived of the right to sit examinations at universities and university colleges for up to one year.
+Decisions on confiscation of documents, a quarantine period and exclusion at a university or university college are made by a two-thirds majority by the board itself or the institution's board for student matters, cf. § 14-1.
+If the person processing cases concerning admission or recognition of education and competence under this Act discovers that an applicant or student has submitted false documents, the matter shall be reported to the police.
+If an examination or a compulsory activity is annulled, the student shall return any diploma or other documentation of results to the institution. If a student does not return the diploma or other documentation of results within the time limit given, the institution may demand the assistance of the enforcement officer for the return in accordance with the rules in the Enforcement Act chapter 13.
+The Ministry may issue regulations on what are to be regarded as false documents.
+@@ 32 § 12-2
+# Requirement for a police certificate
+In programmes of study where students may come into contact with minors as part of clinical teaching or practical training, universities and university colleges shall require the students to present a police certificate as referred to in the Police Databases Act § 39 first paragraph. The certificate may be required to be presented on admission and in the course of the programme of study. In addition, special rules on police certificates for certain types of professional practice apply correspondingly to students taking part in clinical teaching or practical training.
+Universities and university colleges may exclude a student from clinical teaching and practical training if the student has been convicted or has accepted an optional penalty writ for matters which entail that it must be regarded as unsafe for the student to take part in work with patients, users, children in kindergartens, pupils or others.
+A student who has been charged or indicted for a criminal offence referred to in the Police Databases Act § 39 first paragraph or in police certificates under the first paragraph may be temporarily debarred from clinical teaching and practical training until there is a final and enforceable judgment or the case has been dropped, if this is necessary out of consideration for the safety of or the treatment environment for patients, users, children in kindergartens, pupils or others with whom the student will come into contact.
+Decisions on exclusion and debarment from clinical teaching and practical training are made by the board itself or the institution's board for student matters, cf. § 14-1.
+The Ministry may issue regulations on the implementation of the requirement for a police certificate, including on case processing and time limits.
+@@ 33 § 12-3
+# Suitability assessment
+The Ministry may determine that universities and university colleges shall, in certain programmes of study, make an assessment of whether the individual student is suitable for the profession.
+The institutions shall throughout the programme of study make a continuous suitability assessment of all students if a requirement for suitability assessment has been laid down for the relevant programme of study. In order to receive a diploma, the student must have been assessed as suitable for the profession.
+If there is reasonable doubt as to whether a student is suitable, the institution shall initiate a case concerning special suitability assessment. A student who constitutes a possible danger to those with whom the student comes into contact during practical training and in future professional practice is not suitable for the profession.
+A student who is not suitable for the profession may be excluded from the programme of study for up to five years. A student shall not be excluded for a longer period than is necessary in view of the reason why the student has been assessed as unsuitable.
+Decisions under this section are made by the board itself or the institution's board for student matters, cf. § 14-1, on the recommendation of a separate suitability board. Decisions that a student is not suitable, and on exclusion, are made by at least a two-thirds majority.
+The Ministry issues regulations on suitability assessment, including on which programmes of study shall be covered by a suitability assessment, criteria for the assessment and the case processing.
+@@ 34 § 12-4
+# Dishonest conduct and cheating
+If a student by dishonest conduct has, with intent or gross negligence, gained access to an examination or compulsory activities, the examination or activity may be annulled.
+If a student has intentionally attempted to cheat or has, with intent or gross negligence, cheated in connection with the conduct of an examination or compulsory activities or prior to final marking, the examination or activity may be annulled.
+A student who has acted as described in the first or second paragraph may be excluded from the institution and deprived of the right to sit examinations at all universities and university colleges for up to one year. In particularly serious cases, the student may be excluded for up to two years.
+A student who has intentionally been an accomplice to conduct as described in the first and second paragraphs may be excluded from the institution and deprived of the right to sit examinations at all universities and university colleges for up to one year.
+Decisions under this section are made by the board itself or the institution's board for student matters, cf. § 14-1. Decisions on exclusion and loss of the right to sit examinations are made by a two-thirds majority.
+If an examination or a compulsory activity is annulled, the student shall return any diploma and other documentation of results to the institution. If a student does not return the diploma or other documentation of results to the institution within the time limit given, the institution may demand the assistance of the enforcement officer for the return in accordance with the rules in the Enforcement Act chapter 13.
+If the diploma may form the basis for authorisation for professional practice, the institution shall notify the proper authority of the annulment.
+@@ 35 § 12-5
+# Disruptive conduct
+Universities and university colleges may with immediate effect expel a student who disrupts the teaching or the work of fellow students.
+If a student acts in a manner that is grossly disruptive to the work of fellow students or to the activities at the institution otherwise, and continues such conduct despite a written warning from the institution, the student may be expelled from specified areas at the institution for up to one year.
+If the student, after a written warning from the board, does not respect a decision on expulsion, the student may be excluded from the programme of study and deprived of the right to sit examinations at all universities and university colleges for up to one year.
+Decisions on expulsion under the second paragraph and exclusion under the third paragraph shall be made by a two-thirds majority by the board itself or the institution's board for student matters, cf. § 14-1.
+@@ 36 § 12-6
+# Grossly reprehensible conduct
+A student who has acted in a grossly reprehensible manner towards patients, users, children in kindergartens, pupils or others with whom the student has dealings as part of clinical teaching or practical training may be excluded and deprived of the right to sit examinations for up to three years in programmes of study with clinical teaching or practical training. Grossly reprehensible conduct means that the student has
+a. acted in such a manner that danger to life or health has been caused
+b. been guilty of gross breaches of the duty of confidentiality
+c. acted in a grossly indecent manner.
+Decisions on exclusion and loss of the right to sit examinations are made by a two-thirds majority by the board itself or the institution's board for student matters, cf. § 14-1.
+If a student has been excluded from a programme of study that may give rise to a right to authorisation under the Health Personnel Act § 48 first paragraph, the institution shall inform the Norwegian Directorate of Health of the decision under this section.
+@@ 37 § 12-7
+# The students' duty of confidentiality
+A student who in the context of the studies becomes aware of any person's personal circumstances has a duty of confidentiality under the rules that apply to professional practitioners in the relevant field. Universities and university colleges shall prepare a declaration of confidentiality to be signed by the students for whom it is relevant.
+Students who have been guilty of gross breaches of the duty of confidentiality may be excluded and deprived of the right to sit examinations under § 12-6.
+@@ 38 § 12-8
+# Use of garments that wholly or partly cover the face
+Students and employees shall not, in connection with teaching and the like, use garments that wholly or partly cover the face. The prohibition does not apply if the use of such garments is justified by climatic, pedagogical or learning, health or safety conditions.
+A student who despite a written warning has used garments that wholly or partly cover the face in contravention of the first paragraph may be expelled for up to one year. If a student despite a written warning does not comply with a decision on expulsion, the student may be excluded from the programme of study for up to one year.
+Decisions on expulsion shall be made by the rector or the person the rector designates. Decisions on exclusion are made by the board itself or the institution's board for student matters, cf. § 14-1.
+@@ 39 § 12-9
+# Right to have expenses for a lawyer covered
+Students have the right to have reasonable and necessary expenses covered for assistance from a lawyer or other representative in cases concerning exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and expulsion under §§ 12-5 and 12-8. The Ministry may issue regulations on the amount of expenses students have the right to have covered.
+The right to coverage of expenses applies from the time at which it is decided to pursue the case.
+The expenses for a lawyer or other representative are covered by the individual university or university college. The Fee Regulations apply with the exception of the rules in § 4 on who determines the fee, and the rules in § 13 on complaints and appeals. It is the individual institution that determines the fee, and decisions on the determination of the fee may be appealed to the Ministry or a national appeals board appointed by the Ministry, cf. § 14-2.
+@@ 40 § 12-10
+# Judicial review of decisions on exclusion, debarment, unsuitability and expulsion
+Students may bring decisions on exclusion under §§ 12-1 to 12-8, debarment under § 12-2, unsuitability under § 12-3 and expulsion under §§ 12-5 and 12-8 for review before the district court in the judicial district where the administration of the university or university college has its main seat. Such legal action must be brought within three months after the final decision reached the student. The duty in the Dispute Act § 6-2 to use the conciliation board does not apply.
+The court may review all aspects of the decision.
+The institution shall cover all costs of the legal action before the district court and before the court of appeal if the State appeals, including the fee of the plaintiff's lawyer, cf. § 12-9. Students shall submit claims for coverage of legal costs to the institution, and the claim shall be processed under the rules in § 12-9.
+@@ 41 § 12-11
+# Register for the exchange of information on sanctions
+Any person who makes decisions under §§ 12-1 first and second paragraphs, 12-3 fourth paragraph, 12-4 third and fourth paragraphs, 12-5 third paragraph, 12-6 first paragraph and § 12-7 second paragraph shall register these in a register for the exchange of information on sanctions against applicants and students. A decision shall be deleted from the register when the period to which the decision applies has expired.
+The information in the register shall be made available for use in admission to universities and university colleges and for recognition of education. The register may contain personal data.
+The Ministry may issue regulations on the register and on the processing of personal data, including on the purpose of the processing, responsibility as controller, which personal data may be registered, and on further processing, disclosure of and access to personal data.
+@@ 42 § 13-1
+# On doctoral education
+When examinations or compulsory activities are carried out as part of a doctoral education, the rights and duties under chapters 11 and 12 of this Act also apply to the doctoral candidates.
+Doctoral candidates who are employed at a university or university college are exempt from the rules on expulsion and exclusion in chapter 12, coverage of expenses for a lawyer under § 12-9 and coverage of costs of legal action under § 12-10 third paragraph.
+Appeals concerning a doctoral thesis that has not been approved shall be processed by the institution's board for student matters, cf. § 14-1.
+Universities and university colleges may issue regulations on doctoral education.
+@@ 43 § 13-2
+# Compulsory termination of doctoral education
+Universities and university colleges may decide on compulsory termination of a doctoral education if a doctoral candidate has committed scientific misconduct under the Research Ethics Act § 8 second paragraph. The Ministry is the appeals body for decisions on compulsory termination under this paragraph.
+The institutions may also decide on compulsory termination of a doctoral education if a doctoral candidate to a substantial degree fails to fulfil his or her obligations under the doctoral agreement.
+@@ 44 § 14-1
+# The institution's board for student matters
+Universities and university colleges shall establish at least one board for student matters. Several institutions may establish a joint board.
+The board for student matters is the appeals body for appeals against individual decisions made by the institution, except where it is laid down in or pursuant to this Act that there is another appeals body. The board for student matters may process cases as the first instance under §§ 12-1 to 12-9 following delegation from the board of the institution.
+The board for student matters may not be instructed in its processing of appeals.
+The board for student matters shall have five members with personal deputy members. The chair and the deputy for the chair shall be jurists, cf. the Lawyers Act § 67. The chair and the deputy for the chair may not be employed at the institution. Two of the members shall be students. Representatives of the institution's owner or members of the institution's board may not be members of the board for student matters.
+The board for student matters forms a quorum when the chair or the deputy for the chair and two other members are present.
+@@ 45 § 14-2
+# National appeals boards
+The Ministry may establish national appeals boards to process appeals against individual decisions and other determinations in particular fields.
+The Ministry may issue regulations on appeals boards and on the case processing in the boards.
+@@ 46 § 14-3
+# Appeals against decisions on grants for international cooperation in education
+In the case of appeals against individual decisions on the allocation of funds to coordinate and promote international cooperation in education throughout the whole course of education, the appeals body may not review the discretionary assessments on which the decision is based.
+@@ 47 § 15-1
+# Portal for the sharing of diplomas and documentation of competence
+A portal for the sharing of diplomas and documentation of competence shall ensure truthful information about diplomas, marks, other documentation of competence achieved and decisions on recognition of foreign education and training. The portal shall also prevent the use of false documents.
+In the portal, personal data may be processed about persons who have diplomas, documentation of competence etc. registered with affiliated institutions, administrative bodies, organisations and others. This applies to the extent that those who provide the data are permitted to share such information with the portal.
+The data subject decides who shall be given access to the information through the portal, which information they shall be given access to, and for what period of time.
+Documentation shared via the portal may only be verified in its original digital form.
+The Ministry may issue regulations on the portal and on the processing of personal data, including on the purpose of the processing, responsibility as controller, which personal data may be processed, and about whom, and on collection, further processing, disclosure of and access to personal data.
+@@ 48 § 15-2
+# Database for research information
+A database for research information shall provide an overview of and make available research projects, publications, research dissemination and datasets from research etc., and thus facilitate open access to research results and data, efficient research administration and research, statistics and analysis in the field. In the database, personal data may be processed to the extent necessary.
+The Ministry may order universities and university colleges, regional health authorities and institutes that receive public funding for research to report to the database.
+The Ministry may issue regulations on the reporting duty and on the processing of personal data, including on the purpose of the processing, responsibility as controller, which personal data may be processed, and about whom, and on collection, further processing, disclosure of and access to personal data.
+@@ 49 § 15-3
+# Database for statistics on higher education
+The database for statistics on higher education shall facilitate the preparation of statistics and analysis, the carrying out of studies and research and the Ministry's administration and governance of higher education. In the database, personal data may be processed to the extent necessary.
+The Ministry may order universities and university colleges to report data on higher education and research, including personal data about applicants, students, doctoral candidates and employees, to the database.
+The Ministry may issue regulations on the reporting duty and on the processing of personal data, including on the purpose of the processing, responsibility as controller, which personal data may be processed, and about whom, and on collection, further processing, disclosure of and access to personal data.
+@@ 50 § 16-1
+# The purpose of NOKUT
+The purpose of the activities of the Norwegian Agency for Quality Assurance in Education (NOKUT) under this Act is to contribute to society being able to have confidence in the quality of Norwegian higher education. In addition, the activities shall stimulate quality development that ensures a high international level in the educational provision.
+The Ministry may issue regulations on the case processing in NOKUT.
+@@ 51 § 16-2
+# NOKUT's professional independence
+NOKUT is professionally independent in the following tasks:
+a. accreditation of institutions and programmes of study
+b. periodic supervision of the institutions' systematic quality work
+c. supervision of accredited institutions and programmes of study
+d. evaluations to assess the quality of higher education.
+@@ 52 § 16-3
+# NOKUT's evaluations
+The Ministry may order NOKUT to carry out evaluations under § 16-2 letter d. NOKUT's evaluations shall be made public, and NOKUT shall contribute to making them known.
+@@ 53 § 16-4
+# NOKUT's board
+NOKUT shall be headed by a board which has the overall responsibility for the activities and for NOKUT's decisions. The board shall consist of nine members, including the chair of the board.
+One member shall be elected by and from among NOKUT's employees and shall have the right to vote in matters that concern the employees' circumstances. The employee representative shall be elected for up to four years. The employees shall for the same period elect a personal deputy member for the employee representative.
+The other members and the chair of the board shall be appointed by the Ministry. There shall be one representative of students in higher education and one representative of students in higher vocational education. The Ministry shall appoint the student representatives on the proposal of national student organisations or in another suitable manner if it does not receive such a proposal within a fixed and reasonable time limit.
+The members of the board shall be appointed for up to four years. The student representatives shall be appointed for up to two years. The Ministry shall for the same period appoint deputy members, including personal deputy members for the student representatives. The requirements in the Equality and Anti-Discrimination Act § 28 first paragraph shall be met for the student representatives and the other members separately.
+Members of the board may not hold leading positions or offices at universities, university colleges or vocational colleges.
+The board shall appoint the general manager of NOKUT for a fixed term. The fixed term shall be six years.
+@@ 54 § 17-1
+# Trials
+The Ministry may make time-limited exceptions from this Act with regulations in connection with pedagogical or organisational trials.
+@@ 55 § 17-2
+# Commencement and repeal
+The Act enters into force from the time the King decides. At the same time, the Act of 1 April 2005 no. 15 on universities and university colleges is repealed. The King may bring the various rules into force at different times.
+@@ 56 § 17-3
+# Transitional provisions
+Regulations and individual decisions laid down pursuant to rules that are repealed or amended by this Act apply until the Ministry determines otherwise. The Ministry may issue regulations with transitional provisions.
+@@ 57 § 17-4
+# Amendments to other Acts
+From the commencement of the Act, the following amendments are made to other Acts: – – –

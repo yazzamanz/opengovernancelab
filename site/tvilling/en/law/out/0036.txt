@@ -1,0 +1,336 @@
+@@ 0 heading
+Chapter 2 Accreditation and approval of tertiary vocational education
+@@ 1 heading
+Chapter 3 Organisation of tertiary vocational colleges
+@@ 2 heading
+Chapter 4 Activities of the tertiary vocational college
+@@ 3 heading
+Chapter 5 Rights and obligations of students
+@@ 4 heading
+Chapter 6 Finances and supervision
+@@ 5 heading
+Chapter 7 Miscellaneous provisions
+@@ 6 heading
+Chapter 8 Commencement and transitional provisions
+@@ 7 § 1
+# Purpose
+The purpose of the Act is to facilitate tertiary vocational education of high quality and to facilitate good educational conditions for students in tertiary vocational education.
+@@ 8 § 2
+# Scope of the Act
+The Act applies to accredited tertiary vocational education and to tertiary vocational college activities in the Realm. The Act applies to Svalbard and Jan Mayen in so far as the King does not determine otherwise. The King may issue regulations on tertiary vocational education out of regard for the local conditions. The King may decide that the Act shall apply in whole or in part to tertiary vocational education outside Norway.
+The King may issue regulations on exceptions from and necessary adaptations to the rules of the Act for individual institutions that offer tertiary vocational education.
+@@ 9 § 3
+# County authority responsibility for tertiary vocational education
+The county authority shall ensure that accredited tertiary vocational education is offered in accordance with the need for competence locally, regionally and nationally.
+@@ 10 § 4
+# Basic requirements for tertiary vocational education
+Tertiary vocational education is higher vocational education at a level above upper secondary education. Tertiary vocational education shall provide competence that can be put to use to perform tasks in working life without further training measures.
+Tertiary vocational education shall be close to practice and meet the need for qualified labour in society.
+Tertiary vocational education shall build on knowledge and experience from one or more vocational fields and be in accordance with relevant pedagogical, ethical, artistic and scientific principles.
+@@ 11 § 4a
+# Requirements for the content and scope of tertiary vocational education
+Tertiary vocational education shall have a content and scope corresponding to up to two years of full-time education. The Ministry may, on application from the board of the tertiary vocational college, decide that tertiary vocational education may be provided which in content and scope corresponds to up to three years of full-time education. The Ministry may issue regulations on conditions for establishing education which in content and scope corresponds to between two and three years of full-time education.
+In order to have programmes of less than half a year's scope accredited, the tertiary vocational college must already offer at least one accredited tertiary vocational education programme of 60 credits or more from which candidates have graduated for at least two years.
+@@ 12 § 4b
+# NOKUT's authority, purpose and academically independent tasks
+The purpose of the activities of the Norwegian Agency for Quality Assurance in Education (NOKUT) under this Act is to contribute to society being able to have confidence in the quality of Norwegian higher vocational education. In addition, the activities shall stimulate quality development that ensures tertiary vocational education of high quality.
+NOKUT's board is regulated in the Universities and University Colleges Act § 16-4.
+NOKUT is academically independent in the following tasks:
+a. accreditation of institutions, subject areas and tertiary vocational education programmes
+b. supervision of accredited institutions, subject areas and tertiary vocational education programmes
+c. evaluations to assess the quality of higher vocational education.
+The Ministry may lay down regulations on case-processing rules for NOKUT's activities.
+@@ 13 § 5
+# Accreditation and quality assurance
+Accreditation is a decision based on a professional assessment of whether a tertiary vocational college or a tertiary vocational education programme fulfils conditions laid down in or pursuant to this Act. Accreditation is a condition for being able to offer tertiary vocational education. Accredited tertiary vocational education shall be in accordance with the National Qualifications Framework. NOKUT may accredit programmes, subject areas and institutions.
+Tertiary vocational colleges that are granted accreditation for a subject area have authority to establish and change tertiary vocational education programmes themselves within these subject areas.
+Tertiary vocational colleges that are granted institutional accreditation have authority to establish and change tertiary vocational education programmes themselves in all subject areas.
+If NOKUT dismisses or refuses an application for accreditation, NOKUT may in special cases decide that the tertiary vocational college loses the right to have applications for accreditation considered for up to two years.
+Tertiary vocational colleges shall have satisfactory internal systems for quality assurance. Student evaluations shall form part of these systems.
+The Ministry issues regulations on
+a. conditions for accreditation of tertiary vocational education
+b. conditions for accreditation of a subject area
+c. conditions for institutional accreditation
+d. requirements for quality assurance systems and quality work.
+@@ 14 § 5a
+# Supervisory authority and the responsibility of tertiary vocational colleges in connection with supervision
+NOKUT shall supervise the quality work of tertiary vocational colleges and that tertiary vocational colleges fulfil the conditions for accreditation.
+Tertiary vocational colleges shall make arrangements to enable NOKUT to carry out supervision. NOKUT may require necessary and relevant information and accounts in order to be able to carry out supervision.
+The board of the tertiary vocational college shall implement measures to ensure that the affected students in a tertiary vocational education programme that is closed down following supervision are able to complete the education they have begun in a satisfactory manner. The measures shall be approved by NOKUT.
+The Ministry may issue regulations on NOKUT's supervision.
+@@ 15 § 5b
+# Supervision of quality work
+In connection with supervision of the quality work of the tertiary vocational college, NOKUT may order the tertiary vocational college to rectify matters within a given time limit if the quality work is not satisfactory.
+If the matters are still not satisfactory after the expiry of the time limit, NOKUT may, following new supervision, decide that the tertiary vocational college shall not have new applications for accreditation considered. NOKUT may also withdraw the institutional accreditation or the accreditation of affected subject areas and tertiary vocational education programmes.
+The tertiary vocational college may require new supervision of the quality work one year after the decision under the second paragraph was made. If NOKUT in the supervision concludes that the matters are satisfactory, the tertiary vocational college regains the accreditations and may again have an application for accreditation considered.
+@@ 16 § 5c
+# Supervision of accreditation
+In connection with supervision of whether the conditions for accreditation are fulfilled, NOKUT may order the tertiary vocational college to rectify deficient matters within a given time limit. For tertiary vocational colleges with subject area accreditation or institutional accreditation, NOKUT may at the same time decide that the accreditation is temporarily withdrawn.
+If the time limit for rectifying the matters has expired and the conditions are still not fulfilled, NOKUT may, following new supervision, withdraw the accreditation. If NOKUT considers that it is disproportionate to withdraw the accreditation, NOKUT may instead decide that the tertiary vocational college shall not have applications for accreditation considered for up to one year.
+If a tertiary vocational college is deprived of an accreditation under this section, NOKUT may in special cases decide that the tertiary vocational college shall not have new applications for accreditation considered for up to two years.
+@@ 17 § 6
+# Protection of the designations tertiary vocational education (fagskoleutdanning) and tertiary vocational college (fagskole)
+The designations tertiary vocational education (fagskoleutdanning) and tertiary vocational college (fagskole) may only be used of programmes and schools that have accreditation under § 5. Only programmes and schools that have accreditation under § 5 may be marketed in a way that gives the impression that they have such accreditation.
+The Ministry may by individual decision prohibit the use of a designation or name that wrongly gives the impression that an enterprise has accreditation to provide tertiary vocational education, or that can be confused with a designation as mentioned in the first paragraph.
+The Ministry may on application permit the use of established compound designations even if they can be confused with the designations tertiary vocational college or tertiary vocational education.
+The Ministry may impose an administrative fine on enterprises that intentionally or negligently
+a. use the designation tertiary vocational college or tertiary vocational education without the necessary accreditation being in place
+b. market a school or programme in a way that gives an incorrect impression that there is an accreditation as a tertiary vocational college or tertiary vocational education
+c. breach a prohibition as mentioned in the second paragraph against the use of designations or names.
+The Ministry may issue regulations on administrative fines. A final decision on an administrative fine is a basis for enforcement by execution.
+@@ 18 § 7
+# General recognition of foreign tertiary vocational education
+A person who has education from a foreign tertiary vocational college or another vocational education from abroad at a corresponding level may apply to the Ministry for general recognition of the education. Such recognition means that the education is recognised in level and scope as equal to accredited tertiary vocational education.
+Decisions on general recognition of foreign tertiary vocational education may be appealed to the appeals board mentioned in § 7 a.
+A person who has applied for recognition by using false diplomas, other false documents or documents issued by false institutions shall have the documents confiscated and shall not have the education recognised. A waiting period of up to one year may be imposed. A recognition that has been granted on the basis of documents as mentioned in the first sentence shall be annulled. The Ministry or a special appeals body appointed by the Ministry, cf. § 20 fifth paragraph, is the appellate body.
+If the person processing an application for recognition discovers that an applicant has submitted false diplomas, other false documents or documents issued by false institutions, the matter shall be reported to the police.
+The Ministry may issue regulations on case processing and the right of appeal in cases concerning general recognition of foreign tertiary vocational education.
+@@ 19 § 7a
+# Appeals board for recognition of foreign education and training
+The Ministry may establish a national appeals board which shall consider decisions on recognition of foreign education and training.
+@@ 20 § 7b
+# Processing of applications for recognition
+In the assessment of applications for recognition of foreign tertiary vocational education under § 7, personal data as mentioned in the General Data Protection Regulation Articles 9 and 10 may also be processed.
+Decisions on recognition may be made by wholly or partly automated case processing. The applicant may require that the decision be reviewed manually.
+National identity number, D number and information that a person has a recognition decision under the first paragraph may be shared automatically with a portal for the sharing of diplomas and documentation of achieved competence, cf. the Universities and University Colleges Act § 15-1. Decisions may only be shared when the data subject has so decided.
+@@ 21 § 8
+# Credit transfer and exemption
+Tertiary vocational colleges shall give credit for passed course units from other accredited tertiary vocational education programmes that fulfil the academic requirements for the course units for which recognition is sought, if the tertiary vocational education programmes in question lie within the same subject area or closely related subject areas. Double credit shall not be given for the same academic content. The Ministry may issue regulations on credit transfer of course units from other tertiary vocational education programmes.
+Tertiary vocational colleges may, following an academic assessment, also grant exemption from course units on the basis of other documented relevant education and competence. Such an exemption may be granted on the basis of documented prior learning and work experience. The Ministry may issue regulations on the assessment of exemptions.
+A decision on credit transfer of or exemption from course units may be appealed. The appeal is processed in accordance with § 20.
+@@ 22 § 9
+# Responsibility of the board
+All tertiary vocational colleges shall have their own board. Public tertiary vocational colleges and tertiary vocational colleges organised as adult education associations shall have a board as the highest responsible governing body.
+The board itself shall make a decision that in the board's judgement it is justifiable to admit new students. The decision shall be made before the start of studies.
+The board shall otherwise
+a. ensure that the students receive the education for which the tertiary vocational college has accreditation
+b. ensure that all conditions for any public grants are fulfilled
+c. ensure that information given to NOKUT, students and those applying for education is correct and complete
+d. ensure that necessary information and guidance is given to applicants to and students at the tertiary vocational college, among other things on tuition fees, study programmes offered, application deadlines and admission requirements
+e. lay down requirements for teacher competence, instructor competence and management at the tertiary vocational college
+f. ensure that the activities are run in accordance with applicable Acts and rules, and establish and ensure the implementation of systematic control measures (internal control) to ensure this. The Ministry may issue regulations on requirements for internal control under the first sentence.
+The board may delegate its decision-making authority to others at the tertiary vocational college if it does not follow from this Act that the board itself shall make the decision.
+@@ 23 § 10
+# Composition of the board
+The board shall have at least seven members. At least two members shall have a background from relevant working life or business. At least one member shall be elected by and from among the employees, and at least one member shall be elected by and from among the students. If the board has more than ten members, at least two members shall be elected by and from among the students and at least two by and from among the employees. A personal deputy member shall be elected for the members elected by the employees and the students. There shall be at least one deputy member for the members from working life or business, and at least one deputy member for the other members. The owner itself appoints, or determines who shall appoint, the chair of the board.
+In the election of board members, the Equality and Anti-Discrimination Act § 28 applies within the individual constituency.
+The board members and deputy members are elected for up to four years. Board members and deputy members elected by and from among the students are elected for one year. Board members and deputy members may be re-elected.
+@@ 24 § 11
+# Quorum and conduct of board meetings
+The board may make decisions when more than half of the members or a corresponding number of deputy members are present and cast a vote.
+Decisions are made by a simple majority of the votes cast if nothing else is laid down in this Act. If there are equally many votes for and against a proposal, the chair of the meeting has a casting vote.
+The board meetings are chaired by the chair of the board. If the chair of the board is not present, the board appoints a chair of the meeting.
+@@ 25 § 12
+# Rector
+A tertiary vocational college shall have a rector. The board itself shall appoint the rector. The rector shall have the necessary professional and management competence. The students and the employees shall be heard before a rector is appointed. The Ministry may issue regulations on the requirements for the rector's competence and the appointment process when a rector is appointed.
+If the decision in a matter cannot wait until the board can meet, the rector decides the matter. The board may also give the rector authority to decide matters that ought not to be postponed until the next board meeting.
+@@ 26 § 13
+# Organisation
+Private tertiary vocational colleges shall be organised as foundations under the Foundations Act, or as limited liability companies under the Limited Liability Companies Act.
+Tertiary vocational colleges that as of 1 January 2017 were organised in an adult education association under the Act on adult education may be continued as adult education associations.
+Tertiary vocational colleges shall be registered in the Central Coordinating Register for Legal Entities.
+@@ 27 § 14
+# Student bodies and student representation
+The students at a tertiary vocational college may establish a student body which shall safeguard their interests and promote their views. Students at the individual department of a tertiary vocational college may establish student bodies in a corresponding manner.
+The board shall make arrangements so that the student bodies can carry out their work in a satisfactory manner.
+The student bodies shall be heard in all matters that concern the students.
+Students shall be represented in all collegiate bodies that are given decision-making authority at a tertiary vocational college.
+@@ 28 § 15
+# Learning environment
+The board has the overall responsibility for the students' learning environment. The board shall, in cooperation with the student bodies, make arrangements for a good and inclusive learning environment. The board shall within its area of responsibility work to prevent and avert harassment and sexual harassment, cf. the Equality and Anti-Discrimination Act § 13.
+If the tertiary vocational college is affiliated with a student welfare organisation, the board shall in cooperation with the student welfare organisation facilitate a good and inclusive learning environment and work to improve student welfare at the place of study.
+The board is responsible for the learning environment and the physical and mental working environment being fully satisfactory with regard to the students' health, safety and welfare. In the design of the physical working environment, the board shall, as far as is possible and reasonable, ensure
+a. that premises, access roads, stairs, etc. are dimensioned and fitted out for the activities carried on
+b. that the premises have good light and sound conditions and a satisfactory indoor climate and air quality
+c. that the premises are maintained and are clean and tidy
+d. that the premises are fitted out so that the students avoid adverse physical strain
+e. that the activities are planned so that injuries and accidents are prevented
+f. that technical installations and equipment are secured and are maintained, so that the students avoid injuries and accidents
+g. that premises, access roads, sanitary facilities and technical installations are designed in such a way that persons with reduced functional ability can study at the tertiary vocational college
+h. that the learning environment is adapted for students of different genders
+i. that the learning environment is designed according to the principle of universal design.
+The Ministry may issue regulations on the requirements for the learning environment.
+Students with disabilities and students with special needs have the right to suitable individual accommodation of the place of study, teaching, teaching aids and examinations, in order to ensure equal training and education opportunities. The right applies to accommodation that does not entail a disproportionate burden for the educational institution. In this assessment, particular weight shall be given to the effect of the accommodation in removing barriers for these students, the costs of the accommodation and the institution's resources. Institutions on Svalbard shall, as far as is possible and reasonable, adapt the study situation for students with special needs. The accommodation shall not lead to a reduction of the academic requirements set in the individual programme.
+A student has the right to report censurable conditions at the tertiary vocational college. Retaliation against the student who reports is prohibited.
+The Labour Inspection Authority supervises that the requirements in the third paragraph are fulfilled. The Working Environment Act chapter 18 applies as far as appropriate. The Ministry may issue regulations on supervision of the learning environment.
+@@ 29 § 16
+# Basis for admission
+The basis for admission to tertiary vocational education is completed and passed upper secondary education. Applicants who are 23 years or older in the year of admission may be admitted on the basis of corresponding prior learning and work experience.
+Applicants without completed and passed upper secondary education who are 19 years or older in the year of admission may be admitted to programmes in artistic subjects on the basis of an entrance examination if they fulfil special academic requirements decided by the tertiary vocational college. Tertiary vocational colleges must apply to the Ministry in order to be able to admit applicants under this exception. The Ministry shall lay down in regulations which programmes are covered by the exception. The Ministry may issue regulations on requirements that must be fulfilled for a programme to be able to be covered by the exception, and an upper limit for how many may be admitted through use of the exception scheme over a specific period.
+The Ministry may issue regulations providing that the tertiary vocational colleges may in special cases grant exemption from the requirement of completed and passed upper secondary education for admission to a programme if the applicants have the necessary academic qualifications for the programme in question.
+The board itself shall issue supplementary regulations on admission to the individual tertiary vocational college, with requirements for formal education or corresponding prior learning and work experience.
+@@ 30 § 16a
+# Use of false documents in connection with admission to programmes
+The use of false diplomas or other false documents in connection with admission to tertiary vocational colleges is prohibited. The same applies to documents issued by false institutions.
+If a tertiary vocational college or the Norwegian Universities and Colleges Admission Service (Samordna opptak) discovers that an applicant has submitted false diplomas or other false documents or documents issued by false institutions in connection with admission to education, the matter shall be reported to the police.
+A person who has applied for admission to education under § 16 by using false diplomas or other false documents or documents issued by false institutions shall have the documents confiscated and shall not be given admission to education at the tertiary vocational college for up to one year. An admission that has been granted on the basis of documents as mentioned in the first sentence shall be annulled. Decisions on confiscation and decisions on a waiting period at a tertiary vocational college shall be made by the board itself or the institution's appeals board with a two-thirds majority. The Ministry or a special appeals body appointed by the Ministry, cf. § 20 fifth paragraph, is the appellate body.
+The Ministry may issue regulations with supplementary provisions on what is regarded as false diplomas, false documents and documents issued by false institutions under this Act.
+@@ 31 § 16b
+# Implementation of admission
+The Ministry may issue regulations on national coordination of the admission to programmes at tertiary vocational colleges, and on national admission rules, among other things on the basis for admission, ranking of the applicants and the processing of appeals.
+The national admission service may process personal data about an applicant when it is necessary in order to process an application for admission. Personal data mentioned in the General Data Protection Regulation Articles 9 and 10 may be processed if the data subject has provided the data or permission to obtain them.
+The Ministry may issue regulations on the processing of personal data in the implementation of admission, among other things on the purpose of the processing, on responsibility for the processing, on which personal data may be processed, on the use of automated decisions, and on the right to obtain, further process, disclose and have access to personal data.
+@@ 32 § 17
+# Content of the education
+The board shall lay down a plan for the content of the education and decide how the plan shall be implemented. Provisions shall be laid down on, among other things, compulsory courses, practical training, forms of assessment and the like.
+The Ministry may issue regulations on
+a. a national qualifications framework
+b. a common form of expression for assessment in examinations, tests, evaluation of assignments or other assessment.
+@@ 33 § 17a
+# Credits
+Credits are a designation of learning outcomes and standardised study time. 60 credits are awarded for learning outcomes achieved on the basis of the equivalent of one year of passed full-time tertiary vocational education. One year of full-time tertiary vocational education normally corresponds to ten months.
+If the tertiary vocational education is divided into course units, each course unit shall be assigned credits according to the relative weight it has in workload for the students and learning outcomes within the programme. Credits shall be used in the assessment of credit transfer of education between tertiary vocational colleges and in transcripts of grades for completed course units from tertiary vocational education.
+The number of credits achieved shall appear in the diploma and other documentation of completed tertiary vocational education.
+@@ 34 § 18
+# Degrees
+The Ministry may in regulations decide which degrees a tertiary vocational college may award.
+@@ 35 § 19
+# Diploma
+The tertiary vocational college shall issue a diploma for completed tertiary vocational education. NOKUT may issue regulations on requirements for the design and content of the diploma. A student who has not completed tertiary vocational education may ask for a transcript of grades showing passed course units and tests and other assessments the student has received.
+In the transition from the designation tertiary vocational college credits (fagskolepoeng) to credits (studiepoeng), the tertiary vocational colleges shall issue new diplomas to those former students who wish it. The tertiary vocational college may require that they cover the expenses of issuing the new diploma.
+@@ 36 § 20
+# Appeals bodies
+A tertiary vocational college shall establish a local appeals board which shall consider appeals against individual decisions. The board may decide that the appeals board shall also consider other appeal cases from the students and cases under §§ 23 to 27. The authority to make decisions under §§ 23 to 27 may not be delegated to other bodies at the tertiary vocational college.
+The local appeals board shall have five members with personal deputy members. The chair and the chair's deputy member shall fulfil the statutory requirements for court of appeal judges and shall not be employed at the tertiary vocational college. Two of the members of the appeals board shall be students.
+The appeals board has a quorum when the chair or the deputy member for the chair and at least two other members or deputy members are present.
+The local appeals board's decisions in cases concerning appeals against the tertiary vocational college's individual decisions may not be appealed.
+The Ministry may issue regulations on a national appeals body for tertiary vocational education which shall consider appeals against individual decisions in specific areas and on the processing of appeal cases.
+@@ 37 § 21
+# Final assessment, examinations and grading
+The board shall ensure that the students' knowledge, skills and general competence are tested and assessed in an impartial and academically sound manner. The assessment shall ensure the academic level of the programme in question. There shall be an external evaluation of the assessment or the assessment arrangements.
+The board appoints an examiner for examinations, tests, evaluations of assignments or other work when the result is included in the diploma or counted in a grade for the programme.
+The grading shall be ready within three weeks after an examination, test or assignment or other work has been carried out, if special reasons do not make it necessary to use more time. If the grading cannot be given within three weeks, the student shall be notified of this and at the same time be told when the grading can be expected. The board itself may make exceptions for individual examinations and set a longer time limit when it is not possible to obtain the number of qualified examiners necessary to carry out the grading in three weeks.
+For regrading under §§ 22 and 23, one or more examiners are used. At least one examiner shall be external. The grade may be changed both in favour of and to the detriment of the appellant. If a grade has been determined on the basis of both a written and an oral test and the grade is changed after regrading of the written part of the examination, a new oral test shall be held in order to determine the final grade.
+The board itself issues regulations on the conduct of examinations, tests and other work. This includes conditions for resitting an examination or test, the right to a new period of practical training and registration. The board may delegate to a department at the tertiary vocational college the issuing of supplementary regulations on matters that are particular to the individual examination.
+@@ 38 § 22
+# Right to an explanation and appeal against the determination of grades
+A student has the right to receive an explanation of the determination of the grade. If the grade has been given for an oral examination or an evaluation of practical skills, the student must request such an explanation immediately after the grade has been communicated. If the grade is announced electronically, and the student can request the explanation electronically, the student must request an explanation within one week after the grade is announced. If the grade is announced in another way, the student must request an explanation within one week after the student became aware of the grade, but nevertheless not later than three weeks after the grade was announced.
+The explanation shall be given within two weeks after the student has asked for it. If the explanation cannot be given within two weeks, the student shall be notified of this and at the same time be told when the explanation can be expected. The explanation shall give an account of the general principles on which the evaluation has been based and of the evaluation of the student's performance. The explanation may be given orally or in writing.
+If written guidelines for the evaluation have been given, the students shall have access to them after the grade has been determined.
+A student may appeal in writing against the grade within three weeks after the examination result has been announced. A regrading shall then be carried out. In the regrading, the examiners shall not be made aware of the original grade, the examiner's explanation of the grade or the student's grounds for the appeal. If the student has asked for an explanation of the grade or appealed on the ground of formal errors, the time limit for appeal runs from when the student has received the explanation, or until the appeal on the ground of formal errors has been finally decided. If continuous assessment with grades is used, the tertiary vocational college may decide whether the student shall be able to appeal after each individual assessment, or only when the result has been announced.
+A student may not appeal against an evaluation of an oral performance, an assessment of practical training or the like which by its nature cannot be verified afterwards.
+A student may not appeal against the determination of the grade after a regrading.
+@@ 39 § 23
+# Appeal on the ground of formal errors in examinations
+A student who has sat an examination, a test or other work that is evaluated with grades may appeal on the ground of formal errors within three weeks after the student has become or ought to have been aware of the error. The appeal shall be addressed to the tertiary vocational college. The board is the appellate body.
+A grading decision shall be set aside if an error has been made that may have affected the student's performance or the evaluation of the performance. If the error can be rectified through a regrading, this shall be carried out. If the error cannot be rectified through a regrading, a new examination, test or the like shall be held with new examiners. A student may appeal under § 22 against the determination of the grade in the grading.
+If a student has requested an explanation of or appealed against the determination of the grade, the time limit for appeal runs from when the student has received the explanation, or until the appeal against the determination of the grade has been finally decided.
+The tertiary vocational college or the appellate body may decide that a regrading shall be carried out or a new examination, test or the like be held if formal errors have been made that may have influenced the performances of one or more students or the evaluation of these.
+@@ 40 § 24
+# Annulment of an examination or test
+If a student has used a false diploma or other false documents or has acted dishonestly in another way and thereby gained access to sit an examination, a test or other work that is evaluated with grades, the board may annul the result. The board may also annul the recognition of course units if a student has on a corresponding wrongful basis gained the right to study.
+The board may annul the result of an examination, test or the like or the recognition of a course unit if a student intentionally or with gross negligence has cheated, or intentionally has attempted to cheat, in connection with the examination, test or the like or during the completion of the course unit.
+If a student has been granted exemption or credit transfer under § 8 by using a false diploma or other false documents, or by acting dishonestly in another way, the board may annul the exemption or the credit transfer.
+A student may appeal against a decision on annulment. The Ministry or the national appeals body for tertiary vocational education is the appellate body, cf. § 20 fifth paragraph.
+The right to annul is not subject to limitation.
+When the board has made a decision on annulment, the student shall return any diplomas or transcripts of grades to the tertiary vocational college. A final decision on annulment under the first or second paragraph is a special basis for enforcement under the Enforcement Act chapter 13.
+If the tertiary vocational college discovers that an applicant or student has submitted false diplomas, other false documents or documents issued by false institutions, cf. the first and third paragraphs, the matter shall be reported to the police.
+@@ 41 § 25
+# Suspension and exclusion
+If a student, despite a written warning from the tertiary vocational college, repeatedly behaves in a way that has a grossly disruptive effect on the work of fellow students or the activities at the tertiary vocational college otherwise, the board may make a decision that the student shall be suspended for up to one year. The rector of the school may make a decision on suspension if the conditions in § 12 second paragraph are present. Such a decision applies until the board can make a final decision in the case. The suspension does not entail that the student is deprived of the right to sit examinations.
+If a student, despite a written warning from the tertiary vocational college, does not comply with a decision on suspension, the board may decide to exclude the student from the programme for up to one year. Exclusion from the studies entails that the student is deprived of the right to sit examinations.
+If a student has created a danger to life or health, or has behaved in a grossly improper manner towards someone whom the student has met in connection with teaching or practical training, the board may decide that the student shall be excluded from tertiary vocational education with clinical teaching and practical training for up to three years. The same applies if a student has breached a statutory duty of confidentiality.
+If a student has used a false diploma, other false documents or has acted dishonestly in another way, cf. § 24 first and third paragraphs, or has cheated or attempted to cheat, cf. § 24 second paragraph, the board may decide that the student shall be excluded from all education at the tertiary vocational college for up to one year. The same applies to a student who has intentionally contributed to cheating.
+A decision to suspend or exclude a student shall be made with at least a two-thirds majority. The student has the right to make a statement before a decision is made in a case concerning suspension or exclusion and may appeal against the decision. The Ministry or the national appeals body for tertiary vocational education is the appellate body, cf. § 20 fifth paragraph.
+@@ 42 § 26
+# Assessment of suitability
+The tertiary vocational college shall throughout the entire education carry out a continuous suitability assessment of all students who are covered by the requirement of such assessment. The tertiary vocational college lays down in regulations which programmes are covered by suitability assessment. A suitability assessment shall show whether a student has the necessary qualities to be able to practise a profession.
+A diploma for completed and passed education entails that the candidate has been assessed as suitable for the profession.
+The board may decide that a student is not suitable for the profession. If such a decision is made, the board may also decide that the student shall be excluded from the programme for up to five years.
+A decision that a student is not suitable for a profession and a decision to exclude a student from a tertiary vocational education programme because the student is not suitable for the profession shall be made with at least a two-thirds majority. A student has the right to make a statement before a decision is made in a case concerning suitability or exclusion. The student may appeal against the decision. The Ministry or the national appeals body for tertiary vocational education is the appellate body, cf. § 20 fifth paragraph.
+The Ministry issues regulations on suitability assessment, among other things on criteria for the assessment, the case processing and a suitability board.
+@@ 43 § 27
+# Requirement of a police certificate of conduct
+In programmes where students may come into contact with minors as part of clinical teaching or practical training, the tertiary vocational college shall require that the students present a police certificate of conduct as mentioned in the Police Databases Act § 39 first paragraph. The tertiary vocational college may require a police certificate of conduct on admission and during such programmes.
+If special rules have been issued on police certificates of conduct for specific types of work, these rules apply correspondingly to students who take part in practical training or clinical teaching.
+A person who does not present a police certificate of conduct under the rules in this provision and the Tertiary Vocational Education Regulations chapter 4 does not have the right to take part in clinical teaching or practical training. Exceptions may be made from this if the reason why the applicant or student does not present a police certificate of conduct lies outside the control of the person concerned.
+Students who cannot take part in compulsory practical training or in clinical teaching under this provision do not receive a diploma for a completed degree or education.
+A student who has been convicted of or has accepted an optional penalty writ for a criminal offence as referred to in the Police Databases Act § 39 first paragraph or in rules on requirements for police certificates of conduct as mentioned in the second paragraph may be excluded from practical training or clinical teaching. The student may only be excluded if participation in practical training or clinical teaching must be regarded as unjustifiable because of the contact the student then has with people.
+A student who has been charged with or indicted for a criminal offence as referred to in the Police Databases Act § 39 first paragraph or in rules on requirements for police certificates of conduct as mentioned in the second paragraph may be excluded from practical training or clinical teaching until there is a final and enforceable judgment, or until the case has been discontinued. The student may only be excluded if participation in practical training or clinical teaching must be regarded as unjustifiable because of the contact the student then has with people.
+The board decides whether a student shall be excluded from clinical teaching or practical training. The decision shall be made on the basis of a statement from the tertiary vocational college. A decision to exclude a student under this provision shall be made with at least a two-thirds majority.
+A student may appeal against a decision on exclusion under this provision. The Ministry or the national appeals body for tertiary vocational education is the appellate body, cf. § 20 fifth paragraph.
+The Ministry may issue regulations on the case processing in cases concerning the obtaining and processing of police certificates of conduct.
+@@ 44 § 28
+# Right to leave of absence in connection with birth and care of children
+A pregnant student has the right to a deferred examination if the examination date is in the period between three weeks before the estimated due date and six weeks after the birth. The child's other parent has the right to a deferred examination if the examination date is within two weeks after the birth. The Ministry may issue regulations on the right to a deferred examination because of birth.
+A student who has a child during the education has the right to leave of absence from the education during the pregnancy and for care of children. During the period of leave the student still has the status of student at the tertiary vocational college and has the right to resume the education at the same level as before the leave. The provisions in the Working Environment Act §§ 12-1 to 12-5 and § 12-7 apply as far as appropriate.
+The tertiary vocational college shall make arrangements so that students who are on leave under the first paragraph can resume the education as quickly as possible after the end of the leave.
+The right to leave of absence and to a deferred examination applies correspondingly on adoption.
+@@ 45 § 28a
+# Leave of absence from education
+Students have the right to leave of absence from the education when they are in service under the Defence Act § 17, when they hold office in student political bodies or bodies of elected representatives, and when there are other special reasons. The students shall be granted leave for as long as the need so indicates, and it must be possible to document the need.
+During the period of leave the student still has the right to study and the right to sit examinations at the tertiary vocational college.
+The tertiary vocational colleges may issue regulations on leave of absence.
+@@ 46 § 28b
+# National student ombud
+Students in tertiary vocational education shall have access to a national student ombud.
+The student ombud shall give students in tertiary vocational education advice and help in matters connected with the study situation, and contribute to safeguarding the students' legal protection in relation to the tertiary vocational college. The student ombud may not be instructed in its work. The student ombud may itself decide whether it shall assist a student in a matter.
+The student ombud does not itself have authority to decide matters.
+Appointment for a fixed term may be used for a student ombud. The fixed term may be four to six years. No one may be employed for a fixed term under this provision for a continuous period of more than twelve years.
+The Ministry may issue regulations on the student ombud.
+@@ 47 § 29
+# Public grants and student fees
+Tertiary vocational colleges may apply for public grants from the county authority.
+Tertiary vocational colleges may charge fees to students only when it has not been presupposed in the award of public grants that the education shall be free of charge. The Ministry may issue regulations on the right of the tertiary vocational college to charge fees to students.
+All private tertiary vocational colleges shall use public grants and fees from the students for the accredited education and within the purpose of the Act.
+Private tertiary vocational colleges that receive public grants shall let grants and student fees benefit the students. Private tertiary vocational colleges that receive public grants may not make distributions.
+Private tertiary vocational colleges that do not receive public grants may not make distributions which result in the equity becoming lower than 20 per cent of the assets.
+The Ministry may issue regulations on the disposal of public grants and student fees, including on winding up.
+@@ 48 § 30
+# Agreements with related parties
+Private tertiary vocational colleges may not carry out agreements with related parties or transfer funds to related parties on other terms than those that would have been laid down between independent parties.
+The tertiary vocational college shall be able to document that no agreements have been carried out in breach of the first paragraph.
+If the Ministry asks for it, related parties of private tertiary vocational colleges shall give the Ministry access to documentation of agreements as mentioned in the first paragraph.
+The Ministry may issue regulations on agreements with related parties, including who is regarded as a related party, and requirements for documentation.
+@@ 49 § 31
+# Supervision
+The Ministry supervises private tertiary vocational colleges.
+Private tertiary vocational colleges have a duty to assist during the supervision. They shall provide information that may be of significance for the fulfilment of requirements laid down in or pursuant to this Act. The supervisory authority may require that the tertiary vocational college document and give an account of such information, for example by handing over or compiling accounting material with vouchers, correspondence and board minutes. The supervisory authority shall be given access to the premises the tertiary vocational college has at its disposal.
+The supervisory authority may require that the auditor and the accountant hand over information under the second paragraph notwithstanding any statutory or agreed duty of confidentiality.
+The Ministry may issue regulations on the duty of the tertiary vocational college to assist during the supervision, among other things on how information shall be provided, and on access to the premises of the tertiary vocational college.
+@@ 50 § 32
+# Reporting
+Private tertiary vocational colleges shall report accounting information and compiled data on study programmes offered, students and staff to the Ministry.
+Private tertiary vocational colleges must give special notification to the Ministry in the event of merger, demerger, sale, conversion or winding up of the enterprise. They shall give notification before such changes are carried out.
+The Ministry may issue regulations on the reporting duty and notification duty of private tertiary vocational colleges, what reports and notifications shall contain and requirements as to form.
+@@ 51 § 33
+# Accounts and auditing
+Private tertiary vocational colleges have a duty to keep accounts under the Accounting Act § 1-2 and in accordance with the requirement for form of organisation under § 13. Private tertiary vocational colleges that are small undertakings under the Accounting Act shall follow the rules in the Accounting Act for medium-sized undertakings.
+Private tertiary vocational colleges shall have a financial separation between the accredited parts of the enterprise and the non-accredited parts of the enterprise. The accounts shall be able to document that the tertiary vocational college maintains such a separation between the parts of the enterprise.
+The accounts of private tertiary vocational colleges shall be audited by a state-authorised or registered auditor, cf. the Auditors Act § 3-1.
+The Ministry may issue regulations on requirements for the accounts, documentation and auditing.
+@@ 52 § 34
+# Order to rectify
+If the Ministry uncovers breaches of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may order the tertiary vocational college to rectify this within a given time limit.
+@@ 53 § 35
+# Claim for repayment of grants
+If public grants are disposed of in breach of provisions laid down in or pursuant to this Act or in the basis for the grant, the Ministry may claim repayment of the grant. A decision on repayment of public grants is a basis for enforcement by execution.
+@@ 54 § 36
+# Coercive fine
+To ensure that orders issued under § 34 are complied with, the Ministry may decide that the party to whom the order is directed shall pay a coercive fine to the state. The coercive fine is set as a running daily fine from the expiry of the time limit set in the order, and until the matter has been rectified.
+The Ministry may issue regulations on coercive fines, among other things on imposition, amount, due date, appeal and remission.
+@@ 55 § 37
+# Administrative fine
+The Ministry may impose an administrative fine on private tertiary vocational colleges if the tertiary vocational college or someone acting on behalf of the tertiary vocational college intentionally or negligently contravenes rules laid down in or pursuant to this Act.
+The amount of the administrative fine is set in each individual case. A final decision on an administrative fine is a basis for enforcement by execution.
+The Ministry may issue regulations on administrative fines, among other things on imposition, the amount of a fine that has been set, due date, appeal against a decision on an administrative fine and remission.
+@@ 56 § 38
+# Withdrawal of accreditation
+If a private tertiary vocational college does not rectify serious matters that are in breach of provisions laid down in or pursuant to this Act within the time limit under § 34, the Ministry may withdraw accreditation of the subject area or the tertiary vocational education programme.
+The Ministry may issue regulations on case processing in connection with withdrawal of accreditation under the first paragraph.
+@@ 57 § 39
+# Relationship to the Public Administration Act
+When the tertiary vocational colleges process cases under this Act, the provisions in the Public Administration Act on impartiality in §§ 6 to 10 and on the duty of confidentiality in §§ 13 to 13 e apply.
+If nothing else is decided, the Public Administration Act chapters III to VI and VIII apply to decisions on admission, final assessment, annulment of examinations, suspension, exclusion, suitability assessment, credit transfer, and exemption under this Act.
+The Ministry may issue regulations providing that the Public Administration Act chapter VI shall not apply to decisions by NOKUT on accreditation of tertiary vocational education.
+@@ 58 § 39a
+# Processing of personal data by the tertiary vocational colleges
+The tertiary vocational colleges may process personal data about applicants and students when it is necessary in order to perform tasks under this Act. The tertiary vocational colleges may process personal data mentioned in the General Data Protection Regulation Articles 9 and 10 if it is necessary in order to process cases under §§ 25 and 26 or the data subject has provided the data or permission to obtain them.
+The Ministry may issue regulations on the processing of personal data by the tertiary vocational colleges, among other things on the purpose of the processing, which personal data may be processed, the use of automated decisions and on the obtaining, further processing and disclosure of and access to personal data.
+@@ 59 § 40
+# Trials
+The Ministry may decide that exceptions may be made from the Act and the regulations under the Act in connection with time-limited organisational or pedagogical trials.
+@@ 60 § 41
+# Sharing of information on diplomas and grades
+Tertiary vocational colleges may send diplomas and grades to the national database for diplomas and documentation of competence, cf. the Education Act § 25-2.
+Tertiary vocational colleges may share a person's national identity number, D number and information that can identify that the national database as mentioned in the first paragraph or the tertiary vocational college has information on the person's educational results, automatically with a portal for the sharing of diplomas and documentation of achieved competence, cf. the Universities and University Colleges Act § 15-1. Information on diplomas and grades may only be shared when the data subject has so decided.

@@ -1,0 +1,186 @@
+@@ 0 § 10-7
+# Review by the district court
+The decision of the Board may be brought before the district court under the rules in the Dispute Act chapter 36 by the private party or by the municipality. The municipality is a party to the case. As regards the right of a child to bring legal proceedings, the Patients' and Users' Rights Act § 6-5 applies.
+The time limit for bringing legal proceedings is two months from the day on which the person entitled to bring proceedings was notified of the decision. Reinstatement may be granted under the Dispute Act where the time limit has been exceeded.
+The municipality shall cover its own costs in the case.
+@@ 1 § 10-8
+# Responsibility for bringing cases concerning coercion
+The responsibility for bringing a case under §§ 10-2 and 10-3 lies with the municipality where the person dependent on drugs or alcohol is staying. By agreement between the municipalities concerned, the responsibility may be transferred to another municipality with which the person dependent on drugs or alcohol has a connection.
+The municipality that has brought the case is responsible for implementing the decision. A change in the connection of the person dependent on drugs or alcohol to the municipality entails no change in the allocation of responsibility unless an agreement as mentioned in the first paragraph second sentence is entered into.
+@@ 2 § 11-1
+# The municipality's responsibility for expenditure
+The municipality shall ensure the appropriations that are necessary to provide services and implement measures for which the municipality is responsible under this Act. Expenditure on occupational health services is not covered by the municipality. This also applies when such a service is organised by the municipality.
+The costs of the services and measures mentioned in the first paragraph shall be covered by the municipality which under § 3-1 and § 10-8 is responsible for providing the service or implementing the measure. The Ministry may in regulations lay down further provisions on the distribution of expenditure between two or more municipalities where a patient or user receives services from a municipality other than the one where the person concerned has a permanent residence or is permanently staying, and on the handling of disputes between municipalities concerning the distribution of expenditure in such cases.
+Expenditure on private practice that is carried on under an agreement with the municipality shall be covered in whole or in part by the municipality as further agreed between the private practitioner and the municipality.
+The municipality shall cover travel expenses for treatment personnel who provide health services under the National Insurance Act chapter 5. The same applies to health personnel employed by the municipality or health personnel who have an agreement with the municipality to provide health care, including health personnel employed at family counselling offices. It is a condition that the patient, because of his or her state of health, is unable to attend the place of treatment.
+The Ministry may in regulations lay down further provisions on the coverage of travel expenses for treatment personnel and for cases other than those mentioned in the fourth paragraph. Furthermore, regulations may be issued with further provisions on a fixed travel allowance for treatment personnel.
+To the extent that health services as referred to in § 3-2 give a right to benefit under regulations laid down pursuant to the National Insurance Act § 5-24 a, the municipality shall cover expenditure on health services that persons resident in the municipality have received in another EEA country. The Ministry may in regulations lay down further provisions on the coverage of expenditure.
+@@ 3 § 11-2
+# Payment for health and care services
+For assistance from the municipality's health and care service, including private enterprises operating under an agreement with the municipality, the municipality may demand payment from the patient and user when this follows from an Act or regulations.
+The Ministry may in regulations lay down further provisions on payment for health and care services and require that an itemised bill be issued to the patient.
+@@ 4 § 11-3
+# Municipal co-financing of specialist health services
+The Ministry may in regulations lay down further provisions on the co-financing responsibility of municipalities for the treatment of patients in the specialist health service, including laying down criteria for which patient groups or forms of treatment shall be covered, and which municipality shall have the financing responsibility.
+@@ 5 § 11-4
+# Municipal financing responsibility for patients ready for discharge
+The municipality shall, from and including day one, cover expenditure for patients who are ready for discharge, but who are staying in a private or public institution in the specialist health service while awaiting a municipal health and care service.
+The municipality shall enter into a cooperation agreement with the regional health authority concerning patients ready for discharge, cf. § 6-1.
+The Ministry may in regulations lay down further provisions on the scope and content of the scheme, criteria for when a patient is ready for discharge, including criteria for cooperation between the municipality and the specialist health service concerning patients ready for discharge, payment rates under the first paragraph and on which municipality shall be responsible for the expenditure for patients ready for discharge.
+@@ 6 § 11-5
+# Grants from the state
+The state provides an annual block grant to cover part of the municipality's expenditure. The grants are distributed through the income system for the municipalities under rules issued by the King. In addition, the state provides annually to the municipalities concerned a separate grant for the prison health service, cf. § 3-9.
+The National Insurance scheme provides benefit to cover expenditure on health services under the rules laid down in and pursuant to the National Insurance Act.
+@@ 7 § 12-1
+# Duty of confidentiality
+Any person who performs services or work under this Act has a duty of confidentiality under the Public Administration Act §§ 13 to 13 e and 13 g. Breach is punishable under the Penal Code § 209.
+The duty of confidentiality also applies to place of birth, date of birth, personal identity number, citizenship, marital status, occupation, residence and place of work. Information on a person's whereabouts may nevertheless be given when it is clear that giving such information will not harm confidence in the health and care service.
+If the interests of a child so indicate, the county governor or the Ministry may decide that information shall be subject to a duty of confidentiality even if the parents have consented to its being made known.
+@@ 8 § 12-2
+# Allocation of doctors to the municipality's health and care service
+The Ministry shall each year set an overall limit for
+1. the number of new posts for doctors that may be established in the municipal health and care service and
+2. the number of new contract authorisations for private general medical practice.
+The Ministry may in regulations lay down further provisions on the content and implementation of the allocation of doctors to the municipal health and care service.
+@@ 9 § 12-3
+# State supervision
+The county governor shall supervise the lawfulness of the municipality's fulfilment of duties imposed in chapters 3 to 10 and §§ 11-2, 11-3 and 11-4. In the case of measures under § 9-5 third paragraph letters b and c, on-site supervision shall also be carried out. In connection with measures under chapter 9, the supervisory authority may carry out supervisory visits without the consent of the resident.
+The Local Government Act chapter 30 applies correspondingly to the supervisory activity under the first paragraph, with the exception of § 30-4. The supervisory authorities may issue orders for rectification. The Norwegian Board of Health Supervision may issue orders for closure under the Health Supervision Act § 8.
+@@ 10 § 12-3a
+# Notification of and report on serious incidents
+Enterprises covered by this Act shall as soon as possible and at the latest within five working days send notification to the county governor and the Norwegian Healthcare Investigation Board of death or very serious harm to a patient or user as a result of the provision of services or where a patient or user harms another person, cf. the Health Supervision Act § 6 and the Act on the Norwegian Healthcare Investigation Board § 7. The duty to notify applies if the outcome is unexpected in relation to foreseeable risk. A copy of the notification shall be sent to the Norwegian Board of Health Supervision.
+The enterprise shall in addition send a report on the incident to the county governor within three months after the notification was sent. The report shall, among other things, contain a review of the incident and possible causes, which measures the enterprise will implement so that similar incidents shall not happen again, and how the patient, the user, the next of kin and the health personnel affected have been followed up and involved in the improvement work.
+@@ 11 § 12-4
+# Special provisions concerning stays in institutions
+An institution shall be run in such a way that the residents themselves can decide in personal matters and have such contact with others as they themselves wish, as far as this is compatible with the purpose of the stay and with the institution's responsibility for its operation.
+The residents shall be given the opportunity to move about both inside and outside the institution, subject to the limitations that the institution lays down out of regard for the need for security and well-being.
+It is not permitted to use locking in a room alone or other coercive measures, or to monitor the residents' correspondence, unless this is permitted by an Act or by regulations as mentioned in the fourth paragraph.
+The King may issue regulations on the implementation of stays at institutions. These may include rules on the laying down of house rules, drug and alcohol testing of the patient's or user's biological material, management of the patient's or user's funds, the patient's or user's rights and duties, case processing and complaints, and protection of the patient's or user's personal integrity. Rules may also be issued on the following coercive measures:
+a. checking of the patient's or user's post
+b. prohibition of drugs and alcohol, medicinal products, harmful substances and dangerous objects in the institution
+c. seizure and destruction of drugs and alcohol, medicinal products, harmful substances and dangerous objects
+d. body searches, examination of the oral cavity and examination of the patient's or user's room and belongings when this is necessary to achieve the purpose of the stay, including routine checks on admission or after stays outside the institution
+e. the right to refuse visits
+f. the right to refuse leave and other absence
+g. seizure of the patient's or user's own electronic means of communication if a camera or sound recording function makes seizure necessary out of regard for the privacy of other patients or users or of employees
+h. use of coercion in emergency situations in line with general considerations of necessity and self-defence.
+The King's authority also applies to private institutions for persons with drug or alcohol problems that have no agreement with the municipality.
+@@ 12 § 12-5
+# National professional guidelines, guides and quality indicators
+The Norwegian Directorate of Health shall develop, communicate and maintain national professional guidelines and guides that support the goals set for the health and care service. The Ministry may decide in which areas the Directorate shall prepare such guidelines and guides. Guidelines and guides shall be based on knowledge of good practice and shall contribute to continuous improvement of activities and services.
+The Norwegian Directorate of Health shall develop, communicate and maintain national quality indicators as an aid to management and quality improvement in the municipal health and care service, and as a basis for enabling patients and users to safeguard their rights. The quality indicators shall be made publicly available.
+@@ 13 § 12-6
+# Fulfilment of individual decisions that have been declared invalid
+A municipality must fulfil a decision by a state administrative body that gives a private party a right to services under this Act, even if the municipality has the decision declared invalid through legal proceedings under the Dispute Act § 1-4 a. In cases as mentioned in the first sentence, a decision may be reversed to the detriment of the private party under the Public Administration Act § 35 first paragraph letter c only if it is invalid because the private party, or someone who acted on behalf of the private party, has intentionally or through gross negligence given incorrect information or withheld information.
+@@ 14 § 12-7
+# Approval of enterprises and service providers
+The Ministry may issue regulations on requirements and conditions for the approval of private enterprises and services covered by this Act, in order to safeguard one or more of the following considerations:
+a. the quality of the services offered
+b. patient safety
+c. ensuring the health personnel resources necessary for adequate public provision of specialist health services or municipal health and care services
+d. public security
+e. emergency preparedness.
+The Ministry may withdraw approval when the enterprise that has been granted the approval does not meet the requirements set in regulations.
+A person that has been granted approval is obliged to give the Ministry the information that the Ministry requires in order to be able to perform its tasks. The Ministry may carry out investigation in the form of an on-site examination (inspection).
+@@ 15 § 12-8
+# Protection of the designation legevakt
+The Ministry may in regulations set conditions for the use of the designation legevakt (emergency primary health care service).
+The Ministry may lay down rules on an administrative fine for a person who intentionally or negligently uses a designation in breach of conditions laid down in regulations under the first paragraph.
+@@ 16 § 13-1
+# Commencement
+The Act enters into force from the time decided by the King. The King may bring the individual provisions of the Act into force at different times.
+@@ 17 § 13-2
+# Older regulations, etc.
+Regulations, by-laws and instructions issued under the authority of an Act that is repealed or amended when this Act enters into force shall also apply after this Act has been brought into force, unless they conflict with this Act or regulations pursuant to the Act.
+@@ 18 § 13-3
+# Amendments to other Acts
+From the time the Act enters into force, the Act of 19 November 1982 no. 66 on the municipal health service and the Act of 13 December 1991 no. 81 on social services, etc. are repealed.
+From the same time, the following amendments are made to other Acts: – – –
+@@ 19 heading
+Chapter I. The purpose of the Act
+@@ 20 heading
+Chapter II. Scope of the Act
+@@ 21 heading
+Chapter III. Agricultural authorities in municipalities and counties
+@@ 22 heading
+Chapter IV. Protection of cultivated and cultivable land, etc.
+@@ 23 heading
+Chapter V. Division of agricultural property
+@@ 24 heading
+Chapter VII. Miscellaneous provisions
+@@ 25 § 1
+# Purpose
+The purpose of this Act is to provide conditions so that the areas of land in the country, with forests and mountains and everything pertaining to them (the land resources), can be used in the way that is most beneficial to society and to those who have their occupation in agriculture.
+The land resources should be managed in a way that gives an appropriate, varied structure of holdings on the basis of the development of society in the area and with the main emphasis on regard for settlement, employment and operationally good solutions.
+Use that is beneficial to society means that account is taken of the fact that the resources shall be managed on the basis of the needs of future generations. The management of the land resources shall be environmentally sound and shall, among other things, have regard to protection of the soil as a factor of production and preserve land and cultural landscapes as a basis for life, health and well-being for people, animals and plants.
+@@ 26 § 2
+# Scope
+This Act applies to the whole country. The provisions in §§ 9 and 12 nevertheless do not apply to areas that:
+a. In a zoning plan are designated for a purpose other than agriculture or as a zone requiring special consideration which with an associated provision establishes a hazard zone, cf. the Planning and Building Act § 12-6.
+b. In the binding land-use element of a municipal master plan are designated for
+1. buildings and installations, or
+2. agricultural, natural and outdoor recreation areas and reindeer husbandry where the land utilisation is in accordance with provisions on dispersed development which require that a zoning plan exists before division and development can take place.
+On the adoption or approval of a municipal master plan or zoning plan, the planning authorities may decide that the provisions in §§ 9 and 12 shall apply to the planning areas or limited parts of them.
+The provisions in §§ 9 and 12 do not apply to projects with a licence under the Energy Act § 3-1, the Water Resources Act or the Watercourse Regulation Act.
+@@ 27 § 3
+# Handling of agricultural cases
+The municipality, the county governor and the county authority shall be responsible for the handling of agricultural cases. The Ministry may issue further provisions on the handling of agricultural cases. The Ministry may issue regulations providing that the municipality and the county authority are assigned authority to give opinions and make decisions in agricultural cases. If the decision concerns the award of grants, the Ministry may delegate authority to the municipality and the county authority to give opinions and make decisions. The county governor may, with effect for a specific period, order municipalities to submit on a continuous basis transcripts of all decisions in one or more types of case under this Act or the Concession Act.
+@@ 28 § 4
+# Appeal against and reversal of decisions of municipalities or county authorities
+Decisions made by the municipality under this Act or regulations issued under the authority of the Act may be appealed to the county governor. The Ministry may in regulations designate another appeals body for decisions made by the municipality or the county authority.
+When the conditions for reversal under the Public Administration Act § 35 are met, the decision may also be reversed by the Ministry.
+@@ 29 § 5
+# (Repealed)
+@@ 30 § 6
+# Tasks
+On behalf of the state, the county governor and the municipality shall take up the work on the purposes mentioned in § 1. They shall, among other things, prepare plans for how the land shall be used, assist in the preparation of land-use plans that concern agriculture under the Planning and Building Act and do the work that is imposed on them by an Act or by decision of the Ministry.
+@@ 31 § 8
+# Duty to farm
+Agricultural land shall be farmed. The duty to farm applies for the whole period of ownership. A new owner must within one year decide whether he or she will farm the property personally or lease out the agricultural land under the provisions in the second paragraph.
+The duty to farm may be fulfilled by leasing out the land. It is a precondition for the duty to farm being fulfilled by leasing out that the lease is for at least 10 years at a time without the owner having the right to terminate it. The lease must lead to operationally good solutions and be in writing. Leases that lead to operationally unfavourable solutions may be followed up as a breach of the duty to farm. The owner must send a copy of the lease to the municipality. A lease that is contrary to the second or third sentence may not be invoked between the parties or in relation to public authorities.
+If the Ministry finds that the agricultural land is not being farmed, the owner may be ordered to lease out the land for a period of up to 10 years, or that the land shall be planted with forest, or to take measures out of regard for the cultural landscape.
+@@ 32 § 8a
+# Exemption from the duty to farm
+The Ministry may on application grant exemption from the duty to farm under § 8 either entirely or for a certain period.
+In deciding the application, emphasis shall be placed on how important it is to keep the agricultural land in good condition, on the size of the holding, the yield capacity of the land and on whether, in the area where the property is situated, there is a use for the agricultural land as additional land. Emphasis shall also be placed on the applicant's life situation.
+@@ 33 § 9
+# Use of cultivated and cultivable land
+Cultivated land must not be used for purposes that are not aimed at agricultural production. Cultivable land must not be managed in such a way that it becomes unsuitable for agricultural production in the future.
+The Ministry may in special cases grant exemption if, after an overall assessment of the circumstances, it finds that the agricultural interests should yield. In making the decision, account shall be taken of, among other things, approved plans under the Planning and Building Act, operational or environmental disadvantages for agriculture in the area, the cultural landscape and the benefit to society that a conversion would give. Account shall also be taken of whether the land can be returned to agricultural production. It may be required that alternative solutions be presented.
+Consent to conversion may be given on such conditions as are necessary out of regard for the purposes the Act is to promote.
+The exemption lapses if work to use the land for the purpose in question has not been started within three years after the decision was made.
+The Ministry may order that unlawful installations or structures be removed.
+@@ 34 § 10
+# Extraction from peatland
+When any person extracts from peatland for peat products or another technical purpose, an adequate layer of peat or soil shall always be left. The peatland areas shall be restored out of regard for the subsequent use of the area for agricultural purposes and nature conservation. If a holder of a right of use for peat extraction considers that the provisions entail that his right is reduced to an unreasonably great extent, he may bring the question of a change in the conditions of use before the land consolidation court, cf. the Land Consolidation Act § 3-8.
+@@ 35 § 11
+# Operation of agricultural land, new cultivation and farm roads
+To ensure environmentally sound operation of agricultural land, cf. § 1 third paragraph, the Ministry may issue provisions on the operation. The provisions may, among other things, aim to prevent erosion and regulate the use and storage of fertiliser and other inputs in production, and to have regard to special natural values.
+To avoid damage to natural and cultural landscapes or to reduce emissions of greenhouse gases, the Ministry may issue provisions for new cultivation. The provisions may lay down a prohibition of new cultivation and that new cultivation may take place only in accordance with a plan approved by the Ministry.
+The Ministry may issue provisions on the planning, approval and construction of roads for agricultural purposes.
+@@ 36 § 12
+# Division
+Division of property that is used or can be used for agriculture or forestry must be approved by the Ministry. The same applies to farm tenancy, ground lease and similar lease or right of use of part of a property when the right is created for a longer period than 10 years or cannot be terminated by the owner (the lessor). Property also means rights that belong to the property and shares in co-ownership.
+If cultivated land is to be taken into use for purposes other than agricultural production, or if cultivable land is to be taken into use in such a way that it becomes unsuitable for agricultural production in the future, consent to division may not be given unless consent to conversion has been given under § 9.
+In deciding whether consent to division shall be given, emphasis shall be placed on whether the division facilitates an appropriate and varied structure of holdings in agriculture. The assessment includes, among other things, regard for the protection of the land resources, whether the division leads to an operationally good solution, and whether the division may lead to operational or environmental disadvantages for agriculture in the area. Emphasis may be placed on other considerations if they fall within the purpose of the Land Act.
+Even if under the third paragraph there are no grounds for giving consent to division, consent may be given if division will safeguard the consideration of settlement in the area.
+Consent to division may be given on such conditions as are necessary out of regard for the purposes that the Act is to promote.
+The provisions apply regardless of whether a property has several register designations when the property or an undivided share of it is in the same ownership and in the Ministry's judgement must be regarded as one operating unit.
+Consent to division is not necessary when a separately registered part of a property is sold in a forced sale. The same applies if, in connection with a public land consolidation, it is necessary to divide a property. The second sentence does not apply when the land consolidation court divides a property under the Land Consolidation Act § 3-7.
+If division has not been requisitioned within three years after consent to division was given, the consent lapses.
+The Ministry may issue regulations on the right to separate off smaller areas without approval in connection with boundary adjustment under the Cadastre Act.
+@@ 37 § 18
+# Provisions on grants
+In accordance with guidelines laid down by the Storting, the Ministry may lay down provisions on the distribution of and conditions for payment and administration of grants under the Agricultural Agreement or similar grants, including withholding and reduction of grants, exclusion from a scheme, and interest on claims for repayment.
+If a grant has been given under the authority of provisions under the first paragraph, and a final decision has been made to repay the grant, the decision is a basis for enforcement by attachment.
+@@ 38 § 19
+# Supervision
+The municipality and the county governor shall supervise that the provisions issued in or pursuant to §§ 8 to 12 are complied with.
+@@ 39 § 20
+# Coercive fine
+To ensure that the provisions in §§ 8 to 12 are complied with, or that decisions under these sections are implemented, the Ministry may impose a coercive fine on the person responsible.
+A coercive fine may be set when a breach of the Act itself or of a decision under the Act has been discovered. The coercive fine may be collected from the time limit the Ministry has set for rectification of the situation. A coercive fine may also be set in advance. It may be laid down that a coercive fine increases as long as the unlawful situation continues, or that it falls due for each breach.
+The coercive fine is a basis for enforcement by attachment.
+@@ 40 § 21
+# Penalty
+Any person who intentionally breaches the prohibition of conversion in § 9, or the order to restore the areas in § 10, shall be punished by fines. Complicity is not punished.

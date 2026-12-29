@@ -1,0 +1,377 @@
+@@ 0 heading
+Control measures in the undertaking
+@@ 1 heading
+Working hours
+@@ 2 heading
+Work by children and young people
+@@ 3 heading
+Right to leave of absence
+@@ 4 heading
+Protection against discrimination
+@@ 5 heading
+Appointment, etc.
+@@ 6 heading
+Chapter 14 A. Non-competition agreements in employment relationships
+@@ 7 heading
+Termination of employment relationships
+@@ 8 heading
+Employees' rights in the event of transfer of an undertaking
+@@ 9 heading
+Disputes concerning employment relationships
+@@ 10 heading
+Duties of the employer and the employee
+@@ 11 heading
+Supervision of the Act
+@@ 12 heading
+Penalties
+@@ 13 heading
+Final provisions
+@@ 14 heading
+Chapter 2 A. Whistleblowing
+@@ 15 heading
+Instruments in working environment work
+@@ 16 heading
+Requirements regarding the working environment
+@@ 17 heading
+Duty to record and report, requirements for manufacturers, etc.
+@@ 18 heading
+Safety representatives
+@@ 19 heading
+Working environment committees
+@@ 20 heading
+Information and consultation
+@@ 21 § 1-1
+# Purpose of the Act
+The purpose of the Act is:
+a. to secure a working environment that provides a basis for a health-promoting and meaningful working situation, that affords full safety against harmful physical and mental effects, and that has a standard of welfare at all times consistent with the technological and social development of society,
+b. to secure safe conditions of employment and equal treatment in working life,
+c. to facilitate a good climate for freedom of expression in the undertaking,
+d. to facilitate adaptations in the employment relationship connected with the individual employee's capabilities and life situation,
+e. to provide a basis on which the employer and the employees of undertakings may themselves safeguard and develop their working environment in cooperation with the social partners and with the necessary guidance and supervision from public authorities,
+f. to contribute to an inclusive working life.
+@@ 22 § 1-2
+# What the Act covers
+(1) The Act applies to undertakings that engage employees, unless otherwise expressly provided in the Act.
+(2) The following are exempt from the Act:
+a. shipping, hunting and fishing, including processing of the catch on board ship, but nevertheless such that diving operations and pilotage are covered by the Act
+b. military aviation covered by the Aviation Act.
+The Ministry may issue regulations on exceptions from the Act for civil aviation and state aviation other than military aviation and on special rules for such aviation, and on the application of the Act to diving operations and on special rules and exceptions for such operations.
+(3) The King may issue regulations on whether and to what extent the provisions of chapters 14, 15, 16 and 17 shall apply to employees who are covered by the Act of 16 June 2017 no. 67 on state employees, etc. (the State Employees Act) or who are senior civil servants.
+(4) The King may issue regulations providing that parts of the public administration shall be wholly or partly exempt from the Act when the activity is of such a special nature that it is difficult to adapt it to the provisions of the Act.
+@@ 23 § 1-3
+# Offshore activities
+(1) The Act applies to activities in connection with exploration for and exploitation of natural resources on the seabed or in its subsoil, in Norwegian internal waters, Norwegian sea territory and the Norwegian part of the continental shelf.
+(2) The Act applies to activities in connection with renewable energy production and the transformation and transmission of electrical energy offshore.
+(3) The Act applies to activities as mentioned in the first and second paragraphs in the area outside the Norwegian part of the continental shelf if this follows from a separate agreement with a foreign state or from international law otherwise.
+(4) The Ministry may issue regulations providing that activities as mentioned in the first to third paragraphs shall be wholly or partly exempt from the Act. The Ministry may also issue regulations providing that the Act shall wholly or partly apply to activities as mentioned in the first paragraph in areas outside the Norwegian part of the continental shelf if exploration for or exploitation of natural resources on the seabed or in its subsoil is carried out from an installation registered in a Norwegian ship register, or if manned underwater operations are carried out from an installation or a vessel registered in a Norwegian ship register. The Ministry may also issue regulations providing that the Act shall apply during the relocation of an installation or vessel as mentioned.
+(5) Special rules may also be laid down in regulations under this section.
+@@ 24 § 1-4
+# Undertakings that do not engage employees, etc.
+(1) The Ministry may issue regulations providing that the rules of the Act shall wholly or partly apply to undertakings that do not engage employees.
+(2) The Ministry may issue regulations providing that the rules of the Act shall wholly or partly apply to construction clients or their representatives.
+(3) Special rules may be laid down in regulations under this section.
+@@ 25 § 1-5
+# Work in the homes of employees and employers
+(1) The Ministry may issue regulations on whether and to what extent the Act shall apply to work performed in the employee's home.
+(2) The Ministry may issue regulations providing that the rules of the Act shall wholly or partly apply to employees who perform work in the employer's home or household.
+(3) Special rules may be laid down in regulations under this section.
+@@ 26 § 1-6
+# Persons who are not employees
+(1) The following persons are regarded as employees under the Act's rules on whistleblowing and on health, environment and safety when they perform work in undertakings that come under the Act:
+a. students at institutions whose purpose is teaching or research,
+b. conscripts,
+c. persons performing civilian national service and persons serving in the Civil Defence,
+d. inmates in the institutions of the correctional service,
+e. patients in health institutions, rehabilitation institutions and the like,
+f. persons who, for training purposes or in connection with work-oriented measures, are placed in undertakings without being employees,
+g. persons who, without being employees, participate in labour market schemes.
+The Act's rules on whistleblowing nevertheless do not apply to persons as mentioned in letter d. The Ministry may by regulations lay down exceptions from the provision in the first sentence.
+(2) The provisions of the Act concerning the employer apply to a person who allows persons as mentioned in the first paragraph to perform work in his or her undertaking.
+(3) The Ministry may issue regulations on the extent to which the other provisions of the Act shall apply to persons mentioned in the first paragraph.
+@@ 27 § 1-7
+# Posted employees
+(1) A posted employee means an employee who for a limited period works in a country other than that with which the employment relationship is normally connected.
+(2) Posting of an employee is considered to exist when a foreign undertaking, in connection with the provision of services:
+a. under an agreement with a recipient of services in Norway, sends an employee to Norway for its own account and risk and under its own direction, or
+b. sends an employee to a place of business or an undertaking in Norway that is part of the group, or
+c. in its capacity as a temporary work agency or other undertaking that makes employees available, sends employees to an undertaking in Norway.
+(3) Posting of an employee is also considered to exist when a Norwegian undertaking, in connection with the provision of services, sends an employee to another country within the EEA.
+(4) The Ministry may by regulations issue rules on which pay and working conditions laid down in or pursuant to statute shall apply to posted employees, and the provisions necessary to ensure compliance with the rules, including provisions on cooperation with the responsible authorities in other EEA states, protection and compensation in the event of retaliation by the employer, criteria for determining whether the posting is genuine, payment for accommodation and requirements for documentation.
+(5) In connection with mutual cooperation between EEA states in accordance with regulations issued under § 1-7 fourth paragraph and § 18-11 fifth paragraph of the Working Environment Act, information may be given to the responsible authorities in another EEA state notwithstanding any statutory duty of confidentiality.
+@@ 28 § 1-8
+# Employee and employer
+(1) In this Act, employee means anyone who performs work for and in subordination to another. In the determination, weight shall be given, among other things, to whether the person concerned makes his or her personal labour available on a continuous basis, and whether the person concerned is subordinate through direction, management and control. It shall be assumed that an employment relationship exists unless the principal shows it to be clearly more probable that an independent contractor relationship exists.
+(2) In this Act, employer means anyone who has engaged an employee as mentioned in the first paragraph. What is provided in this Act concerning the employer shall apply correspondingly to a person who manages the undertaking in the employer's stead.
+@@ 29 § 1-9
+# Mandatory nature of the Act
+The Act may not be departed from by agreement to the detriment of the employee unless this is specifically provided.
+@@ 30 § 2-1
+# Duties of the employer
+The employer shall ensure that the provisions laid down in and pursuant to this Act are complied with.
+@@ 31 § 2-2
+# Duties of the employer towards persons other than its own employees
+(1) When persons other than the employer's own employees, including hired employees or independent contractors, perform tasks in connection with the employer's activities or installation, the employer shall:
+a. ensure that its own undertaking is arranged and its own employees' work is organised and performed in such a way that persons other than its own employees are also ensured a fully satisfactory working environment,
+b. cooperate with other employers to ensure a fully satisfactory working environment,
+c. ensure that the working hours of hired employees are in accordance with the provisions of chapter 10.
+(2) The principal undertaking shall be responsible for coordinating the health, environment and safety work of the individual undertakings. If more than 10 employees are engaged at the same time, and no undertaking can be regarded as the principal undertaking, it shall be agreed in writing who shall be responsible for the coordination. If no such agreement is reached, this shall be reported to the Labour Inspection Authority, which shall decide who shall be responsible for the coordination.
+(3) The Ministry may by regulations issue further provisions on the implementation of the employer's duties under this section.
+@@ 32 § 2-3
+# Employee's duty to participate
+(1) The employee shall participate in the design, implementation and follow-up of the undertaking's systematic health, environment and safety work. The employee shall take part in the organised safety and environment work of the undertaking and shall actively participate in the implementation of the measures that are put into effect to create a good and safe working environment.
+(2) The employee shall:
+a. use required protective equipment, exercise care and otherwise contribute to preventing accidents and injury to health,
+b. immediately notify the employer and the safety representative and, to the extent necessary, other employees when the employee becomes aware of faults or defects that may entail danger to life or health and the employee is not himself or herself able to remedy the matter,
+c. interrupt the work if the employee considers that it cannot continue without entailing danger to life or health,
+d. ensure that the employer or the safety representative is notified as soon as the employee becomes aware that harassment or discrimination is occurring at the workplace,
+e. notify the employer if the employee is injured at work or contracts an illness that the employee considers to have its cause in the work or the conditions at the place of work,
+f. participate in the preparation and implementation of follow-up plans in the event of total or partial absence from work owing to accident, illness, strain or the like,
+g. take part in dialogue meetings when summoned by the employer, cf. § 4-6 fourth paragraph.
+h. comply with orders from the Labour Inspection Authority.
+(3) An employee whose task is to lead or supervise other employees shall see to it that safety and health are safeguarded during the planning and performance of the tasks that come under his or her own area of responsibility.
+@@ 33 § 2A-1
+# Right to blow the whistle on censurable conditions in the undertaking
+(1) An employee has a right to blow the whistle on censurable conditions in the employer's undertaking. A hired employee also has a right to blow the whistle on censurable conditions in the hirer's undertaking.
+(2) Censurable conditions means conditions that are contrary to rules of law, written ethical guidelines in the undertaking or ethical norms on which there is broad agreement in society, for example conditions that may involve
+a. danger to life or health
+b. danger to the climate or the environment
+c. corruption or other economic crime
+d. abuse of authority
+e. an unsatisfactory working environment
+f. breaches of personal data security.
+(3) Statements about matters that concern only the employee's own employment relationship are not regarded as whistleblowing under this chapter, unless the matter is covered by the second paragraph.
+@@ 34 § 2A-2
+# Procedure for whistleblowing
+(1) An employee may always blow the whistle internally
+a. to the employer or a representative of the employer
+b. in accordance with the undertaking's whistleblowing routines
+c. in accordance with a duty to notify
+d. via a safety representative, an elected employee representative or a lawyer.
+(2) An employee may always blow the whistle externally to a public supervisory authority or another public authority.
+(3) An employee may blow the whistle externally to the media or the public otherwise if
+a. the employee is acting with due care and in good faith as to the content of the report,
+b. the report concerns censurable conditions that are of public interest, and
+c. the employee has first blown the whistle internally, or has reason to believe that internal whistleblowing will not be appropriate.
+(4) The employer has the burden of proof that whistleblowing has taken place contrary to §§ 2 A-1 and 2 A-2.
+@@ 35 § 2A-3
+# Employer's duty to act in the event of whistleblowing
+(1) When the whistle has been blown on censurable conditions in the undertaking, the employer shall ensure that the report is adequately investigated within a reasonable time.
+(2) The employer shall in particular see to it that the person who has blown the whistle has a fully satisfactory working environment. If necessary, the employer shall ensure that measures suited to preventing retaliation are taken.
+@@ 36 § 2A-4
+# Prohibition of retaliation
+(1) Retaliation against an employee who blows the whistle in accordance with §§ 2 A-1 and 2 A-2 is prohibited. In respect of hired employees, the prohibition applies to both the employer and the hirer.
+(2) Retaliation means any unfavourable act, practice or omission that is a consequence of or a reaction to the employee having blown the whistle, for example
+a. threats, harassment, unfair differential treatment, social exclusion or other improper conduct
+b. a warning, change in tasks, reassignment or demotion
+c. suspension, dismissal with notice, summary dismissal or disciplinary sanctions.
+(3) The first paragraph applies correspondingly to retaliation against an employee who makes it known that the right to blow the whistle will be used, for example by obtaining information.
+(4) If the employee presents information that gives reason to believe that retaliation has taken place, the employer must show it to be probable that such retaliation has nevertheless not taken place.
+@@ 37 § 2A-5
+# Redress and compensation for breach of the prohibition of retaliation
+(1) In the event of breach of the prohibition of retaliation, the employee may claim redress and compensation regardless of fault on the part of the employer or the hirer.
+(2) The redress shall be set at the amount that is reasonable in view of the circumstances of the parties, the nature and seriousness of the retaliation and the circumstances otherwise. The compensation shall cover financial loss resulting from the retaliation.
+@@ 38 § 2A-6
+# Duty to prepare routines for internal whistleblowing
+(1) Undertakings that regularly engage at least five employees have a duty to have routines for internal whistleblowing. Undertakings with fewer employees shall also have such routines if the conditions in the undertaking so indicate.
+(2) The routines shall be prepared in connection with the undertaking's systematic health, environment and safety work, cf. § 3-1, in cooperation with the employees and their elected representatives.
+(3) The routines shall not limit the employee's right to blow the whistle.
+(4) The routines shall be in writing and at least contain
+a. an encouragement to blow the whistle on censurable conditions
+b. a procedure for whistleblowing
+c. a procedure for the employer's case processing in the receipt, processing and follow-up of whistleblowing.
+(5) The routines shall be easily accessible to all employees in the undertaking.
+@@ 39 § 2A-7
+# Duty of confidentiality in the event of external whistleblowing to a public authority
+(1) When supervisory authorities or other public authorities receive an external report of censurable conditions, anyone who performs work or services for the receiving body has a duty to prevent others from gaining knowledge of the employee's name or other information identifying the employee.
+(2) The duty of confidentiality also applies in relation to the parties to the case and their representatives. §§ 13 to 13 e and 13 g of the Public Administration Act otherwise apply correspondingly.
+@@ 40 § 2A-8
+# The Anti-Discrimination Tribunal
+Disputes concerning breach of the prohibition of retaliation under § 2 A-4 may be brought before the Anti-Discrimination Tribunal. This nevertheless does not apply to cases concerning dismissal with notice or summary dismissal. The further rules on the authority and case processing, etc. of the Anti-Discrimination Tribunal follow from the Equality and Anti-Discrimination Ombud Act.
+@@ 41 § 3-1
+# Requirements regarding systematic health, environment and safety work
+(1) In order to ensure that the employee's health, environment and safety are safeguarded, the employer shall ensure that systematic health, environment and safety work is performed at all levels of the undertaking. This shall be done in cooperation with the employees and their elected representatives.
+(2) Systematic health, environment and safety work entails that the employer shall:
+a. set goals for health, environment and safety,
+b. have an overview of the undertaking's organisation, including how responsibility, tasks and authority for the work on health, environment and safety are distributed,
+c. identify hazards and problems and on this basis assess the risk conditions in the undertaking, prepare plans and implement measures to reduce the risk,
+d. during the planning and implementation of changes in the undertaking, assess whether the working environment will be in accordance with the requirements of the Act, and implement the necessary measures,
+e. implement routines for detecting, rectifying and preventing contraventions of requirements laid down in or pursuant to this Act,
+f. ensure systematic work on the prevention and follow-up of sickness absence,
+g. ensure continuous monitoring of the working environment and the employees' health when the risk conditions in the undertaking so indicate, cf. letter c,
+h. carry out systematic monitoring and review of the systematic health, environment and safety work to ensure that it functions as intended.
+(3) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section, including on requirements for documentation of the systematic health, environment and safety work.
+@@ 42 § 3-2
+# Special precautions to safeguard safety
+(1) In order to safeguard safety at the workplace, the employer shall ensure:
+a. that the employee is made aware of accident and health hazards that may be connected with the work, and that the employee receives the training, practice and instruction that is necessary,
+b. that an employee whose task is to lead or supervise other employees has the necessary competence to check that the work is performed in a manner that is satisfactory as regards health and safety,
+c. expert assistance when this is necessary in order to implement the requirements of the Act.
+(2) When precautions to achieve sufficient protection of life or health cannot be taken in any other way, the employer shall ensure that satisfactory personal protective equipment is made available to the employee, that the employee is given training in the use of the equipment and that it is put to use.
+(3) If work is to be performed that may involve particular danger to life or health, written instructions shall be prepared on how the work shall be performed and which safety measures shall be implemented.
+(4) The Ministry may issue regulations on the implementation of the provisions of this section. The Ministry may also by regulations issue further provisions on personal protective equipment, including on:
+a. design, marking, etc.
+b. use, maintenance, etc.
+c. testing, certification and approval
+d. approval of bodies that are to exercise control connected with the production of personal protective equipment.
+The Ministry may by regulations lay down that the rules on personal protective equipment shall also apply to manufacturers, importers and suppliers.
+@@ 43 § 3-3
+# Occupational health service
+(1) The employer has a duty to connect the undertaking to an occupational health service approved by the Labour Inspection Authority when the risk conditions in the undertaking so indicate. The assessment of whether such a duty exists shall be made as part of the implementation of the systematic health, environment and safety work.
+(2) The occupational health service shall assist the employer, the employees, the working environment committee and the safety representative in creating a safe working environment that promotes good occupational health.
+(3) The occupational health service shall have a free and independent position in working environment matters.
+(4) The Ministry may by regulations issue further provisions on when and to what extent the employer has a duty to connect itself to an occupational health service, on which professional requirements shall be set for the service and on which tasks it shall perform.
+(5) The Ministry may by regulations issue provisions to the effect that an occupational health service under this section must be approved by the Labour Inspection Authority and on the further content of such an approval scheme.
+@@ 44 § 3-4
+# Assessment of measures for physical activity
+The employer shall, in connection with the systematic health, environment and safety work, assess measures to promote physical activity among the employees.
+@@ 45 § 3-5
+# Duty of the employer to undergo training in health, environment and safety work
+(1) The employer shall undergo training in health, environment and safety work.
+(2) The Ministry may by regulations lay down further requirements for the training.
+@@ 46 § 4-1
+# General requirements regarding the working environment
+(1) The working environment in the undertaking shall be fully satisfactory on the basis of an individual and overall assessment of factors in the working environment that may affect the employees' physical and mental health and welfare. The standard of safety, health and working environment shall at all times be developed and improved in accordance with developments in society.
+(2) In the planning and design of the work, emphasis shall be placed on preventing injuries and illnesses. The organisation, arrangement and management of the work, working time arrangements, pay systems, including the use of performance-related pay, technology, etc. shall be such that the employees are not exposed to adverse physical or mental strain and such that safety considerations are attended to.
+(3) It shall be assessed whether there is particular risk connected with working alone in the undertaking. Measures that are necessary to prevent and reduce any risk of working alone shall be implemented, so that the Act's requirement of a fully satisfactory working environment is met.
+(4) The undertaking shall be arranged for employees of both sexes.
+(5) Access routes, sanitary facilities, work equipment, etc. shall as far as is possible and reasonable be designed and arranged so that employees with disabilities can work in the undertaking.
+(6) The Ministry may issue regulations on limitation of the right to engage certain groups of employees who may be particularly exposed to accident or health hazards and on the reassignment of such employees.
+(7) The Ministry may issue regulations
+a. that require the use of HSE cards for employees within industries where this is necessary or appropriate to safeguard the employees' health, environment and safety
+b. on lists showing who is at any time engaged at the workplace
+c. providing that principals shall, in contracts with contractors, include contract terms that shall ensure that regulations on HSE cards are complied with
+d. providing that principals shall check that contractors comply with regulations on HSE cards
+e. providing that contractors shall hand over the documentation that is necessary for a principal to be able to fulfil the duty to check.
+When ordered to do so by the Ministry, public authorities have a duty, notwithstanding any duty of confidentiality, to give the issuer of HSE cards all information from public registers that is necessary for the issue of HSE cards.
+(8) When considerations of health, environment and safety so indicate, the Ministry may by regulations issue provisions to the effect that undertakings that offer cleaning services or services in connection with the maintenance and repair of motor vehicles must be approved by the Labour Inspection Authority, and on the further content of such an approval scheme. When such approval is required, it will be unlawful to use services from undertakings without approval.
+@@ 47 § 4-2
+# Requirements regarding arrangement, participation and development
+(1) The employees and their elected representatives shall be kept continuously informed of systems used in the planning and performance of the work. They shall be given the training necessary to familiarise themselves with the systems, and they shall participate in designing them.
+(2) In the design of the individual's working situation:
+a. arrangements shall be made for the employee to be given the opportunity for professional and personal development through his or her work,
+b. the work shall be organised and arranged with regard to the individual employee's capacity for work, proficiency, age and other capabilities,
+c. emphasis shall be placed on giving the employee the opportunity for self-determination, influence and professional responsibility,
+d. the employee shall as far as possible be given the opportunity for variation and to see the connection between individual tasks,
+e. sufficient information and training shall be given so that the employee is able to perform the work when changes occur that affect his or her working situation.
+(3) During reorganisation processes that entail changes of significance for the employees' working situation, the employer shall ensure the information, participation and competence development that is necessary to meet the Act's requirement of a fully satisfactory working environment.
+(4) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section.
+@@ 48 § 4-3
+# Requirements regarding the psychosocial working environment
+(1) The work shall be organised, planned and performed so that the psychosocial working environment factors in the undertaking are fully satisfactory with regard to the employees' health, safety and welfare.
+(2) Psychosocial working environment factors are, in addition to matters as mentioned in the third to sixth paragraphs, among other things
+a. unclear or conflicting demands and expectations at work
+b. emotional demands and strain in work with people
+c. workload and time pressure involving an imbalance between the work that is to be performed and the time that is available
+d. support and help at work.
+(3) The work shall be arranged so that the employee's integrity and dignity are safeguarded.
+(4) Efforts shall be made to design the work so that it provides the opportunity for contact and communication with other employees in the undertaking.
+(5) The employee shall not be subjected to harassment, including sexual harassment, or other improper conduct. Harassment means acts, omissions or statements that have the purpose or effect of being offensive, frightening, hostile, degrading or humiliating. Sexual harassment means any form of unwanted sexual attention that has the purpose or effect of being offensive, frightening, hostile, degrading, humiliating or troublesome.
+(6) The employee shall, as far as possible, be protected against violence, threats and adverse strain as a result of contact with others.
+(7) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section.
+@@ 49 § 4-4
+# Requirements regarding the physical working environment
+(1) Physical working environment factors such as conditions relating to buildings and equipment, indoor climate, lighting, noise, radiation and the like shall be fully satisfactory with regard to the employees' health, environment, safety and welfare.
+(2) The workplace shall be fitted out and designed so that the employee avoids adverse physical strain. Necessary aids shall be made available to the employee. Arrangements shall be made for variation in the work and for avoiding heavy lifting and monotonous repetitive work. In the installation and use of machinery and other work equipment, it shall be ensured that the employee is not exposed to adverse strain through vibration, uncomfortable working positions and the like.
+(3) Machinery and other work equipment shall be constructed and have the necessary protective devices so that the employee is protected against injury.
+(4) Accommodation that the employer makes available to the employee shall be properly constructed, fitted out and maintained. Any house rules shall be laid down in consultation with representatives of the employees.
+(5) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section, and may in this connection decide that the rules shall apply to lessors of premises and the like.
+@@ 50 § 4-5
+# Particularly concerning chemical and biological health hazards
+(1) When chemicals or biological material are handled, the working environment shall be arranged so that the employee is protected against accidents, injury to health and particular discomfort. Chemicals and biological material shall be produced, packed, used and stored so that the employee is not exposed to health hazards.
+(2) Chemicals and biological material that may involve health hazards shall not be used if they can be replaced by others or by another process that is less hazardous to the employees.
+(3) The undertaking shall have the necessary routines and equipment to prevent or counteract injury to health due to chemicals or biological material.
+(4) The undertaking shall keep a file of hazardous chemicals and biological material. The file shall, among other things, give information on physical, chemical and harmful properties, preventive protective measures and first-aid treatment. Containers and packaging for chemicals and biological material shall be clearly marked with the name, composition and a warning in Norwegian.
+(5) The Labour Inspection Authority may in the individual case wholly or partly make exceptions from the rules of this section in connection with research and analysis work and the like.
+(6) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section, and may in this connection decide that a register shall be kept of employees who are exposed to specified chemicals or biological material.
+(7) The Ministry may by regulations issue further provisions on the use, registration, assessment, approval, reporting, information, restriction and other treatment of chemicals.
+@@ 51 § 4-6
+# Particularly concerning adaptation for employees with reduced capacity for work
+(1) If an employee's capacity for work has been reduced as a result of accident, illness, strain or the like, the employer shall, as far as possible, implement the necessary measures to enable the employee to keep or be given suitable work. The employee shall preferably be given the opportunity to continue in his or her usual work, where appropriate after special adaptation of the work or the working hours, changes in work equipment, completion of work-oriented measures or the like.
+(2) If, pursuant to the first paragraph, it is relevant to transfer an employee to other work, the employee and the employee's elected representatives shall be consulted before the matter is decided.
+(3) The employer shall, in consultation with the employee, prepare a follow-up plan for return to work in connection with accident, illness, strain or the like, unless this is obviously unnecessary. Work on the follow-up plan shall start as early as possible, and the plan shall have been prepared at the latest when the employee has been wholly or partly absent from work for four weeks. The follow-up plan shall contain an assessment of the employee's tasks and capacity for work. The plan shall also contain relevant measures under the auspices of the employer, relevant measures with assistance from the authorities and a plan for further follow-up. The employer shall ensure that the plan is communicated to the person issuing the medical certificate as soon as it has been prepared, and at the latest after four weeks. The employer shall further ensure that an updated plan is sent to the Labour and Welfare Service at the latest one week before dialogue meetings to which the Labour and Welfare Service issues a summons, cf. § 25-2 third paragraph of the National Insurance Act.
+(4) The employer shall summon the employee to a dialogue meeting on the content of the follow-up plan at the latest within seven weeks after the employee has been wholly absent from work as a result of accident, illness, strain or the like, unless this is obviously unnecessary. For employees who for the same reasons are partly absent from work, such a meeting shall be held when the employer, the employee or the person issuing the medical certificate considers it appropriate. If both the employer and the employee, or the employee alone, so wish, the person issuing the medical certificate shall be summoned to the dialogue meeting. If there are extraordinary circumstances connected with the working situation of the person issuing the medical certificate, that person may be exempted from the duty to take part in the dialogue meeting. The Labour and Welfare Service, the occupational health service and other relevant participants may be summoned if the employer or the employee so wishes. The same applies to other relevant participants, but nevertheless such that health personnel who are treating or have treated the employee may not be summoned if the employee objects to this.
+(5) The employer shall be able to document how the provisions on follow-up plans and dialogue meetings have been followed up, including who has been summoned to and has taken part in dialogue meetings.
+(6) The Ministry may by regulations issue further provisions on the implementation of the requirements of this section.
+@@ 52 § 5-1
+# Recording of injuries and illnesses
+(1) The employer shall ensure the recording of all personal injuries that occur during the performance of work. The same applies to illness that is assumed to have its cause in the work or the conditions at the workplace.
+(2) The register must not contain medical information of a personal nature unless the person to whom the information relates has consented. The employer has a duty of confidentiality concerning information about personal matters in the register.
+(3) The register shall be accessible to the Labour Inspection Authority, the safety representative, the occupational health service and the working environment committee.
+(4) The employer shall keep statistics on sickness absence and absence due to children's illness in accordance with further guidelines from the Directorate of Labour and Welfare, cf. § 25-2 first paragraph of the National Insurance Act.
+@@ 53 § 5-2
+# Employer's duty to notify and report
+(1) If an employee dies or is seriously injured in an occupational accident, the employer shall immediately and by the quickest means notify the Labour Inspection Authority and the nearest police authority. The employer shall confirm the notification in writing. The safety representative shall have a copy of the confirmation.
+(2) The Ministry may issue regulations providing that such notification shall also be given in other cases.
+(3) The Ministry may issue regulations providing that the employer shall report to the Labour Inspection Authority on:
+a. occupational accidents for which notification is not required under the first or second paragraph, including acute poisoning, and near-accidents of this kind,
+b. illness that is or may be caused by the work or the conditions at the workplace.
+(4) The Ministry may by regulations issue further provisions on the scope and implementation of the duty to notify and report under this section.
+@@ 54 § 5-3
+# Medical practitioners' duty to report
+(1) Any medical practitioner who through his or her work learns that an employee is suffering from an occupational disease that is equated with occupational injury under § 13-4 of the National Insurance Act, or another illness that the medical practitioner assumes to be due to the employee's working situation, shall report this in writing to the Labour Inspection Authority.
+(2) If the employee gives his or her consent, the employer shall be notified of the illness.
+(3) The Ministry may by regulations issue further provisions on the scope and implementation of the duty to report, including that it shall cover further specified illnesses that may be assumed to be due to the nature of the work or the conditions at the workplace.
+@@ 55 § 5-4
+# Manufacturers and importers of chemicals and biological material
+(1) Anyone who manufactures or imports chemicals or biological material that is to be used or is expected to be used in undertakings that come under this Act shall:
+a. obtain information on the composition and properties of the chemical or material,
+b. take the measures that are necessary to prevent accidents and injury to health or particular discomfort or inconvenience for the employees,
+c. report to the body decided by the Ministry the name, composition, and physical and chemical properties of the chemical or material, together with any supplementary information that may be required to establish the degree of hazard of the substance,
+d. ensure proper packaging so that accidents and injury to health are prevented,
+e. mark the packaging with the name of the chemical or material, the name of the manufacturer or importer and a clear warning in Norwegian. The label for marking shall be sent together with the report under letter c.
+(2) Foodstuffs and substances that come under the Food Act and medicinal products are exempt from the duty to report and the duty to mark under these provisions.
+(3) The Ministry may by regulations issue further provisions on the duties of manufacturers and importers under this section, including on exceptions in cases where importers use the imported chemicals or biological material. The Ministry may by regulations lay down that the provisions in or pursuant to this section shall wholly or partly apply to dealers, or that the duties of the manufacturer or importer under this section shall instead rest on the dealer.
+(4) The Ministry may by regulations issue further provisions on the production, import, registration, assessment, approval, reporting, information, restriction and other treatment of chemicals.
+@@ 56 § 5-5
+# Manufacturers, suppliers and importers of machinery and other work equipment
+(1) Anyone who manufactures, imports, sells, hires out or lends machinery and other work equipment that is to be used or is expected to be used in undertakings that come under the Act shall, before the work equipment is delivered for use, ensure that it is constructed and provided with protective devices in accordance with the requirements of the Act.
+(2) Machinery and other work equipment that is exhibited for sales or advertising purposes, or shown for demonstration purposes, and that is not provided with the necessary protective devices, shall be visibly signposted with information that the work equipment does not meet the requirements laid down in or pursuant to this Act and cannot be delivered for use until the manufacturer, supplier or importer has ensured that the requirements are met. At demonstrations, the necessary measures shall be taken to prevent persons, animals and property from being exposed to danger.
+(3) In the construction of machinery and other work equipment as mentioned in this section, it shall be seen to that it can be used according to its purpose without entailing particular inconvenience or discomfort.
+(4) Machinery and other work equipment as mentioned in the first paragraph shall be accompanied by the necessary and easily understandable written instructions for use in Norwegian on transport, installation, operation and maintenance.
+(5) Anyone who undertakes to assemble machinery and other work equipment as mentioned in this section shall ensure that it is made ready and installed in accordance with the requirements of the Act.
+(6) Machinery and other work equipment as mentioned in the first paragraph shall, before it is transferred or exhibited, be provided with the name and address of the manufacturer or importer, or with other marking that makes it easy to identify the manufacturer or importer.
+(7) The Ministry may by regulations issue further provisions on machinery and other work equipment, including on:
+a. construction, workmanship, installation, marking, etc.,
+b. approval and the duty to provide information in connection with this,
+c. approval of bodies that are to exercise control connected with production,
+d. examination or inspection.
+(8) Expenses for examination or inspection that is ordered pursuant to the seventh paragraph are borne by the person who has a duty to carry out the examination or inspection.
+@@ 57 § 6-1
+# Duty to elect safety representatives
+(1) At each undertaking that comes under the Act, a safety representative shall be elected. At undertakings with fewer than 5 employees, the parties may agree in writing on another arrangement, including that there shall be no safety representative at the undertaking. If nothing else is laid down about the period of validity of the agreement, it is regarded as concluded for 2 years, counted from the day on which it was signed. The Labour Inspection Authority may, after a specific assessment of the conditions in the undertaking, decide that it shall nevertheless have a safety representative. At undertakings with more than 10 employees, several safety representatives may be elected.
+(2) The number of safety representatives is determined in relation to the size of the undertaking, the nature of the work and the working conditions otherwise. If the undertaking consists of several separate departments, or the work is carried out in shifts, at least one safety representative shall as a general rule be elected for each department or each shift team. Each safety area shall be clearly delimited and must not be so large that the safety representative cannot have a full overview and attend to his or her tasks in a proper manner.
+(3) Undertakings with more than one safety representative shall have at least one senior safety representative, who is responsible for coordinating the activities of the safety representatives. The senior safety representative shall be elected from among the safety representatives or others who hold or have held elected office at the undertaking.
+(4) Who is at any time acting as safety representative at the undertaking shall be made known by notice posted at the workplace.
+(5) The Ministry may issue regulations with further rules on the number of safety representatives, on elections, including on conditions for the right to vote and eligibility, on the right of a local trade union to designate safety representatives, and on the term of office of the safety representative.
+@@ 58 § 6-2
+# Tasks of the safety representative
+(1) The safety representative shall safeguard the interests of the employees in matters concerning the working environment. The safety representative shall see to it that the undertaking is arranged and maintained, and that the work is performed, in such a way that the employees' safety, health and welfare are safeguarded in accordance with the provisions of this Act. The first and second sentences apply correspondingly to hired employees and to independent contractors who perform work in close connection with the undertaking.
+(2) The safety representative shall in particular see to it:
+a. that machinery, technical installations, chemical substances and work processes do not expose the employees to danger,
+b. that protective devices and personal protective equipment are present in suitable numbers, that they are easily accessible and in proper condition,
+c. that the employees receive the necessary instruction, practice and training,
+d. that the work is otherwise arranged so that the employees can perform the work in a manner that is satisfactory as regards health and safety,
+e. that reports of occupational accidents, etc. in accordance with § 5-2 are sent,
+f. that the employees' psychosocial working environment is safeguarded.
+(3) If a safety representative becomes aware of conditions that may entail accident and health hazards, the safety representative shall immediately notify the employees on the spot, and the employer or the employer's representative shall be made aware of the conditions if the safety representative is not himself or herself able to avert the danger. The employer shall give the safety representative an answer to the communication. If the report has not been taken into account within a reasonable time, the safety representative shall notify the Labour Inspection Authority or the working environment committee.
+(4) The safety representative shall be consulted during the planning and implementation of measures that are of significance for the working environment within the representative's safety area, including the establishment, exercise and maintenance of the undertaking's systematic health, environment and safety work, cf. § 3-1.
+(5) The safety representative shall be made aware of all occupational diseases, occupational accidents and near-accidents within his or her area, of occupational hygiene reports and measurements, and of any faults and defects that have been found.
+(6) The safety representative shall familiarise himself or herself with the applicable safety rules, instructions, orders and recommendations issued by the Labour Inspection Authority or the employer.
+(7) The safety representative shall take part in the Labour Inspection Authority's inspections of the undertaking.
+(8) The Ministry may by regulations issue further rules on the activities of the safety representative, and on the representative's duty of confidentiality. The rules may lay down that the safety representative shall perform tasks that are assigned to the working environment committee in accordance with § 7-2 when the undertaking does not have such a committee. The authority to make decisions under § 7-2 fourth paragraph third sentence and fifth paragraph may not be assigned to the safety representative.
+@@ 59 § 6-3
+# Right of the safety representative to halt dangerous work
+(1) If the safety representative considers that there is immediate danger to the life or health of the employees, and the danger cannot immediately be averted in another way, the work may be halted until the Labour Inspection Authority has decided whether the work may continue. The work must only be halted to the extent the safety representative considers necessary in order to avert danger.
+(2) The halting and the reason for it shall be reported without delay to the employer or the employer's representative.
+(3) The safety representative is not liable for damage inflicted on the undertaking as a result of the work being halted in accordance with the provision in the first paragraph.
+@@ 60 § 6-4
+# Special local or regional safety representatives
+(1) Within building and construction activities, in loading and unloading work and otherwise when special conditions make it necessary, the Ministry may issue regulations providing that there shall be special local safety representatives. Such safety representatives may be given tasks, duties and rights as mentioned in §§ 6-2 and 6-3 in relation to employers at the workplace.
+(2) The Ministry may issue regulations providing that there shall be regional safety representative schemes that shall cover several undertakings within one geographical area.
+(3) Regulations under this section may include rules on how the safety representatives are appointed, which tasks they shall have, and how the expenses of their activities shall be distributed.
+@@ 61 § 6-5
+# Expenses, training, etc.
+(1) The employer shall ensure that safety representatives receive the training that is necessary to be able to perform the office in a proper manner. Safety representatives have a right to take the necessary training at courses arranged by the employees' organisations. The Ministry may by regulations set further requirements for the training.
+(2) Safety representatives shall be given the necessary time to perform the safety work in a proper manner. As a general rule, the tasks shall be performed within ordinary working hours.
+(3) The employer is responsible for expenses for training, and other expenses in connection with the work of the safety representative. Safety work that must be performed beyond the normal working hours under § 10-4 is remunerated as for overtime work.
+(4) The employer shall ensure that the office of safety representative does not entail loss of income for the safety representative or in any other way lead to a deterioration of the safety representative's working conditions or terms of employment.

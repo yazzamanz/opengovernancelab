@@ -1,0 +1,221 @@
+@@ 0 § 49
+# (duty to provide information)
+On the order of the pollution control authority, any person who possesses, does or initiates anything that may pollute or lead to waste problems is obliged, notwithstanding any duty of confidentiality, to give the pollution control authority or other public bodies the information that is necessary for the performance of tasks under the Act. When special reasons so indicate, the pollution control authority may require the information to be given by anyone who performs work for the person who has a duty to provide information under the first sentence.
+Information as mentioned in the first paragraph may also be required from other public authorities notwithstanding the duty of confidentiality that otherwise applies. The pollution control authority may decide in what form the information shall be given.
+Decisions under the first or second paragraph are made by regulations or individual decision.
+@@ 1 § 50
+# (right of inspection)
+The pollution control authority shall have unhindered access to property where pollution may arise or has arisen, or which is or may be exposed to pollution, when this is necessary for its tasks under the Act. The same applies correspondingly to activity that has led or may lead to waste problems.
+The pollution control authority may require to have presented to it, and to be allowed to examine, documents and other material that may be of significance for its tasks under the Act.
+When inspecting an enterprise, the pollution control authority shall first contact representatives of the management of the enterprise.
+Unless weighty considerations indicate otherwise, the pollution control authority shall give the enterprise a written report on the result of the inspection.
+@@ 2 § 51
+# (order to carry out investigations)
+The pollution control authority may order any person who possesses, does or initiates anything that leads to pollution, or that there is reason to believe may lead to pollution, to arrange for or pay for investigations or similar measures that may reasonably be required in order to
+a. establish whether and to what extent the activity leads or may lead to pollution,
+b. ascertain the cause or the effects of pollution that has occurred,
+c. ascertain how the pollution shall be counteracted.
+The provision in the first paragraph applies correspondingly to activity that leads, or may lead, to waste problems.
+Orders under the first and second paragraphs may be laid down by regulations or in the individual case.
+@@ 3 § 51a
+# Registration of pollution in or on real property
+The pollution control authority may register information on pollution in or on real property in the cadastre, cf. the Act on property registration.
+Before registration takes place, affected parties shall be notified.
+The pollution control authority may also register orders that concern pollution in or on real property on the cadastral unit in question.
+The Ministry may in regulations issue further provisions on registration in the cadastre, including who shall arrange for such registration.
+@@ 4 § 52
+# (approval of laboratories and methods of analysis)
+The pollution control authority may by regulations or individual decision lay down that investigations and analyses that are carried out pursuant to decisions under the Act shall be undertaken as the pollution control authority decides or must be undertaken by someone whom the pollution control authority has approved.
+@@ 5 § 52a
+# (fees)
+The pollution control authority may issue regulations on fees for the processing of permits under this Act, or regulations laid down under the Act, and for control measures that are carried out to ensure that the Act or decisions under the Act are complied with. The fees are set so that in total they do not exceed the pollution control authority's costs of the case processing or the control scheme.
+The fee constitutes grounds for enforcement by attachment.
+@@ 6 § 52b
+# Internal control
+The pollution control authority may issue regulations on internal control and internal control systems to ensure that requirements laid down in or under this Act are complied with.
+@@ 7 § 52c
+# (The EMAS scheme)
+The pollution control authority or the person authorised by the pollution control authority may issue regulations that implement the rules of the EEA Agreement on voluntary participation in an eco-management and audit scheme (the EMAS scheme).
+Decisions of the Brønnøysund Register Centre on whether an organisation shall be registered or deleted from the register under article 6 of the regulation, and decisions of the Norwegian Metrology Service to grant, extend, refuse, suspend or withdraw accreditation of environmental verifiers under article 4 nos. 4 and 5, may be appealed to the pollution control authority.
+@@ 8 § 53
+# (substantive scope)
+This chapter applies to the duty to pay compensation for pollution damage, in so far as the question of liability is not specially regulated in other legislation or in contract.
+Pollution damage means damage, nuisance or loss caused by pollution (cf. § 6). Regardless of what has been decided under § 6, light and other radiation that is or may be to the damage, loss or nuisance of the environment is also regarded as pollution here.
+The provisions of the chapter apply correspondingly to damage, nuisance or loss caused by waste (cf. § 27).
+Irrespective of any provision in or under § 5, this chapter also applies to pollution and waste from permanent transport installations and from the individual means of transport, cf. § 5 fourth paragraph.
+@@ 9 § 54
+# (geographical scope and choice of law)
+The provisions of the chapter apply to pollution damage that:
+a. occurs in Norway or Norway's economic zone,
+b. occurs outside areas as mentioned in letter (a), provided that the damage is caused by an incident or activity in Norwegian sea or land territory.
+Damage that is not covered by the scope under the first paragraph nevertheless falls within the chapter to the extent that Norwegian law of damages shall be applied under otherwise applicable choice-of-law rules.
+As regards measures to avert or limit pollution damage, it is sufficient that damage may occur in an area that the chapter covers.
+The injured party may require that the question of compensation for pollution damage shall be decided under the provisions of the state where the polluting act or activity took place.
+§ 3 third paragraph applies correspondingly.
+@@ 10 § 55
+# (liable party and basis of liability)
+The owner of real property, an object, an installation or an enterprise that causes pollution damage is liable under this chapter regardless of any fault on the owner's part, if the owner also operates, uses or occupies the property etc. In the opposite case, such liability rests solely with the person who actually operates, uses or occupies the property etc., in so far as the damage is not due to circumstances for which the owner is also liable under otherwise applicable rules on compensation.
+Any person who has contributed indirectly to pollution damage by supplying goods or services, carrying out control or supervision or in a similar manner is liable only if intent or negligence has been shown. In the assessment of fault, account shall be taken of whether the requirements that the injured party may reasonably make of the enterprise or the service have been disregarded. This provision nevertheless makes no restriction in the liability that follows from otherwise applicable rules on compensation.
+@@ 11 § 56
+# (tolerance limit)
+Compensation for pollution that is permitted may be claimed only to the extent that the pollution is unreasonable or unnecessary under the rules in the Act of 16 June 1961 no. 15 on legal relations between neighbours § 2 second to fourth paragraphs.
+Even if pollution damage does not in itself give grounds for compensation under this chapter, it may be taken into consideration in connection with a claim for compensation under the Neighbouring Properties Act.
+@@ 12 § 57
+# (extent of liability)
+Liability under the chapter covers
+a. compensation for financial loss as a result of pollution damage as mentioned in § 53,
+b. compensation for damage, loss, nuisance or expenses as a result of reasonable measures to prevent, limit, remove or mitigate pollution damage. Compensation for expenses for measures against pollution that was permitted may nevertheless not be claimed to the extent that such compensation would clearly exceed the compensation that could have been claimed if the measures had not been put into effect,
+c. compensation for damage, loss or nuisance as a result of the pollution preventing or impeding the commercial exercise of a right of public access,
+d. compensation for damage, nuisance or loss with regard to other exercise of a right of public access under the rules in § 58,
+e. compensation for loss that an employee suffers because the pollution leads to a stoppage of operations or a cutback in an enterprise in which he or she is employed. This nevertheless does not apply when the enterprise as such cannot claim compensation for its loss because the loss is too remote and unforeseeable a consequence of the pollution.
+@@ 13 § 58
+# (restoration compensation to the general public for damage that affects the non-commercial exercise of rights of public access etc.)
+For pollution that is not permitted and that prevents, impedes or limits the benefit of exercising a right of public access non-commercially, compensation may be claimed under this section, in so far as it concerns reasonable expenses for restoring the environment so that it shall be possible to exercise the right of public access to the greatest possible extent as before.
+Claims for compensation under the first paragraph are brought by the municipal pollution control authority under § 81 first paragraph letter c when the pollution damage is limited to the municipality. If the claim for compensation is directed against the municipality, or damage has been caused in several municipalities, the claim is brought by the pollution control authority at county level under § 81 first paragraph letter b. If the claim for compensation is directed against the county authority, or damage has been caused in several counties, the claim is brought by the state pollution control authority under § 81 first paragraph letter a. The Ministry may issue rules on which pollution control authorities as mentioned in § 81 first paragraph letters a and b may assert the claim.
+Claims for compensation under the first paragraph may, irrespective of whether the claim is brought by the pollution control authority, also be asserted by a private organisation or association with a legal interest in the case.
+If a party as mentioned in the third paragraph brings a claim under this section, the amount of compensation shall nevertheless accrue to the pollution control authority under the rules in the second paragraph.
+The pollution control authority decides further how the amount of compensation shall be used. Necessary legal costs that a private organisation or the like has incurred may be claimed covered from the amount.
+@@ 14 § 59
+# (several possible causes of damage)
+Any person who causes pollution that alone or together with other causes of damage may have caused the pollution damage is regarded as having caused the damage unless it is shown that another cause is more probable.
+Those who cause pollution that separately or together is sufficient to cause the pollution damage are jointly and severally liable under the Compensation Act § 5-3.
+If it is shown that other causes of damage have contributed to the damage to a predominant degree, liability for a less significant cause of damage may lapse entirely or be reduced proportionately as far as is reasonable. In the assessment, account shall be taken of the tortfeasor's contribution to the damage, the nature and extent of the tortfeasor's activity and the circumstances otherwise.
+@@ 15 § 60
+# (lump-sum compensation or periodic amounts)
+The rules in the Neighbouring Properties Act § 16 on lump-sum compensation or periodic amounts apply correspondingly to compensation under this chapter.
+@@ 16 § 61
+# (reduction of liability)
+In questions of reduction of liability for compensation as a result of damage caused to real property or things, account may be taken, in the assessment under the Compensation Act § 5-2, of the fact that the property or thing has a particularly low tolerance.
+@@ 17 § 62
+# (use of compensation where dwellings are let for residential purposes)
+Compensation for pollution damage to a flat let as a dwelling shall be used for protection against the pollution. To the extent that this is of little use to the tenants, the compensation may be used for other measures that raise the standard of the dwelling or otherwise in such a way that it also benefits the tenants.
+The Ministry issues further rules on the implementation of the first paragraph, including on necessary procedural rules.
+@@ 18 § 63
+# (duty to provide security etc.)
+In a permit under this Act or under regulations issued under the Act, it may be set as a condition that security is provided for possible liability for compensation under this chapter.
+The pollution control authority decides what security shall be required.
+The pollution control authority may issue regulations on a duty to provide security for further specified types of activity.
+The King may issue provisions on the establishment of special compensation schemes that shall cover claims covered by the chapter, including on financing, duty to contribute, right to bring legal action and settlement of claims.
+@@ 19 § 64
+# (venue in the event of joinder of claims)
+Legal action for compensation or claims that concern real property may be brought collectively in any judicial district where there is venue for one of the claims, provided that the basis for the claims is the same or substantially similar. On the same conditions, claims may be brought by several injured parties or against several tortfeasors jointly.
+@@ 20 § 73
+# (coercive fine for matters in contravention of the Act)
+To ensure that the provisions of this Act or decisions under the Act are implemented, the pollution control authority may make a decision on a coercive fine payable to the state.
+A coercive fine may be fixed when a contravention of the Act or of decisions under the Act has been discovered. The coercive fine begins to run if the person responsible exceeds the time limit for rectifying the matter that the pollution control authority has set. A coercive fine may also be fixed in advance and then runs from the time when any contravention begins. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention. A coercive fine is fixed as a running fine or a single fine. It may be laid down that the coercive fine runs for as long as the unlawful situation lasts, or that it falls due for each contravention.
+A coercive fine is imposed on the person responsible for the contravention. If the contravention has taken place on behalf of a company or another association, a foundation, a municipality, a county authority or another public institution, the coercive fine shall usually be imposed on the enterprise as such. If the contravention has taken place on behalf of an emergency response organisation established under § 42, the coercive fine may be imposed on the participating companies.
+A decision on a coercive fine constitutes grounds for enforcement by attachment.
+@@ 21 § 74
+# (immediate implementation by the pollution control authority)
+If the pollution control authority has issued an order under § 7 fourth paragraph or § 37 first or second paragraph that is not complied with by the person responsible, the pollution control authority may arrange for the measures to be put into effect.
+The pollution control authority may also arrange for the measures to be put into effect if such an order may cause the putting into effect of the measures to be delayed or if it is uncertain who is responsible.
+When putting measures into effect under the first and second paragraphs, the pollution control authority may make use of and, if necessary, cause damage to the property of the person responsible.
+The pollution control authority may issue further regulations on the implementation of measures under the first and second paragraphs.
+Intervention against acute pollution or danger of acute pollution on the high seas and in Norway's outer territorial waters shall take place in accordance with international agreements to which Norway has acceded. The pollution control authority may issue regulations on such intervention and on the implementation of such agreements in Norwegian law.
+@@ 22 § 75
+# (use of another person's property to combat pollution and waste problems and remuneration for assistance)
+When measures are implemented under §§ 7, 37, 46 and 74, the pollution control authority may decide that another person's property may be used or damaged in return for remuneration, provided that the gain is substantially greater than the damage or nuisance caused by the intervention.
+Any person who has provided assistance under § 47 first to third paragraphs and who is not responsible for the pollution is also entitled to remuneration.
+The pollution control authority is liable for remuneration under the first and second paragraphs. The state guarantees the claim.
+Municipalities that have had substantial expenses for combating acute pollution may receive remuneration from the state under further provisions laid down by the pollution control authority.
+@@ 23 § 76
+# (payment of expenses for measures against pollution and waste problems)
+The public authorities' expenses, damage or loss under § 74 may be claimed covered by the person responsible for the pollution or the waste problems. The same applies to the public authorities' expenses for remuneration under § 75. If he is unable to pay, or it is not known who is responsible, the expenses may also be claimed covered by the injured party or the person whose interests have been safeguarded by the measures.
+Interest may be charged on claims under the first paragraph first and second sentences in accordance with the Late Payment Interest Act. Interest may also be charged from the time when the expenses are incurred and until the late payment interest begins to run (interest for loss of use). When calculating interest for loss of use under the second sentence, the money market rate plus four percentage points shall be used as the interest rate.
+If the person responsible has not within a reasonable time taken measures that he is obliged to take, or if it is urgent to take the measures, the person who has put measures into effect to protect his property or mitigate damage to it may claim the expenses covered by the person responsible in so far as they have been carried out with reasonable care.
+The administrative body in question may wholly or partly waive its claim for coverage under the first paragraph if it will otherwise be to the detriment of other injured parties or it will seem unreasonable to bring the claim.
+With regard to reduction of liability under the first, second and third paragraphs, the Compensation Act § 5-2 applies correspondingly.
+Claims under this section become time-barred 5 years after the day when the measures were carried out. If the person responsible was not known when the measures were carried out, the claim becomes time-barred 5 years after the day when the creditor obtained or should have obtained necessary knowledge of the person responsible. If the pollution control authority has made a decision on a claim for reimbursement, the time limit runs from the time when the final decision was made. The claim nevertheless becomes time-barred at the latest 30 years after the measures were carried out. Otherwise the rules in the Limitation Act apply as far as they are appropriate.
+@@ 24 § 77
+# (limited right to claim expenses covered before measures have been taken)
+Claims for payment that the public authorities have under § 76 first paragraph may be claimed covered regardless of any agreement, judgment or settlement between the person responsible and other injured parties.
+When others than the public authorities claim coverage of expenses for measures against pollution of real property, and the measures have not been carried out, payment of the amount may be claimed from the person responsible only
+a. when it is obvious that the measures are not of significance for the general public or
+b. when the pollution control authority consents. Conditions may be set for such consent to ensure that the compensation is used for the purpose.
+For amounts that have been paid in conformity with the second paragraph letter a) or b), the person responsible is released from his liability to the public authorities under § 76 first paragraph.
+@@ 25 § 78
+# (criminal liability for pollution)
+A penalty of fines or imprisonment for up to 1 year or both shall be imposed on any person who intentionally or negligently
+a. possesses, does or initiates anything that may pollute in contravention of this Act or regulations issued under the Act
+b. fails to take measures that he is obliged to take under §§ 7 and 40, under regulations issued under the Act, under conditions in an individual permit under § 11, conditions in an approved emergency response plan under § 41, or under a special order issued under this Act
+c. fails to give notification under §§ 19 or 20 or to present an emergency response plan under § 41
+d. fails to comply with the pollution control authority's orders under §§ 49-51.
+If the contravention has caused danger of great damage or nuisance, or there are otherwise aggravating circumstances, imprisonment for up to 3 years may be applied. If the contravention has caused danger of serious or irreversible damage to biological diversity, or danger to human life or health, imprisonment for up to 5 years may be applied.
+@@ 26 § 79
+# (criminal liability for unlawful handling of waste)
+A penalty of fines or imprisonment for up to 1 year or both shall be imposed on any person who intentionally or negligently
+a. leaves or empties collected waste, large discarded objects or special waste, so that it may be unsightly or be to the damage or nuisance of the environment
+b. fails to comply with an order on measures against waste under § 37.
+In regulations under §§ 30 to 33 it may be laid down that intentional or negligent contravention of the regulations is punishable by fines.
+A penalty of fines or imprisonment for up to 2 years shall be imposed on any person who intentionally or negligently imports or exports waste in contravention of provisions on transboundary shipments of waste in regulations under § 32 b.
+@@ 27 § 80
+# (administrative fine)
+The pollution control authority may issue regulations on the imposition of an administrative fine on any person who
+a. possesses, does or initiates anything that may pollute in contravention of this Act or regulations issued under the Act
+b. contravenes the duty to take measures under § 7 second paragraph or an order under § 7 fourth paragraph
+c. contravenes conditions in regulations under § 9 first paragraph or a permit under § 11 first paragraph cf. § 16
+d. carries on activity without a permit in contravention of regulations under § 11 third paragraph
+e. contravenes the duty of notification under § 20 first paragraph second sentence or third paragraph first sentence or regulations under § 20 fourth paragraph
+f. contravenes the duty to take measures under § 20 first paragraph first sentence or an order under § 20 second paragraph
+g. contravenes regulations under § 24 third paragraph
+h. contravenes a prohibition in § 28 first paragraph or a duty under § 28 third paragraph
+i. contravenes § 29 first paragraph first sentence
+j. contravenes a prohibition in § 30 third paragraph second sentence, or regulations under § 30 second or third paragraph
+k. contravenes regulations or an individual decision under § 31 second paragraph
+l. attempts to contravene provisions on transboundary shipment of waste in regulations under § 32 b
+m. contravenes a duty in § 32 first paragraph first sentence
+n. contravenes regulations under § 32 a first paragraph
+o. contravenes regulations or an individual decision under § 33 first paragraph
+p. contravenes a duty in § 35 first or third paragraph or an order under § 35 fourth paragraph
+q. contravenes the duty to give warning in § 39 first or second paragraph or regulations under § 39 third paragraph, when the person in question is the person responsible for the pollution,
+r. contravenes the emergency response duty in § 40 first paragraph or regulations or an individual decision under § 40 second paragraph
+s. contravenes regulations under § 52 b.
+An administrative fine may be imposed on natural persons only for intentional or negligent contraventions.
+The pollution control authority may issue regulations on the determination of the amount of an administrative fine.
+The right to impose an administrative fine becomes time-barred 2 years after the contravention has ceased. The time limit is interrupted by the giving of advance notice or the making of a decision on an administrative fine.
+@@ 28 § 81
+# (the pollution control authorities)
+The pollution control authorities are:
+a. at national level: the King, the Ministry and the Norwegian Environment Agency,
+b. at county level: the county authority and the county governor or the person decided by the Ministry,
+c. at municipal level: the municipality.
+The King lays down which pollution control authority may make decisions under the Act. For the authority of the municipality and the county authority, § 82 applies. The Ministry may further lay down that decisions under the Act may be made by others than the pollution control authorities, including a private legal person.
+The King orders the other pollution control authorities to perform tasks under this Act. For the tasks of the municipality and the county authority, § 82 applies.
+@@ 29 § 82
+# (authority and tasks of the municipality and the county authority under the Pollution Control Act)
+The King may issue regulations to the effect that the municipality shall have authority under the Act in the areas of waste water, waste, acute pollution, local air quality, noise, contaminated ground, agriculture and local greenhouse gas emissions, in addition to what follows from chapters 4 and 5 of this Act.
+The King may issue regulations on which tasks the municipality shall perform in the areas of waste water, waste, acute pollution, local air quality and noise, in addition to what follows from chapters 4, 5 and 6 of this Act.
+The King may issue regulations on the authority and tasks of the county authority under the Act.
+At the request of the municipality, the Norwegian Environment Agency may in individual cases decide that the municipality's authority that has been assigned under the first paragraph shall instead be exercised by the Norwegian Environment Agency or the county governor.
+@@ 30 § 83
+# (delegation of authority assigned to the municipality or the county authority)
+The Local Government Act applies to the right of the municipality and the county authority to delegate.
+When special considerations so indicate, the municipal council and the county council may delegate authority to make individual decisions to, respectively, municipal/intermunicipal and county/intercounty companies.
+@@ 31 § 84
+# (request to implement measures against significant environmental damage or imminent danger of such damage)
+Anyone may request the pollution control authority to take measures under § 7.
+The pollution control authority has a duty to consider a request that has been made by a natural or legal person who is affected or is expected to be affected by significant environmental damage, or who has a sufficient interest in the case. The request must be supported by information that shows it to be probable that there is significant environmental damage in water or on land or imminent danger of such damage.
+The pollution control authority's decision on the basis of a request as mentioned in the second paragraph is an individual decision even if an order is not issued.
+@@ 32 § 85
+# (relationship to the Public Administration Act and the Services Act)
+The Public Administration Act applies with the special provisions that are given in this Act.
+The Ministry is the appeals body for decisions made by the Norwegian Environment Agency. The Norwegian Environment Agency is the appeals body for decisions made by the county governor. For decisions made by the municipality, the Public Administration Act § 28 second paragraph applies, with the exception of decisions under § 47, where the county governor is the appeals body. The Ministry may lay down another appeals body than that which follows from this paragraph and to whom appeals against decisions made by a private legal person shall go.
+The pollution control authority may issue supplementary regulations on the processing of applications under § 11, including on to whom the application shall be submitted for comment, public announcement of applications and permits and on payment for the announcement.
+The Ministry may issue regulations on case processing rules to supplement the rules in the Services Act for applications for permits under chapter 3, including on the time limit for case processing and the legal effects of exceeding the time limit. Exceptions from the Services Act § 11 second paragraph may be made only when this is justified by overriding considerations of public interest, including consideration for the interests of private persons that are worthy of protection.
+@@ 33 § 86
+# (relationship to older activities)
+The Act also applies to activity that was started before the Act enters into force. The provision in § 37 on the duty to clear up and remove waste and the like also applies to contravention of the description of the offence in § 28 that has taken place before the Act enters into force.
+It is nevertheless not necessary to apply for a new permit under § 11 for pollution for which a permit has been granted under the Watercourses Act of 15 March 1940 §§ 48 and 49, the Neighbouring Properties Act of 16 June 1961 no. 15 § 19 or the Water Protection Act of 26 June 1970 no. 75 § 6 or § 10.
+Activity that had been started when this Act entered into force and that did not need a permit under the provisions mentioned in the second paragraph may continue without a permit under § 11, cf. §§ 7 and 29. The same applies to activity that is permitted under a neighbour appraisal that was held in accordance with the Neighbouring Properties Act §§ 7 and 8 before the Act entered into force. The pollution control authority may nevertheless in regulations or an individual decision decide that activity mentioned in the first and second sentences is unlawful after a fixed time limit, if the activity does not have a permit under § 11.
+@@ 34 § 87
+# (relationship to decisions made under older legislation)
+Regulations or individual decisions laid down on the basis of statutory provisions that are repealed under § 90 remain in force until they are amended or repealed under this Act.
+@@ 35 § 88
+# (implementing provisions)
+The Ministry may issue provisions to supplement and implement this Act, including on cooperation between the pollution control authorities and other authorities.
+@@ 36 § 89
+# (commencement)
+The Act enters into force from the time decided by the King. Parts of the Act may be brought into force at different times, also in different counties and municipalities. In connection with the commencement of the Act or later, the King may set a time limit for all or individual municipalities to carry out the duties that the Act imposes on the municipalities. The same applies in respect of the road authorities in relation to § 36.
+@@ 37 § 90
+# (repeal of and amendments to other Acts)
+When the Act enters into force, the following amendments are made to other legislation: – – –

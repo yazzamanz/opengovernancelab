@@ -1,0 +1,308 @@
+@@ 0 § 7-1
+# Duty to establish a working environment committee
+(1) In an enterprise that regularly employs at least 30 employees, there shall be a working environment committee on which the employer, the employees and the occupational health service are represented. A working environment committee shall also be established in an enterprise with between 10 and 30 employees when one of the parties at the enterprise so requires. Where the working conditions so indicate, the Labour Inspection Authority may decide that a working environment committee shall be established in an enterprise with fewer than 30 employees.
+(2) The working environment committee may establish subcommittees.
+(3) The names of the persons who are members of the committee at any given time shall be made known by notices posted at the workplace.
+(4) The employer and the employees shall have an equal number of representatives on the committee. The chair of the committee shall be elected alternately by the representatives of the employer and of the employees. The representatives of the occupational health service do not have the right to vote on the committee. In the event of a tie, the chair has the casting vote.
+(5) The Ministry may issue regulations containing further rules on the working environment committee, including on its composition, election and term of office. The Ministry may issue rules to the effect that other cooperative bodies in the enterprise may, on further specified conditions, function as a working environment committee.
+@@ 1 § 7-2
+# Duties of the working environment committee
+(1) The working environment committee shall work for the achievement of a fully satisfactory working environment in the enterprise. The committee shall participate in the planning of the safety and environmental work, and shall closely follow developments in matters concerning the safety, health and welfare of the employees.
+(2) The working environment committee shall consider:
+a. matters concerning the occupational health service and the internal safety service,
+b. matters concerning training, instruction and information activities in the enterprise that are of significance for the working environment,
+c. plans that require the consent of the Labour Inspection Authority pursuant to § 18-9,
+d. other plans that may be of material significance for the working environment, such as plans for building work, purchase of machinery, rationalisation, work processes, and preventive safety measures,
+e. the establishment and maintenance of the enterprise's systematic health, environment and safety work, cf. § 3-1,
+f. health and welfare matters related to working time arrangements.
+(3) The committee may also consider matters concerning employees with reduced capacity for work, cf. § 4-6.
+(4) The committee shall review all reports on occupational diseases, occupational accidents and near-accidents, seek to find the cause of the accident or disease, and ensure that the employer takes measures to prevent recurrence. The committee shall as a general rule have access to the investigation documents of the Labour Inspection Authority and the police. When the committee finds it necessary, it may decide that investigations shall be conducted by experts or by a commission of inquiry appointed by the committee. The employer may without undue delay submit the decision to the Labour Inspection Authority for determination. The committee shall review all reports on occupational hygiene investigations and measurement results. Before the committee considers reports as mentioned in this paragraph, medical information of a personal nature shall be removed from the reports, unless the person to whom the information relates consents to its being submitted to the committee.
+(5) If the working environment committee finds it necessary in order to protect the life or health of the employees, the committee may decide that the employer shall implement specific measures to improve the working environment, within the framework of the provisions laid down in or pursuant to this Act. In order to clarify whether a health hazard exists, the committee may also decide that the employer shall carry out measurements or investigations of the working environment. The committee shall set a time limit for the implementation of the decision. If the employer does not find it possible to implement the committee's decision, the matter shall without undue delay be submitted to the Labour Inspection Authority for determination.
+(6) The working environment committee shall each year submit a report on its activities to the governing bodies of the enterprise and to the employees' organisations. The Directorate of Labour Inspection may issue further rules on the content and form of the annual report.
+(7) The Ministry may issue regulations containing further rules on the activities of the committee, including rules on procedure and on the duty of confidentiality of the members of the committee.
+@@ 2 § 7-3
+# Special local working environment committees
+(1) In building and construction activities, in loading and unloading work, and otherwise when special circumstances make it necessary, the Ministry may issue regulations to the effect that there shall be special local working environment committees. Such committees may be given duties, obligations and rights as mentioned in §§ 7-1 and 7-3 in relation to all employers at the workplace.
+(2) Regulations under this section may include rules on how the working environment committees are to be appointed, what duties they are to have and how the expenses of their activities are to be apportioned.
+@@ 3 § 7-4
+# Expenses, training, etc.
+The rules in § 6-5 apply correspondingly to members of working environment committees.
+@@ 4 § 8-1
+# Duty of information and consultation
+(1) In an enterprise that regularly employs at least 50 employees, the employer shall provide information on and discuss matters of significance for the employees' working conditions with the employees' elected representatives.
+(2) The Ministry may issue regulations on the calculation of the number of employees in the enterprise.
+@@ 5 § 8-2
+# Implementation of the duty of information and consultation
+(1) The duty of information and consultation under § 8-1 comprises:
+a. information on the current and expected development of the enterprise's activities and economic situation,
+b. information on and discussion of the current and expected staffing situation in the enterprise, including any cutbacks and the measures the employer is considering in that connection,
+c. information on and discussion of decisions that may lead to substantial changes in the organisation of work or in employment relationships.
+(2) Information under the first paragraph letter a shall be provided at an appropriate time. Information and consultation under the first paragraph letters b and c shall take place as early as possible.
+(3) The information shall be given in such a way that it is possible for the elected representatives to familiarise themselves with the matter, make an appropriate examination, assess the matter and prepare for any discussion. The discussion shall be based on information from the employer, take place at the level of management and representation that the matter indicates, and take place in a manner and with a content that are appropriate. The discussion shall be conducted in such a way that it is possible for the elected representatives to meet the employer and to receive a reasoned response to any statements they may make. Discussion under the first paragraph letter c shall aim at reaching an agreement.
+(4) The provisions of this section may be departed from by collective agreement.
+@@ 6 § 8-3
+# Confidential information
+(1) If the needs of the enterprise indicate that certain information should not be passed on, the employer may impose a duty of confidentiality on elected representatives and any advisers. The duty of confidentiality also applies after the expiry of the term of office of the person concerned.
+(2) The employer may in special cases refrain from providing information or conducting consultation if at the relevant time this would clearly cause considerable harm to the enterprise.
+(3) The elected representatives of the enterprise or one-fifth of the employees may bring a dispute concerning the employer's decision under the first and second paragraphs before the Dispute Resolution Board, cf. § 17-2. A dispute may not be brought after the information to which the decision relates has become publicly known. The Ministry may by regulations lay down further provisions on the authority of the Board and its procedure in disputes under this section.
+@@ 7 § 8-4
+# Information and consultation in groups
+(1) In groups with enterprises that together regularly employ at least 50 employees, the parent undertaking shall establish a framework for cooperation, information and consultation between the undertakings in the group and the employees in the group. The form of cooperation shall be established in consultation with a majority of the employees in the group, or with one or more local trade unions representing a majority of the employees in the group. A cooperative body or another equivalent form of cooperation may be established.
+(2) If plans for expansion, cutbacks or restructuring may be of material significance for employment in several enterprises in the group, information shall be given to and discussions held with the cooperative body under the first paragraph as early as possible.
+(3) The first paragraph second and third sentences and the second paragraph may be departed from in a collective agreement.
+(4) For the purposes of this section, a group means a parent undertaking and one or more subsidiary undertakings. An undertaking is a parent undertaking if, by reason of an agreement or through ownership, it has a controlling influence over another undertaking. An undertaking shall always be deemed to have a controlling influence if it
+a. owns so many shares or interests in another undertaking that they represent the majority of the votes that may be cast at the general meeting or equivalent body, or
+b. has the right to elect or remove more than half of the members of the board of the other undertaking.
+An undertaking over which a parent undertaking has such controlling influence is deemed to be a subsidiary undertaking. When calculating voting rights and rights to elect or remove board members, rights held by the parent undertaking and by the parent undertaking's subsidiary undertakings shall be included. The same applies to rights held by anyone acting in their own name but on behalf of the parent undertaking or a subsidiary undertaking. Municipalities, county authorities, foundations and associations may be parent undertakings under this section.
+@@ 8 § 9-1
+# Conditions for control measures in the enterprise
+(1) The employer may only implement control measures in relation to an employee when the measure has an objective justification in the circumstances of the enterprise and does not entail a disproportionate burden on the employee.
+(2) The Personal Data Act applies to the employer's processing of information about employees in connection with control measures unless otherwise provided in this or another Act.
+@@ 9 § 9-2
+# Consultation, information and evaluation of control measures
+(1) The employer is obliged as early as possible to discuss the need for, design, implementation and material alteration of control measures in the enterprise with the employees' elected representatives.
+(2) Before the measure is implemented, the employer shall give the employees affected information on:
+a. the purpose of the control measure,
+b. the practical consequences of the control measure, including how the control measure will be carried out,
+c. the expected duration of the control measure.
+(3) The employer shall, together with the employees' elected representatives, regularly evaluate the need for the control measures that are implemented.
+@@ 10 § 9-3
+# Obtaining health information on appointment
+(1) The employer may not, in advertising for new employees or in any other manner, request that applicants provide health information other than that which is necessary in order to perform the tasks associated with the position. Nor may the employer take steps to obtain health information in any other manner.
+(2) The Ministry may by regulations lay down further provisions on what information may be obtained under this section.
+@@ 11 § 9-4
+# Medical examinations of job applicants and employees
+(1) The employer may only require that medical examinations be carried out:
+a. when this follows from an Act or regulations,
+b. in connection with positions that involve particular risk,
+c. when the employer finds it necessary in order to protect life or health.
+(2) The Ministry may issue regulations on the conditions for requiring medical examinations under this section.
+@@ 12 § 9-5
+# Access to an employee's e-mail account, etc.
+The Ministry may issue regulations on the employer's right of access to an employee's e-mail account and other electronically stored material, including on when access is permitted, procedures for access and the duty to delete information.
+@@ 13 § 9-6
+# Camera surveillance
+The Ministry may issue regulations on camera surveillance in the enterprise, including on when camera surveillance may be implemented, notification that such surveillance is taking place, and the disclosure and deletion of recordings made by such surveillance.
+@@ 14 § 10-1
+# Definitions
+(1) Working time means the time when the employee is at the disposal of the employer.
+(2) Off-duty time means the time when the employee is not at the disposal of the employer.
+@@ 15 § 10-2
+# Working time arrangements
+(1) Working time arrangements shall be such that the employees are not exposed to adverse physical or mental strain, and such that it is possible to attend to safety considerations.
+(2) An employee who regularly works at night has the right to be exempted from the working time arrangement that applies to the group of employees if the person concerned needs this for health, social or other weighty welfare reasons and the exemption can be implemented without material inconvenience to the enterprise.
+(3) An employee has the right to flexible working time if this can be implemented without material inconvenience to the enterprise.
+(4) An employee who has reached the age of 62 or who for health, social or other weighty welfare reasons so needs has the right to have their working time reduced if the reduction in working time can be implemented without material inconvenience to the enterprise. When the agreed period of reduced working time is over, the employee has the right to return to the previous working time. Other things being equal, an employee with reduced working time has a preferential right to increase their working time when a position becomes vacant in the enterprise, provided that the position wholly or essentially involves the same tasks. Preferential rights under §§ 14-2 and 14-3 take precedence over the preferential right under this provision.
+@@ 16 § 10-3
+# Work schedule
+If the employees work at different times of the day, a work schedule shall be drawn up showing which weeks, days and times the individual employee is to work. The work schedule shall be drawn up in cooperation with the employees' elected representatives. Unless otherwise provided by a collective agreement, the work schedule shall be discussed with the employees' elected representatives as early as possible and no later than two weeks before its implementation. The work schedule shall be easily accessible to the employees.
+@@ 17 § 10-4
+# Normal working time
+(1) Normal working time may not exceed nine hours in the course of 24 hours and 40 hours in the course of seven days.
+(2) For work that is wholly or essentially of a passive nature, the working time may be extended by up to half of the passive periods, but not by more than two hours in the course of 24 hours and ten hours in the course of seven days. When the work is particularly passive, the Labour Inspection Authority may consent to the working time being extended beyond what is laid down in the first sentence, but such that the working time does not exceed 13 hours in the course of 24 hours. Normal working time may not exceed 48 hours in the course of seven days.
+(3) For on-call duty outside the place of work, at least 1/7 of the duty period shall as a main rule be included in normal working time, depending on how onerous the on-call arrangement is. The employer and the employees' elected representatives in an enterprise that is bound by a collective agreement may by written agreement depart from the provision in the first sentence. The Labour Inspection Authority may, at the request of the employer or the employees' elected representatives, determine another method of calculation if the calculation of the working time under the first sentence would be unreasonable in its effect.
+(4) Normal working time may not exceed nine hours in the course of 24 hours and 38 hours in the course of seven days for:
+a. semi-continuous shift work and comparable rota work,
+b. work on two shifts that is regularly carried out on Sundays and public holidays, and comparable rota work that is regularly carried out on Sundays and public holidays,
+c. work that entails that the individual employee must work at least every third Sunday,
+d. work that is mainly carried out at night.
+(5) Normal working time may not exceed nine hours in the course of 24 hours and 36 hours in the course of seven days for:
+a. fully continuous shift work and comparable rota work,
+b. work below ground in mines, tunnelling and blasting of rock chambers below ground.
+(6) For three-shift work and rota work that does not fall under the fourth or fifth paragraph and that entails that the individual employee must work at least every third Sunday, the normal working time under the first paragraph is reduced by each hour worked on a Sunday or public holiday, cf. § 10-10 first paragraph, being counted as equal to 1 hour and 10 minutes, and each hour worked at night, cf. § 10-11 first paragraph, being counted as equal to 1 hour and 15 minutes, down to 36 hours in the course of seven days. Normal working time may in any event not exceed nine hours in the course of 24 hours and 38 hours in the course of seven days.
+@@ 18 § 10-5
+# Calculation of average normal working time
+(1) The employer and the employee may agree in writing that normal working time may be arranged such that, in the course of a period of no more than 52 weeks, it is on average no longer than prescribed in § 10-4, but such that normal working time does not exceed ten hours in the course of 24 hours and 48 hours in the course of seven days. The limit of 48 hours in the course of seven days may be calculated as an average over a period of eight weeks, nevertheless such that normal working time does not exceed 50 hours in any single week.
+(2) The employer and the employees' elected representatives in an enterprise that is bound by a collective agreement may agree in writing that normal working time shall be arranged such that, in the course of a period of no more than 52 weeks, it is on average no longer than prescribed in § 10-4, but such that normal working time does not exceed 12.5 hours in the course of 24 hours and 48 hours in the course of seven days. The limit of 48 hours in the course of seven days may be calculated as an average over a period of eight weeks, nevertheless such that normal working time does not exceed 54 hours in any single week. When entering into an agreement that entails that normal working time exceeds 10 hours in the course of 24 hours, particular weight shall be attached to the health and welfare of the employees.
+(3) The Labour Inspection Authority may consent to normal working time, in the course of a period of no more than 26 weeks, being on average no longer than prescribed in § 10-4, but such that total working time does not exceed 13 hours in the course of 24 hours and 48 hours in the course of seven days. The limit of 48 hours may be calculated as an average over a period of eight weeks. Before the Labour Inspection Authority makes its decision, the arrangement of the working time shall be discussed with the employees' elected representatives. Minutes of the discussions and a draft work schedule shall be enclosed with the application. In making its decision, the Labour Inspection Authority shall attach particular weight to the health and welfare of the employees.
+@@ 19 § 10-6
+# Overtime
+(1) Work in excess of agreed working time may not be carried out unless there is a particular and time-limited need for it.
+(2) If the work for any employee extends beyond the statutory limit for normal working time, the excess is regarded as overtime work.
+(3) Before work as mentioned in this section is commenced, the employer shall, if possible, discuss the necessity of it with the employees' elected representatives.
+(4) Overtime work may not exceed ten hours in the course of seven days, 25 hours in four consecutive weeks and 200 hours within a period of 52 weeks.
+(5) The employer and the employees' elected representatives in an enterprise that is bound by a collective agreement may agree in writing on overtime work of up to 20 hours in the course of seven days, but such that total overtime work does not exceed 50 hours in four consecutive weeks. Overtime work may not exceed 300 hours within a period of 52 weeks.
+(6) The Labour Inspection Authority may, on application, in special cases permit total overtime work of up to 25 hours in the course of seven days and 200 hours in the course of a period of 26 weeks. Minutes of the discussions, cf. the third paragraph, shall be enclosed with the application. If the enterprise submits an application for overtime within the limits in the fifth paragraph, the reason why the matter has not been resolved by agreement with the elected representatives shall always be stated. In making its decision, the Labour Inspection Authority shall attach particular weight to the health and welfare of the employees.
+(7) Overtime work in excess of the limits in the fourth paragraph may only be imposed on employees who have declared themselves willing to perform it in the individual case.
+(8) Total working time may not exceed 13 hours in the course of 24 hours or 48 hours in the course of seven days. The limit of 48 hours in the course of seven days may be calculated as an average over a period of eight weeks, nevertheless such that total working time under § 10-5 second paragraph and § 10-6 fifth paragraph does not exceed 69 hours in any single week.
+(9) The employer and the employees' elected representatives in an enterprise that is bound by a collective agreement may agree in writing on exceptions from the limit of 13 hours in the eighth paragraph, but such that total working time does not exceed 16 hours in the course of 24 hours. The employee shall in that case be ensured corresponding compensatory rest periods or, where this is not possible, other appropriate protection.
+(10) An employee has the right to be exempted from performing work in excess of agreed working time when the person concerned so requests for health reasons or weighty social reasons. The employer is also otherwise obliged to exempt an employee who so requests when the work can without harm be postponed or performed by others.
+(11) For overtime work, a supplement shall be paid in addition to the pay the employee receives for corresponding work during normal working time. The supplement shall be at least 40 per cent.
+(12) The employer and the employee may agree in writing that overtime hours shall wholly or partly be taken out in the form of off-duty time at an agreed time.
+@@ 20 § 10-7
+# Record of working time
+There shall be a record showing how much the individual employee has worked. The record shall be accessible to the Labour Inspection Authority and the employees' elected representatives.
+@@ 21 § 10-8
+# Daily and weekly off-duty time
+(1) An employee shall have at least 11 hours of continuous off-duty time in the course of 24 hours. The off-duty period shall be placed between two main periods of work.
+(2) An employee shall have a continuous off-duty period of 35 hours in the course of seven days.
+(3) The employer and the employees' elected representatives in an enterprise that is bound by a collective agreement may agree in writing on exceptions from the provisions in the first and second paragraphs. Such an agreement may only be entered into if the employee is ensured corresponding compensatory rest periods or, where this is not possible, other appropriate protection. An off-duty period shorter than 8 hours in the course of 24 hours or 28 hours in the course of seven days may not be agreed. The limit of 8 hours does not apply when work in excess of agreed working time (cf. § 10-6 first paragraph) or work when called out during on-call duty outside the place of work is necessary in order to avoid serious disruption of operations. In an enterprise that is not bound by a collective agreement, the employer and the employees' representatives may on the same conditions agree in writing on work during the off-duty period when this is necessary in order to avoid serious disruption of operations.
+(4) Off-duty time as mentioned in the second paragraph shall as far as possible include Sunday. An employee who has performed work on a Sunday or public holiday shall be off duty on the following Sunday or public holiday. The employer and the employee may agree in writing on a working time arrangement that on average gives the employee off-duty time every other Sunday and public holiday over a period of 26 weeks, nevertheless such that the weekly day off falls on a Sunday or public holiday at least every fourth week.
+(5) The Ministry may by regulations lay down a distribution of the days off that departs from the rules in the fourth paragraph.
+@@ 22 § 10-9
+# Breaks
+(1) An employee shall have at least one break if the daily working time exceeds five and a half hours. The breaks shall together amount to at least half an hour if the daily working time is at least eight hours. If the employee cannot freely leave the workplace during the break, or where there is no satisfactory break room, the break shall be regarded as part of the working time. When circumstances make it necessary, the break may be postponed.
+(2) When an employee works more than two hours after the end of normal working time, the employee shall be given a break of at least half an hour. The break is regarded as part of the working time. A break placed after the end of normal working time is remunerated as overtime work, but is not included in the number of hours of overtime it is permitted to work under § 10-6. When circumstances make it necessary, the break may be shortened or postponed.
+@@ 23 § 10-10
+# Work on Sundays
+(1) There shall be off-duty time from 1800 hours on the day before a Sunday or public holiday until 2200 hours on the day before the next working day. On Christmas Eve, Easter Eve and Whitsun Eve there shall be off-duty time from 1500 hours until 2200 hours on the day before the next working day. Work within these periods is regarded as work on Sundays and public holidays.
+(2) Work on Sundays and public holidays is not permitted unless the nature of the work makes it necessary.
+(3) The employer shall discuss the need for work on Sundays and public holidays with the employees' elected representatives before it is commenced.
+(4) In an enterprise that is bound by a collective agreement, the employer and the employee's elected representatives may enter into a written agreement on work on Sundays and public holidays if there is a particular and time-limited need for this.
+(5) The employer and the employee may enter into a written agreement on work on Sundays and public holidays apart from the cases mentioned in this section, in return for corresponding time off on other days which according to the employee's religion are holidays or holy days. Such an agreement may be entered into without regard to the provisions of § 10-8 fourth paragraph.
+@@ 24 § 10-11
+# Night work
+(1) Work between 2100 hours and 0600 hours is night work. The employer and the employee's elected representatives at an enterprise that is bound by a collective agreement may determine in writing another period of at least eight hours that includes the time between 0000 hours and 0600 hours. Work on two shifts that is placed between 0600 hours and 0000 hours is not regarded as night work.
+(2) Night work is not permitted unless the nature of the work makes it necessary.
+(3) The employer and the employee may enter into a written agreement that the employee may, on their own initiative, perform work between 2100 hours and 2300 hours.
+(4) At an enterprise that is bound by a collective agreement, the employer and the employee's elected representatives may enter into a written agreement on night work if there is a particular and time-limited need for this.
+(5) The employer shall discuss the necessity of night work with the employee's elected representatives before it is commenced.
+(6) The normal working time of an employee who regularly works more than three hours at night shall on average not exceed eight hours in the course of 24 hours. The average shall be calculated over four weeks. The minimum period of weekly off-duty time in § 10-8 second paragraph shall not be included in calculating the average.
+(7) The working time of an employee who works more than three hours at night shall not exceed eight hours in the course of 24 hours if the work involves a particular risk or considerable physical or mental strain.
+(8) An employee who mainly performs work at night shall be offered a health check before taking up the work and thereafter at regular intervals.
+(9) The employer and the employee's elected representatives at enterprises that are bound by a collective agreement may agree in writing that the provisions in the sixth and seventh paragraphs shall be departed from. The employees shall in that case be ensured corresponding compensatory rest periods or, where this is not possible, other appropriate protection.
+@@ 25 § 10-12
+# Exceptions
+(1) The provisions of this chapter do not apply to an employee in a leading position, with the exception of § 10-2 first, second and fourth paragraphs.
+(2) The provisions of this chapter do not apply to employees in particularly independent positions, with the exception of § 10-2 first, second and fourth paragraphs.
+(3) The provisions of this chapter may be departed from for work that by reason of natural events, accident or other unforeseen occurrences must be carried out in order to avert danger or damage to life or property. In that case the employees shall be ensured corresponding compensatory rest periods or, where this is not possible, other appropriate protection.
+(4) A trade union with the right of nomination under the Labour Disputes Act or the Public Service Labour Disputes Act may, with the exception of § 10-2 first, second and fourth paragraphs, and § 10-11 eighth paragraph, enter into a collective agreement that departs from the provisions of this chapter. Exceptions from § 10-8 first and second paragraphs and § 10-11 sixth and seventh paragraphs are conditional on the employees being ensured corresponding compensatory rest periods or, where this is not possible, other appropriate protection. For the use of overtime under such a collective agreement, the conditions in § 10-6 first paragraph apply. The employee must consent to the overtime work in the individual case. The requirement of individual consent applies correspondingly where a collective agreement is entered into on a total average working time of over 48 hours in the course of seven days in the course of one year.
+(5) If an agreement has been entered into as mentioned in §§ 10-5 second paragraph, 10-6, 10-8 third paragraph, 10-10, 10-11 first, fourth or ninth paragraph or § 10-12 fourth paragraph, and a majority of the employees are bound by the agreement, the employer may make the agreement's provisions on working time applicable to all employees who perform work of the kind covered by the agreement.
+(6) The Labour Inspection Authority may consent to working time arrangements that depart from § 10-8 and § 10-10 second paragraph when there is a long distance between the place of work and the employee's place of residence. Such consent may only be given if it is of significance for safety to facilitate a comprehensive regulation of the working time arrangements at the workplace. Departure from § 10-8 first and second paragraphs is conditional on the employees being ensured compensatory rest or, where this is not possible, other appropriate protection.
+(7) The Labour Inspection Authority may consent to working time arrangements that depart from § 10-8 first and second paragraphs and the limit of 13 hours in § 10-5 third paragraph for health and care work and for guard and surveillance work where the work is wholly or partly of a passive nature (cf. § 10-4 second paragraph). Such consent may only be given if the employees are ensured compensatory rest or, where this is not possible, other appropriate protection.
+(8) If the work is of so special a nature that it is difficult to adapt it to the provisions of this chapter, the Ministry may by regulations issue special rules and lay down exceptions from these provisions.
+@@ 26 § 10-13
+# Dispute resolution
+Disputes between the employer and the employee concerning the application of the provisions of § 10-2 second, third and fourth paragraphs and § 10-6 tenth paragraph shall be decided by the Dispute Resolution Board, cf. § 17-2.
+@@ 27 § 11-1
+# Prohibition of child labour
+(1) Children who are under 15 years of age or subject to compulsory schooling shall not perform work that falls under this Act, except
+a. cultural or similar work,
+b. light work, where the child has reached the age of 13,
+c. work that forms part of the child's schooling or of practical vocational guidance approved by the school authorities, where the child has reached the age of 14.
+(2) The Ministry may by regulations lay down further provisions on what kinds of work are to be permitted under the first paragraph. Further conditions may be laid down for such work.
+(3) Persons under 18 years of age may not perform work that may be harmful to their safety, health, development or schooling. The Ministry may by regulations determine what kinds of work are covered by this prohibition and lay down provisions on the keeping of lists of employees under 18 years of age.
+@@ 28 § 11-2
+# Working time
+(1) The working time of persons under 18 years of age shall be arranged such that it does not interfere with schooling or prevent them from benefiting from the teaching.
+(2) For children who are under 15 years of age or subject to compulsory schooling, the working time shall not exceed:
+a. 2 hours a day on days with teaching and 12 hours a week in weeks with teaching,
+b. 7 hours a day on days without teaching and 35 hours in weeks without teaching,
+c. 8 hours a day and 40 hours a week for total working and school time where the work forms part of an arrangement of alternating theoretical and practical education.
+(3) For young persons between 15 and 18 years of age who are not subject to compulsory schooling, the working time shall not exceed 8 hours a day and 40 hours a week.
+(4) In the case of employment with more than one employer, the working time shall be calculated as a total. The employer is obliged to obtain knowledge of the working time with any other employers.
+(5) The Ministry may by regulations lay down exceptions from
+a. the second paragraph letter a for cultural or similar work, and
+b. the second paragraph letter c and the third paragraph, if there are special grounds.
+Regulations under this paragraph may contain conditions.
+@@ 29 § 11-3
+# Prohibition of night work
+(1) Children who are under 15 years of age or subject to compulsory schooling shall not work between 2000 hours and 0600 hours.
+(2) Young persons between 15 and 18 years of age who are not subject to compulsory schooling shall have an off-duty period of at least 8 hours that includes the time between 2300 hours and 0600 hours. Work between 2100 hours and 2300 hours is night work and is not permitted unless the nature of the work makes it necessary or there is a particular and time-limited need for night work.
+(3) The second paragraph does not apply to work that by reason of natural events, accident or other unforeseen occurrences must be carried out in order to avert danger or damage to life or property, and it is strictly necessary to use the young person concerned in the work. Young persons who take part in this work shall have a subsequent compensatory rest period.
+(4) The Ministry may by regulations determine that the off-duty period may be shorter for certain types of work, and lay down further rules on this, including conditions.
+@@ 30 § 11-4
+# Health checks
+(1) The employer shall ensure that young persons who are assigned to night work pursuant to § 11-3 fourth paragraph are offered a health check before taking up the work and thereafter at regular intervals.
+(2) The Ministry may issue regulations on the conduct of the health check, and lay down rules on health checks in other cases where the work makes particular demands on the employee's health or physical attributes.
+@@ 31 § 11-5
+# Breaks and time off
+(1) Persons under 18 years of age shall have a rest break of at least half an hour, if possible continuous, if the daily working time exceeds four and a half hours.
+(2) Within each period of 24 hours there shall be a continuous off-duty period of at least:
+a. 14 hours for children who are under 15 years of age or subject to compulsory schooling,
+b. 12 hours for young persons between 15 and 18 years of age who are not subject to compulsory schooling.
+(3) Persons under 18 years of age shall have a continuous off-duty period of at least 48 hours in the course of seven days. The off-duty period shall as far as possible be placed on a Sunday or public holiday.
+(4) Persons under 18 years of age who attend school shall have at least four weeks of holiday a year, of which at least two weeks during the summer holidays.
+(5) The Ministry may in special cases by regulations lay down exceptions from the rules in the second, third and fourth paragraphs.
+@@ 32 § 12-1
+# Antenatal check-ups
+An employee who is pregnant has the right to time off work with pay in connection with antenatal check-ups if such examinations cannot reasonably take place outside working time.
+@@ 33 § 12-2
+# Pregnancy leave
+An employee who is pregnant has the right to leave of absence for up to twelve weeks during the pregnancy.
+@@ 34 § 12-3
+# Care leave
+(1) In connection with the birth, the father has the right to two weeks' leave of absence in order to assist the mother. If the parents do not live together, the right to leave of absence may be exercised by another person who assists the mother.
+(2) Adoptive parents and foster parents have the right to two weeks' leave of absence in connection with taking over the care of the child. This does not apply in the case of adoption of a stepchild or if the child is over 15 years of age.
+@@ 35 § 12-4
+# Maternity leave
+After the birth, the mother shall have leave of absence for the first six weeks, unless she produces a medical certificate stating that it is better for her to return to work.
+@@ 36 § 12-5
+# Parental leave
+(1) The parents have the right to leave of absence under the rules in this section and in §§ 12-2 and 12-4 for a total of twelve months. The parents have in any event the right to leave of absence when parental benefit is paid from the National Insurance scheme.
+(2) Each of the parents has, in addition to leave of absence under the first paragraph, the right to leave of absence for up to twelve months for each birth. This leave must be taken immediately after the parents' leave of absence under the first paragraph. An employee who has partial leave of absence under § 12-6 nevertheless does not have the right to leave of absence under this paragraph.
+(3) Unless both parents have care of the child, the right to leave of absence under the first paragraph may be exercised by another person who has care of the child. An employee who has sole care of the child has the right to up to two years' leave of absence under the second paragraph.
+(4) Adoptive parents and foster parents have the right to leave of absence under this section when care of the child is taken over. The same applies to an employee who has or is granted parental responsibility when the other parent dies, and who has had less than usual contact with the child. The right to leave of absence does not apply in the case of adoption of a stepchild or if the child is over 15 years of age.
+@@ 37 § 12-6
+# Partial leave of absence
+(1) Leave of absence under §§ 12-2, 12-4 and 12-5 first paragraph may be taken as partial leave of absence.
+(2) Partial leave of absence is based on an agreement between the employer and the employee. The employee's wishes as to how the partial leave of absence is to be taken shall be met unless this causes material inconvenience to the enterprise. The employee has the right to be assisted by an elected representative or other representative. An agreement on partial leave of absence may be amended or terminated when special grounds make it necessary.
+(3) Partial leave of absence must be taken within a time frame of three years.
+@@ 38 § 12-7
+# Duty to give notice
+The employer shall be given notice of leave of absence under §§ 12-2 to 12-6 as soon as possible and no later than one week in advance in the case of absence exceeding two weeks, no later than four weeks in advance in the case of absence exceeding twelve weeks and no later than twelve weeks in advance in the case of absence exceeding one year. Failure to observe the time limits does not entail that the employee must postpone the leave of absence if the leave is necessary by reason of circumstances of which the employee was not aware on expiry of the time limit.
+@@ 39 § 12-8
+# Time off for breastfeeding
+(1) A woman who is breastfeeding her child may demand the time off she needs for that reason. The time off may, for example, be taken for at least half an hour twice daily or as a reduction in working time of up to one hour each day.
+(2) A woman who has time off for breastfeeding under the first paragraph has, during the child's first year of life, the right to pay for up to one hour on working days with agreed working time of seven hours or more.
+@@ 40 § 12-9
+# Illness of a child or childminder
+(1) An employee who has care of a child has the right to leave of absence:
+a. for necessary supervision of the child when it is ill,
+b. if the child is to be accompanied to a medical examination or other follow-up in connection with illness, or
+c. if the person who has the daily care of the child is ill or has leave of absence under this section on account of another child.
+(2) The right to leave of absence under this section applies up to and including the calendar year in which the child reaches the age of 12. The employee has the right to leave of absence for up to 10 days each calendar year or up to 15 days if the employee has care of more than two children.
+(3) If the child has a chronic illness, a long-term illness or a disability and there is therefore a marked increase in the risk of the employee being absent from work, the employee has the right to time off under the first paragraph for up to 20 days each calendar year. The right to leave of absence applies up to and including the calendar year in which the child reaches the age of 18. The employee also has the right to leave of absence in order to participate in training at an approved health institution or public resource centre in order to be able to care for and treat the child.
+(4) An employee who has care of a child has the right to leave of absence if:
+a. the child is admitted to a health institution and the employee stays at the health institution,
+b. the child has been discharged from a health institution and the employee must be at home because the child needs continuous supervision and nursing, or
+c. the child has a life-threatening or other very serious illness or injury.
+In the case of leave of absence under letters a and b, the age limits in the second and third paragraphs apply. The right to leave of absence under letter c applies up to and including the calendar year in which the child reaches the age of 18, but regardless of age if the child has an intellectual disability.
+(5) The employee has in any event the right to leave of absence when care benefit, attendance allowance or training allowance is paid from the National Insurance scheme.
+(6) An employee who has sole care of a child has the right to twice as many days of leave of absence as under the second and third paragraphs. The same applies if two persons share the care, but one of them is prevented for a long period from supervising the child by reason of disability, admission to a health institution as a long-term patient, being in prison, performing compulsory military service or corresponding circumstances. The right to leave of absence may be transferred, by up to half of the days each calendar year, to a mother or father with a right of contact or to the person with whom the employee lives and who does not have care of children of their own.
+@@ 41 § 12-10
+# Care for and nursing of close relatives and other close persons
+An employee who nurses a close relative or other close person at home in the final stage of life has the right to leave of absence for 60 days for the nursing of each such person.
+An employee has the right to leave of absence for up to 10 days each calendar year in order to provide necessary care to parents, a spouse, a cohabitant or a registered partner. The same applies to necessary care for a disabled or chronically ill child from and including the calendar year after the child reached the age of 18 when the employee has had such care of the child as mentioned in § 12-9 third paragraph. The Ministry may issue regulations on documentation of necessary care.
+@@ 42 § 12-11
+# Educational leave
+(1) An employee who has been in working life for at least three years and who has been employed by the employer for the last two years has the right to full or partial leave of absence for up to three years in order to participate in organised educational courses. Education beyond primary and lower secondary school or upper secondary level must be vocationally related in order to give the right to leave of absence. Vocationally related education comprises all types of continuing and further education relevant to the labour market.
+(2) Leave of absence may nevertheless not be demanded when it would be an obstacle to the employer's responsible planning of operations and allocation of personnel.
+(3) An employee who has had educational leave does not have the right to new educational leave until there has elapsed
+a. twice as long a time as the duration of the preceding leave and
+b. at least one year from the commencement of the preceding leave, except in the case of educational leave for courses of less than one month's duration.
+(4) An employee who wishes to exercise the right to educational leave must give the employer written notice of this. The notice shall contain information on the academic or vocational content of the education, its duration and any admission to an educational institution. If it concerns education beyond primary and lower secondary school or upper secondary level, reasons must be given for its vocational relevance.
+(5) An employer who wishes to assert that the conditions for educational leave are not met shall as soon as possible and no later than within six months notify the employee of this in writing. If the leave of which notice has been given is shorter than six months, such notification shall be given within three months after the notice has been received, but within two months when the leave of which notice has been given is shorter than one month. Until a reply is given, the employer shall on request inform the employee of what is being done to facilitate the leave, if possible.
+(6) The Ministry may by regulations wholly or partly exempt enterprises from the provisions of this section.
+@@ 43 § 12-12
+# Military service, etc.
+(1) An employee has the right to leave of absence in connection with compulsory or voluntary military service or similar general national defence service. The same applies in the case of voluntary service of a total duration of 24 months in forces organised by Norwegian authorities for participation in international peace operations, if the employee notifies the employer of this as soon as possible after having entered into a binding agreement on service in such forces.
+(2) An employee who wishes to continue in the position after the service shall notify the employer before the service begins. The employer is not obliged to take the employee back into work until one month after receipt of notice of the day from which the employee can resume work.
+@@ 44 § 12-13
+# Public office
+An employee has the right to leave of absence from work to the extent necessary to comply with a statutory duty to attend meetings of public bodies.
+@@ 45 § 12-14
+# Dispute resolution
+Disputes concerning the right to leave of absence under this chapter shall be decided by the Dispute Resolution Board, cf. § 17-2.
+@@ 46 § 12-15
+# Religious holidays
+The right to leave of absence on religious holidays for an employee who has religious holy days other than the public holidays is governed by the Religious Communities Act § 18.
+@@ 47 § 12-16
+# Regulations in the event of an outbreak or danger of an outbreak of a communicable disease hazardous to public health
+In the event of an outbreak or danger of an outbreak of a communicable disease hazardous to public health, the Ministry may issue regulations on the right to leave of absence that depart from the provisions of this chapter. Such regulations may be given effect for as long as the outbreak or the danger of an outbreak exists.
+@@ 48 § 13-1
+# Prohibition of discrimination
+(1) Direct and indirect discrimination on the basis of political views, membership of an employees' organisation or age is prohibited.
+(2) Harassment and instructions to discriminate against persons on grounds mentioned in the first paragraph are deemed to be discrimination.
+(3) The provisions of this chapter apply correspondingly in the case of discrimination against an employee who works part-time or is temporarily employed.
+(4) In the case of discrimination on the basis of gender, pregnancy, leave of absence in connection with birth and adoption, care responsibilities, ethnicity, religion, belief, disability, sexual orientation, gender identity or gender expression, the Equality and Anti-Discrimination Act applies.
+@@ 49 § 13-2
+# What the chapter covers
+(1) The provisions of this chapter apply to all aspects of the employment relationship, including:
+a. advertising of a position, appointment, relocation and promotion,
+b. training and other competence development,
+c. pay and working conditions,
+d. termination.
+(2) The provisions of this chapter apply correspondingly to the employer's selection and treatment of independent contractors and hired workers.
+(3) The provisions of this chapter apply correspondingly to enrolment in and participation in an employees', employers' or professional organisation. This also applies to advantages that such organisations give their members.
+(4) The provisions of this chapter do not apply to differential treatment that is due to membership of an employees' organisation as regards pay and working conditions in collective agreements.

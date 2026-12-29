@@ -1,0 +1,293 @@
+@@ 0 § 13-3
+# Exceptions from the prohibition of discrimination
+(1) Differential treatment that has an objective purpose, does not involve a disproportionate intervention in relation to the person or persons so treated and is necessary for the performance of work or a profession, shall not be regarded as discrimination under this Act.
+(2) Differential treatment that is necessary in order to achieve an objective purpose and that does not involve a disproportionate intervention in relation to the person or persons so treated is not contrary to the prohibition of indirect discrimination, discrimination on the basis of age or discrimination against an employee who works part-time or is temporarily employed.
+(3) The Ministry may by regulations issue further provisions on the scope of the exception from the prohibition of age discrimination in the second paragraph.
+@@ 1 § 13-4
+# Obtaining of information on appointment
+(1) The employer must not, when advertising for new employees or in any other manner, request that applicants shall provide information on their views on political questions or on whether they are members of employees' organisations. Nor must the employer take steps to obtain such information in any other manner.
+(2) The prohibition in the first paragraph does not apply if the obtaining of information on applicants' views on political questions or on whether they are members of an employees' organisation is justified by the nature of the post, or if it is part of the purpose of the enterprise in question to promote particular political views and the employee's post will be of significance for the fulfilment of the purpose. If such information will be required, this must be stated when the post is advertised.
+(3) Nor may the employer obtain information as specified in the Equality and Anti-Discrimination Act § 30.
+@@ 2 § 13-6
+# Positive differential treatment
+Special treatment that contributes to promoting equal treatment is not contrary to the provisions of this chapter. The special treatment shall cease when its purpose has been achieved.
+@@ 3 § 13-7
+# Duty to provide information
+A job applicant who considers that he or she has been passed over in contravention of the provisions of this chapter may demand that the employer provide written information on the education, experience and other clearly ascertainable qualifications for the work held by the person who was appointed.
+@@ 4 § 13-8
+# Burden of proof
+If an employee or job applicant presents information that gives reason to believe that discrimination has taken place in contravention of a provision of this chapter, the employer must substantiate that such discrimination or retaliation has nevertheless not taken place.
+@@ 5 § 13-9
+# Effects of breach of the prohibition of discrimination
+(1) A person who has been discriminated against in contravention of § 13-1 may claim redress and compensation irrespective of whether the employer can be blamed for the discrimination. The compensation shall cover financial loss resulting from the discrimination. Redress for non-financial damage is set at the amount that is reasonable in view of the extent and nature of the damage, the circumstances of the parties and the circumstances otherwise.
+(2) Provisions in collective agreements, employment agreements, regulations, articles of association, etc. that are contrary to this chapter are invalid.
+@@ 6 § 13-10
+# Right of organisations to act as agent
+An organisation whose purpose is, wholly or partly, to work against discrimination on grounds mentioned in § 13-1 first paragraph may be used as agent in administrative cases under this chapter.
+@@ 7 § 14-1
+# Information on vacant posts in the enterprise
+The employer shall inform the employees of vacant posts in the enterprise. Hired employees shall be informed correspondingly.
+@@ 8 § 14-1b
+# Full-time and part-time appointment
+(1) As a main rule, employees shall be appointed full-time.
+(2) Before the employer makes a decision on appointment to a part-time post, the employer shall document in writing the need for part-time appointment. The documentation shall be available to the employees' elected representatives, and the question of part-time appointment shall be discussed with the elected representatives.
+@@ 9 § 14-2
+# Preferential right to a new appointment
+(1) An employee who has been dismissed owing to circumstances relating to the enterprise has a preferential right to a new appointment in the same enterprise, unless the post is one for which the employee is not qualified. If the employer belongs to a group of companies, cf. § 8-4 fourth paragraph, the employee has in addition a preferential right to a new appointment in other enterprises in the group, unless the post is one for which the employee is not qualified. The preferential right under the second sentence lapses if the employee does not accept an offer of other suitable work under § 15-7 third paragraph.
+(2) The preferential right also applies to an employee who is temporarily employed and who, owing to circumstances relating to the enterprise, is not offered continued employment. This nevertheless does not apply to an employee who is temporarily employed as a substitute under § 14-9 second paragraph letter b. The preferential right also applies to an employee who has accepted an offer of a reduced post instead of dismissal.
+(3) The preferential right applies to an employee who has been employed in the enterprise for a total of at least 12 months in the last two years.
+(4) The preferential right applies from the time notice of dismissal is given and for one year from the expiry of the period of notice, but from the time notice of dismissal is given and for two years from the expiry of the period of notice if the employment relationship is terminated in the period from 1 July 2021 up to and including 31 December 2021 owing to effects of the Covid-19 pandemic.
+(5) The preferential right lapses if the employee has not accepted an offer of appointment to a suitable post no later than 14 days after the offer was received. An employee who has not accepted an offer of appointment to a suitable post under the first paragraph second sentence nevertheless has a preferential right under the first paragraph first sentence.
+(6) If several persons have a preferential right to a post, the employer is obliged to follow the same rules for selection as those that apply to dismissals owing to cutbacks in operations or rationalisation measures.
+(7) The rules in this section apply correspondingly to an employee who has been dismissed in connection with the bankruptcy of the enterprise. This applies only when the enterprise is continued or resumed and, having regard to location, nature, scope and the like, it must be regarded as a continuation of the original enterprise.
+(8) The sixth paragraph does not apply in the event of bankruptcy, public administration of the insolvent estate of a deceased person or transfer of an enterprise after debt negotiations have been opened.
+@@ 10 § 14-3
+# Preferential right of part-time employees
+(1) Part-time employees have a preferential right to an extended post rather than the employer making a new appointment or hiring in the enterprise. The preferential right may also apply to part of a post.
+(2) Part-time employees have a preferential right to extra shifts and the like in the enterprise rather than the employer appointing or hiring employees for this work. After discussions with the employees' elected representatives, the employer may limit the area within which the preferential right under this paragraph may be exercised to one or more units with a total of at least 30 employees. By agreement with the elected representatives, a different or narrower area may be laid down. The preferential right under this paragraph also applies to temporary part-time employees.
+(3) A preferential right under this section is conditional on the employee being qualified and on the exercise of the preferential right not involving significant inconvenience for the enterprise.
+(4) Before the employer makes a decision on appointment to a post to which an employee claims a preferential right under the first paragraph, the question shall, as far as is practicable, be discussed with the employee, unless the employee himself or herself does not wish this.
+(5) A preferential right under § 14-2, with the exception of § 14-2 first paragraph second sentence and second paragraph first sentence, takes precedence over the preferential right of part-time employees.
+(6) Disputes concerning the preferential right of part-time employees under the first paragraph are decided by the Dispute Resolution Board, cf. § 17-2.
+@@ 11 § 14-4
+# Effects of breach of the rules on preferential rights
+(1) If the court finds that a person with a preferential right should have been appointed to a particular post, the court shall, on the claim of the person with the preferential right, give judgment for appointment to the post, unless this is found to be unreasonable.
+(2) In the event of breach of the rules on preferential rights, the employee may claim compensation. The compensation is determined in accordance with § 15-12 second paragraph.
+@@ 12 § 14-4a
+# Right of part-time employees to a post corresponding to actual working hours
+(1) Part-time employees who in the last 12 months have regularly worked in excess of agreed working hours have a right to a post corresponding to actual working hours in this period, unless the employer can document that the need for the additional work no longer exists. The twelve-month period shall be calculated on the basis of the time when the employee made his or her claim.
+(2) Disputes concerning rights under this provision are decided by the Dispute Resolution Board, cf. § 17-2.
+@@ 13 § 14-4b
+# Effects of breach of the right of part-time employees to a post corresponding to actual working hours
+(1) If the court finds that a part-time employee has a right to a post corresponding to actual working hours under the provision in § 14-4 a, the court shall, on the claim of the part-time employee, give judgment for appointment to such a post.
+(2) In the event of breach of the provision on the right to a post corresponding to actual working hours under § 14-4 a, the employee may claim compensation.
+@@ 14 § 14-5
+# Requirement of a written employment agreement
+(1) A written employment agreement shall be entered into in all employment relationships. The employer shall draw up a draft employment agreement in accordance with § 14-6. The employee has the right to be assisted by an elected representative or other representative both when the employment agreement is drawn up and when it is amended.
+(2) In employment relationships with a total duration of more than one month, a written employment agreement shall be in place as soon as possible and no later than seven days after the employment relationship began.
+(3) In employment relationships of shorter duration than one month or in the case of hiring out of labour, a written employment agreement shall be entered into immediately.
+@@ 15 § 14-6
+# Minimum requirements for the content of the written employment agreement
+(1) The employment agreement shall contain information on matters of significant importance in the employment relationship, including:
+a. the identity of the parties,
+b. the workplace. If there is no fixed workplace or main workplace, the employment agreement shall provide information that the employee works at various locations or may freely determine his or her place of work, and state the business address or, where appropriate, the domicile of the employer,
+c. a description of the work or the employee's title, post or category of work,
+d. the time of commencement of the employment relationship,
+e. the expected duration if the employment relationship is temporary, and the basis for the appointment, cf. § 14-9,
+f. any provisions on a trial period, cf. § 15-3 seventh paragraph and § 15-6,
+g. the employee's right to holiday and holiday pay, the rules for determining the time of holiday and any right to other absence paid by the employer,
+h. the employee's and the employer's periods of notice and the procedure on termination of the employment relationship,
+i. the applicable or agreed pay at the commencement of the employment relationship, any supplements and other remuneration not included in the pay, for example pension contributions and meal or night allowances, the method of payment and the time of payment of pay. The various elements shall be stated separately,
+j. the length and placement of the daily and weekly working hours. If the work is to be performed periodically or the daily and weekly working hours will vary, the employment agreement shall state this and determine, or provide a basis for calculating, when the work is to be performed,
+k. the length of breaks,
+l. any agreement on a special working-hours arrangement, cf. § 10-2 second, third and fourth paragraphs,
+m. arrangements for changes of shift, cf. § 10-3, and arrangements for work in excess of agreed working hours, including payment for such work,
+n. information on any collective agreements that regulate the employment relationship. If an agreement has been entered into by parties outside the enterprise, the employment agreement shall contain information on who the parties to the collective agreement are,
+o. the identity of the hirer if the employee is hired out from a temporary-work agency. The information shall be given as soon as the identity of the hirer is known,
+p. any right to competence development offered by the employer,
+q. benefits for social security provided under the auspices of the employer, and the names of institutions that receive payments from the employer in this connection.
+(2) Information mentioned in the first paragraph letters g to k and m, p and q may be given by referring to Acts, regulations or collective agreements that regulate these matters.
+(3) If the employer has not stated that the employment relationship is temporary, cf. the first paragraph letter e and § 14-5, it shall be assumed that the employee has a permanent appointment unless otherwise is shown to be highly probable.
+(4) If the employer has not stated the extent of the post, cf. the first paragraph letter j and § 14-5, the employee's assertion as to the extent of the post shall be accepted unless otherwise is shown to be highly probable.
+@@ 16 § 14-7
+# Employees posted abroad
+(1) If an employee is to work abroad for more than four consecutive weeks, a written employment agreement shall be entered into before departure. In addition to information as mentioned in § 14-6, the agreement shall at least regulate the following:
+a. the countries in which the work is to be performed, and the duration of the work to be performed abroad,
+b. the currency in which the remuneration is to be paid,
+c. any cash benefits and benefits in kind associated with the work abroad,
+d. the terms for the employee's journey home, including coverage of expenses.
+(2) When a Norwegian enterprise, in connection with the provision of services, posts an employee to another country within the EEA, the information mentioned in the first paragraph shall in addition include the following:
+a. the pay to which the employee is entitled under the applicable law of the host country,
+b. any benefits specifically relating to the posting, and any arrangements for reimbursement of expenses for travel, board and lodging where relevant,
+c. a link to the single official national website established in the host country under Directive 2014/67/EU Article 5 second paragraph.
+(3) Information as mentioned in the first paragraph letter b and second paragraph letter a may be given in the form of a reference to Acts, regulations or collective agreements that regulate these matters.
+@@ 17 § 14-8
+# Changes in the employment relationship
+Changes in the employment relationship as mentioned in §§ 14-6 and 14-7 shall be included in the employment agreement as early as possible and no later than the day the change enters into force. This nevertheless does not apply if the changes in the employment relationship are due to amendments to Acts, regulations or collective agreements, cf. § 14-6 second paragraph and § 14-7 third paragraph.
+@@ 18 § 14-8a
+# Request for more predictable and secure working conditions
+(1) If an employee who works part-time or is temporarily employed requests a form of employment with more predictable and secure working conditions, the employer shall give a written and reasoned reply within one month after the request was made.
+(2) The right to a written reply under this provision applies to an employee who has been employed in the enterprise for more than six months and who has completed any trial period. The right does not apply if less than six months have passed since the employee's previous request under the provision.
+@@ 19 § 14-9
+# Permanent and temporary appointment
+(1) Employees shall be appointed permanently. In this Act, permanent appointment means that the appointment is continuous and not limited in time, that the provisions of the Act on termination of employment relationships apply, and that the employee is ensured predictability of work in the form of a real extent of the post.
+(2) An agreement on temporary appointment may nevertheless be entered into
+a. when the work is of a temporary nature
+b. for work in place of another person or other persons (temporary replacement)
+c. for work as a trainee
+d. with a participant in labour market measures under the auspices of or in cooperation with the Labour and Welfare Administration
+e. with athletes, sports coaches, referees and other leaders within organised sport
+(3) The Ministry may by regulations issue further provisions on temporary appointment for work as a trainee and on the types of labour market measures covered by the second paragraph letter d.
+(4) A nationwide employees' organisation may enter into a collective agreement with an employer or an employers' association on the right to make temporary appointments within a specified group of employees who are to perform artistic work, research work or work in connection with sport. If the collective agreement is binding on a majority of the employees within a specified group of employees in the enterprise, the employer may on the same terms enter into a temporary employment agreement with other employees who are to perform corresponding work.
+(5) An employee who has been employed for more than one year is entitled to written notice of the time of leaving no later than one month before the time of leaving. This nevertheless does not apply to a participant in labour market measures covered by the third paragraph, cf. the second paragraph letter d. The notice shall be regarded as having been given when it has reached the employee. If the time limit is not observed, the employer may not require the employee to leave until one month after notice has been given.
+(6) Temporary employment agreements terminate on expiry of the agreed period, or when the specific work is completed, unless otherwise agreed in writing or laid down in a collective agreement. During the period of the agreement, the provisions of the Act on termination of employment relationships apply.
+(7) An employee who has been continuously temporarily employed for more than three years under the second paragraph letter a, b, former letter f or any of these in combination, shall be regarded as permanently employed, so that the rules on termination of employment relationships by notice apply. In calculating the length of employment, no deduction shall be made for the employee's absence.
+@@ 20 § 14-10
+# Fixed-term appointment
+(1) The chief executive of an enterprise may be appointed for a fixed term.
+(2) Appointment for a fixed term may be agreed when this is regarded as necessary as a result of an agreement with a foreign state or an international organisation.
+@@ 21 § 14-11
+# Effects of breach of the rules on permanent and temporary appointment
+(1) If there is a breach of the provisions of §§ 14-9 or 14-10, the court shall, on the claim of the employee, give judgment that a permanent employment relationship exists or that the employment relationship continues, in accordance with § 14-9 first paragraph. In special cases, the court may nevertheless, on the claim of the employer, decide that the employment relationship shall terminate if, after weighing the interests of the parties, it finds that it would be clearly unreasonable for the employment relationship to continue.
+(2) In the event of breach of the provisions of §§ 14-9 or 14-10, the employee may claim compensation. The compensation is determined in accordance with § 15-12 second paragraph.
+@@ 22 § 14-12
+# Hiring from an enterprise whose purpose is to hire out labour (temporary-work agency)
+(1) Hiring of an employee from an enterprise whose purpose is to hire out labour is permitted to the same extent as temporary appointment may be agreed under § 14-9 second paragraph letters b to e.
+(2) In an enterprise that is bound by a collective agreement entered into with a trade union with the right of nomination under the Labour Disputes Act, the employer and elected representatives who together represent a majority of the category of employees to which the hiring relates may enter into a written agreement on time-limited hiring notwithstanding what is laid down in the first paragraph. The enterprise and the temporary-work agency shall, at the request of the Labour Inspection Authority, present documentation that the hiring enterprise is bound by a collective agreement entered into with a trade union with the right of nomination and that an agreement has been entered into with the elected representatives as mentioned in the first sentence.
+(3) An employee who has been continuously hired under this section for more than three years has the right to permanent appointment with the hirer, so that the rules on termination of employment relationships by notice apply. In the calculation, no deduction shall be made for the employee's absence.
+(4) In assessing whether an assignment agreement between two enterprises involves hiring of labour, particular weight shall be given to whether the client has the management of the work and responsibility for the result. Other relevant factors include whether it is mainly labour that is to be supplied, whether the work takes place in close connection with the client's enterprise, whether the work covers a continuing need for labour on the part of the client and whether the work takes place within the client's core or main activity.
+(5) The Ministry may by regulations prohibit the hiring of certain groups of employees or in certain areas when important public interests so indicate.
+(6) The Ministry may by regulations issue rules on time-limited hiring of health personnel in order to ensure the proper operation of the health and care services, and on time-limited hiring of specialist expertise, that depart from the provision in the first paragraph.
+@@ 23 § 14-12a
+# Equal treatment as regards pay and working conditions on hiring out from a temporary-work agency
+(1) The temporary-work agency shall ensure that an employee who is hired out is at least guaranteed the conditions that would have applied if the employee had been employed by the hirer to perform the same work, with regard to:
+a. the length and placement of working hours,
+b. overtime work,
+c. the duration and placement of breaks and rest periods,
+d. night work,
+e. holiday leave, holiday pay, days off and remuneration on such days, and
+f. pay and coverage of expenses.
+(2) An employee who is hired out shall have the same access to common amenities and services at the hirer as the enterprise's own employees, unless objective reasons indicate otherwise.
+(3) The Ministry may by regulations determine whether and to what extent the provisions on equal treatment may be departed from by collective agreement. The general protection of the employees must be respected in all cases.
+@@ 24 § 14-12b
+# Duty to provide information and right of access on hiring of employees from a temporary-work agency
+(1) When hiring an employee, the hirer shall give the temporary-work agency the information that is necessary for the temporary-work agency to be able to comply with the requirement of equal treatment in § 14-12 a.
+(2) The temporary-work agency shall, when the employee so requests, give the information that is necessary for the employee to be able to assess whether his or her own pay and working conditions satisfy the requirement of equal treatment in § 14-12 a.
+(3) The temporary-work agency shall, when the hirer so requests, document the pay and working conditions that have been agreed with an employee who is hired out to the hirer.
+(4) The hirer shall, when the elected representatives at the hirer so request, document the pay and working conditions that have been agreed between the hired employee and his or her employer.
+(5) The duty to provide information under the third and fourth paragraphs applies only to conditions as mentioned in § 14-12 a first paragraph. Temporary-work agencies, hirers and elected representatives who receive information pursuant to this provision have a duty of confidentiality regarding the information. The information may only be used to ensure or investigate compliance with the requirement of equal treatment in § 14-12 a or to fulfil duties under this provision.
+(6) The Ministry may by regulations issue further rules on the right of access, the duty to provide information and the duty of confidentiality under this section, and on the duty of confidentiality of hired employees. The Ministry may by regulations also issue rules on any use of advisers and their duty of confidentiality.
+@@ 25 § 14-12c
+# Joint and several liability of the hirer
+(1) Enterprises that hire employees under § 14-12 are liable in the same way as a surety with primary liability for payment of pay, holiday pay and any other remuneration under the requirement of equal treatment in § 14-12 a, including claims under a collective agreement as mentioned in § 14-12 a third paragraph. In the case of joint and several liability under the first sentence, the party jointly and severally liable is also liable for holiday pay earned in connection with the claim.
+(2) The employee must submit a written claim to the hiring enterprise no later than three months after the due date of the claim. The party jointly and severally liable shall pay the claim within three weeks after the claim has been received.
+(3) The party jointly and severally liable may refuse to cover the claim if the employee knew that it was a precondition for the work assignment that pay, etc. should be wholly or partly covered by the party jointly and severally liable.
+(4) The joint and several liability does not apply when bankruptcy proceedings have been opened against the temporary-work agency.
+@@ 26 § 14-13
+# Hiring from an enterprise whose purpose is not to hire out labour
+(1) Hiring from an enterprise whose purpose is not to hire out labour is permitted when the hired employee is permanently employed by the enterprise hiring out. For the enterprise to be regarded as not having the purpose of hiring out labour, it is a condition that the hiring out takes place within the same fields that constitute the main occupation of the enterprise hiring out and that the hiring-out activity does not include more than 50 per cent of the permanent employees of the enterprise hiring out. The hirer shall hold discussions with elected representatives who together represent a majority of the category of employees to which the hiring relates before a decision on hiring is made.
+(2) For hiring that exceeds 10 per cent of the employees of the hirer, but not fewer than three persons, or that has a duration in excess of one year, a written agreement shall be entered into with elected representatives who together represent a majority of the category of employees to which the hiring relates. This does not apply to hiring within the same group of companies.
+(3) At the demand of elected representatives who represent the category of employees to which the hiring relates, the employer shall document that the conditions for hiring under the first paragraph are satisfied.
+(4) The Ministry may by regulations prohibit the hiring of certain groups of employees or in certain areas when important public interests so indicate.
+(5) § 14-12 fourth paragraph applies correspondingly.
+@@ 27 § 14-13a
+# Hiring of relief workers from farm relief associations
+The Ministry may issue regulations providing that the rules on hiring from temporary-work agencies shall not apply when agricultural undertakings hire relief workers from farm relief associations, and on special rules for such hiring.
+@@ 28 § 14-14
+# Effects of unlawful hiring of employees
+(1) If there is a breach of the provisions of § 14-12, the court shall, on the claim of the hired employee, give judgment that the hired employee has a permanent employment relationship with the hirer in accordance with § 14-9 first paragraph. In special cases, the court may nevertheless, on the claim of the hirer, decide that the hired employee does not have a permanent employment relationship if, after weighing the interests of the parties, it finds that this would be clearly unreasonable.
+(2) In the event of breach of the provisions of § 14-12, the hired employee may claim compensation from the hirer. The compensation is determined in accordance with § 15-12 second paragraph.
+@@ 29 § 14-14a
+# Discussion of appointments, etc.
+The employer shall at least once a year, or when one of the parties so demands, discuss with the employees' elected representatives the use of part-time work, temporary appointment, hiring of labour, independent contractors and purchase of services from other enterprises that is of significance for staffing. The discussion shall include, among other things, the basis, the extent and the consequences for the working environment. In the case of hiring from a temporary-work agency, the practice of the requirement of equal treatment shall also be discussed, cf. § 14-12 a.
+@@ 30 § 14-15
+# Payment of pay and holiday pay
+(1) Unless otherwise agreed, pay shall be paid at least twice a month. The time of payment of holiday pay is regulated by the Holidays Act.
+(2) Pay in money, including holiday pay and other remuneration in money, shall be paid by the employer via a bank or an undertaking with the right to provide payment services to the employee's account. The first sentence nevertheless does not apply if such a method of payment is impossible or very burdensome for the employee or the employer.
+(3) Deductions from pay and holiday pay may not be made except:
+a. when authorised by statute,
+b. for the employee's own contribution to occupational pension schemes covered by the Company Pensions Act, the Defined Contribution Pensions Act or public occupational pension schemes.
+c. when stipulated in advance by written agreement,
+d. when a collective agreement lays down rules on deductions from pay for trade union dues, including premiums for collective insurance linked to membership of a trade union, or contributions to information and development funds, or to low-pay funds,
+e. in the case of compensation for damage or loss that the employee, in connection with the work, has caused the enterprise intentionally or by gross negligence, and the employee acknowledges liability in writing, or this is established by judgment, or the employee unlawfully leaves his or her post,
+f. when, owing to current routines for calculation and payment of pay, it has not been practically possible to take account of absence owing to a strike or lockout in the accounting period.
+(4) Deductions from pay or holiday pay under the third paragraph letters c, e and f shall be limited to the part of the claim that exceeds what the employee reasonably needs for the support of himself or herself and his or her household.
+(5) Before a deduction under the third paragraph letter e is made, the employer shall discuss the basis for the deduction and the size of the amount with the employee and with the employee's elected representatives, unless the employee himself or herself does not wish this.
+(6) At the time of payment or immediately afterwards, the employee shall have a written statement of the method of calculation of the pay, the basis for calculation of the holiday pay and the deductions that have been made.
+@@ 31 § 14-16
+# Work rules
+(1) In industrial enterprises and in commercial and office enterprises that employ more than 10 employees, there shall be work rules for the employees who do not have a managerial or supervisory post. The Ministry may decide that work rules shall be drawn up in other enterprises for employees other than those mentioned above. The rules shall contain the rules of conduct that are needed and rules for the organisation of work. The rules must not contain provisions that are contrary to the Act.
+(2) Fines for infringements of the work rules may not be laid down in the work rules. In enterprises that do not come under the first paragraph, work rules may be laid down. In that event, §§ 14-17 to 14-20 shall apply correspondingly.
+@@ 32 § 14-17
+# Adoption of work rules
+(1) In an enterprise that is bound by a collective agreement, the employer and the employees' elected representatives may adopt work rules by written agreement. If the agreement is binding on a majority of the employees, the employer may make the rules applicable to all employees within the areas of work to which the agreement applies.
+(2) When the provisions of the first paragraph do not apply, the work rules must, in order to be valid, be approved by the Labour Inspection Authority. Draft rules shall be drawn up by the employer, who shall negotiate with representatives of the employees on the provisions of the rules. If the enterprise is bound by a collective agreement, the employer shall negotiate with the employees' elected representatives. Otherwise, the employees shall elect five representatives with whom the employer shall negotiate. If the employees' representatives put forward a differing proposal for rules, this shall be attached when the employer submits the draft for approval. If the employees' representatives fail to negotiate on the rules, the employer shall state this when the draft is submitted for approval.
+(3) The rules shall be posted at one or more conspicuous places in the enterprise and distributed to each employee to whom the rules apply.
+@@ 33 § 14-18
+# Time limit for submission of work rules
+The employer shall take the initiative to have rules adopted by agreement under § 14-17 first paragraph or ensure that a draft is drawn up under § 14-17 second paragraph as soon as possible. Draft rules under § 14-17 second paragraph shall be sent to the Labour Inspection Authority no later than three months after the enterprise has commenced operations.
+@@ 34 § 14-19
+# Validity of the work rules
+(1) The work rules are valid only when they have been established in a lawful manner and when they do not contain provisions that are contrary to the Act.
+(2) If a draft under § 14-17 second paragraph contains provisions that are contrary to the Act or are unfair to the employees, or if the draft has not been established in a lawful manner, the Labour Inspection Authority shall refuse to approve it.
+(3) If rules adopted by agreement under § 14-17 first paragraph contain provisions that are contrary to the Act, the Labour Inspection Authority shall draw the attention of the parties to the agreement to this, and ensure that the provisions are corrected.
+@@ 35 § 14-20
+# Amendments to work rules
+The rules in §§ 14-16 to 14-19 apply correspondingly when amendments or additions are to be made to work rules.
+@@ 36 § 14A-1
+# Non-competition clauses
+(1) In this chapter, non-competition clause means an agreement between an employer and an employee that limits the employee's right to take up a post with another employer or to start, operate or participate in another enterprise after termination of the employment relationship.
+(2) A non-competition clause may only be invoked as far as is necessary to safeguard the employer's particular need for protection against competition. The clause may in no case be invoked for longer than one year from termination of the employment relationship.
+(3) A non-competition clause must be entered into in writing in order to be valid.
+(4) A non-competition clause may not be invoked in the event of dismissal by the employer, unless the dismissal is objectively justified on the basis of circumstances relating to the employee. The same applies if the employer, owing to breach of obligations in the employment relationship, has given the employee reasonable grounds to terminate the employment relationship.
+(5) The employer may at any time during the employment relationship terminate a non-competition clause in writing. Termination may nevertheless not take place in the period in which the employer is bound by a statement under § 14 A-2 fifth paragraph. After termination of the employment relationship, the employer and the employee may enter into a written agreement that a non-competition clause shall no longer apply.
+(6) A non-competition clause lapses if the requirement of a statement under § 14 A-2 is not fulfilled.
+@@ 37 § 14A-2
+# Statement concerning non-competition clauses
+(1) On written request from the employee, the employer shall within four weeks give a written statement of whether and to what extent a non-competition clause will be invoked. The employer's particular need for protection against competition shall in that event be set out in the statement.
+(2) If the employee gives notice of termination, and there is not already a binding statement, the notice shall have the same effect as a written request under the first paragraph.
+(3) If the employer gives the employee notice of dismissal, and there is not already a binding statement, a statement shall be given at the same time as the notice of dismissal.
+(4) If the employer summarily dismisses the employee, and there is not already a binding statement, a statement shall be given within one week after the summary dismissal.
+(5) A statement under this section is binding on the employer for three months. In the event of notice of termination, the statement is in any case binding until the end of the period of notice.
+@@ 38 § 14A-3
+# Compensation if non-competition clauses are invoked
+(1) If a non-competition clause is invoked, the employer shall pay the employee compensation corresponding to 100 per cent of the employee's remuneration for work up to 8 G, and thereafter at least 70 per cent of the employee's remuneration for work in excess of 8 G. The compensation is calculated on the basis of remuneration for work earned in the last 12 months before the time of notice of termination or summary dismissal. The compensation may be limited to 12 times the National Insurance basic amount.
+(2) A deduction of up to half of the compensation may be made for remuneration for work or income from work that the employee receives or earns in the period in which the non-competition clause has effect.
+(3) The employer may require the employee to provide information on remuneration for work or income from work in the period. If the employee does not comply with the requirement, the employer may withhold compensation until the information is presented.
+@@ 39 § 14A-4
+# Customer clauses
+(1) In this chapter, customer clause means an agreement between an employer and an employee that limits the employee's right to contact the employer's customers after termination of the employment relationship.
+(2) A customer clause may only cover customers with whom the employee has had contact or for whom the employee has had responsibility during the last year before a statement as mentioned in the third paragraph. The clause may in no case be invoked for longer than one year from termination of the employment relationship. § 14 A-1 third to sixth paragraphs apply correspondingly.
+(3) On written request from the employee, the employer shall within four weeks give a written statement of whether and to what extent a customer clause will be invoked. The statement shall in that event specify which customers are to be covered by the customer clause. § 14 A-2 second to fifth paragraphs apply correspondingly.
+@@ 40 § 14A-5
+# Exception for the chief executive of the enterprise
+The rules on non-competition clauses and customer clauses in this chapter do not apply to the chief executive of the enterprise if he or she has in a written agreement waived such rights in return for pay after termination of employment before leaving.
+@@ 41 § 14A-6
+# Non-recruitment clauses
+(1) In this chapter, non-recruitment clause means an agreement between an employer and other enterprises that prevents or limits the employee's opportunities to take up employment in another enterprise.
+(2) An employer may not enter into a non-recruitment clause. A non-recruitment clause may nevertheless be entered into in connection with negotiations on transfer of an enterprise, and be invoked during the negotiations and for up to six months after the negotiations have ended, if these do not succeed. A non-recruitment clause may also be entered into from the time of the transfer of the enterprise and be invoked for up to six months, if the employer has informed all affected employees in writing.
+@@ 42 § 15-1
+# Discussion before a decision on dismissal
+Before the employer makes a decision on dismissal, the question shall, as far as is practicable, be discussed with the employee and with the employee's elected representatives, unless the employee himself or herself does not wish this. Both the basis for the dismissal and any selection among several employees of who is to be dismissed shall be discussed.
+@@ 43 § 15-2
+# Information and discussion in the event of collective redundancies
+(1) Collective redundancies means dismissals effected in respect of at least 10 employees within a period of 30 days, without the dismissals being based on circumstances relating to the individual employees. Other forms of termination of employment contracts that are not based on circumstances relating to the individual employees shall be included in the calculation provided that at least five are dismissed.
+(2) An employer who is considering collective redundancies shall as early as possible enter into discussions with the employees' elected representatives with a view to reaching an agreement to avoid collective redundancies or to reduce the number of persons dismissed. If the employer is considering closing down the enterprise or an independent part of it, and the closure involves collective redundancies, the possibility of continued operation shall also be discussed, including the possibilities of the employees taking over the enterprise. If dismissals cannot be avoided, efforts shall be made to reduce their adverse effects. The discussions shall include possible social measures aimed at, among other things, support for redeployment or retraining of the persons dismissed. The employees' elected representatives may be assisted by experts. The employer has a duty to enter into discussions even if the planned dismissals are due to someone other than the employer who has decision-making authority over the employer, e.g. the management of a group of companies.
+(3) The employer has a duty to give the elected representatives all relevant information, including written notification of:
+a. the grounds for any dismissals,
+b. the number of employees who may be dismissed,
+c. the working groups to which they belong,
+d. the number of employees normally employed,
+e. the groups of employees normally employed,
+f. the period over which the dismissals may be effected,
+g. proposed criteria for selection of those who may be dismissed,
+h. proposed criteria for calculation of any extraordinary severance pay.
+The notification shall be given as early as possible and no later than when the employer calls for discussions. Corresponding notification shall also be given to the Labour and Welfare Administration, cf. the Labour Market Act § 8.
+(4) The employees' elected representatives may comment on the notification directly to the Labour and Welfare Administration.
+(5) Planned collective redundancies take effect at the earliest 30 days after the Labour and Welfare Administration has been notified. The Labour and Welfare Administration may extend the time limit pursuant to the Labour Market Act § 8 third paragraph.
+@@ 44 § 15-3
+# Periods of notice
+(1) Unless otherwise agreed in writing or laid down in a collective agreement, a mutual period of notice of one month applies. Before notice has been given, an agreement on a shorter period of notice may only be entered into between the employer and the elected representatives in an enterprise that is bound by a collective agreement. The Ministry may issue regulations on a shorter period of notice for participants in labour market measures.
+(2) For an employee who has been employed for at least five consecutive years in the same enterprise when notice is given, a mutual period of notice of at least two months applies. If the employee has been employed for at least 10 consecutive years in the same enterprise, the mutual period of notice is at least three months.
+(3) If an employee is dismissed after at least 10 years of consecutive employment in the same enterprise, the period of notice shall be at least four months if the dismissal takes place after the employee has reached the age of 50, at least five months after reaching the age of 55 and at least six months after reaching the age of 60. The employee may terminate the employment agreement with a period of notice of at least three months.
+(4) Periods of notice laid down in the first to third paragraphs run from and including the first day of the month after notice was given.
+(5) The consecutive employment required in the second and third paragraphs is not interrupted by temporary departure pursuant to notice owing to a lawful labour dispute. The time during which the employee is absent shall nevertheless not be included, unless otherwise agreed at the end of the labour dispute.
+(6) In calculating the length of employment under this section, there shall be included the time during which the employee has been employed in another enterprise within a group of companies to which the employer belongs or within another group of enterprises that are linked through ownership interests or joint management in such a way that it is natural to view the employment relationships in conjunction. If the enterprise or part of it has been transferred or leased to a new employer, there shall also be included the time during which the employee has been employed by the former employer or in an enterprise within a group of companies or a group of enterprises to which the former employer belonged.
+(7) In the case of employment agreements under which the employee is appointed in writing for a specified trial period, a mutual period of notice of 14 days applies, unless otherwise agreed in writing or laid down in a collective agreement.
+(8) The parties may not by collective agreement or other agreement depart from the periods of notice in the second or third paragraph before notice has been given, or decide that the period of notice on termination by the employee shall be longer than on termination by the employer.
+(9) An employee who is laid off without pay in connection with a cutback in operations or a stoppage of operations may give notice of termination with a period of notice of 14 days counted from the day the notice is received by the employer. This applies irrespective of the period of notice that follows from the Act or an agreement.
+(10) If accidents, natural events or other unforeseen events make it necessary wholly or partly to suspend operations, and employees are therefore dismissed, the period of notice in respect of employees engaged in the work that must be suspended may be reduced to 14 days counted from the event. If the applicable period of notice is shorter than 14 days, that period applies. The period of notice may not be reduced under this paragraph in the event of the employer's death or bankruptcy, nor in the event of a stoppage of work due to the fact that workrooms, machinery, tools, working materials or other aids that the employer is to make available cannot be used, unless the employee himself or herself is to blame for the stoppage of work.
+@@ 45 § 15-4
+# Formal requirements for notice of termination
+(1) Notice of termination shall be given in writing.
+(2) Notice of dismissal by the employer shall be delivered to the employee in person or sent by registered letter to the employee's stated address. Notice shall be regarded as having been given when it has reached the employee. The notice shall contain information on
+a. the employee's right to demand negotiations and to institute legal proceedings,
+b. the right to remain in the post under the provisions of §§ 17-3, 17-4 and 15-11,
+c. the time limits that apply for demanding negotiations, instituting legal proceedings and remaining in the post, and
+d. who is the employer and the correct defendant in any dispute.
+If the dismissal is based on circumstances relating to the enterprise, the notice shall contain information on the preferential right under § 14-2. If the employer belongs to a group of companies, the notice shall also state which undertakings are included in the group at the time of the notice of dismissal.
+(3) If the employee so demands, the employer shall state the circumstances relied on as grounds for the dismissal. The employee may demand to receive the information in writing.
+@@ 46 § 15-5
+# Effects of formal defects in notice of dismissal
+(1) If the employer's notice of dismissal has not been given in writing or does not contain information as mentioned in § 15-4, and the employee institutes legal proceedings within 4 months after notice was given, the dismissal shall be held to be invalid, unless special circumstances make this clearly unreasonable.
+(2) If the dismissal is invalid, the employee may claim compensation. The same applies if the notice of dismissal is defective but the employee does not claim a judgment of invalidity, or a judgment of invalidity is not given because special circumstances make this clearly unreasonable, cf. the first paragraph. The compensation is determined in accordance with § 15-12 second paragraph.

@@ -1,0 +1,123 @@
+@@ 0 § 32
+# (addressee, form and content of the appeal).
+A notice of appeal shall:
+a. be submitted to the administrative body that made the decision; if an oral appeal is permitted, the notice shall be put in writing by the administrative body concerned;
+b. be signed by the appellant or the appellant's authorised representative or be authenticated as laid down in regulations, or pursuant to regulations, cf. § 15 a;
+c. state the decision that is being appealed against and, if required, give information for assessing the right of appeal and whether the time limit for appeal has been observed;
+d. state the change that is sought in the decision being appealed against.
+The notice should also state the grounds on which the appeal is based.
+If a notice of appeal contains errors or omissions, the administrative body sets a short time limit for correction or supplementation.
+@@ 1 § 33
+# (preparation of appeal cases).
+Chapters IV and V apply correspondingly to the preparation etc. of appeal cases, when not otherwise provided by the rules in this section.
+The body of first instance shall make the inquiries for which the appeal gives reason. It may set aside or change the decision if it finds the appeal well founded. If the conditions for considering the appeal are not met, the body of first instance shall dismiss the case, cf. however § 31 .
+When someone is regarded as an opposing party in the case, the body of first instance shall notify the person concerned as soon as possible, cf. nevertheless § 16 third paragraph. At the same time a time limit shall be set for making a statement. If the opposing party in the appeal is notified by letter, a copy of the appeal shall be enclosed unless the party may be denied access to it under § 19.
+If no decision as mentioned in the second paragraph is made, the documents in the case shall be sent to the appeals body as soon as the case has been prepared. If the body of first instance gives the appeals body a statement which the parties may demand to see without hindrance from § 19 , it shall send a copy to the parties unless the King is the appeals body.
+The appeals body shall ensure that the case is clarified as thoroughly as possible before a decision is made. It may order the body of first instance to make further inquiries etc.
+@@ 2 § 34
+# (powers of the appeals body).
+If the conditions for considering the appeal are not met, the appeals body shall dismiss the case, cf. however § 31 . The appeals body is not bound by the fact that the body of first instance has considered the conditions to be met.
+If the appeal is taken up for consideration, the appeals body may review all aspects of the case, including taking new circumstances into account. It shall assess the points of view put forward by the appellant, and may also take up matters not raised by the appellant. Where a state body is the appeals body for decisions made by a municipality or county authority, the appeals body shall attach great weight to the consideration of local self-government when reviewing the exercise of administrative discretion. It shall be apparent from the decision how the appeals body has weighed the consideration of local self-government.
+The decision may not be changed to the detriment of the appellant, unless the appellant's interests are found to have to yield to the consideration of other private persons or public interests. Notice of such a change must be sent to the appellant within 3 months after the body of first instance received the appeal. The limitations in the first and second sentences nevertheless do not apply when the decision has also been appealed against by another appellant, and that person's appeal is found to be well founded.
+The appeals body may itself make a new decision in the case or set the decision aside and send the case back to the body of first instance for full or partial reconsideration.
+@@ 3 § 35
+# (reversal of a decision without an appeal).
+An administrative body may reverse its own decision without it having been appealed against if
+a. the change is not to the detriment of anyone to whom the decision is directed or whom it directly benefits, or
+b. notification of the decision has not reached the person concerned and the decision has not been publicly announced either, or
+c. the decision must be considered invalid.
+If the conditions under the first paragraph are met, the decision may also be reversed by the appeals body or by another superior body.
+If the consideration of other private persons or public interests so indicates, an appeals body or superior authority may reverse a subordinate body's decision to the detriment of the person to whom the decision is directed or whom it directly benefits, even if the conditions under the first paragraph letter b or c are not met. Notice that the decision will be reviewed must in that case be sent to that person within three weeks after notice of the decision was sent, and notice that the decision has been reversed must be sent to that person within three months after the same date. If the matter concerns review of a decision in an appeal case, notice that the decision has been reversed must nevertheless be sent to the person concerned within three weeks.
+The second and third paragraphs do not apply to municipal, county authority or state bodies that are the appeals body under § 28 second paragraph first, second or third sentence. State appeals bodies may nevertheless set aside decisions that must be considered invalid.
+The limitations on the power to reverse a decision that are presupposed in the first, second and third paragraphs do not apply when the power to make changes follows from another Act, from the decision itself or from general rules of administrative law.
+@@ 4 § 36
+# (costs of the case).
+When a decision is changed in favour of a party, that party shall be awarded coverage of substantial costs that have been necessary to have the decision changed, unless the change is due to the party's own conduct or to circumstances beyond the control of the party and the administration, or other special circumstances weigh against it.
+In a case that is essentially a dispute between parties, a party who has made a claim for a decision to be changed, but has not succeeded on questions of any significance, may be ordered to pay the other party, in full or in part, the particular costs of the case that the claim has entailed. Weight shall be attached to whether the person concerned had adequate reason to claim a change of the decision, and whether it is reasonable, in view of the nature of the case and the opposing party's circumstances, to impose liability for costs.
+The question whether a party shall have the costs of the case covered is decided by the appeals body, but by the body of first instance if the body of first instance has made a new decision in the case. The body that makes the decision is responsible for ensuring that the public expenses under the first paragraph are covered, but if the liability for costs is based on a defect in the decision or in the preparation of the case, it may be determined that the liability shall rest in full or in part with the decision-making body or bodies that were responsible for the defect. The claim must be made no later than 3 weeks after notice of the new decision has reached the person concerned; however, § 29 fourth paragraph and §§ 30-32 apply correspondingly. The decision may be appealed against under the rules in this chapter unless otherwise laid down by the King. For particular subject areas the King may lay down rules on appeals that supplement or depart from these rules, including on appeals when the decision has been made by a municipal council body as mentioned in § 28 second paragraph. Costs of the case awarded to a party under the rules in the second paragraph may be recovered by enforcement under the rules for judgments.
+If the decision has been changed, the party shall be made aware of the right to claim coverage of the costs of the case, unless it is unlikely that the party has had substantial costs of the case or it must be assumed that the party or the party's authorised representative knows of the right. If in other cases it is found reasonable that the question of coverage of the costs of the case be assessed, the party should be given the necessary guidance.
+@@ 5 § 37
+# (duty to investigate, advance notification and statements from interested parties).
+The administrative body shall ensure that the case is clarified as thoroughly as possible before a decision is made.
+Public and private institutions and organisations for the trades, professions or interest groups to which the regulations are to apply or do apply, or whose interests are particularly affected, shall be given an opportunity to make a statement before the regulations are issued, amended or repealed. As far as is necessary to have the case clarified from all sides, statements shall also be sought from others.
+The administrative body decides in what manner the advance notification shall take place and may set a time limit for making a statement.
+Advance notification may be omitted in so far as it:
+a. will not be practicable, or
+b. may make implementation of the regulations difficult or weaken their effectiveness, or
+c. must be considered obviously unnecessary.
+Statements shall be given in writing. The administrative body may in the individual case consent to a statement being given orally. When the case is suited to it, the administrative body may decide that deliberations on the case shall take place in a meeting.
+@@ 6 § 38
+# (formal requirements and publication).
+Regulations shall:
+a. contain an express reference to the provision or provisions that give the administrative body legal authority to issue the regulations, and a reference in accordance with § 12 of the EEA Consultation Act if the regulations contain technical rules pursuant to the said Act.
+b. state the administrative body that has issued the regulations;
+c. be published in Norsk Lovtidend (the Norwegian Law Gazette);
+d. be designated as regulations in the publication.
+When practical considerations make it expedient, the publication may be limited to a brief description of the regulations with information on where the text may be obtained or found.
+If regulations are linked to a particular event or are otherwise to apply for only a short time, and publication as mentioned in the first paragraph letter c is not expedient, publication may instead take place in another manner. The King may decide the same for subject areas or cases otherwise where publication under the rules in the first paragraph letter c is not expedient because of the nature, content or scope of the regulations.
+The King may lay down guidelines for the application of the second and third paragraphs and may decide that regulations shall be kept generally available.
+@@ 7 § 39
+# (effect of failure to publish).
+Regulations may not be invoked against an individual before they have been published as laid down in § 38 , unless it is shown either that the administrative body has in another proper manner made the regulations known to the public or to the trade, profession or interest group concerned or to the person against whom the regulations are invoked, or that the person concerned has gained knowledge of the regulations.
+@@ 8 § 40
+# (power to depart from regulations).
+Regulations may not be departed from by an administrative body, unless the regulations or the enabling Act concerned give power to do so.
+@@ 9 § 41
+# (effect of procedural errors).
+If the rules on procedure in this Act or in regulations issued pursuant to the Act have not been complied with in the consideration of a case concerning an individual decision, the decision is nevertheless valid when there is reason to assume that the error cannot have had a determining effect on the content of the decision.
+@@ 10 § 42
+# (deferred implementation of a decision).
+The body of first instance, an appeals body or another superior body may decide that a decision shall not be implemented before the time limit for appeal has expired or the appeal has been decided. When a party or another person with a legal interest in appealing intends to bring legal proceedings or has brought legal proceedings to have the decision reviewed by a court, a body as mentioned may defer implementation until there is a final judgment. The same applies when a party or another person with a legal interest in appealing intends to bring or has brought a case before the Parliamentary Ombud. Requests for deferral shall be decided as soon as possible. Otherwise, what is laid down in other legislation on the suspensive effect of appeals, legal proceedings etc. applies.
+Conditions may be set for the deferral. A refusal of a request for deferral shall be reasoned. The grounds shall be given at the same time as the refusal.
+@@ 11 § 43
+# (scope)
+This chapter applies to cases concerning administrative sanctions.
+Administrative sanction means a negative reaction that may be imposed by an administrative body, that is directed at a committed contravention of an Act, regulations or an individual determination, and that is regarded as a penalty under the European Convention on Human Rights.
+@@ 12 § 44
+# (administrative fine)
+Administrative bodies may impose an administrative fine (overtredelsesgebyr, in Nynorsk lovbrotsgebyr) when this is laid down by an Act.
+An administrative fine may be imposed at fixed rates or be set in the individual case (individual assessment) within an upper limit that must be laid down in or pursuant to an Act. The Ministry may issue regulations on such limits.
+In the individual assessment of an administrative fine against natural persons, weight may be attached to, among other things, the extent and effects of the contravention, advantages that have been or could have been gained by the breach of the law, and the offender's guilt and financial capacity. For undertakings, § 46 second paragraph applies.
+Advance notice may be omitted when an administrative fine is imposed on the spot.
+The time limit for payment is four weeks from when the decision was made. A longer time limit may be set in the decision or later.
+The administrative fine accrues to the Treasury.
+@@ 13 § 45
+# (administrative loss of rights)
+Administrative bodies may impose administrative loss of rights when this is laid down by an Act. Administrative losses of rights are administrative sanctions that withdraw or limit a public permit.
+Administrative loss of rights may be imposed only as far as it appears proportionate in view of the nature and seriousness of the contravention and the circumstances otherwise. The decision shall apply for a specified time.
+@@ 14 § 46
+# (administrative sanction against undertakings)
+When it is laid down by an Act that an administrative sanction may be imposed on an undertaking, the requirement of guilt is negligence unless otherwise provided. Undertaking means a company, cooperative, association or other body of persons, sole proprietorship, foundation, estate or public enterprise.
+In deciding whether an administrative sanction shall be imposed on an undertaking and in the individual assessment of the sanction, account may be taken of, among other things,
+a. the preventive effect of the sanction
+b. the gravity of the contravention, and whether anyone acting on behalf of the undertaking has shown guilt
+c. whether the undertaking could have prevented the contravention by guidelines, instruction, training, control or other measures
+d. whether the contravention was committed to promote the interests of the undertaking
+e. whether the undertaking has had or could have obtained any advantage from the contravention
+f. whether there is repetition
+g. the financial capacity of the undertaking
+h. whether other reactions as a consequence of the breach of the law are imposed on the undertaking or on anyone who has acted on its behalf, including whether an administrative sanction or a penalty is imposed on any individual person
+i. whether an agreement with a foreign state or an international organisation presupposes the use of an administrative sanction against undertakings or a corporate penalty.
+@@ 15 § 47
+# (coordination of sanction cases)
+If an administrative body has reason to assume that both a penalty and an administrative sanction may be a relevant reaction to the same matter, the body must, in consultation with the prosecuting authority, clarify whether the matter shall be pursued under criminal law, administratively or both under criminal law and administratively.
+If an administrative body has reason to assume that it may also be relevant for another body to impose an administrative sanction for the same matter, the administrative body must ensure coordination of the consideration of the question of imposing sanctions.
+@@ 16 § 48
+# (information on the right to remain silent etc.)
+In a case concerning an administrative sanction, the administrative body shall make parties for whom it is relevant aware that there may be a right not to answer questions or hand over documents or objects when the answer or the handing over could expose the person concerned to an administrative sanction or a penalty. The duty to inform does not apply where the party must be assumed to be aware that there may be such a right.
+@@ 17 § 49
+# (notification of the outcome of the case)
+When a case concerning an administrative sanction is concluded at first instance without a sanction being imposed, the party shall be notified of this. § 27 first paragraph applies correspondingly. The basis for concluding the case shall be briefly stated at the same time.
+@@ 18 § 50
+# (powers of the courts when reviewing decisions on administrative sanctions)
+When reviewing decisions on administrative sanctions, the court may review all aspects of the case.
+@@ 19 § 51
+# (coercive fine)
+An administrative body may, when this is laid down by an Act, make a decision on a coercive fine to ensure that duties that follow from an Act, regulations or an individual determination are complied with.
+The coercive fine may be set as a continuous fine or as an amount that falls due upon each contravention. A coercive fine does not accrue if compliance becomes impossible and the cause of this does not lie with the person responsible.
+The administrative body may in special cases reduce or waive an accrued fine. For claims collected by the Collection Authority, the administrative body may reduce or waive an accrued fine only if special reasons connected with its imposition so indicate.
+Coercive fines accrue to the Treasury.
+Matters connected with the imposition of a coercive fine may be appealed against separately. The rules in §§ 28 to 36 apply correspondingly.
+@@ 20 § 52
+# (commencement).
+The date of commencement of the Act is laid down by a separate Act.

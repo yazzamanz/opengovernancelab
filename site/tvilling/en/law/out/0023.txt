@@ -1,0 +1,392 @@
+@@ 0 heading
+Introductory provisions
+@@ 1 heading
+Catches harvested or delivered in contravention of the Act
+@@ 2 heading
+Fees, registers and duty to provide information on the operation of vessels
+@@ 3 heading
+Coercive fines and administrative fines
+@@ 4 heading
+Criminal liability
+@@ 5 heading
+General provisions and commencement
+@@ 6 heading
+Marine bioprospecting
+@@ 7 heading
+Catch quantities and quotas
+@@ 8 heading
+Conduct of harvesting and other utilisation of wild living marine resources
+@@ 9 heading
+Chapter 4 a. Restrictions on the fishing activities of foreign nationals in the territorial waters
+@@ 10 heading
+Order on harvesting grounds, compensation, local regulatory measures and committees
+@@ 11 heading
+Facilitation of control
+@@ 12 heading
+Control and enforcement
+@@ 13 heading
+Measures against illegal, unreported and unregulated fishing
+@@ 14 § 1
+# Purpose
+The purpose of the Act is to ensure sustainable and economically profitable management, for society as a whole, of the wild living marine resources and the genetic material derived from them, and to contribute to ensuring employment and settlement in coastal communities.
+@@ 15 § 2
+# The right to the resources
+The wild living marine resources belong to the community in Norway.
+@@ 16 § 3
+# Substantive scope
+The Act applies to all harvesting and other utilisation of wild living marine resources and genetic material derived from them. Wild living marine resources are fish, marine mammals that spend all or part of their time in the sea, other marine organisms and plants that live in the sea or on or under the seabed, and that are not privately owned. The Act nevertheless does not apply to harvesting and other utilisation of anadromous salmonids as defined in the Act of 15 May 1992 no. 47 on salmonids and freshwater fish etc. § 5 letter a.
+To ensure that harvesting and other utilisation take place in accordance with provisions laid down in or pursuant to the Act, the Act also applies to other measures in connection with harvesting and other utilisation of catches, such as transhipment, delivery, landing, receipt, transport, storage, production and sale.
+The provisions of chapter 5, cf. chapters 11 and 12, also apply to activity other than that mentioned above, when such activity has an effect on the harvesting and other utilisation of wild living marine resources and genetic material derived from them.
+@@ 17 § 4
+# Geographical scope
+The Act applies on Norwegian vessels, on Norwegian land territory with the exception of Jan Mayen and Svalbard, in Norwegian territorial sea and internal waters, on the Norwegian continental shelf and in areas established under the Act of 17 December 1976 no. 91 on the Economic Zone of Norway §§ 1 and 5.
+The King may decide that all or parts of the Act shall apply on Norwegian land territory on Jan Mayen, Svalbard, Bouvet Island, Peter I Island and Queen Maud Land.
+Outside the areas mentioned in the first and second paragraphs, the Act applies to Norwegian legal subjects in so far as this does not conflict with the jurisdiction of another state, and to those covered by § 5 second paragraph.
+@@ 18 § 5
+# Personal scope
+The Act applies to everyone within the geographical scope of the Act. In areas established under the Act of 17 December 1976 no. 91 on the Economic Zone of Norway §§ 1 and 5, regulations under this Act nevertheless apply to foreign nationals and foreign undertakings only when this is laid down in the regulations.
+To foreign nationals and foreign undertakings the Act applies in areas outside the jurisdiction of any state when this follows from an international agreement. In such areas the Act also applies to stateless vessels and to vessels that may be equated with such vessels.
+@@ 19 § 6
+# Relationship to international law
+The Act applies subject to the limitations that follow from international agreements and international law otherwise.
+@@ 20 § 7
+# Management principle and fundamental considerations
+The Ministry shall assess what kinds of management measures are necessary to ensure sustainable management of the wild living marine resources.
+In the management of the wild living marine resources and the genetic material derived from them, importance shall be attached to
+a. a precautionary approach in line with international agreements and guidelines
+b. an ecosystem-based approach that takes account of habitats and biodiversity
+c. effective control of harvesting and other utilisation of the resources
+d. an appropriate distribution of the resources, which among other things may contribute to ensuring employment and settlement in coastal communities
+e. optimal utilisation of the resources that is adapted to marine value creation, markets and industry
+f. harvesting methods and the use of gear taking account of the need to reduce possible negative effects on living marine resources
+g. management measures helping to safeguard the material basis of Sami culture.
+@@ 21 § 8
+# Advisory council on regulation
+The Ministry may appoint an advisory council on regulation that may give opinions before regulations are laid down pursuant to the Act. The Ministry may lay down regulations on the composition of the advisory council on regulation and on the tasks of the council. Organisations for the interests that the matters usually concern shall be represented on the council.
+When the advisory council on regulation has given an opinion on regulations on regulatory measures under §§ 11 to 13 and 16, consultation under the rules in the Act of 10 February 1967 on procedure in cases concerning the public administration (the Public Administration Act) § 37 is not necessary.
+@@ 22 § 8a
+# Matters in which the county authorities have competence
+The Ministry may by regulations give the county authorities competence to make decisions in particular areas within the scope of the Act and lay down further rules on this competence. The Directorate of Fisheries is the appeals body in the matters in which the county authorities may make decisions.
+@@ 23 § 8b
+# Fjord fishing board
+The Ministry may establish a fjord fishing board for Finnmark, Troms and Nordland. The Sámediggi and the three county authorities shall have the right to appoint members to the board. The Ministry may issue further rules on the composition of the fjord fishing board and what tasks it shall have.
+@@ 24 § 9
+# Conduct of marine bioprospecting
+The King may decide that extraction and investigation at sea in connection with marine bioprospecting require a licence from the Ministry.
+The provisions of the Act apply to marine bioprospecting as far as appropriate.
+The King may lay down regulations on marine bioprospecting, including making exceptions from provisions laid down in or pursuant to the Act, laying down what kinds of information the application shall contain, and issuing further rules on what kinds of conditions may be set.
+@@ 25 § 10
+# Benefits from the utilisation of marine genetic material
+In a licence under § 9 it may be laid down that a share of the benefits from the utilisation of Norwegian marine genetic material shall accrue to the state.
+In a licence under § 9 it may be laid down that genetic material and results from the prospecting may not be sold or passed on without the consent of, and where relevant payment to, the state.
+When marine bioprospecting or utilisation of genetic material has been carried out without a licence having been granted under § 9, the King may decide that a share of the benefits as mentioned in the first paragraph shall accrue to the state.
+@@ 26 § 11
+# National quota, group quota and district quota
+The Ministry may set a maximum permitted removal (national quota) for wild living marine resources measured in quantity, individuals, harvesting days or other effort factors. National quotas shall be set for specific periods. When a national quota has been set, group quotas, research and teaching quotas and the like that together amount to more than the national quota may not be set.
+The Ministry may set a maximum permitted removal for each vessel or gear group or other defined group (group quota). Group quotas shall be set for specific periods.
+The Ministry may decide that a share of the national quota or a share of the group quota for one or more vessel groups shall be delivered for processing at onshore plants in specific districts (district quota). The Ministry may lay down regulations on the distribution of the district quota and conditions for its utilisation.
+The Ministry may decide that a share of the national quota or a share of the group quota for one or more vessel groups shall be delivered for a specific use or in a specific condition.
+When a vessel group as a whole is given a reasonable catch arrangement, the Ministry may set catch limits for these vessels or decide that the vessels in the group shall not be allowed to take part in certain fisheries.
+In areas covered by the Participation Act § 21 third paragraph, substantial importance shall be attached, in the allocation of quotas of wild living marine resources and in other forms of regulation of these resources, to Sami use and to what this use means for Sami local communities.
+@@ 27 § 12
+# Quotas for vessels
+The Ministry may by regulations set quotas for individual vessels measured in quantity, individuals, harvesting days or other effort factors. The quotas may be set for certain periods or per trip and for one stock or jointly for several stocks.
+When the activity falls within the Act of 26 March 1999 no. 15 on the right to participate in fishing and hunting (the Participation Act), the quota may be harvested only with a vessel for which a commercial licence has been granted, and which may be used in the activity under the rules in the Participation Act.
+When the activity does not fall within the Participation Act, the quota may be allocated to a person or an undertaking. Conditions on registration in a separate register may be set for such allocation. The Ministry may issue further provisions on the register.
+@@ 28 § 13
+# Quotas for research, monitoring, teaching and practical gear trials
+Quotas may be allocated to
+a. research institutions
+b. a person who is granted a licence for practical trials for the development of gear, catching methods and the like under § 66
+c. monitoring of fishing grounds
+d. publicly approved teaching institutions.
+When harvesting quotas mentioned in the first paragraph, own vessels or hired vessels for which a commercial licence has been granted may be used, when the activity would otherwise fall within the Participation Act.
+The gear restrictions for vessels that are not registered with a fishing mark, cf. § 22, do not apply to harvesting under this provision.
+@@ 29 § 14
+# Special quota arrangements
+As part of an adaptation of the fishing fleet to the resource base, the Ministry may by regulations issue rules on a higher quota for individual vessels when another vessel is permanently or temporarily withdrawn from the harvesting activity. The Ministry may set further conditions for the allocation of such higher quotas.
+@@ 30 § 15
+# Duty to land catches
+All catches of fish shall be brought ashore. The Ministry may by regulations make exceptions from the duty to land catches and prohibit the discarding of biological waste.
+The Ministry may by regulations lay down a duty to land by-catches of other marine organisms, plants, marine mammals and seabirds or a duty to report such by-catches.
+@@ 31 § 16
+# Conduct of harvesting
+All harvesting and other utilisation of wild living marine resources shall take place as gently as possible.
+The Ministry may lay down regulations on the conduct of harvesting, including on
+a. periods for harvesting and the time of departure
+b. how many vessels from different groups may harvest at the same time in an area
+c. prohibition of harvesting in certain areas, of certain species or with certain gear
+d. the design, marking, use and tending of gear and other devices used in connection with harvesting
+e. the maximum or minimum permitted size of individuals and that only, or to a certain proportion, male or female individuals shall be harvested
+f. permitted by-catch
+g. the design and use of harvesting gear to reduce harmful effects on species other than the target species.
+@@ 32 § 17
+# Loss of gear
+A person who loses or has to cut gear has a duty to drag for the gear. The Ministry may make exceptions from the duty to drag.
+The Ministry may lay down regulations on reporting in the event of loss of gear or finds of lost gear, including on what has been lost and where the gear has been lost.
+@@ 33 § 18
+# Prohibition of the use of explosives etc.
+It is prohibited to use explosives, firearms and poison when harvesting.
+The prohibition of the use of explosives and firearms does not apply when harvesting marine mammals or larger cartilaginous fish. The Ministry may lay down further rules to ensure that the killing of marine mammals and larger cartilaginous fish takes place in accordance with proper killing methods.
+@@ 34 § 19
+# Marine protected areas
+The King may establish marine protected areas where harvesting and other utilisation of wild living marine resources are prohibited. Exceptions may be made for harvesting activity and other utilisation that will not be in conflict with the purpose of the protected area.
+@@ 35 § 19a
+# Release of organisms
+It is prohibited to release organisms and live roe without a licence from the Ministry. The Ministry may by regulations or individual decision make exceptions from the prohibition in the first sentence.
+@@ 36 § 20
+# Prohibition of harvesting with trawls and other gear in certain areas
+It is prohibited to harvest with trawls inside the limit of the territorial sea off the Norwegian mainland, with the exception of harvesting with kelp trawls, shrimp trawls and Norway lobster trawls. The Ministry may by regulations make exceptions from the prohibition in the first sentence in certain areas, for certain periods or for harvesting with specific trawl gear or harvesting of specific species, and lay down what is to be regarded as a trawl under this section.
+The Ministry may by regulations lay down a prohibition of harvesting for other vessel or gear groups inside the baselines, inside lines at a certain distance from the baselines or inside fixed positions.
+@@ 37 § 21
+# Prohibition of harvesting in areas affected by pollution
+The Ministry may prohibit or restrict harvesting in areas and of species that may be affected by pollution.
+@@ 38 § 22
+# Sport and recreational fishing
+When harvesting is carried out with vessels that are not registered with a fishing mark or fishing is carried out from land, no other gear may be used than
+a. handlines, fishing rods and similar hand gear
+b. one motor-driven jigging machine or trolling line
+c. nets with a combined length of up to 210 metres
+d. longlines with up to 300 hooks
+e. up to 20 pots or fyke nets.
+These gear restrictions also apply when the same person or the same persons use several vessels.
+The Ministry may by regulations make exceptions from the provisions of the first paragraph for the use of beach seines. The Ministry may also make exceptions from the provisions of the first paragraph in particular cases where this is necessary to promote coastal culture purposes.
+The Ministry may by regulations lay down quantity limits, stricter gear restrictions or a prohibition of harvesting in specified areas when this is necessary for reasons of resource management.
+A person who is not a Norwegian national or equated with a Norwegian national pursuant to the Act of 26 March 1999 no. 15 on the right to participate in fishing and hunting § 5 may, regardless of the rules in the first paragraph, only engage in sport fishing with hand gear. It is prohibited to sell the catch. The Ministry may by regulations make exceptions from the first and second sentences for the hunting of coastal seals.
+The Ministry may by regulations order a person who owns or operates a facility or enterprise for sport and recreational fishing, or who for commercial purposes facilitates such fishing, to provide information to the authorities on the harvesting. For statistical purposes the Ministry may by regulations also order a sample of persons who engage in sport and recreational fishing to provide information on the harvesting. The Ministry may by regulations lay down requirements for registration in order to carry on activity as mentioned in the first sentence and issue further provisions on conditions for such registration. The Ministry may by regulations issue provisions that the right to be registered may be withdrawn in the event of gross or repeated breaches of the conditions.
+Regardless of the gear restrictions in the first paragraph, the Ministry may by regulations decide that hunting of coastal seals may be carried out from land and with vessels that are not registered with a fishing mark. Further provisions on such hunting may be laid down.
+The provisions of the fourth and sixth paragraphs do not apply on Svalbard or in the fisheries protection zone and the territorial waters off Svalbard.
+The other provisions in or laid down pursuant to the Act apply as far as appropriate.
+@@ 39 § 23
+# Sales limit for sport and recreational fishing
+A person or an undertaking may not, per calendar year, sell catches taken with a vessel that is not registered with a fishing mark, or from land, for more than NOK 50,000. This limit applies even if several persons or undertakings sell catches harvested with the same vessel. A person who owns a vessel registered with a fishing mark may nevertheless not sell such catches of fish species for which he has been allocated a quota under § 12.
+The Ministry may by regulations make exceptions from the provisions of the first paragraph for the sale of catches taken with beach seines.
+For a person who is not a Norwegian national or equated with a Norwegian national pursuant to the Participation Act § 5, the prohibition of the sale of catches in § 22 fourth paragraph second sentence applies.
+@@ 40 § 23a
+# Scope of chapter 4 a
+Chapter 4 a applies only in Norwegian territorial waters, but nevertheless not in the territorial waters off Svalbard.
+@@ 41 § 23b
+# Prohibition of fishing by foreign nationals
+It is prohibited for a person who is not a Norwegian national or equated with a Norwegian national under the Participation Act § 5 to engage in fishing, hunting or other harvesting of wild living marine resources.
+It is prohibited to use a vessel that is not Norwegian for harvesting wild living marine resources. Vessels covered by the scope of the Participation Act § 2 are regarded as Norwegian vessels.
+The prohibitions in the first and second paragraphs do not apply to sport and recreational fishing under § 22 fourth and sixth paragraphs.
+The Directorate of Fisheries may, for a single occasion or for a short period, make exceptions from the second paragraph and from the residence requirement in the Participation Act § 5 a if trial operation of new vessel types or gear or other special reasons make it desirable.
+@@ 42 § 23c
+# Prohibition of processing, packing and transhipment by foreign nationals
+For a person who is not a Norwegian national or equated with a Norwegian national under the Participation Act § 5, it is prohibited to process, pack or tranship wild living marine resources or parts and products of such resources. The prohibition applies to catches from both Norwegian and foreign vessels.
+The prohibition of processing covers all further work on the catch on board the vessel after the catch has, where relevant, been bled, gutted and headed. Freezing without further work being done on the catch is nevertheless not regarded as processing.
+The prohibition of packing does not cover packing that is natural because the catch is to be frozen on board and then transported by the vessel. The packaging shall in that case be unsuitable for sale to consumers or other end users.
+The Directorate of Fisheries may make exceptions from the prohibition of processing, packing and transhipment when special reasons so indicate.
+For fish caught by Norwegians, the Directorate of Fisheries may also make exceptions from the prohibition of processing, packing and transhipment when consideration for sales conditions so indicates and consideration for production at the processing plants does not weigh against it. Exceptions may be granted only for a specific quantity, a specific case, a specific fish species or a specific period.
+@@ 43 § 23d
+# Exceptions from the prohibitions in specific areas
+In special cases the King may by regulations make exceptions from the provisions of this chapter for specific areas. The King may issue provisions that fishing activity granted such an exception shall wholly or partly not be subject to Norwegian legislation.
+@@ 44 § 24
+# Rules on due care
+A person who comes to a harvesting ground where gear has been set shall make himself acquainted with where the gear is placed. Everyone shall conduct themselves in such a way that harvesting gear is not damaged or exposed to danger.
+It is prohibited to hinder or spoil the opportunity for harvesting by shooting, noise or other improper conduct.
+The Ministry may issue further rules on the manoeuvring of vessels and conduct on harvesting grounds.
+@@ 45 § 25
+# The first-setting rule
+The person who first begins to set his gear and continues to do so without unusual delay has the right to harvest in the area that the gear requires or will encompass.
+Those who begin to set their gear at the same time have equal rights.
+Those who do not have gear out shall on request move if they are in the way of a person who has begun to harvest or is starting to set his gear.
+@@ 46 § 26
+# Harvesting with trawls or Danish seines
+It is prohibited to harvest with a trawl or Danish seine closer than one nautical mile from fishing or catching gear that has been set or markers for such gear or vessels engaged in net or longline fishing.
+The Ministry may decide that the limit in the first paragraph shall be shorter or shall not apply to specific fisheries with trawls or Danish seines.
+The provision in the first paragraph does not apply where a committee area has been established and a division of the sea has been carried out pursuant to § 32.
+@@ 47 § 27
+# Holding catches in nets and net enclosures
+Everyone who harvests with a seine has the right to moor towed seine catches to land when this takes place at a reasonable distance from houses where people live, or a cabin that is in use, and without improper displacement of or inconvenience to others.
+It is prohibited to harvest closer than 100 metres and to pass closer than 20 metres from towed seine catches or net enclosures that are moored to land or anchored in another manner.
+The Ministry may lay down regulations on the towing and net enclosure of catches in the sea, including on the storage of catches and the opening of net enclosures, to prevent the catch from being damaged or reduced in quality, or the catch from polluting or being polluted by the surroundings.
+@@ 48 § 28
+# Prohibition of leaving objects in the sea
+It is prohibited to throw away, or unnecessarily leave, gear, moorings and other objects in the sea or on the seabed that may harm marine life, impede the conduct of harvesting, damage harvesting gear or put vessels in danger.
+A person who acts in contravention of the prohibition in the first paragraph is obliged to clear up after himself or remove the objects. The Directorate of Fisheries may issue orders on clearing up or removal.
+If an order under the second paragraph is not complied with, the Directorate of Fisheries may implement necessary measures at the expense and risk of the responsible party. Expenses for such measures are grounds for enforcement by attachment.
+@@ 49 § 29
+# Salvage of gear and catches
+A person who salvages gear, light boats and other equipment that have drifted away, been lost or been left behind shall notify the owner of this as soon as possible. The Ministry may lay down regulations on reporting in the event of salvage of gear that has drifted away, been lost or been left behind, including on what has been salvaged and where it was found.
+A person who salvages gear has the right to a salvage reward. The salvage reward shall be set in accordance with custom or at what is reasonable. The salvage reward may not be set higher than the value of what has been salvaged.
+Salvaged catches accrue to the salvor. If the value of the catch is considerably greater than the salvage reward, the salvage reward may wholly or partly lapse.
+What has been salvaged may not be demanded handed over before the salvage reward and costs have been covered. When the salvage reward and costs have been covered, the salvor is obliged to hand over what has been salvaged. The owner has a duty to accept its return when it is reasonable that the salvor demands this after what has been salvaged has been secured.
+The Ministry may lay down regulations on the salvage of gear.
+@@ 50 § 30
+# Liability for compensation
+A person who damages gear that has been set in the sea for catching is obliged, regardless of fault, to compensate for the damage, including loss of catch and loss as a result of interruption of the harvesting.
+The compensation under the first paragraph may be reduced or lapse if the person who caused the damage shows on the balance of probabilities that he was without fault in the damage.
+If drifting or fixed gear has been damaged, trawl and Danish seine fishers who have fished on the ground at the same time have a duty to present evidence that they are not the cause of the damage.
+@@ 51 § 31
+# Charge as security for claims for compensation
+A person who has a claim for compensation for damage under the Act or as a result of a collision between harvesting vessels, auxiliary vessels or vessels carrying catches has a charge on the vessels, gear and catch of the person who caused the damage. The rules on maritime liens and mortgages in the Act of 24 June 1994 no. 39 on shipping (the Maritime Code) chapter 3 apply correspondingly. The claims have the same priority as the claims mentioned in the Maritime Code § 51 first paragraph no. 4.
+A charge on a catch lapses when the catch has been sold. A person who sold the catch without the consent of the claimant becomes personally liable for the claim. This liability nevertheless does not apply to the amount that he shows on the balance of probabilities that the charge could not have covered.
+@@ 52 § 32
+# Local regulatory measures and committees
+The Ministry may establish committee areas where the Directorate of Fisheries or committees appointed by the Directorate of Fisheries may lay down local regulations on
+a. division of the sea and safe distance between different gear groups
+b. the placing and marking of gear
+c. the time of departure and the like
+d. a duty to notify and report to the Directorate of Fisheries in order to participate in harvesting in such areas.
+The Directorate of Fisheries may lay down local regulations also outside such areas.
+Local organisations have the right to make proposals when local regulations are laid down and when committees are appointed.
+@@ 53 § 33
+# Supervisors
+In committee areas the Directorate of Fisheries may appoint supervisors who by guidance and warnings shall work to prevent breaches of provisions laid down in or pursuant to the Act, and help to maintain peace and order on harvesting grounds.
+@@ 54 § 34
+# Duty to facilitate control on board vessels
+To facilitate control of provisions laid down in or pursuant to the Act or other marine resources legislation, the Ministry may by regulations prohibit or issue orders on
+a. having on board or using gear
+b. how gear that is not in use shall be stored
+c. having on board or using equipment that may be used for sorting, grinding, dumping, discarding etc. of catches
+d. having on board and using equipment that monitors and reports the activity of the vessel, such as satellite tracking equipment and voyage data recorders
+e. having on board approved drawings of storage spaces and of the vessel otherwise
+f. how catches shall be marked and stowed, and having on board an overview of how the catch is stowed
+g. having on board and using equipment and documentation that ensure control of the quantity harvested
+h. equipment and devices to ensure safe access when vessels are inspected.
+@@ 55 § 35
+# Duty to obtain information
+The Ministry may lay down regulations on a duty to listen on specific radio frequencies at specific times and on a duty to acquire and use other communications equipment in order to receive messages from the authorities.
+@@ 56 § 36
+# The harvester's duties to provide information (catch logbook etc.)
+The Ministry may by regulations order the owner or user of a vessel to keep a catch logbook and issue further rules on how it shall be kept, what kinds of information it shall contain, and on the storage and submission of the catch logbook.
+The Ministry may by regulations order the owner or user of a vessel to provide other information on harvesting and the production of catches.
+@@ 57 § 37
+# Transhipment, change of harvesting area and conclusion of harvesting
+The Ministry may for reasons of control prohibit or lay down further rules on transhipment, including that a person who tranships shall give notice of this within set time limits, and that transhipment may take place only at or within specific positions or in a specific port.
+The Ministry may by regulations issue orders that a person who begins to harvest, changes harvesting area or concludes the harvesting shall give notice of this within set time limits and present himself for control at or within specific positions or in a specific port.
+@@ 58 § 38
+# Registration as recipient and first-hand buyer of catches
+The Ministry may by regulations issue rules that a person who receives catches that are unloaded or transhipped from a vessel shall be registered as a recipient with the Directorate of Fisheries, and that a person who buys catches first-hand shall be registered as a buyer with the Directorate of Fisheries. Conditions may be laid down for such registration.
+@@ 59 § 39
+# Landing notes and sales notes and advance notice of landing
+The owner or user of a harvesting or transport vessel and the person who receives the catch shall issue a landing note with information on the catch. This applies regardless of whether the catch is transferred to a plant on land, another vessel or to storage in the sea.
+The owner or user of a harvesting or transport vessel and the person who buys the catch first-hand shall issue a sales note with information on the catch.
+The Ministry may by regulations issue further rules on the extent of the duties in the first and second paragraphs, including how the note shall be completed, what kinds of information the note shall contain, and on the storage and submission of the note.
+The Ministry may by regulations decide that those mentioned in the first and second paragraphs shall send advance notice to the authorities of where, how and when landing or receipt of the catch is to take place, what kinds of information on the catch the advance notice shall contain, and that advance notice shall be sent a certain time before the catch may be landed.
+@@ 60 § 40
+# Duty to secure information on catches
+The Ministry may by regulations issue rules that those who harvest, receive, transport, store, produce or sell wild living marine resources shall have and use documentation and equipment that ensure control of the quantity that is received, transported, stored, produced, removed from a storage or production site or sold. The Ministry may also issue rules on how wild living marine resources shall be stored.
+@@ 61 § 41
+# Tracing
+The Ministry may by regulations issue rules that those who harvest, receive, transport, store, produce or sell wild living marine resources shall be able to document the information needed for it to be possible at all times to trace fish etc. back to a catch that is registered on a landing note or sales note.
+@@ 62 § 42
+# Conversion factors
+The Ministry may by regulations lay down conversion factors from processed or landed catch to round weight and between different degrees of processing.
+The owner and user of harvesting vessels and production plants have a duty to cooperate when the Directorate of Fisheries collects measurement samples for conversion factors.
+@@ 63 § 43
+# Use of electronic equipment and software
+The Ministry may by regulations decide that registration and transmission of information mentioned in this chapter shall take place using specific electronic equipment and software.
+@@ 64 § 44
+# The control responsibility of the Directorate of Fisheries
+The Directorate of Fisheries shall exercise control to ensure that those to whom the Act applies comply with provisions laid down in or pursuant to the Act and other legislation on participation in, searching for and removal, sale, production, import and export of wild living marine resources.
+@@ 65 § 45
+# Cooperation during control
+Those who are subject to control in accordance with provisions issued in or pursuant to the Act or other legislation mentioned in § 44 shall cooperate with the control authorities in the conduct of control, including by answering calls by radio or other communications equipment.
+@@ 66 § 46
+# Conduct of control
+The Directorate of Fisheries shall have unimpeded and direct access to vessels when conducting control under § 44. The Directorate of Fisheries shall have the same access to shipping company offices and fish reception facilities and to the premises of all others who in a commercial context have at their disposal, transport, store, produce or in other ways handle wild living marine resources, and to places where relevant documents and information are to be found. The same also applies to the premises of those who by regulations are ordered to provide information pursuant to § 22 fifth paragraph.
+The Directorate of Fisheries shall have unimpeded and direct access to accounts, relevant documents, objects and information held by all those mentioned in the first paragraph.
+The person in charge or a representative of the person in charge shall give access to and present relevant objects, relevant and correct information and documents, and certified copies of these. Furthermore, he shall allow remarks to be made in the catch logbook, receipt journal and the like and sign the control report that is drawn up. The person in charge or a representative of the person in charge may enter remarks on the report.
+The Directorate of Fisheries may issue orders to stop vessels, haul gear or itself haul gear and the anchoring of such gear, and stop other ongoing activities on board vessels or on land. The Directorate of Fisheries may furthermore issue orders to stop means of transport. The Directorate of Fisheries may seal gear and storage places for wild living marine resources, documents, relevant information and objects.
+When the owner cannot be identified, the Directorate of Fisheries and the Coast Guard may seize fishing gear that does not meet requirements for marking laid down in or pursuant to this Act. The Coast Guard may deliver seized gear to the Directorate of Fisheries when the owner cannot be identified. If the owner does not come forward within one month after the seizure, the Directorate of Fisheries may destroy or dispose of the gear. The gear may be delivered to the police for disposal. The Ministry may lay down regulations on the conduct of seizure, destruction and disposal under this section.
+The Directorate of Fisheries may carry out production tests, open packaging and take samples of consignments of goods, including thawing frozen goods. If the owner of the goods or others incur expenses through such examinations, reimbursement of the expenses may not be claimed.
+The police shall provide the Directorate of Fisheries with necessary assistance and protection in the conduct of control.
+@@ 67 § 47
+# Placement of inspectors and observers
+Inspectors and observers may be placed on board harvesting vessels. They shall have necessary board and lodging at the vessel's expense, and they shall be able to use communications equipment without payment.
+The Ministry may lay down regulations on
+a. the tasks of the observer
+b. which vessel groups and how many vessels shall have an inspector or observer on board, and how the vessels shall be selected
+c. that the costs of inspector and observer arrangements, including the pay and transport costs, shall be distributed among all participating vessels in a specified vessel group or in special cases be borne wholly or partly by individual vessels
+d. that vessels that have not paid imposed inspector or observer costs may be refused participation in the harvesting activity concerned.
+Claims under decisions under the second paragraph letter c are grounds for enforcement by attachment.
+@@ 68 § 48
+# The control tasks of the sales organisations
+Fish sales organisations under the Fish Sales Organisations Act shall control that provisions laid down in or pursuant to the Act are complied with. The control shall be limited to information that naturally follows from the sales organisation's activity under the Fish Sales Organisations Act, in particular control that catch removals and landed catches are in accordance with provisions laid down in or pursuant to this Act. The Ministry may order the sales organisations to control information on catches that do not fall within the sales organisation's right to first-hand sale.
+In conducting the control, the sales organisation may demand unimpeded access to harvesting or transport vessels and to the offices, warehouses and production plants of the buyer or recipient. The same applies when catches are transferred from or to net enclosures or net pens. In this connection the sales organisation may demand unimpeded access to the catch logbook, landing journal, notes and accounts. The Ministry may by regulations set requirements for how the sales organisation organises the control activity.
+Those who are subject to control have a duty to cooperate in the control.
+The Ministry may lay down regulations on the conduct of control mentioned in this section, and on reporting and control routines.
+@@ 69 § 49
+# Exchange of information between control authorities etc.
+Personnel in the Ministry and the Directorate of Fisheries may, notwithstanding a duty of confidentiality, give other control authorities, police or prosecuting authority information that has a natural connection with their tasks under this Act.
+A duty of confidentiality for personnel in other control authorities, police or prosecuting authority does not prevent them from giving the Ministry or the Directorate of Fisheries information mentioned in the first paragraph.
+The Directorate of Fisheries shall, notwithstanding a duty of confidentiality, have access to information in the National Population Register that is necessary for the performance of tasks under this Act. The Directorate shall also have access to information in the National Population Register for studies and the production of statistics.
+The King may lay down further regulations on the exchange of information under this section.
+@@ 70 § 49a
+# Fisheries inspection
+When it is necessary to implement an agreement with a foreign state, the King may by regulations issue provisions that Norwegian fisheries inspection shall be able to control and enforce agreed fisheries rules, including bringing vessels to land and instituting legal proceedings, and that foreign fisheries inspection outside the territorial waters shall have the opportunity to control and enforce agreed fisheries rules in respect of Norwegian vessels, including bringing vessels to land and instituting legal proceedings.
+@@ 71 § 50
+# Prohibition of landing of catches
+The Ministry may prohibit the landing of wild living marine resources caught with vessels that are not Norwegian, or with vessels that are not at the disposal of a Norwegian national or someone equated with a Norwegian national, when
+a. the catch is from a fish stock of common interest with other states that is not jointly managed
+b. the catch has been taken in conflict with a desirable exploitation or fishing pattern, leads to overfishing of justifiable total quotas or is in conflict with international agreements
+c. the flag state on request cannot confirm that the catch has been taken in fishing activity in accordance with a desirable exploitation or fishing pattern, or is in conflict with rules on fishing activity agreed with a foreign state.
+@@ 72 § 51
+# Measures against those who engage in or contribute to illegal, unreported and unregulated fishing
+The Ministry may lay down regulations on
+a. prohibition of landing, transhipment and processing of catches in a Norwegian port by a vessel that is not Norwegian, when the vessel has taken part in fishing that clearly conflicts with a desirable exploitation or fishing pattern, or clearly conflicts with rules on fishing agreed with a foreign state
+b. prohibition of landing, transhipment and processing of catches in a Norwegian port by a vessel that is not Norwegian, when the person who owns or operates the vessel is a legal subject that with another vessel has taken part in fishing that clearly conflicts with a desirable exploitation or fishing pattern, or clearly conflicts with rules on fishing agreed with a foreign state
+c. prohibition of loading and unloading and of port, supply and support services in a Norwegian port to and from vessels that are or become subject to a prohibition under letter a or b
+d. prohibition in the territorial waters of supply and support services and transhipment to and from vessels that are or become subject to a prohibition under letter a or b
+e. prohibition of supply and support services to and from another vessel by a Norwegian vessel or in another manner, when the first-mentioned vessel is or becomes subject to a prohibition under letters a to d
+f. prohibition under letters a to e for vessels entered on lists in regional fisheries management organisations of vessels that engage in illegal, unreported or unregulated fishing.
+The King may lay down regulations that prohibit vessels that are not Norwegian, cf. the Participation Act § 5, access to Norwegian internal waters, if the conditions for prohibiting landing of the catch under § 50 or under this section first paragraph letter a, b or f are met.
+@@ 73 § 52
+# Prohibition of activity that may undermine management measures
+To counteract illegal, unreported and unregulated fishing, the Ministry may prohibit activity that may contribute to undermining national management measures and measures of international and regional fisheries management organisations.
+@@ 74 § 53
+# Prohibition of sale
+It is prohibited to receive or sell catches harvested or delivered in contravention of provisions laid down in or pursuant to the Act. The Ministry may by regulations lay down a prohibition of receiving or selling catches in the event of breach of provisions laid down in or pursuant to §§ 40, 41 and 52.
+It is nevertheless permitted to receive or sell such catches when a decision has been made under § 54, or when the Directorate of Fisheries or the sales organisation has consented.
+@@ 75 § 54
+# Catches harvested or delivered in contravention of the Act
+Catches, or the value of catches, harvested or delivered in contravention of provisions laid down in or pursuant to this Act, or the Participation Act, accrue to the sales organisation concerned, or to the state if the catch does not fall within the sales organisation's right of sale. This applies regardless of whether the matter entails criminal liability.
+The Ministry may issue regulations on
+a. the processing of cases under the first paragraph
+b. which provisions are covered by the first paragraph
+c. how the value of catches under the first paragraph shall be determined
+d. whether payment may be made for costs of landing catches under the first paragraph
+e. what the sales organisations may use funds as mentioned in the first paragraph for
+f. that breach of certain provisions under the first paragraph shall nevertheless not entail confiscation of the catch.
+A final decision is grounds for enforcement by attachment, and the value of the catch may be collected by set-off in the catch settlement. The Ministry may issue regulations on temporary withholding of the catch value.
+@@ 76 § 55
+# Control fee and fee for fisheries research and monitoring
+The Ministry may lay down regulations on a control fee and a fee for fisheries research and monitoring.
+Such regulations may contain provisions on a duty to pay the fee, how it shall be collected and on a duty to provide information for the person who delivers and the person who receives the catch when this is decisive for the extent of the duty to pay the fee.
+Fees owed are grounds for enforcement by attachment.
+@@ 77 § 56
+# Registers
+The Directorate of Fisheries may establish registers for the recording, storage and use of information collected under orders laid down in or pursuant to the Act.
+The Directorate of Fisheries may furthermore, for use for control purposes, establish registers for the recording, storage and use of information mentioned in the first paragraph, together with information obtained from other sources.
+The Ministry may by regulations lay down further rules on the registration and use of information in such registers.
+@@ 78 § 57
+# Duty to provide information on the operation of vessels
+The Ministry may by regulations order the owner or user of harvesting vessels to provide the Directorate of Fisheries with accounts and other information on the operation of the vessel.
+@@ 79 § 58
+# Coercive fine
+To ensure that provisions laid down in or pursuant to the Act are complied with, a coercive fine may be imposed.
+The coercive fine is a continuous fine that runs from a specially set time limit for compliance with an order, if this time limit has expired without the order having been complied with.
+The Ministry may by regulations issue further rules on the setting and implementation of the coercive fine and the time for which it shall apply, and provisions on interest and an additional charge if the coercive fine is not paid when due.
+Coercive fines may be collected through the sales organisation by set-off in the catch settlement.
+@@ 80 § 59
+# Administrative fine
+A person who with intent or through negligence breaches provisions laid down in or pursuant to the Act may be ordered to pay an administrative fine. In the event of breach of provisions laid down pursuant to this Act, an administrative fine may be imposed only when this is stated in the regulations.
+If someone acting on behalf of an undertaking breaches provisions laid down in or pursuant to the Act, the undertaking may be ordered to pay an administrative fine. This applies even if no individual person may be ordered to pay an administrative fine.
+Administrative fines may be imposed at fixed rates or determined in each individual case. In setting the fine, account may be taken of, among other things, the profit or potential profit that the responsible party has had from the breach, how serious the breach is, and extra costs that control measures and processing of the case have entailed.
+The Ministry may by regulations issue further provisions on the setting of administrative fines and provisions on interest and an additional charge if the administrative fine is not paid when due.
+A final decision on an administrative fine is grounds for enforcement by attachment. Administrative fines may also be collected through the sales organisation by set-off in the catch settlement. The courts may review the size of the fine.
+An administrative fine and a penalty under chapter 12 may not be applied to the same breach.
+@@ 81 § 60
+# Breach of provisions on regulatory measures
+A person who with intent or through negligence breaches provisions laid down in or pursuant to §§ 9, 10, 11 third and fourth paragraphs and 12 to 14 shall be punished by fines or imprisonment for up to one year if the matter does not fall within stricter penal provisions.
+@@ 82 § 61
+# Breach of rules on the conduct of harvesting and order on the harvesting ground
+A person who with intent or through negligence breaches provisions laid down in or pursuant to §§ 15, 16 second paragraph and 18 to 24 shall be punished by fines or imprisonment for up to one year if the matter does not fall within stricter penal provisions.
+@@ 83 § 62
+# Breach of rules intended to facilitate control
+A person who with intent or through negligence breaches provisions laid down in or pursuant to §§ 34 and 36 to 42 shall be punished by fines or imprisonment for up to one year if the matter does not fall within stricter penal provisions.
+@@ 84 § 63
+# Breach of rules on control and enforcement
+A person who with intent or through negligence breaches provisions laid down in or pursuant to §§ 45, 46 first to fifth paragraphs, 48 second to fourth paragraphs and 50 to 53 shall be punished by fines or imprisonment for up to one year if the matter does not fall within stricter penal provisions.

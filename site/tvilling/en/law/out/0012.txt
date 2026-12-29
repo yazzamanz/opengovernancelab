@@ -1,0 +1,332 @@
+@@ 0 § 18-2
+# Prior membership
+It is a condition for entitlement to a children's pension
+a. that the deceased father or mother was a member of the National Insurance scheme for the last five years up to the death, or
+b. that the deceased father or mother received a pension or disability benefit from the National Insurance scheme for the last five years up to the death.
+In assessing whether the condition in the first paragraph letter a is met, periods of service in international organisations or bodies of which the Norwegian State is a member, to which it makes financial contributions or to whose staffing it is responsible for contributing, are disregarded. The condition is not met if the deceased father or mother was incapable of work but was not entitled to disability benefit because the condition of prior membership in § 12-2 first paragraph was not met.
+The condition in the first paragraph does not apply if the deceased was a member of the National Insurance scheme at the time of death and at that time
+a. had not reached the age of 26, or
+b. had been a member after reaching the age of 16 with the exception of a maximum of 5 years.
+The child is entitled to the children's pension under the third paragraph at the earliest from the time when the deceased would have been a member for one year if the death had not occurred.
+Periods during which the deceased had a contractual early retirement pension with a State subsidy shall be treated as equivalent to periods with a pension from the National Insurance scheme when applying the provision in the first paragraph letter b. The same applies to periods with a pension from a statutory pension scheme which is adapted to the National Insurance scheme in that no ordinary children's pension is granted.
+The condition in the first paragraph does not apply when the deceased father or mother was a member of the National Insurance scheme at the time of death and could be granted a benefit on the basis of previous accrual at least corresponding to half of the full minimum pension. "Benefit on the basis of previous accrual" means a benefit calculated under the rules for retirement pension under chapter 3 on the basis of point-earning years and periods as a member of the National Insurance scheme before the death.
+@@ 1 § 18-3
+# Continued membership
+It is a condition for a child to be entitled to a pension that the child is a member of the National Insurance scheme.
+A child who does not meet the condition in the first paragraph is nevertheless paid a children's pension if
+a. one of the parents has at least 20 years' total period of residence under § 3-5 eighth paragraph,
+b. the deceased has less than 20 years' period of residence, but has a minimum of five years with pensionable income exceeding the National Insurance basic amount, or
+c. at least one of the children in a group of orphaned siblings is a member of the National Insurance scheme. This applies even if the child who is a member of the National Insurance scheme has passed the age limit for entitlement to a children's pension.
+A children's pension under the exception provisions in § 18-2 third, fourth and sixth paragraphs is retained only for as long as the child is a member of the National Insurance scheme.
+@@ 2 § 18-4
+# The benefit period
+A children's pension is granted until the child reaches the age of 20.
+@@ 3 § 18-5
+# Calculation of children's pension
+If one of the parents is dead, the annual pension shall amount to 1 times the National Insurance basic amount for each child. A full children's pension is granted if the deceased parent had at least 40 years' insurance period under the provisions of § § 3-5 and 3-7. If the insurance period is shorter, the children's pension is reduced proportionately.
+If both parents are dead, the annual pension shall amount to 2.25 times the National Insurance basic amount for each child. A full children's pension is granted if one of the parents had at least 40 years' insurance period under the provisions of §§ 3-5 and 3-7. If neither of the parents had a full insurance period, the children's pension is reduced proportionately in accordance with the insurance period of the parent who had the longest insurance period.
+If legal parenthood has been established for only one parent under the provisions of the Children Act chapter 2, and that parent is dead, the children's pension is determined under the second paragraph.
+When a children's pension is paid on the basis of the provision in § 18-3 second paragraph letter b, the insurance period in the first and second paragraphs shall correspond to the number of years with actually accrued supplementary pension or income pension.
+@@ 4 § 18-6
+# Lapse and reduction of children's pension on adoption
+The entitlement to a children's pension lapses if the child is adopted by a married couple, or if one spouse adopts the other spouse's child. In the case of adoption otherwise, the child retains the entitlement to a pension, but the pension is calculated under the provisions of § 18-5 first paragraph.
+@@ 5 § 18-7
+# Relationship to other benefits from the National Insurance scheme
+The children's pension lapses to the extent that the child is entitled to disability benefit.
+@@ 6 § 18-8
+# Children's pension during a stay in an institution
+Persons who receive a children's pension have the benefit reduced under the provisions of this section during a stay in an institution with free board and lodging under State responsibility or a corresponding institution abroad. The children's pension is not reduced during a stay in somatic hospital departments.
+A children's pension is granted without reduction in the month of admission and the three following months. Thereafter the children's pension is reduced.
+If the child has lost one of the parents, the children's pension during the stay shall amount to 10 per cent of the National Insurance basic amount.
+If the child is an orphan, the reduced benefit shall amount to 45 per cent of the National Insurance basic amount.
+If the child has fixed and necessary housing expenses, the Labour and Welfare Administration may decide that the children's pension shall not be reduced or shall be reduced by less than stated in the second paragraph.
+If the child is again admitted to an institution within three months of discharge, a reduced children's pension is granted from and including the month after the new stay begins. The children's pension shall be paid under the ordinary provisions of the Act from and including the month of discharge.
+A children's pension during a stay in an institution may not exceed the children's pension to which the person concerned is entitled under the ordinary provisions of the Act.
+The Ministry may issue regulations on the application of the provisions of this section, including on
+a. the calculation of the reduced benefit,
+b. that the provisions shall apply to persons admitted to other institutions,
+c. that exceptions may be made for certain institutions or particular groups of persons.
+@@ 7 § 18-9
+# Children's pension during the execution of a sentence
+A person who is serving remand in custody, a sentence or a special criminal sanction in an institution under the correctional services or a corresponding institution abroad is not entitled to be paid a children's pension from and including the second month after the serving begins. The same applies from and including the second month after a person's assets have been placed under administration under the Criminal Procedure Act § 220.
+From and including the calendar month in which the person concerned is released or the administration is terminated, a children's pension is paid under the ordinary provisions of the Act.
+During the execution of a community sentence, the execution of a sentence pursuant to the Execution of Sentences Act § 16 or 16 a or a suspended sentence, a children's pension is paid if the conditions are otherwise met. The same applies on release on probation pursuant to the Execution of Sentences Act §§ 42 et seq.
+The Ministry may issue regulations on the application of the provisions of this section.
+@@ 8 § 18-10
+# Children's pension after a death caused by occupational injury
+In the event of a death caused by an injury or illness that falls under chapter 13, a children's pension is paid under the following special provisions:
+a. The condition in § 18-2 of prior membership does not apply.
+b. The condition in § 18-3 of continued membership does not apply.
+c. The provisions of § 18-5 on reduction because of an insufficient insurance period do not apply.
+@@ 9 § 19-1
+# Purpose and scope
+The purpose of the retirement pension is to secure an income for persons in old age and to facilitate a flexible and gradual transition from work to pension.
+This chapter applies to persons born up to and including 1962. For persons born in the years 1954–1962, the retirement pension shall consist of a proportionate share under this chapter, cf. chapter 3, and under chapter 20. See § 19-15.
+@@ 10 § 19-1a
+# Relationship to provisions on international social security coordination
+The retirement pension is an old-age benefit under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may by regulations lay down provisions that supplement or facilitate compliance with provisions on old-age benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 11 § 19-2
+# Prior membership – minimum insurance period
+It is a condition for entitlement to a retirement pension that the person concerned has at least five years' insurance period, see § 3-5.
+The condition of five years' insurance period in the first paragraph does not apply to
+a. a person who on reaching the age of 67 was entitled to disability benefit for occupational injury, and
+b. a person who meets the conditions in §§ 19-2 a, 19-3 a and 19-16.
+@@ 12 § 19-2a
+# Requirement of prior membership for entitlement to determination of a pension under § 19-16
+To be entitled to determination of a pension under § 19-16, one of the following conditions must be met:
+a. The deceased must have been a member of the National Insurance scheme for the last five years up to the death. The condition is nevertheless not met if the deceased was incapable of work but was not entitled to disability benefit because the conditions of prior membership in § 12-2 first paragraph were not met. Periods of service in international organisations or bodies of which the Norwegian State is a member, to which it makes financial contributions or to whose staffing it is responsible for contributing, are disregarded.
+b. The deceased must have received a pension or disability benefit under this Act for the last five years up to the death. Periods during which the deceased had a contractual early retirement pension with a State subsidy shall be treated as equivalent to periods with a pension from the National Insurance scheme. The same applies to periods with a pension from a statutory pension scheme which is adapted to the National Insurance scheme in that no ordinary pension is granted to a surviving spouse.
+The condition in the first paragraph does not apply if the deceased was a member of the National Insurance scheme at the time of death and at that time
+a. had not reached the age of 26, or
+b. had been a member after reaching the age of 16 with the exception of a maximum of 5 years.
+The entitlement under the second paragraph arises at the earliest from the time when the deceased would have been a member for one year if the death had not occurred.
+The condition in the first paragraph does not apply when the deceased was a member of the National Insurance scheme at the time of death and could be granted a benefit on the basis of previous accrual at least corresponding to the National Insurance basic amount, that is to say a benefit under the rules for retirement pension under chapter 3 on the basis of point-earning years and periods as a member of the National Insurance scheme before the death.
+@@ 13 § 19-3
+# Continued membership
+It is a condition for entitlement to a retirement pension that the person concerned is a member of the National Insurance scheme.
+A person who is not a member of the National Insurance scheme nevertheless receives a retirement pension if the person concerned has at least 20 years' total period of residence, see § 3-5 eighth paragraph. A person who has less than 20 years' period of residence is paid
+a. a supplementary pension,
+b. a basic pension according to an insurance period corresponding to the number of point-earning years on which the calculation of the supplementary pension is based.
+The minimum pension level under § 19-8 and the pension supplement under § 19-9 are calculated on the basis of the same insurance period as that according to which the basic pension is paid.
+A supplementary pension based on the provisions of § 12-13 third paragraph, § 3-22 or the former § 3-21 on minimum benefits for young disabled persons is retained only for as long as the pensioner is a member of the National Insurance scheme.
+In the event of a change in membership that affects the pension, the pension shall be recalculated. The Ministry issues regulations with further rules on recalculation.
+@@ 14 § 19-3a
+# Continued membership on determination of a pension under § 19-16
+If the surviving spouse is not a member of the National Insurance scheme, a retirement pension is nevertheless paid if the surviving spouse or the deceased has at least 20 years' total period of residence, see § 3-5 eighth paragraph.
+If both the deceased and the surviving spouse have less than 20 years' period of residence, a pension is paid under § 19-3 second paragraph letters a and b.
+A pension under the exception provisions in § 19-2 a second and third paragraphs is retained only for as long as the surviving spouse is a member of the National Insurance scheme. The provisions of § 19-3 third and fourth paragraphs apply as far as they are appropriate.
+@@ 15 § 19-4
+# Age
+A person may draw a retirement pension at the earliest from reaching the age of 62. When a retirement pension is drawn before reaching the age of 67, certain conditions must be met, see § 19-11 on conditions for drawing before the age of 67. A retirement pension is not granted to a person who receives disability benefit according to a degree of disability of 100 per cent.
+@@ 16 § 19-5
+# Base pension
+The basic pension and supplementary pension calculated under the rules in chapter 3 constitute the base pension.
+Pension points under §§ 3-13, 3-14 and 3-16 are included in the supplementary pension from the end of the year in which the assessment of wealth and income tax for the year in question is completed. The insurance period is included under the rules in § 3-5.
+When a retirement pension is drawn, the base pension shall be divided by an adjustment ratio, see §§ 19-7 and 19-10.
+@@ 17 § 19-6
+# Life expectancy adjustment and neutral drawing
+The retirement pension shall be adjusted for life expectancy. Life expectancy adjustment means that the individual's pension is adjusted at the time of drawing for changes in the life expectancy of the population.
+The retirement pension shall be neutral in relation to the age of drawing. Neutral drawing means that the expected present value of the individual's total pension payments shall be independent of the age of drawing.
+Life expectancy adjustment and neutral drawing are carried out by means of adjustment ratios, see § 19-7. The life expectancy adjustment is expressed through the change in adjustment ratios from one birth cohort to the next for a given age of drawing. Neutral drawing is expressed through differences in adjustment ratios at different ages of drawing within each birth cohort.
+Adjustment ratios are determined for each birth cohort from and including the 1943 cohort up to and including the 1962 cohort, which apply to the drawing of a retirement pension between the ages of 62 and 75. Monthly adjustment ratios are determined, which apply to ages of drawing between whole years. Common adjustment ratios are determined for women and men. In calculating a pension, the adjustment ratio is used for the age at the beginning of the month from which the pension is drawn.
+The life expectancy adjustment shall be phased in gradually, see § 19-7 third paragraph.
+@@ 18 § 19-7
+# Determination of adjustment ratios
+The adjustment ratios are finally determined in the year in which a birth cohort reaches the age of 61.
+The adjustment ratios are determined on the basis of expected remaining lifetime at the time of drawing, calculated from the average of observed mortality rates for older birth cohorts in the last ten years prior to the time of determination. In the determination, account is taken of mortality between the age of 62 and the time of drawing. Wage growth determined under § 19-14 eighth paragraph with a subsequent deduction of 0.75 per cent is included in the calculations. Wage growth is used as the discount rate in determining the adjustment ratios, see § 19-14. The adjustment ratio is normalised to 1 for the 1943 cohort at the age of 67.
+If the change in the adjustment ratio at the age of 67 that follows from the second paragraph is higher than 0.5 per cent from one birth cohort to the next, adjustment ratios for the birth cohorts 1944–1958 shall be determined as follows:
+a. For the birth cohorts 1944–1949, the increase in the adjustment ratio at the age of 67 from one birth cohort to the next shall be 0.5 per cent.
+b. For the birth cohorts 1950–1958, the increase in the adjustment ratio at the age of 67 from one birth cohort to the next shall correspond to a weighted sum of 0.5 per cent and the percentage increase in the adjustment ratio calculated under the second paragraph. For the 1950 cohort, 0.5 per cent shall be multiplied by 0.9 and added to the percentage increase in the adjustment ratio calculated under the second paragraph multiplied by 0.1. For the 1951 cohort, 0.5 per cent shall be multiplied by 0.8 and added to the percentage increase in the adjustment ratio calculated under the second paragraph multiplied by 0.2. The weighting is changed correspondingly for later birth cohorts up to and including the 1958 cohort, where 0.5 per cent is multiplied by 0.1 and added to the percentage increase in the adjustment ratio calculated under the second paragraph multiplied by 0.9.
+For the birth cohorts 1959–1962, the change in the adjustment ratios at the age of 67 from one birth cohort to the next shall correspond to the change that follows from the calculation of adjustment ratios in the second paragraph.
+The adjustment ratios at ages of drawing other than 67 are determined on the basis of the adjustment ratios at the age of 67, so that the retirement pension is neutral in relation to the age of drawing.
+Monthly adjustment ratios are determined by linear interpolation between the two adjacent adjustment ratios for ages of drawing in whole years.
+The adjustment ratios are determined to three decimal places.
+The Ministry issues regulations with further rules on the determination of adjustment ratios.
+The adjustment ratios are determined by the Directorate of Labour and Welfare.
+@@ 19 § 19-8
+# Minimum pension level
+It is a condition for entitlement to the minimum pension level that the person concerned has at least five years' insurance period, see § 3-5. The full minimum pension level is paid to a person who has at least 40 years' insurance period. If the insurance period is shorter, the minimum pension level is correspondingly lower.
+The rates for the minimum pension level for an ungraded pension are determined in connection with the annual adjustment of retirement pensions, see § 19-14 eighth paragraph. The level is determined with several rates that depend on marital status and the size of the spouse's income and pension. The rates for the minimum pension level in this section apply regardless of when the retirement pension was granted.
+The low rate is paid to a person who lives together with a spouse who receives a retirement pension, or a contractual early retirement pension as mentioned in § 3-19.
+The ordinary rate is paid to a person who lives together with a spouse who has disability benefit. The ordinary rate is also paid to a person who lives together with a spouse who does not receive benefits as mentioned in the third paragraph and the spouse has an annual income, including capital income, that is greater than two times the National Insurance basic amount. The ordinary rate is also paid to a person who for 12 of the last 18 months has been the cohabitant of a person
+a. who receives benefits as mentioned in the third paragraph, disability benefit, a pension or transitional benefit under chapter 17 A, adjustment benefit under chapter 17 or transitional benefit under §§ 16-7 and 17-6 as the provisions read before 1 January 2024, or
+b. who has an annual income, including capital income, that is greater than two times the National Insurance basic amount.
+The high rate is paid to persons who are not covered by the third, fourth or sixth paragraph.
+Special rates are determined for the following groups:
+a. Single retirement pensioners. Spouses who do not live together are also regarded as single here.
+b. Persons who support a spouse over the age of 60 and meet the conditions in § 3-24 first and fourth paragraphs as the provisions read before 1 January 2025.
+If the sum of the basic pension and supplementary pension is lower than the pension level to which the person concerned is entitled pursuant to this provision, the difference shall be paid as a pension supplement, see § 19-9.
+The Ministry issues regulations on the minimum total pension level for pensioner couples and may in that connection make exceptions from the rules in the third paragraph.
+@@ 20 § 19-9
+# Pension supplement
+In the case of low accrual of supplementary pension, a pension supplement is paid, which is calculated on the basis of the base pension, see § 19-5, and the minimum pension level, see § 19-8.
+If the pension is drawn before or at the age of 67, the minimum pension level is set out in § 19-8. If the drawing takes place after the age of 67, the minimum pension level that applied when the person concerned reached the age of 67 is adjusted upwards by wage growth up to the time of drawing.
+The minimum pension level under the second paragraph is multiplied by the adjustment ratio at the age of 67 and reduced against the base pension. The remaining amount constitutes the base pension supplement of the person concerned.
+The base pension supplement is divided by the adjustment ratio at the time of drawing and constitutes the pension supplement of the person concerned.
+In the case of a graded pension, see § 19-10 third paragraph, the part of the base pension supplement that corresponds to the degree of drawing shall be divided by the adjustment ratio and paid.
+@@ 21 § 19-9a
+# Transition from disability benefit to retirement pension for persons born in the period 1944 to 1962
+Persons who were born in the period 1944 to 1962, and who received disability benefit on reaching the age of 67, receive a supplement to the retirement pension. The supplement for persons who were born in the period 1944 to 1953 shall shield the person concerned from 0.25 percentage points of the effect of the life expectancy adjustment under § 19-6. The percentage rate in the supplement for the birth cohorts 1954 to 1962 is set equal to the rate for the 1953 cohort.
+In the case of graded disability benefit, the supplement is reduced proportionately.
+The Ministry may issue regulations on the calculation of supplements under this section.
+@@ 22 § 19-10
+# Drawing of retirement pension
+The basic pension and supplementary pension are determined on the basis of the base pension at the time of drawing, see § 19-5. The pension supplement is determined on the basis of the base pension supplement, see § 19-9.
+The base pension and base pension supplement are converted into an annual pension by dividing by the adjustment ratio of the person concerned at the time of drawing, see § 19-7.
+A retirement pension may be drawn in full or in part. The lowest degree of drawing is 20 per cent. The pension is graded at 20, 40, 50, 60, 80 or 100 per cent. If the person concerned receives disability benefit according to a degree of disability lower than 100 per cent, a graded retirement pension may be granted. The sum of the degree of disability and the degree of retirement pension shall not exceed 100 per cent.
+The degree of pension may be changed or updated when one year has passed from the time of drawing. The same applies to later changes. The individual may nevertheless draw a full pension or stop the pension without regard to the provisions of the first and second sentences.
+In the case of graded drawing, the value of the base pension and any base pension supplement that is not drawn is transferred to a residual pension.
+@@ 23 § 19-11
+# Conditions for drawing a retirement pension before the age of 67
+To draw a retirement pension before reaching the age of 67, the sum of the basic pension, supplementary pension and pension supplement under §§ 19-5 and 19-9 must at least correspond to the minimum pension level with a full insurance period. In the assessment, the minimum pension level with the special rate under § 19-8 sixth paragraph letter a shall be used. The basic pension in the base pension, see § 19-5, shall be calculated with the rate under § 3-2 third paragraph. See also § 19-15 third paragraph. In assessing whether the condition is met, only a retirement pension on the basis of the person's own accrual is included.
+In the case of a graded pension, the residual pension, see § 19-10 fifth paragraph, shall be assumed to be drawn at the age of 67 and is included in the calculations under the first paragraph.
+If the person concerned receives a contractual early retirement pension with a State subsidy, the part that is lifelong and subject to adjustment shall be included in the calculations under the first paragraph.
+@@ 24 § 19-12
+# Recalculation of pension on a change in the degree of pension
+If the degree of pension is changed or updated, the pension in payment shall be multiplied by the adjustment ratio at the time of the change. This amount is added to any residual pension, see § 19-10. The sum is multiplied by the relevant degree of drawing and divided by the adjustment ratio at the time of the change. Pension that is not drawn constitutes the new residual pension.
+If the pension is stopped, the pension in payment shall be multiplied by the adjustment ratio at the time of the change. This amount is added to any residual pension, see § 19-10, and constitutes the new residual pension of the person concerned. On later drawing, the residual pension is multiplied by the relevant degree of drawing and divided by the adjustment ratio at the time of drawing.
+@@ 25 § 19-13
+# Recalculation of pension on the basis of accrual etc. after the drawing of the pension
+After the drawing of the pension has started, a new base pension shall be calculated, see § 19-5, if pension points earned or an increased insurance period after the drawing may give a higher pension. The calculation is made with effect from January of the year after the assessment of wealth and income tax for the year in question is available.
+If a new base pension is calculated under the first paragraph, the previously calculated base pension supplement shall be reduced against the increase in the base pension. It is also reduced against any base pension against which no reduction has previously been made. In the case of an increased insurance period, the base pension supplement shall first be increased by the change in the minimum pension level under § 19-9 second paragraph multiplied by the adjustment ratio at the age of 67.
+When a full pension is drawn, an increase in the base pension shall be divided by the adjustment ratio at the time of recalculation and added to the pension in payment. In the case of graded drawing, the increase in the base pension shall be added to the residual pension.
+When a whole pension is drawn, the pension in payment shall be changed by the change in the base pension supplement under the second paragraph, divided by the adjustment ratio at the time of recalculation. In the case of graded drawing, the residual pension shall be changed correspondingly to the change in the base pension supplement under the second paragraph.
+In the event of a change in marital status etc. that affects the pension, the pension and the residual pension shall be recalculated.
+The Ministry issues regulations on the calculation of pensions under this section.
+@@ 26 § 19-14
+# Adjustment of pension during accrual and payment
+Pension under accrual is adjusted through changes in the National Insurance basic amount, see § 1-4. The residual pension, see § 19-10, is adjusted in accordance with wage growth.
+Pensions in payment are adjusted in accordance with an average of wage and price growth.
+The rates for the minimum pension level, see § 19-8, are adjusted in accordance with the second paragraph.
+Adjustment under the first to third paragraphs takes place annually with effect from 1 May.
+If the person concerned receives a whole retirement pension and the pension paid is lower than the rate for the minimum pension level to which the person concerned is entitled under § 19-8, the difference shall be paid as a supplement to the pension. Pension paid under this provision also includes benefits that may be included on early drawing under § 19-11 third paragraph. See also § 19-15 second paragraph.
+The adjustment is based on expected wage development in the adjustment year, adjusted for any deviation between expected and actual wage development in the last two years, and expected price growth in the adjustment year, adjusted for any deviation between expected and actual price growth in the year before.
+On the first adjustment after drawing or a change in the degree of drawing, the pension or the residual pension shall be adjusted under the first and second paragraphs in relation to when in the year the pension is drawn or changed.
+The King determines adjustment factors under the first and second paragraphs and rates for the minimum pension level under the third paragraph, cf. § 19-8.
+The King issues regulations with further rules on adjustment under this section.
+The Ministry issues regulations with further rules on the procedure for adjustment as mentioned in the third and seventh paragraphs.
+@@ 27 § 19-15
+# Retirement pension for the birth cohorts 1954–1962
+Persons who were born in 1954 receive 9/10 of the pension calculated under this chapter, and 1/10 calculated under chapter 20. The share calculated under this chapter is reduced by 1/10 for each later birth cohort, so that persons born in 1962 receive 1/10 of the pension calculated under this chapter and 9/10 calculated under chapter 20.
+On adjustment of the share of the pension that is paid under this chapter, see the first paragraph, § 19-14 applies correspondingly. In calculating a supplement under § 19-14 fifth paragraph, the total pension under chapters 19 and 20 shall be used as the basis. The rate for the minimum pension level that shall be used as the basis is calculated as proportionate shares of the rate for the minimum pension level under chapter 19 and the guarantee pension rate under chapter 20. The determination of shares follows from the first paragraph.
+In assessing conditions for drawing a retirement pension before the age of 67 under § 19-11, the total pension under chapters 19 and 20 shall be used as the basis.
+@@ 28 § 19-16
+# Retirement pension for a surviving spouse
+A retirement pension for a surviving spouse who meets the conditions in §§ 19-2 a and 19-3 a is determined under the fifth to eighth paragraphs of this section. It is a condition that the surviving spouse
+a. was married to the deceased for at least five years,
+b. has or has had children with the deceased, or
+c. had the care of the deceased's children (§ 1-6) at the time of death. The marriage and the care of the child after the death must together have lasted at least five years.
+A retirement pension for a surviving divorced person who meets the conditions in §§ 19-2 a and 19-3 a is determined under the fourth to seventh paragraphs of this section, if the former spouse died within five years of the divorce and
+a. the marriage lasted at least 25 years or
+b. the marriage lasted at least 15 years and the spouses had children together.
+If the divorced person was wholly or partly supported by maintenance from the deceased, an exception may be made from the condition that less than five years have passed between the divorce and the death. In the decision, weight shall be given to the duration of the marriage, and the age of the surviving divorced person.
+If the pensioner remarries, a retirement pension is paid on the basis of the person's own accrual.
+The basic pension under § 19-5 is calculated on the basis of the deceased's insurance period if it is longer than the surviving spouse's insurance period, see §§ 3-2 and 3-7.
+The supplementary pension under § 19-5 is calculated under the provisions of § 3-23.
+If the surviving spouse received a retirement pension at the time of death, the basic pension and supplementary pension shall be recalculated.
+For persons born from and including 1944 onwards, the survivor's advantages constitute the difference between the retirement pension under this section including rights as a surviving spouse, and the retirement pension under chapter 19 without rights as a surviving spouse. Persons born in 1944 and later do not have the survivor's advantage adjusted under § 19-14.
+The Ministry may issue regulations on the calculation of pensions under this section. Provisions may, among other things, be issued on the calculation of the minimum pension level under § 19-14 fifth paragraph and the recalculation of a pension on changes in the degree of pension.
+@@ 29 § 19-17
+# Waiver of retirement pension
+A retirement pensioner may waive his or her entitlement to a retirement pension if
+a. the spouse receives a retirement pension, disability benefit or a contractual early retirement pension for which pension points are credited, see § 3-19 sixth paragraph, and
+b. the spouse has the longest insurance period.
+The spouse's benefits are then determined under the rules for pensioners who support the other spouse.
+If a waiver of the entitlement to a retirement pension is later withdrawn, the pension shall be calculated as if the person concerned has received a whole retirement pension from the time when it was waived.
+@@ 30 § 19-18
+# Relationship to contractual early retirement pension granted before 1 January 2011
+For persons born in 1942 and earlier years who up to reaching the age of 67 had a contractual early retirement pension with a State subsidy, the calculation basis for the supplementary pension between reaching the ages of 67 and 70 shall be the same as in the period with the contractual early retirement pension. The supplementary pension may also be calculated on the basis of a deceased spouse's accrual, see § 3-23.
+From the month after the pensioner reaches the age of 70, a retirement pension is also paid on the basis of pension points that the person concerned has earned or been credited with in the period with the contractual early retirement pension.
+The Ministry issues regulations on the calculation basis for the supplementary pension for persons born in 1943 and later years who were granted a contractual early retirement pension with a State subsidy with an effective date before 1 January 2011.
+@@ 31 § 19-19
+# Deferral supplement
+A person who did not draw a full retirement pension from reaching the age of 67 until reaching the age of 70 in the period between 1 January 1973 and 1 April 1984 is paid a deferral supplement.
+@@ 32 § 19-20
+# Retirement pension in the case of occupational injury
+A person who on reaching the age of 67 received disability benefit because of occupational injury has, from the age of 67, the base pension under § 19-5 calculated under the provisions of § 3-18. The minimum pension level under § 19-8 and the pension supplement under § 19-9 are not reduced even if the person concerned has less than 40 years' insurance period.
+A person who is entitled to a pension as a surviving spouse after a death because of occupational injury has the retirement pension calculated under the provisions for survivor's pension in the case of occupational injury, see § 17-12 third paragraph as the provision read before 1 January 2024, with the adaptations that follow from the provisions of § 19-16. The same applies to a person who is entitled to adjustment benefit as a surviving spouse after a death because of occupational injury under § 17-12.
+The Ministry issues regulations on the calculation and recalculation of retirement pensions under this section.
+@@ 33 § 19-21
+# Retirement pension during a stay in an institution
+Persons who receive a retirement pension have the benefit reduced under the provisions of this section during a stay in an institution with free board and lodging under State responsibility or a corresponding institution abroad. The retirement pension is not reduced during a stay in somatic hospital departments.
+A retirement pension is granted without reduction in the month of admission and the three following months. Thereafter the retirement pension is reduced and shall during the stay amount to 14 per cent of the retirement pension. The retirement pension shall nevertheless amount to at least 22.5 per cent of the minimum pension level with the high rate, cf. § 19-8.
+The retirement pension shall not be reduced when the person concerned supports a spouse or children. If the person concerned has fixed and necessary housing expenses, the Labour and Welfare Administration may decide that the retirement pension shall not be reduced or shall be reduced by less than stated in the second paragraph.
+If the person concerned is again admitted to an institution within three months of discharge, a reduced retirement pension is granted from and including the month after the new stay begins. The retirement pension shall be paid under the ordinary provisions of the Act from and including the month of discharge.
+A retirement pension during a stay in an institution may not exceed the retirement pension to which the person concerned is entitled under the ordinary provisions of the Act.
+The Ministry may issue regulations on the application of the provisions of this section, including on
+a. the calculation of the reduced benefit,
+b. that the provisions shall apply to persons admitted to other institutions,
+c. that exceptions may be made for certain institutions or particular groups of persons.
+@@ 34 § 19-22
+# Retirement pension during the execution of a sentence
+A person who is serving remand in custody, a sentence or a special criminal sanction in an institution under the correctional services or a corresponding institution abroad is not entitled to be paid a retirement pension from and including the second month after the serving begins. The retirement pension shall nevertheless be paid at 50 per cent when the person concerned supports children. The same applies from and including the second month after a person's assets have been placed under administration under the Criminal Procedure Act § 220.
+From and including the calendar month in which the person concerned is released or the administration is terminated, a retirement pension is paid under the ordinary provisions of the Act.
+During the execution of a community sentence, the execution of a sentence pursuant to the Execution of Sentences Act § 16 or 16 a or a suspended sentence, a retirement pension is paid if the conditions are otherwise met. The same applies on release on probation pursuant to the Execution of Sentences Act §§ 42 et seq.
+The Ministry may issue regulations on the application of the provisions of this section.
+@@ 35 § 20-1
+# Purpose and scope
+The purpose of the retirement pension is to secure an income for persons in old age and to facilitate a flexible and gradual transition from work to pension.
+This chapter applies to persons born from and including 1954. For persons born in the years 1954–1962, the retirement pension shall consist of a proportionate share calculated under this chapter and under chapter 19. See § 20-19.
+@@ 36 § 20-2
+# Age
+A person may draw a retirement pension at the earliest from reaching the age of 62. When a retirement pension is drawn before reaching the age of 67, certain conditions must be met, see § 20-15 on conditions for drawing before the age of 67. A retirement pension is not granted to a person who receives disability benefit according to a degree of disability of 100 per cent.
+@@ 37 § 20-3
+# Composition of the retirement pension
+The retirement pension under this chapter consists of an income pension calculated on the basis of accumulated pension capital. Persons who have accumulated little or no pension capital are granted a guarantee pension.
+@@ 38 § 20-4
+# Pension capital
+The pension capital forms the basis for calculating the income pension, and is built up by the sum of annual pension accrual. Pension accrual takes place on the basis of
+a. pensionable income (§ 20-5)
+b. initial national service (§ 20-6)
+c. receipt of unemployment benefit (§ 20-7)
+d. assumed income on receipt of disability benefit (§ 20-7 a)
+e. care work (§ 20-8).
+The sum of annual pension accrual under the first paragraph letters a to d may not exceed 18.1 per cent of an amount corresponding to 7.1 times the National Insurance basic amount. The average National Insurance basic amount for the calendar year is used as the basis.
+The pension accrual for a calendar year is adjusted upwards by wage growth and added to the pension capital at the end of the year in which the assessment of wealth and income tax for the year in question is completed.
+The pension capital is adjusted annually in accordance with wage growth, see § 20-18.
+@@ 39 § 20-5
+# Pension accrual on the basis of pensionable income
+A member who has pensionable income, see § 3-15, receives each calendar year a pension accrual corresponding to 18.1 per cent of the income. Only income up to 7.1 times the National Insurance basic amount is counted. The average National Insurance basic amount for the calendar year is used as the basis.
+@@ 40 § 20-6
+# Pension accrual when performing initial national service
+A member who for a continuous period of at least six months performs military or civilian initial national service or voluntary service of that kind is granted pension accrual.
+The pension accrual for a member with twelve months' period of service amounts to 18.1 per cent of an amount corresponding to 2.5 times the National Insurance basic amount. The average National Insurance basic amount for the calendar year is used as the basis.
+Pension accrual is granted proportionately for each month. A month that has begun is counted as a whole month.
+The Ministry issues regulations on the calculation of pension accrual when performing initial national service, including what is meant by continuous period in the first paragraph.
+@@ 41 § 20-7
+# Pension accrual for recipients of unemployment benefit
+A member who receives unemployment benefit under chapter 4 receives pension accrual on the basis of income covered by § 4-11 second paragraph.
+Annual pension accrual corresponds to 18.1 per cent of income under the first paragraph, up to 7.1 times the National Insurance basic amount. The average National Insurance basic amount for the calendar year is used as the basis.
+Accrual under § 20-5 on the basis of unemployment benefit paid for the same period is deducted from the accrual under the second paragraph.
+The Ministry issues regulations on the calculation of pension accrual on receipt of unemployment benefit, including pension accrual for fishermen, sealers and whalers who receive unemployment benefit under regulations issued pursuant to § 4-18.
+@@ 42 § 20-7a
+# Pension accrual for recipients of disability benefit
+A person who receives disability benefit receives, for each calendar year in which he or she has received such benefit, pension accrual on the basis of an assumed income. Pension accrual under this section is granted up to and including the calendar year in which the person concerned reaches the age of 61. If the disability benefit is a converted disability pension, it is a condition that the member received a supplementary pension that was calculated with future pension points.
+Assumed income is determined as follows:
+a. If the calculation basis for the disability benefit is determined under the rules in § 12-11, the assumed income shall be determined in the same way as the calculation basis for the disability benefit. Only pensionable income up to 7.1 times the National Insurance basic amount for each calendar year is counted.
+b. If the disability benefit is a converted disability pension, the assumed income shall correspond to the pensionable income which under § 3-13 would have given an earned pension point equal to the future pension point that was determined in the former supplementary pension. Only pensionable income up to 7.1 times the National Insurance basic amount for each calendar year is counted.
+If the conditions in § 12-13 third paragraph on minimum benefit for young disabled persons are met, assumed income for years in which the person concerned was a member of the National Insurance scheme shall at least correspond to 4.5 times the National Insurance basic amount.
+Annual pension accrual corresponds to 18.1 per cent of assumed income.
+For years in which the person concerned has also had accrual under §§ 20-5 to 20-7, accrual under this section shall be reduced by such accrual.
+If the degree of disability is lower than 100 per cent, accrual under this section may not exceed 18.1 per cent of the assumed income adjusted for the degree of disability.
+For the period from the time of disability (see § 12-7 third paragraph) until disability benefit is paid, pension accrual is granted under this section if accrual under §§ 20-5, 20-6 and 20-7 is lower. Assumed income under the third paragraph shall nevertheless not be counted for years before the member reached the age of 20.
+A retirement pension on the basis of income as mentioned in the third paragraph is paid only to a pensioner who is a member of the National Insurance scheme.
+The Ministry may issue regulations on the determination of assumed income when the disability is caused by occupational injury.
+@@ 43 § 20-8
+# Pension accrual for care work
+A member who has performed care work receives each calendar year a pension accrual corresponding to 18.1 per cent of an amount of 4.5 times the National Insurance basic amount in the following cases:
+a. The member has for at least half the year had the daily care of a child who has not reached the age of six by the end of the year. For the child's year of birth, the same amount is accrued even if the care has lasted less than half a year. Accrual is granted to the person who receives child benefit for the child under the Child Benefit Act, unless otherwise provided in regulations.
+b. The member has for at least half the year performed care work for a sick person, a person with a disability or an elderly person who is himself or herself a member of or receives a pension from the National Insurance scheme. The care work must amount to at least 22 hours per week. If the care work ends because of a permanent stay in an institution or death, the same amount is accrued even if the care work ends before half the year has passed. It is a prerequisite that there has been pension accrual for the care work in the three immediately preceding years.
+Pension accrual may be granted under the first paragraph from and including the year in which the person concerned reaches the age of 17, up to and including the year in which the person concerned reaches the age of 69.
+The average National Insurance basic amount for the calendar year is used as the basis for the accrual. The amount accrued under the first paragraph is reduced by pension accrual for the individual year under §§ 20-5, 20-6, 20-7 and 20-7 a.
+The Ministry issues regulations on the implementation of the provisions of this section. Provisions may in that connection be issued on pension accrual when the parents share the care of children, on what care relationships the provisions of the first paragraph letter b shall cover, on documentation of the care relationship, and on a duty for public bodies to assist in obtaining documentation.
+@@ 44 § 20-9
+# Guarantee pension – rates
+The guarantee pension is determined with an ordinary and a high rate that apply at the age of 67 for an ungraded pension with a full insurance period.
+The ordinary rate is paid to a person who lives together with a spouse
+a. who receives disability benefit, a retirement pension or a contractual early retirement pension as mentioned in § 3-19, or
+b. who has an annual income, including capital income, that is greater than two times the National Insurance basic amount.
+In addition to the persons who are treated as equivalent to spouses under § 1-5, the provision in the second paragraph shall also apply to cohabitants who have lived together for 12 of the last 18 months. The guarantee pension is also paid at the ordinary rate when the cohabitant receives adjustment benefit under chapter 17 or a pension or transitional benefit under chapter 17 A. The same applies if the pensioner's cohabitant receives transitional benefit under §§ 16-7 and 17-6 as the provisions read before 1 January 2024.
+Persons who are not covered by the second or third paragraph shall have a guarantee pension at the high rate.
+The guarantee pension rates are determined by the King in connection with the annual adjustment of retirement pensions, see § 20-18.
+@@ 45 § 20-10
+# Guarantee pension – insurance period
+The guarantee pension is determined on the basis of the insurance period. The insurance period is counted as periods during which a person, from reaching the age of 16 up to and including the year in which he or she reached the age of 66, has been a member of the National Insurance scheme with entitlement to benefits under the pension chapters. This also applies when the person concerned has drawn a whole or partial pension. When the total insurance period amounts to at least five years, the insurance period is rounded to the nearest whole year.
+It is a condition for entitlement to a guarantee pension that the person concerned has at least five years' insurance period. A full guarantee pension is paid to a person who has at least 40 years' insurance period. If the insurance period is shorter, the guarantee pension is correspondingly lower.
+The insurance period is included from the end of the year in which the assessment of wealth and income tax for the year in question is completed.
+A person who on reaching the age of 67 received disability benefit because of occupational injury receives a full guarantee pension without regard to the provisions on insurance period in the first and second paragraphs, as regards the part of the retirement pension that corresponds to the degree of disability because of the occupational injury.
+It is a condition for entitlement to a guarantee pension that the person concerned is a member of the National Insurance scheme or has at least 20 years' total insurance period.
+For a person who on reaching the age of 67 was entitled to disability benefit, the insurance period shall at least correspond to the insurance period for the disability benefit.
+In the event of changes in membership that affect the pension, the pension shall be recalculated. The Ministry issues regulations with further rules on recalculation.
+@@ 46 § 20-11
+# Guarantee pension – capital
+When the pension is drawn, the guarantee pension is converted into a separate capital.
+If the pension is drawn before or at the age of 67, the guarantee pension level is set out in §§ 20-9 and 20-10. If the drawing takes place after the age of 67, the guarantee pension level that applied when the person concerned reached the age of 67 is adjusted upwards by wage growth up to the time of drawing.
+The guarantee pension level under the second paragraph is multiplied by the divisor at the age of 67 and reduced by 80 per cent of the pension capital, see § 20-4. The remaining amount constitutes the guarantee pension capital of the person concerned.
+@@ 47 § 20-12
+# Life expectancy adjustment and neutral drawing
+The retirement pension shall be adjusted for life expectancy. Life expectancy adjustment means that the individual's pension is adjusted at the time of drawing for changes in the life expectancy of the population.
+The retirement pension shall be neutral in relation to the age of drawing. Neutral drawing means that the expected present value of the individual's total pension payments shall be independent of the age of drawing.
+Life expectancy adjustment and neutral drawing are carried out by means of divisors, see § 20-13. The life expectancy adjustment is expressed through the change in divisors from one birth cohort to the next for a given age of drawing. Neutral drawing is expressed through differences in divisors at different ages of drawing within each birth cohort.
+Divisors are determined for each birth cohort from and including the 1954 cohort, which apply to the drawing of a retirement pension between the ages of 62 and 75. Monthly divisors are determined, which apply to ages of drawing between whole years. Common divisors are determined for women and men. In calculating a pension, the divisor is used for the age at the beginning of the month from which the pension is drawn.

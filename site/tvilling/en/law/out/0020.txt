@@ -1,0 +1,270 @@
+@@ 0 § luftl2-a2
+# Definitions
+For the purposes of this Regulation:
+1. "reporter" means a natural person who reports an occurrence or other safety-related information pursuant to this Regulation,
+2. "aircraft" means any machine that can derive support in the atmosphere from the reactions of the air other than the reactions of the air against the earth's surface,
+3. "incident" means an incident pursuant to Regulation (EU) no. 996/2010,
+4. "serious incident" means a serious incident pursuant to Regulation (EU) no. 996/2010,
+5. "accident" means an accident pursuant to Regulation (EU) no. 996/2010,
+6. "anonymised information" means information originating from occurrence reports from which all personal data, for example the names or addresses of natural persons, have been removed,
+7. "occurrence" means a safety-related event which, if countermeasures are not taken, may endanger an aircraft, persons on board or other persons, and which includes in particular an accident or a serious incident,
+8. "organisation" means any organisation that supplies aviation products, and/or that employs, contracts or uses the services of persons who are required to report occurrences in accordance with Article 4 no. 6,
+9. "anonymisation" means the removal of all personal data relating to the reporter and the persons mentioned in the occurrence reports, and of all information, including the name of the organisation or organisations involved in the occurrence, that may reveal the identity of the reporter or of a third party or make it possible to infer information from the report,
+10. "hazard" means a situation or an object that may cause death or injury to persons, damage to equipment or structures, loss of material or a reduced ability to perform a specified function,
+11. "safety investigation authority" means the permanent national authority responsible for safety investigations in civil aviation that conducts or supervises safety investigations, as referred to in Article 4 of Regulation (EU) no. 996/2010,
+12. "just culture" means a culture in which front-line operators and others are not punished for actions, omissions or decisions when these are commensurate with their experience and training, but in which gross negligence, intentional violations and destructive acts are not tolerated,
+13. "point of contact" means:
+a. where an interested party established in a Member State requests information, the competent authority designated by the individual Member State in accordance with Article 6 no. 3,
+b. where an interested party established outside the Union requests information, the Commission,
+14. "interested party" means any natural or legal person or any public body, whether or not it has its own legal personality, that is in a position to participate in the improvement of aviation safety if it is given access to information on occurrences exchanged between the Member States, and that falls within one of the categories of interested parties set out in Annex II,
+15. "State safety programme" means an integrated set of legal acts and activities aimed at managing the safety of civil aviation in a Member State,
+16. "European Aviation Safety Plan" means an assessment of safety issues and associated action plans at European level,
+17. "European Aviation Safety Programme" means an integrated set of regulations at Union level and activities and processes used for the joint management of the safety of civil aviation at European level,
+18. "safety management system" means a systematic approach to the management of aviation safety, including the necessary organisational structures, responsibilities, policies and procedures, and which includes any management system that, independently or integrated with other management systems of the organisation, addresses the management of safety.
+@@ 1 § luftl2-a3
+# Purpose and scope
+1. This Regulation lays down rules on:
+a. the reporting of occurrences which, if countermeasures are not taken, may endanger an aircraft, persons on board, other persons, equipment or installations affecting the operation of the aircraft, and the reporting of other relevant safety information in that connection,
+b. analysis and follow-up action in respect of reported occurrences and other safety-related information,
+c. the protection of aviation personnel,
+d. the appropriate use of collected safety information,
+e. the registration of information in the European Central Repository, and
+f. the dissemination of anonymised information to interested parties with a view to providing such parties with the information they need in order to improve aviation safety.
+2. This Regulation shall apply to occurrences and other safety-related information involving civil aircraft, with the exception of the aircraft referred to in Annex II to Regulation (EC) no. 216/2008. The Member States may decide to apply this Regulation also to occurrences and other safety-related information involving the aircraft referred to in Annex II to that Regulation.
+@@ 2 § luftl2-a4
+# Mandatory reporting
+1. Occurrences which may represent a significant risk to aviation safety and which fall within the following categories shall be reported by the persons specified in no. 6 through the mandatory occurrence reporting systems pursuant to this Article:
+a. occurrences related to the operation of the aircraft, for example:
+i. collision-related occurrences,
+ii. take-off and landing-related occurrences,
+iii. fuel-related occurrences,
+iv. occurrences taking place in flight,
+v. communication-related occurrences,
+vi. occurrences related to injury, emergencies and other critical situations,
+vii. crew incapacitation and other crew-related occurrences,
+viii. meteorological conditions or security-related occurrences,
+b. occurrences related to technical conditions, maintenance and repair of aircraft, for example:
+i. structural defects,
+ii. system malfunctions,
+iii. maintenance and repair problems,
+iv. propulsion problems (including engines, propellers and rotor systems) and auxiliary power unit problems,
+c. occurrences related to air navigation services and facilities, for example:
+i. collisions, near collisions or potential for collisions,
+ii. specific occurrences related to air traffic management and air navigation services (ATM/ANS),
+iii. occurrences related to the operation of air traffic management and air navigation services (ATM/ANS),
+d. occurrences related to aerodromes and ground services, for example:
+i. occurrences related to activities and facilities at aerodromes,
+ii. occurrences related to the handling of passengers, baggage, mail and cargo,
+iii. occurrences related to ground handling of aircraft and associated services.
+2. Each organisation established in a Member State shall establish a mandatory reporting system to facilitate the collection of information on occurrences referred to in no. 1.
+3. Each Member State shall establish a mandatory reporting system to facilitate the collection of information on occurrences, including the collection of such information gathered by organisations pursuant to no. 2.
+4. The European Aviation Safety Agency ("the Agency") shall establish a mandatory reporting system to facilitate the collection of information on occurrences, including the collection of such information pursuant to no. 2 gathered by organisations certified or approved by the Agency.
+5. The Commission shall, by means of implementing acts, adopt a list classifying occurrences to be referred to when reporting occurrences pursuant to no. 1. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 19 no. 2. In those implementing acts the Commission shall include a separate list classifying occurrences applicable to aircraft other than complex motor-powered aircraft. The list shall be a simplified version of the list referred to in the first paragraph and shall, where appropriate, be adapted to the special conditions applying to that part of aviation.
+6. The following natural persons shall report the occurrences referred to in no. 1 through the system established by the organisations that employ or contract the reporter or use the reporter's services in accordance with no. 2, or, if this is not the case, through the system established by the Member State in which the organisation is established in accordance with no. 3, or by the State that issued, validated or converted the pilot's licence, or through the system established by the Agency pursuant to no. 4:
+a. the pilot-in-command or, if the pilot-in-command is unable to report the occurrence, any other crew member next in the chain of command of an aircraft registered in a Member State, or an aircraft registered outside the Union but used by an operator whose activities are supervised by a Member State, or an operator established in the Union,
+b. a person who, under the supervision of a Member State or the Agency, is engaged in designing, manufacturing, monitoring the continuing airworthiness of, maintaining or modifying an aircraft or equipment in or parts of an aircraft,
+c. a person who, under the supervision of a Member State or the Agency, signs an airworthiness review certificate or a certificate of release to service for an aircraft or equipment in or parts of an aircraft,
+d. a person who performs a function requiring the person to be authorised by a Member State as an employee of an air traffic service provider entrusted with responsibilities related to air navigation services, or as an employee of a flight information service,
+e. a person who performs a function connected with the safety management of an airport to which Regulation (EC) no. 1008/2008 of the European Parliament and of the Council applies,
+f. a person who performs a function connected with the installation, modification, maintenance, repair, overhaul, flight-checking or inspection of air navigation facilities supervised by a Member State,
+g. a person who performs a function connected with the ground handling of an aircraft, including fuelling, preparation of loading documentation, loading, de-icing and towing, at an airport covered by Regulation (EC) no. 1008/2008.
+7. The persons referred to in no. 6 shall report an occurrence within 72 hours of becoming aware of it, unless exceptional circumstances prevent this.
+8. Following notification of an occurrence, any organisation established in a Member State that is not covered by no. 9 shall report the information on the occurrences collected in accordance with no. 2 of this Article, as soon as possible and no later than 72 hours after becoming aware of the occurrence, to the competent authority of that Member State as referred to in Article 6 no. 3.
+9. Following notification of an occurrence, each organisation established in a Member State and certified or approved by the Agency shall report the information on the occurrences collected in accordance with no. 2, as soon as possible and no later than 72 hours after becoming aware of the occurrence, to the Agency.
+@@ 3 § luftl2-a5
+# Voluntary reporting
+1. Each organisation established in a Member State shall establish a voluntary reporting system to facilitate the collection of:
+a. information on occurrences not captured by the mandatory reporting system,
+b. other safety-related information which the reporter considers to constitute an actual or potential hazard to aviation safety.
+2. Each Member State shall establish a voluntary reporting system to facilitate the collection of:
+a. information on occurrences not captured by the mandatory reporting system,
+b. other safety-related information which the reporter considers to constitute an actual or potential hazard to aviation safety.
+The system shall include, but shall not be limited to, the collection of information transmitted by organisations pursuant to no. 6.
+3. The Agency shall establish a voluntary reporting system to facilitate the collection of:
+a. information on occurrences not captured by the mandatory reporting system,
+b. other safety-related information which the reporter considers to constitute an actual or potential hazard to aviation safety.
+The system shall include, but shall not be limited to, the collection of information transmitted by organisations certified or approved by the Agency pursuant to no. 5.
+4. The voluntary reporting systems shall be used to facilitate the collection of information on occurrences and safety-related information:
+a. that is not subject to mandatory reporting pursuant to Article 4 no. 1,
+b. that is reported by persons not specified in Article 4 no. 6.
+5. Each organisation established in a Member State and certified or approved by the Agency shall, within a reasonable time, report to the Agency information on occurrences and safety-related information that has been collected pursuant to no. 1 and that may constitute an actual or potential risk to aviation safety.
+6. Each organisation established in a Member State and not certified or approved by the Agency shall, within a reasonable time, report to the competent authority of that Member State designated pursuant to Article 6 no. 3 information on occurrences and other safety-related information that has been collected pursuant to no. 1 of this Article and that may constitute an actual or potential risk to aviation safety. The Member States may require organisations established in their territory to report information on all occurrences collected pursuant to no. 1 of this Article.
+7. Member States, the Agency and organisations may establish other systems for the collection and processing of safety information in order to collect information on occurrences not captured by the reporting systems referred to in Article 4 and in nos. 1, 2 and 3 of this Article. Those systems may include reporting to entities other than those referred to in Article 6 no. 3, and may include active participation by:
+a. the aviation industry,
+b. professional organisations of aviation personnel.
+8. The information from the voluntary and mandatory reporting systems may be integrated into one system.
+@@ 4 § luftl2-a6
+# Collection and storage of information
+1. Each organisation established in a Member State shall designate one or more persons who shall independently handle the collection, evaluation, processing, analysis and storage of information on occurrences reported pursuant to Articles 4 and 5. In order to promote a "just culture", the reports shall be handled in a manner that prevents the information from being used for purposes other than safety, and that ensures that the identity of the reporter and of persons mentioned in occurrence reports is kept adequately confidential.
+2. By agreement with the competent authority, small organisations may establish a simplified system for the collection, evaluation, processing, analysis and storage of information on occurrences. They may share those tasks with organisations of the same type, provided that they comply with the rules on confidentiality and protection pursuant to this Regulation.
+3. Each Member State shall designate one or more competent authorities with a view to establishing a system for the independent collection, evaluation, processing, analysis and storage of information on occurrences pursuant to Articles 4 and 5. In order to promote a "just culture", the reports shall be handled in a manner that prevents the information from being used for purposes other than safety, and that ensures that the identity of the reporter and of persons mentioned in occurrence reports is kept adequately confidential. The following authorities may be designated pursuant to the first paragraph, either jointly or separately:
+a. the national civil aviation authority, and/or
+b. the safety investigation authority, and/or
+c. other independent bodies/entities that are based in the Union and that are entrusted with this responsibility.
+If a Member State designates more than one body or entity, it shall designate one of them as the point of contact for the transfer of the information referred to in Article 8 no. 2.
+4. The Agency shall designate one or more persons to establish a system for the independent collection, evaluation, processing, analysis and storage of information on occurrences in accordance with Articles 4 and 5. In order to promote a "just culture", the reports shall be handled in a manner that prevents the information from being used for purposes other than safety, and that ensures that the identity of the reporter and of persons mentioned in occurrence reports is kept adequately confidential.
+5. Organisations shall store occurrence reports drawn up on the basis of information on occurrences collected in accordance with Articles 4 and 5 in one or more databases.
+6. The competent authorities referred to in no. 3 shall store occurrence reports drawn up on the basis of information on occurrences collected in accordance with 4 and 5 in a national database.
+7. Relevant information on accidents and serious incidents collected or issued by safety investigation authorities shall also be stored in the national database.
+8. The Agency shall store occurrence reports drawn up on the basis of information on occurrences collected in accordance with Articles 4 and 5 in a database.
+9. Safety investigation authorities shall have full access to their national database referred to in no. 6 in order to be able to discharge their responsibilities pursuant to Article 5 no. 4 of Regulation (EU) no. 996/2010.
+10. The civil aviation authorities of the Member States shall have full access to their national database referred to in no. 6 in order to be able to discharge their safety-related responsibilities.
+@@ 5 § luftl2-a7
+# Quality and content of occurrence reports
+1. The occurrence reports referred to in Article 6 shall contain at least the information specified in Annex I.
+2. The occurrence reports referred to in Article 6 no. 5, no. 6 and no. 8 shall include a classification of the safety risk associated with the occurrence concerned. The classification shall be reviewed and if necessary amended, and shall be endorsed by the competent authority of the Member State or the Agency in accordance with the common European risk classification scheme referred to in no. 5 of this Article.
+3. Organisations, Member States and the Agency shall establish procedures for checking the quality of the data, in particular to ensure consistency between the information initially collected and the report stored in the database.
+4. The databases referred to in Article 6 no. 5, no. 6 and no. 8 shall use formats that are:
+a. standardised to facilitate the exchange of information, and
+b. compatible with the ECCAIRS software and the ADREP taxonomy.
+5. The Commission shall, in close cooperation with the Member States and the Agency through the network of aviation safety analysts referred to in Article 14 no. 2, develop a common European risk classification scheme so that organisations, Member States and the Agency can classify occurrences according to safety risk. In that connection, the Commission shall take into account the need for compatibility with existing classification schemes. The Commission shall develop that scheme by 15 May 2017.
+6. In order to define the common European risk classification scheme, the Commission shall be empowered to adopt delegated acts in accordance with Article 18.
+7. The Commission shall, by means of implementing acts, adopt the arrangements for the implementation of the common European risk classification scheme. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 19 no. 2.
+8. The Commission and the Agency shall assist the competent authorities of the Member States with the integration of the data, including for example:
+a. the integration of the minimum information referred to in no. 1,
+b. the risk classification of occurrences referred to in no. 2, and
+c. the establishment of procedures for checking the quality of the data referred to in no. 3.
+The Commission and the Agency shall provide assistance in such a way as to contribute to the harmonisation of the data entry processes in all Member States, in particular by making the following available to personnel working in the bodies or entities referred to in Article 6 no. 1, no. 3 and no. 4:
+a. guidance material,
+b. workshops, and
+c. appropriate training.
+@@ 6 § luftl2-a8
+# European Central Repository
+1. The Commission shall manage a European Central Repository in which all occurrence reports collected in the Union shall be stored.
+2. By agreement with the Commission, all Member States shall update the European Central Repository by transferring to that repository all safety-related information stored in the national databases referred to in Article 6 no. 6.
+3. The Agency shall agree with the Commission the technical protocols for transferring to the Central Repository all occurrence reports collected by the Agency pursuant to Regulation (EC) no. 216/2008 and its implementing rules, in particular for occurrences stored in the internal occurrence reporting system, as well as the information collected pursuant to Article 4 no. 9 and Article 5 no. 5.
+4. The Commission shall, by means of implementing acts, adopt arrangements for the management of the European Central Repository as referred to in no. 1 and no. 2. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 19 no. 2.
+@@ 7 § luftl2-a9
+# Exchange of information
+1. The Member States and the Agency shall participate in an exchange of information by making all safety-related information stored in their reporting databases available to the competent authorities of other Member States, the Agency and the Commission through the European Central Repository. Occurrence reports shall be transferred to the European Central Repository no later than 30 days after they have been registered in the national database. Where necessary, occurrence reports shall be updated with additional safety-related information.
+2. The Member States shall also transfer information on accidents and serious incidents to the European Central Repository as follows:
+a. while the investigation is in progress: preliminary factual information on accidents and serious incidents,
+b. when the investigation is completed:
+i. the final investigation report, and
+ii. a summary in English of the final investigation report, if available.
+3. A Member State or the Agency shall forward all relevant safety-related information to the competent authority of the Member State or the Agency as soon as possible if, during the collection of information on occurrences or when storing occurrence reports or carrying out analysis in accordance with Article 13 no. 6, it identifies safety matters which it considers either:
+a. to be of interest to other Member States or the Agency, or
+b. possibly to require other Member States or the Agency to take safety action.
+@@ 8 § luftl2-a10
+# Dissemination of information stored in the European Central Repository
+1. All entities entrusted with the task of regulating the safety of civil aviation, or all safety investigation authorities, in the Union shall have full electronic access to information on occurrences stored in the European Central Repository. That information shall be used in accordance with Articles 15 and 16.
+2. Interested parties specified in Annex II may request access to certain information stored in the European Central Repository. Interested parties established in the Union shall address requests for information to the point of contact of the Member State in which they are established. Interested parties not established in the Union shall address their requests to the Commission. The Commission shall inform the competent authority of the Member State concerned of requests submitted pursuant to this number.
+3. Subject to Article 15 no. 2 of Regulation (EU) no. 996/2010, information on ongoing safety investigations conducted in accordance with that Regulation and stored in the European Central Repository shall not be disclosed to interested parties pursuant to this Article.
+4. For security reasons, interested parties shall not be granted direct access to the European Central Repository.
+@@ 9 § luftl2-a11
+# Processing of requests and decisions
+1. Requests for information stored in the European Central Repository shall be submitted using forms approved by the point of contact. Those forms shall contain at least the information specified in Annex II.
+2. A point of contact that receives a request shall verify that:
+a. the request is made by an interested party,
+b. it is competent to deal with the request.
+If the point of contact determines that another Member State or the Commission is competent to deal with the request, it shall transfer the request to that Member State or to the Commission.
+3. A point of contact that receives a request shall assess in each individual case whether the request is justified and whether it is practicable to comply with it. A point of contact may supply information to interested parties on paper or by secure electronic means of communication.
+4. If the request is accepted, the point of contact shall determine the amount and the level of information to be supplied. Without prejudice to Articles 15 and 16, the information shall be limited to what is strictly necessary for the purpose of the request. Information not related to the interested party's own equipment, own operations or own field of activity shall be supplied only in an aggregated or anonymised format. The interested party may be supplied with information in a non-aggregated format if it submits a detailed written justification. That information shall be used in accordance with Articles 15 and 16.
+5. To the interested parties listed in Annex II letter b), the point of contact may supply only information related to the interested party's own equipment, own operations or own field of activity.
+6. A point of contact that receives a request from an interested party listed in Annex II letter a) may take a general decision to supply information to that interested party on a regular basis, provided that:
+a. the information requested is related to the interested party's own equipment, own operations or own field of activity,
+b. the general decision does not grant access to the entire content of the database,
+c. the general decision concerns only anonymised information.
+7. The interested party shall use the information received pursuant to this Article subject to the following conditions:
+a. the interested party shall use the information only for the purpose specified in the application form, which shall be compatible with the objective laid down in Article 1 of this Regulation, and
+b. the interested party shall not disclose the information received without the written consent of the party that supplied the information, and shall take the necessary measures to ensure that the information received is treated confidentially.
+8. The decision to disseminate information pursuant to this Article shall be limited to what is strictly necessary for the purpose of the user.
+@@ 10 § luftl2-a12
+# Record of requests and exchange of information
+1. The point of contact shall record all requests received and the action taken pursuant to that request. That information shall be transmitted to the Commission within a reasonable time each time a request is received and/or action is taken.
+2. The Commission shall make available to all points of contact an updated list of requests received and of the action taken by the various points of contact and by the Commission.
+@@ 11 § luftl2-a13
+# Analysis and follow-up of occurrences at national level
+1. Each organisation established in a Member State shall develop a procedure for analysing occurrences collected in accordance with Article 4 no. 2 and Article 5 no. 1, in order to identify safety hazards associated with identified occurrences or groups of occurrences. On the basis of that analysis, each organisation shall determine any appropriate corrective or preventive action required to improve aviation safety.
+2. If, following the analysis referred to in no. 1, an organisation established in a Member State identifies appropriate corrective or preventive action that must be taken to remedy actual or potential aviation safety deficiencies, it shall:
+a. implement that action within a reasonable time, and
+b. establish a method for monitoring the implementation and effectiveness of the action.
+3. Each organisation established in a Member State shall regularly provide its employees and contracted personnel with information on the analysis and follow-up of occurrences in respect of which preventive or corrective action has been taken.
+4. If an organisation established in a Member State that is not covered by no. 5 identifies an actual or potential aviation safety risk after having analysed occurrences or groups of occurrences reported pursuant to Article 4 no. 8 and Article 5 no. 6, it shall transmit the following to the competent authority of that Member State within 30 days of the date on which the reporter notified the occurrence:
+a. any preliminary results of the analysis carried out pursuant to no. 1, and
+b. any action to be taken pursuant to no. 2.
+Where required, the organisation shall report the final results of the analysis as soon as they are available and, in principle, no later than three months after the occurrence was notified. A competent authority of a Member State may request organisations to transmit the preliminary or final results of the analysis of an occurrence of which it has been notified but in relation to which it has received no follow-up information, or only the preliminary results.
+5. If an organisation established in a Member State and certified or approved by the Agency identifies an actual or potential aviation safety risk after having analysed occurrences or groups of occurrences reported pursuant to Article 4 no. 9 and Article 5 no. 5, it shall transmit the following to the Agency within 30 days of the date on which the reporter notified the occurrence:
+a. any preliminary results of the analysis carried out pursuant to no. 1, and
+b. any action to be taken pursuant to no. 2.
+If required, the organisation certified or approved by the Agency shall transmit to the Agency the final results of the analysis as soon as they are available and, in principle, no later than three months after the occurrence was notified. The Agency may request organisations to transmit the preliminary or final results of the analysis of an occurrence of which it has been notified but in relation to which it has received no follow-up information, or only the preliminary results.
+6. Each Member State and the Agency shall develop a method for analysing the information on occurrences reported directly to them in accordance with Article 4 no. 6 and Article 5 no. 2 and no. 3, in order to identify safety hazards associated with such occurrences. On the basis of that analysis, they shall determine any appropriate corrective or preventive action required to improve aviation safety.
+7. If, following the analysis referred to in no. 6, a Member State or the Agency identifies appropriate corrective or preventive action required to remedy actual or potential aviation safety deficiencies, it shall:
+a. implement that action within a reasonable time, and
+b. establish a method for monitoring the implementation and effectiveness of the action.
+8. For each occurrence or group of occurrences monitored in accordance with no. 4 or 5, each Member State and the Agency shall have access to the analysis carried out and shall appropriately monitor action taken by the organisations for which they are responsible. If a Member State or the Agency determines that the implementation of the reported action is not appropriate or that the action is not effective in remedying actual or potential safety deficiencies, it shall ensure that the organisation concerned takes other appropriate action and implements it.
+9. Where information relating to the analysis and follow-up of individual occurrences or groups of occurrences collected pursuant to this Article is available, it shall be stored in the European Central Repository in accordance with Article 8 no. 2 and no. 3 within a reasonable time and no later than two months after it was stored in the national database.
+10. The Member States shall use the information from the analysis of occurrence reports to identify any remedial action to be taken within the framework of the State safety programme.
+11. In order to inform the public of the level of safety in civil aviation, each Member State shall publish a safety review at least once a year. The safety review shall:
+a. contain aggregated and anonymised information on the type of occurrences and safety-related information reported through the national mandatory and voluntary reporting systems,
+b. identify trends,
+c. identify the action that has been taken.
+12. The Member States may also publish anonymised occurrence reports and results of risk analyses.
+@@ 12 § luftl2-a14
+# Analysis and follow-up of occurrences at Union level
+1. The Commission, the Agency and the competent authorities of the Member States shall, in cooperation, participate regularly in the exchange and analysis of information stored in the European Central Repository. Without prejudice to the confidentiality rules laid down in this Regulation, observers may, where relevant, be invited on a case-by-case basis.
+2. The Commission, the Agency and the competent authorities of the Member States shall cooperate through a network of aviation safety analysts. The network of aviation safety analysts shall contribute to the improvement of aviation safety in the Union, in particular by carrying out safety analyses in support of the European Aviation Safety Programme and the European Aviation Safety Plan.
+3. The Agency shall support the activities of the network of aviation safety analysts, for example by providing assistance in the preparation and organisation of the network's meetings.
+4. The Agency shall include information on the results of the analyses referred to in no. 1 in the annual safety review referred to in Article 15 no. 4 of Regulation (EC) no. 216/2008.
+@@ 13 § luftl2-a15
+# Confidential treatment and appropriate use of information
+1. Member States and organisations shall, in accordance with national legislation, take the necessary measures to ensure that information on occurrences which they receive pursuant to Articles 4, 5 and 10 is treated confidentially. The same applies to the Agency. Each Member State, each organisation established in a Member State, or the Agency shall process personal data only to the extent necessary for the purposes of this Regulation and without prejudice to national legal acts implementing Directive 95/46/EC.
+2. Without prejudice to the provisions on the protection of safety information in Articles 12, 14 and 15 of Regulation (EU) no. 996/2010, information from occurrence reports shall be used only for the purpose for which it has been collected. Member States, the Agency and organisations shall not make available or use information on occurrences:
+a. to attribute blame or liability, or
+b. for purposes other than maintaining and improving aviation safety.
+3. The Commission, the Agency and the competent authorities of the Member States shall, when fulfilling their obligations pursuant to Article 14 in respect of the information stored in the European Central Repository:
+a. ensure that the information is treated confidentially, and
+b. limit the use of the information to what is strictly necessary to fulfil their safety-related obligations without attributing blame or liability, and in that connection the information shall be used in particular for risk management and for the analysis of safety trends which may lead to safety recommendations or safety action to remedy actual or potential safety deficiencies.
+4. The Member States shall ensure that their competent authorities referred to in Article 6 no. 3 and their competent authorities for the administration of justice cooperate with each other through advance administrative arrangements. The aim of those advance administrative arrangements is to ensure the correct balance between the need for proper administration of justice and the need for continued access to safety information.
+@@ 14 § luftl2-a16
+# Protection of information sources
+1. For the purposes of this Article, "personal data" means in particular the names and addresses of natural persons.
+2. Each organisation established in a Member State shall ensure that personal data are made available to personnel of that organisation other than persons designated in accordance with Article 6 no. 1 only where absolutely necessary to investigate occurrences with a view to improving aviation safety. Anonymised information shall be disseminated within the organisation as needed.
+3. Each Member State shall ensure that personal data are never recorded in the national database referred to in Article 6 no. 6. Such anonymised information shall be made available to all interested parties, for example so that they can fulfil their obligations with a view to improving aviation safety.
+4. The Agency shall ensure that personal data are never recorded in the Agency's database referred to in Article 6 no. 8. Such anonymised information shall be made available to all interested parties, for example so that they can fulfil their obligations with a view to improving aviation safety.
+5. The Member States and the Agency shall not be prevented from taking necessary measures to improve aviation safety.
+6. Without prejudice to applicable national criminal law, the Member States shall refrain from instituting legal proceedings in respect of unpremeditated or negligent infringements of the law of which they become aware only because they have been reported pursuant to Articles 4 and 5. The first paragraph shall not apply to the situations referred to in no. 10. The Member States may retain or adopt measures to strengthen the protection of reporters or persons mentioned in occurrence reports. The Member States may in particular apply this rule without the exceptions referred to in no. 10.
+7. If disciplinary or administrative proceedings are instituted pursuant to national legislation, information contained in occurrence reports shall not be used against:
+a. reporters, or
+b. persons mentioned in the reports.
+The first paragraph shall not apply to the situations referred to in no. 10. The Member States may retain or adopt measures to strengthen the protection of reporters or persons mentioned in occurrence reports. The Member States may in particular extend that protection to cover civil or criminal proceedings as well.
+8. The Member States may adopt or retain legislative provisions ensuring a higher level of protection for reporters or persons mentioned in occurrence reports than those laid down in this Regulation.
+9. Except where no. 10 applies, employees and contracted personnel who report or are mentioned in occurrence reports collected pursuant to Articles 4 and 5 shall not be subject to any form of sanction by the employer or the organisation for which the services are provided on the basis of the information supplied by the reporter.
+10. The protection referred to in no. 6, no. 7 and no. 9 of this Article shall not apply to the following situations:
+a. in cases of wilful misconduct,
+b. where there has been a manifest, severe and serious lack of professional responsibility to take action required by the situation, causing foreseeable damage to a person or property or seriously compromising the level of aviation safety.
+11. Each organisation established in a Member State shall, after consulting employee representatives, adopt internal rules on how the principles of a "just culture", in particular the principle referred to in no. 9, are ensured and implemented within that organisation. The body designated pursuant to no. 12 may ask to review the internal rules of the organisation established in the Member State before those internal rules are implemented.
+12. Each Member State shall designate a body to be responsible for the implementation of no. 6, no. 9 and no. 11. Employees and contracted personnel may report alleged infringements of the rules laid down in this Article to that body. Employees and contracted personnel shall not be penalised for reporting alleged infringements. Employees and contracted personnel may inform the Commission of such alleged infringements. Where relevant, the designated body shall inform the authorities concerned in the Member State of legal measures or sanctions in application of Article 21.
+13. Each Member State shall, on 15 May 2019 and every five years thereafter, send the Commission a report on the application of this Article, in particular on the activities of the body designated pursuant to no. 12. The report shall not contain personal data.
+@@ 15 § luftl2-a17
+# Updating of the annexes
+The Commission shall be empowered to adopt delegated acts in accordance with Article 48 in order to:
+a. update the list of mandatory data fields in occurrence reports laid down in Annex I if, in the light of the experience gained in the application of this Regulation, changes prove necessary to improve aviation safety,
+b. update the form for requesting information from the European Central Repository laid down in Annex III, to take account of the experience gained and the latest developments,
+c. align the annexes with the ECCAIRS software, the ADREP taxonomy, legal acts adopted by the Union and international agreements.
+For the purpose of updating the list of mandatory fields, the Agency and the network of aviation safety analysts referred to in Article 14 no. 2 shall submit one or more appropriate opinions to the Commission.
+@@ 16 § luftl2-a18
+# Exercise of delegated powers
+1. The power to adopt delegated acts is conferred on the Commission subject to the conditions laid down in this Article.
+2. The Commission is empowered to adopt the delegated acts referred to in Article 7 no. 6 and Article 17 for a period of five years after the entry into force of this Regulation. The Commission shall draw up a report on the delegation of power no later than nine months before the end of the five-year period. The delegation of power shall be tacitly extended for periods of the same duration, unless the European Parliament or the Council opposes such extension no later than three months before the end of each period.
+3. The delegation of power referred to in Article 7 no. 6 and Article 17 may be revoked at any time by the European Parliament or the Council. A decision to revoke means that the delegation of power specified in the decision ceases to apply. The revocation shall enter into force on the day after it is published in the Official Journal of the European Union or on a later date specified in the decision. It does not affect the validity of the delegated acts that have already entered into force.
+4. As soon as the Commission adopts a delegated act, it shall simultaneously notify the European Parliament and the Council thereof.
+5. A delegated act adopted pursuant to Article 7 no. 6 and Article 17 shall enter into force only if neither the European Parliament nor the Council objects to it within two months of the day on which the act was notified to the European Parliament and the Council, or if, before the expiry of that period, the European Parliament and the Council have informed the Commission that they do not intend to object. That period shall be extended by two months on the initiative of the European Parliament and the Council.
+@@ 17 § luftl2-a19
+# Committee procedure
+1. The Commission shall be assisted by the committee established by Article 65 of Regulation (EC) no. 216/2008. That committee shall be a committee pursuant to Regulation (EU) no. 182/2011.
+2. Where reference is made to this number, Article 5 of Regulation (EU) no. 182/2011 applies. If the committee delivers no opinion, the Commission shall not adopt the draft implementing act, and Article 5 no. 4 third paragraph of Regulation (EU) no. 182/2011 applies.
+@@ 18 § luftl2-a20
+# Access to documents and protection of personal data
+1. With the exception of Articles 10 and 11, which lay down stricter rules on access to data and information stored in the European Central Repository, this Regulation applies without prejudice to Regulation (EC) no. 1049/2001.
+2. This Regulation applies without prejudice to national legal acts implementing Directive 95/46/EC and in accordance with Regulation (EC) no. 45/2001.
+@@ 19 § luftl2-a21
+# Sanctions
+The Member States shall lay down rules on sanctions to be applied for infringement of this Regulation. The sanctions laid down shall be effective, proportionate to the infringement and dissuasive. The Member States shall notify the Commission of those provisions and of any subsequent amendments affecting them.
+@@ 20 § luftl2-a22
+# Amendment of Regulation (EU) no. 996/2010
+Article 19 of Regulation (EC) 996/2010 is repealed.
+That Article shall, however, continue to apply until the date of application of this Regulation in accordance with Article 24 no. 3.
+@@ 21 § luftl2-a23
+# Repeals
+Directive 2003/42/EC, Regulation (EC) no. 1321/2007 and Regulation (EC) no. 1330/2007 are repealed. They shall, however, continue to apply until the date of application of this Regulation in accordance with Article 24 no. 3.

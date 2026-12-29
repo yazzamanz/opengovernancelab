@@ -1,0 +1,316 @@
+@@ 0 § 14-7
+# Calculation of parental benefit
+Parental benefit for each of the parents is calculated on the basis of the income of the person concerned under the same rules as for sickness benefit from the National Insurance, see chapter 8. Parental benefit for self-employed persons is nevertheless paid at 100 per cent of the calculation basis. The calculation basis must amount to at least half of the National Insurance basic amount. Parental benefit is not paid for the part of the income that exceeds six times the National Insurance basic amount. Parental benefit is calculated at the time when the withdrawal of the person concerned begins. The basis for parental benefit does not change during the benefit period.
+For a member who receives work assessment allowance when the benefit period for parental benefit starts, work assessment allowance paid, including child supplement, shall be included in the calculation basis.
+For a woman who receives unemployment benefit or sickness benefit under § 8-49 when the benefit period for parental benefit starts, the calculation basis shall be determined on the basis of the income in the best six of the last ten calendar months before her withdrawal begins, see § 14-10 first and second paragraphs, if this gives a higher basis than under the first paragraph.
+For a member who performs military service or compulsory civil defence service during the qualifying period under § 14-6, the calculation basis shall correspond to at least an annual income of three times the National Insurance basic amount, if the service has lasted or was intended to last more than 28 days.
+Parental benefit is paid for all days of the week except Saturday and Sunday.
+@@ 1 § 14-8
+# Holiday pay on parental benefit
+The National Insurance pays holiday pay to employees at 10.2 per cent of parental benefit paid for the first 12 weeks of each benefit period. If parental benefit has been paid at a reduced rate, cf. § 14-9 third paragraph, holiday pay is paid for the first 15 weeks.
+@@ 2 § 14-9
+# The benefit period for parental benefit
+In the case of birth, the benefit period is 245 benefit days (49 weeks) at the full rate or 306 benefit days (61 weeks and 1 day) at the reduced rate. The benefit period after the birth is 230 benefit days (46 weeks) at the full rate or 291 benefit days (58 weeks and 1 day) at the reduced rate.
+In the case of adoption, the benefit period is 230 benefit days (46 weeks) at the full rate or 291 (58 weeks and 1 day) at the reduced rate.
+Full rate means that parental benefit is paid at 100 per cent of the calculation basis. Reduced rate means that parental benefit is paid at 80 per cent of the calculation basis. The benefit recipient chooses the rate at the beginning of the benefit period, and the choice applies to the entire benefit period. If both parents receive parental benefit, they must choose the same rate.
+In the case of twin births, or if two children are adopted at the same time, the benefit period is extended by 85 benefit days (17 weeks) if the full rate has been chosen. If the reduced rate has been chosen, the extension is 106 benefit days (21 weeks and 1 day). In the case of births of three or more children, or if three or more children are adopted at the same time, the benefit period is extended by 230 benefit days (46 weeks) if the full rate has been chosen. If the reduced rate has been chosen, the extension is 288 benefit days (57 weeks and 3 days). The provisions of § 14-10 first and sixth paragraphs apply correspondingly.
+The benefit period may be shared between the parents when both fulfil the conditions for entitlement to parental benefit under § 14-6. When the parents choose the full rate, 15 weeks are reserved for the father (the paternal quota) and 15 weeks are reserved for the mother (the maternal quota). These weeks are exempt from sharing, see § 14-12. Correspondingly, 19 weeks are reserved for each of the parents when they choose the reduced rate.
+Exempt from sharing are the last 15 benefit days (3 weeks) before and the first 30 benefit days (6 weeks) after the birth, which is the part of the benefit period that is reserved for the mother in the case of birth. The first 6 weeks after birth that are reserved for the mother are included in the maternal quota. The maternal quota may not be withdrawn before birth. The father may nevertheless withdraw up to 10 benefit days (2 weeks) in connection with the birth. These 10 days are included in the period to which the father is otherwise entitled, see this section and § 14-14.
+If the child dies during the benefit period, parental benefit may be withdrawn for up to 30 benefit days (6 weeks) of the remaining part of the benefit period.
+@@ 3 § 14-10
+# General provisions on withdrawal of parental benefit
+In the case of birth, parental benefit may be withdrawn at the earliest from 60 benefit days (12 weeks) before the birth. The mother may begin the withdrawal at the latest 15 benefit days (3 weeks) before the birth. This applies regardless of whether the full rate or the reduced rate has been chosen, see § 14-9 third paragraph. The father may not withdraw parental benefit during the first 30 benefit days (6 weeks) after the birth. This nevertheless does not apply where only the father fulfils the conditions for entitlement to parental benefit, see § 14-14, or to the extension in the case of multiple births, see § 14-9 fourth paragraph. The father may withdraw up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph.
+In the case of adoption, withdrawal of parental benefit may begin at the earliest when the parents take over the care of the child.
+The parental benefit must be withdrawn within three years after the birth or the taking over of care. Benefit days that have not been withdrawn lapse when the benefit period for a new child starts. If the parents have children at an interval of 48 weeks or less, a woman who gives birth to a child may nevertheless withdraw 22 benefit weeks before or after birth. A woman who adopts a child shall in such cases be entitled to withdraw 8 benefit weeks. A father shall in such cases be entitled to withdraw 8 benefit weeks.
+It is a condition for withdrawal of parental benefit that the recipient has the care of the child. For the mother, this condition nevertheless does not apply during the first 30 benefit days (6 weeks) after the birth.
+It is further a condition for withdrawal of parental benefit that the recipient is not working, see nevertheless § 14-16.
+The parents' simultaneous withdrawal of parental benefit may not exceed 100 % of the chosen rate, see § 14-9 third paragraph. This nevertheless does not apply where the father withdraws up to 10 benefit days (2 weeks) in connection with the birth, see § 14-9 sixth paragraph, to the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, or in the case of withdrawal of the quotas, see § 14-12 second paragraph.
+@@ 4 § 14-10a
+# Extended benefit period for parental benefit in the case of premature birth
+In the case of birth before week 33 of pregnancy, the benefit period is extended by the number of days from the date of birth up to and including the day before the due date. The number of days with attendance allowance under chapter 9 is deducted from the extension.
+@@ 5 § 14-11
+# Postponement of withdrawal of parental benefit
+Withdrawal of parental benefit may be postponed. The part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph, may nevertheless be postponed only if the mother, because of illness or injury, is wholly dependent on help to take care of the child or has been admitted to a health institution, or if the child has been admitted to a health institution. The circumstance must be documented by a medical certificate.
+@@ 6 § 14-12
+# Withdrawal of the quotas
+If both parents fulfil the conditions for entitlement to parental benefit, 75 benefit days (15 weeks) of the benefit period are reserved for the father (paternal quota) and 75 benefit days (15 weeks) of the benefit period are reserved for the mother (maternal quota) when the parents choose the full rate. At the reduced rate, 95 benefit days (19 weeks) are correspondingly reserved for each of the parents.
+The father may withdraw the paternal quota regardless of whether the conditions in § 14-13 first paragraph are fulfilled. The quotas may also be withdrawn at the same time as the other parent withdraws graduated parental benefit of up to 50 % of the chosen rate, see § 14-16.
+Exceptions may be made from the provisions of the first paragraph if the parent who is to withdraw parental benefit is, because of illness or injury, wholly dependent on help to take care of the child or has been admitted to a health institution. Circumstances as mentioned in the first sentence must be documented by a medical certificate.
+@@ 7 § 14-13
+# General conditions for the father's withdrawal of parental benefit
+The father may withdraw parental benefit only if the mother, after the birth or the taking over of care,
+a. goes out to work,
+b. undertakes publicly approved education full-time,
+c. undertakes publicly approved education in combination with work which in total amounts to full-time,
+d. because of illness or injury is wholly dependent on help to take care of the child,
+e. has been admitted to a health institution,
+f. participates full-time in an introduction programme under the Integration Act chapter 4,
+g. participates full-time in a qualification programme under the Act of 18 December 2009 no. 131 on social services in the labour and welfare administration,
+If the mother works part-time after the birth or the taking over of care, the father's parental benefit is reduced correspondingly to the reduction in the mother's working hours. If the mother's percentage of full-time employment is at least 75 per cent of full working hours, the father nevertheless receives parental benefit calculated in accordance with his own percentage of full-time employment.
+If the mother receives graduated parental benefit, see § 14-16, the father's withdrawal of parental benefit under letter a may not constitute a larger part of the full benefit than corresponds to the mother's percentage of full-time employment.
+The father's right under the first paragraph letters d and e also applies during the first 30 benefit days (6 weeks) after the birth.
+Circumstances as mentioned in letters d and e must be documented by a medical certificate.
+The paternal quota, see § 14-12, and the extension in the case of multiple births or in the case of adoption of several children at the same time, see § 14-9 fourth paragraph, may be withdrawn notwithstanding the conditions in this provision.
+@@ 8 § 14-14
+# Special rules where only the father has earned entitlement to parental benefit
+If only the father has earned entitlement to parental benefit, the benefit period is limited upwards to the benefit period after birth or the taking over of care, cf. § 14-9. Both in the case of birth and in the case of adoption, a deduction shall be made for the part of the benefit period that is reserved for the mother after the birth, cf. § 14-9 sixth paragraph. It is a precondition that the conditions in § 14-13 are fulfilled during the period and within the benefit period after the birth or the taking over of care, see § 14-9 first and second paragraphs. The father's benefit period is reduced continuously when the conditions in § 14-13 are not fulfilled.
+The father may withdraw parental benefit only when the conditions in § 14-13 are fulfilled.
+The father may, notwithstanding the conditions in § 14-13, withdraw parental benefit for 50 benefit days (10 weeks). The father may, notwithstanding the conditions in § 14-13, withdraw parental benefit for the same number of benefit days as the paternal quota, see § 14-12 first paragraph, if the mother receives disability benefit from the National Insurance scheme.
+@@ 9 § 14-15
+# Withdrawal where the mother or father has sole care of the child and in the case of breakdown of cohabitation
+If one of the parents has or comes to have sole care of the child, he or she may withdraw parental benefit for the remaining part of the benefit period.
+In the case of a breakdown of cohabitation, the parents may agree on how the remaining part of the benefit period shall be divided. If the parents do not agree, each of them may claim withdrawal of parental benefit for the weekdays on which they have the care of the child, if the other conditions for this are fulfilled. Otherwise, the first paragraph applies.
+@@ 10 § 14-16
+# Graduated withdrawal of parental benefit
+In the case of partial work, graduated parental benefit is paid. The withdrawal shall correspond to the difference between a 100 per cent position and the recipient's percentage of full-time employment, see nevertheless § 14-13.
+Exempt from graduated withdrawal is the part of the benefit period that is reserved for the mother, see § 14-9 sixth paragraph.
+The parents may withdraw graduated parental benefit at the same time in accordance with the provisions of § 14-10 sixth paragraph and § 14-13 third paragraph.
+If the withdrawal is less than 100 per cent of the chosen rate, see § 14-9 third paragraph, the withdrawal is extended correspondingly.
+It is a condition for graduated withdrawal that there is a written agreement with the employer on partial work. Each of the parents may make graduated withdrawal only on the basis of an agreement with one employer at a time. For self-employed persons and freelancers, it is a condition for graduated withdrawal that there is a written payment agreement with the Labour and Welfare Service.
+@@ 11 § 14-17
+# Lump-sum grant
+To a woman who gives birth to a child or adopts a child under 15 years of age, but is not entitled to parental benefit, a lump-sum grant is paid for each child. To a man who adopts alone, a lump-sum grant is paid for each child if he is not entitled to parental benefit. Persons who under the first or second sentence are entitled to parental benefit may instead choose to receive a lump-sum grant. The benefit recipient may not later reverse the choice that has been made. Adoption of the spouse's child does not give entitlement to a lump-sum grant.
+A lump-sum grant may also be paid to a person who has parental responsibility when the other parent dies, or who is granted parental responsibility pursuant to the Children Act § 38 and chapter 7. IV, provided that the person concerned has had less contact than corresponds to the Children Act § 43 second paragraph.
+If the mother dies in connection with the birth or the taking over of care, the father is entitled to a lump-sum grant. It is a condition that he has the care of the child and that the grant has not already been paid to the mother.
+The father is also entitled to a lump-sum grant if, during the benefit period, he has taken over the care of the child with a view to taking over parental responsibility alone under the Children Act chapter 5. The right applies even if the mother has been paid a lump-sum grant.
+A lump-sum grant is paid only to a benefit recipient who has been a member of the National Insurance scheme for at least 12 consecutive months, directly preceding the time of the due date of the birth or the taking over of care.
+The Storting determines the amount of the lump-sum grant.
+@@ 12 § 14-18
+# Regulations
+The Ministry issues regulations to supplement and implement the provisions of this chapter.
+@@ 13 § 15-1
+# Purpose
+The purpose of benefit under this chapter is to secure income for members who, because of sole care of small children or children requiring special supervision, are for a temporary period unable to support themselves by their own work.
+@@ 14 § 15-1a
+# Relationship to provisions on international social security coordination
+Benefits under this chapter are family benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary having regard to relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+@@ 15 § 15-2
+# Prior membership
+It is a condition for entitlement to benefit under this chapter that the person concerned has been a member of the National Insurance for the last five years before she or he submits a claim for benefit.
+The Ministry issues regulations on exceptions from the provision in the first paragraph.
+@@ 16 § 15-3
+# Residence requirement
+It is a condition for entitlement to benefit under this chapter that the member and the child are staying in Norway, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
+Benefit under this chapter is paid notwithstanding the first paragraph during a stay outside Norway
+a. to a member who is staying abroad for less than six weeks in the course of a twelve-month period, or
+b. when the stay is due to work for a Norwegian employer.
+@@ 17 § 15-4
+# Single mother or father
+Benefits under this chapter may be paid to a member who is a single mother or father and has sole care of children.
+A person who because of a death has been given parental responsibility under the Children Act § 38 is also regarded as a mother or father.
+Single mother or father means a member who is unmarried, separated or divorced. A member who lives together with a person with whom he or she has children or from whom he or she is divorced or separated, or who lives in a marriage-like relationship in a shared household without children in common, is not regarded as a single mother or father. If the member is married, the person concerned is regarded as a single mother or father when cohabitation has ceased and dissolution of the marriage has been sought by application for separation and divorce to the county governor or by proceedings having been brought before the courts. If a member has a new child with the same partner while the person concerned is receiving benefit for a single mother or father for a child in common, neither of the parents is considered to be a single mother or father. The same applies if the mother or father has previously received benefits under this chapter for children in common.
+A mother or father has sole care of a child when the person concerned has on a lasting basis clearly more of the daily care than the other parent. Neither of the parents is considered to have sole care of the child in the case of living arrangements as mentioned in § 1-5 fourth paragraph or other close living arrangements. The Ministry may issue regulations on what is considered to be other close living arrangements.
+The member himself or herself has the burden of proof that he or she is a single mother or father with sole care of children.
+@@ 18 § 15-5
+# Transitional benefit
+Transitional benefit is paid to a single mother or father who because of care of children is temporarily unable to support himself or herself by his or her own work.
+Transitional benefit may be granted from the time when the single mother or father obtains sole care, and until the end of the month in which the child reaches the age of 14 months. In connection with birth, benefit may in addition be paid for up to two months before the birth.
+In direct continuation of a current benefit period, the period of benefit may be extended by up to 24 months, if the child has a temporary illness that prevents the member from working. The illness must be documented by a medical certificate.
+If the member is prevented from working because the child requires special supervision because of disability, illness or major social problems, transitional benefit may be granted until the end of the month in which the child reaches the age of 18 years. The child's physical or mental condition must be documented by a doctor. Documentation must also be presented that the member is prevented from working as a result of the child's condition.
+A member who without reasonable cause has terminated an employment relationship in the last six months before the time of application does not receive transitional benefit.
+The Ministry may issue regulations on calculation of the length of the benefit period, including on division and curtailment of the benefit period.
+@@ 19 § 15-7
+# Amount of transitional benefit
+Annual transitional benefit amounts to 2.25 times the National Insurance basic amount.
+@@ 20 § 15-9
+# Reduction against income
+The transitional benefit shall be reduced on the basis of pensionable income that the member has or can be expected to receive.
+The transitional benefit shall not be reduced if the pensionable income on an annual basis is less than half of the National Insurance basic amount. The benefit shall be reduced by 45 per cent of pensionable income above half of the National Insurance basic amount.
+Corresponding income from abroad and from self-employment is treated as equivalent to pensionable income under this section.
+The Ministry issues regulations on the determination and alteration of expected pensionable income. Exceptions from the provisions of § 22-12 may be made in this connection.
+@@ 21 § 15-10
+# Childcare benefit for a single mother or father who is working
+Childcare benefit is paid to a single mother or father who must leave necessary supervision of children under 14 months to others because of work. The benefit is independent of the entitlement to and the period for transitional benefit.
+For children who must have substantially more supervision than is usual for children of the same age, childcare benefit may be granted also when the child is between 14 months and 18 years. The same applies when the member because of his or her work must be away from home for longer periods or at other times than an ordinary working day entails. Childcare benefit may also be granted for up to one year when the member has a temporary illness that prevents the person concerned from working.
+The benefit is 64 per cent of documented expenses for childcare up to the amounts determined by the Storting. Benefit is not granted when the pensionable income is greater than six times the National Insurance basic amount. Back payment of National Insurance benefits shall not be included in the calculation of pensionable income under this paragraph.
+The Ministry may in regulations lay down further rules on the conditions for and calculation of childcare benefit.
+@@ 22 § 15-12
+# Rules on sanctions
+If the member has given incorrect information about circumstances that are of significance for the entitlement to benefits under this chapter, and he or she was aware or ought to have been aware of this, the member may be excluded from entitlement to benefit for up to three months the first time and for up to six months in the case of repetitions in the course of the last three years. The same applies if the member has failed to give information of significance for the entitlement to benefit.
+The Ministry may issue regulations on the length of the exclusion period.
+@@ 23 § 15-13
+# Relationship to other National Insurance benefits, etc.
+Transitional benefit under this chapter lapses to the extent that the person concerned receives subsistence benefits from the National Insurance scheme in the form of adjustment allowance as a surviving spouse under chapter 17, pension or transitional benefit as a surviving spouse, disability benefit or corresponding benefits from abroad. The same applies when the person concerned receives a contractual early retirement pension for which pension points are credited, see § 3-19.
+@@ 24 § 17-1
+# Purpose
+The purpose of benefits under this chapter is to secure income for surviving spouses and to give help to self-help, so that the survivor, after an adjustment period following the death, may become able to support himself or herself by his or her own work.
+The purpose is also to secure income during an adjustment period for single members who have been family carers, and who cannot support themselves after the care relationship has ceased.
+@@ 25 § 17-1a
+# Relationship to provisions on international social security coordination
+Benefits for a surviving spouse and for a former family carer are survivors' benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary having regard to relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations lay down provisions that supplement or facilitate compliance with provisions on survivors' benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 26 § 17-2
+# Prior membership
+It is a condition for entitlement to benefits for a surviving spouse under this chapter that the deceased, in the last five years before the death,
+a. was a member of the National Insurance or
+b. received a pension or disability benefit under this Act.
+In the assessment of whether the condition in the first paragraph letter a is fulfilled, periods of service in international organisations or bodies of which the Norwegian State is a member, to which it makes financial contributions or to the staffing of which it is responsible for contributing, are disregarded. The condition is not fulfilled if the deceased was incapable of work, but was not entitled to disability benefit because the condition of prior membership in § 12-2 first paragraph was not fulfilled.
+The condition in the first paragraph does not apply if the deceased was a member of the National Insurance at the time of death and then
+a. had not reached the age of 26 years, or
+b. had been a member after reaching the age of 16 years with the exception of a maximum of 5 years.
+The survivor is entitled to benefits under the third paragraph at the earliest from the time when the deceased would have been a member for one year if the death had not occurred.
+Periods in which the deceased had a contractual early retirement pension with a State grant shall be treated as equivalent to periods with a pension from the National Insurance scheme in the application of the provision in the first paragraph letter b. The same applies to periods with a pension from a statutory pension scheme that is adapted to the National Insurance scheme in that no ordinary pension is granted to a surviving spouse.
+The condition in the first paragraph does not apply when the deceased was a member of the National Insurance scheme at the time of death and could be granted a benefit on the basis of previous earning at least corresponding to the National Insurance basic amount. "Benefit on the basis of previous earning" means a benefit calculated under the rules for old-age pension under chapter 3 on the basis of point-earning years and periods as a member of the National Insurance scheme before the death.
+@@ 27 § 17-3
+# Continued membership
+It is a condition for entitlement to benefits for a surviving spouse under this chapter that the person concerned is a member of the National Insurance.
+A person who does not fulfil the condition in the first paragraph nevertheless receives adjustment allowance if the deceased or the survivor has at least 20 years' total period of residence, see § 3-5 eighth paragraph. If both the deceased and the survivor have less than 20 years' period of residence, adjustment allowance is granted on the basis of an insurance period corresponding to the deceased's point-earning years, cf. § 3-10, § 3-13 first paragraph and § 3-23 first paragraph.
+Adjustment allowance under the exception provisions in § 17-2 third, fourth and sixth paragraphs is retained only for as long as the survivor is a member of the National Insurance.
+@@ 28 § 17-4
+# Other conditions for benefits
+It is a condition for entitlement to benefits for a surviving spouse under this chapter that the person concerned, at the time of the death,
+a. was married to the deceased and the marriage had lasted for at least five years,
+b. has or has had children with the deceased or
+c. has the care of children under 18 years of age for at least half of full time.
+To a divorced person who has wholly or substantially been supported by maintenance from the deceased, benefit under this chapter may be paid if the marriage lasted for at least 25 years, or at least 15 years if the spouses had children together.
+@@ 29 § 17-5
+# Adjustment allowance
+To a survivor who fulfils the conditions for entitlement to benefits under §§ 17-2 to 17-4, adjustment allowance may be paid for up to three years after the death.
+The benefit period may be extended by up to two years if the survivor is undergoing necessary and appropriate education, or needs measures in order to enter work.
+If the survivor was born in 1963 or earlier, the allowance may nevertheless be paid until the survivor reaches the age of 67 years, even if this extends the benefit period under the first paragraph. It is a condition for entitlement to an extended benefit period that the survivor in the last five years before the death has not had an average annual pensionable income exceeding two times the National Insurance basic amount in the individual year. In addition, the annual pensionable income must not have exceeded three times the National Insurance basic amount in each of the last two years before the death.
+@@ 30 § 17-6
+# Amount of adjustment allowance
+Full annual adjustment allowance amounts to 2.25 times the National Insurance basic amount and is granted if the deceased had an insurance period of at least 40 years under the provisions of §§ 3-5 and 3-7. If the insurance period is shorter, the adjustment allowance is reduced proportionately.
+@@ 31 § 17-7
+# Duty of activity with a view to entering work
+After a transitional period of six months after the death, it is a condition for entitlement to adjustment allowance that the survivor
+a. is in work amounting to at least half of full time,
+b. has registered with the Labour and Welfare Service as a genuine jobseeker,
+c. is undertaking education or training amounting to at least half of full time which the Labour and Welfare Service considers necessary and appropriate for the survivor to be able to obtain or keep a job, or
+d. is establishing his or her own business, see § 4-6 third paragraph.
+The Labour and Welfare Service shall as needed call the survivor to interviews in order to assess follow-up of the survivor and whether measures shall be initiated with a view to transition to work.
+When one year has passed after the death, it may be required that the survivor is in work or work-oriented activity under the first paragraph on a full-time basis.
+The Ministry may issue regulations on the requirement of activity under this section. Provisions may, among other things, be laid down on exceptions from the activity requirement, what education may be approved, the requirement of being a genuine jobseeker and what requirements may be set for documenting that the conditions under the section are fulfilled.
+@@ 32 § 17-8
+# Sanctions
+If the survivor does not comply with the activity requirement in § 17-7, the adjustment allowance shall be stopped until the conditions for receiving the benefit are again fulfilled.
+If the survivor without reasonable cause resigns from his or her position, refuses to accept work offered, fails to resume his or her employment after the end of parental leave, refuses to participate in labour market measures or fails to attend when called in by the Labour and Welfare Service, the adjustment allowance lapses for one month.
+If the survivor has given incorrect information about circumstances that are of significance for the entitlement to benefits under this chapter, and he or she was aware or ought to have been aware of this, the person concerned may be excluded from entitlement to benefit for up to three months the first time and for up to six months in the case of repetitions. The same applies if the survivor has failed to give information of significance for the entitlement to benefits.
+The Ministry may issue regulations on the implementation of sanctions under this section, the duration of the exclusion period and cessation of benefit in the case of prolonged lack of activity.
+@@ 33 § 17-9
+# Reduction of benefit because of income
+The benefit for the survivor shall be reduced on the basis of pensionable income.
+The benefit shall not be reduced if the pensionable income on an annual basis is less than half of the National Insurance basic amount. The benefit shall be reduced by 45 per cent of pensionable income above half of the National Insurance basic amount.
+Treated as equivalent to pensionable income are corresponding income from abroad and pension benefits for which a State grant is given under the AFP Grants Act and contractual early retirement pension under the Act on contractual early retirement pension for members of the Norwegian Public Service Pension Fund chapter 2 or a corresponding scheme.
+A claim for repayment of overpaid adjustment allowance is a basis for enforcement of an execution lien. The claim may be collected by the Collection Authority.
+The Ministry may issue regulations on details of the reduction of benefit under this section, including the obtaining and documentation of pensionable income and how the reduction shall be carried out when adjustment allowance is granted at the same time as other benefits under this Act.
+@@ 34 § 17-10
+# Childcare benefit for survivors in work
+To a survivor who is in work, and who fulfils the conditions in § 17-2 to § 17-4, childcare benefit may be granted. The benefit is independent of the entitlement to and the period for adjustment allowance.
+Childcare benefit is granted to a survivor who must leave necessary supervision of children to others because of work or because they are establishing their own business, cf. § 4-6 third paragraph.
+Childcare benefit may be granted until the child has completed the fourth school year. For children who have completed the fourth school year, benefit may be granted when the child must have substantially more supervision than is usual for children of the same age, or when the survivor because of his or her work must be away from home for longer periods or at other times than an ordinary working day entails. Childcare benefit may also be granted for up to one year when the survivor has a temporary illness that prevents the person concerned from working.
+The benefit is 64 per cent of documented expenses for childcare up to the amounts determined by the Storting. Benefit is not granted when the pensionable income is greater than six times the National Insurance basic amount.
+Benefit is granted for children who are supported by the survivor. For children who live in a foster home, cf. the Child Welfare Act § 9-1, benefit may be granted when the survivor has supported the child for the last two years or the upbringing began before the death.
+The Ministry may in regulations lay down further rules on the conditions for and calculation of childcare benefit under this provision.
+@@ 35 § 17-10a
+# Supplementary benefits and benefits for school fees, etc.
+To a survivor who fulfils the conditions in § 17-2 to § 17-4, and who is undertaking education or training under § 17-7 first paragraph letter c, supplementary benefits and benefit for school fees, etc. may be granted which wholly or partly cover
+a. expenses for daily travel in connection with assessment for or completion of the education
+b. expenses for journeys home in connection with the education
+c. necessary expenses for moving from the home area in connection with the education or in connection with work after the education has been completed
+d. necessary expenses for childcare in connection with assessment for or completion of the education
+e. necessary additional expenses for housing in connection with assessment for or completion of the education
+f. necessary expenses for learning materials.
+Benefit under this provision may be granted only for periods in which the survivor is entitled to adjustment allowance, cf. § 17-5.
+Benefit for moving under the first paragraph letter c may also be granted to a survivor who must move from the home area in order to start work in another place. Moving benefit is granted only when the survivor has moved during a period in which he or she is entitled to adjustment allowance, or within six months after the adjustment allowance lapsed.
+Benefit under the first paragraph letter d is granted for children who are supported by the survivor. For children who live in a foster home, cf. the Child Welfare Act § 9-1, such benefit may be granted when the survivor has supported the child for the last two years or the upbringing began before the death.
+Childcare benefit under the first paragraph letter d may also be granted to a member who is registered with the Labour and Welfare Service as a genuine jobseeker under § 17-7 first paragraph letter b.
+Benefit may be granted to cover school fees, etc. according to the rates for school fees from the Norwegian State Educational Loan Fund. Education at private educational institutions gives entitlement to school fees, etc. only in special cases.
+The Ministry may in regulations lay down further rules on the conditions for and the calculation of supplementary benefits and benefit for school fees under this provision, including benefit for school fees for education at private educational institutions.
+@@ 36 § 17-11
+# Lapse of benefits
+The entitlement to benefits under this chapter lapses when the survivor
+a. reaches the age of 67 years or withdraws old-age pension under this Act,
+b. becomes entitled to disability benefit for full disability,
+c. receives a time-limited contractual early retirement pension in the period between reaching the ages of 62 and 67 years from a public occupational pension scheme or
+d. remarries, see § 1-5.
+A survivor who is covered by the exception from the time limit under § 17-5 third paragraph is again entitled to adjustment allowance if the new marriage is dissolved by divorce before two years have passed, or the spouse dies.
+@@ 37 § 17-12
+# Benefit after a death due to occupational injury
+In the case of a death due to an injury or illness that falls under chapter 13, adjustment allowance is paid to a surviving spouse under the following special provisions:
+a. The condition in § 17-2 of prior membership does not apply.
+b. The condition in § 17-3 of continued membership does not apply.
+c. The condition in § 17-4 on the duration of the marriage does not apply.
+The adjustment allowance is not curtailed because of a reduced insurance period.
+@@ 38 § 17-13
+# Benefits during a stay in an institution
+Persons who receive benefits under this chapter have the benefits reduced under the provisions of this section during a stay in an institution with free board and lodging under State responsibility or a corresponding institution abroad. The benefits are not reduced during a stay in somatic hospital wards.
+Benefits under this chapter are granted without reduction in the month of admission and the three following months. Thereafter the benefits are reduced and shall during the stay amount to 45 per cent of the National Insurance basic amount.
+The benefits shall not be reduced when the person concerned supports children. If the person concerned has fixed and necessary expenses for housing, the Labour and Welfare Service may decide that the benefits shall not be reduced or shall be reduced less than mentioned in the second paragraph.
+If the person concerned within three months after discharge again enters an institution, reduced benefit is granted from and including the month after the new stay begins. The benefits shall be paid under the ordinary provisions of the Act from and including the month of discharge.
+The benefit under this section must not exceed the benefit to which the person concerned is entitled under the ordinary provisions of the Act.
+The Ministry may issue regulations on the application of the provisions of this section. Among other things, provisions may be laid down on
+a. calculation of reduced benefit,
+b. that the provisions shall apply to persons admitted to other institutions,
+c. that exceptions may be made for certain institutions or particular groups of persons.
+@@ 39 § 17-14
+# Benefits during execution of sentences
+A person who is serving remand in custody, a sentence or a special criminal sanction in an institution under the Correctional Service or a corresponding institution abroad is not entitled to be paid benefits under this chapter from and including the second month after the serving begins. The benefits shall nevertheless be paid at 50 per cent when the person concerned supports children. The same applies from and including the second month after a person's assets have been placed under administration under the Criminal Procedure Act § 220.
+From and including the calendar month in which the person concerned is released, benefits for a surviving spouse are granted under the ordinary provisions of the Act.
+In the case of execution of a community sentence, execution of a sentence pursuant to the Execution of Sentences Act § 16 or § 16 a or a suspended sentence, benefits for a surviving spouse are paid if the conditions are otherwise fulfilled. The same applies correspondingly in the case of release on probation pursuant to the Execution of Sentences Act §§ 42 et seq.
+The Ministry may issue regulations on the application of the provisions of this section.
+@@ 40 § 17-15
+# Benefits for a former family carer
+A person who for at least five years has had necessary supervision and care of a closely related person, and who cannot support himself or herself after the care relationship has ceased, is entitled to benefits under this chapter.
+It is a condition that the former family carer is a member of the National Insurance and was a member of the National Insurance for at least five years up to the cessation of the care relationship. This condition does not apply if the person concerned after reaching the age of 16 years has been a member of the National Insurance with the exception of a maximum of five years, and has been a member for at least one year up to the time when he or she submits a claim for benefits.
+For entitlement to benefits under this chapter,
+a. the carer must have been unmarried for at least five years during the care relationship, and be unmarried when the claim for benefit is submitted,
+b. the person who was cared for must have received a pension from the National Insurance scheme or have been a member of the National Insurance with a membership that covered the pension chapters of the National Insurance Act for at least five years up to the cessation of the care relationship,
+c. the care relationship must have resulted in the carer substantially not having been able to support himself or herself by other work,
+d. the care relationship must have resulted in the carer not being able to support himself or herself by his or her own work after the care relationship has ceased and
+e. the carer must otherwise not have sufficient means of subsistence.
+Full annual adjustment allowance amounts to 2.25 times the National Insurance basic amount and is granted if the former family carer had an insurance period of at least 40 years under the provisions of § 3-5. If the insurance period is shorter, the adjustment allowance is reduced proportionately.
+To a former family carer, supplementary benefits and benefit for school fees, etc. under § 17-10 a may be granted so that the person concerned can enter work.
+The provisions of §§ 17-5, 17-7, 17-8, 17-9, 17-11, 17-13 and 17-14 apply correspondingly.
+@@ 41 § 17A-1
+# To whom the chapter applies
+The rules in this chapter apply to persons who with effect before 1 January 2024 are entitled to the following benefits:
+a. pension under chapters 16 and 17,
+b. transitional benefit under § 17-6 first paragraph letter a,
+c. transitional benefit under § 17-6 first paragraph letter b and the survivor has the care of children under 18 years of age or
+d. transitional benefit under § 17-6 second paragraph.
+@@ 42 § 17A-1a
+# Relationship to provisions on international social security coordination
+Benefits for a surviving spouse and for a former family carer under the National Insurance Act chapters 16 and 17 as they read before 1 January 2024 are survivors' benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary having regard to relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations lay down provisions that supplement or facilitate compliance with provisions on survivors' benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 43 § 17A-2
+# Continued membership
+It is a condition for entitlement to benefits under this chapter that the person concerned is a member of the National Insurance.
+For a person who does not fulfil the condition in the first paragraph, the provisions of § 17-3 second paragraph apply correspondingly.
+Pension or transitional benefit under the exception provisions in § 17-3 third, fourth and sixth paragraphs as they read before 1 January 2024 is retained only for as long as the survivor is a member of the National Insurance. The same applies to pension and transitional benefit with supplementary pension under the former provisions on the inclusion of future pension points for young disabled persons in this Act as they read before the Act of 16 December 2011 no. 59 on amendments to the National Insurance Act entered into force.
+In the case of a death due to an injury or illness that falls under chapter 13, a pension is paid to a surviving spouse even if the survivor is not a member of the National Insurance.
+@@ 44 § 17A-3
+# Benefit period
+The pension or transitional benefit is paid for three years from 1 January 2024. The benefit period may be extended by up to two years if the survivor is undergoing necessary and appropriate education, or needs measures in order to enter work.
+If the survivor was born in 1970 or earlier, the pension or transitional benefit may nevertheless be paid until the survivor reaches the age of 67 years, even if this extends the benefit period under the first paragraph. It is a condition for entitlement to an extended benefit period under this paragraph that the survivor in the last five years before 1 January 2024 has not had an average annual pensionable income exceeding two times the National Insurance basic amount in the individual year. In addition, the annual pensionable income must not have exceeded three times the National Insurance basic amount in each of the last two years before 1 January 2024.
+@@ 45 § 17A-4
+# Recalculation of the benefit
+If the survivor is entitled to benefit without a time limit under § 17 A-3 second paragraph, the benefit shall from 1 January 2029 be calculated as an adjustment allowance under § 17-6. Otherwise, the provisions of this chapter apply.
+@@ 46 § 17A-5
+# Lapse of pension or transitional benefit for a surviving spouse
+The entitlement to benefits under this chapter lapses when the survivor
+a. reaches the age of 67 years or receives old-age pension under this Act,
+b. becomes entitled to disability benefit for full disability,
+c. receives a time-limited contractual early retirement pension in the period between reaching the ages of 62 and 67 years from a public occupational pension scheme or
+d. remarries, see also § 1-5.
+A survivor who is covered by the exception from the time limit under § 17 A-3 second paragraph is entitled to pension or transitional benefit if the new marriage is dissolved by divorce before two years have passed, or the spouse dies.
+@@ 47 § 17A-6
+# Reduction of benefit because of income
+The pension or transitional benefit for the surviving spouse shall be reduced on the basis of pensionable income that the survivor has or can be expected to receive. In determining expected income, weight shall be given, among other things, to age, abilities, education, occupational background, work opportunities in the home area, and work opportunities in other places where it is reasonable that the person concerned takes work. Weight shall also be given to any children's need for supervision.
+A surviving spouse who has not reached the age of 55 years shall be expected to receive a pensionable income of at least two times the National Insurance basic amount after a transitional period of one year after the death. This nevertheless does not apply if there is a reasonable cause for the surviving spouse having a lower income. The requirement of expected income does not apply if the surviving spouse fulfils the conditions for entitlement to transitional benefit under § 17-6 as the section read before 1 January 2024.
+The pension or transitional benefit shall not be reduced if the actual or expected pensionable income on an annual basis is less than half of the National Insurance basic amount. The benefit shall be reduced by 40 per cent of pensionable income above half of the National Insurance basic amount.
+Treated as equivalent to pensionable income are corresponding income from abroad, disability benefit under chapter 12 where the degree of disability is below 100 per cent, and pension benefits for which a State grant is given under the AFP Grants Act and contractual early retirement pension under the Act on contractual early retirement pension for members of the Norwegian Public Service Pension Fund chapter 2 or a corresponding scheme.
+The Ministry may issue regulations on the determination and alteration of expected pensionable income. Exceptions from the provisions of § 22-12 may be made in this connection.
+@@ 48 § 17A-7
+# Benefits during a stay in an institution
+For benefits for a surviving spouse and a former family carer who is staying in an institution, the provisions of § 17-13 apply correspondingly.
+@@ 49 § 17A-8
+# Benefits during execution of sentences
+For benefits for a surviving spouse and a former family carer during execution of a sentence, the provisions of § 17-14 apply correspondingly.
+@@ 50 § 18-1
+# Purpose
+The purpose of children's pension is to secure income for children when one or both of the parents are dead.
+@@ 51 § 18-1a
+# Relationship to provisions on international social security coordination
+Children's pension is a survivors' benefit under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary having regard to relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations lay down provisions that supplement or facilitate compliance with provisions on survivors' benefits in the Social Security Regulation and the Implementing Regulation.

@@ -1,0 +1,32 @@
+@@ 0 § 42
+# Reporting to the database for statistics on tertiary vocational education
+Personal data as mentioned in the second and third paragraphs may be processed in a database for statistics on tertiary vocational education in order to facilitate the preparation of statistics and the conduct of studies and research, and for the Ministry's administration of and responsibility for tertiary vocational education.
+For applicants to and students at tertiary vocational colleges, the following personal data may be processed:
+a. national identity number
+b. temporary national identity number
+c. name
+d. citizenship
+e. information connected with the education, such as progression of studies and grades.
+For employees at tertiary vocational colleges, the following personal data may be processed:
+a. national identity number
+b. ID type and ID number
+c. name
+d. citizenship
+e. information connected with the employment and the funding of the position.
+Tertiary vocational colleges shall report personal data as mentioned in the second and third paragraphs to the database for statistics on tertiary vocational education. The Ministry may set time limits for the reporting, and may decide that the reporting shall take place electronically. The Ministry may grant tertiary vocational colleges exemption from the duty to report information on applicants.
+The personal data in the database may be disclosed and compiled for research and studies in accordance with the purpose in the first paragraph. The data may also be disclosed to other ministries, state bodies and county authorities which under the Personal Data Act are permitted to process such data.
+The Norwegian Directorate for Higher Education and Skills is the controller for the personal data in the database. The Ministry may issue regulations on the processing of data in the database.
+@@ 1 § 43
+# Prohibition against the use of garments that fully or partially cover the face
+Students and employees shall not use garments that fully or partially cover the face in connection with teaching or the equivalent, including on trips, expeditions and the like in connection with the educational institution's teaching. The prohibition does not apply when the use of such garments is justified by climatic, pedagogical, learning-related, health-related or safety-related circumstances.
+A student who despite a written warning has used garments that fully or partially cover the face in contravention of the first paragraph may be suspended for up to one year. If the student despite a written warning does not comply with a decision on suspension, the student may be excluded from the education for up to one year. A decision on suspension may be made by the rector or the person authorised by the rector. A decision on exclusion is made by the board itself or the institution's appeals board. A decision on suspension or exclusion may be appealed to the institution's appeals board or the national appeals body for tertiary vocational education, cf. § 13.
+If an employee acts in contravention of the prohibition in the first paragraph, the employee shall be asked to remove the garment that covers the face. Repeated breaches of the prohibition may be grounds for notice of dismissal.
+@@ 2 § 44
+# Commencement and transitional provisions
+The Act enters into force from the time decided by the King.
+From the same time, the Act of 20 June 2003 no. 56 on tertiary vocational education is repealed.
+Regulations issued pursuant to the Act of 20 June 2003 no. 56 on tertiary vocational education shall apply until 31 December 2019 or until the regulations are repealed.
+The right to have a new diploma issued for those who have a diploma that states tertiary vocational education credits is repealed on 31 December 2020.
+@@ 3 § 45
+# Amendments to other Acts
+From the time the Act enters into force, the following amendments are made to the Act of 14 December 2007 no. 116 on student welfare organisations: – – –

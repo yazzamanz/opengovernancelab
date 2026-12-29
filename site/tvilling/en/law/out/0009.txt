@@ -1,0 +1,350 @@
+@@ 0 § 8-55
+# Sickness benefit in the event of occupational injury
+To a person who is unfit for work owing to an injury or illness that falls under chapter 13, sickness benefit shall be paid in accordance with the following special provisions:
+a. The condition in §§ 8-2, 8-18, 8-36 and 8-39 concerning a qualifying period does not apply.
+b. Sickness benefit shall be paid at least on the basis of the sickness benefit basis the person concerned had at the time of the injury.
+c. In the event of unfitness for work due to an occupational injury sustained by the member as a member of the military, sickness benefit shall also be paid in the event of a relapse in accordance with the provisions of § 8-46.
+d. Sickness benefit shall be paid during stays outside Norway irrespective of the provisions of § 8-9.
+e. Sickness benefit from the National Insurance scheme shall be paid for up to 248, 250 or 260 days irrespective of the provisions of § 8-12.
+@@ 1 § 9-1
+# Purpose
+The purpose of benefits under this chapter is to compensate for loss of income from work for economically active persons in connection with the illness of a child or a childminder, the disability of a child and the care of a close relative or other closely connected person in the final phase of life.
+@@ 2 § 9-1a
+# Relationship to provisions on international social security coordination
+Care benefit, training allowance and attendance allowance are sickness benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+@@ 3 § 9-2
+# Qualifying period
+To be entitled to benefits, the member must have been in work for at least four weeks immediately before the absence from work (qualifying period). Otherwise, the provisions of § 8-2 apply correspondingly, see, nevertheless, § 8-47.
+@@ 4 § 9-3
+# Loss of pensionable income and minimum income
+A member who has lost pensionable income (§ 3-15) through absence from work owing to the illness of a child, a childminder or a close relative or other closely connected person is entitled to benefits in accordance with the provisions of this chapter. Benefits shall not be paid to a member who has reached the age of 70.
+The income basis for sickness benefit (the sickness benefit basis, see § 8-10) must amount to at least 50 per cent of the National Insurance basic amount. This income limit does not apply to care benefit from the employer, see § 9-8.
+@@ 5 § 9-4
+# Residence requirement
+It is a condition for entitlement to benefits under this chapter that the member is staying in Norway, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
+Benefits under this chapter shall be granted, notwithstanding the first paragraph, during stays outside Norway to
+a. a person who is a member under § 2-5, § 2-6 or § 2-8,
+b. a member who has care of a child who has been admitted to a health institution at Norwegian public expense, or where the child's stay is covered under an agreement with another country on social security.
+A member may also otherwise receive benefits under this chapter, notwithstanding the first paragraph, during stays outside Norway for up to eight weeks in the course of a twelve-month period. The member shall inform the Labour and Welfare Service of the stay.
+When a member who works abroad is entitled to benefits under chapter 9, the employer shall pay the benefit and receive reimbursement from the National Insurance scheme.
+@@ 6 § 9-5
+# Situations giving entitlement to care benefit
+Care benefit shall be paid to an employee, freelancer or self-employed person who has care of children if he or she is absent from work
+a. owing to necessary supervision and care of a sick child at home or in a health institution,
+b. because the person who has the daily care of the child is ill,
+c. because the person who has the daily care of the child is prevented from looking after the child because the person concerned is accompanying another child for examination or for admission to a health institution, or
+d. because the child, owing to illness, needs follow-up in the form of medical appointments, etc. even if the child is not ill or in need of care on the day in question.
+The right to care benefit under the first paragraph also applies to foster parents.
+The right to care benefit applies up to and including the calendar year in which the child reaches the age of 12. If the child is chronically or long-term ill or disabled, and the conditions for an extended right to care benefit under § 9-6 second paragraph are met, the right applies up to and including the year in which the child reaches the age of 18.
+@@ 7 § 9-6
+# Number of days with care benefit
+Care benefit under § 9-5 first paragraph shall be paid to the individual employee for up to 10 benefit days for each calendar year. If the person concerned has care of more than two children, care benefit shall be paid for up to 15 benefit days. When the employee has sole care, the number of benefit days shall be increased to 20 and 30 respectively.
+If an employee has chronically or long-term ill or disabled children and this leads to a markedly higher risk of absence from work in order to look after the child, care benefit shall be paid in accordance with the rules in the first paragraph with the addition of 10 benefit days for each chronically or long-term ill or disabled child. When the employee has sole care, the number of benefit days shall be doubled.
+The employee shall be regarded as having sole care of a child also if the other of the child's parents is for a long time unable to look after the child because he or she is disabled, has been admitted to a health institution, is in prison, is performing compulsory military service or the like.
+For the employee to have an extended right to care benefit under the second paragraph, the Labour and Welfare Service must have accepted that the child is chronically or long-term ill or disabled, and that this leads to a markedly higher risk of absence from work in order to look after the child.
+When one of the parents has sole care, the benefit days under the first and second paragraphs may be divided between the parents by agreement.
+When one of the parents has sole care, up to 10 of the benefit days may be transferred to a spouse, or to a cohabitant when the cohabitation has lasted for at least 12 months.
+The rules in this section apply correspondingly to freelancers and self-employed persons, but such that care benefit shall be paid after the expiry of the waiting period, see § 9-9 first paragraph.
+The employer may grant a right to care benefit for periods shorter than whole days. The employer has a duty to discuss with the employee representatives whether such a right to take care benefit for part of a day shall be granted.
+The Ministry may issue regulations on the implementation of the provisions of this section.
+@@ 8 § 9-7
+# Documentation of illness
+For the employee to be entitled to care benefit from the employer, the illness of the child or the childminder must be documented by self-certification or a medical certificate.
+Self-certification means that the employee, without presenting a medical certificate, notifies the employer that the absence is due to a sick child or a sick childminder.
+The employee may give written or oral self-certification for the first three calendar days in each individual case. Absence from a work session that extends past midnight shall be counted as one self-certification day. From the fourth day, the employer may require that the illness of the child or the childminder be documented by a medical certificate.
+For the employee, the freelancer or the self-employed person to be entitled to care benefit from the National Insurance scheme, the illness of the child or the childminder must be documented by self-certification for the first three benefit days, and thereafter by a medical certificate.
+The provisions of §§ 8-7 second paragraph and 8-27 first paragraph letter b apply correspondingly.
+@@ 9 § 9-8
+# Care benefit from the employer
+The employer shall pay care benefit under § 9-5 first paragraph if the employment relationship has lasted for at least four weeks (qualifying period). Otherwise, the provisions of §§ 8-18 and 8-22 apply correspondingly.
+Care benefit from the employer shall be calculated in accordance with the same provisions as sickness benefit, and amounts to 100 per cent of the sickness benefit basis, see §§ 8-10 and 8-28.
+When an employer has paid care benefit to an employee for more than 10 benefit days in a calendar year, the employer may claim reimbursement from the National Insurance scheme for the number of benefit days exceeding 10.
+Care benefit to an employee who only has care of a chronically or long-term ill or disabled child over the age of 12 shall be reimbursed in full.
+When an employee changes employer, the new employer may require the employee to present a statement from the previous employer of how many days the employee has received care benefit in the calendar year in which the appointment takes place.
+@@ 10 § 9-9
+# Care benefit from the National Insurance scheme
+The National Insurance scheme shall pay care benefit if the employee has been in work or in an equivalent situation (§ 9-2, cf. § 8-2) for a total of at least four weeks immediately before the absence, but is not entitled to care benefit from an employer. Care benefit from the National Insurance scheme shall not be paid to freelancers and self-employed persons for the first ten days of absence (waiting period). If the freelancer or the self-employed person only has care of a chronically or long-term ill or disabled child over the age of 12, care benefit shall be paid from and including the 1st day of absence.
+Care benefit shall otherwise be calculated in accordance with the same provisions as sickness benefit from the National Insurance scheme, see chapter 8, but such that self-employed persons shall be granted a benefit of 100 per cent of the basis up to six times the National Insurance basic amount.
+@@ 11 § 9-10
+# Attendance allowance for a member with care of sick children
+A member who has care of children under the age of 18 is entitled to attendance allowance when the child, owing to illness, injury or defect, needs continuous supervision and care, and the member must therefore be absent from work.
+If the child's need for continuous supervision and care so indicates, up to two carers may receive attendance allowance at the same time, see also § 9-16 second paragraph.
+To a member who has care of a person with an intellectual disability who needs continuous supervision and care owing to a life-threatening or other very serious illness or injury, attendance allowance shall be paid irrespective of the age limit of 18.
+If the child dies during the benefit period, attendance allowance shall be paid for up to 30 benefit days (six weeks). To a person who has received full attendance allowance for at least three years, attendance allowance shall be paid for up to three months. In the event of any income from work during this period, the attendance allowance shall be graduated against the income from work.
+@@ 12 § 9-11
+# Graduated attendance allowance
+Graduated attendance allowance may be paid when children as mentioned in § 9-10 need continuous supervision and care, but where a supervision and respite arrangement has been established for parts of the day or some days of the week.
+The benefit shall be graduated downwards for each hour the child is supervised by others, measured against a normal working week of 37.5 hours. The benefit may be graduated down to 20 per cent.
+An exception shall be made from the second paragraph first sentence when the child's illness, cf. § 9-10, means that the carer cannot be in work because the child must have supervision and care at night, or the carer must be on standby.
+The Ministry may in regulations lay down further rules on graduated benefit.
+@@ 13 § 9-13
+# Attendance allowance for care of a close relative or other closely connected person in the final phase of life
+To a member who at home cares for a close relative or other closely connected person in the final phase of life, attendance allowance shall be paid for up to 60 days for each patient. Attendance allowance may be paid to up to two persons at the same time for care of the same person.
+@@ 14 § 9-14
+# Training allowance for a member who looks after a disabled or long-term ill child
+To a member who has care of a child with a disability or a long-term illness, training allowance shall be paid if the member undergoes training at an approved health institution or takes part in recognised educational training. It is a condition that the training is necessary for the carer to be able to look after and treat the child.
+The benefit may be granted even if the child has reached the age of 18.
+@@ 15 § 9-15
+# Payment of attendance allowance and training allowance
+The National Insurance scheme shall pay attendance allowance and training allowance in accordance with the same provisions as sickness benefit from the National Insurance scheme, see chapter 8, but such that self-employed persons shall be granted a benefit of 100 per cent of the basis up to six times the National Insurance basic amount.
+The basis of calculation shall not be determined anew for a new benefit period if less than four weeks have passed since the previous benefit period. If there have been changes in income, a new basis of calculation shall be determined.
+The provisions on a waiting period in § 8-34 second paragraph, § 8-38 second paragraph and § 8-47 sixth paragraph nevertheless do not apply.
+To unemployed persons, the benefit shall be granted in accordance with the provisions of § 8-49 on sickness benefit for unemployed persons.
+@@ 16 § 9-16
+# Documentation requirements
+To be entitled to attendance allowance under § 9-10, a medical certificate from a doctor in the specialist health service must be presented. The same applies when the attendance allowance period is extended.
+It must be documented that the child needs continuous supervision and care owing to illness, injury or defect. If there is a need for supervision and care by two carers, see § 9-10 second paragraph, this must be documented.
+If a supervision and respite arrangement has been established for the child, the person applying for attendance allowance must document how many hours a week this concerns.
+To be entitled to attendance allowance under § 9-13, a medical certificate from the health institution or the doctor that has treated the patient must be presented. The same medical certificate may be used by several recipients of attendance allowance.
+To be entitled to training allowance under § 9-14, a medical certificate stating that the training is necessary must be presented.
+@@ 17 § 9-17
+# Holiday pay for employees
+To employees, the National Insurance scheme shall pay holiday pay on attendance allowance and training allowance.
+On the total payment of attendance allowance and training allowance in a qualifying year, holiday pay shall be paid only for the 12 first weeks.
+Holiday pay amounts to 10.2 per cent of the benefit.
+@@ 18 § 10-1
+# Purpose
+The purpose of benefits under this chapter is to compensate for certain expenses for improving the capacity for work and the functional capacity in daily life of members who have an illness, injury or defect.
+@@ 19 § 10-1a
+# Relationship to provisions on international social security coordination
+Forms of benefit under this chapter that are covered by the Social Security Regulation are sickness benefits under the Social Security Regulation. For such benefits, the provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations lay down provisions that supplement or facilitate compliance with provisions on sickness benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 20 § 10-3
+# Stay in Norway or abroad
+It is a condition for entitlement to benefits under this chapter that the member is staying in Norway.
+A member entitled to health services abroad under § 5-24 shall during stays abroad have expenses covered for hearing aids and orthopaedic aids, etc. as mentioned in § 10-7 first paragraph letter i. For other benefits mentioned in § 10-7, an exception may be made from the provision in the first paragraph when special reasons make this reasonable.
+@@ 21 § 10-4
+# Age
+It is a condition for entitlement to benefits under § 10-5 that the claim is submitted before the age of 67 is reached. Benefits under § 10-7 letters e to g granted pursuant to § 10-5 may be paid until the person concerned reaches the age of 70.
+Benefits for the acquisition of a car pursuant to § 10-6 shall be granted only when the conditions for entitlement to such benefits were met before the person concerned reached the age of 70.
+@@ 22 § 10-5
+# Benefits for improving functional capacity in working life
+Benefits under § 10-7 shall be paid to a member who, owing to illness, injury or defect,
+a. has had his or her capacity to perform income-generating work permanently reduced, or
+b. has had his or her opportunities to choose an occupation or workplace substantially restricted.
+When assessing whether the condition in the first paragraph letter a or b is met, weight shall be given to age, abilities, education, occupational background, employment opportunities in the place of residence and employment opportunities in other places where it is reasonable for the person concerned to take work.
+The benefit shall be paid in connection with measures that are necessary and appropriate for the member to become able to obtain or retain suitable work.
+Benefits under this section shall not be paid to a person who receives a contractual early retirement pension for which pension points are credited, see § 3-19. To a person who receives disability benefit and has a degree of disability of 100 per cent, benefits under this section may be paid only if it is probable that the benefit will lead to the person's pensionable income exceeding 40 per cent of the National Insurance basic amount per calendar year.
+@@ 23 § 10-6
+# Benefits for improving functional capacity in daily life
+When a member has had his or her functional capacity in daily life substantially and permanently reduced owing to illness, injury or defect, benefits under § 10-7 shall be paid.
+The benefit shall be paid in connection with measures that are necessary and appropriate to improve the member's functional capacity in daily life or to enable the person concerned to be cared for at home.
+The Ministry shall issue regulations on benefits under this section, including special rules for certain groups.
+@@ 24 § 10-7
+# Forms of benefit
+A member who meets the conditions in § 10-5 or § 10-6 may receive benefits in the form of the lending of, grants for or loans for
+a. aids, including school aids with the exception of teaching materials,
+b. hearing aids,
+c. basic patterns for sewing clothes,
+d. guide dogs,
+e. reading and secretarial assistance for blind and partially sighted persons,
+f. interpreting assistance for persons with impaired hearing,
+g. interpreting and escort assistance for deafblind persons,
+h. a motor vehicle or other means of transport,
+i. the acquisition, maintenance and renewal of necessary and appropriate orthopaedic aids, breast prostheses, facial prostheses, eye prostheses and wigs.
+To a member who meets the conditions in § 10-5, benefits may also be paid for the conversion of machines and adaptation of the physical environment at the workplace.
+To a member who meets the conditions in § 10-6, grants may also be paid for training measures.
+The Ministry shall issue regulations on benefits under this section, and may in that connection decide that aids shall be lent from an assistive technology centre.
+@@ 25 § 10-7a
+# Benefits for glasses for children
+Benefits may be granted for glasses for a member under the age of 18 who needs vision correction. It is not a condition for entitlement to the benefit that the need for vision correction is due to illness, injury or defect.
+The Ministry shall issue regulations on benefits under this section.
+@@ 26 § 10-8
+# Relationship to benefits under other legislation
+The right to benefits under this chapter lapses to the extent that the benefits fall within the area of responsibility of other legislation. The Ministry shall issue regulations on the delimitation, including exceptions for certain groups.
+@@ 27 § 10-17
+# (Moved to § 10-8 by Act of 19 December 2008 no. 106.)
+@@ 28 § 11-1
+# Purpose
+The purpose of work assessment allowance is to secure an income for a member who, owing to illness, injury or defect, has had his or her capacity for work reduced and
+a. is receiving active treatment, or
+b. is taking part in a work-oriented measure, or
+c. is receiving other follow-up with a view to obtaining or retaining work.
+@@ 29 § 11-1a
+# Relationship to provisions on international social security coordination
+Work assessment allowance is a sickness benefit under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations lay down provisions that supplement or facilitate compliance with provisions on sickness benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 30 § 11-2
+# Prior membership
+It is a condition for entitlement to work assessment allowance that the member has been a member of the National Insurance scheme for at least five years immediately before the claim for the benefit is submitted. When assessing whether the condition is met, periods of service in international organisations or bodies of which the Norwegian State is a member, to which it makes financial contributions or to whose staffing it is responsible for contributing shall be disregarded.
+The condition of five years' prior membership in the first paragraph nevertheless does not apply to a person who has been a member of the National Insurance scheme for at least one year immediately before the claim for the benefit is submitted, if
+a. he or she was a member of the National Insurance scheme when the capacity for work was reduced by at least half, see § 11-5, and after reaching the age of 16 has periods of membership at least equal to periods without membership, or
+b. he or she after reaching the age of 16 has been a member of the National Insurance scheme with the exception of a maximum of five years.
+@@ 31 § 11-3
+# Residence requirement
+It is a condition for entitlement to work assessment allowance that the member is staying in Norway, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
+Work assessment allowance shall be paid, notwithstanding the first paragraph, to a member who is receiving medical treatment or taking part in a work-oriented measure outside Norway, in accordance with the activity plan, see the Labour and Welfare Administration Act § 14 a.
+A member may also otherwise receive work assessment allowance, notwithstanding the first paragraph, during stays outside Norway for up to four weeks per calendar year. It is a prerequisite that the stay is compatible with the completion of the prescribed activity and does not hinder the Labour and Welfare Service's follow-up and control. The member must apply to the Labour and Welfare Service in advance for approval of the stay.
+The Ministry may in regulations lay down further rules on the right to receive work assessment allowance under the second and third paragraphs.
+@@ 32 § 11-4
+# Age
+It is a condition for entitlement to work assessment allowance that the member has reached the age of 18. The right to work assessment allowance ceases at the end of the month in which the member reaches the age of 67.
+If the claim is submitted after the member has reached the age of 62, it is a condition that the member had a pensionable income of at least one National Insurance basic amount in the year before the capacity for work was reduced by at least half, see § 11-5, or totalling at least three times the National Insurance basic amount in the course of the three last years before the same time. This nevertheless applies only if the member is entitled to draw a full retirement pension under chapters 19 and 20.
+@@ 33 § 11-5
+# Reduced capacity for work – causation requirement
+It is a condition for entitlement to work assessment allowance that the member has had his or her capacity for work reduced by at least half. Illness, injury or defect must be a substantial contributory cause of the reduced capacity for work.
+When assessing whether the capacity for work is reduced, weight shall be given to, among other things, health, age, abilities, education, occupational background and employment opportunities in places where it is reasonable for the member to take work.
+@@ 34 § 11-6
+# Need for assistance in obtaining or retaining work
+It is a condition for entitlement to work assessment allowance that the member, in order to obtain or retain work that he or she is able to perform,
+a. needs active treatment, or
+b. needs a work-oriented measure, or
+c. after having tried the measures under letter a or b is still considered to have a certain possibility of entering work, and is receiving other follow-up from the Labour and Welfare Service.
+The Ministry may in regulations lay down further rules on what shall be approved as a work-oriented measure under this provision.
+@@ 35 § 11-7
+# The member's duty of activity
+It is a condition for entitlement to work assessment allowance that the member contributes actively to the process of entering work.
+The activity requirements shall be laid down in the activity plan, see the Labour and Welfare Administration Act § 14 a third paragraph. The member shall participate in the preparation of the activity plan. The requirements for the member's own activity shall be adapted to the member's level of functioning, and the activity plan shall be amended as needed.
+@@ 36 § 11-8
+# Absence from prescribed activity
+In the event of absence from prescribed activity, see § 11-7, the work assessment allowance shall be stopped until the conditions for receiving the benefit are met again.
+If the member has had grounds for not attending the prescribed activity, see the third and fourth paragraphs, the work assessment allowance shall be paid retrospectively.
+Absence of up to one day in the reporting period and absence due to compelling welfare reasons shall not lead to the benefit being stopped. The Labour and Welfare Service may require that the reasons be documented.
+Absence due to illness or injury shall not lead to the benefit being stopped. The Labour and Welfare Service may require a medical certificate or a statement from another expert approved by the Labour and Welfare Service.
+If the member has repeated absences, the Labour and Welfare Service shall assess whether the member still meets the conditions for receiving the benefit.
+The Ministry may in regulations lay down further rules on what constitutes valid absence, documentation requirements, what is regarded as absence from prescribed activity, and the consequences of absence from prescribed activity.
+@@ 37 § 11-9
+# Reduction of work assessment allowance for breach of specified duties of activity
+The work assessment allowance shall be reduced if the member without reasonable grounds fails to comply with specified duties of activity laid down in regulations, see the third paragraph.
+The reduction may not be imposed later than three months after the breach of duty in question.
+The Ministry may in regulations lay down further rules on which breaches of duty lead to a reduction, the conditions for a reduction and its size.
+@@ 38 § 11-10
+# Duty to report
+The member must report to the Labour and Welfare Service every fourteenth day (the reporting period) and provide information of significance for the right to the benefit. The report shall be given by using a report card, by attending in person or in other ways decided by the Labour and Welfare Service.
+If the member fails to report on the prescribed day, the benefit shall be stopped from and including the day on which the member should have reported and until he or she reports again. If the member has had reasonable grounds for failing to report, the benefit shall be paid retrospectively.
+If it would be unnecessarily burdensome for the member to comply with the duty to report, the Labour and Welfare Service may wholly or partly exempt the member from the duty to report.
+The Labour and Welfare Service shall on its own initiative assess whether exemption from the duty to report shall be granted. Exemption from the duty to report does not exempt the member from the general duty to provide information under § 21-3.
+If the member repeatedly fails to fulfil the duty to report, the Labour and Welfare Service shall assess whether the member still meets the conditions for receiving the benefit.
+The Ministry may in regulations lay down further rules on the content of the duty to report.
+@@ 39 § 11-11
+# Follow-up by the Labour and Welfare Service
+A member who receives work assessment allowance shall receive regular follow-up from the Labour and Welfare Service.
+Individual times for follow-up shall be set when work assessment allowance is granted. The member shall also be followed up after the treatment or the work-oriented measure has been completed.
+At the time for follow-up, the Labour and Welfare Service shall together with the member assess whether he or she is making the desired progress towards the goal of entering work. It shall also be assessed whether the conditions for entitlement to the benefit are still met.
+The Ministry may in regulations lay down further rules on the follow-up.
+@@ 40 § 11-12
+# Duration
+Work assessment allowance shall be granted for as long as is necessary for the member to be able to complete prescribed activity with a view to entering work, see § 11-7, but nevertheless for no longer than three years.
+The benefit period may be extended by up to two years if the member is already in work and is considered to be close to being able to increase his or her capacity for work, or is considered to be close to being enabled to obtain or return to work. It is a condition that the member has or can attain a capacity for work of more than 50 per cent.
+The benefit period may also be extended by up to two years if the member is taking part in a training measure.
+The calculation of the maximum benefit period shall include the time during which the member has a decision on work assessment allowance under §§ 11-5, 11-14 and 11-15. Other periods in which the member has a decision on work assessment allowance shall not be included in the calculation of the maximum benefit period.
+The Ministry may issue regulations on special provisions for members who before 1 July 2022 have been granted work assessment allowance beyond the ordinary benefit period of three years, so that they may on unchanged conditions continue to receive work assessment allowance for an exception period of up to two years.
+@@ 41 § 11-12a
+# Repealed
+@@ 42 § 11-13
+# Work assessment allowance for a member who has not accrued a new right to sickness benefit
+Work assessment allowance may be granted for up to six months to a member who has not accrued a new right to sickness benefit under chapter 8. The member shall meet the conditions in § 11-5, but there is nevertheless no requirement as to the duration of the reduced capacity for work. The conditions in § 11-6 do not apply. One of the following conditions shall in addition be met:
+a. The member has previously received work assessment allowance and has become unfit for work as a result of another illness within six months after the work assessment allowance ceased.
+b. The member has previously received work assessment allowance and has become unfit for work as a result of the same illness within one year after the work assessment allowance ceased.
+c. The member has previously received sickness benefit under chapter 8 for a total of 248, 250 or 260 sickness benefit days in the course of the three last years, see § 8-12, and has again become unfit for work owing to illness or injury while he or she is in work.
+d. The member has previously received sickness benefit under chapter 8 for a total of 248, 250 or 260 sickness benefit days in the course of the three last years, see § 8-12, and is still unfit for work owing to illness or injury.
+e. The member has received work assessment allowance and thereafter parental benefit and has become unfit for work owing to illness or injury, see § 8-2 second paragraph, within six months after the parental benefit ceased.
+Work assessment allowance shall not be granted during the employer's period for sickness benefit, see § 8-19. The requirements in §§ 8-7 and 8-8 apply correspondingly.
+@@ 43 § 11-14
+# Work assessment allowance for students
+Work assessment allowance may be granted to a student who has interrupted his or her studies and who needs active treatment to be able to resume the studies.
+The Ministry may in regulations lay down further rules on the right to work assessment allowance during this period.
+@@ 44 § 11-15
+# Work assessment allowance for a member who is establishing his or her own business
+Work assessment allowance may be granted during the establishment of the member's own business when the establishment is assumed to lead to the member becoming self-supporting, where relevant in combination with graduated disability benefit. The establishment must concern a new business.
+Work assessment allowance may be granted during a development phase of up to six months and/or a start-up phase of up to three months upon application before each individual phase. The phases shall be counted from the time when work assessment allowance during establishment is granted. This also applies in cases where there is no preceding development phase.
+The member must obtain a business assessment of the establishment plan from a county authority, a municipality or another competent body. The member must himself or herself cover the expenses incurred in this connection.
+If it proves that an establishment that has been started clearly cannot be carried through, work assessment allowance during the establishment of the member's own business shall be stopped.
+Income from the start-up phase shall not lead to a reduction of the work assessment allowance. Income from work alongside the establishment shall lead to a reduction under § 11-23.
+The Ministry may in regulations lay down further rules on the right to work assessment allowance during the establishment of the member's own business.
+@@ 45 § 11-17
+# Work assessment allowance during the period as a jobseeker
+Work assessment allowance may be granted for six months after the member has been enabled to obtain work that he or she is able to perform, before he or she has obtained work or an offer of work. The member must meet the conditions in §§ 4-5 and 4-8. The provisions on time-limited loss of unemployment benefit in § 4-20 apply correspondingly.
+@@ 46 § 11-18
+# Work assessment allowance during the processing of a claim for disability benefit
+Work assessment allowance may be granted for up to eight months when the member is to be assessed for disability benefit.
+A member who has been granted disability benefit shall be granted work assessment allowance until the date on which the disability benefit takes effect.
+@@ 47 § 11-19
+# The basis for the calculation of work assessment allowance
+The basis for the calculation of work assessment allowance shall be determined on the basis of the member's pensionable income, see § 3-15, in the year before the capacity for work was reduced by at least half, see § 11-5. The basis for the calculation shall nevertheless be determined on the basis of the average of the pensionable income in the three last calendar years before the same time if this gives a higher basis.
+The pensionable income under the first paragraph shall be adjusted in accordance with changes in the National Insurance basic amount up to the time of application. Pensionable income exceeding six times the average National Insurance basic amount in a calendar year shall not be included in the basis.
+The basis for work assessment allowance shall be adjusted in accordance with subsequent changes in the National Insurance basic amount.
+@@ 48 § 11-20
+# The amount of work assessment allowance and conditions for child supplement
+Work assessment allowance shall be granted at 66 per cent of the basis, see § 11-19. The minimum annual benefit is 2.041 times the National Insurance basic amount. For members under the age of 25, the minimum annual benefit is 2/3 of 2.041 times the National Insurance basic amount.
+Work assessment allowance shall be granted for five days per week. The daily rate is the annual benefit divided by 260.
+To a member who provides for children, see § 1-6, a child supplement shall be paid. The supplement shall be granted per day for each child five days a week. If both parents receive work assessment allowance, both may receive child supplement.
+The member's own children shall be regarded as children, as shall foster children, see the Child Welfare Act § 9-1, if the member has provided for the foster child in the two last years before the claim for child supplement is submitted. The Labour and Welfare Service may waive the requirement that the foster child shall have been provided for in the two last years before the claim for child supplement is submitted, when the foster home arrangement is of a permanent nature.
+Child supplement under the third paragraph shall be paid only when the child is resident and staying lawfully in Norway, including Svalbard, in another EEA country or in a country or territory where the Social Security Regulation has been made applicable to the member by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, it is a condition for child supplement that the child is staying in Norway, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b. Notwithstanding the first and second sentences, child supplement shall nevertheless be granted during stays outside Norway if the stay or stays in total do not last more than 90 days in the course of a twelve-month period, or the child is a member of the National Insurance scheme under § 2-5 second paragraph, or the child accompanies the recipient of child supplement during a stay abroad under § 11-3 second paragraph.
+Work assessment allowance including child supplement may not amount to more than 90 per cent of the basis, see § 11-19.
+The Ministry may issue regulations on the amount of the child supplement, the right to receive the child supplement under the fifth paragraph and rules for curtailment of the benefit for various groups.
+@@ 49 § 11-22
+# Work assessment allowance in the event of occupational injury
+To a member who has a reduced capacity for work owing to an injury or illness under chapter 13, work assessment allowance shall be granted, but with the following special provisions:
+a. The condition in § 11-2 concerning prior membership does not apply.
+b. Work assessment allowance shall be granted for a reduction of the capacity for work down to 30 per cent.
+When calculating the part of the reduction of the capacity for work that is due to the occupational injury or the occupational disease, the basis for the work assessment allowance, see § 11-19, shall not be set lower than the assumed annual income from work at the time of the injury, adjusted in accordance with changes in the National Insurance basic amount up to the time of application.
+If the part of the reduction of the capacity for work that is not due to the occupational injury or the occupational disease is less than 30 per cent, the entire benefit shall be calculated under the second paragraph.
+@@ 50 § 11-23
+# Reduction in the event of partially reduced capacity for work
+Full work assessment allowance shall be granted to a member who has lost his or her entire capacity for work, see § 11-5.
+If a member has lost part of the capacity for work, the work assessment allowance including the child supplement shall be reduced so that the benefit corresponds to the part of the capacity for work that has been lost. It shall always be assessed whether the member has a capacity for work that is not being used.
+The calculation of the reduced benefit shall be based on the ratio between working hours of 37.5 hours per week and the number of hours the member has been or could have been in income-generating work. The calculation shall be based on the average time worked in the reporting period, see § 11-10.
+Reduced work assessment allowance shall be granted when the capacity for work is reduced by at least 40 per cent. In the calculation, account shall be taken of whether the member has reduced opportunities to perform income-generating work because he or she is taking part in a work-oriented measure or receiving active treatment.
+When the member works in a work-oriented measure without pay or with pay up to the National Insurance basic amount, the work assessment allowance may be reduced by a lower number of hours than the number of hours worked.
+When the member is close to entering full work, work assessment allowance may be granted for up to twelve months when he or she works up to 80 per cent. No more than one period of work assessment allowance under this paragraph may be granted in the course of a benefit period, see § 11-12.
+The Ministry may in regulations lay down further rules on the reduction of work assessment allowance owing to concurrent work, including laying down provisions for particular groups.
+@@ 51 § 11-24
+# Reduction of work assessment allowance owing to benefits from an employer
+Pensionable income, see § 3-15, and financial benefits from a present or former employer that are not pensionable income, which are granted in connection with the transition to work assessment allowance or in connection with termination, departure or reduction of working hours, shall lead to the work assessment allowance being reduced by the same amount. Benefits from an employer shall be allocated to periods by dividing them by the member's former monthly pay.
+Pensionable income that is compensation from an employer under the Compensatory Damages Act § 3-1 or the Occupational Injury Insurance Act § 13 shall not lead to a reduction of the work assessment allowance.
+Holiday pay under the Holidays Act shall not lead to a reduction of the work assessment allowance.
+The Ministry may in regulations lay down further rules on how the reduction of work assessment allowance owing to benefits from an employer shall be made.
+@@ 52 § 11-25
+# Work assessment allowance during stays in an institution
+If a member who receives work assessment allowance is staying in an institution with free board and lodging, the work assessment allowance shall be reduced. This nevertheless does not apply to a member who provides for a spouse or is entitled to child supplement.
+The work assessment allowance shall be granted without reduction for the month of admission and the three following months. Thereafter the work assessment allowance shall be reduced by 50 per cent until the stay in the institution ends. If the member within three months after discharge again enters an institution, reduced work assessment allowance shall be granted from and including the month after the new stay begins.
+If the member has fixed expenses that are necessary for him or her to be able to keep a home and other things, the Labour and Welfare Service may decide that the work assessment allowance shall not be reduced.
+@@ 53 § 11-26
+# Work assessment allowance during the execution of a sentence
+A member who is held on remand, is serving a sentence or is subject to special criminal sanctions in an institution under the correctional services or a corresponding institution abroad is not entitled to work assessment allowance. The same applies if the member's assets have been placed under administration under the Criminal Procedure Act § 220. Work assessment allowance shall nevertheless be granted if the member works for an employer outside the institution pursuant to the Execution of Sentences Act § 20.
+When a sentence is executed in the community, the work assessment allowance shall be retained if the conditions are otherwise met. The same applies in the event of release on probation pursuant to the Execution of Sentences Act §§ 42 et seq.
+@@ 54 § 11-27
+# Relationship to other full benefits from the National Insurance scheme
+A member who is entitled to work assessment allowance and at the same time meets the conditions for receiving another National Insurance benefit intended to cover the same loss of income in the same period may choose between the benefits. A member who at the same time meets the conditions for sickness benefit and for work assessment allowance shall nevertheless first make full use of the right to sickness benefit. If the sickness benefit basis is less than two times the National Insurance basic amount, the member may choose between sickness benefit and work assessment allowance.
+Full sickness benefit and full pregnancy benefit from a part-time position shall be regarded as a reduced benefit under § 11-28. Parental benefit under § 14-9 shall be regarded as a full benefit.
+The work assessment allowance does not lapse if the member draws a retirement pension under chapters 19 and 20. When the member receives a children's pension under chapter 18, the work assessment allowance shall be reduced by the same amount.
+@@ 55 § 11-28
+# Relationship to other reduced benefits from the National Insurance scheme
+If a member receives another reduced benefit from the National Insurance scheme, reduced work assessment allowance shall be granted. A member who at the same time meets the conditions for sickness benefit and for work assessment allowance shall nevertheless first make full use of the right to sickness benefit. If the sickness benefit basis is less than two times the National Insurance basic amount, the member may choose between sickness benefit and work assessment allowance.
+The work assessment allowance shall be calculated as a full benefit and thereafter reduced by the percentage that the reduced benefit constitutes of full capacity for work.
+A member who receives work assessment allowance when he or she is certified sick from a part-time position may retain reduced work assessment allowance and receive sickness benefit. The first paragraph second sentence does not then apply. The work assessment allowance shall be reduced by the percentage that the sickness certification constitutes of a full-time position. For a member who receives pregnancy benefit from a part-time position, the work assessment allowance shall be reduced by the percentage that the pregnancy benefit constitutes of a full-time position.
+If the member receives a graduated disability benefit, the basis for the calculation of work assessment allowance, see § 11-19, shall be determined on the basis of the member's pensionable income from the time before the capacity for work was further reduced, if this gives a higher basis than determining the basis on the basis of the member's pensionable income before the capacity for work was reduced by at least half. The member's pensionable income before the capacity for work was further reduced shall be determined by adjusting the member's pensionable income in the part-time position upwards to an income corresponding to a full-time position. The extent of the part-time position shall be regarded as constituting the difference between a full-time position and the degree of disability determined for the disability benefit.
+@@ 56 § 11-29
+# Relationship to benefits under other legislation
+Work assessment allowance shall not be paid if the member has the same loss of income covered under other legislation.
+The Ministry may in regulations lay down further rules on the delimitation of the responsibility of the National Insurance scheme.
+@@ 57 § 11-30
+# Exceptions from the requirement of notification of a decision and exceptions from the requirement of advance notice
+Notification of a decision to stop payment of work assessment allowance may be omitted when the reason is clearly known to the member. It is a condition that the Labour and Welfare Service has given the member advance notice that the right to the benefit will be stopped in such cases. An exception from the requirement of notification of a decision must be due to one of the following circumstances:
+a. The member has absence exceeding one day per reporting period that is not due to illness or compelling welfare reasons.
+b. The member fails to report to the Labour and Welfare Service, see § 11-10 second paragraph.
+c. The member has entered full work.
+d. The member stays abroad for more than four weeks per calendar year, see § 11-3 third paragraph.
+e. The member is abroad without the Labour and Welfare Service having approved the stay, see § 11-3 third paragraph.
+f. The member is performing statutory compulsory service (military service).
+g. The member is in prison, on remand or serving a sentence in the community.
+h. The member receives full sickness benefit or full disability benefit from the National Insurance scheme.
+Advance notice under the Public Administration Act § 16 of a reduction of work assessment allowance for breach of specified duties of activity under § 11-9 may be omitted if the member has been informed in advance of the consequences of any failure to comply.
+@@ 58 § 11-31
+# New claim for work assessment allowance
+If the work assessment allowance has been stopped for more than 52 weeks, a new claim for work assessment allowance must be submitted. A new claim for work assessment allowance must also be submitted if
+a. the member's case concerning work assessment allowance has been terminated, or
+b. the assessment of the member's capacity for work has been completed, or
+c. the member has been granted work assessment allowance during the period as a jobseeker, see § 11-17.
+The work assessment allowance shall not be regarded as having been stopped in periods in which the member receives parental benefit accrued on the basis of work assessment allowance.
+The Ministry may in regulations lay down further rules on when the member is entitled to be granted a new benefit period, when the member shall continue in the same benefit period, and when a new claim shall be submitted.
+@@ 59 § 11A-1
+# Purpose
+The purpose of supplementary benefits is to compensate for certain expenses that a member has in connection with the completion of a work-oriented measure.
+@@ 60 § 11A-1a
+# Relationship to provisions on international social security coordination
+Supplementary benefits under this chapter are sickness benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary in view of relevant provisions in the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+@@ 61 § 11A-2
+# Age
+It is a condition for entitlement to supplementary benefits that the member is between 18 and 67 years of age.

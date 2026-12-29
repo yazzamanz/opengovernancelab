@@ -1,0 +1,341 @@
+@@ 0 § 11A-3
+# Reduced work capacity – requirement of a causal connection
+It is a condition for the right to supplementary benefits that the member's work capacity has been reduced to such an extent that he or she is prevented from keeping or obtaining income-generating work. Illness, injury or defect must be a substantial contributory cause of the reduced work capacity.
+When assessing whether work capacity is reduced, weight shall be given to, among other things, health, age, abilities, education, occupational background and work opportunities in places where it is reasonable for the member to take work.
+@@ 1 § 11A-4
+# Supplementary benefits for employment-oriented measures
+A member who is carrying out an employment-oriented measure may be granted a supplementary benefit at a fixed rate to cover documented expenses for learning materials.
+A member who is carrying out an employment-oriented measure, and who neither has ordinary pay through participation in the measure nor receives sickness benefit under chapter 8, may be granted a supplementary benefit to cover
+a. expenses for daily travel in connection with assessment for or completion of an employment-oriented measure,
+b. expenses for journeys home during the completion of an employment-oriented measure,
+c. necessary expenses for moving from the home district in connection with an employment-oriented measure or in connection with work after the measure has been completed,
+d. necessary expenses for child minding in connection with assessment for or completion of an employment-oriented measure,
+e. necessary additional expenses for housing in connection with assessment for or completion of an employment-oriented measure.
+A member who, because of illness or injury, is temporarily unable to travel in the usual way to and from the place of work or teaching may, instead of work assessment allowance under chapter 11, be granted a supplementary benefit to cover necessary additional transport expenses for daily travel. The benefit is limited to the amount that the member would have been paid in work assessment allowance for the same period.
+The Ministry may in regulations lay down further rules on the conditions for and the calculation of the supplementary benefits.
+@@ 2 § 11A-5
+# Relationship to benefits under other legislation
+Supplementary benefits are not paid if the member has the same expenses covered under other legislation.
+The Ministry may in regulations lay down further rules on the delimitation of the responsibility of the National Insurance scheme as regards supplementary benefits and the coverage of expenses under other legislation.
+@@ 3 § 12-1
+# Purpose
+The purpose of disability benefit is to secure an income for persons whose earning capacity has been permanently reduced because of illness, injury or defect.
+@@ 4 § 12-1a
+# Relationship to provisions on international social security coordination
+Disability benefit is an invalidity benefit under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary out of regard for relevant provisions of the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+The Ministry may in regulations issue provisions that supplement or facilitate compliance with provisions on invalidity benefits in the Social Security Regulation and the Implementing Regulation.
+@@ 5 § 12-2
+# Prior membership
+It is a condition for the right to disability benefit that the person concerned has been a member of the National Insurance scheme for the last five years up to the time of disability, see § 12-8. When assessing whether the condition is met, periods of service in international organisations or bodies of which the Norwegian State is a member, to which it makes financial contributions or to whose staffing it has a responsibility to contribute, are disregarded.
+The condition of five years' prior membership in the first paragraph does not apply to a person who has been a member of the scheme for at least one year immediately before he or she makes a claim for disability benefit, if
+a. the person concerned became disabled before reaching the age of 26 and was then a member of the scheme, or
+b. the person concerned, after reaching the age of 16, has been a member of the scheme with the exception of a maximum of five years.
+The condition in the first paragraph does not apply if the person concerned was a member of the National Insurance scheme at the time of disability and disability benefit at a degree of disability of 100 per cent:
+a. calculated from the basis under § 12-11 first paragraph will correspond to at least half of the high rate under § 12-13 second paragraph third sentence, or
+b. calculated on the basis of periods of membership will correspond to at least half of the minimum benefit under § 12-13 second paragraph.
+Future insurance period shall not be included, see § 12-12 fifth paragraph.
+@@ 6 § 12-3
+# Continued membership
+It is a condition for the right to disability benefit that the person concerned is still a member of the National Insurance scheme.
+A person who is not a member of the National Insurance scheme nevertheless receives disability benefit if the person concerned has an insurance period of at least 20 years under § 12-12 second paragraph (period of residence). A person who has a period of residence of less than 20 years is granted disability benefit on the basis of the calculation basis under § 12-11, but in such a way that years before the time of disability in which the person concerned has not had pensionable income above the basic amount are not counted as insurance period in the calculation of the benefit.
+Disability benefit under § 12-2 second and third paragraphs on exceptions from membership of the National Insurance scheme up to the time of disability is retained only as long as the person concerned is a member of the National Insurance scheme. The same applies to disability benefit on the basis of § 12-13 third paragraph on disability benefit for young disabled persons.
+In the event of changes in the disability benefit under the provisions here, the supplement to disability benefit for a surviving spouse (survivor's supplement) under § 12-18 shall be changed proportionally.
+@@ 7 § 12-4
+# Age
+It is a condition for the right to disability benefit that the person is between 18 and 67 years of age.
+If a claim for disability benefit is made after the person has reached the age of 62, it is a condition for the right to disability benefit that the person concerned had a pensionable income of at least the National Insurance basic amount in the year before the time of disability (see § 12-8) or at least three times the National Insurance basic amount in the course of the three last years before that time. This nevertheless applies only if the member has the right to draw a full retirement pension under chapters 19 and 20. Nor does the condition in the first sentence apply if the disability benefit has been granted with effect from a time before the person reached the age of 62.
+@@ 8 § 12-5
+# Appropriate treatment and employment-oriented measures
+It is a condition for the right to disability benefit that the person concerned has undergone appropriate treatment to improve earning capacity. Unless obvious reasons indicate that employment-oriented measures are not appropriate, disability benefit may be granted only if the person concerned has completed or has attempted to complete individual and appropriate employment-oriented measures without earning capacity having improved.
+When deciding whether a treatment measure or an employment-oriented measure is appropriate, weight is given to age, abilities, education, occupational background and work opportunities. Weight shall also be given to whether the person concerned can obtain work if he or she commutes or moves.
+When a claim for disability benefit is made, it shall be documented that functional capacity has been assessed by a doctor or other professional personnel.
+@@ 9 § 12-6
+# Illness, injury or defect – requirement of a causal connection
+It is a condition for the right to disability benefit that the person concerned has a permanent illness, injury or defect.
+When deciding whether there is an illness, a concept of illness that is scientifically based and generally recognised in medical practice is applied. Social or economic problems do not give a right to disability benefit.
+The medical condition must have led to a permanent reduction in functional capacity of such a nature and degree that it constitutes the main cause of the reduction in earning capacity.
+@@ 10 § 12-7
+# Reduced earning capacity
+It is a condition for the right to disability benefit that the capacity to perform income-generating work (earning capacity) is permanently reduced by at least half.
+For persons who are receiving work assessment allowance when the claim for disability benefit is made, it is sufficient that earning capacity is permanently reduced by 40 per cent.
+When assessing how much earning capacity is reduced, weight is given to age, abilities, education, occupational background and work opportunities in the home district or other places where it is reasonable for the person concerned to take work. The income opportunities in any work that the person concerned can now perform (income after disability) are compared with the income opportunities that the person concerned had before the time of disability (income before disability). If the illness, injury or defect has reduced earning capacity gradually over several years, the earning capacity before the illness, injury or defect arose may be taken as the starting point.
+@@ 11 § 12-8
+# Time of disability
+The time of disability is the time when earning capacity became permanently reduced as mentioned in the National Insurance Act § 12-7 first and second paragraphs and § 12-17 first paragraph letter c.
+If the degree of disability is increased because earning capacity has become further reduced, see § 12-10, a new time of disability shall be determined if this is to the advantage of the person concerned.
+@@ 12 § 12-9
+# Determination of income before and after disability
+Income before disability is set at the person's normal annual income in a full-time position before the time of disability. For self-employed persons, the average income for the last three calendar years before the time of disability is used as the basis.
+Income before disability shall not be set lower than 3.5 times the basic amount. For members who meet the conditions for the right to minimum benefit as a young disabled person, income before disability shall not be set lower than 4.5 times the basic amount.
+Income after disability is set at the income that he or she is presumed to be able to obtain by using his or her remaining earning capacity.
+Income before and after disability is adjusted in accordance with changes in the basic amount.
+All pensionable income, see § 3-15, is regarded as income under this section. Exceptions may be made for income that derives from a discontinued activity. Income that does not reflect real earning capacity is nevertheless not included for employees.
+The Ministry may in regulations issue further rules on the determination of income before and after disability, including on the significance of the percentage of full-time employment and on certain incomes not being included.
+@@ 13 § 12-10
+# Determination and change of the degree of disability
+A degree of disability shall be determined by comparing earning capacity before and after disability, see § 12-7. If the person has lost all earning capacity, the degree of disability shall be set at 100 per cent. If the person has lost part of the earning capacity, the degree of disability shall correspond to the part of the earning capacity that is lost. The disability is graded in steps of five percentage points. It shall always be assessed whether the degree of disability shall be set lower than 100 per cent.
+The degree of disability determined is not changed even if the disability benefit is reduced because of income, see § 12-14.
+If the disability benefit ceases under § 12-14 third paragraph, the person concerned may retain the right to disability benefit with the original degree of disability for up to five years (dormant right) by notifying the Labour and Welfare Service. The right to the benefit may on application be retained for a further five years.
+The degree of disability may be increased if earning capacity becomes further reduced and a claim for an increased degree of disability is made. A new time of disability shall then be determined if this is to the advantage of the person concerned.
+@@ 14 § 12-11
+# The basis for calculation of disability benefit
+Disability benefit is calculated on the basis of pensionable income, see § 3-15, in the five last calendar years before the time of disability, see § 12-8. The average income in the three best income years is used as the basis.
+For years in which a person has received disability benefit, pensionable income, and an income corresponding to the calculation basis for the disability benefit adjusted for the degree of disability determined, shall be included in the basis. The total income may nevertheless not exceed the higher of the calculation basis and the pensionable income. The Ministry may issue regulations on which income shall be used as the basis for years in which a person has received disability pension.
+For years in which a member has completed compulsory initial military or civilian service or voluntary service of that kind, an income of at least three times the average basic amount shall be used as the basis. If the member had a higher income in the year before the service began, that income is used.
+Years in which a member has accrued pension rights on the basis of care work under § 3-16 or § 20-8 shall be disregarded if this is to the advantage of the person concerned. The year before and the year after such years are then regarded as following immediately after one another.
+Pensionable income above six times the average basic amount in a calendar year is not included in the basis for disability benefit.
+The pensionable income in the individual calendar year shall be adjusted in accordance with changes in the basic amount up to the time from which the disability benefit is given effect.
+The basis for the disability benefit is adjusted in accordance with later changes in the basic amount.
+@@ 15 § 12-12
+# Insurance period
+The insurance period is a factor used in the calculation of disability benefit, see § 12-13 fourth paragraph.
+The insurance period is periods from 1 January 1967 in which a person has been a member of the National Insurance scheme with a right to benefits under chapters 12, 17, 19 and 20. The insurance period is counted from the person reaching the age of 16 up to and including the year in which he or she reached the age of 66. Periods before 1 January 1967 shall also be counted as insurance period if the person concerned would then have met the conditions for membership as mentioned in the first sentence.
+Future insurance period from the time of disability (see § 12-8) up to and including the year in which the person concerned reaches the age of 66 is also counted as insurance period. If less than 4/5 of the time between reaching the age of 16 and the time of disability (the qualifying period) can be counted as insurance period, the future insurance period shall be 40 years less 4/5 of the qualifying period.
+When the condition of prior membership is met under § 12-2 second paragraph, future insurance period is counted at the earliest from the time when the person concerned last became a member of the National Insurance scheme. The period up to that time is counted as qualifying period.
+Future insurance period is not included when disability benefit is granted under § 12-2 third paragraph.
+If the insurance period has been determined under the third paragraph second sentence, it shall be determined anew when a new time of disability is determined upon an increased degree of disability under § 12-8 second paragraph.
+When the total insurance period is at least five years, it is rounded to the nearest whole year.
+@@ 16 § 12-13
+# The amount of the disability benefit
+Disability benefit is granted at 66 per cent of the basis under § 12-11.
+The minimum annual benefit is 2.329 times the basic amount (ordinary rate) for persons who live together with a spouse (see § 1-5) or with a cohabitant in a cohabiting relationship that has lasted for at least 12 of the last 18 months. The minimum annual benefit is nevertheless 2.379 times the basic amount if the person concerned receives a disability benefit that is a converted disability pension. For others, the minimum annual benefit is 2.529 times the basic amount (high rate).
+For a member who has become disabled before reaching the age of 26 because of a serious and permanent illness, injury or defect that is clearly documented, the minimum benefits as mentioned in the second paragraph are 2.709 and 2.959 times the basic amount respectively. This applies even if a member has been more than 50 per cent economically active after reaching the age of 26, if it is clearly documented that the conditions in the first sentence were met before the age of 26 and the claim is made before the member reaches the age of 36. The provision in the first sentence also applies when disability benefit is granted anew after the benefit has ceased because of means-testing against income under § 12-14. The minimum benefit under this paragraph is granted at the earliest from and including the month in which the member reaches the age of 20.
+When the insurance period under § 12-12 is shorter than 40 years, the disability benefit is reduced correspondingly.
+If the degree of disability under § 12-10 is lower than 100 per cent, the disability benefit is set at a proportional share of the amount under the first to fourth paragraphs.
+@@ 17 § 12-14
+# Reduction of disability benefit because of income
+When the degree of disability is determined under § 12-10, a basic deduction per calendar year shall be determined, which shall correspond to income after disability (see § 12-9 third paragraph) plus an exempt amount. The exempt amount is 40 per cent of the basic amount if it is less than 24 months since the effective date of the disability benefit or the effective date of an increase in the degree of disability. Thereafter the exempt amount is 100 per cent of the basic amount.
+Disability benefit shall be reduced by a share of income that exceeds the basic deduction. The share (the reduction percentage) shall correspond to the recipient's disability benefit at a degree of disability of 100 per cent divided by the recipient's income before disability (see § 12-9 first and second paragraphs). The reduction percentage shall nevertheless not exceed 70 per cent. Pensionable income and income of the same kind from abroad are regarded as income.
+Disability benefit is not paid when the pensionable income amounts to more than 80 per cent of income before disability.
+The recipient of disability benefit shall provide information on expected pensionable income and on changes in the income. If too little or too much has been paid, a subsequent settlement shall be made. If too little has been paid, the difference shall be paid retrospectively as a lump sum. Overpaid disability benefit may be recovered regardless of fault and may be set off against future benefits covered by § 22-16 third paragraph and contractual early retirement pension (AFP) in the public sector. Claims for repayment of overpaid disability benefit are grounds for enforcement of an execution lien. The claim may be collected by the Collection Authority.
+When a recipient of disability benefit receives financial benefits that are not pensionable income, and the benefits were agreed upon leaving employment or upon a reduction of working hours, the disability benefit for the same period shall be reduced by an amount corresponding to these benefits. The person concerned shall give notification upon receipt of such benefits.
+The Ministry may in regulations issue further rules on the calculation of the basic deduction, on the reduction of disability benefit because of income and on subsequent settlement.
+@@ 18 § 12-15
+# Child supplement
+A person who receives disability benefit is granted a child supplement for each child the person concerned supports if
+a. the person concerned is a member of the scheme under § 2-1, § 2-3 first paragraph or § 2-5 first paragraph, and
+b. the child is resident and lawfully staying in Norway, including Svalbard. A child supplement is nevertheless granted during a stay abroad if the stay or stays do not last more than 90 days in total in the course of a twelve-month period, or the child is a member of the scheme under § 2-5 second paragraph.
+The child supplement is 40 per cent of the basic amount for each child supported, but is reduced correspondingly if the insurance period used as the basis for the disability benefit is shorter than 40 years. The child supplement is not affected by the degree of disability being lower than 100 per cent, but is means-tested against the provider's income, see § 12-16.
+When a child is supported by several persons who receive disability benefit, the supplement is granted to the person who has the right to the highest supplement. If the providers do not live together, the supplement is granted to the person who has the daily care of the child.
+A child supplement for a foster child (see the Child Welfare Act § 9-1) is granted if the recipient has supported the child for the last two years before the claim for the supplement is made. This condition may be departed from when special reasons make it reasonable.
+The Ministry may in regulations issue further rules on the implementation of the provisions of this section.
+@@ 19 § 12-16
+# Reduction of child supplement because of income
+When a person has the right to a child supplement and at the same time has income as mentioned in the second paragraph, the child supplement shall be reduced by 50 per cent of the income above an exempt amount. The exempt amount is determined under the provisions of the fourth paragraph.
+Personal income under the Taxation Act § 12-2 and corresponding incomes and benefits from abroad may lead to the child supplement being reduced. Benefits or a part of a benefit from abroad that are reduced in a corresponding way as under this section shall nevertheless be disregarded. Pension and transitional benefit for a surviving spouse and a former family carer shall not lead to a reduction of the child supplement.
+When a person has the right to a child supplement for children who live together with both parents, the incomes of both shall be included. For the parent who does not receive the child supplement, the sum of the incomes included under the second paragraph, with the exception of pension benefits and disability benefit from the National Insurance scheme, shall be reduced by the basic amount.
+The exempt amount under the first paragraph is 4.6 times the basic amount for one child who lives together with both parents and 3.1 times the basic amount for one child who lives together with one of the parents. The exempt amount is increased by 40 per cent of the basic amount for each additional child. If the disability benefit of the person who receives the child supplement is reduced because of an insufficient insurance period, the exempt amount shall be reduced correspondingly.
+The provisions on subsequent settlement in § 12-14 fourth paragraph apply correspondingly.
+The Ministry may in regulations lay down further provisions on the reduction of child supplement because of income. Provisions may, among other things, be issued on certain public benefits not being included in the income basis and on changes in child supplements already determined when the income changes.
+@@ 20 § 12-17
+# Disability benefit in the event of occupational injury
+A person who is unfit for work because of an injury or illness that falls under chapter 13 is granted disability benefit under the following special provisions:
+a. The condition in § 12-2 of at least five years' prior membership does not apply.
+b. The condition in § 12-3 of continued membership does not apply.
+c. Disability benefit is granted at degrees of disability down to 30 per cent.
+A separate degree of disability shall be determined for the part of the disability that is due to occupational injury or occupational disease. Disability that is due to circumstances other than the occupational injury is disregarded when this part constitutes less than 30 per cent of the total disability.
+The presumed annual income from work at the time of injury is used as the basis for the calculation of the disability benefit if the calculation basis under § 12-11 first to fourth paragraphs is lower. Remuneration of a temporary or incidental nature is not included in the determination of the presumed annual income. Benefits in kind and surplus on expense allowances are included and given the value used as the basis in the assessment of income tax. The presumed annual income from work shall be adjusted in accordance with changes in the basic amount up to the time from which the disability benefit is given effect. The basis may not be set higher than six times the basic amount. The basis is adjusted in accordance with changes in the basic amount.
+In the event of occupational injury, the disability benefit and child supplement are not reduced because of an insufficient insurance period.
+The Ministry may issue regulations on the calculation of disability benefit when the disability is due to occupational injury.
+@@ 21 § 12-18
+# Supplement to disability benefit for a surviving spouse (survivor's supplement)
+A survivor's supplement that has been granted with effect before 1 January 2024 is continued at its nominal value. The supplement shall not be adjusted annually in accordance with later changes in the basic amount. This also applies to a survivor's supplement granted to disabled persons with minimum benefit who have been granted a survivor's supplement as a result of the deceased's insurance period being longer than their own insurance period.
+The supplement shall be adjusted for the degree of disability. If the surviving spouse has income that will give a reduction of disability benefit under § 12-14, the survivor's supplement shall be multiplied by the ratio between the reduced disability benefit and the disability benefit without income reduction. The provisions on subsequent settlement in § 12-14 fourth paragraph apply correspondingly.
+The supplement ceases when the surviving spouse remarries, see § 1-5.
+@@ 22 § 12-19
+# Disability benefit during a stay in an institution
+Persons who receive disability benefit have the benefit reduced under the provisions of this section during a stay in an institution with free board and lodging under State responsibility or a corresponding institution abroad. The disability benefit is not reduced during a stay in somatic hospital departments.
+Disability benefit is granted without reduction in the month of admission and the three following months. Thereafter the disability benefit is reduced and shall during the stay amount to 14 per cent of the disability benefit. The benefit shall nevertheless amount to at least 45 per cent of the basic amount.
+The disability benefit shall not be reduced when the person concerned supports a spouse or children. If the person concerned has fixed and necessary expenses for housing, the Labour and Welfare Service may decide that the disability benefit shall not be reduced or shall be reduced less than mentioned in the second paragraph.
+If the person concerned is again admitted to an institution within three months after discharge, reduced disability benefit is granted from and including the month after the new stay begins. The disability benefit shall be paid under the ordinary provisions of the Act from and including the month of discharge.
+The disability benefit during a stay in an institution may not exceed the disability benefit to which the person concerned has a right under the ordinary provisions of the Act.
+The Ministry may issue regulations on the application of the provisions of this section, including on
+a. calculation of the reduced benefit,
+b. the provisions applying to persons admitted to other institutions,
+c. the possibility of making exceptions for certain institutions or particular groups of persons.
+@@ 23 § 12-20
+# Disability benefit during the execution of a sentence
+A person who is held in remand custody or is serving a sentence or a special criminal sanction in an institution under the Correctional Service or a corresponding institution abroad does not have the right to be paid disability benefit from and including the second month after the serving begins. The disability benefit shall nevertheless be paid at 50 per cent when the person concerned supports children. The same applies from and including the second month after a person's assets have been placed under administration under the Criminal Procedure Act § 220.
+From and including the calendar month in which the person concerned is released or the administration is terminated, disability benefit is granted under the ordinary provisions of the Act.
+In the case of the execution of a community sentence, execution of a sentence pursuant to the Execution of Sentences Act § 16 or 16 a or a suspended sentence, disability benefit is paid if the conditions are otherwise met. The same applies in the case of release on probation pursuant to the Execution of Sentences Act §§ 42 et seq.
+The Ministry may issue regulations on the application of the provisions of this section.
+@@ 24 § 12-21
+# Waiver of disability benefit
+A recipient of disability benefit may waive the right to disability benefit if
+a. the spouse receives a retirement pension or a contractual early retirement pension for which pension points are credited, and
+b. the person concerned either has a shorter insurance period than the spouse or receives disability benefit at a degree of disability lower than 100 per cent.
+The spouse's benefits are then determined under the rules for pensioners who support the other spouse.
+@@ 25 § 13-1
+# Purpose
+The purpose of the occupational injury coverage of the National Insurance scheme is to give special advantages beyond the ordinary benefit system of the National Insurance scheme.
+@@ 26 § 13-1a
+# Relationship to provisions on international social security coordination
+Occupational injury coverage is benefits in respect of accidents at work and occupational diseases under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary out of regard for relevant provisions of the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+@@ 27 § 13-2
+# Special advantages in the event of occupational injury
+A person who suffers an occupational injury or an equated occupational disease that falls under this chapter has the right to benefits under special provisions.
+Provisions on
+- benefits for health services are found in § 5-25
+- basic benefit and attendance benefit are found in § 6-9
+- funeral benefit is found in § 7-5
+- sickness benefit is found in § 8-55
+- work assessment allowance is found in § 11-22
+- disability benefit is found in § 12-17
+- compensation for permanent injury in the event of occupational injury is found in § 13-17
+- adjustment allowance for a surviving spouse is found in § 17-12
+- children's pension is found in § 18-10
+- retirement pension is found in § 19-20
+- new retirement pension is found in § 20-10 fourth paragraph and 20-7 a ninth paragraph.
+A joint local office of the Labour and Welfare Administration may only approve an injury or illness as an occupational injury in relation to the special benefits that the office may grant.
+@@ 28 § 13-3
+# Occupational injury
+Occupational injury means a personal injury, an illness or a death that is due to an accident at work that occurs while the member is covered for occupational injury, see §§ 13-6 to 13-13.
+An accident at work is a sudden or unexpected external event to which the member has been exposed at work. An accident at work is also a specific external event limited in time that entails a stress or strain that is unusual in relation to what is normal in the work concerned.
+Strain disorders that have developed over time in the musculoskeletal system are not regarded as occupational injury. The same applies to disorders that have developed as a result of mental stresses or strains over time.
+Damage to a prosthesis or supportive bandage is also regarded as personal injury.
+@@ 29 § 13-4
+# Occupational diseases equated with occupational injury
+Certain occupational diseases that are due to exposure at work, climatic diseases and epidemic diseases shall be equated with occupational injury. The Ministry issues regulations on which diseases shall be equated with occupational injury, and which criteria shall govern the inclusion of new diseases.
+A disease as specified in the regulations shall be approved as an occupational injury if
+a. the clinical picture is characteristic and in accordance with what the exposure in question may cause,
+b. the person concerned has, in time and concentration, been subject to the exposure in question to such an extent that there is a reasonable connection between the exposure and the clinical picture in question,
+c. the symptoms have arisen within a reasonable time after the exposure, and
+d. it is not more probable that another disease or exposure is the cause of the symptoms.
+It is a condition that the exposure as mentioned in letter b occurred while the person concerned was covered for occupational injury, see §§ 13-6 to 13-13.
+– – –
+The Ministry establishes an advisory occupational diseases committee that shall regularly assess which diseases ought to be equated with occupational injury and included in regulations issued pursuant to the first paragraph second sentence. The Ministry appoints the committee's chair, members and deputy members. The Ministry issues regulations on the composition and other tasks of the committee.
+@@ 30 § 13-5
+# The time of injury
+The time of injury is the time when an accident at work occurred.
+For an occupational disease, the time of injury is set at the first visit to a doctor that leads to the disease being established. If the harmful exposure has ceased when the disease is established, the time of injury is set at the last day on which the person concerned was subject to harmful exposure at work.
+@@ 31 § 13-6
+# Employees
+Employees (§ 1-8) who are members of the scheme are covered for occupational injury.
+The occupational injury coverage applies to occupational injuries that arise while the employee is at work at the workplace during working hours.
+For employees on ships of 100 gross register tons or more, the whole period during which they are on board is regarded as working hours. The same applies to employees who are staying on installations or facilities in the offshore petroleum activities.
+When travelling to and from the workplace, the occupational injury coverage applies if the transport takes place under the auspices of the employer, or is of such a character that it entails a substantially increased risk of injury. The Ministry issues regulations with further provisions.
+@@ 32 § 13-7
+# Fishermen, share fishermen, sealers and whalers, etc.
+The following groups of members are covered for occupational injury:
+a. Fishermen and sealers and whalers who are entered in the register of fishermen, see Act of 28 June 1957 no. 12 on pension insurance for fishermen § 4,
+b. share fishermen who are attached to a fishing, sealing or whaling vessel,
+c. self-employed persons in small-scale shipping and lighter transport,
+d. shipowners who are attached to a fishing, sealing or whaling vessel.
+The occupational injury coverage applies to occupational injury that arises during the pursuit of the trade. Shipowners as mentioned in the first paragraph letter d are covered for occupational injury only while they are working on board.
+@@ 33 § 13-8
+# Military personnel, etc.
+The following groups of members are covered for occupational injury:
+a. conscripts and persons serving voluntarily under the Defence Act,
+b. persons liable for service and persons serving voluntarily under Act of 25 June 2010 no. 45 on the municipal preparedness duty, civil protection measures and the Civil Defence,
+c. persons liable for service and persons serving voluntarily under Act of 21 November 1952 no. 3 on compulsory service in the police,
+d. military students under the Defence Act and other persons undergoing education in the Armed Forces,
+e. military employees under the Defence Act,
+f. military apprentices,
+g. persons who by agreement take part in the service of the Armed Forces as members of the women's voluntary defence service.
+Members as mentioned in the first paragraph letters a to c are covered for occupational injury in respect of any injury and illness inflicted or arising in the period from when they report for service until they are discharged.
+Members as mentioned in the first paragraph letter d are covered for occupational injury under § 13-10 as far as it is appropriate. The members are nevertheless covered for occupational injury in respect of any injury and illness inflicted or arising during the members' first year of education and otherwise when the members take part in manoeuvres or carry out assignments under field conditions. Members who are attending admission tests for education in the Armed Forces are covered for occupational injury in respect of any injury and illness inflicted or arising during the admission tests.
+Members as mentioned in the first paragraph letter e are covered for occupational injury under the provisions that apply to employees. The members are nevertheless covered for occupational injury in respect of any injury and illness inflicted or arising when they take part in manoeuvres or carry out assignments under field conditions. When the members serve in international operations, they are covered for occupational injury in respect of any injury and illness inflicted or arising during a stay abroad.
+Members as mentioned in letter f are covered for occupational injury under the provisions that apply to employees. The members are nevertheless covered for occupational injury in respect of any injury and illness inflicted or arising in the first year of the apprenticeship and otherwise when the members take part in manoeuvres or carry out assignments under field conditions.
+Members as mentioned in the first paragraph letter g are covered for occupational injury during courses, exercises and other service for the Armed Forces.
+@@ 34 § 13-9
+# Members who perform fire service, rescue service, etc.
+The following members are covered for occupational injury:
+a. those who have been called up for service in the fire service under the Fire and Explosion Prevention Act § 17
+b. those who on demand or summons provide assistance under the Fire and Explosion Prevention Act § 5
+c. those who are attached to an organisation, an association or the like that carries out rescue service,
+d. those who seek to save other people's lives or avert major cultural or material losses.
+Members as mentioned in the first paragraph letters a and b are covered for occupational injury while they perform service or assistance imposed on them, or take part in organised exercises or duty service.
+Members as mentioned in the first paragraph letter c are covered for occupational injury while they take part in rescue operations, organised exercises, duty service or the like.
+Members as mentioned in the first paragraph letter d are covered for occupational injury while they take part in the rescue activity.
+@@ 35 § 13-10
+# Pupils, students, etc.
+The following groups of members are covered for occupational injury:
+a. pupils at public schools or courses,
+b. pupils at private schools with the right to hold examinations or with State operating grants,
+c. students at universities or public university colleges,
+d. pupils at schools or courses that are not covered by letters a to c, provided that voluntary occupational injury insurance has been taken out for the pupils,
+e. pupils at State-supported courses on school ships or training vessels.
+It is a condition for occupational injury coverage under this section that the school or course has general education or higher education as its purpose.
+Members as mentioned in the first paragraph letters a to d are covered for occupational injury in respect of occupational injuries inflicted on them at the place of teaching during teaching hours. For pupils under the age of 18 at boarding schools, the whole period during which the pupils are under the supervision of the school or the boarding house shall be regarded as teaching hours. The occupational injury coverage also applies during transport, school trips, sports days, participation in a before- and after-school programme and the like that take place under the auspices of the school.
+Members as mentioned in the first paragraph letter e are covered for occupational injury while they are on board, and while they take part in teaching or events that take place ashore under the auspices of the course.
+The Ministry issues regulations on voluntary occupational injury insurance for pupils at schools and courses as mentioned in the first paragraph letter d, see also § 23-6.
+@@ 36 § 13-11
+# Participants in employment-oriented measures
+Members who take part in employment-oriented measures, courses or the like under the auspices of the Labour and Welfare Service, in a qualification programme under municipal auspices, or in a programme pursuant to the Integration Act, are covered for occupational injury. It is a condition that the measure has vocational training, employment or work training as its overall aim.
+Members who are ordered to perform work tasks under Act of 18 December 2009 no. 131 on social services in the Labour and Welfare Administration §§ 20 or 20 a are covered for occupational injury during such work.
+The occupational injury coverage applies to occupational injuries that arise at the workplace during working hours or at the place of teaching during teaching hours.
+@@ 37 § 13-12
+# Members who are staying in an institution, or serving a community sentence, a youth sentence, youth follow-up or follow-up by the Mediation Service
+The following persons are covered for occupational injury:
+a. members who are undergoing treatment in a health institution that is publicly approved under the Act on the specialist health service, etc.,
+b. members who are undergoing treatment in a rehabilitation institution, when the expenses of the stay are covered by public funds,
+c. members who are undergoing training in a publicly approved vocational rehabilitation institution,
+d. members who are serving a custodial sentence or a special criminal sanction in one of the institutions of the Correctional Service,
+e. members who are serving a community sentence under the Penal Code § 48,
+f. members who are held in remand custody, and
+g. members who are serving a youth sentence, youth follow-up or follow-up by the Mediation Service.
+Members as mentioned in the first paragraph letters a, b and c are covered for occupational injury while they receive occupational therapy or training.
+Members as mentioned in the first paragraph letters d, e, f and g are covered for occupational injury in respect of injuries that arise during the work at the workplace during working hours. If the members receive general education or higher education without being covered by § 13-10 first paragraph, they are covered for occupational injury in respect of occupational injuries inflicted on them at the place of teaching during teaching hours.
+@@ 38 § 13-13
+# Self-employed persons and freelancers
+The following groups of members under the age of 67 may, against a special premium (§ 23-6), take out voluntary occupational injury insurance if the expected annual income from work other than as an employee exceeds the basic amount:
+a. self-employed persons
+b. freelancers.
+The occupational injury coverage applies to occupational injuries that arise during the pursuit of activity as a freelancer or self-employed person.
+The Ministry issues regulations on voluntary occupational injury insurance, including on the calculation of the expected annual income.
+@@ 39 § 13-14
+# Notification of occupational injury
+Employers, head teachers, heads of quarters and others in a corresponding position have a duty to send an electronic injury notification to the Labour and Welfare Service as soon as possible when an employee, pupil, student, person liable for service in the Armed Forces, etc. sustains an injury or illness that may give a right to occupational injury coverage. The information shall be delivered electronically to the reception centre determined by the Labour and Welfare Service. If the notifier does not have access to login solutions for electronic notification or the possibility of using an electronic injury notification system, and in other special cases, the notification may be delivered on paper.
+If a person as mentioned in the first paragraph does not give such notification, the member may notify the injury himself or herself. Members who are freelancers or self-employed persons must notify the injury themselves.
+The Cancer Registry may, notwithstanding the duty of confidentiality, send notification to the Directorate of Labour and Welfare of cases of illness that there is reason to believe are substantially work-related.
+It is a condition for the right to occupational injury coverage that the occupational injury has been notified to the Labour and Welfare Service within one year after the accident at work occurred. An occupational disease must have been notified within one year after the member or the person with the duty to notify became aware of the cause of the disease.
+Even if an injury notification has not been given within the notification time limit, an exception from the time limit may be made when it is clear that the matter is an occupational injury and there are special reasons why notification was not given in time.
+The provisions of § 22-13 on the time limit for making claims also apply when an exception from the notification time limit has been made.
+@@ 40 § 13-15
+# Relationship to the war pensions legislation
+An injury or illness that falls under the legislation on war pension or war injury benefit is not regarded as an occupational injury under the provisions of this chapter.
+@@ 41 § 13-16
+# Relationship to the Act on occupational injury insurance and the earlier Acts on accident insurance
+No benefit is granted under the special provisions on occupational injury in this Act for an occupational injury that falls under Act of 12 December 1958 no. 10 on occupational injury insurance and the earlier Acts on accident insurance as mentioned in the Occupational Injury Benefit Act § 53 letters a, b and c. The National Insurance scheme nevertheless covers the expenses of benefits under these Acts.
+@@ 42 § 13-17
+# Compensation for permanent injury in the event of occupational injury
+A member who through an occupational injury sustains a permanent and significant injurious effect of a medical nature has the right to annual compensation for permanent injury that runs as long as the person concerned lives.
+The compensation for permanent injury is calculated on the basis of the medical nature and extent of the injury under regulations and grading norms laid down by the Ministry.
+The highest annual compensation for permanent injury shall be three quarters of the basic amount.
+If the injured person so wishes, the capital value of the compensation for permanent injury shall be paid as a lump sum. The lump sum is determined on the basis of the basic amount at the effective date.
+@@ 43 § 14-1
+# Purpose
+The purpose of benefits under this chapter is to secure an income for parents in connection with pregnancy, birth and adoption.
+@@ 44 § 14-1a
+# Relationship to provisions on international social security coordination
+Pregnancy benefit and parental benefit are maternity benefits and equivalent paternity benefits under the Social Security Regulation. The provisions of this chapter shall be departed from to the extent necessary out of regard for relevant provisions of the main part of the EEA Agreement, the Social Security Regulation, the Implementing Regulation and bilateral and multilateral social security agreements, see §§ 1-3 a and 1-3 b.
+@@ 45 § 14-2
+# Membership
+It is a condition for the right to benefits under this chapter that the person concerned is a member of the scheme.
+@@ 46 § 14-3
+# The employer's duty to pay benefits abroad
+When a member who works abroad has the right to a benefit under this chapter, the employer pays the benefit and is reimbursed by the scheme.
+@@ 47 § 14-4
+# Pregnancy benefit
+An employee has the right to pregnancy benefit if, under provisions of an Act or regulations, she is ordered to stop her work because she is pregnant, and it is not possible to transfer her to other suitable work in the undertaking.
+A pregnant self-employed person has the right to pregnancy benefit if in her occupation she is exposed to such risk factors as give a pregnant employee the right to pregnancy benefit. It is a prerequisite that the risk factors are documented and that she does not have the possibility of adapting her occupation. A corresponding right to pregnancy benefit applies to freelancers.
+The absence during the pregnancy must entail a loss of pensionable income. The conditions on the qualifying period under § 8-2 must be met before she has to stop the work. The income basis for pregnancy benefit must on an annual basis amount to at least half of the basic amount, see the fifth paragraph.
+Pregnancy benefit is granted from the time when the member has to stop the work, and until three weeks before the birth. From the latter time, parental benefit is granted under the provisions of §§ 14-5 to 14-16.
+Pregnancy benefit is calculated under the same provisions as sickness benefit from the scheme, see chapter 8. Pregnancy benefit for self-employed persons is nevertheless granted at 100 per cent of the calculation basis. Pregnancy benefit is not granted for the part of the income that exceeds six times the basic amount.
+The scheme grants holiday pay to employees at 10.2 per cent of pregnancy benefit paid. Holiday pay is granted for the first 64 benefit days.
+@@ 48 § 14-5
+# General provisions
+Parental benefit may be granted to the child's mother and father upon birth and upon adoption of children under the age of 15.
+Parental benefit as upon adoption may be granted to a person who has parental responsibility when the other parent dies, or who is awarded parental responsibility pursuant to the Children Act § 38 and chapter 7. IV, provided that the person concerned has had less contact than that corresponding to the Children Act § 43 second paragraph.
+Adoption of the spouse's child does not give a right to parental benefit. This nevertheless does not apply when the adoption takes place while the benefit period upon birth is still running. In such cases the adoptive parent is given rights corresponding to those of fathers in the remaining part of the benefit period, but in such a way that the duty to take the paternal quota does not apply.
+@@ 49 § 14-6
+# Earning the right to parental benefit
+The right to parental benefit is earned through economic activity. Both the mother and the father may earn the right to parental benefit by being economically active with pensionable income (§ 3-15) for at least six of the last ten months before the person concerned begins to draw parental benefit, see §§ 14-10 first and second paragraphs and 14-14 second paragraph. Upon adoption, the mother must have earned the right to parental benefit at the time of taking over care.
+Equated with economic activity are periods in which a benefit for subsistence has been granted in the form of unemployment benefit under chapter 4, sickness benefit under chapter 8, benefit in the event of a child's illness, etc. under chapter 9 or work assessment allowance under chapter 11, or either parental benefit or pregnancy benefit under this chapter.
+Also equated with economic activity are periods with
+a. pay from an employer during leave in connection with continuing and further education,
+b. redundancy pay under Act of 4 March 1983 no. 3 on State civil servants, etc. § 13 no. 6,
+c. waiting allowance under Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund § 24 third paragraph,
+d. severance pay from an employer,
+e. completion of military service or compulsory civil defence service,
+f. benefit pursuant to the temporary Act on compensation benefit for self-employed persons and freelancers who have lost income as a result of the outbreak of covid-19.

@@ -1,0 +1,333 @@
+@@ 0 § 8-3
+# Loss of pensionable income and minimum income
+A member is entitled to sickness benefit under the provisions of this chapter when he or she loses pensionable income (§ 3-15) because of incapacity for work as mentioned in § 8-4. Sickness benefit is not paid to a member who has reached the age of 70. A member between 67 and 70 years of age has a limited right to sickness benefit, see § 8-51 and § 8-12 fourth paragraph.
+It is a condition that the income basis for sickness benefit (the sickness benefit basis, see § 8-10) amounts to at least 50 per cent of the National Insurance basic amount. This income limit does not apply to sickness benefit in the employer period, see §§ 8-18 and 8-19.
+Sickness benefit is not paid from the time when it is established that the occupational activity would have ended because the person concerned has retired from working life.
+@@ 1 § 8-4
+# Incapacity for work
+Sickness benefit is paid to a person who is incapable of work because of a functional impairment that is clearly due to sickness or injury. Incapacity for work that is due to social or economic problems and the like does not give a right to sickness benefit.
+In cases where the member must be absent from work, sickness benefit is also paid
+a. when the person concerned has been admitted to an approved health institution,
+b. when the person concerned is undergoing treatment and the doctor declares that the treatment makes it necessary for the person concerned not to work,
+c. when the person concerned is taking part in a work-oriented measure,
+d. when the person concerned, because of sickness, injury or defect, receives a grant for training measures under § 10-7 third paragraph,
+e. when the person concerned is attending a necessary check-up that requires at least 24 hours' absence, travelling time included,
+f. when the competent authority has prohibited him or her from working because of a risk of infection,
+g. when the person concerned is incapable of work as a result of a termination of pregnancy,
+h. when the person concerned is incapable of work as a result of treatment for infertility,
+i. when the person concerned is a donor or is being assessed as a donor,
+j. when the person concerned is incapable of work as a result of treatment in connection with sterilisation.
+In the event of incapacity for work in connection with a cosmetic procedure, sickness benefit is paid only if the procedure is medically justified.
+@@ 2 § 8-5
+# Sickness benefit when declared fit for work for placement in employment
+A member who for health reasons is not able to perform the work the person concerned had at the time of the sickness certification, but who is otherwise capable of work, may be paid sickness benefit for a limited period of up to 12 weeks.
+It is a condition for the right to sickness benefit under this section that the member has registered as a jobseeker with the Labour and Welfare Administration, and that any employment relationship has ended in accordance with the provisions of the Working Environment Act.
+@@ 3 § 8-6
+# Graded sickness certification
+If the member can partly perform his or her ordinary work tasks, or new work tasks following adaptation through measures within the undertaking, graded sickness benefit shall be paid, cf. § 8-13.
+@@ 4 § 8-7
+# Documentation of incapacity for work
+For the member to be entitled to sickness benefit, the incapacity for work must be documented by a medical certificate. This does not apply in the employer period when the employee is entitled to use self-certification, see §§ 8-18, 8-19 and 8-23 to 8-27.
+A medical certificate cannot be accepted for a period before the member was examined by a doctor (the time of the sickness certification). A medical certificate for a period before the member consulted a doctor may nevertheless be accepted if the member has been prevented from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+A medical certificate is issued after the doctor has carried out a physical examination of the member. If a physical examination on the same day is not possible, the doctor may issue a medical certificate after an e-consultation. The patient shall be physically examined by the doctor as soon as possible.
+The doctor may also issue a medical certificate after an e-consultation without a subsequent physical examination if all of the following conditions are met:
+a. the patient is known to the doctor,
+b. the patient's diagnosis is known to the doctor,
+c. the doctor can assess the patient's capacity for work without a physical examination, and
+d. the doctor considers it professionally sound to carry out the consultation as an e-consultation.
+Even if the conditions in the third or fourth paragraph are not met, a sickness certificate may nevertheless be issued after an e-consultation if the doctor considers that it is highly probable that the patient has a communicable disease hazardous to public health under the Infection Control Act § 1-3 first paragraph no. 3, and that attendance in person will involve a risk of spreading infection.
+The assessment of the incapacity for work shall be based on an assessment of functional ability. The doctor shall always assess whether the member can be at work or in work-related activity. The doctor and other health personnel have a duty, in cooperation with the employee and, where relevant, the employer, to give a more detailed assessment of the employee's functional ability.
+At the latest when the incapacity for work has lasted for eight weeks without the member being in work-related activity, a medical certificate must be submitted. For the member to be paid sickness benefit from the National Insurance scheme, the medical certificate must document that medical reasons prevent work-related activities from being initiated. The certificate shall contain an account of the further plan of treatment and an assessment of the possibility that the person concerned can resume the former work or take other work.
+Sickness benefit may nevertheless be paid without such a medical certificate as mentioned in the seventh paragraph
+a. if the member has been admitted to a health institution,
+b. if the condition is so serious that the member cannot be expected to become capable of work again, or
+c. if the member is expected to be declared fit within a short time.
+The Ministry may issue regulations on exceptions from the condition of a medical certificate in the first and seventh paragraphs for a limited period when the incapacity for work is documented by a certificate from other health personnel.
+The Ministry may issue regulations on compulsory training in sickness certification work for those who issue sickness certificates.
+@@ 5 § 8-7a
+# Follow-up etc. by the Labour and Welfare Administration
+The Labour and Welfare Administration shall as early as possible assess whether work-oriented measures shall be tried if documented measures within the undertaking do not succeed or the member does not have an employment relationship.
+At the latest when the incapacity for work has lasted for 26 weeks, the Labour and Welfare Administration shall hold a dialogue meeting between the employee on sick leave and the employer, except when such a meeting is assumed to be clearly unnecessary. The employee, the employer, the issuer of the sickness certificate or the Labour and Welfare Administration may require such a meeting to be held at an earlier time. The issuer of the sickness certificate or other health personnel shall take part in the dialogue meeting if the Labour and Welfare Administration considers it appropriate. If there are extraordinary circumstances connected with the work situation of the issuer of the sickness certificate, the issuer may be exempted from the duty to take part in the dialogue meeting. The Labour and Welfare Administration shall send a notice of the meeting to the parties affected before the dialogue meeting is held. The notice shall give information on the duties of the employee, the employer and the issuer of the sickness certificate.
+The employee, the employer, the issuer of the sickness certificate or the Labour and Welfare Administration may require a new dialogue meeting to be held between the employee on sick leave and the employer. The provisions of the second paragraph third to sixth sentences apply correspondingly to such a meeting.
+At the latest on expiry of the sickness benefit period, the Labour and Welfare Administration shall again assess whether work-oriented measures shall be tried.
+The Ministry issues regulations on grants for adaptation measures at the workplace.
+@@ 6 § 8-8
+# The member's participation
+The member has a duty to give information to the employer and the Labour and Welfare Administration about his or her own functional ability and to contribute to appropriate measures to adapt the work and testing of functional ability being examined and initiated, see also § 21-3. The member also has a duty to participate in the preparation and implementation of follow-up plans and to take part in dialogue meetings as mentioned in the Working Environment Act § 4-6 and the National Insurance Act § 8-7 a.
+The member has a duty to be in work-related activity, cf. § 8-7 a first paragraph and the Working Environment Act § 4-6 first paragraph, as early as possible, and at the latest within 8 weeks. This does not apply when medical reasons clearly prevent such activity, or work-related activities cannot be carried out at the workplace.
+The right to sickness benefit lapses if the member without reasonable cause refuses to give information or to participate in an examination of the case, or without reasonable cause refuses to accept an offer of treatment, rehabilitation, adaptation of work and work trials or work-oriented measures, see also § 21-8. The same applies if the member without reasonable cause fails to participate in the preparation and implementation of follow-up plans, fails to take part in dialogue meetings as mentioned in the first paragraph, or fails to be in work-related activity as mentioned in the second paragraph.
+@@ 7 § 8-9
+# Requirement of stay
+It is a condition for the right to sickness benefit that the member is staying in Norway, in another EEA country or in a country or area where the Social Security Regulation has been made applicable to the person concerned by a bilateral or multilateral social security agreement as mentioned in § 1-3 b. For a member who is not an EEA national, a stay in Norway is required, unless otherwise provided by the Social Security Regulation, see § 1-3 a, or a bilateral or multilateral social security agreement as mentioned in § 1-3 b.
+Notwithstanding the first paragraph, sickness benefit is paid during a stay outside Norway to
+a. a person who is a member under § 2-5, § 2-6 or § 2-8,
+b. a member who has been admitted to a health institution at Norwegian public expense, or whose stay is covered under an agreement with another country on social security.
+A member may also otherwise receive sickness benefit, notwithstanding the first paragraph, during a stay outside Norway for up to four weeks in the course of a twelve-month period. It must have been clarified with the employer and the issuer of the sickness certificate that the stay will not prevent planned activity and treatment. It is also a condition that the stay will not hinder the control and follow-up of the Labour and Welfare Administration. The member must apply to the Labour and Welfare Administration for approval of the stay.
+When a member who works abroad is entitled to sickness benefit from the National Insurance scheme, the employer pays the sickness benefit and is reimbursed by the National Insurance scheme.
+@@ 8 § 8-10
+# Sickness benefit basis
+Sickness benefit is paid according to a determined sickness benefit basis.
+The sickness benefit basis per year may not exceed six times the National Insurance basic amount. If the employee has more than one employer, the limitation applies in the employer period only in relation to the individual employer.
+When the National Insurance scheme pays sickness benefit, the sickness benefit basis per day amounts to 1/260 of the sickness benefit basis per year.
+Provisions on the determination of the sickness benefit basis are found in §§ 8-28 to 8-30 for employees, in § 8-35 for self-employed persons, in § 8-38 for freelancers, in §§ 8-40 to 8-43 for members with combined incomes, and in § 8-47 for members who have temporarily been out of income-generating work.
+@@ 9 § 8-11
+# Sickness benefit days
+The National Insurance scheme pays sickness benefit for all the days of the week except Saturday and Sunday.
+@@ 10 § 8-12
+# Number of sickness benefit days
+When an employee, self-employed person or freelancer has received sickness benefit from the National Insurance scheme for a total of 248 days in the last three years, the right to sickness benefit from the National Insurance scheme ceases. When other members have received sickness benefit from the National Insurance scheme for a total of 250 days in the last three years, the right to sickness benefit from the National Insurance scheme ceases. If the National Insurance scheme pays sickness benefit in the first 16 calendar days, sickness benefit is paid for up to 260 days.
+A member who has been fully capable of work for 26 weeks after the person concerned last received sickness benefit from the National Insurance scheme becomes entitled again to sickness benefit from the National Insurance scheme for 248, 250 or 260 sickness benefit days. In the assessment of whether the member has been fully capable of work, periods are disregarded in which the person concerned has received sickness benefit in the employer period or from the insurance for self-employed persons and freelancers for the first 16 calendar days.
+The provision in the second paragraph applies correspondingly when the member receives disability benefit, and the person concerned has been capable of work with income from work for 26 consecutive weeks after the benefit began to run.
+A member between 67 and 70 years of age is paid sickness benefit from the National Insurance scheme for 60 sickness benefit days, see § 8-51. The provision in the second paragraph on a new right to sickness benefit applies correspondingly.
+@@ 11 § 8-13
+# Graded sickness benefit
+If the member is partly incapable of work, graded sickness benefit may be paid. It is a condition that the ability to perform income-generating work is reduced by at least 20 per cent.
+The amount of the sickness benefit shall be calculated on the basis of the reduction in working hours and/or loss of income.
+The Ministry issues regulations on sickness benefit under this section.
+@@ 12 § 8-14
+# Grants for travel to and from work
+A travel grant may be paid instead of sickness benefit if a member temporarily cannot travel in the usual way to and from the place of work because of sickness or injury. The travel grant shall cover necessary additional transport expenses.
+A travel grant is paid at the earliest from and including the 17th day after the incapacity for work arose.
+The travel grant is limited to the amount the member would have been paid in sickness benefit for the same period.
+@@ 13 § 8-15
+# Right to sickness benefit and holiday pay as an employee
+An employee (§ 1-8) is entitled to sickness benefit and holiday pay under the provisions of §§ 8-15 to 8-33.
+The right to sickness benefit under this chapter lapses when the employment relationship is temporarily interrupted for more than 14 days, see nevertheless § 8-47. Leave of absence is also regarded as an interruption. The employment relationship is not regarded as interrupted by a break in the work of more than 14 days if the employee has a fixed rota arrangement or similar.
+@@ 14 § 8-16
+# Amount of the sickness benefit (compensation level)
+Employees are paid sickness benefit at 100 per cent of the sickness benefit basis. See §§ 8-10, 8-28 and 8-30.
+Holiday pay is paid on sickness benefit from the National Insurance scheme under the provisions of § 8-33.
+@@ 15 § 8-17
+# Sickness benefit from the National Insurance scheme
+The National Insurance scheme pays sickness benefit
+a. after the expiry of the employer period, see § 8-19,
+b. when the employee is entitled to sickness benefit in the first 16 calendar days of the sickness absence, but the employer is not obliged to pay sickness benefit under § 8-18,
+c. during a strike or lockout, under the provisions of § 8-31,
+d. during a necessary check-up that requires at least 24 hours' absence, see § 8-4 second paragraph letter e,
+e. when the employee is a donor, see § 8-4 second paragraph letter i.
+Sickness benefit is not paid from the National Insurance scheme during statutory holiday under the Act of 29 April 1988 no. 21 on holidays § 5 and leave of absence, see also § 8-3 third paragraph.
+@@ 16 § 8-18
+# Sickness benefit from the employer
+To be entitled to sickness benefit from the employer, the employee must have been employed by the employer for at least four weeks (qualifying period). Absence without valid reason is not included in the qualifying period.
+If the employee leaves the job but begins working for the same employer again within two weeks, the earlier employment relationship is included when the qualifying period is to be calculated.
+Sickness benefit from the employer is paid at the earliest from and including the day the employee notified the employer of the incapacity for work, provided that it has been possible for the employee to give such notice. The duty to give notice also applies when there is a medical certificate. The right to sickness benefit lapses if the employer is to pay sickness benefit on the basis of a medical certificate (§ 8-7), and the medical certificate has not been sent to the employer within 14 days after the employer can require such a certificate, provided that it has been possible for the employee to send the medical certificate.
+Sickness benefit from the employer is paid only for days for which wages should have been paid.
+The employee's right to sickness benefit from the employer lapses when the employment relationship ends, if the time of its ending was fixed before the incapacity for work arose.
+@@ 17 § 8-19
+# Calculation of the employer period
+The employer shall pay sickness benefit for a period of up to 16 calendar days (the employer period).
+The employer period is counted from and including the first full day of absence that is due to incapacity for work (day of sickness absence), and for which the employer has a duty to pay sickness benefit, see § 8-18. If the employee has been partly certified sick by a doctor, the employer period is nevertheless counted from the first day of absence on which the employee was partly certified sick.
+When fewer than 16 calendar days have passed since the previous sickness absence, a new sickness absence shall be included in the same employer period.
+When the employer has paid sickness benefit for a full employer period, no new employer period shall begin in the event of sickness that occurs within 16 days after the employee concerned has resumed work.
+@@ 18 § 8-20
+# Risk of particularly high sickness absence or pregnancy-related sickness absence
+If an employee has a long-term or chronic illness that entails a risk of particularly high sickness absence, the employee himself or herself or the employer may apply for the National Insurance scheme to cover the expenses for sickness benefit in the employer period. The same applies to an employee who has an illness that entails a risk of repeated sickness absences in a limited period. If the application is granted, the decision takes effect from the day the Labour and Welfare Administration received the application.
+If an employee is certified sick because of a pregnancy-related illness, and adaptation or transfer to other work in the enterprise is not possible, the employee himself or herself or the employer may apply for the National Insurance scheme to cover the expenses for sickness benefit in the employer period.
+The employer pays the sickness benefit in the employer period and is reimbursed by the National Insurance scheme.
+@@ 19 § 8-21
+# Insurance against liability for sickness benefit in the employer period
+An employer may insure against liability for sickness benefit in the employer period when the total wage payments in the preceding year do not exceed 40 times the National Insurance basic amount.
+The insurance shall cover all employees.
+The employer pays the sickness benefit in the employer period and is reimbursed by the National Insurance scheme.
+The insurance covers the employer's expenses for sickness benefit with holiday pay for absence beyond three calendar days in each case. It is a condition for reimbursement that the absence in the reimbursement period is documented by a medical certificate.
+The Ministry issues regulations on the insurance scheme, including how large the premium shall be, and how it shall be paid, see § 23-6.
+@@ 20 § 8-22
+# The liability of the National Insurance scheme when the employer does not pay
+If an employer does not pay sickness benefit which he is obliged to pay in the employer period, the National Insurance scheme shall pay the sickness benefit. The National Insurance scheme shall reclaim the amount paid from the employer.
+The amount, with interest, may be collected by the Collection Authority. A decision on reclaiming is a basis for enforcement by way of execution lien.
+Provisions on appeal concerning sickness benefit in the employer period are found in § 21-13.
+@@ 21 § 8-23
+# Self-certification
+Self-certification means that the employee notifies the employer of incapacity for work because of sickness or injury without submitting a medical certificate.
+An employee is entitled to sickness benefit in the employer period on the basis of written or oral self-certification under the provisions of §§ 8-24 to 8-27.
+@@ 22 § 8-24
+# Right to use self-certification
+To be entitled to use self-certification, the employee must have worked for the employer for at least two months. In the event of re-employment within two weeks, the earlier employment relationship is included.
+If an employment relationship is interrupted for more than two weeks, self-certification may be used only after the employee has again been at work for two months.
+Self-certification may nevertheless be used when the person concerned has been at work for four weeks after the interruption, if the interruption was due to
+a. lay-off by the undertaking
+b. leave of absence under the Working Environment Act §§ 12-2, 12-3, 12-4, 12-5, 12-9 and 12-10.
+c. leave of absence under the Ship Labour Act §§ 7-2 to 7-5, 7-8 and 7-9, or
+d. military service.
+Self-certification may be used for up to three calendar days at a time. Within the employer period, the employer may nevertheless grant a right to use self-certification beyond three calendar days. The employer has a duty to discuss with the employee representatives whether an extended right to use self-certification shall be granted.
+Absence from a work session that extends past midnight shall be counted as one self-certification day. In the event of a new sickness absence within 16 calendar days, earlier days of absence without a medical certificate are included.
+If the incapacity for work lasts beyond the calendar days for which self-certification has been used, see the fourth paragraph first and second sentences, the employer may require a medical certificate. If the employee does not submit a medical certificate, the right to sickness benefit lapses for the self-certification period. This nevertheless does not apply if the employee has been prevented from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+@@ 23 § 8-25
+# Exceptions from the right to use self-certification
+An employer may, after written notice, deny employees the right to receive sickness benefit on the basis of self-certification if rota arrangements, a travel route or similar mean that it is not possible for the employees to report for work immediately after a sickness absence.
+@@ 24 § 8-26
+# Self-declaration
+The employer may require the employee to confirm an oral self-certification in writing after he or she has resumed work. If such a declaration is not submitted, the employer may decide that the right to sickness benefit shall lapse.
+@@ 25 § 8-27
+# Loss of the right to use self-certification
+An employer may decide that an employee shall lose the right to receive sickness benefit on the basis of self-certification
+a. if the employee in the course of 12 months has had at least four absences without submitting a medical certificate,
+b. if the employer has reasonable grounds to assume that the absence is not due to sickness.
+Before the employer makes the decision, the employee shall be given an opportunity to comment. A decision to deprive an employee of the right to use self-certification shall be reconsidered after six months.
+If there is a well-founded suspicion that self-certification is being used as a form of action in a labour dispute, the employer may require a medical certificate from the first day of absence for as long as the action lasts.
+@@ 26 § 8-28
+# The sickness benefit basis in the employer period
+The sickness benefit basis as mentioned in § 8-10 is determined in the employer period according to a calculated current monthly income, see § 8-29.
+The current monthly income shall as a starting point be calculated according to the average income from work that the employee has had in the employment relationship, and that is reported to the a-scheme under the rules of the Employer Reporting Act in a specified period before he or she became incapable of work (the calculation period). See nevertheless the fourth and fifth paragraphs.
+The calculation period is determined as follows:
+a. The last three calendar months before the employee became incapable of work are used as the basis.
+b. In an employment relationship that has lasted for so short a time that income has not been reported to the a-scheme for three full calendar months, this shorter period shall be used as the basis.
+c. In an employment relationship where the employee has had a lasting change in wages during or after the calculation period, but before the time of the incapacity for work, the period after the change in wages shall be used as the basis.
+Lawful absence without wages shall be kept outside the calculation period. If the employee has had lawful absence in the calculation period, an income shall be determined for the period of absence that corresponds to the income the employee would have had if he or she had not been absent from work.
+If the reporting to the a-scheme is deficient or incorrect, the sickness benefit basis is determined from the income the employer should have reported to the a-scheme in the calculation period.
+For employees paid by the hour with varying working periods, the current monthly income is converted into a sickness benefit basis per day in the employer period by dividing the income by the number of actual working days in the calculation period.
+@@ 27 § 8-29
+# Income included in the calculation of the current monthly income
+The assessment of which income is included in the current monthly income shall be based on income from work that is reported to the a-scheme under the rules of the Employer Reporting Act.
+Wage income and other remuneration that results from the employee's own work effort is included when the current monthly income is to be calculated. Supplements for unsocial working hours and inconvenience supplements for special working conditions are included. The same applies to remuneration for 1 and 17 May and movable public holidays which the employee accrues as a supplement per working hour.
+Allowances that are wholly or partly to cover expenses in connection with the performance of the work are not included. This applies among other things to subsistence allowance, car allowance, tool allowance and dirty work allowance. Surplus on expense allowances is included and given the value that is used for advance deduction of tax.
+Pay for overtime is not included. Overtime pay shall nevertheless be included when the overtime is imposed in the employment contract as fixed overtime and this is not contrary to statutory provisions on working hours.
+Holiday pay is not included. Benefits in kind are not included if the employee also receives the benefits during sickness absence. From the time when the employee no longer receives the benefits, they are included in the calculation at the value that is used for advance deduction of tax.
+@@ 28 § 8-30
+# The sickness benefit basis when the National Insurance scheme pays sickness benefit
+When the National Insurance scheme pays sickness benefit, the sickness benefit basis is determined from the current monthly income (§§ 8-28 and 8-29), which is converted into annual income.
+If converted annual income under the first paragraph deviates by more than 25 per cent from the income reported (see § 8-29) to the a-scheme under the rules of the Employer Reporting Act for the last twelve calendar months before the incapacity for work occurred, the sickness benefit basis shall be determined by discretionary assessment from the annual income that can be established at the time the incapacity for work occurred. The basis of comparison also includes sickness benefit under chapter 8, care benefit, attendance allowance and training allowance under chapter 9 and pregnancy benefit and parental benefit under chapter 14, when the right to benefit has been earned as an employee or freelancer. Holiday pay is also included.
+If the reporting to the a-scheme is deficient or incorrect, the sickness benefit basis shall be determined by discretionary assessment from the annual income that can be established at the time the incapacity for work occurred.
+For an employee who becomes incapable of work in a fixed-term employment relationship of less than six months, the sickness benefit basis is determined under the first paragraph, even if this sickness benefit basis deviates by more than 25 per cent from the sickness benefit basis under the second paragraph. This applies only for the period the employment relationship should have lasted. Thereafter, sickness benefit may be paid under the second paragraph if the member can document loss of income.
+@@ 29 § 8-31
+# Sickness benefit during strikes and lockouts
+An employee who has been declared incapable of work by a doctor before a work stoppage because of a strike or lockout is paid sickness benefit from the National Insurance scheme during the work stoppage. The employer's duty to pay sickness benefit ceases during the work stoppage, but arises again when the work stoppage has ended. When the employer period is calculated, the period in which the National Insurance scheme has paid sickness benefit is disregarded.
+For incapacity for work that arises after a work stoppage has been put into effect because of a strike or lockout, sickness benefit is not paid for as long as the work stoppage lasts.
+When the work stoppage is over, sickness benefit is paid from and including the day the employee could have resumed work if he or she had been capable of work. The duration of the employment relationship before the work stoppage is included in the application of the provisions of §§ 8-2 and 8-18 on the qualifying period. Sickness benefit is paid according to the sickness benefit basis before the work stoppage. The employer has a duty to pay sickness benefit under §§ 8-18 and 8-19. Thereafter, the National Insurance scheme pays sickness benefit, see § 8-17.
+@@ 30 § 8-32
+# Sickness benefit during a go-slow action
+An employee who is incapable of work during a reduction in the pace of work authorised by collective agreement (go-slow action) is paid sickness benefit based on the income from work during the action. The sickness benefit basis before the action started is nevertheless used if the person concerned has been incapable of work for at least 14 days before the action started.
+When the action has ended, sickness benefit is paid according to the sickness benefit basis before the action started.
+@@ 31 § 8-33
+# Holiday pay
+The National Insurance scheme pays holiday pay on sickness benefit that the National Insurance scheme has paid to an employee under § 8-17. Holiday pay is paid only for the first 48 sickness benefit days in the qualifying year, see the Holidays Act § 10 no. 4.
+In addition to holiday pay under the first paragraph, the National Insurance scheme pays holiday pay on sickness benefit which the employer pays to an employee and has reimbursed under § 8-20.
+The holiday pay amounts to 10.2 per cent of the sickness benefit that gives a right to holiday pay. For employees who have reached the age of 59 in the qualifying year, the percentage rate is increased to 12.5.
+@@ 32 § 8-34
+# Sickness benefit coverage etc.
+A self-employed person is paid sickness benefit at 80 per cent of the sickness benefit basis, see §§ 8-10 and 8-35.
+Sickness benefit is not paid for the first 16 calendar days counted from and including the day the incapacity for work arose (waiting period). In the event of new incapacity for work within 16 calendar days after the National Insurance scheme has paid sickness benefit, no new waiting period is counted.
+A self-employed person is regarded as incapable of work at the earliest from the time when notice of incapacity for work was given to the Labour and Welfare Administration, or from the time when the person concerned consulted a doctor. An exception may be made from this provision if the person concerned has been prevented from giving notice to the Labour and Welfare Administration or from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+Sickness benefit is paid at the earliest from the time when the person concerned consulted a doctor, see § 8-7 first and second paragraphs.
+@@ 33 § 8-35
+# Sickness benefit basis
+The sickness benefit basis as mentioned in § 8-10 is determined under the provisions of this section.
+The sickness benefit basis shall correspond to the pensionable annual income calculated on the basis of the average of the pensionable annual income determined for the last three years. The pensionable annual income for the individual year shall be adjusted in accordance with the National Insurance basic amount at the time of the sickness certification. In the calculation, only one third of the income between six and twelve times the National Insurance basic amount shall be included for the individual year. Income above twelve times the National Insurance basic amount is not included.
+If the member's work situation or enterprise has permanently changed, and this change means that the pensionable annual income deviates by more than 25 per cent from the income calculated under the second paragraph, the sickness benefit basis is determined by discretionary assessment from the pensionable annual income that can be established at the time of the sickness certification. This also applies to a member who has become occupationally active in the course of the last three years.
+@@ 34 § 8-36
+# Insurance for supplements to sickness benefit
+A self-employed person may, against a separate premium, take out insurance that may cover
+a. sickness benefit at 80 per cent of the sickness benefit basis from the first day of sickness
+b. sickness benefit at 100 per cent of the sickness benefit basis from the 17th day of sickness, or
+c. sickness benefit at 100 per cent of the sickness benefit basis from the first day of sickness.
+The member is not entitled to sickness benefit under the insurance in respect of incapacity for work that arises in the first four weeks (qualifying period), counted from the day the Labour and Welfare Administration received the application for insurance. The condition of a qualifying period does not apply if the application for insurance is made within 16 calendar days after the person concerned was covered for sickness benefit as an employee, as a freelancer with insurance under § 8-39 or as an unemployed person under § 8-49.
+Sickness benefit from the insurance is paid under the same provisions as ordinary sickness benefit to self-employed persons, see §§ 8-34 and 8-35. This also applies when the member has combined incomes as mentioned in §§ 8-40 to 8-43.
+Particular occupational groups may take out collective insurance under this section.
+The Ministry issues regulations on the insurance scheme, including how large the premium shall be, and how it shall be paid, see § 23-6.
+@@ 35 § 8-37
+# Termination of insurance for supplements to sickness benefit
+The insurance terminates
+a. at the end of the half-year in which the Labour and Welfare Administration received notice of termination,
+b. at the end of the half-year for which a premium has been paid, if the premium for the next half-year is not paid within two weeks after written notice,
+c. from the day the self-employed activity ceases,
+d. from the day the right to sickness benefit lapses under § 8-12.
+A member may not terminate the insurance for a period when the person concerned is certified sick. In such a period, premium owed may be set off against the claim of the person concerned for sickness benefit.
+When the insurance terminates, the member shall be repaid premium that has been paid for whole calendar weeks after the time when the insurance terminated.
+When the insurance terminates, the member may not take out insurance again before the next due date for payment of premium, i.e. 1 January or 1 July.
+@@ 36 § 8-38
+# Sickness benefit coverage and sickness benefit basis
+A freelancer (§ 1-9) is paid sickness benefit at 100 per cent of the sickness benefit basis. It is a condition that the freelancer regularly has income from assignments outside an employment relationship.
+Sickness benefit is not paid for the first 16 calendar days counted from and including the day the incapacity for work arose (waiting period). In the event of new incapacity for work within 16 calendar days after the National Insurance scheme has paid sickness benefit, no new waiting period is counted.
+A freelancer is regarded as incapable of work at the earliest from the time when notice of incapacity for work was given to the Labour and Welfare Administration, or from the time when the person concerned consulted a doctor. An exception may be made from this provision if the person concerned has been prevented from giving notice to the Labour and Welfare Administration or from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+Sickness benefit is paid at the earliest from the time when the person concerned consulted a doctor, see § 8-7 first and second paragraphs.
+The sickness benefit basis for freelancers is determined under the rules in § 8-28 first, second and third paragraphs letters a and b, § 8-29 and § 8-30 first to third paragraphs.
+@@ 37 § 8-39
+# Insurance for supplementary sickness benefit
+A freelancer may, against a separate premium, take out insurance for supplementary sickness benefit for the first 16 calendar days. This nevertheless does not apply to a freelancer who is entitled to take out insurance for supplementary sickness benefit as a self-employed person under § 8-36.
+The member is not entitled to sickness benefit under the insurance in respect of incapacity for work that arises in the first four weeks (qualifying period), counted from the day the Labour and Welfare Administration received the application for insurance. The condition of a qualifying period does not apply if the application for insurance is made within 16 calendar days after the person concerned was covered for sickness benefit as an employee, as a self-employed person with insurance under § 8-36 first paragraph letter c or as an unemployed person under § 8-49.
+The insurance covers sickness benefit at 100 per cent of the sickness benefit basis from the first day of sickness.
+The sickness benefit from the insurance is paid on the basis of the income that the member has had as a freelancer, determined under § 8-38 fifth paragraph.
+The provisions on termination in § 8-37 apply correspondingly to insurance under this section.
+The Ministry issues regulations on the insurance scheme, including how large the premium shall be, and how it shall be paid, see § 23-6.
+@@ 38 § 8-40
+# Employee and freelancer
+A member who at the time of the sickness certification has income both as an employee and as a freelancer is paid sickness benefit under the provisions for employees, see §§ 8-15 to 8-33.
+@@ 39 § 8-41
+# Employee and self-employed person
+A member who at the time of the sickness certification has income both as an employee and as a self-employed person is paid sickness benefit under the provisions for employees. See §§ 8-15 to 8-33.
+The sickness benefit basis is determined on an annual basis according to the following alternatives:
+a. The sickness benefit basis is determined from the current monthly income, see §§ 8-28 to 8-30.
+b. The sickness benefit basis is determined from the pensionable annual income, see § 8-35.
+For the difference between income under alternative b) and income under alternative a), the provisions for self-employed persons apply, see § 8-34.
+@@ 40 § 8-42
+# Self-employed person and freelancer
+A member who at the time of the sickness certification has income both as a self-employed person and as a freelancer is paid sickness benefit under the provisions for a member who has income both as an employee and a self-employed person, see § 8-41.
+@@ 41 § 8-43
+# Employee, self-employed person and freelancer
+A member who at the time of the sickness certification has income as an employee, as a self-employed person and as a freelancer is paid sickness benefit under the provisions for employees. See §§ 8-15 to 8-33.
+The sickness benefit basis is determined under the provisions that apply to a member who has income both as an employee and as a self-employed person, see § 8-41. Income as an employee and freelancer is determined from the current monthly income under § 8-41 second paragraph letter a. Income as a self-employed person is determined from the pensionable annual income under § 8-41 second paragraph letter b.
+@@ 42 § 8-44
+# Employee on a ship
+A member who is employed on a Norwegian ship in foreign trade is paid sickness benefit under the provisions on sickness benefit for employees in §§ 8-15 to 8-33, and under the following special provisions:
+a. Sickness benefit may be paid to a member who is incapable of work as an employee on a ship, even if the person concerned is not otherwise incapable of work.
+b. The provision on a qualifying period for the right to sickness benefit in § 8-2 does not apply.
+@@ 43 § 8-45
+# Fishermen
+A fisherman who is entered on sheet B of the register of fishermen pursuant to the Act of 28 June 1957 no. 12 on pension insurance for fishermen § 4 is entitled to sickness benefit regardless of the provisions of § 8-2 on the qualifying period.
+@@ 44 § 8-46
+# Persons performing compulsory military service
+A member who has performed military service is entitled to sickness benefit in the event of incapacity for work regardless of the conditions in §§ 8-2 and 8-3 if the incapacity for work arises during the service.
+Sickness benefit is paid under the same provisions as for employees, but with the following special provisions:
+a. Sickness benefit is paid from and including the day after discharge from service.
+b. The sickness benefit basis is determined according to the work and income situation before the person concerned began the service. If the service has lasted or was intended to last more than 28 days, the sickness benefit basis shall at least correspond to an annual income of twice the National Insurance basic amount.
+@@ 45 § 8-47
+# Occupationally active members who have temporarily been out of income-generating work
+This section applies to occupationally active members who at the time of the sickness certification have temporarily been out of income-generating work for less than one month, and who
+a. are still out of income-generating work, or
+b. are in work without meeting the condition in § 8-2 of a qualifying period of four weeks.
+Periods when the member receives a benefit for subsistence under chapters 4, 8, 9 or 14 are treated as equivalent to work under the first paragraph.
+Also treated as equivalent to work under the first paragraph are periods
+a. when the member performs military service,
+b. when an employee on a ship in foreign trade takes accrued time off in lieu,
+c. when the member has statutory holiday,
+d. when the member has statutory leave of absence under the Working Environment Act §§ 12-1 to 12-5 if the person concerned has an agreement to resume work after the leave.
+If a member receives or has received a severance payment or post-employment pay in connection with the ending of an employment relationship or freelance assignment, the time limit in the first paragraph is extended to up to six months. In the case of educational leave from an employment relationship for up to one year, the time limit in the first paragraph is extended to twelve months if the education must be interrupted because of sickness.
+It is a condition for the right to sickness benefit under this section that the member can establish loss of income and has a sickness benefit basis that at least corresponds to the National Insurance basic amount.
+The sickness benefit is paid from the 15th day after the time of the sickness certification. The sickness benefit amounts to 65 per cent of the sickness benefit basis. For persons who meet the conditions in the first paragraph letter b, the sickness benefit nevertheless amounts to 100 per cent of the sickness benefit basis. The basis is determined according to the pensionable annual income in the same way as for self-employed persons, see § 8-35.
+The member is regarded as incapable of work at the earliest from the time when he or she consulted a doctor (the time of the sickness certification). An exception may be made from this provision if the member has been prevented from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+This section does not apply to members who are entitled to sickness benefit under other provisions of this chapter.
+@@ 46 § 8-48
+# Relationship between sickness benefit and other National Insurance benefits
+Provisions on the relationship between sickness benefit on the one hand and unemployment benefit, disability benefit, retirement pension and contractual pension on the other hand are found in §§ 8-49 to 8-52.
+A member who at the same time meets the conditions for sickness benefit and for work assessment allowance shall first use the right to sickness benefit in full. If the sickness benefit basis is less than twice the National Insurance basic amount, the member may nevertheless choose the benefit.
+@@ 47 § 8-49
+# Members with unemployment benefit or redundancy pay etc.
+A member who receives unemployment benefit is paid sickness benefit under the provisions of this chapter from and including the day the member becomes incapable of work. The same applies to a member who becomes incapable of work in a period when he or she receives redundancy pay (ventelønn) under the Civil Servants Act § 13 no. 6 or stand-by pension (vartpenger) under the Act on the Norwegian Public Service Pension Fund § 24 third paragraph.
+A member who has been given notice of dismissal and receives post-employment pay without a duty to work and who has a subsequent right to stand-by pension under the Act of 28 July 1949 no. 26 on the Norwegian Public Service Pension Fund, redundancy pay under the Act of 4 March 1983 no. 3 on civil servants etc., or under a special Act with a corresponding scheme, may in the event of incapacity for work be paid sickness benefit from the time when the stand-by pension or the redundancy pay was intended to be paid.
+The sickness benefit basis is set equal to the unemployment benefit per week, the redundancy pay or the stand-by pension. A member who has been laid off is paid sickness benefit according to the sickness benefit basis before the lay-off was put into effect, from the day the work by agreement should have been resumed. If a member has received unemployment benefit or sickness benefit on the basis of unemployment benefit under this section for more than eight weeks in a calendar year, a holiday supplement of 9.5 per cent is paid in addition to the sickness benefit.
+A member who has part-time work and receives unemployment benefit for the same period is paid sickness benefit for both the income from work and the unemployment benefit.
+A member who is unemployed is regarded as incapable of work at the earliest from the time when he or she consults a doctor (the time of the sickness certification). An exception may be made from this provision if the person concerned has been prevented from consulting a doctor and it is established that he or she has been incapable of work from an earlier time.
+@@ 48 § 8-50
+# Members with disability benefit
+A member who receives disability benefit is paid sickness benefit under the provisions of this chapter based on the income from work that the member has in addition to the disability benefit.
+@@ 49 § 8-51
+# Member between 62 and 70 years of age
+A member between 62 and 70 years of age is paid sickness benefit under the provisions of this chapter regardless of whether a retirement pension has been drawn.
+A member between 67 and 70 years of age is paid sickness benefit under the provisions of this chapter if the income basis exceeds twice the National Insurance basic amount.
+Sickness benefit from the National Insurance scheme is paid for up to 60 sickness benefit days to a member between 67 and 70 years of age.
+@@ 50 § 8-52
+# Members with contractual pension
+Sickness benefit is not paid to a member who receives an ungraded contractual pension. A member who receives a contractual pension for which a state grant is given under the AFP Grants Act or a contractual pension under the Act on contractual pension for members of the Norwegian Public Service Pension Fund chapter 2 or a corresponding scheme is nevertheless paid sickness benefit under the rules in § 8-51. The same applies to a member over 65 years of age who works in the private sector and who has a contractual pension from a municipal pension scheme calculated as an occupational pension.
+A member who receives a contractual pension that is graded on the basis of income from work or reduction in working hours is paid sickness benefit under the provisions of this chapter. When the National Insurance scheme pays sickness benefit, the sickness benefit basis is determined from the income from work that the member has in addition to the graded pension.
+@@ 51 § 8-53
+# Sickness benefit during a stay in a health institution and the like
+The provisions of this section apply to members who have been admitted to an approved health institution and receive free board and care from the public authorities.
+The provisions do not apply to members who support a spouse or children who are themselves members of the National Insurance scheme.
+The sickness benefit is paid without reduction for the month of admission and the three following months. Thereafter, the sickness benefit is reduced by 50 per cent. The sickness benefit shall nevertheless not be lower than that corresponding to a sickness benefit basis of 50 per cent of the National Insurance basic amount.
+If the member after admission still has fixed and necessary expenses for housing etc., it may be decided that the sickness benefit shall not be reduced, or that it shall be reduced by less.
+When the stay in the institution has ended, sickness benefit is paid under the ordinary provisions of the Act from and including the day after the day of discharge. If the member enters an institution again within three months, reduced sickness benefit is paid under this section from and including the day of admission.
+@@ 52 § 8-54
+# Stay in prison
+A member who is held in custody on remand, is serving a sentence or is undergoing a special criminal sanction in one of the institutions of the Correctional Service or a corresponding institution abroad is not entitled to sickness benefit. The same applies if the member's assets have been placed under administration under the Criminal Procedure Act § 220.
+Sickness benefit is nevertheless paid under the provisions of this chapter if the person concerned works for an employer outside the institution pursuant to the Execution of Sentences Act § 20. The sickness benefit is reduced under the provisions of § 8-53 of this Act. The provisions on the employer period in §§ 8-18 and 8-19 do not apply.
+If the member is incapable of work on release or when the administration is lifted, the work and income situation at the time of imprisonment or the time when the administration was decided shall be used as the basis. This nevertheless does not apply if the person concerned during the stay in prison has had a work and income situation that gives a better result.

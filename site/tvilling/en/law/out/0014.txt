@@ -1,0 +1,312 @@
+@@ 0 § 22-10
+# Payment dates
+The following benefits are paid as lump sums:
+a. benefits for health services (chapter 5)
+b. funeral grant, benefit for transport of the deceased and benefit in the event of death abroad (chapter 7)
+c. lump-sum grant on birth and adoption (§ 14-17)
+The following benefits are granted per day and are normally paid in arrears each month:
+a. sickness benefit (chapter 8)
+b. care benefit in the event of a child's illness (§§ 9-5 to 9-9)
+c. training benefit for courses for a member who has the care of a disabled child (§ 9-14)
+d. attendance allowance for the care of children and close relatives (§§ 9-10 to 9-13)
+e. pregnancy benefit (chapter 14)
+f. parental benefit (chapter 14)
+The following benefits are granted per month and are paid by the end of the month:
+a. basic benefit and attendance benefit (chapter 6)
+b. disability benefit (chapter 12)
+c. transitional benefit for a single mother or father (chapter 15)
+d. childcare benefit (§§ 15-10 and 17-10)
+e. adjustment allowance for a surviving spouse and a former family carer (chapter 17)
+f. pension and transitional benefit for a surviving spouse and a former family carer (chapter 17 A)
+g. children's pension (chapter 18)
+h. retirement pension (chapters 19 and 20)
+The following benefits may be paid either as lump sums or as recurring benefits:
+a. benefits for improving functional capacity (§§ 10-5 to 10-7)
+b. supplementary benefits (chapter 11 A)
+c. supplementary benefits and benefit for school fees etc. (§§ 17-10 a and 17-15)
+d. compensation for permanent injury in the event of occupational injury (§ 13-17).
+Holiday pay on benefits under chapters 8, 9 and 14 is paid in the second half of May in the year after the accrual year.
+If the pensioner or the recipient of the benefit is resident abroad, the benefit may be paid at other intervals than those that follow from this section.
+Unemployment benefit (chapter 4) and work assessment allowance (chapter 11) are granted per day and are normally paid in arrears every fourteen days. The Ministry issues regulations on the payment and control of unemployment benefit under chapter 4 and work assessment allowance under chapter 11.
+@@ 1 § 22-11
+# Rounding of benefits
+Instalment amounts and daily rates are rounded to the nearest whole krone.
+@@ 2 § 22-12
+# Time of payment when entitlement to a benefit arises or ceases
+A benefit that is granted per month, see § 22-10 third paragraph, is normally paid from and including the month after the month in which the person concerned fulfils the conditions for entitlement to the benefit. Childcare benefit is nevertheless paid from and including the month in which the person concerned fulfils the conditions.
+Disability benefit to a person who is entitled to sickness benefit is paid from and including the month in which the entitlement to sickness benefit expires. The same applies when a person who is entitled to sickness benefit and receives graded disability benefit is granted full disability benefit. In the month in which the sickness benefit period expires, the sickness benefit is paid in the amount that exceeds the disability benefit. Disability benefit to a person who for a period has not been entitled to payment under § 12-10 third paragraph is paid from and including the month in which the pensionable income is reduced.
+Disability benefit is not paid for periods in which the member has received work assessment allowance. To a member who has been granted work assessment allowance for the same month as that in which the claim for disability benefit is granted, the disability benefit is paid from and including the following month.
+A benefit is increased from and including the month in which the conditions for this are fulfilled. The pension of a surviving spouse shall nevertheless be recalculated from the month after the spouse died, if both spouses received a pension from the National Insurance scheme before the death.
+A benefit is reduced from and including the month after the month in which the conditions for this are fulfilled.
+Payment of a benefit that is granted per month is stopped at the end of the month in which the entitlement to the benefit lapses. If a pension is to be replaced by another pension, payment is nevertheless not stopped until the new pension begins to run. Transitional benefit under chapter 15 is stopped from the end of the third month after the month in which the care of children ceases unexpectedly.
+@@ 3 § 22-13
+# Time limits for submitting claims, effective date and back payment
+In order to receive a benefit under this Act, the person who is entitled to the benefit must submit a claim. The Ministry may by regulations decide that exemption cards may be issued without a claim having been submitted. The same applies to the refund of paid user charges for persons with an exemption, or the refund of paid user charges in excess of the user charge ceiling.
+A claim for a benefit that is paid as a lump sum, see § 22-10 first paragraph and fourth paragraph letters a, b and c, must be submitted within six months after the claim could at the earliest have been submitted.
+A benefit that is granted per day or per month, see § 22-10 second, third and fourth paragraphs, is granted for up to three months before the month in which the claim was submitted, if the conditions were fulfilled during this period.
+The following exceptions apply from the provision in the third paragraph:
+a. Children's pension under chapter 18 and compensation for permanent injury under § 13-17 are granted for up to three years before the month in which the claim was submitted.
+b. Transitional benefit for a single mother or father is granted for the period before the birth if the claim is submitted within three months after the birth of the child, see § 15-5 second paragraph.
+c. Retirement pension under chapters 19 and 20 is granted at the earliest from and including the month after the month in which the claim was submitted.
+Unemployment benefit under chapter 4 and work assessment allowance under chapter 11 are granted at the earliest from the time when the claim was submitted. The provision in the seventh paragraph does not apply to unemployment benefit.
+An employer's claim for reimbursement under §§ 8-20, 8-21, 9-8 and 22-3 is met for up to three months before the month in which the claim was submitted.
+A benefit may be granted for up to three years before the claim was submitted, if the person who is entitled to the benefit has clearly not been capable of submitting a claim earlier. The same applies if the person concerned has not submitted a claim earlier because the national insurance bodies have given misleading information. The provisions in this paragraph do not apply to claims for reimbursement under § 22-3.
+A claim for recalculation and back payment of a benefit under chapter 8, 9 or 14 on account of a revision of a collective agreement must be submitted within three months after the collective agreement was amended.
+@@ 4 § 22-14
+# Limitation
+Act of 18 May 1979 no. 18 on the limitation period for claims applies with the special provisions that are given in this section.
+The limitation period for entitlement to benefits under the National Insurance Act is calculated from the time when the final decision was made. In a case concerning a final settlement of disability benefit under § 12-14 fourth paragraph second sentence, the limitation period is calculated from the time of the final decision on the settlement.
+A claim that a practitioner, a supplier or others have against the Labour and Welfare Administration, the Directorate of Health or subordinate bodies on the basis of direct settlement, see § 22-2, becomes time-barred six months after the claim arose.
+If the person who is entitled to a benefit has had a claim for the benefit refused in whole or in part because of errors made by the Labour and Welfare Administration, the Directorate of Health or subordinate bodies, the benefit shall be granted from the time when it should have been granted if the claim had been accepted the first time it was submitted. The same applies if the refusal is due to incomplete or misleading information from others than the person who is entitled to the benefit.
+Deductions under § 22-15 eighth paragraph or § 22-15 a sixth paragraph interrupt the limitation period. If such deductions cease, the effect of the interrupted limitation period lasts for one year after the deductions ceased.
+@@ 5 § 22-15
+# Recovery after incorrect payment
+A payment that the Labour and Welfare Administration, the Directorate of Health or a body subordinate to the Directorate of Health has made to someone who was not entitled to it may be reclaimed if the person who has received the payment (the recipient) or someone who acted on behalf of the recipient understood or ought to have understood that the payment was due to an error. The same applies if the person concerned has caused the payment by intentionally or negligently giving incorrect or insufficient information.
+A claim under the first paragraph shall be directed against the recipient of the incorrect payment. If the claim is not covered by the recipient, it may be directed against someone who has acted on behalf of the recipient and who has shown intent or negligence as stated in the first paragraph. On corresponding conditions, a claim for repayment of a benefit paid to an employer under § 22-3 or under a separate agreement may be directed against an employee.
+If back payment is made of pay, or of compensation for pay, for a period for which work assessment allowance or unemployment benefit has already been paid, the excess amount paid may be reclaimed. If benefits under chapters 4 and 11 have been paid as an advance, the excess amount paid may be reclaimed.
+A claim for repayment under the first to third paragraphs shall be submitted unless special reasons weigh against it. Weight is given, among other things, to the degree of negligence on the part of the person against whom the claim is directed, the size of the amount incorrectly paid, how long a time has passed since the payment took place and whether the error can be attributed in whole or in part to the Labour and Welfare Administration, the Directorate of Health or a body subordinate to the Directorate of Health. The claim for repayment may in this connection be set at a part of the amount incorrectly paid. When the person against whom the claim is directed has acted intentionally, a claim shall always be made, and the amount may not be reduced.
+Amounts incorrectly paid that have been received in good faith and with due care may be reclaimed, limited to the amount that remains when the person concerned becomes aware of the error. In the assessment of whether this amount shall be reclaimed in whole or in part, weight is given, among other things, to the size of the amount incorrectly paid, how long a time has passed since the incorrect payment took place and whether the person concerned has acted in reliance on it.
+Recovery under this section may be omitted if the amount incorrectly paid is less than four times the court fee. This nevertheless does not apply if the person who has received the payment (the recipient), or someone who acted on behalf of the recipient, has acted intentionally or with gross negligence.
+The National Appeals Body for the Health Service is the appeals body for decisions on recovery under this section made by the Directorate of Health or the body that the Directorate of Health decides.
+A decision on recovery under this section is a basis for enforcement of attachment of assets. The claim may be recovered by deductions from future national insurance benefits or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
+Incorrect payments under direct settlement arrangements are reclaimed under the rules in § 22-15 a.
+@@ 6 § 22-15a
+# Recovery of payments under a direct settlement arrangement
+Incorrect payments that the Labour and Welfare Administration, the Directorate of Health or a body subordinate to the Directorate of Health has made to practitioners, service providers or others under a direct settlement arrangement shall be reclaimed unless otherwise follows from the second or third paragraph. Incorrect payments means, among other things, payments due to incorrect use of tariffs, double charging, excessive use and treatment that cannot be regarded as necessary.
+To the extent that an incorrect payment was due to treatment that was not necessary or incorrect use of tariffs, the incorrect payment is not reclaimed if the person who has received the payment (the recipient), or someone who acted on behalf of the recipient, has done what can reasonably be required to ascertain what is regarded as necessary treatment or correct use of the tariffs.
+If the incorrect payment can be attributed in whole or in part to the Labour and Welfare Administration, the Directorate of Health or a body subordinate to the Directorate of Health, the claim for repayment may be reduced or lapse. When the recipient or someone who acted on behalf of the recipient understood or must have understood that there was an error, the claim shall nevertheless always be made, and the amount may not be reduced.
+A claim under the first paragraph shall be directed against the recipient of the incorrect payment. If the claim is not covered, it may be directed against someone who has acted on behalf of the recipient.
+The National Appeals Body for the Health Service is the appeals body for decisions on recovery under this section made by the Directorate of Health or the body that the Directorate of Health decides.
+A decision on recovery under this section is a basis for enforcement of attachment of assets. The repayment amount may be covered by deductions from future settlements or be collected by the Collection Authority or, as regards benefits under chapter 5, by the body that the Directorate of Health decides.
+@@ 7 § 22-16
+# Set-off of incorrect payments due to income that is too high
+When a benefit as mentioned in the second paragraph is paid in too high an amount because the recipient's income is higher than assumed when the benefit was determined, the amount that, under the rules on means testing against income, the duty to notify and the reduction of benefits on account of changed circumstances, has been overpaid shall be set off by deductions from future benefits. If the incorrect payment can be attributed in whole or in part to the Labour and Welfare Administration, the claim may be reduced.
+The set-off arrangement applies to incorrect payment of
+a. transitional benefit under chapter 15
+b. disability benefit under chapter 12
+c. adjustment allowance under chapter 17 and
+d. pension and transitional benefit under chapter 17 A.
+Set-off under the first paragraph is normally made at up to 10 per cent of the total monthly benefit, but may be set at a higher amount. Deductions may be made from benefits as mentioned in the second paragraph, from retirement pension and from war pension and pension under the Occupational Injury Benefit Act. Deductions may also be made after a transition from one of these benefits to another, and incorrectly paid dependants' supplements may be set off against pensions etc. after the supplements have lapsed.
+Set-off under this section is carried out by the Collection Authority.
+@@ 8 § 22-17
+# Interest on back payment of benefits
+Interest is paid on back payment pursuant to § 22-13 seventh paragraph or § 22-14 fourth paragraph and on back payment when the Labour and Welfare Administration on its own initiative corrects benefits that have been granted in too low an amount. The interest rate is set by the Ministry and shall be approximately half of the interest rate under § 3 of Act of 17 December 1976 no. 100 on interest on late payment.
+Interest is calculated from the payment date for each instalment that the back payment covers until the date on which the payment is made. The benefits for each instalment in the back payment bear interest separately. Compound interest is not calculated.
+If a deduction is made from one or more of the benefit instalments that the back payment covers, because the person concerned has received other benefits under the National Insurance Act or the Labour Market Act or has received financial social assistance under the Social Services Act, interest shall be calculated on the basis of the parts of the back payment that remain after such deductions have been made.
+Interest is not paid for periods in which the recipient of the benefit, or others who have acted on his or her behalf, are to blame for the benefit not having been paid.
+The Ministry may issue regulations on the implementation of this section.
+@@ 9 § 22-17a
+# Interest and interest supplement on recovery of incorrect payments
+On recovery under § 22-15 first and second paragraphs on the basis of intent or gross negligence on the part of the person against whom the claim is directed, an interest supplement of 10 per cent of the amount that is reclaimed is calculated.
+On recovery under § 22-15 a, an interest supplement of 10 per cent of the amount that is reclaimed is calculated. On payment after the set time limit for payment, interest is charged from the expiry of the time limit until repayment is made, calculated on the basis of the repayment amount with the addition of the interest supplement under the first sentence. The interest rate under the Late Payment Interest Act is applied.
+@@ 10 § 22-17b
+# Relationship to compensation
+On back payment of a benefit under the provisions in § 22-13, compensation may not be claimed under the Compensatory Damages Act or general rules of the law of damages for benefits for periods that are not covered by the back payment. Correspondingly, on back payment of benefits, interest may not be granted or compensation claimed for loss of interest in other cases or to a greater extent than what follows from the provisions in § 22-17.
+@@ 11 § 22-18
+# Method of payment for benefits etc.
+Payment shall be made by transfer to a bank account in Norway if the recipient has or opens such an account. If the person concerned receives several benefits that are paid by the national insurance bodies, the benefits shall be paid to the same account. The national insurance bodies may demand information on account numbers from another public body notwithstanding the duty of confidentiality and establish a register of account numbers. The collection of account numbers and the establishment of a register may also cover the account numbers of persons who do not receive payments as mentioned. If the court has decided to place the recipient's assets under administration under § 220 of the Criminal Procedure Act, payment shall be made to a bank account in Norway that is designated by the court-appointed supervisor, cf. § 222 first paragraph of the Criminal Procedure Act.
+If the recipient does not have a bank account in Norway, the method of payment is chosen with regard to the recipient's wishes. It may nevertheless be required that employers, treatment personnel and others with a professional connection with the national insurance bodies open an account. On payment abroad, the recipient must cover the additional costs in relation to transfer to a bank account in Norway. The additional costs are set off against the payments.
+The provisions in this section apply to all payments that are made by the bodies of the National Insurance scheme, including payments that derive from benefit schemes other than the National Insurance scheme and payments that are made on behalf of others.
+The Ministry issues regulations on the implementation of this section, and may decide that certain cases or types of cases shall be exempted from the provisions in the first and second paragraphs. It may further be decided that account numbers collected pursuant to the first paragraph third and fourth sentences shall be able to be used for payment of benefits without prior notice to the recipient.
+@@ 12 § 22-19
+# Payment of small amounts
+If a benefit that is granted as a lump sum amounts to less than 50 kroner, the benefit shall not be paid. If the member within 6 months becomes entitled to further benefit amounts, and the sum of the benefit amounts is at least 50 kroner, the person concerned may demand that the amounts be added together and paid as one. The provisions in the first and second sentences apply to all benefits that are administered by the national insurance bodies or paid by them, with the exception of benefits under chapter 5 that are administered or paid by the Directorate of Health or the body that the Directorate of Health decides.
+@@ 13 § 23-1
+# Expenditure of the National Insurance scheme
+The contributions and grants that this chapter covers, including grants from the state, shall cover the expenditure on the benefits under this Act, on the state guarantee for wage claims in bankruptcy under Act of 14 December 1973 no. 61, on advance payment of maintenance under Act of 17 February 1989 no. 2 and on repayment under § 80 of the Children Act.
+@@ 14 § 23-2
+# Employer's national insurance contributions
+The employer shall pay employer's national insurance contributions on pay and other remuneration for work and assignments in and outside an employment relationship that he has a duty to report. The employer's national insurance contributions are set as a percentage of the amount that shall be reported for the year concerned. The duty to pay employer's national insurance contributions applies even if the amount is exempted from the duty to report because of the size of the amount.
+Employer's national insurance contributions shall not be paid when the work or the assignment has been performed as part of independent business activity. On remuneration to members of boards, supervisory boards, committees, councils and the like, contributions shall always be paid as on employment income.
+On benefits in kind and on remuneration that is to cover expenses in connection with the performance of work, assignments or offices as mentioned in § 5-10 letters a and b of the Taxation Act, contributions shall be paid to the extent that the benefits in kind and the remuneration shall be included in the calculation of advance tax deductions, see §§ 5-6 and 5-8 of the Tax Payment Act. Contributions shall nevertheless be paid on the value of free board on the continental shelf, cf. § 5-15 first paragraph letter e no. 1 of the Taxation Act, regardless of whether the value is included in the basis for deductions.
+Employer's national insurance contributions shall be paid on contributions by employers and the public authorities to annuity and pension schemes and employers' contributions to the security scheme of the Transfer Agreement. The same applies to a pension from an employer when the pension began to run after 1 January 1988. The duty to pay employer's national insurance contributions also applies to lump sums in commutation of a right to a pension in an employment relationship that is not secured by premiums and contributions.
+Employer's national insurance contributions shall not be paid on pay and holiday pay to the extent that the employer has the pay or the holiday pay reimbursed under the rules in § 8-20 third paragraph, § 8-21 third paragraph or § 22-3. Nor shall employer's national insurance contributions be paid on introduction benefit under chapter 5 of the Integration Act or qualification benefit under Act of 18 December 2009 no. 131 on social services in the Labour and Welfare Administration.
+Employer's national insurance contributions shall not be paid for private care of children who have not reached the age of 12 before the end of the income year, or who have a special need for care and nursing.
+Employer's national insurance contributions shall not be paid for paid work in a private home and holiday home when the pay does not give the employer a right of deduction and the work is not part of the employee's business. The lapse of the duty to pay contributions under the first sentence applies only when such pay from the household does not exceed 60,000 kroner in the income year. The Ministry may by regulations delimit the exemption from contributions under the first and second sentences and issue rules to supplement and implement it.
+Employer's national insurance contributions shall not be paid for paid work for a charitable or non-profit institution or organisation when the payroll expenses are not connected with the business activity of the institution or organisation. The exemption under the first sentence applies only if the total payroll expenses of the institution or organisation are up to 800,000 kroner, and only for payments of pay up to 80,000 kroner per employee. Payroll expenses for business activity are not included in the threshold amounts in the previous sentence. The Ministry may by regulations delimit the exemption from contributions under the first to third sentences and issue rules to supplement and implement it.
+Employer's national insurance contributions shall not be paid on remuneration for work abroad, on the Norwegian continental shelf, in Norwegian territorial waters or in the zones established pursuant to the Economic Zone Act, when the work has been performed by a foreign employee who is not a member of the national insurance. Nor shall employer's national insurance contributions be paid on remuneration for religious, humanitarian or philanthropic work performed by a person posted abroad by a missionary society, congregation or humanitarian organisation, when the stay abroad lasts for at least two years. The Ministry may by regulations delimit the exemption from contributions under the second sentence and issue rules to supplement and implement it.
+When a summary joint settlement is carried out under § 12-4 of the Tax Administration Act, the amount for which the employer becomes liable under this provision is included in the basis for the employer's national insurance contributions.
+The duty to pay employer's national insurance contributions does not apply to pay and remuneration to persons who under Article 33 and Article 37 of the Vienna Convention on Diplomatic Relations are exempted from national insurance in Norway.
+The Storting sets the size of the employer's national insurance contributions. The employer's national insurance contributions may be geographically differentiated. Special provisions may be laid down for undertakings with activity within specified industries. State aid in the form of reduced differentiated employer's national insurance contributions may be made public notwithstanding the duty of confidentiality. The Ministry may by regulations lay down further provisions on the publication.
+The Ministry issues regulations with further provisions on what shall be regarded as benefits subject to contributions under this section.
+@@ 15 § 23-2a
+# Financial activities tax on pay
+Employers with employees who perform financial activities shall pay financial activities tax on pay etc.
+The tax is set as a percentage of the amount that shall be reported under § 23-2 first paragraph. The provisions in § 23-2 second to eleventh paragraphs and thirteenth paragraph, § 23-4 a and chapter 24 apply correspondingly as far as appropriate.
+The Storting sets the size of the financial activities tax and lays down further provisions on what shall be regarded as financial activities. The Storting may also lay down provisions on exemptions from the duty to pay financial activities tax on pay.
+The Ministry may issue regulations to supplement and implement this section.
+@@ 16 § 23-3
+# National insurance contributions
+National insurance contributions are set as a percentage of personal income under § 12-2 of the Taxation Act.
+The contributions are paid at:
+1. A low rate on:
+a. pension in and outside an employment relationship, retired farmer's benefits (føderåd), annuities that are part of a pension scheme in an employment relationship and lump sums and commutation amounts for such benefits, lump-sum payment from a pension scheme under the Defined Contribution Pensions Act, lump-sum payment from an individual pension agreement that is in accordance with rules issued by the Ministry, lump-sum payment from a pension agreement under the Act on Individual Pension Schemes and support under the Act on supplementary benefit for persons with a short period of residence in Norway to persons who have reached the age of 67.
+b. transitional benefit under chapter 17 A of the National Insurance Act,
+c. personal income for persons under 17 years of age or over 69 years of age.
+2. A middle rate on
+a. pay and other remuneration as mentioned in § 12-2 letter a of the Taxation Act,
+b. work assessment allowance under chapter 11 of the National Insurance Act, youth programme benefit, activity allowance for young people, disability benefit under chapter 12 and disability benefits from other schemes,
+c. personal income determined under § 12-10 of the Taxation Act earned in a business where product duty as mentioned in § 23-5 is paid,
+d. personal income determined under § 12-10 of the Taxation Act for the care and minding of children who have not reached the age of 12 before the end of the income year, or who have a special need for care and nursing, when the childminding takes place in the childminder's home,
+e. qualification benefit under the Social Services Act,
+f. remuneration to a participant for work performed in a company assessed at participant level in a business where product duty as mentioned in § 23-5 is paid,
+g. transitional benefit under § 15-5 of the National Insurance Act,
+h. adjustment allowance under chapter 17 of the National Insurance Act,
+i. introduction benefit under chapter 5 of the Integration Act.
+3. A high rate on personal income that is determined under § 12-2 of the Taxation Act and that does not come under no. 1 or 2.
+On benefits for subsistence under chapters 4, 8, 9 and 14, contributions are calculated at the rates for the income that the benefits replace.
+Contributions shall not be paid when the income is up to 99,650 kroner. The contributions must not amount to more than 25 per cent of the part of the income that exceeds 99,650 kroner.
+National insurance contributions at the middle rate are also paid on ordinary income from a sole proprietorship and other income that is covered by § 3-1 fourth paragraph b of Act of 29 November 1996 no. 68 on tax to Svalbard.
+The Storting sets the rates for national insurance contributions annually.
+@@ 17 § 23-4
+# Contributions for certain groups
+The Storting may lay down, or leave it to the Ministry to lay down, special provisions on contributions and grants for certain groups, including voluntary members abroad and foreign employees who are employed on Norwegian ships in foreign trade.
+@@ 18 § 23-4a
+# Contributions for persons who are covered by Norwegian national insurance legislation under a social security agreement etc.
+Employer's national insurance contributions and national insurance contributions shall be paid for benefits to persons who are covered by Norwegian national insurance legislation in accordance with the social security rules of the EEA Agreement, see § 1-3 a, or another agreement on social security as mentioned in § 1-3 b. The same applies to benefits to persons who are entitled to health services in another EEA country or the United Kingdom, when Norway is the competent state under the social security rules of the EEA Agreement. Contributions shall also be paid for benefits to persons who in accordance with § 1-3 b first paragraph letter c or e either are covered by Norwegian national insurance legislation, or are entitled to health services when Norway is the competent state. The Ministry may issue regulations to supplement and implement the provisions in this section.
+@@ 19 § 23-5
+# Product duty in fishing etc.
+For the fishing industry, the Storting may decide that a product duty shall wholly or partly replace employer's national insurance contributions (§ 23-2), national insurance contributions (§ 23-3), the premium for collective insurance for sickness benefit and the premium for collective occupational injury insurance (§ 23-6), and the contribution to unemployment benefit for fishermen.
+The Storting sets the rates of duty.
+The Ministry issues regulations on the calculation, collection and control of the product duty.
+@@ 20 § 23-6
+# Premium for voluntary insurance for sickness benefit and voluntary occupational injury insurance
+The Ministry issues regulations on the premium and the basis for the premium for
+a. the employer's insurance against liability for sickness benefit in the employer's period under § 8-21,
+b. voluntary insurance for supplementary sickness benefit for self-employed persons under § 8-36,
+c. voluntary insurance for supplementary sickness benefit for freelancers under § 8-39,
+d. voluntary occupational injury insurance for pupils at schools and courses under § 13-10 first paragraph letter d,
+e. voluntary occupational injury insurance for self-employed persons and freelancers under § 13-13.
+@@ 21 § 23-7
+# Reimbursement of national insurance expenditure in the event of traffic injury
+Owners of motor vehicles who have a duty to have insurance under the Automobile Liability Act shall pay a special premium to the National Insurance scheme as an addition to the premium for the traffic insurance. The additional premium shall finance the estimated expenditure of the National Insurance scheme in the event of traffic injury (personal injury).
+The King sets the annual premium per motor vehicle, and may in this connection set a reduced rate for certain vehicles.
+The insurance company collects the additional premium and transfers it to the National Insurance scheme.
+The Ministry issues regulations on the implementation of the reimbursement arrangement.
+@@ 22 § 23-8
+# Reimbursement of national insurance expenditure in the event of occupational injury
+The insurance companies shall reimburse national insurance expenditure in the event of occupational injuries with an amount that is calculated as a percentage of the companies' compensation payments under Act of 16 June 1989 no. 65 on occupational injury insurance.
+The King sets the percentage that shall be used in the reimbursement settlement.
+The insurance companies' expenditure on reimbursement is financed through the employer's premium for the occupational injury insurance.
+The Ministry issues regulations on the reimbursement arrangement, and may in this connection lay down provisions on corresponding reimbursement from the state and from municipalities and county authorities that have omitted to take out insurance under consent as mentioned in § 3 second paragraph of the Occupational Injury Insurance Act.
+@@ 23 § 23-10
+# Grants from the state
+The state pays grants to the National Insurance scheme.
+The Storting sets the size of the grant.
+The grant shall at least cover the expenditure on the benefits under § 3-22, § 7-2 second paragraph, § 10-6, § 12-13 third paragraph, §§ 14-17, 17-10, 17-15, chapters 6 and 15 and on repayment under § 80 of the Children Act.
+@@ 24 § 23-11
+# Funds of the National Insurance scheme
+The Directorate of Labour and Welfare shall keep the funds of the National Insurance scheme separate in its accounts from other funds that it has.
+@@ 25 § 24-1
+# Tasks of the Tax Administration and the Labour and Welfare Administration
+(1) Pensionable income is determined by the tax office that the Directorate of Taxes decides. The Ministry may by regulations decide that the Labour and Welfare Administration shall determine pensionable income for specified groups of persons or parts of their income.
+(2) The tax authorities may decide to increase pensionable income when the taxpayer demands it as a result of errors that have been shown to be highly probable, and for which he or she cannot be blamed. On such an increase, the accrual of pension rights and national insurance contributions shall be increased correspondingly. The national insurance contributions may be increased notwithstanding the time limits for changing a tax assessment under the Tax Administration Act.
+@@ 26 § 24-5
+# Regulations
+The Ministry issues regulations to supplement and implement the provisions in this chapter.
+The Ministry issues regulations on where the employer's national insurance contributions shall be determined and paid.
+The Ministry issues regulations on simplified settlement of employer's national insurance contributions from the administrative activities of the state.
+@@ 27 § 25-1
+# The Register of Employers and Employees
+Anyone who is an employer or a principal has a duty to register in the Register of Employers and Employees under the provisions in the Central Coordinating Register for Legal Entities Act. Such registration shall take place by Friday of the week after the person concerned has taken a person into his or her service, cf. § 1-8, or given a person an assignment, cf. § 1-9.
+Anyone who is an employer or a principal has a duty to send notification to the Register of Employers and Employees of the taking on of an employee or freelancer and of the cessation of an employment relationship by Friday of the following week. The notification is delivered at the place and in the manner decided in § 5 of the Employer Reporting Act with associated regulations.
+The Ministry may issue regulations on the Register of Employers and Employees. Provisions may, among other things, be laid down
+a. that the employer and the principal shall give other notifications and information than mentioned in the first and second paragraphs
+b. that the provisions in the first and second paragraphs may be departed from for particular groups of employers, principals, employees and freelancers
+c. on who may be given access to information from the register
+d. on conditions for being given access to information from the register, including that an application shall be required
+e. that payment may be required for the disclosure of information from the register if special adaptations are necessary.
+@@ 28 § 25-2
+# The employer's duty to keep statistics on sickness absence, prepare a follow-up plan and hold a dialogue meeting
+An employer has a duty to keep statistics on sickness absence and absence in the event of a child's illness.
+The employer has a duty to prepare a follow-up plan and hold a dialogue meeting under § 4-6 third and fourth paragraphs of the Working Environment Act and to take part in a dialogue meeting under § 8-7 a second and third paragraphs of the National Insurance Act.
+The employer shall send an updated follow-up plan to the Labour and Welfare Administration no later than one week before dialogue meetings are held under the National Insurance Act.
+At the demand of the Labour and Welfare Administration, the employer shall hand over a follow-up plan that has, where applicable, been revised after statutory dialogue meetings.
+@@ 29 § 25-3
+# Administrative fine and coercive fine for breach of the duty to notify the Register of Employers and Employees etc.
+The Labour and Welfare Administration may impose an administrative fine, a coercive fine or both on an employer or a principal, when the employer or the principal has not complied with requirements in § 25-1 second paragraph with associated regulations and regulations issued pursuant to § 25-10.
+An administrative fine may be imposed when correct information has not been given within the time limit that is set in regulations. The fine shall amount to half a court fee for each omission, but may not exceed 15 times the court fee.
+A coercive fine may be imposed after a reminder has been sent and a new time limit has been given for rectifying the matter. Notice must at the same time be given that a coercive fine will run if the new time limit is not met. The fine shall amount to half a court fee for each omission for each day after the expiry of the new time limit until correct information has been delivered. The total coercive fine may not exceed 50 times the court fee.
+An administrative fine and a coercive fine under this section may not be imposed at the same time as an administrative fine or a coercive fine is imposed under §§ 10 and 11 of the Employer Reporting Act for the same matter in the same period.
+An imposed administrative fine or coercive fine may be set off against an employer's or a principal's claim under § 22-3 for reimbursement of benefits under chapters 8, 9 and 14.
+An imposed administrative fine and coercive fine are a basis for enforcement of attachment of assets. The Collection Authority may collect the administrative fine and the coercive fine.
+An imposed administrative fine or coercive fine may be remitted in whole or in part if it is shown to be probable that the obligation has not been complied with as a result of circumstances outside the control of the person with the duty to provide information, or if special reasons of fairness connected with the imposition so indicate.
+The Ministry may issue regulations on administrative fines and coercive fines; provisions may, among other things, be laid down on
+a. what shall be regarded as an omission
+b. the relationship between the use of an administrative fine and a coercive fine in the individual case
+c. remission of an imposed administrative fine or coercive fine
+d. an increased administrative fine or coercive fine in the event of repetition.
+@@ 30 § 25-4
+# Special duty to notify for cohabitants
+A person who under § 1-5 is regarded as a cohabitant has a duty to notify the Labour and Welfare Administration of the cohabitation if the person concerned receives adjustment allowance, pension or transitional benefit from the National Insurance scheme or a contractual pension as mentioned in § 3-19. A person who has lived together with another for 12 of the last 18 months and who receives adjustment allowance under chapter 17, pension or transitional benefit under chapter 17 A or a contractual pension as mentioned in § 3-19 also has a duty to notify the Labour and Welfare Administration of the cohabitation. A person who receives benefit under chapter 15 of the National Insurance Act has a duty to notify the Labour and Welfare Administration when the person concerned can no longer be regarded as a single mother or father under § 15-4.
+The provisions in §§ 21-3 and 21-6 on the duty to give information and notifications apply in the same way.
+@@ 31 § 25-5
+# Practitioners' duty to take part in cooperation meetings
+If the Labour and Welfare Administration finds it desirable that a doctor or another person who has a patient under treatment takes part in a meeting of an advisory cooperation body, the person concerned shall be requested to attend.
+A practitioner who despite a request omits to attend may be ordered to attend if this is regarded as being of decisive importance for the further progress of the case. Regard shall be had to the practitioner's work situation and other circumstances of importance that make it difficult to attend.
+@@ 32 § 25-6
+# Loss of the right to practise at the expense of the national insurance (authority of the Directorate of Health)
+The Directorate of Health or the body that the Directorate of Health decides may make a decision that remuneration shall not be paid for treatment or a service that is performed under this Act if a practitioner or service provider intentionally or with gross negligence
+a. is guilty of unjustified payment from the national insurance,
+b. does not fulfil statutory duties, or
+c. gives misleading information or statements that may lead to unjustified payment of national insurance benefits.
+A decision under the first sentence is given legal effect for all the benefit areas of the Act. The decision may be given effect for up to five years.
+The Directorate of Health or the body that the Directorate of Health decides may make a decision that remuneration shall not be paid for treatment or a service that is performed in accordance with chapter 5 of the National Insurance Act, if a practitioner or service provider is negligently guilty of matters as mentioned in the first paragraph. The decision may be given effect for up to three years.
+Benefit is not paid on the basis of a statement or opinion from a practitioner or service provider who has been deprived of the right to practise at the expense of the national insurance in the area concerned under this section or § 25-7. The Directorate of Health or the body that the Directorate of Health decides may grant exemptions if it would be unreasonable not to grant benefit.
+Decisions under this section are individual decisions that may be appealed to the National Appeals Body for the Health Service.
+@@ 33 § 25-6a
+# Administrative fine
+If a practitioner negligently or intentionally prescribes medicinal products, foodstuffs or medical consumables contrary to § 5-14 or regulations issued pursuant to it, and this may lead to unjustified payment of national insurance benefits, the Directorate of Health or the body that the Directorate of Health decides may impose an administrative fine on the practitioner.
+The Ministry lays down in regulations further provisions on the assessment and payment of administrative fines.
+The power to impose an administrative fine becomes time-barred after two years. The time limit is calculated from the time when the contravention took place. The time limit is interrupted by the giving of prior notice of, or the making of a decision on, an administrative fine.
+Decisions made under this provision may be appealed to the National Appeals Body for the Health Service.
+@@ 34 § 25-7
+# Loss of the right to practise at the expense of the national insurance (authority of the Directorate of Labour and Welfare)
+The Directorate of Labour and Welfare may make a decision that remuneration shall not be paid for treatment or a service that is performed under this Act if a practitioner or service provider intentionally or with gross negligence
+a. is guilty of unjustified payment from the national insurance,
+b. does not fulfil statutory duties, or
+c. gives misleading information or statements that may lead to unjustified payment of national insurance benefits.
+A decision under the first sentence is given legal effect for all the benefit areas of the Act. The decision may be given effect for up to five years.
+The Directorate of Labour and Welfare may make a decision that remuneration shall not be paid for treatment or a service that is performed in accordance with the National Insurance Act, with the exception of chapter 5, if a practitioner or service provider is negligently guilty of matters as mentioned in the first paragraph. The decision may be given effect for up to three years.
+Benefit is not paid on the basis of a statement or opinion from a practitioner or service provider who has been deprived of the right to practise at the expense of the national insurance in the area concerned under this section or § 25-6. The Directorate of Labour and Welfare may grant exemptions if it would be unreasonable not to grant benefit.
+Decisions under this section are individual decisions that may be appealed to NAV Appeals (NAV Klageinstans) or to the body that the Directorate of Labour and Welfare decides.
+@@ 35 § 25-7a
+# Formal warning
+The Directorate of Labour and Welfare may, in the less serious cases of breach of trust as mentioned in § 25-7 first or second paragraph, make a decision to give a practitioner or service provider a formal warning that the person concerned may be deprived of the right to practise at the expense of the national insurance.
+Decisions on a formal warning are individual decisions that may be appealed to NAV Appeals (NAV Klageinstans) or to the body that the Directorate of Labour and Welfare decides.
+@@ 36 § 25-8
+# Recovery of documents that have been lent out
+When case documents are lent out, a time limit should be set. If the case documents are not returned in due time, the claim for return is a special basis for enforcement under chapter 13 of the Enforcement Act.
+@@ 37 § 25-9
+# The Labour and Welfare Administration's duty to provide information on expected earned income
+Notwithstanding the duty of confidentiality and without remuneration, the Labour and Welfare Administration has a duty, at the request of occupational pension schemes and insurance companies, to give information on expected earned income under § 17 A-6.
+@@ 38 § 25-10
+# The employer's and the principal's duty to provide information
+The Ministry may issue regulations providing that employers and principals shall, without being asked, give information as mentioned in § 21-4 under the rules in the Employer Reporting Act. The same applies to information that employers and principals are ordered to give pursuant to other Acts under which tasks are assigned to the Labour and Welfare Administration.
+The Ministry may issue regulations providing that the employer or the principal shall state whether the payment or the advantage to the employee or the freelancer is for a deviating period.
+@@ 39 § 25-11
+# Duty to provide information to the child welfare service
+Everyone who serves in the national insurance bodies shall in their work be attentive to circumstances that may lead to measures by the child welfare service.
+Everyone who serves in the national insurance bodies shall, notwithstanding the duty of confidentiality, report to the child welfare service without undue delay
+a. when there is reason to believe that a child is being or will be ill-treated, subjected to serious deficiencies in the daily care or other serious neglect,
+b. when there is reason to believe that a child has a life-threatening or other serious illness or injury and is not being brought for examination or treatment,
+c. when there is reason to believe that a child with a disability or a child in special need of help is not having his or her special need for treatment or training met,
+d. when a child exposes his or her development to serious danger by committing serious or repeated offences, by problematic use of intoxicants, or by other markedly harmful acts,
+e. when there is reason to believe that a child is being or will be exploited for human trafficking.
+Everyone who serves in the national insurance bodies also has a duty to give information upon an order in accordance with § 13-4 of the Child Welfare Act.
+@@ 40 § 25-12
+# Penalty for giving incorrect information and for not giving necessary information
+Anyone who, against better knowledge, gives incorrect information, or withholds information that is important for rights or duties under this Act, is punished by fines if the matter does not come under a stricter penal provision.
+Anyone who pursuant to this Act has been ordered to give information and notifications, but who intentionally or negligently omits to do so, is punished in the same way.
+@@ 41 § 25-13
+# Trial activity – departure from the Act
+The Ministry may consent to departures from the provisions in this Act in connection with trial activity. The trial activity must be well founded professionally and financially.
+The departure must not entail that individuals have their rights restricted or are subjected to greater duties than what follows from the Act.
+The Ministry issues regulations on trial activity, and may in this connection decide that expenses for both private and public treatment in connection with the follow-up of persons on sick leave may be covered by the national insurance.
+@@ 42 § 25-14
+# Relationship to future legislation
+Rights under this Act may be amended, restricted or repealed by a later Act.
+@@ 43 § 25-15
+# Regulations
+The Ministry issues regulations on the implementation of this Act.
+The Ministry issues regulations on the calculation of capital values.

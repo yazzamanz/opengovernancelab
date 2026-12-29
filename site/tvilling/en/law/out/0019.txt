@@ -1,0 +1,359 @@
+@@ 0 § 13a-1
+# Duty to provide information
+The Ministry, the aviation authority or others performing tasks on their behalf may order the following persons to provide information that is necessary for the performance of their tasks under this Act, or under regulations and individual decisions issued pursuant to the Act:
+1. the owner or operator of an aircraft,
+2. the holder of, or persons performing service or work for
+a. undertakings that carry on commercial aviation activities as mentioned in chapter VIII,
+b. undertakings that own or operate an approved landing site or other aviation facility,
+c. undertakings that provide services at airports other than those mentioned in letter b, or other undertakings that use airports,
+d. undertakings approved under § 4-10,
+e. other undertakings that operate with approval under this Act or regulations issued pursuant to it, and
+3. persons who have relevant information about contravention of rules issued pursuant to § 10-42 first paragraph in an EEA country.
+The Ministry may impose a duty to provide information as mentioned in the first paragraph by regulations. Regulations may also provide that the information shall be given to a foreign or international authority or organisation if this is compatible with § 13 a-2.
+@@ 1 § 13a-2
+# Duty of confidentiality
+Any person who performs service or work for a body that has been assigned tasks of public authority in or pursuant to this Act has a duty of confidentiality under the Public Administration Act concerning what they become aware of in the performance of their work.
+Information that is subject to a duty of confidentiality under the first paragraph may be passed on to foreign and international authorities and organisations when this follows from international agreements or obligations. The same applies when the information is of material importance to such an authority or organisation, and the body concerned is subject to a duty of confidentiality of at least the same scope as the body disclosing the information. This provision does not apply to information received in accordance with the rules in chapter XII.
+@@ 2 § 13a-3
+# Orders for rectification and change, etc.
+The aviation authority may issue orders for the rectification or cessation of matters contrary to this Act, regulations issued pursuant to the Act and decisions made pursuant to the Act, and lay down conditions that must be fulfilled for the activity to be in accordance with such requirements. In such cases the rules of the Public Administration Act on individual decisions shall be followed.
+This section does not restrict the authority of the aviation authority under other provisions of the Act.
+@@ 3 § 13a-4
+# Coercive fine
+To ensure that duties, prohibitions, orders or requirements that follow from this Act, regulations issued pursuant to the Act or decisions made pursuant to the Act are complied with, the aviation authority may set a continuous coercive fine payable to the State until the matter has been rectified. The aviation authority decides when the coercive fine shall begin to run.
+The Ministry may by regulations lay down further rules on the imposition of coercive fines, including that a coercive fine shall begin to run automatically, or at a specified amount, when particular duties, prohibitions, orders or requirements as mentioned in the first paragraph are not complied with.
+@@ 4 § 13a-5
+# Administrative fine
+The aviation authority may order an administrative fine to be paid to the Treasury by any person who:
+1. has contravened, or failed to comply with, § 2-2, § 4-1 second and third paragraphs, § 4-4 first and second paragraphs, §§ 4-6 or 4-7, § 5-1 first and third paragraphs, § 5-3, § 5-5, § 5-7, § 5-8, § 6-1 first paragraph, § 6-2, § 6-3 third paragraph, § 6-7, § 6-10, § 7-1 first paragraph, § 7-15 first paragraph, § 7-19, § 7-25 second paragraph, § 7-28, § 7-29 second paragraph, § 8-1 first and second paragraphs, §§ 8-8, 9-2, 9-5, 9-7, 10-3, 10-4, 10-5, 10-6 or 10-8, § 10-38 a first and second paragraphs, § 10-45, § 11-2 first paragraph, § 12-9 or Article 16 no. 9 of the Reporting Regulation.
+2. has used an aircraft despite the fact that the certificate of airworthiness or environmental certificate is invalid or has been declared invalid under § 4-5 first or second paragraph.
+3. constructs, operates or holds a landing site without a licence as mentioned in § 7-5 first paragraph or contrary to a licence as mentioned in § 7-7 if the licence contains provisions whose purpose is to reduce noise or regulate the volume of traffic.
+4. operates a landing site without, or contrary to the requirements for, technical and operational approval as mentioned in § 7-11 first, third and fifth paragraphs.
+5. uses information contrary to §§ 12-10 or 12-11.
+6. has contravened, or failed to comply with a decision made pursuant to, regulations issued pursuant to § 4-1 second paragraph, § 4-10, § 5-1 second paragraph, § 5-3, § 5-4 first paragraph, §§ 6-2, 6-12, 7-1 or 7-3, § 7-4 – including for breach of the national performance plan under the rules on a single European sky, § 7-5 fourth paragraph, §§ 7-11 or 7-22, § 7-24 first paragraph, §§ 7-25, 7-29, 8-8, 8-9, 8-10, 9-1, 9-1 a or 9-2, § 9-3 second paragraph, §§ 9-4, 9-5, 9-7, 10-41 a, 10-42, 10-45, 12-9, 13-3, 13-4 or 15-2 if it is laid down in the regulations concerned that the contravention shall be capable of being sanctioned under this section.
+7. has contravened, or failed to comply with a decision made pursuant to, regulations issued pursuant to § 16-1 if these concern time slots (slots), market access for airport services, operating permits (licences), lease agreements for aircraft, the right to establish and operate air routes, requirements for information and equal treatment in the sale of air tickets, the rules on requirements to inform passengers of the identity of the airline performing a carriage or the rules on a single European sky, if it is necessary in order to implement the EEA Agreement and it is laid down in the regulations concerned that the contravention shall be capable of being sanctioned under this section.
+8. has contravened, or failed to comply with, a decision made pursuant to § 4-3, § 7-5 first paragraph, §§ 7-6 or 7-7, § 7-11 third paragraph, § 7-15 first paragraph, § 9-3 first paragraph or § 13-1.
+9. has contravened, or failed to comply with, requirements or orders during supervision, inspection or examination as mentioned in §§ 4-2, 4-8 or 5-2, § 5-8 second paragraph, § 7-2, § 7-26 third paragraph, § 7-27 second and third paragraphs, § 9-8, § 10-42 second paragraph letter a and § 13 a-3.
+10. has failed to comply with an order to provide information pursuant to § 7-26, § 7-27 second and third paragraphs, § 9-8, § 10-42, § 13 a-1, or who provides incorrect information in response to such an order.
+Natural persons may be subjected to an administrative fine only for intentional or negligent contraventions. An undertaking may not be subjected to an administrative fine if the contravention is due to circumstances beyond the control of the undertaking.
+In the assessment of whether an administrative fine shall be imposed, and in determining its amount, particular weight shall be given to
+a. how seriously the contravention has violated the interests the Act protects,
+b. the degree of guilt,
+c. whether the offender could have prevented the contravention by guidelines, instruction, training, control or other measures,
+d. whether the contravention was committed to promote the interests of the offender,
+e. whether the offender has had or could have obtained any advantage from the contravention,
+f. whether there is repetition,
+g. whether other sanctions as a result of the contravention are imposed on the offender or any person who has acted on behalf of the offender, including whether a penalty has been imposed on any individual,
+h. the financial capacity of the offender, and
+i. whether the imposition of an administrative fine could create fear of negative consequences of providing information to be used for accident prevention work to public authorities or to internal company reporting schemes.
+The administrative fine falls due for payment two months after the decision is made. The Civil Aviation Authority may waive an administrative fine imposed if special reasons connected with the imposition so indicate. If the offender brings an action against the State to have the decision reviewed, its enforceability is suspended. The court may review all aspects of the case.
+The right to impose a fine becomes time-barred after 5 years. The time limit is interrupted when the aviation authority notifies the possible offender that he or she is suspected of a contravention as mentioned in the first paragraph.
+The Ministry may issue regulations on the determination of the amount of administrative fines.
+@@ 5 § 13a-6
+# Authority conferred on the EFTA Surveillance Authority
+The EFTA Surveillance Authority may impose on undertakings, associations of undertakings or natural persons financial sanctions as mentioned in Article 84 of Regulation (EU) 2018/1139 of 4 July 2018 on common rules in the field of civil aviation and establishing a European Union Aviation Safety Agency, and amending Regulations of the European Parliament and of the Council (EC) No 2111/2005, (EC) No 1008/2008, (EU) No 996/2010 and (EU) No 376/2014, and Directives of the European Parliament and of the Council 2014/30/EU and 2014/53/EU, and repealing Regulations of the European Parliament and of the Council (EC) No 552/2004 and (EC) No 216/2008 and Council Regulation (EEC) No 3922/91 as incorporated into the EEA Agreement Annex XIII, chapter VI, point 66zb. The EFTA Court may review decisions as mentioned in the first sentence in accordance with Article 84 no. 5 of the Regulation.
+The Ministry may issue regulations on the implementation of provisions that supplement the provision mentioned in the first paragraph.
+@@ 6 § 13a-7
+# Recourse by the State, etc.
+If the State, in accordance with an international agreement, incurs expenses as a result of an aircraft being used for Norwegian account outside the Realm, the ministry concerned may, in so far as not otherwise laid down in the conditions for a licence or permit under chapter VIII, claim reimbursement of the expenses from the owner or operator of the aircraft.
+@@ 7 § 13a-8
+# Collection of coercive fines, fees, charges, etc.
+Fees set under § 3-1 second paragraph, charges under § 7-26, fees under § 13-8, a final decision on a coercive fine under § 13 a-4 or an administrative fine under § 13 a-5 and financial sanctions under § 13 a-6 constitute grounds for enforcement of an attachment. The same applies to reimbursement amounts to which the State is entitled under this Act.
+The collection of claims as mentioned in the first paragraph may be assigned to the Collection Authority.
+@@ 8 § 14-1
+# Contravention of § 2-2
+If the owner or operator of an aircraft that:
+1. is not Norwegian,
+2. does not have foreign nationality as mentioned in § 2-2 first paragraph nos. 2 and 3, or
+3. does not have a special permit from the aviation authority,
+uses the aircraft for aviation within Norwegian territory, he shall be punished by fines or imprisonment for up to 1 year. The owner or operator of an aircraft who exceeds the conditions of a permit granted as mentioned in no. 3 above shall be punished in the same way.
+@@ 9 § 14-2
+# Contravention of § 2-4
+If the owner or operator of an aircraft uses it for aviation contrary to § 2-4 first paragraph, or breaches conditions set for a permit under § 2-4 second paragraph, he shall be punished by fines or imprisonment for up to 1 year.
+@@ 10 § 14-3
+# Provision of incorrect information, etc.
+Any person who gives incorrect or incomplete information when he notifies an aircraft for registration or petitions for its deletion from the register, or when he applies for a permit under § 3-2 second paragraph, shall be punished by fines or by imprisonment for up to 6 months.
+Any person who fails to give the registration authority a notification that is required in this Act, or who gives an incorrect or incomplete notification, shall be punished in the same way.
+@@ 11 § 14-4
+# Contravention of requirements for nationality and registration marks, etc.
+Any person who without authorisation removes a nationality or registration mark or other prescribed mark from an aircraft or provides the aircraft with an incorrect mark shall be punished by fines or by imprisonment for up to 1 year.
+If the owner or operator of an aircraft uses it for aviation although it lacks nationality or registration marks or has incorrect marks, he shall be punished in the same way as mentioned in the first paragraph.
+@@ 12 § 14-5
+# Lack of environmental worthiness, etc.
+If the owner or operator of an aircraft uses it for aviation although it is not airworthy or environmentally worthy or duly manned, equipped or loaded for the journey for which it is intended, or for other reasons is not in such a condition that it satisfies the requirements of safety, he shall be punished by fines or by imprisonment for up to 2 years, provided that permission for the use has not been given pursuant to this Act.
+@@ 13 § 14-6
+# Contravention of safety provisions, etc.
+Any person who, in the building of aircraft or the manufacture of accessories or spare parts or during the performance of maintenance, repair or alteration work, displays unjustifiable conduct and thereby causes a danger that the aircraft may be used without satisfying the requirements of safety shall be punished by fines or by imprisonment for up to 2 years. Any person who displays unjustifiable conduct as mentioned in the equipping, loading or other preparation of aircraft shall be punished in the same way.
+@@ 14 § 14-7
+# Lack of insurance, etc.
+If the owner or operator of an aircraft uses it for aviation although the prescribed insurance or other security as mentioned in § 11-2 does not exist for the aircraft, he shall be punished by fines or imprisonment for up to 1 year.
+If he uses the aircraft for aviation without an aircraft document that is required under this Act or regulations issued pursuant to it, he shall be punished by fines or by imprisonment for up to 6 months.
+@@ 15 § 14-8
+# Liability of the pilot-in-command
+A pilot-in-command who undertakes a flight with the aircraft under such circumstances as are mentioned in §§ 14-1, 14-4 second paragraph, 14-5 or 14-7 shall be punished in the same way as laid down for the owner or operator.
+@@ 16 § 14-9
+# Contravention of the certification provisions
+If any person serves on an aircraft without having a valid certificate or permit that is required under this Act, or – in cases where such a document is not necessary – without satisfying the conditions laid down for the service, he shall be punished by fines or by imprisonment for up to 1 year.
+@@ 17 § 14-10
+# Neglect of duty
+If any person who has undertaken to serve on an aircraft fails to take up the service or evades continued service, he shall be punished by fines or by imprisonment for up to 3 months.
+If any person belonging to the crew of an aircraft fails without valid reason to report for duty at the right time, or if he leaves the service without permission, he shall be punished by fines.
+@@ 18 § 14-11
+# Refusal to obey orders by passengers and crew
+If any person belonging to the crew of an aircraft does not obey the order of a superior in the course of duty, he shall be punished by fines or imprisonment for up to 3 months.
+Passengers who act contrary to § 6-3 third paragraph shall be punished by fines or imprisonment for up to 6 months or by both.
+If a crew member or passenger has by the refusal to obey exposed the aircraft or human life to danger, or if he has persisted in it despite repeated orders, or if there are otherwise especially aggravating circumstances, imprisonment for up to 3 years may be imposed.
+@@ 19 § 14-12
+# Contravention of § 6-11 and § 6-12, cf. §§ 4-11 and 7-4 a
+Any person who serves on board contrary to the provisions of § 6-11 or § 6-12 shall be punished by fines or by imprisonment for up to 2 years. If any person has served under the influence of alcohol or another intoxicating or narcotic substance or has contravened the provisions of § 6-12 third paragraph, a sentence of imprisonment shall be imposed, unless there are especially mitigating circumstances. Complicity is not punishable.
+The first paragraph applies correspondingly to any person who contravenes regulations issued pursuant to § 4-11 or § 7-4 a.
+@@ 20 § 14-13
+# Contravention of regulations under §§ 9-1, 9-1 a and 9-2
+Any person who contravenes any regulations issued by the Ministry for the avoidance of collisions between aircraft or of other aviation accidents or otherwise to safeguard against dangers and nuisances resulting from aviation shall be punished by fines or by imprisonment for up to 2 years.
+Any person who contravenes airspace restrictions established pursuant to § 9-1 a first and second paragraphs shall be punished by fines or by imprisonment for up to 2 years.
+Any person who deviates from an airway laid down under § 9-2, or who contravenes regulations issued by the Ministry on aircraft that are to cross the border of the Realm, shall be punished by fines or by imprisonment for up to 1 year. Any person who intentionally or negligently and without right flies an aircraft into a zone established to protect temporary or permanent installations or devices for exploration for or exploitation, storage or transport of subsea natural resources shall be punished by fines or imprisonment for up to 3 months.
+Any person who contravenes any regulations issued by the Ministry on operational matters shall be punished by fines or imprisonment for up to 2 years
+@@ 21 § 14-14
+# Flying an aircraft contrary to regulation
+Any person who, while flying an aircraft in an airway or another area where air traffic is subject to special regulation, fails to comply with or acts contrary to an instruction from traffic control that he has a duty to follow shall be punished by fines or by imprisonment for up to 2 years.
+A pilot-in-command who contravenes the provisions on the duty to land in § 9-3 shall be punished in the same way.
+@@ 22 § 14-15
+# Contravention of § 9-4
+If the owner or operator of an aircraft contravenes the provisions of § 9-4 first paragraph on the carriage of war material, or provisions issued under the second paragraph of the same section on the carriage of other goods, he shall be punished by fines or by imprisonment for up to 1 year.
+A pilot-in-command who undertakes a flight with the aircraft when it is used for such unlawful carriage as is mentioned in the first paragraph shall be punished in the same way.
+@@ 23 § 14-16
+# Contravention of § 2-3
+Any person who contravenes regulations issued by the King under § 2-3 shall be punished by fines or by imprisonment for up to 2 years.
+@@ 24 § 14-17
+# Contravention of § 6-8, etc.
+If an aircraft is in distress, and the pilot-in-command fails to do what is in his power to preserve the aircraft, persons on board or goods, or what is otherwise incumbent on him under § 6-8, he shall be punished by fines or by imprisonment for up to 1 year.
+@@ 25 § 14-18
+# On contraventions that may expose aircraft or goods to seizure, etc.
+If any person belonging to the crew of an aircraft, by smuggling or in another way contrary to the duties of service, exposes aircraft or goods to being seized or detained by a Norwegian or foreign authority, he shall be punished by fines or by imprisonment for up to 6 months.
+@@ 26 § 14-19
+# On contravention of provisions on aircraft documents, etc.
+If a pilot-in-command or another crew member fails to do what is incumbent on him with regard to drawing up, keeping or storing aircraft documents or carrying aircraft documents, a certificate or another document on board, he shall be punished by fines or by imprisonment for up to 3 months.
+If he makes an incorrect entry in an aircraft document, or if he in another way causes such a document to have incorrect content, he shall be punished by fines or by imprisonment for up to 1 year.
+@@ 27 § 14-20
+# Contravention of duties of service, etc.
+A pilot-in-command or another crew member who, without the matter falling under §§ 14-1 – 14-19, repeatedly or in an improper manner contravenes his duties of service or otherwise displays improper conduct in the service shall be punished by fines.
+@@ 28 § 14-21
+# Sanctions for the use of a landing site that is not approved, etc.
+If the holder of a landing site or another aviation facility allows the facility to be used although it does not satisfy the requirements laid down, or – in cases where approval by the aviation authority is required – although such approval does not exist, he shall be punished by fines or by imprisonment for up to 1 year.
+If the holder contravenes the provision in § 7-28, he shall be punished by fines.
+@@ 29 § 14-22
+# Contravention of §§ 7-12 – 7-15 and 7-22
+Any person who exceeds restrictions on use laid down under §§ 7-12 – 7-15, or contravenes provisions laid down pursuant to § 7-22, shall be punished by fines or by imprisonment for up to 3 months.
+@@ 30 § 14-23
+# Contravention of the licence requirement
+If any person carries on aviation activities or other activities without having a licence, permit or approval that is required under this Act or regulations issued pursuant to it, he shall be punished by fines or imprisonment for up to 6 months.
+The same applies to any person who, in the exercise of such activities, contravenes or disregards conditions set for such a licence, permit or approval.
+Any person who contravenes regulations issued pursuant to § 8-8 third paragraph shall be punished by fines or imprisonment for up to 6 months.
+@@ 31 § 14-23a
+# Contravention of Regulation (EC) No 1008/2008 on common rules for the operation of air services in the Community
+Any person who intentionally or negligently does the following contrary to the EEA Agreement Annex XIII no. 64 a (Regulation (EC) No 1008/2008 on common rules for the operation of air services in the Community) shall be punished by fines or imprisonment for up to 6 months:
+1. performs carriage without a valid licence as mentioned in Article 3.
+2. fails to fulfil the requirement to be insured in Article 11.
+3. uses a leased aircraft without consent as mentioned in Article 13.
+4. performs air transport contrary to an exclusive right granted pursuant to Article 16.
+5. flies contrary to traffic-regulating provisions as mentioned in Article 19 or environmental provisions as mentioned in Article 20.
+6. fails to fulfil the requirements for information and non-discrimination in Article 23.
+@@ 32 § 14-24
+# Contravention of § 13-1
+Any person who acts contrary to a prohibition under § 13-1 against an aircraft leaving a landing site shall be punished by fines or by imprisonment for up to 6 months. Attempts shall be punished in the same way.
+@@ 33 § 14-25
+# Obstruction of a supervisory authority, etc.
+Any person who obstructs the performance of an inspection, supervision or other examination under this Act or regulations issued pursuant to it, or who fails to provide assistance in such an examination when this is required pursuant to the Act or the regulations, shall be punished by fines or by imprisonment for up to 3 months. The same applies to any person who, contrary to the rules in § 12-14, removes or touches an aircraft, wreckage or anything else after an aviation accident.
+@@ 34 § 14-26
+# Contravention of an order to assist in search or rescue measures, etc.
+If any person who has been ordered to assist in search or rescue measures under regulations issued pursuant to § 12-6 fails to report for duty or in another way contravenes his duties, he shall be punished by fines.
+@@ 35 § 14-27
+# Failure to fulfil the duty to notify, etc.
+Any person who, in cases other than those mentioned in § 14-3, fails to give a warning, report, notification or other information that is required to be given under this Act or regulations issued pursuant to it, or who gives incorrect or incomplete information, shall be punished by fines or imprisonment for up to 6 months. The same applies to any person who fails to comply with an order to provide information pursuant to § 13 a-1, or who gives incorrect or incomplete information in response to such an order.
+Punishment under this section does not apply to contravention of the provisions of chapter X.
+@@ 36 § 14-28
+# Failure to surrender an environmental certificate, etc.
+Any person who fails to surrender a certificate of nationality and registration, certificate of airworthiness, environmental certificate, personal certificate or other document in cases where surrender is required in this Act or demanded pursuant to it shall be punished by fines.
+@@ 37 § 14-29
+# Contravention of regulations issued pursuant to this Act
+Any person who contravenes regulations issued pursuant to this Act shall be punished by fines or by imprisonment for up to 3 months, unless the matter is covered by another penal provision in this chapter.
+@@ 38 § 14-29a
+# Flying an unmanned aircraft
+Any person who by flying an unmanned aircraft disturbs the safe operation of another aircraft or an airport, or who in another way causes a danger of loss of human life or injury to body or damage to property or the environment, shall be punished by fines or imprisonment for up to 2 years.
+@@ 39 § 14-30
+# Increased penalty in the event of loss of human life or considerable injury to body or health.
+If a contravention as mentioned in §§ 14-5, 14-6, 14-8, 14-11 – 14-14, 14-17 or 14-20 – 14-22 results in loss of human life or considerable injury to body or health or damage to property, imprisonment for up to 5 years may be imposed.
+The same applies to a contravention as mentioned in § 14-7, if any person suffers considerable financial loss as a result of the prescribed insurance or other security not having existed.
+@@ 40 § 14-31
+# Negligent contravention
+If a contravention as mentioned in §§ 14-1 – 14-29 is committed through negligence, the penalty is fines or imprisonment for up to 6 months, provided, however, that in no case may a stricter penalty be imposed than that laid down for an intentional contravention. This does not apply to a contravention as mentioned in § 14-11 second paragraph.
+@@ 41 § 14-32
+# Loss of the right to fly aircraft
+If a penalty is imposed on a person who has the right to fly, loss of the right to fly aircraft for a specified period or for ever may be imposed in the same judgment or optional penalty writ, if the consideration of aviation safety or the public interest otherwise so requires.
+The loss of the right to fly shall be set for at least 2 years if a penalty is imposed on the holder of the right for contravention of § 6-11 or § 6-12 third paragraph.
+If a penalty has previously been imposed on the holder of the right for contravention of § 6-11 or § 6-12 third paragraph, and a penalty is imposed on him for a new contravention of § 6-11 or § 6-12 third paragraph committed no later than 5 years after the sanction was imposed for the previous contravention, the right to fly aircraft for which a certificate is required shall be withdrawn for ever.
+The Ministry may issue regulations with further rules on determining how long loss of the right to fly shall last.
+If the police find that the pilot of an aircraft is with reasonable grounds suspected of a criminal offence that may entail loss of the right to fly aircraft for which a certificate is required, a police officer may temporarily revoke the right to fly and take the certificate from the person concerned. The question of maintaining the temporary revocation of the right to fly and the seizure shall as soon as possible be submitted to an official belonging to the prosecuting authority. The decision shall be in writing. If the suspect does not consent to the temporary revocation of the right to fly and the seizure, the question must within 3 weeks be sent to the district court for decision.
+When loss of the right to fly has been decided with final and binding effect or a decision has been made on temporary revocation of the right to fly aircraft and temporary seizure of the certificate, the holder of the right has a duty to hand over the certificate to the police immediately.
+@@ 42 § 14-33
+# Persons other than the owner or operator at whom the penal provisions are directed
+Penal provisions in this chapter that are directed at the owner or operator of an aircraft, at the holder of a landing site or another aviation facility or at the holder of an enterprise as mentioned in §§ 14-23 and 14-23 a also apply to subordinates, when they in their service commit an offence in the manner mentioned in the penal provision concerned. What is laid down here applies correspondingly to board members and other elected representatives in companies and other legal persons.
+@@ 43 § 14-34
+# Limitation
+If an investigation is carried out under § 12-12, the right to institute criminal proceedings becomes time-barred after 5 years at the earliest.
+@@ 44 § 15-1
+# Special exceptions from this Act
+For unmanned aircraft or aircraft that are not propelled by an engine, or that are otherwise of a special nature, the Ministry may make exceptions from the provisions of this Act or issue special regulations, in so far as this is not questionable out of consideration for aviation safety or for other reasons. However, no change may be made to provisions of a private law or criminal law nature.
+The Ministry may issue regulations on devices that are intended to move in the air, but that cannot be regarded as aircraft.
+@@ 45 § 15-2
+# Application of the Act to foreign aircraft
+The Ministry may decide that a foreign aircraft that has a Norwegian operator shall be subject to certain of the provisions of the Act and the regulations that apply to Norwegian aircraft.
+As regards contraventions of the provisions concerned, such an aircraft is regarded as Norwegian under § 4 of the Penal Code.
+The Ministry may decide that certain provisions of the Act and the regulations that apply to Norwegian aircraft shall not be applied to a Norwegian aircraft that by agreement has a foreign operator, provided that the aircraft is instead made subject to corresponding rules in the foreign state concerned.
+@@ 46 § 15-3
+# The aviation authority
+The Ministry decides which authority shall be the aviation authority under this Act.
+The Ministry may decide that competence to make individual decisions under provisions laid down in or pursuant to this Act may be delegated to aviation associations, companies that are directly or indirectly wholly owned by the State, and private experts. In connection with delegation under the first sentence, a body in the ordinary aviation administration shall at the same time be designated as the appeals body for such individual decisions.
+The aviation authority may have inspection and supervision carried out by a Norwegian or foreign expert whom it appoints, or by a foreign authority.
+@@ 47 § 15-4
+# The Ministry's competence to issue regulations
+The Ministry may issue regulations for the implementation and supplementation of the foregoing provisions of this Act.
+The Ministry may issue regulations on rules of case processing to supplement the rules in the Services Act for the approval of an authorised workshop, including on the time limit for case processing and the legal effects of exceeding the time limit. Exceptions from § 11 second paragraph of the Services Act may be made only when justified by overriding reasons in the public interest, including consideration for the interests of private persons that merit protection. The rules of case processing may depart from the rules in the Public Administration Act.
+@@ 48 § 16-1
+# Authority to issue regulations – the EEA Agreement
+The King may issue regulations on the implementation of the EEA Agreement in the field of aviation, including rules on licence requirements, market access (tenders for regional aviation), time slots, fares and rates in air traffic, a compensation scheme for denied boarding in scheduled aviation, harmonisation of technical requirements and administrative procedures, cargo flights and on the sharing of seat capacity between air carriers.
+Rules issued pursuant to the first paragraph shall take precedence over the general provisions of the Act, including rules on licences for commercial and scheduled traffic (scheduled air services).
+@@ 49 § 16-2
+# Authority to issue regulations – the EFTA Convention
+The Ministry may issue regulations on the implementation of the EFTA Convention of 21 June 2001, with subsequent amendments, in the field of aviation.
+Rules issued pursuant to the first paragraph shall take precedence over the general provisions of the Act.
+@@ 50 § 16-3
+# Authority to issue regulations – the ECAA Agreement
+The Ministry may issue regulations on the implementation of the ECAA Agreement (European Common Aviation Area) of 9 June 2006 with subsequent amendments on the establishment of a common European aviation market.
+Rules issued pursuant to the first paragraph shall take precedence over the general provisions of the Act.
+@@ 51 § 17-1
+# Requirement of Norwegian nationality
+In order for an aircraft to be capable of being used for Norwegian military aviation, it must either have Norwegian nationality under § 17-2 or fall under the provision in § 17-11.
+@@ 52 § 17-2
+# Definition
+An aircraft is regarded as a Norwegian military aircraft:
+1. when it is entered in the military aircraft register,
+2. when it is temporarily used for military aviation in accordance with § 17-10.
+@@ 53 § 17-3
+# On the military aircraft register
+The military aircraft register is kept by the military authority that the King decides.
+An aircraft that is entered in the civil aircraft register may not be entered in the military register before it has been deleted from the civil register.
+The King issues further regulations on the military register and on the conditions for and the procedure for registration.
+Military aircraft shall be marked in accordance with rules issued by the King.
+@@ 54 § 17-4
+# Requirements for manning and airworthiness
+Norwegian military aircraft shall with regard to airworthiness and manning satisfy the requirements laid down by the King.
+@@ 55 § 17-5
+# Requirements for landing sites, etc.
+Landing sites and other aviation facilities for military use shall satisfy the requirements laid down by the King, and be approved by the authority the King decides.
+@@ 56 § 17-6
+# Provisions that also apply to military aviation
+The provisions laid down above in §§ 5-8, 6-11, 6-12, 6-13, §§ 7-12 to 7-22, §§ 7-24, 11-1 and 13-1 apply correspondingly to Norwegian military aviation.
+@@ 57 § 17-7
+# Regulations that also apply to military aviation
+Regulations issued pursuant to §§ 7-3, 7-4 and 9-1 shall also apply to Norwegian military aviation in so far as not otherwise decided by the King.
+@@ 58 § 17-8
+# Other provisions concerning military aviation
+The King may lay down that provisions in the first part of this Act other than those mentioned above shall also apply correspondingly to Norwegian military aviation.
+@@ 59 § 17-9
+# Right of access to aircraft documents
+Any person for whom it is of legal interest may demand to be made acquainted with the contents of aircraft documents for Norwegian military aircraft, unless the military authority concerned finds that the contents must be kept secret for reasons of military security.
+@@ 60 § 17-10
+# Use of civil aircraft for military aviation
+Notwithstanding what is laid down in the first part, an aircraft entered in the civil aircraft register may temporarily be used for Norwegian military aviation, provided that the aircraft is provided with a special additional mark and the aviation authority has been notified in advance.
+During the period of use the aircraft is still subject to the rules in chapter III. When the use has ceased, notification shall be sent to the aviation authority.
+@@ 61 § 17-11
+# Use of foreign aircraft for military aviation
+The rules laid down above in this chapter also apply, as far as they are appropriate and an international agreement does not prevent it, when a foreign aircraft is used by the Norwegian State for military aviation.
+@@ 62 § 17-12
+# Competence to issue regulations
+The King may issue further regulations for the implementation and supplementation of the foregoing rules in this chapter, including that a military authority may take the place of the aviation authority in the enforcement of the provisions of the first part that apply to Norwegian military aviation.
+@@ 63 § 17-13
+# Authority to issue regulations
+The King may issue additional regulations on Norwegian military aviation.
+@@ 64 § 17-14
+# On the access of foreign aircraft to Norwegian territory
+The King decides whether and on what conditions aircraft used for military aviation by a foreign state or international organisation may be given access to Norwegian territory.
+In so far as not otherwise provided by regulations laid down under the first paragraph, and an international agreement or principles of international law do not prevent it, the rules laid down above on Norwegian military aviation shall apply correspondingly to foreign military aviation within Norwegian territory.
+@@ 65 § 17-15
+# On penalties
+Any person who contravenes any provision laid down or made applicable pursuant to §§ 17-1 – 17-13 shall be punished under the rules in chapter XIV.
+Punishment under the first paragraph does not apply where the matter is covered by the Military Penal Code, unless it concerns contravention of the provisions §§ 6-11, cf. 17-6.
+@@ 66 § 17-16
+# Contravention of § 17-14
+Any person who contravenes any provision laid down or made applicable pursuant to § 17-14 shall be punished under the rules in chapter XIV.
+@@ 67 § 18-1
+# Norwegian state aviation with a public law purpose
+For Norwegian state aviation that exclusively has a public law purpose, but is not military, the provisions of the first part of this Act apply correspondingly, with the exception, however, of §§ 11-2 and 12-3 third and fourth paragraphs.
+The King may for such aviation make additional exceptions from the provisions of the first part or issue special regulations. However, no change may be made to provisions of a private law or criminal law nature.
+@@ 68 § 18-2
+# On conditions (for aircraft with a foreign operator, etc.) for access to Norwegian territory
+The King decides whether and on what conditions aircraft used by a foreign state or international organisation for such a purpose as is mentioned in § 18-1 may be given access to Norwegian territory.
+In so far as not otherwise provided by regulations laid down under the first paragraph, and an international agreement or principles of international law do not prevent it, the provisions of the first part of this Act, except for §§ 3-42 – 3-49, 11-2 and 12-3 third and fourth paragraphs, apply correspondingly to aviation within Norwegian territory with aircraft as mentioned in the first paragraph.
+@@ 69 § 19-1
+# Commencement
+This Act enters into force from the date the King decides.
+It may be decided that certain parts of the Act shall enter into force from an earlier time than others.
+@@ 70 § 19-2
+# Amendments to and repeal of other Acts
+From the time the King decides, the following Acts are repealed or amended as follows:
+1. Act of 16 December 1960 no. 1 on aviation is repealed.
+2. – – –
+@@ 71 § 19-3
+# On the Warsaw Convention, etc. and commencement
+As long as the original Warsaw Convention of 12 October 1929 has not ceased to be in force in relation to Norway, the Act of 12 June 1936 on carriage by aircraft and regulations issued pursuant to that Act shall continue to apply to international carriage by air when the place of departure and the place of destination under the contract of carriage are situated in Convention states that have not both acceded to the Hague Protocol, or when these places are situated in one Convention state that has not acceded to the Hague Protocol, and a stopping place in another state has been agreed, even if this is not a Convention state. Furthermore, the rules in § 10-25 of the Aviation Act, as the section read when adopted on 11 June 1993, apply correspondingly in cases as dealt with in this paragraph. The same applies to §§ 10-31 – 10-36 and 10-38 second paragraph second sentence as it read when adopted on 11 June 1993. Likewise, § 10-23 second paragraph, as it read when adopted on 11 June 1993, applies as regards carriage performed by a carrier other than the one that concluded the contract of carriage. The references in §§ 10-25, as the section read when the Act was adopted on 11 June 1993, and 10-31 – 10-36 to the provisions of chapter X apply instead to the corresponding provisions of the said Act of 12 June 1936 with associated regulations.
+To the extent that the Act of 12 June 1936 still applies, the second sentence of its § 8 second paragraph shall read: "In the event of delay, the notice shall be given no later than 14 days counted from the day on which the goods were delivered."
+As long as the Warsaw Convention with amendments under the Hague Protocol of 28 September 1955 has not ceased to be in force in relation to Norway, carriage by air covered by the Convention shall be governed by the provisions of the Act of 16 December 1960 on aviation chapter IX, as they read before the amendments by the Act of 18 December 1987 no. 94.
+In relation to a state that is bound by the Warsaw Convention as it reads under Montreal Protocol no. 4 of 25 September 1975, as regards the carriage of passengers and baggage the rules in the Act of 16 December 1960 on aviation chapter IX shall apply, as they read before the amendments by the Act of 18 December 1987 no. 94. As regards the carriage of goods, the rules in the Act of 16 December 1960 on aviation chapter IX shall apply, as they read after the amendments of 18 December 1987 no. 94.
+If the Warsaw Convention as it reads in its original form of 12 October 1929 or in its amended form through the Hague Protocol of 28 September 1955 ceases to apply between Norway and other states as a result of denunciation on the part of Norway, the Ministry shall make this publicly known.
+@@ 72 § 19-4
+# Transitional provisions
+Regulations issued pursuant to any provision that is repealed by this Act continue to apply, in so far as they are compatible with the Act, until they are, where relevant, repealed or amended pursuant to this Act. Regulations as mentioned in § 19-3 are governed by what is laid down there.
+@@ 73 § 19-5
+# References in other Acts
+References in other Acts to provisions that are repealed by this Act shall apply to the corresponding provisions of this Act.
+@@ 74 § luftl1-a1
+This Regulation implements the relevant provisions of the Montreal Convention in respect of the carriage of passengers and their baggage by air and lays down certain supplementary provisions. It also extends the scope of the provisions to include carriage by air within a single Member State [EEA State].
+@@ 75 § luftl1-a2
+1. In this Regulation:
+a. "air carrier" means an air transport undertaking with a valid licence,
+b. "EC [EEA] air carrier" means an air carrier with a valid licence issued by a Member State [EEA State] in accordance with the provisions of Regulation (EEC) No 2407/92,
+c. "person entitled to compensation" means a passenger or any person who under applicable law is entitled to bring a claim in respect of a passenger,
+d. "baggage" means, unless otherwise stated, both checked and unchecked baggage, as defined in Article 17 no. 4 of the Montreal Convention,
+e. "SDR" means a Special Drawing Right as laid down by the International Monetary Fund,
+f. "the Warsaw Convention" means the Convention for the Unification of Certain Rules Relating to International Carriage by Air, signed at Warsaw on 12 October 1929, or the Warsaw Convention as amended at The Hague on 28 September 1955 and the Convention supplementary to the Warsaw Convention done at Guadalajara on 18 September 1961,
+g. "the Montreal Convention" means the Convention for the Unification of Certain Rules Relating to International Carriage by Air, signed at Montreal on 28 May 1999.
+2. Concepts in this Regulation that are not defined in no. 1 shall be equivalent to the concepts in the Warsaw Convention.
+@@ 76 § luftl1-a3
+1. The liability of an EC [EEA] air carrier in respect of passengers and their baggage is governed by the provisions of the Montreal Convention that are relevant to that type of liability.
+2. The obligation of insurance laid down in Article 7 of Regulation (EEC) No 2407/92 as regards liability for passengers means a requirement that an EC [EEA] air carrier shall be insured for an amount that is sufficient to ensure that all persons entitled to compensation are paid the full amount to which they are entitled in accordance with this Regulation.
+@@ 77 § luftl1-a3a
+The supplementary sum that EC [EEA] air carriers may, in accordance with Article 22 no. 2 of the Montreal Convention, demand when a passenger makes a special declaration of interest in delivery of the baggage at the place of destination shall be set according to a tariff based on the additional costs of transporting and insuring the baggage concerned over and above the costs for baggage valued at or below the liability limit. The passengers shall on request be given information on the tariff.
+@@ 78 § luftl1-a5
+1. The EC [EEA] air carrier shall without delay, and under no circumstances later than 15 days after the identity of the person entitled to compensation has been established, make an advance payment that covers immediate economic needs and that is proportionate to the extent of the harm suffered.
+2. Subject to no. 1, the advance payment shall not be less than 16,000 SDR expressed in euro per passenger in the event of death.
+3. The making of an advance payment does not constitute recognition of liability, and the advance payment may be deducted from any amount subsequently paid on the basis of the liability of the EC [EEA] air carrier; the amount shall be repaid only in the cases mentioned in Article 20 of the Montreal Convention, or if the person who received the advance payment was not the person entitled to compensation.
+@@ 79 § luftl1-a6
+1. All air carriers shall, when they sell carriage by air in the Community [EEA], ensure that the passengers have access to a summary of the main provisions on liability for passengers and their baggage, including information on the time limits for bringing a claim for compensation and the possibility of making a special declaration concerning the baggage, at all points of sale, including sale by telephone and via the Internet. In order to comply with this information requirement, EC [EEA] air carriers shall use the document in the Annex. Such a summary or such a document cannot be used as a basis for a claim for compensation or the interpretation of the provisions of this Regulation or of the Montreal Convention.
+2. In addition to the information requirement laid down in no. 1, all air carriers shall, in connection with carriage by air provided or purchased in the Community [EEA], give all passengers written information on:
+- The limit applicable on this flight to the liability of the air carrier in the event of death or personal injury, if there is such a limit.
+- The limit applicable on this flight to the liability of the air carrier in the event of destruction, loss of or damage to baggage, together with a warning that if the value of the baggage exceeds this amount, the air carrier should be notified at check-in or the passenger should fully insure the baggage before departure.
+- The limit applicable on this flight to the liability of the air carrier for loss caused by delay.
+3. For all carriage by air performed by EC [EEA] air carriers, the limits stated in accordance with the information requirement in nos. 1 and 2 shall be the same as those laid down in this Regulation, unless the EC [EEA] air carriers voluntarily introduce higher limits. As regards carriage by air performed by air carriers that are not EC [EEA] air carriers, nos. 1 and 2 apply only in connection with carriage by air to, from or within the Community.
+@@ 80 § luftl1-a7
+No later than three years after Regulation (EC) No 889/2002 has entered into force, the Commission shall draw up a report on the application of this Regulation. The Commission shall in particular examine the need to revise the amounts dealt with in relevant Articles of the Montreal Convention in the light of economic developments and notifications from ICAO.
+@@ 81 § luftl1-a8
+This Regulation enters into force one year after it has been published in the Official Journal of the European Communities.
+This Regulation is binding in its entirety and directly applicable in all Member States.
+@@ 82 § luftl2-a1
+# Objectives
+1. The objective of this Regulation is to improve aviation safety by ensuring that relevant safety information relating to civil aviation is reported, collected, stored, protected, exchanged, disseminated and analysed. This Regulation ensures:
+a. that, where appropriate, timely safety action is taken based on an analysis of the information collected,
+b. that safety information is available at all times through the introduction of rules on confidential treatment and appropriate use of information and through harmonised and enhanced protection of reporters and persons mentioned in occurrence reports, and
+c. that aviation safety risks are assessed and dealt with at both Union level and national level.
+2. The sole objective of occurrence reporting is to prevent accidents and incidents, not to apportion blame or liability.

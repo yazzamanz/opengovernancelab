@@ -1,0 +1,391 @@
+@@ 0 § 3-51
+# Special rules on the distribution of the purchase price in the event of a forced sale of a foreign aircraft
+If an aircraft that is registered abroad has caused damage in Norway to persons or property on the ground, and a petition has been made for a forced sale of the aircraft for a compensation claim that is not covered by approved liability insurance, no more than four fifths of the purchase price may be used to cover encumbrances with higher priority unless all compensation claims are covered in full. The first sentence also applies to a forced sale of other aircraft that belong to the same owner as the aircraft that caused the damage, and that are encumbered in favour of the same creditors.
+@@ 1 § 3-52
+# Special rules on the distribution of the purchase price in the event of a separate forced sale of spare parts for foreign aircraft
+A separate forced sale of spare parts for a foreign aircraft may be carried out on the petition of an execution creditor even if encumbrances with higher priority that rest on both the spare parts and the aircraft are not covered in full, when the purchase price is at least two thirds of the value of the spare parts as determined by the enforcement officer and two court witnesses with special qualifications for taking part in the valuation. The enforcement officer may, in favour of the petitioner, decide that the share of the purchase price that goes to the holders of rights with higher priority shall be limited to two thirds of the purchase price after deduction of the costs.
+@@ 2 § 3-53
+# International security interests
+For charges or corresponding security interests that fall within the Cape Town Convention of 16 November 2001 on International Interests in Mobile Equipment and the Protocol of 16 November 2001 on Matters Specific to Aircraft Equipment, the rules of the Convention and the Protocol take precedence, as far as they apply, over the provisions of Chapter III of this Act.
+@@ 3 § 4-1
+# Requirements for airworthiness and environmental fitness
+Aircraft used for aviation under this Act shall be airworthy and environmentally fit.
+An aircraft may not be regarded as airworthy unless it is designed, built, equipped and maintained in such a way and has such flying characteristics that it satisfies the requirements of safety. The Ministry issues further regulations on airworthiness.
+An aircraft may not be regarded as environmentally fit unless it meets the requirements that the Ministry lays down to counteract noise, air pollution and other forms of environmental disturbance that cause damage or inconvenience to persons or property outside the aircraft.
+@@ 4 § 4-2
+# Inspection of aircraft
+The aviation authority carries out inspections of aircraft and also otherwise supervises that aircraft used for aviation under this Act are airworthy and environmentally fit.
+@@ 5 § 4-3
+# Issue and renewal of certificates of airworthiness and environmental certificates
+When it has been established by inspection or in another way that an aircraft is airworthy and environmentally fit, the aviation authority issues a certificate of airworthiness and a certificate of environmental fitness, respectively, for the aircraft. The certificates may be issued for a fixed period and may be limited to apply to aviation of a particular kind or within a particular area. The Ministry may decide that the certificate concerned, or a separate document that shall accompany it, shall include further instructions on the conditions regarding the use of the aircraft that must be observed for it to be regarded as airworthy or environmentally fit, respectively.
+The certificates shall be renewed on request, provided that the aircraft meets the requirements for airworthiness or environmental fitness, respectively, that apply when the renewal is to take place.
+@@ 6 § 4-4
+# Requirements for certificates of airworthiness and environmental certificates when aircraft are used
+A Norwegian aircraft that is to be used for aviation under this Act shall have a certificate of airworthiness and a certificate of environmental fitness issued or approved by the aviation authority, unless otherwise laid down in this Act or in regulations issued under this Act.
+A foreign aircraft shall, when used for aviation within Norwegian territory, have either a certificate of airworthiness and a certificate of environmental fitness as mentioned in the first paragraph, or a certificate of airworthiness and a certificate of environmental fitness issued or approved in a foreign state that has an agreement with Norway that such certificates shall be recognised in Norway.
+The aviation authority may give an aircraft a special permit for aviation notwithstanding the rules in the first and second paragraphs. The permit may be revoked at any time.
+@@ 7 § 4-5
+# Invalidity
+Unless the aviation authority decides otherwise, a Norwegian certificate of airworthiness or certificate of environmental fitness, respectively, becomes invalid:
+1. when the aircraft has not undergone the prescribed inspection,
+2. when a change has been made to the aircraft or its equipment that may be of significance for its airworthiness or environmental fitness,
+3. when the aircraft or its equipment has suffered damage that is obviously of significance for its airworthiness or environmental fitness.
+4. when the aircraft is not insured in accordance with the provisions of the Aviation Act.
+The aviation authority may declare a certificate of airworthiness or a certificate of environmental fitness invalid when circumstances have otherwise arisen that in its judgement may be of significance for the airworthiness or environmental fitness, respectively.
+In cases as mentioned in the first paragraph no. 3, the invalidity lasts until the damage has been repaired in accordance with further regulations issued by the Ministry. Otherwise the invalidity lasts until the aircraft has been declared airworthy or environmentally fit, respectively.
+When a certificate has become invalid, the aviation authority may require it to be handed in.
+@@ 8 § 4-6
+# Approval of foreign certificates
+What is laid down above in §§ 4-3 and 4-5 on the issue, renewal and invalidity of certificates of airworthiness and certificates of environmental fitness applies correspondingly to the aviation authority's approval of foreign certificates.
+@@ 9 § 4-7
+# Responsibility of the owner and the operator
+The owner or operator of an aircraft used for aviation under this Act shall ensure that the aircraft is airworthy and environmentally fit, and has the prescribed certificate of airworthiness and certificate of environmental fitness.
+If any circumstance of significance for the airworthiness or environmental fitness has arisen, he shall notify the aviation authority of it as soon as possible in accordance with further regulations laid down by the Ministry. He is obliged to give the aviation authority the information needed for the supervision of the airworthiness and environmental fitness.
+@@ 10 § 4-8
+# The authorities' right of supervision
+The aviation authority may demand access to any aircraft used for aviation under this Act, and has the right to make any examination of the aircraft and its equipment that it finds necessary in order to carry out inspection and supervision. In this connection the aviation authority may demand the help it needs from the owner or operator and the crew. It may thus demand that the aircraft be made ready for inspection, that the cargo be unloaded and that test flights and other necessary tests be carried out. Examinations etc. under this section shall be conducted in such a way that no unnecessary inconvenience is caused with regard to the traffic of the aircraft or in any other way.
+What is said in the first paragraph about the aviation authority applies correspondingly to Norwegian and foreign experts and foreign authorities that carry out inspection or supervision pursuant to § 15-3 first paragraph second sentence.
+@@ 11 § 4-9
+# Exceptions
+Where the purpose is to test the characteristics of an aircraft, or there are other special reasons, the aviation authority may, in accordance with further regulations issued by the Ministry, make exceptions from what is laid down in or under this chapter.
+@@ 12 § 4-10
+# Special approval
+The Ministry may decide that the building of aircraft, the manufacture of accessories and spare parts and the performance of further specified maintenance, repair and modification work on aircraft, accessories and spare parts may only be carried out by persons with special approval or at an approved enterprise.
+For the special approval of persons as mentioned in the first paragraph, the Ministry may in regulations set requirements for good conduct, regulate which types of personnel must meet requirements for good conduct, and which conduct requirements shall apply. The aviation authority may require an ordinary, exhaustive and extended police certificate.
+The Ministry issues further rules on suspension and revocation of such special approval as mentioned in the first paragraph.
+@@ 13 § 4-11
+# Influence of alcohol etc.
+The Ministry may decide in regulations that §§ 6-11, 6-12 and 6-13 shall apply correspondingly to persons who have tasks of significance for safety in connection with the building of aircraft, the manufacture of accessories and spare parts and the performance of maintenance, repair and modification work on aircraft, accessories and spare parts.
+The Ministry may by regulations specify which types of personnel are covered by the first paragraph.
+@@ 14 § 5-1
+# Crewing
+Aircraft used for aviation under this Act shall be crewed in a safe manner.
+The Ministry issues further regulations on crewing.
+The owner or operator of the aircraft shall ensure that it is properly crewed.
+@@ 15 § 5-2
+# Supervision of crewing
+The aviation authority supervises that the provisions on crewing are complied with.
+@@ 16 § 5-3
+# Requirements for persons on duty
+A person who is to serve as pilot of an aircraft or perform other service on an aircraft must meet the conditions laid down by the Ministry with regard to nationality, age, physical and mental fitness, good conduct, sobriety, education and training etc.
+The aviation authority may require an ordinary, exhaustive and extended police certificate when assessing an application for an aviation licence.
+@@ 17 § 5-4
+# Licences for personnel
+A licence to serve as pilot of an aircraft or in another capacity decided by the Ministry is issued by the aviation authority to a person who establishes that he fulfils the conditions laid down for the service to which the licence applies.
+The licence may be limited to cover aviation with particular kinds of aircraft, aviation of a particular kind or aviation within a particular area.
+The licence is issued for a fixed period. It shall on request be renewed for a fixed period, provided that the holder meets the conditions that apply to the service when the renewal is to take place.
+@@ 18 § 5-5
+# Licensing requirements for persons on duty etc.
+A person who serves in a capacity as mentioned in § 5-4 shall have a licence issued or approved by the aviation authority, or a licence issued or approved in a foreign state that has an agreement with Norway that such licences shall be recognised in Norway.
+In international aviation, however, the person serving shall have a licence issued or approved by the aviation authority.
+For aviation within Norwegian territory, the aviation authority may refuse to accept a licence issued in a foreign state to a Norwegian national.
+The aviation authority may give a special permit to serve notwithstanding the provision in the first paragraph. The permit may be revoked at any time.
+The Ministry may issue regulations on exceptions from the licence requirements in the first and second paragraphs.
+@@ 19 § 5-6
+# Revocation of licences, certificates etc.
+The aviation authority may revoke a Norwegian licence or certificate for a fixed period, until further notice or for the rest of the period of validity, if the holder does not fulfil the conditions for performing the service to which the licence applies.
+When the aviation authority finds reason to believe that there is a circumstance that may justify revocation, it may immediately suspend the licence or certificate until the question of revocation has been decided.
+If a decision on revocation is appealed, the appeals body may shorten or extend the period of revocation.
+When a licence or a certificate has been revoked or suspended, the holder is obliged to hand in the licence to the aviation authority immediately.
+@@ 20 § 5-7
+# Foreign licences
+What is laid down above in §§ 5-5 and 5-6 on the issue, renewal and revocation of licences applies correspondingly to the aviation authority's approval of foreign licences.
+@@ 21 § 5-8
+# Duty of the licence holder to notify etc.
+A person who has a licence or certificate issued or approved by the aviation authority shall as soon as possible notify the authority of circumstances that may be of significance for the question of whether he still fulfils the conditions for the service.
+The licence holder is obliged at any time to undergo the examinations and tests that the aviation authority finds necessary.
+@@ 22 § 5-9
+# Exceptions
+The aviation authority may permit an aircraft to be used for aviation for training purposes, and otherwise when there is special reason, even if the aircraft is not crewed in the manner laid down in or under this chapter.
+@@ 23 § 6-1
+# The commander
+A Norwegian aircraft used for aviation under this Act shall have a commander.
+The commander has the highest authority on board.
+@@ 24 § 6-2
+# Duties of the commander
+The commander shall ensure that the aircraft is airworthy, environmentally fit and properly equipped, crewed and loaded, and that the flight is otherwise prepared and carried out in accordance with the provisions in force.
+The provision in § 4-7 second paragraph on the duty to give notification of circumstances of significance for the airworthiness and environmental fitness, and to give information needed for the supervision, applies correspondingly to the commander. He is further obliged, in accordance with further regulations laid down by the Ministry, to notify the aviation authority of circumstances of significance for the question of the crew members' fitness for service.
+@@ 25 § 6-3
+# Authority of the commander over crew members and passengers
+The commander supervises the aircraft, crew, passengers and goods.
+When he finds it necessary, he may temporarily assign crew members to other service than that for which they are employed.
+Passengers are obliged to comply with the instructions for good behaviour and order on board that are given by the commander, the person in charge of the cabin or other crew members whom the commander authorises. Passengers must not behave in such a way that the safety of the aircraft, the crew or other passengers is endangered.
+The commander may refuse to take on board, and has the right to put off, crew members, passengers and goods when circumstances require it.
+@@ 26 § 6-4
+# Use of force by the commander etc.
+When it is necessary for the safety of the aircraft or to protect persons or property on board or to maintain order and obedience on board, the commander has the right to use force and take other measures to the extent that this may be regarded as justifiable in the circumstances.
+Every member of the crew is obliged to assist the commander. When called upon by the commander, passengers may also give assistance.
+When it is urgently necessary for the safety of the aircraft or to protect persons or property on board, crew members and passengers may, without being called upon by the commander, take preventive measures, including the use of force, to the extent that this may be regarded as justifiable in the circumstances.
+@@ 27 § 6-5
+# Commission of criminal acts on board etc.
+If a criminal act of a more serious kind is committed on board an aircraft, the commander shall as far as possible do what is needed to secure evidence and cannot be postponed without harm.
+The commander shall as far as possible ensure that the offender does not escape, and may for that purpose if necessary take him into custody. Without his own consent, the offender may not be held in custody longer than until he can be handed over to the police in Norway or to the competent authority abroad.
+The commander may take into custody objects that are presumed to be of significance as evidence. He shall give the police or an authority as mentioned in the second paragraph the necessary information and evidence that he has secured under the first sentence.
+The rules in § 6-4 second paragraph apply correspondingly.
+@@ 28 § 6-6
+# Compensation claims as a result of measures under §§ 6-4 and 6-5
+If measures under §§ 6-4 or 6-5 are taken in a justifiable manner, compensation for damage thereby caused to the person against whom the measure was directed may not be claimed from the commander, crew members or passengers, nor from the owner or operator of the aircraft or the person on whose behalf the journey was made.
+@@ 29 § 6-7
+# Aircraft documents
+The commander shall ensure that the prescribed aircraft documents are carried during the flight, and that they are kept in accordance with the regulations.
+@@ 30 § 6-8
+# Duties of the commander in emergencies
+If the aircraft is in distress, the commander shall do everything in his power to safeguard the aircraft, the persons on board and the goods. If the aircraft must be abandoned, he shall as far as possible ensure that the aircraft documents are brought to safety.
+@@ 31 § 6-10
+# Duties of persons on duty
+A person who serves as pilot of an aircraft or performs other service on an aircraft shall obey the orders of his superiors in the service, show care for the aircraft, the persons on board and the goods, and otherwise conscientiously perform his duties.
+@@ 32 § 6-11
+# Influence of alcohol etc.
+No one must serve or attempt to serve as pilot of an aircraft or on board when he or she is under the influence of alcohol or another intoxicating or narcotic substance, or when illness, medicinal products, fatigue or a similar cause makes the person unfit to perform the service in a safe manner.
+A person is in all cases regarded as under the influence of alcohol if he or she has
+1. an alcohol concentration in the blood that is greater than 0.2 per mille, or an amount of alcohol in the body that may lead to such a high alcohol concentration in the blood, or
+2. a greater alcohol concentration in exhaled breath than 0.1 milligrams per litre of air.
+The Ministry may in regulations issue further provisions on when a person must in all cases be regarded as under the influence of another intoxicating or narcotic substance than alcohol.
+A person shall not be regarded as under the influence if he or she has used a medicinal product in accordance with the requirements attached to a licence given under Chapter V of this Act.
+A mistake as to the level of the alcohol concentration does not exempt from punishment. The same applies to a mistake with regard to the level of the concentration of another intoxicating or narcotic substance.
+@@ 33 § 6-12
+# Compulsory abstinence
+A person who serves as pilot of an aircraft or on board must not consume alcohol or take another intoxicating or narcotic substance during duty time. Duty time covers the period from when the person, in accordance with his or her duties, begins the performance of such work as the position requires, and until the work is concluded.
+The prohibition in the first paragraph also applies for a period of eight hours before duty time begins.
+A person who has served as pilot of an aircraft or on board must not consume alcohol or take another intoxicating or narcotic substance in the first six hours after the end of duty time, when he or she understands or must understand that a police investigation may be opened concerning his or her conduct in the service. This does not apply after a blood sample or breath sample has been taken, or the police have decided that no such sample shall be taken.
+@@ 34 § 6-13
+# Alcohol test, breath sample, blood sample
+The police may take an alcohol test (preliminary breath test) and a preliminary test of whether a person is under the influence of another intoxicating or narcotic substance, when
+1. there is reason to believe that the person has contravened the provisions of §§ 6-1 or 6-12,
+2. the person, with or without fault of his or her own, is involved in an aviation accident or aviation incident, or
+3. when it is required as part of a check of aviation activities.
+If the test result or other circumstances give reason to believe that the provisions of §§ 6-11 or 6-12 have been contravened, the police may carry out a special examination of whether there are signs or symptoms of the influence of intoxicants, and present the person for a breath sample, blood sample, saliva sample or clinical medical examination in order to seek to establish the influence. Such presentation shall as a general rule take place for a person who refuses to cooperate in an alcohol test or a preliminary test of whether the pilot is under the influence of alcohol or another intoxicating or narcotic substance.
+Breath samples shall be taken by the police. Blood samples and saliva samples may be taken by a doctor, nurse, medical secretary or biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of the influence of a substance other than alcohol or other special reasons so indicate.
+The Ministry may issue further regulations on tests and examinations as mentioned in this section.
+@@ 35 § 6-14
+# Scope of the chapter
+The King lays down to what extent the provisions of this chapter apply to foreign aircraft within Norwegian territory.
+@@ 36 § 7-1
+# Landing sites
+An area that is laid out as a landing site for aircraft, and other aviation facilities, shall satisfy the safety requirements and other requirements laid down by the Ministry.
+The Ministry may issue regulations on the conditions under which an area may be used as a landing site without being specially laid out for that purpose.
+The Ministry issues regulations on the operation and maintenance of landing sites and aviation facilities.
+@@ 37 § 7-2
+# Supervision
+The aviation authority supervises landing sites and aviation facilities and otherwise ensures that the provisions laid down in or under this chapter are complied with. It may at any time demand access to sites and facilities and to other property to the extent necessary for the exercise of the supervision.
+@@ 38 § 7-3
+# Regulation of air traffic
+The Ministry may designate areas where air traffic shall be subject to special regulation.
+@@ 39 § 7-4
+# Air navigation service
+In order to make aviation safe and more efficient, an air navigation service is established.
+The Ministry issues further regulations on the air navigation service and decides to what extent it may be provided by others than state bodies.
+The Ministry lays down the conditions that must be met by persons on duty in the air navigation service, and issue rules on licences or authorisation for such service. In the regulations, requirements for good conduct may be set and it may be decided which conduct requirements shall apply. The aviation authority may require an ordinary, exhaustive and extended police certificate.
+The Ministry issues further rules on suspension and revocation of such licences as mentioned in the third paragraph.
+@@ 40 § 7-4a
+# Influence of alcohol etc.
+The Ministry may in regulations decide that §§ 6-11, 6-12 and 6-13 shall apply correspondingly to persons who have tasks of significance for safety in the air navigation service, in ground services at landing sites, and in commercial aviation undertakings, including those who work with the control of aircraft in the air or in the radio communication service.
+The Ministry may by regulations specify which types of personnel are covered by the first paragraph.
+@@ 41 § 7-4b
+# Implementation of convention provisions on liability for compensation
+The King may issue regulations that implement convention provisions on liability for compensation for providers of air navigation services and for persons who perform work for them.
+Rules issued under the first paragraph take precedence over other Norwegian legal rules on liability for compensation.
+@@ 42 § 7-5
+# Licence for landing sites
+A licence from the Ministry is required to construct, operate or hold a landing site.
+The Ministry may decide that a landing site under the first paragraph may, having regard to its character, the volume or duration of the traffic or other special circumstances, be constructed, operated or held without a licence.
+A licence is not required for a landing site where insignificant clearing, construction or building activity is or will be carried out and the number of aircraft movements is of an insignificant volume, unless considerations of flight safety or noise indicate that the first paragraph should apply.
+The Ministry may issue supplementary regulations on licences for landing sites.
+@@ 43 § 7-6
+# When a licence may be given
+The licence must only be given when this is found to be compatible with the public interest. Before the decision is made, a statement shall have been obtained from the municipal and other authorities concerned.
+The authorities under this Act and the municipality as planning and building authority shall, according to the circumstances, carry out a coordinated processing of applications.
+A licence for projects under this Act may not be given contrary to adopted land-use plans under the Planning and Building Act,
+A licence for projects under this Act may nevertheless be given contrary to a binding land-use plan under the Planning and Building Act if there is consent from the planning and building authority concerned to the completion of the processing of the application.
+@@ 44 § 7-7
+# Content of the licence
+A licence is given for a fixed period and on such conditions as are found necessary.
+@@ 45 § 7-8
+# Redemption etc.
+When the licence period for a landing site for public use has expired, the state has the right to redeem, in whole or in part, the licence holder's facility with rights and movable accessories against compensation determined by judicial appraisal. The compensation is set at what it would cost to acquire a corresponding new facility, calculated according to the prices at the time of redemption and with a deduction for the reduction in value due to age, use, reduced usefulness or the like. For things that can no longer be obtained, however, the market value shall be used as the basis.
+Redemption may be carried out during the licence period with one year's notice, when considerations of the common good or public interests make it necessary, and in that case against compensation under the ordinary rules on expropriation.
+@@ 46 § 7-9
+# Revocation
+The licence may be revoked if licence conditions, statutory provisions or regulations that apply to the licence holder's activity are materially contravened in the exercise of the activity.
+@@ 47 § 7-11
+# Technical and operational approval of landing sites etc.
+A landing site must be approved by the aviation authority.
+The Ministry may issue regulations providing that a landing site under the first paragraph may, having regard to its character, the volume or duration of the traffic or other special circumstances, be operated without technical and operational approval.
+Such conditions as the aviation authority finds necessary are set for the approval.
+If the facility does not satisfy the requirements that apply at any given time to the approval of such facilities, or if the conditions laid down are materially disregarded, the aviation authority may revoke the approval.
+If any circumstance has arisen that may cause the facility no longer to satisfy the requirements, the holder is obliged to notify the aviation authority as soon as he becomes aware of the circumstance. If it is dangerous to use the facility, the holder shall immediately take it out of operation to the extent necessary, without waiting for the decision of the aviation authority.
+@@ 48 § 7-12
+# Plan of aviation obstacles etc.
+The ministry concerned may decide that a plan shall be prepared and adopted for a landing site, showing the height limits and other restrictions on the right of use that are found necessary in the area outside the landing site with regard to buildings, masts, lines, planting, disturbing activity and other aviation obstacles. For sea and ice aerodromes, the plan may also cover the aerodrome area itself.
+Restrictions shall normally be laid down through the preparation of a zoning plan under the Planning and Building Act. A separate plan under the first sentence shall only be prepared if this is considered necessary after a concrete assessment.
+The plan shall state the boundaries of the area it covers.
+The validity of the plan may be limited to a particular period.
+@@ 49 § 7-13
+# Preparation of a plan under § 7-12
+When a decision has been made under § 7-12, the aviation authority shall, in consultation with the municipalities affected and the planning authorities of the county authority, prepare a proposal for a plan.
+The proposal is made available at a suitable place for inspection by those whom the case concerns. The making available and the announcement of it shall take place in accordance with the provisions of the Planning and Building Act § 5-2 second and third paragraphs.
+When the processing of the case is completed, the aviation authority gives a recommendation to the Ministry, which adopts the plan.
+The aviation authority may require the holder of the site to obtain information about the material and give other help needed for the processing of the case. The Ministry may order the holder to carry out, in whole or in part, tasks that under the first and second paragraphs are the responsibility of the aviation authority.
+@@ 50 § 7-14
+# Announcement of the plan etc.
+The plan is made available and announced in the same way as laid down in § 7-13 second paragraph. The Ministry may decide that the plan shall also be announced in another way.
+At the demand of the Ministry, the plan shall be registered in the land register for the properties that are presumed to be affected to a significant degree by the restrictions on the right of use. If judicial appraisal has been requested under § 7-18, such registration shall always be demanded as regards the properties to which the petition for appraisal applies.
+The expenses of announcement and registration are borne by the holder of the site.
+@@ 51 § 7-15
+# Exceeding the plan etc.
+The height limits and other restrictions on the right of use laid down in the plan must not be exceeded without the consent of the Ministry. Conditions may be set for such consent, e.g. on alteration or marking of the building or the like in question.
+If they are exceeded without consent, the aviation authority shall set the person concerned a time limit for rectifying the matter. The aviation authority may do the same when the conditions for a consent under the first paragraph are not complied with.
+If the time limit is not met, the aviation authority may have what is necessary carried out with the help of the enforcement authority and at the expense of the person concerned. If the state does not have its outlays covered by him, it may claim reimbursement of them from the holder of the site.
+@@ 52 § 7-16
+# Removal of aviation obstacles
+If, when the plan enters into force, there is an aviation obstacle in the area that is contrary to the plan, the obstacle shall be removed unless the Ministry consents to its remaining. The rules in § 7-15 first paragraph second sentence, second and third paragraphs apply correspondingly. Expenses of measures under § 7-15 third paragraph shall, however, be borne by the holder of the site, except in cases where § 7-15 second paragraph second sentence has been applied.
+@@ 53 § 7-17
+# Compensation for restrictions on the right of use
+When a property is affected by restrictions on the right of use, the owner is entitled to compensation from the holder of the site in so far as the restrictions mean that the property cannot be used in an economically viable way, having regard to its size and location and the circumstances otherwise, or that the owner in another way suffers a financial loss that he is entitled to have compensated under general principles of law. What is laid down here applies correspondingly to rights in real property.
+Compensation may likewise be claimed from the holder if anyone suffers damage or loss as a result of measures under § 7-16.
+Compensation may not, however, be claimed unless an exemption under § 7-15 first paragraph has been applied for in vain. The state guarantees that the compensation is paid.
+@@ 54 § 7-18
+# Judicial appraisal
+Cases on compensation under § 7-17 are decided by judicial appraisal.
+Appraisal must be requested by the person claiming compensation, within a time limit laid down in the plan. The time limit must not be set shorter than 2 years from the announcement. The rule on reinstatement in the Dispute Act §§ 16-12 to 16-14 applies correspondingly.
+The costs of the appraisal are borne by the holder of the site, unless the court decides otherwise.
+@@ 55 § 7-19
+# Duties of the holder
+The holder of the site shall ensure that the restrictions on the right of use that have been laid down are complied with. In the event of a contravention, he shall notify the aviation authority without delay.
+@@ 56 § 7-20
+# Relaxation etc.
+The plan may be amended in the same way as laid down for the making of a new plan. Relaxations of restrictions on the right of use that have been laid down may, however, be made without a proposal being made available in advance.
+@@ 57 § 7-21
+# Period of validity
+The plan remains in force until it is repealed by the Ministry or its period of validity has expired.
+In the event of repeal, the provisions of § 7-14 apply correspondingly.
+@@ 58 § 7-22
+# Areas not covered by any plan
+For an area that is not covered by any plan, the Ministry may issue provisions on aviation obstacles. The rules in § 7-15 first and second paragraphs and third paragraph first sentence and §§ 7-16 – 7-18 then apply correspondingly, but so that expenses that under §§ 7-16 – 7-18 would fall on the holder of the site are borne by the state.
+The Ministry may issue regulations on the reporting and marking of aviation obstacles. The developer or owner bears the costs of marking aviation obstacles and maintaining the marking.
+@@ 59 § 7-23
+# Use of landing sites
+The Ministry may issue regulations on which landing sites may be used for international or domestic aviation or for certain other kinds of aviation.
+@@ 60 § 7-24
+# Use of, access to and movement on landing sites etc.
+The Ministry may issue regulations on the manoeuvring and presence of aircraft on landing sites.
+The Ministry may issue regulations on the access of persons to and their movement on landing sites and other aviation facilities. In regulations, requirements for good conduct may also be set and it may be decided which conduct requirements shall apply, including that accreditation may be required, cf. regulations laid down under the Police Databases Act § 69 first paragraph no. 13. The aviation authority may require an ordinary, exhaustive and extended police certificate.
+If an aircraft or parts of it or objects from it are an obstacle or inconvenience to the activity at a landing site, the holder of the site may remove or move it at the expense of the owner of the aircraft if the owner of the aircraft does not do so himself within a time limit set by the holder of the landing site. When the time limit is set, due regard shall be had to the operation of the landing site and the value of the aircraft.
+For his expenses, the holder of the landing site has a charge on objects mentioned in the second paragraph that are removed, kept or salvaged. The charge has priority over all other claims under the provisions on statutory charges, but subject to what is laid down in § 12-3. If the expenses are not covered in full, the owner of the aircraft is liable for the remaining amount.
+@@ 61 § 7-25
+# Checks of persons etc.
+When considerations of security in aviation so indicate, checks of persons, baggage, goods and other objects that are at landing sites, other aviation facilities or another facility for packing or processing objects transported by aircraft may be carried out in accordance with regulations issued by the Ministry.
+The Ministry may issue regulations that set requirements for good conduct for persons who perform tasks at landing sites and other aviation facilities, and for persons who perform tasks of significance for security in aviation elsewhere. Finally, the Ministry may issue regulations on which conduct requirements shall apply. The aviation authority may require an ordinary, exhaustive and extended police certificate.
+The Ministry may, on the same conditions, issue regulations providing that the holder of a landing site for public use (under § 7-5), airlines, cargo agents or others who carry on activity in connection with a landing site and other aviation facilities shall prepare and implement security instructions.
+@@ 62 § 7-26
+# Setting of charges
+The Ministry may issue regulations on the calculation of charges for the use of landing sites that are for public use and charges for making other aviation facilities or services available to aircraft regardless of actual use, and may in regulations impose payment of such charges. The Ministry may also issue regulations providing that undertakings that calculate and receive charges under regulations as mentioned in the first sentence shall give the users, the aviation authority and the Ministry access to information about the costs on which the setting of the charges is based.
+The Ministry may issue regulations providing that the aviation authority shall supervise the calculation of costs that form the basis for charges as mentioned in the first paragraph, and that the aviation authority shall be able to set charges on the basis of further specified objective criteria. In regulations the Ministry may also decide that the aviation authority may designate another body to act on its behalf, and the conditions that must be met for such designation.
+Undertakings that receive charges under regulations as mentioned in the first paragraph shall facilitate inspections and examinations, including on-the-spot checks, carried out by the aviation authority or another body acting on behalf of the aviation authority. The first sentence applies correspondingly to undertakings that have assisted the provider of services as mentioned in the first paragraph with accounting or cost calculations, and that hold information to which access is necessary in order to carry out inspections and examinations as mentioned. The aviation authority or another body acting on its behalf shall, notwithstanding any duty of confidentiality, have the right to:
+1. examine accounts, property registers, stock lists and other material that may be of significance for the setting of the charges in question,
+2. take copies of or make extracts from such documents,
+3. ask for an oral explanation on the spot,
+4. demand access to relevant property, areas or means of transport, or
+5. demand that a contravention of regulations issued under the first or second paragraph cease.
+The Ministry may by regulations lay down further rules on the manner in which the supervision under the second and third paragraphs shall be exercised.
+If necessary, the aviation authority may demand assistance from the police to carry out measures as mentioned in the third paragraph.
+@@ 63 § 7-27
+# Special charge
+With the consent of the Storting, the Ministry may decide that funds (a charge) shall be collected from passengers at a state landing site for the special financing of particular development projects at the airport concerned. The Ministry sets the level of the rates and which categories of passengers are covered by the scheme. Conditions may be set for the use of the funds (the charge).
+The funds (the charge) may accrue to a separate financing company whose purpose is to finance a development project as mentioned in the first paragraph. The Ministry may carry out checks of the company's activity.
+The Ministry may issue provisions on a duty for the owner or operator of the aircraft to assist in the implementation of the scheme and may carry out checks that the assistance is given in accordance with the provisions laid down.
+The provisions of the Aviation Act §§ 13-2 and 13-7 are given corresponding application.
+@@ 64 § 7-28
+# Access of foreign aircraft to landing sites etc.
+Landing sites and other aviation facilities for public use shall be open to foreign aircraft on the same conditions as for Norwegian aircraft in corresponding international aviation, when an agreement on this has been made with the foreign state concerned.
+@@ 65 § 7-29
+# Licensing and revocation, suspension etc.
+The Ministry lays down the conditions that must be met by persons on duty at a landing site, at another aviation facility or otherwise outside aircraft in a position that is of significance for the safety of aviation, and issues rules on licences for such service.
+The Ministry may lay down that persons on duty who are covered by the first paragraph shall as soon as possible notify the aviation authority of circumstances that may be of significance for the question of whether he still fulfils the conditions for the service. § 5-8 second paragraph applies correspondingly.
+The Ministry issues rules on suspension and revocation of licences as mentioned in the first paragraph.
+@@ 66 § 8-1
+# Licence requirement
+For aviation in commercial and regular traffic (scheduled air services) within Norwegian territory, a licence from the King is required, unless otherwise follows from rules laid down in this Act, cf. in particular § 16-1.
+For aviation that is authorised in an air services agreement, approval from the Ministry is required.
+The Ministry may decide that for certain kinds of scheduled air services a permit under § 8-8 shall be sufficient.
+@@ 67 § 8-2
+# When a licence may be given
+A licence must only be given when this is found to be compatible with the public interest.
+@@ 68 § 8-3
+# Requirement of Norwegian nationality
+A licence to operate scheduled air services exclusively within Norway may only be given to someone who under § 3-2 is regarded as Norwegian.
+If the licence holder no longer meets the conditions under the first paragraph, the licence lapses, unless the matter is rectified within a time limit set by the ministry concerned.
+When special reasons so indicate, the King may make exceptions from what is laid down in this section.
+@@ 69 § 8-4
+# Content of the licence
+A licence is given for a fixed period and on such conditions as are found necessary.
+@@ 70 § 8-5
+# The state's right of redemption
+The state has the right to redeem the licence holder's business, in whole or in part, in accordance with the rules in § 7-8. The King may make exceptions from this provision as regards licences for scheduled air services between Norway and other countries.
+@@ 71 § 8-7
+# Exceptions due to agreement with another state
+When a licence is granted, provisions of this chapter may be departed from to the extent that an agreement with a foreign state makes it necessary.
+@@ 72 § 8-8
+# Permit requirement
+A person who within Norwegian territory wishes to carry on commercial aviation activity other than scheduled air services must have a permit from the ministry concerned, unless otherwise decided by the King. In the case of instructional flying, display flying, competition flying or other aviation activity of a special kind, the Ministry may decide that such a permit shall be required even if the activity is not carried on commercially.
+The provisions of §§ 8-2 – 8-4, 8-6 and 8-7 apply correspondingly to such permits.
+The Ministry may lay down regulations for aviation activity covered by the first paragraph.
+@@ 73 § 8-9
+# Right to hand over aircraft etc. to another person
+The Ministry may issue regulations on the right to hand over aircraft, accessories or spare parts to another person for use on that person's own account.
+@@ 74 § 9-1
+# Authority to issue regulations on air traffic and operational matters
+The Ministry issues regulations on
+1. what shall be observed in order to avoid collisions between aircraft or other aviation accidents and otherwise to safeguard against danger
+2. what shall be observed in order to avoid noise as a result of aviation
+3. traffic management systems
+4. other operational matters.
+@@ 75 § 9-1a
+# Restricted areas and other limitations
+The Ministry issues regulations on the establishment of restricted areas and other limitations in the airspace in order to avoid collisions between aircraft or other aviation accidents, and to safeguard important interests of society.
+In acute or unclear military situations, the military aviation authority may establish restricted areas in the airspace. The responsible provider of air traffic services shall in that case have been informed and consulted in advance.
+The aviation authority shall immediately be given written notice when restricted areas in the airspace are established under the second paragraph.
+@@ 76 § 9-2
+# Designation of air routes etc.
+The Ministry may designate air routes that aircraft shall follow within Norwegian territory, and issue special regulations for aircraft that are to cross the border of Norway, such as on where the border may be crossed and which landing sites the aircraft shall use on departure or arrival.
+@@ 77 § 9-3
+# Orders to land etc.
+When considerations of public order or security require it, the competent authority may order an aircraft to land. The landing shall be made as soon as possible. If no other instruction is given, the aircraft shall land at the nearest domestic landing site for public use where landing is possible.
+If an aircraft enters an area where aviation is prohibited, the aircraft shall without delay leave the area, notify the competent authority in the quickest way and, in so far as the authority does not give another instruction, land at the nearest domestic landing site for public use where landing is possible.
+If an aircraft does not comply with the provisions in the first or second paragraph, the competent authority may by coercive means prevent the aircraft from continuing the flight.
+@@ 78 § 9-4
+# Carriage of war material
+War material must not be carried by aircraft without a permit from the ministry concerned. The Ministry issues regulations on what shall be understood by war material and may make exceptions from the provision in the first sentence.
+The Ministry may, out of consideration for public order or security, prohibit or issue regulations governing the carriage of goods other than war material.
+The Ministry may prohibit or issue regulations governing the right to bring and use cameras in aircraft.
+@@ 79 § 9-5
+# Aircraft documents
+In so far as the matter is not regulated by a separate statutory provision, the Ministry lays down which aircraft documents an aircraft shall have, to what extent they shall be carried on board, and how they shall be drawn up, kept and stored.
+@@ 80 § 9-6
+# Access to aircraft documents
+Anyone for whom it is of legal interest may demand to be made acquainted with the contents of aircraft documents.
+@@ 81 § 9-7
+# Requirements for documents etc. for persons on duty on board aircraft
+The Ministry issues regulations on the extent to which persons who serve on aircraft shall carry licences and other documents with them.
+@@ 82 § 9-8
+# The authority's right of examination
+The competent authority has the right to examine aircraft and check the aircraft documents and the documents with which the persons on duty on board shall be provided.
+@@ 83 § 10-1
+# Scope
+The provisions of this chapter apply to the carriage by aircraft of passengers, baggage or goods when the carriage is performed for remuneration. If the carriage is performed by an aviation undertaking, the rules of the chapter also apply when the carriage takes place without remuneration.
+@@ 84 § 10-2
+# Carriage of mail etc.
+In the carriage of mail, the carrier is liable only to the provider of postal services. Liability is not governed by the provisions of this chapter, but by separate rules that apply between the carrier and the provider of postal services.
+The provisions on documents of carriage in §§ 10-3 – 10-8 do not apply when the carriage is performed under extraordinary circumstances and falls outside ordinary aviation activity.
+@@ 85 § 10-3
+# Issue of tickets etc.
+A ticket shall be issued for the carriage of passengers. The ticket may be individual or collective. A ticket shall contain:
+1. information on the place of departure and the place of destination; and
+2. information on the place of at least one intermediate landing when the places of departure and destination are in the same state and one or more intermediate landings are to be made in another state.
+Tickets need not be issued if information under the first paragraph nos. 1 and 2 is recorded in another way. In that case the carrier shall offer the passenger a written document containing the information mentioned.
+The passenger shall be informed in writing that the Montreal Convention, when it applies, governs the carrier's liability for compensation in the event of death and personal injury, loss of or damage to baggage, and delay. Information shall further be given that the rules of the Montreal Convention may entail a limitation of the carrier's liability.
+The contract of carriage and the provisions of this chapter apply even if the provisions of this section have not been complied with.
+@@ 86 § 10-4
+# Baggage checks
+The carrier shall issue a baggage check to the passenger for each piece of checked baggage.
+The contract of carriage and the provisions of this chapter apply even if the provisions of this section have not been complied with.
