@@ -382,13 +382,15 @@ function drawRooms(f) {
     halo: C.stage,
   });
   {
-    const t1 = (sm ? "Ut " : "Tjenester ") + sum1(now.kr),
-      t2 = " + pensjon " + sum1(add(now.pen)) + unit1;
-    write(t1, xo + 8, hy, { b: 1, z: hd, c: "out", halo: C.stage });
-    g.font = "600 " + hd + "px system-ui,sans-serif";
-    const w1 = g.measureText(t1).width;
-    if (w1 + g.measureText(t2).width + 8 <= co + 12) write(t2, xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
-    else write(" + pensjon " + sum1(add(now.pen)), xo + 8 + w1, hy, { b: 1, z: hd, c: "sol", halo: C.stage });
+    let t1 = (sm ? "Ut " : "Tjenester ") + sum1(now.kr);
+    const t2 = " + pensjon " + sum1(add(now.pen)) + unit1;
+    // The unit is never left out: where the line is too long, the letters are smaller
+    const wide = (z) => ((g.font = "600 " + z + "px system-ui,sans-serif"), g.measureText(t1 + t2).width + 8 <= co + 12),
+      z = [hd, 13, 12].find((q) => q <= hd && wide(q)) || 12;
+    if (!wide(z)) t1 = "Ut " + sum1(now.kr);
+    g.font = "600 " + z + "px system-ui,sans-serif";
+    write(t1, xo + 8, hy, { b: 1, z, c: "out", halo: C.stage });
+    write(t2, xo + 8 + g.measureText(t1).width, hy, { b: 1, z, c: "sol", halo: C.stage });
   }
   LAGS.forEach(([n, ages, , , cc], k) => {
     const b = band[k],
@@ -450,19 +452,24 @@ function drawRooms(f) {
     write(money(KG), xo + 5, ly, { ...o, b: 1, z });
     if (!sm) {
       const t2 = g.measureText(money(KG)).width;
-      write(e2, xo + t2 + 15, ly, { ...o, z: 13, soft: 1 });
+      g.font = "400 13px system-ui,sans-serif";
+      if (xo + t2 + 15 + g.measureText(e2).width < W) write(e2, xo + t2 + 15, ly, { ...o, z: 13, soft: 1 });
     }
-    if (tall)
-      write(
-        [...L, ["Pensjon og uføretrygd", G2]]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 2)
-          .map((q) => q[0] + " " + sum1(q[1]))
-          .join(", ") + unit1,
-        xo + 5,
-        y + bh + 16,
-        { ...o, z: 12, soft: 1, w: co },
-      );
+    if (tall) {
+      const most = [...L, ["Pensjon og uføretrygd", G2]].sort((a, b) => b[1] - a[1]),
+        said = (n) =>
+          most
+            .slice(0, n)
+            .map((q) => q[0] + " " + sum1(q[1]))
+            .join(", ") + unit1;
+      g.font = "400 12px system-ui,sans-serif";
+      write(g.measureText(said(2)).width <= co - 5 ? said(2) : g.measureText(said(1)).width <= co ? said(1) : "", xo + 5, y + bh + 16, {
+        ...o,
+        z: 12,
+        soft: 1,
+        w: co,
+      });
+    }
     const cmp = (a, q) => (late ? " (" + first.y + ": " + money(q) + ")" : "");
     folkHits.push([
       xi - left,

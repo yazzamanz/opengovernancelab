@@ -275,3 +275,9 @@ def test_what_is_around_a_person_is_said_as_what_may_come():
     assert '"kan komme de neste årene"' in here and '"snart"' not in here
     for kind in ('add("s" + s', 'add("d" + d', 'add("n" + j', 'add("g" + k'):
         assert kind in here
+
+
+def test_a_law_with_a_section_without_words_can_be_read_in_full():
+    """662 of the texts have one: the whole law gave way at it."""
+    code = (SRC / "reise.js").read_text("utf-8")
+    assert 'prose = (t) => (t || "").split(' in code and 'const L = (t || "").split(' in code
