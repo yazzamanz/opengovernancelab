@@ -1,8 +1,8 @@
-/* ---- The page in English (issue #1285). A flag leads to the same surface in the other language, and the English page says all the time that AI has translated it. ---- */
-const FLAG = {
-  no: '<path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/>',
-  en: '<path fill="#012169" d="M0 0h22v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 22 16M22 0 0 16"/><path stroke="#c8102e" stroke-width="1.2" d="m0 0 22 16M22 0 0 16"/><path fill="#fff" d="M8.400 0h5.200v16H8.400zM0 5.400h22v5.200H0z"/><path fill="#c8102e" d="M9.500 0h3v16h-3zM0 6.500h22v3H0z"/>',
-};
+/* ---- The page in English (issue #1285). A globe leads to the same surface in English, and a Norwegian flag back. The English page says all the time that AI has translated it. ---- */
+const GLOBE =
+    '<circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c2.400 2.300 3.600 5.100 3.600 8.500s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/>',
+  FLAG =
+    '<path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/>';
 function langLink() {
   const e = el(
     "a",
@@ -17,12 +17,21 @@ function langLink() {
     el("i", { "aria-hidden": "true" }),
     el("span", {}, EN ? "Norsk" : "English"),
   );
-  e.firstChild.innerHTML = '<svg viewBox="0 0 22 16" width="22" height="16">' + FLAG[EN ? "no" : "en"] + "</svg>";
+  e.firstChild.innerHTML = EN
+    ? '<svg viewBox="0 0 22 16" width="22" height="16">' + FLAG + "</svg>"
+    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">' +
+      GLOBE +
+      "</svg>";
   return e;
 }
 if (EN) {
   document.body.prepend(
-    el("p", { id: "unoff", role: "note" }, el("b", {}, "Unofficial translation by AI."), " There may be errors, and some texts are still in Norwegian. The Norwegian text applies."),
+    el(
+      "p",
+      { id: "unoff", role: "note" },
+      el("b", {}, "Unofficial translation by AI."),
+      " There may be errors, and some texts are still in Norwegian. The Norwegian text applies.",
+    ),
   );
   // What comes from the data is changed when it is put on the page. A text that is not in the list stands as it is.
   const AT = ["title", "aria-label", "placeholder", "label"],
