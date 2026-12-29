@@ -455,7 +455,8 @@ function mark() {
   $("stage").classList.toggle("map", A.views[S.view][1] === "map");
   $("stage").classList.toggle("folk", isFolk() || /^(draft|desk)$/.test(A.views[S.view][1]));
   requestAnimationFrame(() => {
-    $("say").style.maxWidth = isFolk() ? Math.max(160, W - $("views").offsetWidth - 36) + "px" : "";
+    // Of the width of the picture, whatever it is then: when the page opens on this picture, it has not got its size yet
+    $("say").style.maxWidth = isFolk() ? "max(160px, 100% - " + (($("views").offsetWidth || 170) + 36) + "px)" : "";
   });
   $("zoom").hidden = $("lagb").hidden = A.views[S.view][1] !== "map";
   if (A.views[S.view][1] !== "map") $("note").hidden = true;
