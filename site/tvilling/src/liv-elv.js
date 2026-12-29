@@ -328,6 +328,7 @@ function faces() {
             style: "--c:" + SEG[SEG.findIndex((s) => a >= s[2] && a <= s[3])][4],
             onclick: () => ride("q" + k),
             title: "Et tenkt menneske: " + n + ", " + a + " år. Gå inn her",
+            "aria-label": "Et tenkt menneske: " + n + ", " + a + " år. Gå inn her",
           },
           el("span", { class: "rfc" }, el("b", { class: "rfa" }, n[0]), el("span", {}, n + ", " + a)),
         ),
