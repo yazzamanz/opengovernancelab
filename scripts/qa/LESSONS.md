@@ -658,3 +658,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 After #1268 (933e390), the live index.html named parts/sim-2e20aa9dc1.js, the name QA expected, by 11:08. But that part had the same name in the morning build, so it proved nothing. The new deploy went live at about 11:11, and /data/build.json went from b5cecab to b448c268 at 11:12.
 **Check:** judge a publish by `/data/build.json?t=<now>` showing the build id of the release for the tree's key, plus one string that only the merged code has (for example, a new address or label). Do not judge it by a parts/ file name unless that part changed in the round.
 The `build: "b…"` strings in index.html are not the build's id. A finder replay needs the Lovtidend repeals file, because the release has none; say which file was used.
+
+## 29 Dec 2026: a tvilling pack is tied to the code that reads it
+
+A build from before #1286 refuses a pack that holds losninger.json, because the pack then holds something the page does not read, and the export stops.
+**Check:** before rolling code back past a pack change, roll the pack back too, or take the pack release made before it. A gate names the pack release it used. A pack run that adds a file starts only after the code that reads that file is on main.
