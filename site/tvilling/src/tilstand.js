@@ -413,6 +413,7 @@ function open(id, clean) {
   open.shared = 0;
 }
 function rail() {
+  impBtn();
   subRail();
   lagMenu();
   lagLoad();

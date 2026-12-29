@@ -896,7 +896,7 @@ function setDay() {
     await addSolutions();
     U.push(...sixSurfaces());
     addForms();
-    if (LIFE) U.push(lifeSurface());
+    if (LIFE) U.push(lifeSurface(), impSurface());
     else
       NAV.splice(
         NAV.findIndex((n) => n[0] === "Borgerreisen"),

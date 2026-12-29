@@ -129,6 +129,21 @@ function body2(r, whole, A, A1) {
         ),
       ),
     );
+  impSoon();
+  const IMP = impOf(r);
+  if (IMP.length)
+    H.push(
+      el(
+        "div",
+        { class: "aib in" },
+        el("div", { class: "aih" }, kib(), el("h3", {}, "Forbedringer (" + nf(IMP.length) + ")")),
+        el(
+          "ul",
+          {},
+          IMP.slice(0, whole ? 40 : 3).map((x) => el("li", {}, wbtn(x.name, x.spec))),
+        ),
+      ),
+    );
   if (r.to)
     H.push(
       el(
@@ -170,9 +185,14 @@ function body2(r, whole, A, A1) {
         : el(
             "button",
             { type: "button", class: "pri", onclick: () => openWin(r) },
-            { law: "Les teksten", form: "Se hele skjemaet", formid: "Se hele skjemaet", sol: "Se løsningen", feil: "Se hele feilen" }[
-              specOf(r).t
-            ] || "Se alle detaljer",
+            {
+              law: "Les teksten",
+              form: "Se hele skjemaet",
+              formid: "Se hele skjemaet",
+              sol: "Se løsningen",
+              feil: "Se hele feilen",
+              forb: "Se hele saken",
+            }[specOf(r).t] || "Se alle detaljer",
           ),
       r.links[1]
         ? out(

@@ -190,7 +190,7 @@ function coneMoney(cx, half, top, sm, y0, y1) {
       sum = add(L, (x) => x.a[k]),
       ys = top + (sm ? 22 : 12),
       av = H - ys - 10,
-      lw = side === "in" ? clamp(W * 0.15, 150, 230) : clamp(W * 0.19, 262, 318),
+      lw = side === "in" ? clamp(W * 0.15, 188, 230) : clamp(W * 0.19, 262, 318),
       xo = side === "in" ? (sm ? 4 : lw + 10) : sm ? W - 10 : W - lw - 20,
       slot = sm ? 4 : Math.min(44, (av / L.length) * 0.93),
       high = (z) => add(L, (x) => Math.max(slot, (x.a[k] / sum) * z + (sm ? 2 : 7)));
@@ -1159,6 +1159,7 @@ async function route() {
     try {
       const o = await unpack64(h);
       if (o.i === "borgerreisen") await lifeReady();
+      if (o.i === "forbedring") await impReady();
       if (!A) open(o.i);
       putView(o);
     } catch {
@@ -1167,6 +1168,7 @@ async function route() {
     }
   } else {
     if (h === "borgerreisen") await lifeReady();
+    if (h === "forbedring") await impReady();
     open(h);
   }
 }
