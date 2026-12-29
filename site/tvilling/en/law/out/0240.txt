@@ -1,0 +1,261 @@
+@@ 0 § 113
+# Claims that are admitted.
+If the trustee recommends that a claim be admitted in accordance with the proof of claim, and no objection to the recommendation is made at the latest at the examination, the claim is deemed to be admitted both as regards amount and priority. It may not subsequently be disputed during the bankruptcy proceedings, unless information emerges which would undoubtedly have led to admission being refused if it had been available at the examination. Questions of a new examination of an admitted claim shall be submitted to the court, which makes its ruling by decision.
+@@ 1 § 114
+# Claims that are disputed.
+If the trustee recommends that a claim not be admitted in accordance with the proof of claim, or if the debtor, a member of the board of the estate or a creditor whose claim has been recommended for admission objects to the proof of claim, the trustee shall notify the claimant and give the claimant the opportunity to state the grounds for the proof of claim within a fixed time limit.
+If the claimant does not provide any grounds before the expiry of the time limit, or if the recommendation or the objection is maintained, the trustee shall report the matter to the district court. The court shall give the claimant a time limit of at least three weeks to bring a dispute and shall state that the recommendation or the objection will be used as the basis for the examination if a dispute is not brought within the time limit.
+Only the claimant and the person who has disputed the claim are to be regarded as parties to any dispute as mentioned in the second paragraph. If the person who objected to the proof of claim wins such a dispute without being awarded legal costs, the court may decide that the person concerned shall have full or partial compensation from the estate, limited to the benefit the estate obtains.
+@@ 2 § 115
+# Claims submitted after the expiry of the time limit.
+§§ 110-114 apply correspondingly to claims submitted after the expiry of the time limit for submitting claims. The court may order the claimant to compensate the estate for the particular costs incurred in the examination as a result of the claim having been submitted after the expiry of the time limit.
+@@ 3 § 116
+# Corrected or amended proof of claim.
+As long as a submitted claim has not been examined, the claimant may make amendments and corrections to the proof of claim with regard to the basis, amount and priority of the submitted claim.
+After the claim has been examined, such amendment or correction may only be made when it is due to circumstances of which the claimant was not previously aware.
+The amended or corrected proof of claim is regarded as a new proof of claim if it may lead to the submitted claim having to be admitted with better priority or with a substantially higher amount.
+@@ 4 § 117
+# Realisation of the assets of the estate.
+Within the limits set by trade legislation, the assets of the estate shall be realised in the manner which, in the circumstances, is assumed to give the greatest proceeds. Sale by public auction should not take place unless there is reason to believe that better prices will be obtained by this method of sale than by private sale.
+Sale of the assets of the estate to the debtor or to the debtor's related parties as mentioned in the Creditors' Recovery Act § 1-5 shall not take place before a public announcement has been made in a newspaper or in a suitable electronic medium. The time limit for making bids shall normally not be set shorter than one week. Public announcement may be omitted if special circumstances mean that it must be considered inexpedient to announce the sale.
+The rules in § 17 second paragraph apply correspondingly, nevertheless such that the time limit is calculated from the reference date for the bankruptcy.
+@@ 5 § 117a
+# Sale of over-encumbered assets.
+The trustee may sell over-encumbered assets of the estate with extinguishing effect for encumbrances not covered if
+1. the sale takes place together with other assets of the estate and a combined sale is expected to give greater proceeds for the estate than a sale of the assets individually, or
+2. the sale takes place as part of a combined transfer of all or parts of the enterprise with a view to continued operation after the bankruptcy.
+On the sale, all monetary encumbrances that lie within the purchase price are taken over to the extent that the encumbrances have legal protection in relation to the bankruptcy estate. Encumbrances other than monetary encumbrances on the object concerned are taken over by the buyer outside the purchase price to the extent that the encumbrance concerned has legal protection in relation to the bankruptcy estate. Such encumbrances shall nevertheless be set aside to the extent necessary to provide cover for monetary encumbrances with better or equal priority.
+On the sale of assets registered in a title register, the court shall confirm the sale by order if not all affected holders of rights have given written consent to the sale. The provisions of the Enforcement Act §§ 11-29 to 11-35 apply correspondingly in that case as far as they are appropriate.
+On the realisation of movable property that is not registered in a title register, the trustee shall send written notice to the holders of rights who may be affected by the sale, stating that the decision to carry out a sale may be reversed by the court under § 99. The sale may be carried out at the earliest 14 days after the notice was given. The court's ruling may not be appealed.
+The value of each individual charged object shall be specified in the agreement with the buyer. The trustee receives the purchase price from the buyer and distributes the amount among the holders of rights in the object concerned in accordance with their priorities. The Enforcement Act § 11-38 applies correspondingly as far as it is appropriate. The surplus amount accrues to the estate.
+@@ 6 § 117b
+# Abandonment.
+The trustee may decide to lift the bankruptcy attachment of an asset that is of no financial interest to the estate. The decision is implemented by the trustee giving a written declaration to the debtor that the asset has been abandoned. The declaration shall state the time of the abandonment. From this time the asset shall be placed at the debtor's disposal. The debtor assumes the risk for the asset from the time of the abandonment.
+The trustee should notify holders of rights in the asset before the abandonment is implemented.
+The trustee may reverse a decision on abandonment if the debtor has given incorrect information or withheld information of significance for the decision. This nevertheless does not apply if a third party has acquired a right to the asset. The trustee may recover any surplus that the debtor obtains by selling or letting the asset or in another way.
+@@ 7 § 117c
+# Transfer to a chargee.
+The trustee may transfer a charged asset that is of no financial interest to the estate to a chargee who consents to this.
+The transfer shall take place at the assumed market value of the charged asset at the time of transfer. The trustee makes the valuation and may choose to use as a basis what a sale of the charged asset brings in. The valuation is used as the basis for calculating the chargee's claim to a dividend under the Creditors' Recovery Act § 8-14 and for the set-off against the debtor's debt to the chargee.
+If several chargees wish to have the asset transferred to them, the transfer is made to the one of the chargees who has the lowest priority within the assumed market value of the asset at the time of transfer.
+The transfer is implemented by the trustee giving a written declaration to the chargee that the asset has been transferred. The declaration shall state the time of the transfer. From this time the asset shall be placed at the chargee's disposal. The chargee assumes the risk for the asset from the time of transfer. Costs incurred in connection with the transfer, including claims for public fees and duties, are covered by the chargee.
+@@ 8 § 118
+# Dispute about the extent of the estate's right of attachment.
+If the trustee, or the board of the estate where a creditors' committee has been appointed, finds it doubtful whether the estate should seek to assert a right that is assumed to belong to it, the question shall be submitted to the meeting of creditors for decision.
+If the meeting of creditors decides that the estate shall not pursue its possible right, any creditor who has voted against the decision may take up the case on behalf of the estate within a time limit set by the court, if no settlement has been reached between the estate and the opposing party concerned. The creditor must in that case assume liability and provide such security as the court determines for the loss that the estate might be caused by the case being pursued.
+The creditor must bear the costs of the pursuit, but if it leads to an increase in the assets of the estate, the creditor may claim reasonable costs covered first out of the amount recovered.
+The rules in the second and third paragraphs apply correspondingly where there is a question of using legal remedies against a ruling on the estate's right.
+@@ 9 § 119
+# The debtor's business activity.
+Questions of whether and, if so, to what extent the debtor's business activity should continue for the account of the estate, and within the limits set by trade legislation, are decided as soon as possible by the trustee or by the board of the estate, if a creditors' committee has been appointed.
+If the activity is to continue, the question should be submitted to the meeting of creditors for its opinion. Continuation should only be decided on if it is probable that it will thereby be possible to avoid harmful effects for the estate or to achieve a more favourable realisation of the assets of the estate. Operation may also be continued if regard for affected employees or particular public interests speak in favour of this, and the estate receives sufficient security that continued operation will not impair the prospects of recovery.
+Questions of such curtailment or reorganisation of the debtor's business activity as is of substantial significance for the employees and their working conditions shall be discussed with representatives of the employees, and they should as far as possible be given the opportunity to put forward their views before measures are put into effect.
+The court may make interim decisions on the debtor's business activity, which shall as soon as possible be submitted for final decision in accordance with the first paragraph.
+If it is decided in consultation with the chargees or others that the activity shall continue, the trustee shall ensure that matters of significance for the parties, including the distribution of income and expenses between the parties, are clarified in writing.
+@@ 10 § 120
+# The report of the estate.
+If the district court does not decide otherwise on the appointment of the trustee or later, the trustee, or the board of the estate if a creditors' committee has been appointed, shall at the latest three months after the appointment submit a report to the district court, which shall contain, among other things:
+1. an overview of the debtor's conduct of business with information on how the recording and documentation of accounting information has been and on the circumstances that have led to the bankruptcy. The overview should include the debtor's two most recent annual accounts and annual reports (balance sheet, operating accounts) and in addition a statement of the turnover;
+2. an overview of the position of the estate, with information on, among other things, the debtor's obligations under guarantees and bills of exchange, the encumbrances on the debtor's assets and how the assets have been valued;
+3. information on the debtor's matrimonial property regime;
+4. information on whether the debtor is assumed to have made dispositions that may be set aside;
+5. information on whether, in connection with the debtor's financial activity, there are assumed to be circumstances that may give grounds for criminal prosecution of the debtor or of anyone who has acted on the debtor's behalf. If the debtor is an association or a foundation, information is given on whether the manager or a board member is assumed to be guilty of such circumstances;
+6. information on whether there are assumed to be circumstances that may give a basis for sanctions from the Financial Supervisory Authority against the debtor's auditor under the Auditors Act §§ 9-1 and 9-2;
+7. an assessment of whether there are circumstances covered by the rules on bankruptcy quarantine in § 142.
+Any report from the auditor shall be enclosed. In addition, a declaration from the debtor shall be enclosed that the information in the report on the debtor's financial circumstances is, to the debtor's knowledge, correct and exhaustive.
+If the bankruptcy is opened in direct continuation of debt negotiations, cf. the Creditors' Recovery Act § 1-4 sixth paragraph, and during these a statement has been prepared in accordance with § 21, this statement may, with the necessary additions and amendments, be used as the bankruptcy report.
+The trustee shall make the report known to the creditors by sending it to them, or make it available electronically if the creditor has accepted the use of electronic communication. The trustee shall send the report to the Register of Bankruptcies and the debtor.
+@@ 11 § 121
+# Annual statement on the administration of the estate. The district court's control.
+If the estate has not been closed one year after the appointment of the trustee, the trustee shall send the district court a statement on the administration of the estate together with accounts for the estate. If a creditors' committee has been appointed, the accounts and the statement shall be submitted in advance to the members of the creditors' committee, who shall by endorsement express the comments they find it necessary to make. The accounts shall also be submitted to any auditor.
+A statement and accounts as mentioned in the preceding paragraph shall always be given on a change of trustee and otherwise as decided by the court, nevertheless at least every year. The court may otherwise at any time require the trustee and the members of the creditors' committee to give full information on the administration of the estate.
+@@ 12 § 122
+# Final accounts and final statement.
+When the estate is to be closed or the administration of the estate is to cease for another reason, the trustee shall present final accounts and a final statement. § 121 first paragraph second and third sentences apply correspondingly. The accounts with the auditor's opinion and the statement are sent to the district court and the debtor.
+Before the court approves the accounts, the trustee shall send a copy of the accounts and the statement to all the creditors. The creditors shall be given a time limit of at least two weeks to object to the accounts being approved, to the estate being closed or to the administration of the estate ceasing for another reason. If the creditor has accepted the use of electronic communication, the creditor may in the notice be informed of the time limit and of where the accounts and the statement are available electronically.
+@@ 13 § 122a
+# Tasks of the trustee and the auditor of the estate in relation to the prosecuting authority, the Financial Supervisory Authority and Økokrim.
+The trustee shall as early as possible give information to the prosecuting authority if there are assumed to be circumstances as mentioned in § 120 first paragraph no. 5, and to the Financial Supervisory Authority if there are assumed to be circumstances as mentioned in § 120 first paragraph no. 6. Reports pursuant to §§ 120 to 122 that deal with such circumstances are also sent to the prosecuting authority or the Financial Supervisory Authority.
+To the extent that rules on the duty of confidentiality towards third parties do not prevent it, the trustee is obliged on request to assist the prosecuting authority and the Financial Supervisory Authority in obtaining information and documents belonging to the estate for use in the investigation of circumstances as mentioned in § 120 first paragraph no. 5 and 6. To the extent that this entails work that falls outside the ordinary administration of the estate, the trustee is entitled to separate remuneration from the requesting body.
+The second paragraph applies correspondingly to any auditor of the estate.
+If the trustee in the course of the work comes to suspect money laundering or terrorist financing, information on this shall be forwarded to Økokrim. The Anti-Money Laundering Act § 26 first and third paragraphs apply correspondingly.
+@@ 14 § 122b
+# Retention of the debtor's accounting records.
+The debtor's accounting records may be destroyed if the trustee finds that they are no longer of significance for the administration of the estate. Before destruction takes place, the trustee shall notify the debtor, the prosecuting authority and the tax and duty authorities that the accounting records will be destroyed if no one undertakes to take over the records within a reasonable time limit set by the trustee. Notice should also be given to other creditors who may conceivably have an interest in taking over the accounting records.
+@@ 15 § 123
+# Proposal for a composition.
+The debtor may put forward a proposal for a compulsory composition after the report mentioned in § 120 has been submitted and until the estate is taken up for closing.
+The proposal, which must be in accordance with the rules in § 30, is put forward in writing to the trustee, or to the board of the estate if a creditors' committee has been appointed, who sends it to the district court with an opinion on whether the proposal is recommended for adoption, on the prospect of and the security that exists for the proposal being fulfilled by the debtor, and on the conditions that the trustee or the board of the estate has set for recommending the proposal. § 22 first paragraph second and third sentences apply correspondingly. If the trustee or the board of the estate concludes that the vote on the proposal should take place at a voting meeting, cf. § 40 second paragraph, a petition for this shall be sent to the district court at the same time.
+@@ 16 § 124
+# Adoption of the proposal.
+The court decides by order whether the proposal shall be taken up for consideration and at the same time decides on any petition for the vote to take place at a voting meeting. Consideration shall be refused if the court does not find that there is a prospect of the proposal being adopted and confirmed. An order refusing consideration may be appealed within three days. If the order is to the effect that the proposal shall be considered, it is not subject to appeal.
+When it has been decided to take the proposal up for consideration, the trustee shall send it together with the trustee's opinion or that of the board of the estate and the list mentioned in § 41 to all known creditors. The rules in §§ 40 to 44 apply correspondingly, with the trustee or the board of the estate taking the place of the debt negotiation committee. If the creditor has accepted the use of electronic communication, the creditor may in the notice be informed of the time limit under § 40 and of where the proposal, the opinion of the trustee and of the board of the estate and the list of creditors are available electronically.
+@@ 17 § 125
+# Confirmation of the composition.
+When a vote has been held, the court decides by order whether the composition shall be confirmed. If the cash holdings of the estate are not sufficient to cover claims against the estate and preferential claims, the composition may be confirmed only if satisfactory security is provided that the shortfall will be paid in the event of confirmation. Otherwise, §§ 38, 47-51, 54 and 55 apply correspondingly. The court's order may be appealed by the debtor and any creditor who will be bound by the composition.
+If the composition is confirmed, the administration of the estate shall at the same time be discontinued. When the order has become final and enforceable, an announcement that the composition has been confirmed and the administration of the estate discontinued shall be published in the manner laid down in § 78 third paragraph. § 53 third paragraph applies correspondingly, with the trustee taking the place of the debt negotiation committee.
+When the order on confirmation has become final and enforceable, the trustee shall pay the claims against the estate and the preferential claims, or – in so far as the claims are disputed – deposit in a bank the amounts necessary to cover them, with § 47 second paragraph applying correspondingly.
+@@ 18 § 126
+# Compulsory composition after the debtor has died.
+If the debtor dies before the estate has been taken up for closing, the heirs may in the debtor's place put forward a proposal for a compulsory composition or continue the negotiations on a proposal already put forward, provided that they:
+1. declare to the court that they assume full and undivided liability for the fulfilment of the composition that may be brought about;
+2. under the Inheritance Act would otherwise have been entitled to take over the debtor's estate for private administration.
+The rules in §§ 18 and 39 apply correspondingly to the heirs in that case, but the trustee may make exceptions from the duty to attend.
+The rules in the first and second paragraphs are applied correspondingly to the debtor's spouse or cohabitant, if he or she is entitled under the Inheritance Act to retain the estate undivided and sends notice to the court that he or she wishes to exercise this right, on condition that a composition is brought about. A certificate of undivided estate as mentioned in the Inheritance Act § 97 is in that case issued by the court when a final and enforceable order of confirmation exists.
+@@ 19 § 127
+# Interim distributions.
+When all the claims that are assumed to be preferential, and that have been submitted before the expiry of the time limit for submitting claims, have been examined, distribution shall take place in respect of these claims as soon as the estate has funds for full payment of them. Preferential claims of the first class, cf. the Creditors' Recovery Act § 9-3, may nevertheless be paid without distribution when there is clearly cover for the claims.
+When the time limit for submitting claims has expired and all claims that are to be examined have been examined, the court may on the trustee's petition decide that one or more interim distributions to the other creditors shall take place as the estate obtains the necessary funds.
+@@ 20 § 128
+# Closing of the estate and final distribution. Right to make corrections.
+As soon as the assets of the estate have been realised, its claims have been collected, all disputes about how its funds are to be distributed have been decided and audited accounts have been approved, the court shall take the estate up for closing. The creditors who have raised objections to the decision to take the estate up for closing, cf. § 122 second paragraph, shall be notified of the decision. After the estate has been taken up for closing, the trustee shall make the final distribution as soon as possible.
+Where special circumstances apply, the estate may be taken up for closing and the final distribution made even though certain questions about the assets and obligations of the estate have not yet been resolved.
+If the amount that would accrue to a creditor is disproportionately small in relation to the costs and work of distribution and dispatch, the court may decide that the claim shall be disregarded in the distribution, or that payment be omitted. The Ministry may issue regulations with further provisions on the practising of this provision.
+The distribution is sent to all creditors with admitted claims. These shall at the same time be informed of the right of appeal under § 130.
+If the trustee during the time limit for appeal becomes aware of errors in the distribution, necessary corrections may be made, in so far as this does not necessitate any repayment. Those who are placed in a less favourable position as a result of the correction shall be notified; for them the time limit for appeal runs from the time the notification was sent.
+@@ 21 § 129
+# Supplementary distribution.
+If, after the final distribution has taken place, funds are received that belong to the estate, the funds shall be distributed among the creditors by supplementary distribution.
+@@ 22 § 130
+# Appeal to the district court.
+The trustee's distribution may be appealed to the district court by the creditors who have had their claims admitted. The time limit for appeal is one month calculated from the time the notice of the distribution was given by the trustee. The appeal must be in writing and state the grounds. Before the court makes a ruling, the trustee shall be given the opportunity to comment. The court makes its ruling by order.
+If the court finds wholly or partly in favour of the appellant, it makes a new distribution as soon as possible. In that connection, the trustee may be asked to prepare a proposal for a new distribution. The creditors who receive a smaller amount than stated in the trustee's distribution shall be notified of the new distribution.
+@@ 23 § 132
+# Payment.
+The trustee pays out dividends as soon as the time limit for appeal has expired and any appeals have been decided with final and enforceable effect.
+If a distribution is appealed to the district court or to a higher court, the court may decide that payment shall take place to the extent that the distribution is assumed not to be affected by the appeal.
+When payment has been completed, the trustee shall send the payment list to the court together with documentation of and confirmation from the auditor of the estate (or the person who is to audit the estate instead, cf. § 90 fourth paragraph) that payment has taken place in accordance with the list.
+The court may allow advances to be paid on dividends on preferential claims even if the time limit for submitting claims has not expired or the distribution has not been made, provided that this is unobjectionable in view of the position of the estate.
+@@ 24 § 133
+# Disputed, conditional and late claims in a distribution.
+If an objection has been made to a submitted claim, the dividend that falls on the claim in a distribution shall be deposited in a bank in a separate account until the question of admission of the claim has been finally decided. If the claim is admitted, interest earned on the account accrues to the creditor.
+The rules in the first paragraph apply correspondingly to claims that depend on a condition that has not yet been fulfilled.
+In an interim distribution, claims that have not yet been examined are not included. In the first distribution after the claims have been examined, they shall – to the extent that sufficient funds are available – first be allotted a dividend as large as that which has been distributed previously in total.
+Claims submitted after the estate has been taken up for closing do not participate in the distribution.
+@@ 25 § 134
+# Creditor whose whereabouts are unknown.
+When a creditor's whereabouts are unknown, the amount due to the creditor according to the distribution shall be deposited in a bank in a separate account that is at the disposal of the court. Interest earned on the account accrues to the creditor. Amounts that have not been paid out within 10 years after the administration of the estate has been finally concluded accrue to the Treasury.
+@@ 26 § 135
+# Discontinuation of the administration of the estate because the funds of the estate cannot cover the costs.
+If the trustee finds that the funds of the estate, including funds the estate receives pursuant to the statutory charge under the Mortgages and Pledges Act § 6-4, are insufficient to cover the costs of its continued administration, the trustee shall consider contacting creditors or affected public authorities with a view to having them provide security for the costs of continued administration of the estate. If the trustee does not find reason to make such contact, or no security is provided, the trustee shall submit a recommendation to the court that the administration of the estate be discontinued. The recommendation may be included in the trustee's final statement, cf. § 122.
+If the debtor's accounting records have not been secured or the debtor's conduct of business has not been reviewed, the recommendation shall specifically explain why this has not been done. It shall also be explained whether there are assumed to be criminal offences in connection with the debtor's financial activity, and to what extent investigations have been made in that respect.
+On the basis of the trustee's recommendation, the court may decide that the administration of the estate shall be discontinued or that a meeting of creditors shall be called to discuss the question of discontinuing the administration of the estate. If security for the costs is not provided in accordance with an undertaking given at this meeting of creditors, the administration of the estate shall be discontinued, unless the court grants a short postponement. Before the court discontinues the administration of the estate, audited accounts must have been approved.
+Discontinuation of the administration of the estate takes place by order. The order is communicated to the creditors who have objected to the administration of the estate being discontinued, cf. § 122 second paragraph.
+@@ 27 § 136
+# Return of the estate to the debtor.
+The administration of the estate shall be discontinued by order when, after the expiry of the time limit for submitting claims:
+1. there is written consent to the estate being returned to the debtor from all creditors who have submitted claims in the estate, except creditors whose claims are secured or are being secured by a satisfactory guarantee under which the guarantor is liable as principal debtor, a charge or another corresponding security right, or
+2. evidence is presented that all claims mentioned in no. 1 have been covered.
+If the cash holdings of the estate are not sufficient to cover the claims against the estate, an order shall only be made if satisfactory security is provided that the shortfall will be paid in the event of return. When the order on return has become final and enforceable, the trustee shall pay the claims against the estate or – in so far as the claims are disputed – deposit in a bank the amounts necessary to cover them, with § 46 second paragraph applying correspondingly.
+An announcement that the administration of the estate has been discontinued shall be published in the Brønnøysund Register Centre's electronic publication for public announcements.
+@@ 28 § 137
+# Final conclusion of the administration of the estate.
+The administration of the estate is deemed to be finally concluded when an order on discontinuation in accordance with §§ 125, 135 or 136, or final distribution in accordance with § 128, has become final and enforceable.
+@@ 29 § 138
+# Deletion of earlier notices etc.
+When the bankruptcy has been finally concluded, the court shall ensure that this is noted in the Register of Bankruptcies. If the bankruptcy has been finally concluded by final distribution under § 128, it is nevertheless the trustee who shall ensure such notation. The registrar of the Register of Bankruptcies shall ensure deletion of notices and registrations under § 79 second paragraph. Furthermore, the registrar of the Register of Bankruptcies shall give notice to the tax office in accordance with the Tax Administration Act § 8-13 third paragraph. If the debtor is a foundation or an association with limited liability, and the administration of the estate has been finally concluded in accordance with §§ 128 and 135, the registrar of the Register of Bankruptcies shall at the same time request deletion of the association in the Central Coordinating Register for Legal Entities and the Register of Business Enterprises. The tasks under the third and fourth sentences may instead be performed by the trustee or the court.
+§ 79 third paragraph first sentence applies correspondingly. The Ministry may in regulations issue further rules on deletions and notices under the first paragraph and on whether it is the registrar of the Register of Bankruptcies, the trustee or the court that shall perform the tasks.
+@@ 30 § 139
+# Continuation of the administration of the estate.
+The court may by order decide that a concluded administration of an estate shall continue when it turns out that claims or assets that should have been included in the estate have been kept outside the administration of the estate without the estate being to blame for this. Unless otherwise decided by the court, the continuation of the administration of the estate has no other effects for the debtor than those necessary for the estate to be able to assert its rights. The court decides whether and, if so, to what extent the continuation of the administration of the estate shall be publicly announced.
+@@ 31 § 140
+# Bankruptcy proceedings in the estate of a deceased person.
+Bankruptcy may be opened under the rules in this Act in the estate of a deceased person where the deceased's debt has not been taken over by the surviving spouse or by the heirs.
+Bankruptcy shall nevertheless not be opened when the spouse or the heirs give notice that they intend to put forward a proposal for a composition, and the court finds that there is a good prospect of the proposal being adopted and confirmed.
+If a statutory notice to creditors has been issued before bankruptcy is opened, information on this shall be included in the announcement of the opening of bankruptcy and take the place of the call mentioned in § 78 first paragraph no. 4. It is not necessary to send the announcement to the creditors.
+@@ 32 § 142
+# Conditions for bankruptcy quarantine.
+A debtor whose estate has been taken under bankruptcy proceedings may be placed in bankruptcy quarantine by the district court if
+1. the person concerned is with just cause suspected of a criminal act in connection with the bankruptcy or the activity that has led to the insolvency, or
+2. it must be assumed that the person concerned, because of irresponsible conduct of business, is unfit to form a new company or to be a board member or general manager (managing director) of such a company.
+In making the ruling, weight shall be given to whether, having regard to the debtor's conduct and the circumstances otherwise, it seems reasonable to place him in quarantine.
+Bankruptcy quarantine means that the debtor, for a period of two years calculated from the opening of bankruptcy, may not form a company as mentioned in the fifth paragraph or take on or in reality exercise new positions as a member or deputy member of the board or as general manager (managing director) of such a company. The court may decide that the two-year time limit shall only be calculated from the time when the court makes its ruling.
+In cases as mentioned in the first paragraph point 1, the court may decide that the bankruptcy quarantine shall also mean that the debtor shall for the said period be removed from positions as mentioned in the third paragraph in companies as mentioned in the fifth paragraph.
+Company in the third and fourth paragraphs means a limited liability company, public limited liability company, business branch of a foreign company, foundation, housing construction cooperative, housing cooperative, cooperative undertaking, mutual insurance company and state enterprise.
+The rules on bankruptcy quarantine apply correspondingly to a person who in the course of the last year before bankruptcy is opened in the estate of the company
+1. has been a participant with full liability in a general partnership or limited partnership, or
+2. has formally held or in reality exercised a position as a member or deputy member of the board or as general manager (managing director) of a company as mentioned in the fifth paragraph.
+@@ 33 § 143
+# Decision on bankruptcy quarantine. Lapse or extension of the quarantine.
+A decision on bankruptcy quarantine is made by order by the district court that is dealing with the bankruptcy estate or that has dealt with it.
+The estate and the prosecuting authority are entitled to act as a party. On a petition from the prosecuting authority, the court may decide that the effects of the order shall be extended until there is a final and enforceable judgment in a criminal case where the prosecuting authority has claimed, or is considering claiming, loss of rights under the Penal Code § 56.
+The order has effect from when it is made. An appeal may be given suspensive effect by the court whose order has been appealed, or by the appellate court.
+The order may be wholly or partly reversed on the petition of a party if new information has emerged.
+The effects of the order lapse if, after bankruptcy has been opened, the estate is returned to the debtor pursuant to § 136, or if the debtor obtains a compulsory composition.
+@@ 34 § 143a
+# Penalties.
+Any person who intentionally or negligently acts in breach of an order under § 143 is punished by fines or by imprisonment for up to 3 months.
+@@ 35 § 144
+# Registration in a register of bankruptcies.
+Every bankruptcy estate, and every estate that under other legislation is to be compulsorily wound up under the rules of the Bankruptcy Act, shall be registered in a central register (the Register of Bankruptcies) under its own organisation number. Founders, the general manager and persons who hold or have held positions in an undertaking, an association or a foundation that is bankrupt or under compulsory winding-up may also be registered. The same applies to owners of such an undertaking or such an association who have an ownership share of 20 per cent or more, or who have had such an ownership share later than five years before the opening of the administration of the estate. Information from the trustee's reports may also be registered, with the exception of information on suspicion of criminal offences. The Ministry issues further provisions on the content of the register.
+Persons on whom bankruptcy quarantine has been imposed shall also be registered in the register of bankruptcies.
+Information registered in the Register of Mortgaged Movable Property, the Register of Business Enterprises, the Central Coordinating Register for Legal Entities and the Register of Company Accounts may be communicated to the Register of Bankruptcies in accordance with further provisions issued by the Ministry.
+The Ministry decides what information shall be included in extracts from the register, and sets the fee for this.
+@@ 36 § 145
+# The district court's subject-matter jurisdiction.
+It is for the district court to decide:
+1. questions of the opening and discontinuation of debt negotiations and other questions concerning debt negotiations that the Act has assigned to it;
+2. all questions concerning the opening and conduct of composition negotiations and bankruptcy.
+It is for the district court that has dealt with a petition under no. 1 or 2 to decide:
+3. disputes about whether a submitted claim against the estate or bankruptcy claim shall be admitted, and about its size and priority;
+4. disputes about whether a claim relates to debt negotiations, provided that the debt negotiation committee has consented to the district court deciding the dispute.
+The district court may in addition decide questions of setting aside that do not, under a mandatory rule of venue, belong under another court. This applies even if the estate's opposing party has its ordinary venue abroad.
+The trustee, or the board of the estate if a creditors' committee has been appointed, may with the consent of the district court agree that a dispute as mentioned in the first paragraph no. 3 shall be decided by legal action before another court that is competent under the usual rules of venue, or by arbitration. In that case the provisions of § 154 apply correspondingly. Otherwise, another venue may not be agreed in the cases mentioned in the first paragraph.
+Other claims against a bankruptcy estate may be brought before the district court under the rules in this Act when they do not, under a mandatory rule of venue, belong under another court or have to be dealt with under other rules of procedure.
+The debtor may bring a claim under § 76 before the district court under this Act, or by ordinary legal action under the rules of the Dispute Act.
+@@ 37 § 146
+# The district court's territorial jurisdiction.
+If Norwegian courts have authority under § 161 first paragraph, and the debtor's enterprise is registered in the Register of Business Enterprises, the proceedings belong under the district court in the judicial district where the debtor has its main interests. If the debtor's enterprise is not registered in the Register of Business Enterprises, the proceedings belong under the district court in the judicial district where the debtor has its venue under the Dispute Act § 4-4 and § 4-3 second paragraph. Bankruptcy in the estate of a deceased person nevertheless always belongs under the district court that is dealing with the estate of the deceased.
+At the request of the petitioner, the debt negotiation committee or the board of the estate, or on its own initiative, the district court that is competent under the rules in the first paragraph may decide that the proceedings shall be transferred to another district court that consents to the transfer. If consent is not given, the Interlocutory Appeals Committee of the Supreme Court may, when special reasons make it desirable, decide that transfer shall take place.
+@@ 38 § 147
+# Dismissal because of unintentional errors.
+If a petition for debt negotiations or bankruptcy is dismissed because of unintentional errors, but is presented again within three weeks after the order was served on the person concerned, the substantive legal effects are calculated from the first petition.
+@@ 39 § 148
+# Impartiality.
+The debtor, or a person who stands in such a relationship to him as mentioned in the Courts of Justice Act § 106 no. 2-6, may not be a judge in a case under this Act. The Courts of Justice Act § 109 applies correspondingly.
+Nor may anyone be a judge when there are other particular circumstances that are likely to weaken confidence in the judge's impartiality. This applies in particular when the debtor or a creditor demands that the judge withdraw.
+In dealing with legal disputes, the judge is disqualified to the same extent as in civil cases.
+For court witnesses, keepers of the court record and process servers, the rules in the Courts of Justice Act § 110 apply, nevertheless such that they are not disqualified to a greater extent than under the rules that apply to judges under the first to third paragraphs of this section. The rules in the first sentence apply correspondingly to a person who carries out sealing and registration proceedings for the district court.
+The Courts of Justice Act §§ 111-121 apply correspondingly.
+@@ 40 § 149
+# General rules on the district court's procedure etc.
+The provisions of the Dispute Act Parts One, Four, Five and Six, chapter 8 and §§ 9-6, 9-11 and 9-16 apply correspondingly as far as they are appropriate and unless otherwise provided. With regard to the duty of witnesses and experts to attend, the same rules apply as at the main hearing in civil disputes.
+For the right to act as counsel during debt negotiations and bankruptcy, the Dispute Act § 3-3 first to fourth paragraphs apply. In addition, a holder of a debt collection licence with a debt collector that carries on debt collection activity pursuant to a debt collection licence under the Debt Collection Act may act as counsel under the same rules as advocates for a creditor in debt collection assignments that the debt collector has for the creditor. In the case of a petition for bankruptcy, in dealing with disputes by general procedure under the Dispute Act and in the case of appeals, the Dispute Act § 3-3 first to third paragraphs apply.
+The court may during bankruptcy proceedings in special cases decide on the taking of evidence under the Dispute Act chapter 27 to clarify the rights or obligations of the estate. The court decides who shall be notified of such taking of evidence.
+Before a dispute is decided, the court shall as far as possible give the parties the opportunity to comment, orally or in writing.
+Service on a creditor may during bankruptcy be effected on the person who has submitted the claim or acted as the creditor's representative in the examination of the claim.
+The meetings of creditors are court hearings.
+@@ 41 § 150
+# The district court's rulings.
+Besides in the cases that the Courts of Justice Act and the Dispute Act provide for, the district court's rulings are orders when this Act calls them so or they decide a legal dispute that is not to be decided by judgment.
+@@ 42 § 151
+# The effect of rulings made during the proceedings.
+When not otherwise provided by statute, the court decides whether a ruling it has made shall be used as the basis for the further debt negotiations or bankruptcy proceedings before it has become final and enforceable.
+@@ 43 § 153
+# Time limits for legal remedies.
+The time limit for appeal is one month, unless otherwise follows from §§ 4 third paragraph, 54 second paragraph and 124 first paragraph.
+The time limits for appeal against a ruling that is not to be served on or communicated to the person concerned are calculated from the day the ruling was made. If the ruling is to be communicated to the person concerned, the time limit is calculated from the day the communication was sent. For distributions, the time limit is always calculated from the day of distribution. For appeals against orders as mentioned in §§ 52 second paragraph and 125 first paragraph, the time limit is calculated from when the order was made.
+After confirmation of a compulsory composition or final distribution has become final and enforceable, reinstatement in respect of defaults during the administration of the estate may not be granted and reopening may not be demanded.
+@@ 44 § 154
+# Dealing with a dispute by general procedure.
+A dispute that belongs under the district court under this Act may be dealt with by general procedure, if this form of proceedings is considered most expedient because of the nature of the legal question or the information required, and the court gives its consent.
+On the same conditions, the court may refer the dispute to such proceedings.
+Before the court gives consent or decides on referral, it shall give the parties the opportunity to comment.
+If a dispute is to be dealt with by general procedure, the court determines who shall bring the action, and within what time limit it must be brought.
+Mediation in the conciliation board does not take place. Otherwise the rules for general procedure apply unless otherwise follows from the provisions of this Act.
+The court may on its own initiative decide to proceed with the administration of the estate without regard to the dispute, if an action is not brought within the time limit that has been set, or if the decision of the action is unduly delayed through the fault of the party that has brought it.
+The court's decisions under this section may not be challenged by appeal.
+@@ 45 § 155
+# The debtor's arbitration agreements.
+The Dispute Act § 16-16 first paragraph letter c applies correspondingly where the debtor is a party to an arbitration case in Norway that was begun before the opening of bankruptcy. If the case concerns a claim against the debtor, the estate may be brought in as a party if the claim is asserted against the estate. Otherwise, the debtor's agreements on arbitration are not binding in cases as mentioned in § 145 first paragraph unless otherwise follows from an agreement with a foreign state.
+@@ 46 § 156
+# Simplified notification to the creditors, electronic communication etc.
+The court may decide that prescribed notification shall be given in another manner than laid down, that notification shall only be given to creditors whose outstanding claim is preferential or exceeds a certain amount, or that notification shall be omitted entirely, if the costs of using the prescribed procedure will be markedly disproportionate to the size of the claims or the cover they can be expected to receive. A decision under this section shall as far as possible be communicated to all who are affected by the decision, unless it seems clearly unobjectionable to omit to give such notice.
+Communication that under the Act shall take place in writing may be conveyed electronically if the sender and the recipient have made arrangements for it and the recipient has accepted it. The same applies when this Act lays down that information shall be sent, reported or communicated, or that notice or notification shall be given. For communication with the court, the Courts of Justice Act § 197 a applies.
+Documents and information concerning a bankruptcy estate may also be made available electronically on separate estate web pages operated by the Brønnøysund Register Centre. The registrar of the Register of Bankruptcies shall ensure that all information about the estate that is found in the Register of Bankruptcies is made available on the estate web page without delay. Only the trustee and the registrar of the Register of Bankruptcies may enter information on the estate web page. The information on the estate web page shall not be made available to others than those who by statute or pursuant to statute are entitled to receive it.
+The King may in regulations issue further rules on electronic communication under this Act and on the electronic estate web pages, including rules on signing, authentication, integrity and confidentiality and rules that set requirements for products, services and standards that are necessary for such communication.
+The King may in regulations issue rules on limited access to information that is available electronically, on deletion of information from the estate web pages and on duties for the trustee and the registrar of the Register of Bankruptcies.
+The King may issue regulations with further provisions on the carrying out of public announcement, including what information shall be announced when the announcement is to have an abridged form and on deletion of electronically stored announcement information.
+@@ 47 § 156a
+# Subscription agreements
+The registrar of the Register of Bankruptcies shall offer subscription schemes for information that under this Act shall be announced in the Brønnøysund Register Centre's electronic publication for public announcements. The King may in regulations issue further rules on the scheme, including on what types of subscription shall be offered, technical requirements for being a subscriber and on financing. The King may in regulations also issue rules that creditors and public authorities shall be able to subscribe to information from electronic estate web pages at the Brønnøysund Register Centre.

@@ -1,0 +1,261 @@
+@@ 0 § 10-10
+# Information to the client
+(1) Investment firms shall ensure that all information to clients or potential clients is balanced, clear and not misleading. Marketing information shall be clearly identified as such.
+(2) An investment firm shall, in good time before it provides an investment service or ancillary service, give clients and potential clients relevant information on the investment firm and the services it provides, financial instruments and proposed investment strategies, execution venues and all costs and charges in accordance with this section.
+(3) An investment firm shall, in good time before it provides investment advice, inform clients or potential clients:
+1. whether independent investment advice or investment advice that is not independent is provided,
+2. whether the advice is based on a broad or more limited analysis of different types of financial instruments, and in particular whether the range is limited to financial instruments issued or provided by undertakings with which the investment firm has close links under § 9-1 second paragraph, or whether other legal or economic relationships are so close that they may pose a risk that the independent basis of the investment advice is impaired,
+3. whether the investment firm will give the client a periodic suitability assessment.
+(4) The information on financial instruments and proposed investment strategies under the second paragraph shall include appropriate guidance on and warnings of the risks associated with investments in the instruments or proposed investment strategies concerned, and information on whether the financial instrument is intended for retail or professional clients. When the information is drawn up, the identified target market of end clients, cf. § 10-9 second paragraph, shall be taken into account.
+(5) The information on all costs and charges under the second paragraph shall include information on both investment services and ancillary services, including the costs of advice and the costs of the financial instruments recommended or marketed. The firm shall state how the client may pay costs and charges, including any third-party payments.
+(6) The information on all costs and charges that are not caused by underlying market risk shall be aggregated in such a way that the client can understand the overall cost and the cumulative effect on the return on the investment. The firm shall, at the client's request, itemise each individual cost. The information shall, where relevant, be given regularly and at least annually during the life of the investment.
+(7) If the transaction agreement is concluded by means of distance communication, information on costs and charges may be given on a durable medium without undue delay after the agreement has been concluded if
+1. the use of the means of distance communication prevented the firm from giving the information earlier,
+2. the client has consented to receiving information on costs and charges without undue delay after the transaction has been carried out,
+3. the investment firm has given the client the opportunity to postpone the transaction in order to receive information on costs and charges on a durable medium in advance, and
+4. the investment firm has offered the client the information by telephone in advance.
+(8) Information under the first to seventh paragraphs shall be given in a comprehensible form and in such a way that clients and potential clients have a reasonable opportunity to understand the nature of and the risk associated with the investment service and the financial instruments offered, and on this basis be able to take an informed investment decision. The information may be given in a standardised format.
+(9) The requirements for information under the first to eighth paragraphs do not apply when an investment service is offered as part of a financial product that is subject to information requirements under the Financial Contracts Act.
+(10) When an investment service is offered together with another service or another product as part of a package or as a condition for the same agreement or package, the firm shall inform the client whether it is possible to buy the different services and products separately. The firm shall present an overview of the overall costs of each individual product and service. If it is likely that the risk associated with such an agreement or package offered to a retail client is different from the risk associated with the services or products individually, the firm shall present an adequate description of the individual services or products in the agreement or package, and of how their interaction alters the risk.
+(11) The Ministry may lay down supplementary regulations to this section.
+@@ 1 § 10-10a
+# Duty to provide information to life insurance undertakings and pension undertakings
+(1) Investment firms that provide portfolio management shall annually give information to life insurance undertakings and pension undertakings on investments in shares admitted to trading on a regulated market situated or operating in the EEA which they manage on behalf of such undertakings.
+(2) The investment firm is not obliged to give information as mentioned in the first paragraph if the information is already available to the undertakings.
+(3) The Ministry may issue regulations on the content, preparation and publication of information as mentioned in the first paragraph.
+@@ 2 § 10-11
+# Special requirements for independent investment advice
+(1) An investment firm that informs the client that it provides independent investment advice under § 10-10 third paragraph no. 1 shall assess a sufficient range of available financial instruments. The range must be sufficiently diversified with regard to type and issuer or product provider to ensure that the client's investment objectives can be suitably met. The range may not be limited to products and financial instruments issued or offered by:
+1. the firm itself or entities with close links to the firm under § 9-1 second paragraph, or
+2. other entities with which the firm has such close legal or economic relationships that this may entail a risk that the independent basis of the investment advice is impaired.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 3 § 10-12
+# Remuneration from or to persons other than the client
+(1) An investment firm may not, in connection with its provision of investment services or ancillary services, receive remuneration from, or provide remuneration to, persons other than the client unless the remuneration is suited to improving the quality of the service to the client and it does not impair the firm's ability to act honestly, fairly and professionally in accordance with the best interests of the client.
+(2) Remuneration under the first paragraph includes all forms of monetary and non-monetary benefits. The first paragraph does not include expenses that enable or are necessary for carrying out the investment service, including costs of custodian banks, trading venues, central securities depositories, clearing and settlement houses and legal assistance. Such expenses must not by their nature give rise to conflict with the firm's duty to act honestly, fairly and professionally in accordance with the best interests of the client.
+(3) The client shall, before the service is provided, receive correct, complete and comprehensible information on remuneration under the first paragraph, including the nature and value of the remuneration, or the method of calculation if the value cannot be determined. If the remuneration is to be transferred to the client, information shall be given on the procedure for such transfer. The information shall be given in writing.
+(4) An investment firm that provides portfolio management or informs the client that it provides independent investment advice, cf. § 10-10 third paragraph no. 1, may not receive and retain remuneration from persons other than the client. This nevertheless does not apply to minor non-monetary benefits that may improve the quality of the service to the client and are of such a nature and such a scale that the firm's ability to safeguard the best interests of the client is not impaired. The client shall be given written information on minor non-monetary benefits that the firm receives and retains.
+(5) The first paragraph does not include the provision of research by a third party to investment firms that provide portfolio management or other investment services or ancillary services to clients if
+1. an agreement has been concluded between the investment firm and the research provider before the provision of the execution or research services, identifying the part of combined charges or joint payments for execution services and research that is attributable to research,
+2. the investment firm informs its clients of joint payments for execution services and research made to a third party that provides research, and
+3. the research to which the combined charges or joint payments relate concerns issuers with a market capitalisation which in the last 36 months preceding the provision of the research service did not exceed an amount in Norwegian kroner corresponding to 1 billion euros, expressed by the quoted value at the end of the year for the years when they are or were listed, or by equity for the financial years when they are not or were not listed.
+(6) Research under the fifth paragraph means research material or services concerning one or more financial instruments or other assets, or issuers or potential issuers of financial instruments, or concerning a particular industry or market such that it expresses views on financial instruments, assets or issuers within that industry or market. Research also includes material or services that explicitly or in other ways recommend or suggest an investment strategy and give a reasoned assessment of the present or future value or price of financial instruments or assets, or that otherwise contain analysis and original insight and draw conclusions based on new or existing information that can be used to inform an investment strategy, and that may be suited to adding value to the decisions the investment firm takes on behalf of clients who are charged for the research.
+(7) The Ministry may lay down regulations with provisions that in special cases prohibit or set further requirements for the receipt of remuneration from, or the provision of remuneration to, persons other than the client. The Ministry may lay down supplementary regulations to this section.
+@@ 4 § 10-13
+# Remuneration of employees
+(1) Investment firms shall not remunerate employees or evaluate the performance of employees in such a way that the ability to ensure that the client's interests are safeguarded in the best way is impaired. The firm shall, among other things, not use remuneration schemes, sales targets or other incentives that may influence employees to recommend a particular financial instrument to a retail client in preference to another financial instrument that is better suited to the client.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 5 § 10-14
+# Competence requirements for employees
+(1) Investment firms shall ensure that persons who provide investment advice or give information on financial instruments, investment services or ancillary services have the knowledge and competence required to ensure that the firm's activity meets the requirement of good business conduct and other requirements that follow from §§ 10-10 to 10-17.
+(2) An industry organisation or affiliated legal entity that provides training to and authorises persons employed in an investment firm, tied agent or branch of a foreign undertaking that provides investment services or carries out investment activities in Norway may process such data as mentioned in the General Data Protection Regulation Article 10 as part of the assessment of whether an employee shall be granted authorisation, be deprived of authorisation or be given a warning.
+(3) The Ministry may issue supplementary regulations to this section.
+@@ 6 § 10-15
+# Assessment of suitability and appropriateness
+(1) An investment firm that provides investment advice or carries out portfolio management shall obtain the necessary information on the client's or potential client's knowledge and experience in the investment field concerned, and on the client's financial situation and investment objectives, including the client's risk tolerance and ability to bear losses. The inquiries shall enable the firm to recommend the investment service and the financial instruments that are suitable for the person concerned, and in particular that they are in accordance with the client's risk tolerance and ability to bear losses. If the firm recommends a package of services or products put together under § 10-10 ninth paragraph, the overall package shall be suitable.
+(2) When investment advice or portfolio management is provided that involves switching of financial instruments, the investment firm shall obtain the necessary information on the client's investments and analyse the costs and benefits of the switching of financial instruments. When providing investment advice, the investment firm shall inform the client whether the benefits of the switching of financial instruments are greater than the costs that the switching entails. Switching of financial instruments means selling a financial instrument and buying another or exercising a right to make a change concerning an existing financial instrument.
+(3) An investment firm shall, when it provides investment services other than investment advice or portfolio management, seek to obtain information on the client's or potential client's knowledge and experience in the investment field concerned. The firm's inquiries shall enable it to assess whether the investment service or investment product envisaged is appropriate for the client. If a package of services or products put together under § 10-10 tenth paragraph is relevant, the firm shall assess whether the overall package is appropriate.
+(4) If the investment firm considers that the investment service or investment product is not appropriate under the third paragraph, the client or potential client shall be warned of this. If the client or potential client chooses not to give information that the investment firm has a duty to obtain, or gives incomplete information, the firm shall warn that this means that the firm cannot assess what is appropriate for the person concerned.
+(5) The third and fourth paragraphs do not apply when the investment firm provides investment services that consist solely of the reception, transmission and execution of orders, with or without ancillary services, provided that the following conditions are met:
+1. the services concern financial instruments that are not complex,
+2. the services are provided on the initiative of the client or potential client,
+3. the client or potential client is clearly informed that the investment firm has no duty to assess the appropriateness of the instrument or service, and that the investor protection that this duty entails is therefore not present, and
+4. the investment firm complies with the requirements for the handling of conflicts of interest under § 10-2.
+(6) The exception under the fifth paragraph does not apply when credit is provided under § 2-6 no. 2 that exceeds a previously granted credit limit.
+(7) Warnings under the fourth paragraph may be given in a standardised format.
+(8) The Ministry may lay down supplementary regulations to this section.
+@@ 7 § 10-15a
+# Sale of certain debt and capital instruments to retail clients
+(1) Instruments that are included in Additional Tier 1 capital or Tier 2 capital under the Financial Institutions Act, or that are subordinated debt instruments under the Financial Institutions Act § 20-32 first paragraph no. 4, may only be sold to retail clients when the seller finds, after a suitability assessment in accordance with § 10-15 first paragraph, that such instruments are suitable for the retail client, and the seller documents the suitability in accordance with § 10-17 third paragraph.
+(2) If the client's portfolio of financial instruments at the time of purchase does not exceed an amount corresponding to 500,000 euros, the seller shall in addition ensure that the following conditions are met:
+a. the client's investment in instruments as mentioned in the first paragraph does not exceed ten per cent of the client's portfolio of financial instruments.
+b. the client's first investment in instruments as mentioned in the first paragraph amounts to at least the equivalent of 10,000 euros.
+(3) The client's portfolio of financial instruments under the second paragraph includes cash and financial instruments, but not financial instruments that have been provided as collateral.
+(4) The client shall give the seller accurate information on his or her portfolio of financial instruments, including previous investments in instruments as mentioned in the first paragraph.
+(5) The Ministry may in regulations issue further rules on instruments covered by this section.
+@@ 8 § 10-16
+# Non-complex financial instruments
+(1) The following financial instruments are not regarded as complex under § 10-15 fourth paragraph no. 1:
+1. shares admitted to trading on a regulated market or an equivalent third-country market or on a multilateral trading facility, with the exception of shares with a derivative element and shares in alternative investment funds,
+2. bonds or other debt instruments admitted to trading on a regulated market or an equivalent third-country market or on a multilateral trading facility, and that do not contain a derivative element or have a structure that makes it difficult for the client to understand the risk,
+3. money market instruments that do not contain a derivative element or have a structure that makes it difficult for the client to understand the risk,
+4. shares or units in UCITS as defined in the Securities Funds Act § 1-2 no. 4, except structured UCITS as referred to in Regulation (EU) No 583/2010 Article 36 no. 1 second subparagraph,
+5. structured deposits that do not have a structure that makes it difficult for the client to understand the risk of return or the costs of early termination of the product,
+6. other financial instruments that are not to be regarded as complex in view of the purpose of § 10-15 fourth paragraph.
+(2) The Ministry may lay down supplementary regulations to this section, including provisions on what is to be regarded as an equivalent third-country market.
+@@ 9 § 10-17
+# Reporting to clients, etc.
+(1) Investment firms shall have a client register that includes the documents governing the contractual relationship between the parties, including documents showing the terms of the firm's provision of services to the client. The agreed rights and duties of the parties may be shown in the register by reference to other documents or to regulation under public law.
+(2) Investment firms shall give the client appropriate reports on the services the firm has carried out. The reports shall include periodic information to the client in which account is taken of the nature and complexity of the financial instruments and of the services provided. The reports shall also include relevant costs in connection with transactions and services carried out for the client's account.
+(3) Investment firms shall, when providing investment advice to a retail client, give the client a statement on suitability before the transaction is carried out. The suitability statement shall specify the firm's advice and give reasons for how the advice corresponds to the client's preferences, objectives and other characteristics.
+(4) If the transaction agreement is concluded by means of distance communication, a statement under the third paragraph may be given immediately after the agreement has been concluded if:
+1. the use of the means of distance communication prevented the firm from giving the information earlier,
+2. the client has consented to receiving the suitability statement immediately after the transaction has been carried out, and
+3. the investment firm has given the client the opportunity to postpone the transaction in order to receive the suitability statement in advance.
+(5) When an investment firm provides portfolio management to a retail client or has informed such a client that the firm will give the client a periodic suitability assessment, the periodic information to the client shall include an updated statement on how the investment corresponds to the client's preferences, objectives and other characteristics.
+(6) Documentation under the second to fifth paragraphs shall be given on a durable medium.
+(7) The requirements in this section and in §§ 10-14 to 10-16 do not apply to credit agreements relating to residential property that are subject to the rules on assessment of the consumer's creditworthiness under the Financial Contracts Act chapter 5, if a mortgage bond is issued as security for the credit agreement and an investment service is provided to the consumer in that connection.
+(8) The Ministry may lay down supplementary regulations to this section.
+@@ 10 § 10-18
+# Provision of services through another investment firm
+(1) If an investment firm transmits instructions to carry out investment services or ancillary services on behalf of a client to another investment firm, the investment firm that receives the instructions may rely on the information given about the client and any recommendations in connection with the service or transaction that the client has received from the other investment firm.
+(2) The investment firm that transmits the instructions remains in such cases responsible for the information being complete and correct, and for any recommendations or advice being suitable for the client.
+(3) The investment firm that receives the instructions has a duty to carry out the services concerned based on the information and recommendations as mentioned in the first paragraph in accordance with all relevant provisions in chapter 10.
+(4) The Ministry may lay down supplementary regulations to this section.
+@@ 11 § 10-19
+# Best possible result when executing orders
+(1) Investment firms shall, when executing a client order, carry out sufficient measures to obtain the best possible result for the client. Price, costs, speed, likelihood of execution and settlement of the order, the size and nature of the order and other relevant factors for executing the client order shall be taken into account. If the client has given specific instructions, the order shall be executed in accordance with these.
+(2) When executing orders on behalf of a retail client, the best possible result is determined on the basis of the total consideration the client is to pay in connection with the execution of the order. The total consideration shall include the price of the financial instrument and costs of the execution of the order. The costs shall include all direct costs to the client in connection with the execution, including fees for the use of an execution venue, central counterparties and central securities depositories, and other costs and fees to a third party involved in the execution of the order.
+(3) In order to ensure the best possible result for the client when the order can be executed on several execution venues, and in order to compare the results that can be obtained for the client on the different execution venues mentioned in the investment firm's order execution policy, the investment firm shall take into account its own commissions and costs of executing the order on the different execution venues.
+(4) Investment firms shall have effective systems, procedures and arrangements to ensure compliance with the provision in the first paragraph. The investment firm shall, among other things, draw up and use a policy for the execution of client orders.
+(5) The investment firm's policy shall, for each type of financial instrument in which the firm trades, contain information on the different execution venues used and which factors determine the choice of execution venue. The policy shall at least include the execution venues that usually give the best result when client orders are executed.
+(6) Before executing a client order, the investment firm shall provide information on the firm's order execution policy and obtain the client's consent to it. The investment firm shall, in an easily understandable, sufficiently detailed and clear manner, give the client information on how orders are executed by the firm.
+(7) If the policy allows client orders to be executed outside a trading venue, the clients shall be given information on this. The investment firm shall obtain explicit consent from the client before the firm executes the client's orders outside a trading venue. Such consent may be obtained through a general agreement or in connection with the individual transaction.
+(8) Investment firms shall monitor their systems and policies for order execution in order to identify and remedy any weaknesses. Among other things, the investment firm shall regularly evaluate whether the use of the execution venues mentioned in the policy is suited to obtaining the best possible result for the clients, or whether there is a need for changes. In the assessment, the investment firm shall attach weight to information published under § 10-20. The investment firm shall provide information on all material changes in the firm's systems and policy for order execution to clients with whom the firm has an ongoing relationship.
+(9) At the client's request, the investment firm shall be able to demonstrate that the client orders have been executed in line with the firm's policy.
+(10) After the investment firm has executed a client order, the firm shall inform the client where the order was executed.
+(11) Investment firms shall not receive monetary or non-monetary benefits for executing orders at a particular trading venue or execution venue in conflict with the provisions in § 9-16 first paragraph no. 2, § 10-2 or § 10-12.
+(12) The Ministry may lay down supplementary regulations to this section.
+@@ 12 § 10-20
+# Publication of information on order execution
+(1) Trading venues and systematic internalisers shall at least once a year publish information on the quality of the order execution for financial instruments covered by the trading obligation in the Markets in Financial Instruments Regulation Articles 23 and 28. Correspondingly, execution venues shall at least once a year publish information on the quality of the order execution for financial instruments that are not subject to this trading obligation. Such reports shall be published free of charge and contain information on price, costs, speed and likelihood of execution of the order for each individual financial instrument.
+(2) Investment firms that execute orders shall annually publish information on the five execution venues where the firm had the highest trading volume in the preceding year within each category of financial instruments. The publication shall contain information on the quality of the order execution.
+(3) The Ministry may lay down supplementary regulations to this section, and may in regulations lay down time-limited exceptions from the first paragraph.
+@@ 13 § 10-21
+# Handling of client orders
+(1) Investment firms shall establish procedures and arrangements that ensure prompt, fair and efficient execution of client orders, assessed in relation to the investment firm's other client orders and the firm's trading for its own account. The procedures and arrangements shall facilitate the execution of comparable client orders in the order in which they were received.
+(2) If a client order that states price and quantity in shares listed on a regulated market or traded on a trading venue cannot be executed immediately because of the market conditions, and the investment firm has not received other instructions from the client, the firm shall immediately take measures for the fastest possible execution by publishing the order in a way that is accessible to the market participants. The duty to publish the order is deemed to be fulfilled if the order is made available on a trading venue.
+(3) The Financial Supervisory Authority may exempt investment firms from the duty to publish the order under the second paragraph if the order is large in relation to the normal market size under Article 4 of the Markets in Financial Instruments Regulation.
+(4) The Ministry may lay down supplementary regulations to this section.
+@@ 14 § 10-22
+# Tied agents
+(1) Investment firms may use tied agents to market their services, solicit business, receive and transmit instructions or orders in relation to investment services or financial instruments, place financial instruments and give advice on the financial instruments, investment services and ancillary services that the investment firm offers, provided that the investment firm itself has a permit to provide such services. Activity as a tied agent does not require a permit under § 9-1. The agent may be tied to only one investment firm.
+(2) Investment firms are responsible for all activity that the agent carries out on behalf of the firm, and shall when using an agent ensure that the firm continues to comply with its duties under this Act. The investment firm has a duty to ensure that tied agents always disclose the agency relationship when in contact with clients or potential clients. The information must at least include the identity of the investment firm, the services offered in the agency relationship, and that the investment firm is fully responsible for the agent's activity. The information shall be given in writing or by telephone with audio recording.
+(3) Tied agents shall be registered in a publicly accessible register. The register shall be kept by the Financial Supervisory Authority. The register shall contain information on tied agents established in Norway, and on the tied agents of Norwegian investment firms established in another EEA state. Investment firms may only use tied agents that are registered in Norway or in a corresponding register in another EEA state. The investment firm shall notify the Financial Supervisory Authority if the tie to an agent ceases.
+(4) Tied agents shall be of sufficiently good repute and possess the necessary knowledge and competence to provide the services offered, and to give relevant information to clients. Registration in Norway may only take place if the investment firm confirms that the firm's tied agent is suitable. The Financial Supervisory Authority may refuse registration of a tied agent if the agent is not considered suitable.
+(5) Investment firms shall implement the necessary measures to avoid any activity that the agent carries out outside the scope of this Act having negative effects on the activity that the agent carries out on behalf of the investment firm.
+(6) The Ministry may lay down supplementary regulations to this section.
+@@ 15 § 10-23
+# Provision of services to eligible counterparties
+(1) Investment firms with a permit to provide services as mentioned in § 2-1 first paragraph nos. 1 to 3 may bring about or carry out transactions with eligible counterparties without complying with the requirements under § 10-9, § 10-10, §§ 10-11 to § 10-17, § 10-19, § 10-20 and § 10-21 first paragraph in connection with these transactions or ancillary services directly related to these transactions.
+(2) The following shall be regarded as eligible counterparties in this section:
+1. investment firms,
+2. credit institutions,
+3. insurance companies,
+4. collective investment undertakings and managers of such undertakings,
+5. pension undertakings and management companies of such undertakings,
+6. other authorised or statutorily regulated financial institutions,
+7. public authorities at national level, including central banks and supranational organisations.
+(3) The requirements in §§ 10-9 to 10-21 shall nevertheless apply if an eligible counterparty requests this of the investment firm.
+(4) Investment firms shall act honestly, fairly and professionally towards an eligible counterparty and communicate in a way that is fair, clear and not misleading, taking into account the nature and activity of the eligible counterparty.
+(5) Investment firms that enter into transactions under the first paragraph with eligible counterparties shall obtain explicit confirmation from the eligible counterparty that it consents to being treated as an eligible counterparty. The confirmation may be obtained through a general agreement or in connection with the individual transaction.
+(6) The Ministry may lay down supplementary regulations to the section, including extending the circle of eligible counterparties, and lay down special rules in connection with the extension.
+@@ 16 § 10-23a
+# Provision of services to professional clients
+(1) The requirements in § 10-10 fifth paragraph do not apply to services provided to professional clients, with the exception of investment advice and portfolio management.
+(2) The requirements in § 10-15 second paragraph and § 10-17 second paragraph do not apply to services provided to professional clients, unless the client has informed the investment firm on a durable medium of its wish to continue to be protected by these requirements. Investment firms shall have a register of such client communications.
+@@ 17 § 10-24
+# Consideration of disputes by a complaints board
+The Financial Institutions Act § 16-3 applies correspondingly to investment firms.
+@@ 18 § 10-25
+# Link to online price portal
+The Ministry may in regulations lay down a duty for investment firms to link to price information in online price portals.
+@@ 19 § 11-1
+# Permit to operate a regulated market and continuing compliance with conditions
+(1) A regulated market may only be operated by a market operator that has a permit for this from the Ministry.
+(2) A permit under the first paragraph shall only be granted where the Ministry considers that the conditions under chapters 11 and 12 and supplementary regulations are met.
+(3) The market operator is responsible for the regulated market and the market operator itself arranging their activities so that they are at all times in compliance with this Act and the conditions set for the permit, and shall inform the Ministry of material changes in the circumstances on which the permit was based. The market operator shall be able to exercise rights on behalf of the regulated market under this Act.
+(4) Undertakings that do not have a permit as a market operator of a regulated market under this Act may not use the designation regulated market in or as an addition to their name, or when referring to their activity, if the use is liable to give the impression that the undertaking has a permit under this Act.
+(5) The Ministry may in regulations lay down which provisions under the Act shall apply to both the market operator and the regulated market where these are two different legal entities.
+(6) The Ministry may lay down supplementary regulations to this section.
+@@ 20 § 11-2
+# Application for a permit
+(1) In an application for a permit, the market operator shall present all information that the Ministry needs in order to ensure that the statutory requirements for a regulated market and market operator are met, including a business plan which, among other things, gives information on the nature of the activity and its organisation. Drafts of rules and terms of business shall be enclosed with the application. The Ministry may ask for further information.
+(2) A decision on a permit shall be communicated to the applicant as soon as possible and no later than six months after the application was received. If the application does not contain information that is necessary for deciding whether a permit shall be granted, the time limit is counted from the time when such information was received.
+(3) The Ministry may lay down supplementary regulations to this section.
+@@ 21 § 11-3
+# Amendment and withdrawal of a permit
+(1) The Ministry may wholly or partly amend, including by setting new conditions, or withdraw a permit of a market operator if:
+1. the market operator does not make use of the permit within twelve months, expressly renounces the permit or has ceased to operate a regulated market for more than six months,
+2. the market operator has obtained the permit by using incorrect information or other irregularities,
+3. the market operator no longer meets the conditions for the permit, including requirements for own funds,
+4. the market operator commits serious or systematic infringements of provisions laid down in or pursuant to statute, so that there is reason to fear that continuation of the activity may harm participants on the regulated market, confidence in the securities market or the institutions operating in the market, or
+5. the market operator does not comply with orders issued pursuant to § 19-7 or the Financial Supervision Act § 4-1.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 22 § 11-4
+# Merger and division of a regulated market, etc.
+(1) Decisions on the merger or division of market operators shall be notified to the Ministry at least three months before the decision is implemented. The same applies to the disposal of a material part of activity that requires a licence. In cases of doubt, the Ministry decides whether the disposal includes a material part of the activity that requires a licence. The Ministry may within three months of receipt of the notification refuse the merger, division or disposal, set conditions for carrying out the transaction or amend the permit.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 23 § 11-5
+# Activity abroad
+(1) A market operator of a Norwegian regulated market that is to carry out activity abroad through a subsidiary or branch shall have a permit from the Ministry.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 24 § 11-6
+# Form of organisation
+(1) A market operator of a regulated market shall be organised as a public limited liability company.
+(2) The Ministry may make exceptions from the requirement for form of undertaking and lay down supplementary regulations to this section.
+@@ 25 § 11-7
+# Requirements for the management of the market operator
+(1) The market operator shall have a board with at least five members. The general manager may not be a member of the board.
+(2) Board members, the general manager and others who actually take part in the management of the market operator shall have sufficient qualifications and experience, have led an honourable life and otherwise not have shown improper conduct that gives reason to assume that the position or office could not be carried out in a proper manner. Persons as mentioned in the first sentence shall present an ordinary police certificate of conduct under the Police Databases Act § 40.
+(3) The provisions in § 9-10 second to ninth paragraphs apply correspondingly to market operators.
+(4) The Ministry may lay down supplementary regulations to this section.
+@@ 26 § 11-8
+# The duties and responsibility of the board
+(1) The board has the overall responsibility for the management of the market operator and shall supervise the undertaking's activity. The board shall ensure that the undertaking is organised and managed in an effective and prudent manner, including in a manner that ensures that the different parts of the activity are kept separate and prevents conflicts of interest, and that promotes the integrity of the market.
+(2) The board shall monitor and regularly assess how effective the market operator's organisation and management are, and take suitable measures to remedy any deficiencies.
+(3) The board members shall have sufficient access to information and documents that they need in order to supervise decisions taken by the day-to-day management of the market operator.
+(4) The Ministry may lay down supplementary regulations to this section.
+@@ 27 § 11-9
+# Nomination committee
+The Ministry may in regulations lay down rules on a requirement for a nomination committee for the market operator.
+@@ 28 § 11-10
+# Ownership control of a regulated market that is not a stock exchange
+(1) A person who is the owner of a qualifying holding in a market operator of a regulated market that is not a stock exchange, or in the regulated market itself, shall be suited to ensuring good and prudent management of the undertaking.
+(2) A qualifying holding means a direct or indirect holding that represents at least 10 per cent of the share capital or the votes in a market operator of a regulated market that is not a stock exchange, or in the regulated market itself, or that in another way makes it possible to exercise significant influence over the management of the undertaking or the regulated market itself. The acquisition of a right to become the owner of shares is regarded as equal to ownership of shares under the first sentence when this must be considered to be real share ownership.
+(3) An acquisition that leads to the acquirer becoming the owner of a qualifying holding may only be carried out after notification of this has been sent in advance to the Financial Supervisory Authority. The same applies to an acquisition that increases the holding so that it directly or indirectly exceeds 20, 30 or 50 per cent of the share capital or the votes. The second paragraph second sentence applies correspondingly.
+(4) Shares owned or acquired by the shareholder's related parties as defined in § 2-5 are regarded as equal to the shareholder's own shares under the first to third paragraphs. In cases of doubt, the Ministry decides whether shares that the shareholder does not own shall be treated as equal to own shares.
+(5) Notification of an acquisition under the third paragraph shall contain information that is necessary for carrying out ownership control under this section. A person who acquires a qualifying holding shall present an ordinary police certificate of conduct under the Police Databases Act § 40 if the Financial Supervisory Authority asks for it. The market operator shall publish information on its own and the regulated market's owners and holdings.
+(6) The Financial Supervisory Authority shall, within three months from when notification as mentioned in the second and third paragraphs is complete, refuse such an acquisition if the shareholder concerned is not considered suited to ensuring good and prudent management of the undertaking.
+(7) On the disposal of a holding that leads to the size of the holding falling below the thresholds as mentioned in the second or third paragraph, notification shall be given to the Financial Supervisory Authority.
+(8) The Ministry may in regulations issue supplementary regulations to this section.
+@@ 29 § 11-11
+# Internal control
+(1) The board of the market operator shall lay down guidelines for internal control and shall satisfy itself that the internal control is established, carried out and documented in a proper manner in accordance with the board's guidelines and orders.
+(2) The general manager shall ensure that internal control is established and carried out in accordance with statute and regulations and the board's guidelines and orders.
+(3) The Ministry may lay down supplementary regulations to this section.
+@@ 30 § 11-12
+# Auditor
+The Financial Supervisory Authority may issue further rules on the auditor's duties in a market operator.
+@@ 31 § 11-13
+# Duty of confidentiality for a market operator and its employees, etc.
+(1) Employees, elected officers and persons with a controlling influence in a market operator have a duty of confidentiality regarding what they learn in the course of their work about the affairs of others, unless otherwise provided by statute or regulations issued pursuant to statute.
+(2) The first paragraph applies correspondingly to anyone who performs work in a market operator, even if the person concerned is not employed by the undertaking.
+(3) The Ministry may lay down supplementary regulations to this section.
+@@ 32 § 11-14
+# Impartiality requirements
+(1) Elected officers and employees in a market operator may not take part in the consideration or decision of questions that have such special significance for themselves or for any related party that the person concerned must be regarded as having a prominent personal or financial special interest in the matter. Nor may the person concerned take part in the consideration or decision of any question that is of prominent financial special interest to a company, association or other public or private institution to which the person concerned is connected.
+(2) The Ministry may in regulations lay down limitations on the access of employees and elected officers to hold board positions or secondary positions in companies whose financial instruments are admitted to listing and trading on the regulated market concerned. The Ministry may lay down a corresponding limitation for employees and elected officers in undertakings that are part of the same group as the regulated market. The Ministry may lay down supplementary regulations to this section.
+@@ 33 § 11-15
+# The right to own financial instruments, etc.
+(1) The market operator may not own financial instruments that are admitted to listing and trading on a regulated market that it operates, or own rights to such instruments, with the exception of bonds issued by an EEA state.
+(2) Employees of the market operator may only acquire or dispose of financial instruments to the extent that follows from regulations laid down by the Ministry. The Ministry may in regulations lay down limitations on the access of elected officers to carry out such transactions, and may lay down regulations providing that employees and elected officers shall report their own trades and trades made by related parties to the regulated market or the Financial Supervisory Authority. The rules in the second sentence apply correspondingly to employees and elected officers in undertakings that are part of the same group as the regulated market.
+(3) The Ministry may lay down supplementary regulations to this section.
+@@ 34 § 11-16
+# Requirements for own funds
+(1) A market operator shall at all times have own funds that are adequate in view of the risk associated with and the scope of the activity in the undertaking.
+(2) In the assessment of the undertaking's risk, account shall be taken of, among other things, business risk, contractual risk, operational risk and other special risk to which the undertaking's activity is exposed.
+(3) The Ministry may issue further rules on what shall be regarded as the undertaking's own funds, and on minimum requirements for own funds.
+@@ 35 § 11-17
+# Liquidity requirements
+(1) A market operator shall have a holding of liquid assets, or access to such assets, that is considered adequate in view of the undertaking's activity and situation.
+(2) The Ministry may lay down supplementary regulations to this section.
+@@ 36 § 11-18
+# Organisational requirements
+(1) A regulated market shall lay down internal rules and take the necessary measures that at all times ensure:
+1. identification and handling of conflicts of interest between the regulated market, its owners or market operator on the one hand, and the tasks and functions of the market on the other hand,
+2. identification and handling of material risks to which the activity is exposed, including handling of risk related to ICT systems in accordance with Regulation (EU) 2022/2554 chapter II, cf. the Act on digital operational resilience in the financial sector § 1,
+3. transparent and non-discretionary trading rules and procedures that provide for fair and orderly trading, including the establishment of objective criteria for the efficient execution of orders,
+4. that the efficient and timely execution of transactions in the system is facilitated.
+(2) The market operator may not execute client orders against its own holdings or by matched principal trading, cf. § 9-27 fifth paragraph, on a regulated market that it operates.
+(3) The Ministry may lay down supplementary regulations to this section.

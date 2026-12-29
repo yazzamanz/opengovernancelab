@@ -1,0 +1,235 @@
+@@ 0 heading
+Permission to process health data and to establish health registries
+@@ 1 heading
+General provisions on the processing of health data
+@@ 2 heading
+Information, access, rectification, erasure and blocking
+@@ 3 heading
+Supervision and sanctions
+@@ 4 heading
+Commencement, etc.
+@@ 5 § 1
+# Purpose of the Act
+The purpose of the Act is to facilitate the collection and other processing of health data, in order to promote health, prevent disease and injury and provide better health and care services. The Act shall ensure that the processing is carried out in an ethically sound manner, safeguards the privacy of the individual and is used for the benefit of the individual and society.
+@@ 6 § 2
+# Definitions
+In this Act the following definitions apply:
+a. health data: personal data concerning the physical or mental health of a natural person, including on the provision of health services, which give information about that person's state of health, cf. the General Data Protection Regulation Article 4 no. 15
+b. processing of health data: any operation or set of operations which is performed on health data, whether or not by automated means, such as collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or any other form of making available, alignment or combination, restriction, erasure or destruction, cf. the General Data Protection Regulation Article 4 no. 2
+c. health registry: any structured set of personal data which is accessible according to specific criteria and which contains health data, cf. the General Data Protection Regulation Article 4 no. 6
+d. controller: the party responsible for the processing of health data, cf. the General Data Protection Regulation Article 4 no. 7
+e. consent: any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or a clear affirmative action, gives his or her consent to the processing of health data relating to him or her, cf. the General Data Protection Regulation Article 4 no. 11
+f. indirectly identifiable health data: health data from which names, national identity numbers and other personally identifying characteristics have been removed, but where the data can nevertheless be linked to an individual.
+@@ 7 § 3
+# Material scope
+The Act applies to the processing of health data for statistics, health analyses, research, quality improvement, planning, management and emergency preparedness in the health and care administration and the health and care services.
+For data that are subject to a duty of confidentiality under the Health Personnel Act § 21, and for data on deceased persons, the provisions here on the processing of health data apply as far as they are appropriate.
+The Act also applies correspondingly to the processing of data in the Health Archives Registry at the Norwegian Health Archives.
+The Act does not apply to the processing of health data that is regulated by the Health Research Act or the Patient Records Act.
+The King in Council may by regulations decide that the Act shall apply in whole or in part to the processing of health data outside the health and care administration or the health and care services.
+@@ 8 § 4
+# Geographical scope
+The Act applies to controllers that are established in Norway. The King may by regulations decide that the Act shall apply in whole or in part to Svalbard and Jan Mayen, and may lay down special rules on the processing of health data for these areas.
+@@ 9 § 5
+# Relationship to the General Data Protection Regulation and the Personal Data Act
+The General Data Protection Regulation and the Personal Data Act apply in so far as nothing else follows from this Act.
+@@ 10 § 6
+# General conditions for processing health data
+Health data shall be processed in accordance with the principles for processing in the General Data Protection Regulation Article 5.
+The degree of personal identification shall not be greater than necessary for the purpose in question. Reasons shall be given for the degree of personal identification. The supervisory authority may require the controller to present the reasons.
+The Ministry may issue regulations on the approval of software, certification and on the use of standards, classification systems and code sets, and on which national or international standard systems shall be followed when processing health data under this Act.
+@@ 11 § 8
+# Conditions for establishing health registries by regulations
+The King in Council may by regulations issue further provisions on the establishment of health registries and the processing of health data in registries under §§ 9, 10 or 11, when the conditions in this provision and § 6 are met.
+The benefit of the registry to health care or to society must clearly outweigh the disadvantages to privacy.
+The registries shall serve tasks under the Pharmacy Act, the Public Health Act, the Health and Care Services Act, the Medicines Act, the Infection Control Act, the Specialist Health Services Act and the Dental Health Services Act.
+The regulations shall, among other things, state
+a. the purpose of the processing of the health data,
+b. which types of data may be processed,
+c. requirements for identity management,
+d. requirements for securing the data, and
+e. who is the controller.
+@@ 12 § 9
+# Registries that are based on consent or are without personally identifying characteristics
+The King in Council may, in accordance with conditions in § 8, issue regulations on the processing of data in health registries if
+a. the data subject consents, or
+b. the data are processed without the controller having access to names, national identity numbers or other personally identifying characteristics.
+@@ 13 § 10
+# Health registries where the data subject has the right to object to the processing of health data
+The King in Council may, in accordance with the conditions in § 8, issue regulations on the processing of data in health registries where it shall be possible to process names, national identity numbers or other personally identifying characteristics without the consent of the data subject. Such regulations may be issued if
+a. in order to achieve the purpose of the processing of the data, and out of regard for the quality of the registry, it cannot be required that consent be obtained, and
+b. the data subject has the right to object to health data being processed in the registry.
+@@ 14 § 11
+# Statutory health registries
+The King in Council may, in accordance with the conditions in § 8, issue regulations on the processing of data in health registries where it shall be possible to process names, national identity numbers or other personally identifying characteristics without the consent of the data subject to the extent necessary to achieve the purpose of the registry.
+Regulations may be issued on the following registries:
+a. the Cause of Death Registry
+b. the Cancer Registry
+c. the Medical Birth Registry
+d. the Surveillance System for Communicable Diseases (MSIS)
+e. the Immunisation Registry (SYSVAK)
+f. the Norwegian Armed Forces Health Registry
+g. the Norwegian Patient Registry
+h. the National Registry of Cardiovascular Diseases
+i. the System for Adverse Reaction Reporting
+j. the Municipal Patient and User Registry
+k. the Prescribed Drug Registry.
+The Cancer Registry may contain health data on persons who have taken part in screening programmes for early diagnosis and control of cancer. In the case of a negative finding, data on name, national identity number, address, municipality of residence and marital status may be recorded permanently, unless the data subject objects to this. If the data subject has objected to permanent recording, the data shall be erased after they have been quality assured and no later than six months after collection. This paragraph also applies to findings collected before 1 January 2014.
+@@ 15 § 12
+# The Health Archives Registry
+The King in Council may by regulations issue provisions on the establishment of the Health Archives Registry.
+The Health Archives Registry is a health registry with personally identifiable patient documentation on deceased patients. The data in the Health Archives Registry are processed without the consent of the data subjects.
+The National Archives is the controller for the data in the Health Archives Registry, cf. the Archives Act § 4 first paragraph.
+The King in Council may by regulations issue further provisions on the processing of the health data in the registry and the purpose of the processing. The regulations shall state the controller's duty to make data available.
+The King in Council may in the regulations issue further provisions on the preservation, disposal and transfer to archives of patient documentation for private enterprises that provide services under the Specialist Health Services Act.
+@@ 16 § 13
+# Reporting of health data to health registries
+Enterprises and health personnel that offer or provide services covered by the Pharmacy Act, the Public Health Act, the Health and Care Services Act, the Medicines Act, the Infection Control Act, the Specialist Health Services Act or the Dental Health Services Act have a duty to report data as laid down in regulations under §§ 8 to 12. Reporting to registries under §§ 9 letter b, 10, 11 and 12 may take place notwithstanding any duty of confidentiality.
+The King may issue regulations on the reporting of health data to registries covered by §§ 8 to 12, including on who shall provide and receive the data and on time limits, requirements as to form, use of reporting forms and standards. The recipient of the data shall notify the sender if the data are deficient.
+@@ 17 § 14
+# Obtaining personal data from public authorities
+Controllers may, notwithstanding the duty of confidentiality, obtain personal data that they are permitted to process under §§ 8 to 12 from the National Population Register, the Norwegian Tax Administration and the Labour and Welfare Administration.
+@@ 18 § 15
+# Who has the capacity to consent
+The right to consent to the processing of health data is held by
+a. persons of full age and legal capacity, and
+b. minors who have reached the age of 16.
+For consent to the processing of data concerning persons under the age of 16, the Patients' and Users' Rights Act § 4-4 applies correspondingly. If children between the ages of 12 and 16, for reasons that ought to be respected, do not wish their parents, others with parental responsibility or the child welfare service to be made aware of data about the child, this shall be respected.
+For persons without decision-making capacity under the Patients' and Users' Rights Act § 4-3 second paragraph, the next of kin under the Patients' and Users' Rights Act § 1-3 letter b shall give consent.
+For persons who have been deprived of legal capacity in personal matters, the Patients' and Users' Rights Act § 4-7 applies correspondingly.
+The Ministry may by regulations decide that children between the ages of 12 and 16 may consent to the processing of health data for further specified special purposes.
+@@ 19 § 16
+# Duty to report data for statistics
+The Ministry may by regulations or by individual decision order regional health authorities, health trusts, county authorities and municipalities to report anonymous data or indirectly identifiable health data, notwithstanding any duty of confidentiality, for statistics. The regulations may contain further rules on, among other things, the use of standards, classification systems and code sets.
+@@ 20 § 17
+# Duty of confidentiality
+Any person who processes health data under this Act has a duty of confidentiality under the Health Personnel Act §§ 21 et seq. Others who gain access to or knowledge of health data from health registries have the same duty of confidentiality. For applications for exemption from the duty of confidentiality for making data in health registries available, § 19 e applies.
+@@ 21 § 18
+# Prohibition against unlawful acquisition of confidential health data
+It is prohibited to read, search for or in any other way acquire, use or possess health data that are processed under this Act without specific authority in an Act or regulations.
+@@ 22 § 19
+# Preparation of statistics
+Controllers of health registries may prepare and publish relevant statistics based on health data in the registry and data that have been linked under § 19 c.
+Controllers of health registries established under the authority of § 11 shall prepare and regularly publish relevant statistics as mentioned in the first paragraph. The Ministry may issue regulations providing that other controllers shall also prepare statistics.
+Controllers of health registries shall on request prepare and make available statistics based on data in the registry and data that have been linked under § 19 c, if the statistics are to be used to promote health, prevent disease and injury or provide better health and care services and the statistics are to be used within the purpose of the registry, for research, for statistics or for the use or development of decision support tools.
+Statistics that are prepared shall be anonymous.
+The duty to prepare statistics under the second and third paragraphs does not apply if making the data available may threaten society's ability to protect fundamental values and functions and put life and health at risk.
+@@ 23 § 19a
+# Making health data available
+The controller shall on application make health data in health registries available, including data that have been linked under § 19 c, when
+a. the data are to be used for an explicitly stated purpose in order to promote health, prevent disease and injury or provide better health and care services,
+b. the data are to be used within the purpose of the registry, for research, for statistics or for the use or development of decision support tools,
+c. the recipient can substantiate that the processing will have a legal basis under the General Data Protection Regulation Articles 6 and 9,
+d. the recipient can substantiate that the processing of the data will be within the limits of any consents and not contrary to any objections made, and
+e. the recipient has given an account of which appropriate technical and organisational measures are to be put in place to safeguard information security.
+No more data shall be made available than are necessary for the purpose. The data shall be made available without names, national identity numbers or other personally identifying characteristics unless such data are necessary for special reasons.
+Data may only be made available when the data subject has consented, making the data available is covered by other exceptions from the duty of confidentiality, or an exemption has been granted.
+The controller may set as a condition for making data available that the recipient puts in place special measures to protect the fundamental rights and interests of the data subject.
+The data may only be made available if this is unobjectionable from an ethical, medical and health care point of view. For data to be made available for medical and health research, the recipient shall have obtained prior approval from the regional committee for medical and health research ethics if this is a requirement under the Health Research Act § 9.
+If an exemption from the duty of confidentiality has been granted under § 19 e, the data shall be made available in accordance with the decision on exemption without the controller having to assess whether the conditions in the first to fifth paragraphs of this provision are met.
+The Ministry may issue regulations on the controller's duty and right to make available data that have been transferred to the solution under § 20.
+If making health data available may threaten society's ability to protect fundamental values and functions and put life and health at risk, the data shall not be made available.
+@@ 24 § 19b
+# Exception from the duty of confidentiality for indirectly identifiable health data
+The duty of confidentiality does not prevent indirectly identifiable health data in registries established under the authority of § 11 from being made available, if regard for the integrity and confidentiality of the data subject is safeguarded and the processing of the data is of substantial interest to society.
+If making health data available may threaten society's ability to protect fundamental values and functions and put life and health at risk, the data shall not be made available.
+@@ 25 § 19c
+# Linkage
+Health data in health registries established under the authority of §§ 8 to 12 and demographic and socio-economic personal data in the National Population Register and other public registers may be linked in order to prepare statistics that are to be made available under § 19 or in order to make data available under § 19 a. No more data shall be linked than are necessary for the purpose.
+The linkage shall be in accordance with any consents or objections. Data in health registries established under the authority of § 9 first paragraph letter b may only be linked if the linkage takes place without the controller having access to names, national identity numbers or other personally identifying characteristics.
+The linkage shall be carried out by the controller of one of the registries or an enterprise designated by the Ministry.
+As part of the quality control of the data in the registry, the controller may also carry out routine linkages with corresponding data in health registries authorised by § 11 and § 12 and in the National Population Register.
+Controllers may make data available for linkage notwithstanding the duty of confidentiality.
+The King in Council may issue regulations providing that the data in the registry may, as part of quality control, also be linked with data in the original source (patient records, etc.).
+@@ 26 § 19d
+# Making data available to the prosecuting authority, employers and for insurance purposes
+The health data may not be made available to the prosecuting authority or for use by employers or for insurance purposes, even if the data subject consents.
+@@ 27 § 19e
+# Exemption from the duty of confidentiality
+The Ministry may on application decide that health data from health registries shall be made available notwithstanding the duty of confidentiality under § 17, when
+a. the data are to be used for an explicitly stated purpose in order to promote health, prevent disease and injury or provide better health and care services,
+b. the data are to be used within the purpose of the registry, for research, for statistics or for the use or development of decision support tools,
+c. it is impossible or difficult to obtain consent from a sufficient sample of the data subjects,
+d. the recipient has given an account of which appropriate technical and organisational measures are to be put in place to safeguard information security, and
+e. the processing of the data is of substantial interest to society.
+No more data shall be made available than are necessary for the purpose. The data shall be made available without names, national identity numbers or other personally identifying characteristics unless such data are necessary for special reasons.
+The Ministry may set as a condition for making data available that the recipient puts in place special measures to protect the fundamental rights and interests of the data subject.
+An exemption may only be granted if making the data available is unobjectionable from an ethical, medical and health care point of view and will not threaten society's ability to protect fundamental values and functions and not put life and health at risk. For data to be made available for medical and health research, the recipient shall have obtained prior approval from the regional committee for medical and health research ethics if this is a requirement under the Health Research Act § 9.
+The authority under the first paragraph may be delegated to a subordinate administrative body or assigned to the regional committee for medical and health research ethics.
+@@ 28 § 19f
+# Time limits for making prepared statistics and health data available
+The controller shall make health data available under § 19 third paragraph and § 19 a within 30 working days of receipt of a complete application. If making the data available requires linkage with data from several registries, the time limit is 60 working days.
+Making the data available may be postponed if special circumstances make it disproportionately difficult to meet the time limit. The controller shall in that case give a provisional reply with information on the reason for the delay and the time when the data are likely to be made available.
+@@ 29 § 19g
+# Payment for making data available
+The controller may require payment for the preparation of statistics and other processing of health data under § 19 to § 19 e. The payment may not exceed the actual expenses connected with making data from the registry available, including expenses connected with case processing, extraction, preparation, linkage and the production of statistics.
+@@ 30 § 19h
+# Record of data made available
+The controller shall keep a record of health data made available from the registry. The record shall show who has received the data and what the legal basis is for the recipient's use of the data.
+The record shall be kept for at least ten years after the data were made available.
+@@ 31 § 20
+# National solution for making data available
+The Ministry may issue regulations on a national organisational and technical solution for the preparation of statistics and for the linkage and making available of health data from health registries. Demographic and socio-economic personal data in the National Population Register and other public registers may also be included in the solution.
+The solution shall be assigned to a body subordinate to the Ministry. The body shall be the controller for the receipt, storage, linkage, making available and other processing of health data and other personal data included in the solution. Tasks connected with all or parts of the solution may be carried out by a processor.
+The data may be received, stored and processed in other ways as part of the preparation of statistics and making data available from the platform. The preparation of statistics, making data available and linkage shall take place in accordance with the conditions in §§ 19 to 19 h. Data may be transferred to the solution notwithstanding any duty of confidentiality.
+The regulations shall lay down which data sources and data shall be covered by the solution. The regulations may also contain provisions on
+a. responsibilities and tasks of the body to which the solution is assigned
+b. responsibilities and tasks of controllers of the registries covered, including a duty to transfer quality-assured data to the solution and a duty to make data available
+c. requirements for the organisational and technical solution in order to safeguard information security, services for residents and other data protection requirements
+d. requirements for the recipient of the data concerning the covering of expenses connected with making data available under § 19 g and expenses for the management, operation and further development of the solution
+e. requirements for the recipient of the data concerning publication or return of the results of analyses.
+@@ 32 § 20a
+# Regulations on making data from the Cause of Death Registry available to municipal medical officers
+The Ministry may issue regulations providing that data from the Cause of Death Registry may be made available to municipal medical officers notwithstanding any duty of confidentiality.
+@@ 33 § 21
+# Technical and organisational security measures
+The controller and the processor shall implement necessary technical and organisational measures to safeguard security in the processing of personal data. The measures shall be appropriate to the risk involved in the processing of the personal data, cf. the General Data Protection Regulation Article 32. In registries established under the authority of §§ 10 or 11, names, national identity numbers and other personally identifying characteristics shall be stored in encrypted form. The controller and the processor shall also carry out risk assessments of the network and information systems used to deliver services under this Act.
+The security measures shall be proportionate and adapted to the risk. In assessing what is an adequate level of security, regard shall be had to the privacy of the individual, critical societal functions, the ability of the health and care services to perform their tasks and technological developments.
+The controller and the processor shall implement measures to prevent, detect and reduce the consequences of harmful incidents. This includes measures such as access control, logging and subsequent checks. The controller and the processor may require an exhaustive and extended police certificate, cf. the Police Databases Act § 41 no. 2, from persons who are to have privileged access to network and information systems.
+The Ministry may by regulations lay down further requirements for technical and organisational security measures.
+@@ 34 § 22
+# Internal control
+The controller shall implement technical and organisational measures to ensure and demonstrate that the processing is performed in accordance with the General Data Protection Regulation, the Personal Data Act and this Act, cf. Article 24 of the Regulation.
+The Ministry may by regulations issue further rules on technical and organisational measures under the first paragraph.
+@@ 35 § 23
+# Information to the general public on the processing of health data
+A controller that processes data under regulations issued pursuant to §§ 8 to 11 shall on its own initiative inform the general public of what kind of processing of health data is carried out.
+@@ 36 § 24
+# Right to information and access
+The data subject has the right to information and access in accordance with the General Data Protection Regulation Articles 13 to 15. The right to information and access does not apply to data covered by the exceptions in the Personal Data Act §§ 16 and 17.
+The data subject also has the right of access to information on who has had access to or been given health data linked to the data subject's name or national identity number from health registries under §§ 8 to 11. The Ministry may in special cases grant the controller a time-limited exemption from the duty to give access under this paragraph.
+When it is necessary in order to assess requests for access, the controller may obtain personal data from the National Population Register. This applies notwithstanding any duty of confidentiality.
+The King may by regulations issue further provisions on the right to information and access.
+@@ 37 § 25
+# Rectification, blocking or erasure
+The data subject may demand rectification or erasure under the General Data Protection Regulation Articles 16 and 17. The exception in the Personal Data Act § 17 second and third paragraphs applies. The data subject may also demand that health data processed under §§ 8 to 11 shall be erased or blocked, if the processing of the data is felt to be a severe strain on the data subject and there are no strong public interests that indicate that the data should be processed. Demands for rectification, erasure or blocking of data shall be addressed to the controller of the data.
+The Norwegian Data Protection Authority may, after the National Archives has been consulted, make a decision that the right to erasure under the first paragraph takes precedence over the rules laid down in or pursuant to the Archives Act § 6 letter b, § 13 first paragraph and § 20. If the document that contained the erased data gives an obviously misleading picture after the erasure, the whole document shall be erased.
+@@ 38 § 26
+# The supervisory authorities
+The Norwegian Data Protection Authority supervises compliance with the Act and regulations issued pursuant to the Act. This does not apply to supervisory tasks that rest with the Norwegian Board of Health Supervision or the county governor under the Health Supervision Act.
+@@ 39 § 29
+# Administrative fine
+In the event of processing of health data contrary to the Act or regulations issued pursuant to the Act, the Norwegian Data Protection Authority may impose an administrative fine under the General Data Protection Regulation Article 83 and the Personal Data Act §§ 26 and 27.
+@@ 40 § 30
+# Penalty for breach of the duty of confidentiality
+Contravention of § 17 on the duty of confidentiality is punishable under the Penal Code § 209, but such that complicity is punishable.
+@@ 41 § 30a
+# Penalty for unlawful acquisition of health data
+Any person who with intent or through gross negligence contravenes the prohibition against unlawful acquisition of health data in § 18 shall be punished by fines or imprisonment for up to 1 year.
+Aggravated unlawful acquisition of health data shall be punished by imprisonment for up to 3 years.
+In deciding whether the unlawful acquisition of health data is aggravated, particular weight shall be given to
+a. the danger of great harm or inconvenience to the data subject,
+b. the intended gain from the contravention,
+c. the duration and extent of the contravention,
+d. the degree of culpability shown, and
+e. whether the act was committed by someone on whom a criminal sanction has previously been imposed for similar acts.
+@@ 42 § 31
+# Compensation
+The controller and the processor shall pay compensation for damage that has arisen as a result of health data being processed contrary to the General Data Protection Regulation, under Article 82 of the Regulation and the Personal Data Act § 30. The liability applies correspondingly in the event of breach of this Act or regulations issued pursuant to the Act.
+@@ 43 § 32
+# Commencement
+The Act enters into force from the time the King decides. From the same time, the Act of 18 May 2001 no. 24 on health registries and the processing of health data is repealed.
+The King may decide that the individual provisions of the Act shall enter into force at different times.
+@@ 44 § 33
+# Continuation of regulations
+Regulations issued pursuant to the Act of 18 May 2001 no. 24 on health registries and the processing of health data also apply after this Act has entered into force. This applies even if the regulations do not have all the provisions required under § 8 fourth paragraph.

@@ -1,0 +1,281 @@
+@@ 0 § 4-32
+# The service provider's duty to refund the amount when the customer disputes liability under § 4-30
+(1) To the extent that the customer, as a result of the rules in § 4-30, disputes liability for an unauthorised payment transaction, the payment service provider shall immediately, and at the latest by the end of the following business day, refund the amount and compensate the loss of interest from the time of debiting. This nevertheless applies only if the customer has given notice in time under § 4-24 second paragraph. The duty to refund under the first sentence does not apply to the excess under § 4-30 second paragraph.
+(2) The first paragraph does not apply if the payment service provider has reasonable grounds for suspecting fraud and, within four weeks from receipt of a written objection from the customer, brings legal proceedings or brings the case before an established complaints body approved pursuant to statute. The writ of summons or complaint must be in writing and state the grounds. If the case is dismissed without consideration of its merits by the complaints body or a court, a new time limit of four weeks runs from the day the payment service provider became aware of the dismissal. If the court or established complaints body concludes that there is no reasonable suspicion that the customer had acted fraudulently, the payment service provider shall pay default interest on the amount from the day it should have been repaid under the first paragraph.
+(3) If a payment initiation service provider is involved in an unauthorised payment transaction, the account provider is responsible for the refund under the first paragraph. If the payment initiation service provider is liable for the unauthorised payment transaction, it shall, at the request of the account's payment service provider, immediately indemnify the latter, cf. § 4-33.
+(4) The payment service provider may require a third person to repay funds which that person has wrongfully received as a result of an unauthorised payment transaction. Any repaid amount that exceeds the payment service provider's loss shall be used to cover the customer's share of the loss.
+@@ 1 § 4-33
+# The service provider's right to compensation for outlays, etc.
+(1) If a payment service provider has covered a loss under the rules in § 4-28 or § 4-32, and the loss is due to circumstances relating to another payment service provider or an intermediary, the party that has caused the loss shall compensate the outlay and the loss incurred by the payment service provider.
+(2) If the payment initiation service provider is liable for a payment transaction that is not executed correctly, the payment initiation service provider shall, at the request of the account provider, immediately compensate the loss that has arisen, including loss that has arisen because a payment service provider has failed to use strong customer authentication, and the refund amount under § 4-28 fifth paragraph.
+(3) Loss due to another payment service provider or an intermediary not using strong customer authentication may be claimed as compensation by the payment service provider that has covered the loss.
+(4) A payment service provider may not be held liable for financial loss under the first to third paragraphs that is caused by abnormal circumstances beyond its control, the consequences of which the service provider could not reasonably have foreseen or avoided. The same applies to loss caused by the payment service provider being bound by other obligations laid down in or pursuant to statute.
+(5) The rules in this section do not limit a payment service provider's right of recourse under § 2-16 or right to compensation under rules otherwise applicable.
+@@ 2 § 4-34
+# Switching of payment accounts
+(1) The payment service provider shall ensure that a customer who is a consumer has access to a clear, quick and secure procedure for switching payment accounts which is easy for the consumer to use.
+(2) If it is clearly to the consumer's advantage, and it does not lead to any additional burden or longer completion time for the consumer, the transferring and the receiving payment service provider may establish arrangements for account switching that depart from the rules in §§ 4-35 to 4-38.
+(3) The transferring payment service provider means the payment service provider from which the information necessary for the account switch is transferred. The receiving payment service provider means the payment service provider to which the information necessary for the account switch is transferred.
+@@ 3 § 4-35
+# Authorisation to carry out an account switch
+(1) The consumer may enter into an agreement on account switching with the receiving payment service provider and give it authorisation to carry out the account switch. The receiving payment service provider shall carry out the account switch when the authorisation from the consumer has been received.
+(2) It shall be possible to limit the authorisation so that it covers only some of the tasks under §§ 4-37 and 4-38, and so that it covers only some incoming payments, standing orders or direct debit mandates.
+(3) The consumer shall be able to specify the date from which standing orders and direct debits are to be executed from the payment account with the receiving payment service provider. The date specified by the consumer may not be earlier than six business days after the receiving payment service provider has received information in accordance with § 4-37.
+(4) The receiving payment service provider shall give the consumer a written document with a copy of the authorisation.
+@@ 4 § 4-36
+# Request to the transferring payment service provider
+The receiving payment service provider shall request the transferring payment service provider to carry out tasks under § 4-37, provided that this is stated in the consumer's authorisation. The request shall be sent no later than two business days after the receiving payment service provider received the authorisation from the consumer.
+@@ 5 § 4-37
+# Tasks of the transferring payment service provider
+(1) On the basis of a request from the receiving payment service provider and the consumer's authorisation, the transferring payment service provider shall
+a. send the receiving payment service provider a list of active standing orders and available information on direct debit mandates that are to be moved
+b. send the receiving payment service provider available information on incoming payments and direct debits that have been executed regularly in the last 13 months
+c. cancel standing orders with effect from the date the consumer has specified in the authorisation
+d. transfer any positive balance to the consumer's payment account with the receiving payment service provider on the date the consumer has specified in the authorisation
+e. close the payment account on the date the consumer has specified in the authorisation, provided that the tasks under letters a to d have been carried out and nothing else follows from the third paragraph.
+(2) Information as mentioned in letters a and b shall be sent within five business days. The information shall also be sent to the consumer if the consumer has asked for this.
+(3) The transferring payment service provider may refuse to close the payment account on the date the consumer has specified if the consumer has outstanding obligations linked to the payment account or a period of notice under § 4-42 first paragraph is running. In that case, the transferring payment service provider shall immediately notify the consumer that the payment account cannot be closed, and of the reason for this.
+(4) If the transferring payment service provider lacks systems for automatic redirection of incoming payments and direct debits, the transferring payment service provider shall stop accepting such transactions from the date the consumer has specified in the authorisation. In that case, the transferring payment service provider shall inform the payer or the payee of the reason why the transaction is not accepted.
+(5) The transferring payment service provider shall not block payment instruments before the date the consumer has specified in the authorisation.
+@@ 6 § 4-38
+# Tasks of the receiving payment service provider
+(1) The receiving payment service provider shall
+a. set up the standing orders the consumer has requested, and execute them with effect from the date the consumer has specified in the authorisation
+b. make the preparations necessary to be able to accept direct debits and accept them with effect from the date the consumer has specified in the authorisation
+c. inform the consumer of the consumer's rights under Regulation (EU) No 260/2012 on technical and business requirements for credit transfers and direct debits in euro, Article 5 no. 3 letter d, if relevant
+d. inform the payers who, according to the authorisation, make regular incoming payments of the consumer's payment account with the receiving payment service provider
+e. inform the payees specified in the authorisation who make direct debits of the consumer's payment account with the receiving payment service provider and of the date from which direct debits are to be made from this payment account.
+(2) The tasks under the first paragraph apply only to the extent that this follows from the consumer's authorisation and the information from the transferring payment service provider makes it possible.
+(3) A copy of the consumer's authorisation shall be sent together with the information under the first paragraph letters d and e. If the receiving payment service provider does not have the information that is to be given to payers or payees under the first paragraph letters d and e, the consumer or the transferring payment service provider shall be asked to provide the missing information.
+(4) If the consumer chooses to inform payers and payees as mentioned in the first paragraph letters d and e himself or herself, the receiving payment service provider shall send the consumer a standard letter with the payment details and the start date specified in the authorisation.
+(5) The tasks of the receiving payment service provider shall be carried out within five business days after the information mentioned in § 4-37 first paragraph letters a and b has been received.
+@@ 7 § 4-39
+# Account switching between EEA states
+(1) If a consumer informs his or her payment service provider of a wish to open a payment account with a payment service provider established in another EEA state, the transferring payment service provider shall offer the consumer
+a. a list of information corresponding to that covered by § 4-37 first paragraph letters a and b
+b. to transfer any positive balance to the consumer's payment account with the new payment service provider, provided that the consumer has given complete information making it possible to identify the new payment service provider and the consumer's payment account
+c. to close the payment account.
+(2) The tasks under the first paragraph shall be carried out on the date the consumer has specified, unless the consumer's outstanding obligations prevent this. The date set by the consumer shall be at least six business days after the transferring payment service provider has received the request from the consumer, unless the parties have agreed otherwise. The transferring payment service provider shall immediately notify the consumer if outstanding obligations prevent the payment account from being closed.
+@@ 8 § 4-40
+# Duty to provide information on account switching
+The consumer shall be given access to information on the tasks of the transferring payment service provider and the receiving payment service provider in connection with each step of the switching process, the timetable for carrying out the various steps, any fees charged for account switching, any information the consumer will be asked to give, and the possibility of dispute resolution before an established complaints body, cf. § 3-54.
+@@ 9 § 4-41
+# Fees in connection with account switching
+If the payment service provider charges a fee for services as mentioned in §§ 4-34 to 4-40, the fee shall be reasonable and in accordance with the payment service provider's actual costs. The payment service provider may not charge the consumer a fee for information on existing standing orders and direct debits. The transferring payment service provider may not charge the consumer or the receiving payment service provider a fee for information that is to be given under § 4-37 first paragraph letters a and b.
+@@ 10 § 4-42
+# Termination by the customer
+(1) The customer may terminate the account agreement at any time. A period of notice may be agreed, but if the customer is a consumer, the period may not be longer than one month.
+(2) The service provider may charge a fee for termination of the account agreement only if it is less than six months since the agreement entered into force.
+(3) When an account is closed as a result of the customer's termination of the account agreement, the customer has the right
+a. to be paid the balance in his or her favour, with accrued interest, on the account or a prepaid payment instrument
+b. to be repaid a proportionate part of costs paid in advance
+c. to be provided with, or in another suitable manner be given access to, information on transactions from the time before the account agreement was ended.
+(4) The rules in the first to third paragraphs do not limit the customer's right to terminate the agreement immediately and free of charge before the time when new terms of agreement take effect under § 3-14 second paragraph second sentence.
+@@ 11 § 4-43
+# Termination by the payment service provider
+(1) The payment service provider may terminate an account agreement entered into for an indefinite period, or block the customer's access to the services, if this follows from the agreement and there are objective grounds. The following are in all cases regarded as objective grounds for termination or blocking:
+a. that more than 24 months have passed since the last transaction, not counting the crediting of interest
+b. that the customer has intentionally used the account for unlawful purposes
+c. that the customer has given incorrect information in order to obtain the right to a payment account or payment services as mentioned in § 4-1, if correct information would have led to refusal by the payment service provider
+d. that the customer is no longer lawfully resident within the EEA, cf. § 4-1 third paragraph first sentence.
+(2) The payment service provider may end the account agreement on the basis of termination under the first paragraph no earlier than two months after the customer has been notified in a written document of the termination and of the grounds for the termination. The payment service provider may nevertheless end the account agreement immediately if the basis for the termination is circumstances as mentioned in the first paragraph letter b or c. In that case, the customer shall immediately be notified of the termination and of the grounds for the termination. Notice under the first and third sentences shall give information on complaint handling under § 3-53 third paragraph third and fourth sentences.
+(3) The rules in § 4-42 third paragraph apply correspondingly as far as appropriate on the payment service provider's termination of an account.
+@@ 12 § 4-44
+# Termination of a fixed-term account
+(1) For accounts other than payment accounts, an agreement may be entered into with terms to the effect that the funds shall be locked in for a specified period during which payment transactions to or from the account cannot be made. A period of notice may be agreed, but if the customer is a consumer, the period may not exceed three months.
+(2) On termination during the lock-in period of an account with terms of agreement as mentioned in the first paragraph, the payment service provider may claim cover for loss resulting from the customer's termination if this follows from the agreement. The agreement may instead set a standardised and reasonable fee that the customer shall pay as a result of the agreed lock-in period not being observed.
+(3) If the payment service provider may, under the agreement, claim cover for loss or a fee as mentioned in the second paragraph, the customer shall be credited with any gain the payment service provider obtains as a result of the service provider terminating the agreement during the lock-in period. The right to be credited with such gain may be departed from in the agreement even if the customer is a consumer. In that case, the consumer must have been made aware of this term before entering into the agreement on a lock-in period.
+(4) The rules in § 4-42 third paragraph apply correspondingly as far as appropriate on termination of an account with a lock-in period.
+@@ 13 § 4-45
+# Blocking
+(1) The payment service provider may, in the account agreement, reserve the right to block a payment instrument for objectively justified reasons relating to the security of the payment instrument or suspicion of unauthorised or fraudulent use. For payment instruments to which credit is linked, the payment service provider may also reserve the right to block the instrument where there is a significantly increased risk that the customer cannot fulfil his or her payment obligation.
+(2) The payment service provider shall notify the customer in the agreed manner before blocking under the first paragraph and shall at the same time state the basis for the blocking. If it is not possible to notify the customer before the blocking is put into effect, the customer shall be notified immediately after the blocking.
+(3) When the reason for the blocking has ceased to exist, the payment service provider shall lift the blocking of the payment instrument or replace it with a new one. The customer shall be able to ask for the blocking of the payment instrument to be lifted in the same manner as notice is given under § 4-24 first paragraph.
+@@ 14 § 4-46
+# Accounts that are not used
+(1) If more than 24 months have passed since the last transaction, not counting the crediting of interest, the payment service provider shall give notice of the account by registered letter to the last known address of the customer or the heirs, or in another manner obtain confirmation from them that the notice has been received. The notice shall give information on any right the payment service provider has to terminate the account under § 4-43 and on when the limitation period under the Limitation Act § 4 begins to run, when it will expire, and what is required to interrupt the period.
+(2) Necessary costs of making contact with the customer or the heirs under the Limitation Act § 4 first paragraph third sentence may be charged to the account. If the balance in the customer's favour on the account is lower than the cost of sending the notice by registered letter, the payment service provider may instead send the notice to the recipient by ordinary post.
+@@ 15 § 4-47
+# Geographical scope of rules on payment transactions
+(1) The rules of the Act on payment transactions apply when both the payer's and the payee's payment service provider, or the sole payment service provider in the payment transaction, is established within the EEA, and the payment transaction is executed in the currency of an EEA state. If the payment transaction is executed in a currency that is not one of the currencies of the EEA states, the rules of the Act on payment transactions apply to those parts of the payment transaction that are executed in the EEA, with the exception of rules in chapter 3 on the duty to provide information on the maximum execution time for the payment transaction, § 4-11 first, second and fourth paragraphs, § 4-12 second and third paragraphs and § 4-13 second and third paragraphs.
+(2) When only one of the payment service providers is established within the EEA, the rules of the Act on payment transactions apply to those parts of the payment transaction that are executed in the EEA, with the exception of rules in chapter 3 on the duty to provide information on the maximum execution time for the payment transaction, § 3-31 letter g, § 4-11 first and second paragraphs, § 4-13 second and third paragraphs, § 4-27, § 4-28, § 4-29 and § 4-33.
+(3) The King may in regulations lay down special rules on payment transactions to and from countries outside the EEA and on domestic currency transactions in currencies other than the currency of an EEA state.
+@@ 16 § 4-48
+# Exception for certain consumer agreements
+If it follows from § 1-2 third paragraph, cf. § 1-5 first paragraph, that the rules in chapter 4 do not apply to an agreement because the agreement is limited to a specified amount, the rules shall nevertheless apply to the agreement if the service provider also offers corresponding agreements with amounts that cause the rules to apply to the agreement.
+@@ 17 § 4-49
+# Special provisions on withdrawal of cash from cash machines
+On withdrawal of cash from a cash machine, the customer shall be given information on any fees and exchange rates in connection with the withdrawal under § 3-32 first paragraph letter a and information under § 4-8 even if the agreement is not covered by the scope under § 1-2 third paragraph, cf. § 1-5 first paragraph.
+@@ 18 § 4-50
+# Special provisions on electronic small change
+(1) Electronic small change means a payment instrument where it follows from the terms of agreement that the payment instrument applies only to
+a. a maximum of 500 kroner for individual payment transactions
+b. a maximum of 2,000 kroner as a fixed spending limit, or
+c. a maximum of 2,000 kroner as the highest permitted stored value at any time.
+(2) For prepaid payment instruments (cash cards), the limits in the first paragraph may be set at a higher amount, but not above 4,000 kroner for any of the alternatives.
+(3) The following rules do not apply to electronic small change that can be used anonymously by the customer:
+a. the rules on entry into the agreement in § 3-9 first to third paragraphs
+b. the rules on requirements for the content of the agreement in § 3-12 first paragraph
+c. the rules on proof of authentication or execution of a payment transaction in § 3-7
+d. the rules on liability for unauthorised payment transactions in § 4-32 and the rules on liability for misuse of a payment instrument in § 4-30 if the payer's payment service provider has not required strong customer authentication under § 4-30 fifth paragraph letter c.
+(4) For electronic small change, it may be agreed
+a. to depart from the rules in § 3-14 on amendments to the account agreement by passive consent
+b. to depart from the rules in § 4-6 on notification of refusal of payment orders, if the refusal is clearly apparent from the context
+c. that a payment order cannot be cancelled after it has been authorised, or after the payer has given consent to the payee for execution of the payment transaction, cf. § 4-7
+d. on execution times other than those specified in § 4-11 first paragraph letters b to d or in the second and third paragraphs
+e. that the customer's duty to notify under § 4-24 first paragraph and the payment service provider's duty to provide documentation under § 4-23 second paragraph third sentence do not apply if it is impossible to block the payment instrument from use.
+(5) For electronic small change, it may be agreed to depart from the rules in § 4-15 on information on execution of payment transactions. In that case, the payment service provider shall instead give the customer access to information identifying the payment transaction, the amount transferred and the fees and, where applicable, the total amount and the total fees for several transactions of the same type to the same payee. The duty to provide information under the second sentence does not apply if the payment instrument can be used anonymously or it is technically impossible to give the information. The payment service provider shall in any event give the customer the possibility of checking the balance.
+@@ 19 § 4-51
+# Special provisions on single payment services
+(1) If a payment order for a single payment transaction is given by using a payment instrument covered by an agreement with another payment service provider, the payment service provider executing the transaction is not obliged towards the customer to give or make available information that has already been given or will be given to the customer under the agreement with the other payment service provider.
+(2) The rules in § 3-9 first to third paragraphs on entry into the agreement, § 3-12 first paragraph on requirements for the content of the agreement and § 3-14 on amendment of agreements by passive consent do not apply to an agreement on a single payment transaction that is not covered by an account agreement or other initial agreement on financial services.
+@@ 20 § 4-52
+# Special provisions on account agreements and payment services when the customer is under 18 years of age
+(1) A minor who has reached the age of 15 may enter into an agreement on payment services in connection with funds that he or she has the right to dispose of under the rules in the Guardianship Act. When the agreement involves the opening of an account for such funds, the minor may dispose of the account himself or herself.
+(2) A guardian may enter into an account agreement in the minor's name without the consent of the other guardian. On entry into the agreement, the guardian shall state whether the minor has other guardians. If there are several guardians, the payment service provider shall inform the other guardian of the opening of the account.
+(3) If a customer has several guardians, they dispose of the account jointly, unless they have given written notice otherwise, the county governor has decided that only one of the guardians shall dispose of the account under the Guardianship Act § 18 fourth paragraph, or a donor or testator has decided that the gift or inheritance shall be managed in a particular manner, cf. the Guardianship Act § 95.
+(4) The King may in regulations issue rules on the competence of the child welfare authority to open an account for a minor for whom measures have been implemented under the Child Welfare Act, for funds that the minor has the right to dispose of under the rules in the Guardianship Act, including rules on competence to give the minor the right to dispose of such an account even if there is no consent from the guardian.
+@@ 21 § 5-1
+# Duty to explain
+(1) In connection with the duty to provide guidance under § 3-1 third paragraph, the credit provider shall, before entry into the agreement, give a customer who is a consumer sufficient and suitably adapted explanations of
+a. the main features of the credit agreement offered
+b. the significance for the customer of any terms on ancillary services
+c. the consequences of the customer's default on the credit agreement.
+(2) The credit provider shall to a reasonable extent make sure that the explanations given are sufficient to enable the customer to assess whether the credit agreement is suited to his or her needs and finances.
+(3) The King may in regulations issue further rules on the duty to explain under the first and second paragraphs, on how the duty to explain shall be carried out, and on exceptions from the duty to explain.
+@@ 22 § 5-2
+# Credit assessment
+(1) Before a credit agreement is entered into, including an agreement on a significant increase in the available credit amount, the credit provider shall make a thorough assessment of the customer's creditworthiness. The credit provider shall also ensure that a valuation is made of any security that forms part of the credit assessment.
+(2) The credit assessment shall be made on the basis of sufficient and relevant information that is available on the customer's income, assets, expenses and other financial obligations. The credit provider shall if necessary obtain the information from debt information undertakings, the customer himself or herself, a relevant database search or another relevant source.
+(3) When the credit assessment has been carried out in a proper manner in accordance with the first and second paragraphs, it may not be invoked as an objection that assumptions later differ from what the credit provider relied on in the credit assessment, unless it has been agreed that the credit provider shall bear the risk for such assumptions.
+(4) The King may in regulations issue further rules on credit assessment, including valuation of security provided, and loan-to-value ratio.
+@@ 23 § 5-3
+# Duty to provide information in connection with the credit assessment
+(1) When the credit provider obtains information from the customer, the credit provider shall state that the customer's submission of information or necessary documentation is a precondition for the credit assessment and for any offer made to the customer. It shall also be stated that if it is later shown that the customer has knowingly withheld or falsified information or necessary documentation, the credit provider has the right to rescind the agreement under § 3-51 first paragraph letter a.
+(2) If the credit provider grants the credit application, the result of the credit assessment shall be communicated to the customer before the credit is paid out or the item sold is handed over to the customer.
+(3) If the credit provider rejects the credit application on the basis of automated processing of information collected, the credit provider shall without undue delay notify the customer of the rejection and of whether the rejection is based on information obtained by a database search. The customer shall at the same time be given information on the result of the database search and further information on the database.
+(4) The credit provider has no duty to give grounds for rejecting a credit application beyond the information that shall be given under the third paragraph and § 3-29.
+(5) The King may in regulations issue rules on how the result of the credit assessment shall be communicated to the customer.
+@@ 24 § 5-4
+# Duty to refuse
+(1) The credit provider may enter into a credit agreement with a customer who is a consumer only if it is probable, on the basis of the credit assessment, that the customer has sufficient creditworthiness to fulfil the obligations in the manner required under the terms offered. In this connection, weight may be given to the customer's creditworthiness being assessed as sufficient on the basis of offered terms on
+a. bridging finance
+b. equity release loans
+c. refinancing
+d. interest-free periods or periods without instalments
+e. other circumstances of significance for creditworthiness.
+(2) Sufficient creditworthiness may not be justified solely by the fact that the present value of security provided exceeds or will exceed the credit amount, unless the credit agreement is a home loan for the purpose of financing the renovation or construction of real property for residential purposes. The same applies to estimates of the future value of the security.
+(3) The King may in regulations issue further rules on the duty to refuse, including that for certain agreements there shall be no duty to refuse under the rules in this section.
+@@ 25 § 5-5
+# Breach of the duty to assess creditworthiness or the duty to refuse
+(1) If the credit provider has not assessed the customer's creditworthiness under § 5-2 or has granted credit contrary to § 5-4, the duty to mitigate loss under § 3-49 fourth paragraph second sentence may not be invoked to the detriment of a customer who is a consumer. Terms of agreement as mentioned in § 2-10 and terms of agreement as mentioned in § 5-8 third sentence are also not binding on the customer, who may instead demand the market rate of interest.
+(2) If the credit provider has granted credit contrary to § 5-4, the customer's obligations under the agreement may be reduced as far as is reasonable. In assessing whether the obligations shall be reduced, weight may be given to how the result of the credit assessment was communicated to the customer, and how the credit provider has otherwise fulfilled the duty to explain under § 5-1.
+(3) The credit provider may not rescind or amend a credit agreement to the detriment of the customer on the grounds that the credit assessment was not carried out correctly, unless the error is due to circumstances on the customer's side and gives the credit provider the right to rescind the agreement under § 3-51.
+@@ 26 § 5-6
+# Requirements for own funds
+The King may in regulations issue further rules on requirements for the customer's own funds and requirements for security and loan-to-value ratio for home loans and for credit to consumers for financing the purchase of goods.
+@@ 27 § 5-7
+# Usury
+Terms of agreement on interest or other remuneration that is clearly disproportionate to the credit provided, or that unduly exploits a relationship of dependence, debt problems or financial distress (usury), are not binding.
+@@ 28 § 5-8
+# Tied sales
+It may not be made a condition for entering into a credit agreement that the customer also enters into an agreement on the purchase or sale of goods or services. Such terms of agreement are not binding on a consumer. It may nevertheless be made a condition that payment protection insurance or other insurance that strengthens the customer's ability to fulfil the credit agreement is taken out, and conditions may be set on entry into an account agreement in connection with the credit agreement. The King may in regulations lay down further exceptions.
+@@ 29 § 5-9
+# Duty to provide information during the credit relationship
+(1) The customer shall on request receive a repayment schedule or, if it has been agreed that no instalments are to be paid, a statement of the times and conditions for payment of interest and other credit costs.
+(2) If the credit is linked to an account or a payment instrument, the customer shall receive information on payment transactions executed and other relevant account information under § 4-19. For other credit agreements, these provisions apply as far as appropriate.
+(3) The customer shall on request immediately receive a written document with all relevant information on the terms for early repayment, cf. §§ 2-9 and 2-10, and a reasonable assessment from the credit provider of the consequences early repayment will have for the customer.
+(4) The King may in regulations lay down special information requirements for a call or demand for full or partial repayment of credit used.
+@@ 30 § 5-10
+# Remuneration and fees
+(1) The credit provider shall not make a claim for a fee or other remuneration beyond what has been agreed in writing with the customer, cf. § 3-1 fifth paragraph.
+(2) A credit provider may not charge a fee or other remuneration for
+a. supplying a draft credit agreement, cf. § 3-9 second paragraph letter a and § 3-25 letter a
+b. use of the right of withdrawal. This does not affect the credit provider's right to interest as specified in § 3-43 or to compensation for what has been paid to public authorities in connection with the credit agreement and cannot be claimed back
+c. termination in accordance with § 5-13 or § 5-14.
+@@ 31 § 5-11
+# Term of annuity loans
+(1) On a change in interest and other credit costs, the agreed term of annuity loans shall be kept unless otherwise provided by the second or third paragraph.
+(2) On a change in interest and other credit costs that entails an increase in the total credit costs for the credit, the term of annuity loans may be extended by agreement. If the customer is a consumer, such an agreement may be entered into only after the customer has received notice in accordance with § 3-13 second and third paragraphs.
+(3) It may be agreed in the credit agreement that the size of the instalments shall be kept so that the term of the annuity loan is shortened on changes in interest and other credit costs that entail a reduction in the total credit costs.
+@@ 32 § 5-12
+# Foreign currency loans
+(1) A customer who is a consumer, or a consumer who repays credit under the rules on guarantee liability, may demand that credit which was a foreign currency loan on entry into the agreement shall be converted into
+a. a currency in which the customer had his or her main income or assets at the time of the last credit assessment
+b. a currency used in an EEA state where the customer was resident when the agreement was entered into.
+(2) Unless otherwise agreed, the ordinary exchange rate on the day of conversion shall be used for the conversion.
+(3) In the case of foreign currency loans, the customer shall be notified in a written document when the credit amount owed or future instalments have, as a result of fluctuations in the exchange rate, changed by more than 20 per cent from what the credit amount or the instalments would have been if the exchange rate, cf. the first and fourth paragraphs, at the time when the agreement was entered into had been applied. The notice shall also give information on the right to convert the loan under the rules in this section, and the credit provider shall give sufficient guidance to enable the customer to reduce the risk linked to fluctuations in the exchange rate.
+(4) It may be agreed that only one of the alternatives under the first paragraph may be used for the foreign currency loan.
+(5) The right to convert a foreign currency loan applies only if the right to convert foreign currency loans under the rules in this section has not been used previously, unless otherwise agreed.
+@@ 33 § 5-13
+# Termination by the customer
+(1) The customer may terminate the credit agreement at any time. A period of notice may be agreed, but if the customer is a consumer, the period may not exceed one month.
+(2) Until the customer has repaid the credit, instalments, interest and other credit costs shall be paid on the due dates that follow from the agreement. Unless a later due date is agreed, the credit amount owed shall be repaid in accordance with the rules in §§ 2-9 and 2-10. The credit provider may demand repayment no earlier than from the time when the termination takes effect.
+(3) On termination, the customer has the right to be repaid a proportionate part of fees paid in advance and other costs which under the credit agreement are to be paid on a continuous and periodic basis.
+@@ 34 § 5-14
+# Termination by the credit provider
+(1) The credit provider may terminate a credit agreement entered into for an indefinite period if this follows from the agreement and there are objective grounds. If the customer is a consumer, the credit provider's period of notice shall be at least two months.
+(2) The credit agreement may provide that the credit provider cannot terminate the agreement during a specified period in which interest or other credit costs cannot be changed (fixed-rate credit).
+(3) The credit provider's duty to make the agreed credit facility available to the customer ends on expiry of the period of notice. The period of notice runs from the time when the credit provider notifies the customer of the termination in a written document. The credit provider shall at the same time give information on the grounds for the termination and on the latest time by which the credit amount owed, etc. must be paid to avoid default interest, and information on complaint handling under § 3-53 third paragraph third and fourth sentences.
+(4) § 5-13 second and third paragraphs apply correspondingly.
+@@ 35 § 5-15
+# Blocking of a credit facility
+(1) The credit provider may block the customer's access to use a credit facility under a credit agreement if the conditions for blocking are stated in the credit agreement and objectively justified reasons indicate that the credit facility should be blocked.
+(2) The credit provider shall notify the customer of the blocking in a written document and at the same time state the basis for the blocking. § 3-53 third paragraph third sentence applies correspondingly. If it is not possible to notify the customer before the blocking is put into effect, the customer shall be notified immediately after the blocking.
+@@ 36 § 5-16
+# Scope of the rules on co-debtors
+The rules in §§ 5-17 to 5-21 apply when two or more customers enter into a credit agreement jointly and at least one of the co-debtors is a consumer.
+@@ 37 § 5-17
+# Liability for debt and credit assessment
+(1) If a credit agreement has been entered into with two or more customers as co-debtors, the credit agreement shall state how large a part of the amount owed the credit provider may demand to be repaid by each individual co-debtor.
+(2) A co-debtor's creditworthiness under § 5-2 shall be assessed on the basis of the statement of liability for the debt under the first paragraph even if the co-debtors have agreed on a different apportionment between themselves.
+(3) If a debtor's creditworthiness under § 5-2 is conditional on the debtor being able to seek recourse against a co-debtor, cf. § 2-16, the credit provider shall ensure that a term is included in the credit agreement to the effect that the debtor cannot waive a claim for repayment before the time when the claim can be asserted.
+(4) The King may issue further rules on credit assessment for credit agreements with co-debtors and issue further rules on terms that are of significance in the assessment of the co-debtors' creditworthiness, including rules that such terms shall be included in the credit agreement or in an agreement concerning a co-debtor's right of recourse against another co-debtor.
+@@ 38 § 5-18
+# The credit provider's duty to notify
+(1) The credit provider shall without undue delay notify the co-debtor in a written document of missing or changed provision of security or payment protection insurance under the rules in § 6-2.
+(2) The credit provider shall notify the co-debtor in a written document of default on the credit agreement. When such notice has been sent, the credit provider shall keep the co-debtor informed of the further development of the default. If the co-debtor has reason to believe that the matter has been put right after a notified default, a new duty to notify under the first sentence applies on default on a later payment obligation.
+(3) The credit provider shall without undue delay notify the co-debtor in a written document each time a deferral of payment of instalments or interest beyond three months is agreed and if circumstances as mentioned in § 6-3 fourth paragraph occur.
+@@ 39 § 5-19
+# The co-debtor's right to information
+A co-debtor may at any time require the credit provider to state
+a. the current amount for which each of the co-debtors is liable
+b. the interest and other credit costs that apply to the credit agreement
+c. the result of any investigations the credit provider has made of another co-debtor's ability to fulfil the obligations under the credit agreement, or of the value of the security provided for the credit provider's claim. The grounds for the result may be stated only with the consent of the co-debtor to whom the credit assessment relates.
+@@ 40 § 5-20
+# Release of security, etc.
+(1) Without the express consent of the co-debtor, the credit provider has no right to release security that was provided or was assumed to be provided when the credit agreement was entered into. This does not apply if other corresponding security is provided or the release has no significance or only very limited significance for the co-debtor's position.
+(2) Consent under the first paragraph may be given only in connection with an imminent release of a specific, identified security. Consent from a consumer shall be in writing and signed. § 3-9 third paragraph applies correspondingly to the consumer's consent.
+@@ 41 § 5-21
+# Reduction and lapse of the co-debtor's liability for debt
+(1) On payment of interest, fees, instalments or other credit costs to the credit provider, the co-debtor's liability for the debt is reduced to the extent that the credit provider was entitled to assert the same claim against the co-debtor.
+(2) A co-debtor's liability for the debt is also reduced, regardless of what has been repaid, as if the credit had been paid down in accordance with the credit agreement. If the credit provider has granted a deferral of payment without the consent of the co-debtor to the extension of the liability for the debt that the deferral entails, the liability for the debt is reduced when six months have passed after the original time for payment.
+(3) The liability for the debt is not reduced to the extent that the credit provider proves that notice of default has been sent to the co-debtor in accordance with § 5-18. If notice is sent later than three weeks after the default occurred, the co-debtor's liability is reduced for instalments, fees, interest and other credit costs that fell due earlier than three months before the notice was sent.
+(4) § 6-8 applies correspondingly.
+@@ 42 § 5-22
+# Exceptions for certain credit agreements
+(1) The rules in chapter 5 do not apply to
+a. credit that is the result of an in-court settlement
+b. credit to one's own employees granted at a lower effective interest rate than the market rate when the provision of credit is not part of the employer's main activity
+c. factoring
+d. overrunning of an account
+e. when a seller grants a deferral of payment of remuneration for goods or a service and without cost or at insignificant cost to the customer, and the credit is not intended to exceed 90 days. This nevertheless does not apply if the monetary claim is transferred before it has fallen due for payment.
+(2) For credit where the customer is liable solely with a deposited object (pawn loans), only §§ 3-22 and 5-1 apply.
+@@ 43 § 5-23
+# Special rules on lease financing
+(1) The rules in chapter 5 do not apply to a lease agreement where no duty for the lessee to become the owner has been agreed.
+(2) For lease agreements that essentially fulfil the same economic function as a credit purchase, but where no duty for the lessee to become the owner has nevertheless been agreed, the following rules apply:
+a. A customer who is a consumer may terminate the lease agreement at any time. A period of notice may be agreed, but the period may not exceed one month.
+b. The service provider may charge a fee for termination of the lease agreement only if it is less than three months since the agreement entered into force. The fee and lease costs previously paid may not together exceed three months' lease costs. When this has been agreed in writing in the lease agreement, the service provider may, instead of the agreed lease cost, charge lease costs under the service provider's ordinary lease terms for the period during which the customer has had the item at his or her disposal.
+(3) The King may in regulations issue further rules on lease financing.
+@@ 44 § 6-1
+# Duty to explain, credit assessment and duty to refuse
+(1) Before a guarantee agreement is entered into, the credit provider shall, in connection with the duty to provide guidance under § 3-1 third paragraph, give a guarantor who is a consumer sufficient and suitably adapted explanations under the rules in § 5-1.
+(2) Before a guarantee agreement is entered into, including an agreement on a significant extension of the guarantee liability, the credit provider shall make a thorough assessment of the guarantor's creditworthiness. § 5-2 applies correspondingly. If the guarantee agreement is to cover liability for older debt, a new credit assessment of the credit customer shall be made under § 5-2 and the result of the credit assessment shall be communicated to the guarantor before entry into the agreement.
+(3) When the credit provider obtains information from the guarantor, the credit provider shall state that the guarantor's submission of information or necessary documentation is a precondition for the credit assessment and the guarantee agreement. It shall also be stated that if it is later shown that the guarantor has knowingly withheld or falsified information or necessary documentation, the credit provider has the right to rescind the agreement under § 3-51 first paragraph letter a. If a guarantee agreement is entered into, the result of the credit assessment shall be communicated to the guarantor before the agreement is entered into. § 5-3 third to fifth paragraphs apply correspondingly.
+(4) The credit provider may enter into a guarantee agreement only if it is probable, on the basis of the credit assessment, that the consumer has sufficient creditworthiness to fulfil the obligations in the manner required under the terms offered. Sufficient creditworthiness may not be justified solely by the fact that the present value of security provided exceeds or will exceed the guarantee liability. The same applies to estimates of the future value of the security.
+(5) § 5-4 third paragraph and § 5-5 apply correspondingly.
+@@ 45 § 6-2
+# Duty to notify of missing provision of security, etc.
+(1) The credit provider shall without undue delay notify the guarantor in a written document if security is not provided as assumed when the guarantee agreement was entered into, or if the security provided has later ceased to exist. The same applies if payment protection insurance has not been taken out as assumed when the guarantee agreement was entered into.
+(2) If payment protection insurance has been taken out as assumed, but circumstances later occur that may lead to the cover under the insurance ceasing to exist or being significantly changed, the credit provider shall notify the guarantor in good time before the cover is changed.

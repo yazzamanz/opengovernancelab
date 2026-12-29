@@ -1,0 +1,293 @@
+@@ 0 § 4-1
+# Equal treatment
+A provider of electronic communications networks or services shall not impose requirements or general contract terms for access to or use of networks or services that discriminate against end-users on the basis of nationality, place of residence or place of establishment, unless such difference in treatment is objectively justified.
+@@ 1 § 4-2
+# Regulations on net neutrality
+The Ministry may in regulations lay down rules on net neutrality, including on the provider's duty to ensure net neutrality. In this Act, net neutrality means that all internet traffic shall be treated equally regardless of sender, recipient, equipment, application, service and content.
+@@ 2 § 4-3
+# Terms of supply and publication
+A provider of internet access services or publicly available interpersonal communications services shall draw up and publish terms of supply for the services offered to end-users.
+If the Ministry so requires, information that the provider has a duty to publish under the first paragraph shall be sent to the Ministry before publication.
+The Ministry may issue regulations on terms of supply and publication.
+@@ 3 § 4-4
+# Duty to provide information before an agreement is entered into
+Before a consumer becomes bound by an agreement or a corresponding offer, a provider of public electronic communications services shall give the information that is necessary for the consumer to be able to make an informed choice of service. The duty to provide information does not apply to a provider of transmission services used for the supply of machine-to-machine communications services.
+The duty to provide information under the first paragraph also applies towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to waive the rights in the provision.
+The Ministry may issue regulations on what information shall be given.
+@@ 4 § 4-5
+# Contract summary
+A provider of public electronic communications services shall give the consumer a concise and easily readable summary of the agreement entered into. The requirement for a contract summary does not apply to a provider of transmission services used for the supply of machine-to-machine communications services.
+The requirement for a contract summary under the first paragraph also applies towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to derogate from the rights in the provision.
+The information given in the offer before an agreement is entered into under § 4-4, and the information set out in the contract summary under the first paragraph, shall be an integral part of the agreement and may not be altered unless both parties expressly consent to it.
+The Ministry may issue regulations on terms and content in contract summaries, including on a template for the contract summary.
+@@ 5 § 4-6
+# Commitment period, duty to notify and termination
+An agreement between a provider of internet access services or number-based interpersonal communications services and a consumer shall not be binding for a period longer than 12 months. In special cases a longer commitment period may be agreed, though not longer than 24 months. Terms on a commitment period are conditional on the provider giving the consumer a financial advantage. The provider shall, free of charge, inform the consumer of the code for unlocking the operator lock when the commitment period expires.
+A provider of internet access services and number-based interpersonal communications services and a consumer may enter into a separate agreement on payment by instalments with a longer duration than under the first paragraph, for establishment of and connection to very high capacity networks, cf. § 4-9 second paragraph.
+The first and second paragraphs apply correspondingly to associations that do not mainly act in the course of business activity, provided that the agreement is to serve the personal purposes of the members. In addition, the first and second paragraphs apply correspondingly towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to waive the rights in the provision.
+An end-user who does not accept new contract terms for a subscription agreement with a commitment period may cancel the agreement without additional costs. The right to cancel nevertheless does not apply if the proposed changes are exclusively to the benefit of the end-user, are of a purely administrative nature and have no negative effect on the end-user, or if the changes are due to obligations imposed by law. The provider may require the end-user to pay the remaining part of the agreed price of subsidised terminal equipment that the end-user keeps. For consumers, this paragraph also applies to machine-to-machine communications services.
+A provider of internet access services and number-based interpersonal communications services shall notify the end-user at least one month before any changes to the contract terms or the cessation of the agreement, and shall at the same time inform of the right to cancel the agreement without costs if the end-user does not accept the new terms. The time limit for cancelling the agreement is three months after information on the right to cancel was given. In consumer relationships, the duties under this paragraph also apply to a provider of transmission services used for the supply of machine-to-machine communications services.
+The fifth paragraph second sentence may be derogated from outside consumer relationships. This does not apply to associations as referred to in the third paragraph first sentence.
+@@ 6 § 4-7
+# Regulations on international roaming in mobile networks
+The Ministry may issue regulations on the provider's duty to offer international roaming in mobile networks, including imposing price obligations.
+@@ 7 § 4-8
+# Control of consumption
+Providers of internet access services or publicly available interpersonal communications services shall give consumers the possibility of monitoring and controlling the use of the services when these are billed on the basis of consumption in time or volume. The same applies towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to waive the rights in the provision.
+Control of consumption shall give an overview of actual consumption of services included in the price plan. The provider shall inform the consumer before the consumer has reached a set consumption limit, and when the service has been used up.
+The Ministry may issue regulations on control of consumption and the consumption limit under the second paragraph.
+@@ 8 § 4-9
+# Control of costs
+A provider of internet access services and number-based interpersonal communications services shall offer services that make it possible for the end-user to control the costs of the services. This comprises
+a. itemised bill
+b. barring of calls and numbers, and
+c. barring of the use of jointly billed services, with the exception of directory enquiry services.
+A provider of internet access services and publicly available number-based interpersonal communications services shall offer consumers the possibility of paying connection costs by instalments.
+The first and second paragraphs also apply towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to waive the rights in the provision.
+The Ministry may in regulations lay down further rules on cost control under the first and second paragraphs, prepayment of services for consumers and other forms of cost control.
+@@ 9 § 4-10
+# Price comparison service
+The Ministry shall ensure that end-users have access free of charge to approved price comparison services for internet access services and publicly available number-based interpersonal communications services.
+The Ministry may issue regulations on price comparison services, including requirements for the service, conditions and procedure for approval and access to necessary information. The Ministry may in regulations ensure access to price comparison services for publicly available number-independent interpersonal communications services.
+@@ 10 § 4-11
+# Measures in the event of non-payment
+Measures directed at an end-user in the event of non-payment for electronic communications services shall be proportionate and non-discriminatory.
+A provider of internet access services and publicly available number-based interpersonal communications services shall give the end-user at least one request to pay before the agreement may be terminated or another restriction on use may be implemented. Termination or another restriction on use may be implemented at the earliest one month after a request to pay has been given and advance notice of the measure has been communicated to the end-user.
+An end-user whose subscription is barred because of default in payment shall not be billed for the subscription cost during the barring.
+As far as is technically possible, only the service concerned shall be shut off. The end-user shall be able to call the emergency services even if a provider of publicly available number-based interpersonal communications services has shut off the service for outgoing calls.
+The Ministry may issue regulations on measures in the event of non-payment, including on necessary restrictions on the right to terminate an agreement with an end-user.
+@@ 11 § 4-12
+# Bundled sales
+Anyone who offers an internet access service or a publicly available interpersonal communications service in combination with one or more services or terminal equipment to consumers shall ensure that §§ 4-3, 4-5 and 4-14 are applied to all the elements of the bundled sale.
+If the consumer has the right to cancel the agreement before any commitment period has expired, the right to cancel shall apply to all the elements of the bundled sale.
+The commitment period for an agreement on internet access services or publicly available interpersonal communications services shall not be extended by the addition of another service or radio and terminal equipment unless the consumer expressly consents to it.
+The first and third paragraphs apply towards microenterprises, small enterprises and non-profit organisations unless they have expressly consented to waive the rights in the provision.
+The Ministry may issue regulations on bundled sales, including introducing restrictions on bundled sales.
+@@ 12 § 4-13
+# Access to email after termination of an agreement
+A provider of internet access services shall, at the request of the end-user, forward email or give access to an email service after termination of an agreement on an email service. Forwarding or access to an email service shall be free of charge and may be limited to a period of three months from the date on which the customer relationship ended.
+@@ 13 § 4-14
+# Switching of internet access service
+An end-user has the right to switch provider of internet access services. The providers shall carry out the switch as quickly as possible and in accordance with the time frame agreed with the end-user.
+The transferring and receiving providers shall ensure that the end-user can switch provider without interruption of the internet access service, as far as is technically feasible. Loss of the service during the switching process shall not exceed one working day.
+The receiving provider is responsible for the switching process. The transferring provider shall cooperate with the receiving provider to ensure an efficient switch. The transferring provider shall continue to supply its internet access service on the same terms until the receiving provider activates its service.
+The transferring and receiving providers shall, before and during the switching process, give the end-user sufficient information for the switch to be carried out. The information to the end-user from the transferring provider shall be neutral.
+The transferring provider shall not use information from the switching process in its own marketing directed at the end-user. The prohibition on marketing applies during the switching period and for 14 days after the switch has been carried out. The switching period is the period from when the switching order is submitted until the switch has been carried out and the service can be taken into use with the receiving provider.
+The Ministry may in regulations lay down further provisions on switching of internet access services.
+@@ 14 § 4-15
+# Regulations on jointly billed services
+The Ministry may lay down further rules in regulations on goods and services that are billed together with an electronic communications service, including on requirements for marketing, pricing, time limitations, content of the service, complaints and supervision schemes and on the financing of such schemes.
+@@ 15 § 4-16
+# Regulations on equivalent electronic communications services for end-users with disabilities
+The Ministry may issue regulations providing that a provider of public electronic communications services shall give end-users with disabilities access to and a choice of electronic communications services equivalent to that enjoyed by the majority of end-users, and on which services and equipment shall be offered. The Ministry may issue regulations providing that providers shall adapt associated services, including information for end-users with disabilities, and on the providers' duty to finance the services and the associated services.
+@@ 16 § 4-17
+# Number portability
+An end-user who has a right of use for numbers from the national numbering plan has, on request, the right to keep their number or numbers when switching provider of electronic communications services.
+Number porting shall take place in an efficient and simple manner for the end-user.
+The porting process shall be led by the receiving provider. The transferring provider shall cooperate with the receiving provider to ensure efficient porting.
+Transferring providers shall, on request, refund the remaining amount to consumers who have prepaid for the service. The provider may charge a fee for the costs connected with the refund if this is laid down in the agreement with the consumer.
+The Ministry may issue regulations on porting of numbers between providers, including on requirements for market conduct, time limits, coverage of costs, compensation from provider to end-user, routines and methods. The Ministry may issue regulations on a duty to offer geographic portability and service portability.
+@@ 17 § 4-18
+# Secret number
+A provider shall, at the request of an end-user, offer the secret number service.
+The Ministry may issue regulations on the secret number service. The Ministry may by individual decision exempt a provider from the duty to offer the secret number service.
+@@ 18 § 4-19
+# Exception for microenterprises as providers
+The provisions of §§ 4-3 to 4-18 do not apply to microenterprises that only offer number-independent interpersonal communications services. Microenterprises covered by the exception shall, before an agreement is entered into, inform the end-user that the provisions do not apply.
+@@ 19 § 5-1
+# Universal services
+The Ministry may enter into an agreement with, or by order designate, one or more providers of electronic communications networks and services as universal service providers, in order to ensure that consumers and microenterprises, small and medium-sized enterprises are offered a voice communications service and functional internet access at an affordable price.
+The universal service obligation applies to any place with permanent year-round residence or year-round or seasonal business activity.
+The Ministry may in special cases make exceptions from the universal service obligation under the first paragraph. In assessing whether an exception shall be made, the Ministry shall, among other things, give weight to whether the costs of establishing a universal service are reasonably proportionate to the benefit.
+The selection of a universal service provider shall take place through an open, objective and non-discriminatory selection process. The universal service obligation shall be laid down for a limited period.
+The Ministry may by individual decision and in regulations set further requirements for the content and design of the universal service obligation under the first and second paragraphs, including on service quality, speed for functional internet access, subscription prices and the area for the universal service obligation. The Ministry may issue regulations on exceptions from the universal service obligation, designation of a universal service provider, agreements on universal service and the user's own contribution for consumers and microenterprises, small and medium-sized enterprises.
+@@ 20 § 5-2
+# Financing of universal services
+When a provider designated under § 5-1 is subjected to an unreasonable financial burden by offering a universal service, the Ministry shall, at the request of the provider, cover the net costs of the universal service obligation by public funds or a financing fund. The Ministry shall publish the method for calculating net costs. The provider must, together with the request for coverage of costs, present a calculation of the net costs connected with the universal services and a statement of reasons for why the burden is unreasonable.
+The Ministry may order providers of electronic communications networks and services to contribute to the financing of a financing fund under the first paragraph. If the Ministry orders providers of electronic communications networks and services to contribute to the financing of a financing fund, the principles for calculating the providers' contributions shall be public, proportionate, non-discriminatory and distort competition as little as possible.
+The Ministry may issue regulations on the financing of universal services, including on the calculation of costs of offering a universal service and on a duty for providers of electronic communications networks and services to contribute to a financing fund or in another way share the costs of offering universal services. The Ministry may issue regulations on exceptions for providers with a low turnover from the duty to contribute to the financing of a financing fund or in another way share the costs of offering universal services.
+@@ 21 § 5-3
+# Special public service tasks
+The Ministry may enter into an agreement with or designate one or more providers of electronic communications networks and services to ensure the provision of the following special public service tasks:
+a. services to the distress and safety service (the coastal radio) to cover the tasks within the coverage area of the coastal radio that Norway has undertaken through international agreements
+b. services concerning Svalbard.
+Additional costs of agreements or orders under the first paragraph shall be covered by the State.
+The Ministry may issue regulations on special public service tasks under the first paragraph.
+@@ 22 § 5-4
+# Disposal of the access network
+A provider with a universal service obligation under § 5-1 shall inform the Ministry if the provider plans to transfer control of all or substantial parts of its access network to other ownership. The provider shall also inform the Ministry of changes to such plans and of the final result of the process.
+Notice of a planned transfer under the first paragraph shall be given at a time that gives the Ministry sufficient time to assess the consequence of the planned disposal for services under § 5-1, including the need for restrictions on market access under § 3-5.
+@@ 23 § 6-1
+# Significant market power
+The Norwegian Communications Authority may designate a provider with significant market power. A provider has significant market power when the provider, alone or together with others, has economic strength in a relevant market which means that the provider can to a great extent act independently of competitors, customers and consumers.
+Significant market power in one market may lead to the provider having significant market power in an adjacent market, if it is possible to transfer market power from this market to the adjacent market.
+In assessing whether a provider has significant market power, the Norwegian Communications Authority shall take into account the guidelines for market analyses and assessment of significant market power that follow from the EEA Agreement.
+The Ministry may issue regulations on significant market power.
+@@ 24 § 6-2
+# Relevant markets
+The Norwegian Communications Authority shall identify product and service markets for electronic communications that meet the conditions for ex ante regulation, cf. § 6-3. The geographic extent of the market shall also be defined.
+In identifying relevant markets under the first paragraph, the Norwegian Communications Authority shall take particular account of the recommendation on relevant product and service markets and guidelines for market analyses and assessment of significant market power that follow from the EEA Agreement.
+In delimiting the relevant geographic market, account shall be taken of, among other things, the degree of infrastructure competition in the area. Account shall also be taken of relevant results of the geographic survey of broadband coverage under § 10-6.
+The Norwegian Communications Authority may define markets that deviate from the recommendation in the second paragraph, cf. § 6-3 second paragraph. When the Norwegian Communications Authority defines markets that deviate from the recommendation, the procedures in §§ 14-2 and 14-3 shall be followed.
+@@ 25 § 6-3
+# Market analysis
+The Norwegian Communications Authority shall carry out market analyses that shall be the basis for designating, or maintaining or withdrawing the designation of, a provider with significant market power. The market analyses shall be carried out in accordance with guidelines for market analysis that follow from the EEA Agreement.
+When a market does not appear in the recommendation on relevant product and service markets that follows from the EEA Agreement, the market analysis shall contain an assessment of whether the following three criteria are met:
+a. There are high and lasting structural, legal or regulatory barriers to entry.
+b. The market structure does not tend towards sustainable competition.
+c. Competition law alone is not sufficient to remedy the identified competition problems.
+The three-criteria test shall also be carried out before the Norwegian Communications Authority decides that a market that follows from the recommendation on relevant product and service markets shall not be regulated under § 6-1, cf. § 6-4.
+In market analyses under the first or second paragraph, the Norwegian Communications Authority shall, among other things, assess whether a provider alone or together with others has significant market power in one or more relevant markets, cf. § 6-1.
+In carrying out market analyses, the Norwegian Communications Authority shall take into account commitments that it has made wholly or partly binding under the procedures in § 9-3.
+@@ 26 § 6-4
+# Obligations for a provider with significant market power
+The Norwegian Communications Authority shall impose on a provider that has significant market power under § 6-1 first paragraph one or more specific obligations that follow from § 7-1, § 7-2, §§ 7-4 to 7-7, §§ 7-10 to 7-13, § 9-1 second to fourth paragraphs, § 9-3 sixth paragraph and § 7-14 fourth and fifth paragraphs.
+A provider that has significant market power under § 6-1 second paragraph may be made subject to one or more specific obligations that follow from § 7-2 and §§ 7-4 to 7-7 in the adjacent market.
+The Norwegian Communications Authority may in special cases, and after approval from the EFTA Surveillance Authority, impose on a provider with significant market power obligations beyond what follows from the first paragraph.
+Obligations imposed under this provision shall in the individual case be suited to promoting sustainable competition and the interests of end-users, and shall be objective, non-discriminatory, publicly available and proportionate. Obligations imposed shall also, as far as possible, facilitate national and international development in the market.
+The Norwegian Communications Authority shall assess whether changes in market developments that affect the competitive situation indicate that obligations under this provision should be changed. The Norwegian Communications Authority may in such cases change or revoke obligations or impose new ones without a prior market analysis, if the changes in market developments are not important enough to require a new market analysis.
+If the market analysis under § 6-3 first paragraph shows that the market no longer meets the conditions for regulation, the Norwegian Communications Authority shall revoke specific obligations imposed under this provision. The Norwegian Communications Authority shall ensure sufficient advance notice and may decide that the obligations shall apply for a transitional period. The Norwegian Communications Authority may lay down new terms and time limits that shall apply to access agreements entered into.
+When the Norwegian Communications Authority imposes obligations, the procedures in §§ 14-2 and 14-3 shall be followed.
+@@ 27 § 6-5
+# Time limits for market analysis and notification to the EFTA Surveillance Authority
+The Norwegian Communications Authority shall carry out a new market analysis and notify a reasoned draft market decision to the EFTA Surveillance Authority within five years from the date of the market decision in force. In special cases the time limit may be extended by up to one year.
+For markets that have not previously been notified to the EFTA Surveillance Authority, the Norwegian Communications Authority shall carry out market analyses and notify a reasoned proposal for a market decision within three years from when a new recommendation on relevant markets is adopted in line with the EEA Agreement.
+@@ 28 § 6-6
+# Transnational markets
+The Norwegian Communications Authority may carry out market analyses and impose, change, maintain or withdraw obligations in transnational markets jointly with other authorities in the EEA.
+The Ministry may issue regulations on transnational markets, including on market analysis.
+@@ 29 § 7-1
+# Access to civil engineering infrastructure
+The Norwegian Communications Authority may order a provider with significant market power to meet any reasonable request to enter into or change an agreement on access to and use of civil engineering infrastructure in electronic communications networks. An order on access to civil engineering infrastructure may, among other things, comprise access to and use of buildings and entries to buildings, cables in buildings, antennas, towers and supporting structures, poles, masts, ducts, inspection chambers and cabinets.
+The duty to meet requests for access under this provision may also comprise civil engineering infrastructure that is not part of the market to which the access obligation applies, when this is proportionate.
+The Ministry may issue regulations on access to civil engineering infrastructure.
+@@ 30 § 7-2
+# Access to electronic communications networks and services
+The Norwegian Communications Authority may order a provider with significant market power to meet any reasonable request to enter into an agreement on access to electronic communications networks and services and associated facilities when access under § 7-1 is not considered sufficient to promote sustainable competition.
+The Norwegian Communications Authority may, among other things, order the following access under the first paragraph:
+a. use of specified physical network elements and associated resources, including full or shared access to the access network
+b. use of specified active or virtual network elements and services
+c. specified services for resale
+d. technical interfaces, protocols or other key technology necessary to ensure that electronic communications services can interoperate
+e. specified services necessary to ensure interconnection between services all the way to the end-user or to ensure roaming in mobile networks
+f. interconnection obligations between networks and associated facilities
+g. co-location
+h. necessary information and support systems, including software systems
+i. associated services that indicate identity, location and presence.
+The Norwegian Communications Authority may order a provider with significant market power to meet any reasonable request to change an agreement on access under the first paragraph. The Norwegian Communications Authority may also require changes to agreements offered or entered into in order to fulfil orders under the second paragraph or orders under § 15-5.
+A provider with significant market power shall negotiate in good faith with a provider requesting access, and ensure that terms agreed are balanced. The Norwegian Communications Authority may require that the terms shall be reasonable and fair, and may impose time limits for access.
+The Norwegian Communications Authority may order a provider with significant market power not to withdraw access that has already been granted.
+The Ministry may issue regulations on access, including on carrier pre-selection and carrier selection by use of a prefix. The Ministry may in regulations lay down technical and administrative conditions for access.
+@@ 31 § 7-3
+# Requirements for a reasonable request
+In assessing whether a request is reasonable, the provider's interest in having the use of its own infrastructure shall, among other things, be weighed against the need to give others access that is necessary to be able to offer competing services. In assessing what is necessary under the first sentence, account shall be taken of whether, in the light of market developments, it is technically and commercially possible to install or use other infrastructure. In assessing whether a request is reasonable, account shall in addition be taken of
+a. available capacity
+b. the provider's investments and investment risk, particularly as regards high-speed networks and new investments, and any public support and grant schemes
+c. whether it is necessary to give others access in order to ensure the emergence of a market with sustainable competition at end-user level and is in the interests of end-users
+d. the need to safeguard the integrity of the network
+e. intellectual property rights
+f. establishment of pan-European services, and
+g. safeguarding of technological development.
+A provider with significant market power shall document and give reasons for refusal of a request for access.
+@@ 32 § 7-4
+# Publication and reference offers
+The Norwegian Communications Authority may order a provider with significant market power to publish specified information or draw up and publish reference offers for access to electronic communications networks and services. The duty to publish specified information may, among other things, comprise
+a. accounting information
+b. technical specifications, including interfaces used at the network termination points, and which standards are used
+c. network characteristics, including expected development
+d. prices, and
+e. other terms and conditions for supply and use, including terms that change access to or use of services or applications particularly on migration to new infrastructure, cf. § 7-12.
+The Norwegian Communications Authority may require that offers under the first paragraph are sufficiently broken down into individual elements with associated terms based on needs in the market, so that the user does not have to accept or pay for services, functions or facilities that have not been requested.
+The Norwegian Communications Authority may issue orders on where, how and on what terms the information shall be published.
+The Norwegian Communications Authority may require a provider with significant market power to make changes to the reference offer in order to ensure compliance with obligations imposed under this chapter, cf. § 15-5.
+The Norwegian Communications Authority may lay down in advance financial sanctions that will take effect in the event of breach of the provision.
+The Ministry may issue regulations on publication and reference offers.
+@@ 33 § 7-5
+# Non-discrimination
+The Norwegian Communications Authority may order a provider with significant market power to offer access on non-discriminatory terms.
+Requirements for non-discrimination under the first paragraph may comprise that access shall be offered
+a. to external providers on the same or equivalent terms and with the same quality as for the provider's own services, subsidiaries or partner enterprises, and
+b. on the same or equivalent terms to external providers in the same or equivalent cases.
+The Norwegian Communications Authority may require that a provider with significant market power shall offer access products and services to all providers, including its own enterprise, within the same time and time limits, on the same or equivalent terms and conditions, including price and service level, and by means of the same or equivalent systems and processes as apply to its own enterprise.
+A provider with significant market power may be ordered to report to the Norwegian Communications Authority on how the requirement for non-discrimination is complied with, cf. § 15-2, including to document that requirements imposed under the second and third paragraphs are in accordance with the obligations.
+The Ministry may issue regulations on non-discrimination.
+@@ 34 § 7-6
+# Accounting separation
+The Norwegian Communications Authority may order a provider with significant market power to establish accounting separation between different business areas or between specified activities connected with access.
+The Norwegian Communications Authority may order a provider with significant market power that is vertically integrated to publish wholesale prices, and internal transfer prices, in order to help ensure compliance with the duty of non-discrimination or prevent unreasonable cross-subsidisation.
+The Norwegian Communications Authority may issue orders on which accounting methods and principles shall be used, and in what form the information shall be given.
+A provider with significant market power shall make accounting information available at the request of the Norwegian Communications Authority, cf. § 15-2.
+The Ministry may issue regulations on principles for accounting separation.
+@@ 35 § 7-7
+# Price and accounting regulation
+The Norwegian Communications Authority may impose on a provider with significant market power price obligations for access when the provider can exploit its market position to the detriment of end-users in the market by maintaining a disproportionately high price level or by establishing price squeezes for competing providers.
+In assessing whether price regulation shall be imposed, the Norwegian Communications Authority shall take into account
+a. the need to promote competition, and
+b. end-users' long-term interests in very high capacity networks being built out and taken into use.
+Price obligations under the first paragraph shall give a provider with significant market power a reasonable return on capital employed.
+The Norwegian Communications Authority may order a provider with significant market power to use particular methods for setting prices, and may set requirements for the price structure of products that are subject to an access obligation.
+The Norwegian Communications Authority may order a provider with significant market power to use particular systems for cost accounting. The provider shall publish a description of the cost accounting systems imposed, including an overview of main categories of costs and which allocation keys are used. The provider shall present and publish an annual confirmation, prepared by an external auditor, that the cost accounts are in accordance with the cost accounting system laid down.
+When a provider with significant market power has been ordered to offer access at cost-oriented prices, the Norwegian Communications Authority may order the provider to prove that the prices are based on actual costs, and if necessary order the provider to adjust the prices. In other cases the Norwegian Communications Authority may order a provider with significant market power to document that the prices are in accordance with the obligations.
+The Ministry may issue regulations on price and accounting regulation.
+@@ 36 § 7-8
+# Price regulation of voice termination in mobile networks and fixed networks
+The Norwegian Communications Authority shall not impose price obligations under § 7-7 for voice termination in mobile networks and fixed networks if common maximum prices for termination have been laid down pursuant to the second paragraph.
+The Ministry may issue regulations to implement decisions on common maximum prices for voice termination in mobile networks and fixed networks within the EEA.
+@@ 37 § 7-9
+# Structural and accounting separation for enterprises with exclusive and special rights
+Providers of electronic communications networks or services that have activities under exclusive or special rights in other fields in Norway or in other states in the EEA shall
+a. have accounting separation for the part of the enterprise connected with the provision of electronic communications networks or services, and
+b. separate the part of the enterprise connected with the provision of electronic communications networks or services into a business unit of its own or into a legal entity of its own.
+The first paragraph does not apply if the enterprise's total annual turnover for activities in connection with electronic communications networks or services in Norway is lower than 100 million kroner.
+The Ministry may issue regulations on structural and accounting separation, including on exceptions from the duties.
+@@ 38 § 7-10
+# Provider that is active only in the wholesale market
+A provider that has significant market power in one or more wholesale markets, and that is not active in any end-user market or has ownership interests or other special interests in enterprises that are active in the end-user market, may be made subject to an access obligation under § 7-2, a duty of non-discrimination under § 7-5 and a duty of reasonable and fair pricing.
+In assessing whether the provider falls under the first paragraph, the Norwegian Communications Authority shall decide whether the provider meets the following conditions:
+a. That all companies and business units in the provider's enterprise, all companies that are controlled, but not necessarily wholly owned, by the same ultimate owner, and any shareholder that is able to exercise control over the enterprise, exclusively carry on or plan to carry on activity in wholesale markets for electronic communications services.
+b. That the provider has not committed itself through an exclusivity agreement, or an agreement that in practice will be an exclusivity agreement, to deal with another independent provider that carries on activity at a later stage in the value chain, or that is active in an end-user market for electronic communications services.
+A provider under the first paragraph may be made subject to further obligations under §§ 7-1, 7-4, 7-6 and 7-7 if the terms the provider uses have nevertheless led to, or will lead to, competition problems to the detriment of end-users.
+A provider under the first paragraph shall without undue delay inform the Norwegian Communications Authority of any changed circumstance that is of significance for the Norwegian Communications Authority's assessment under the first paragraph.
+@@ 39 § 7-11
+# Price regulation etc. of end-user services
+When obligations under §§ 7-1 to 7-7 will not be sufficient to facilitate sustainable competition, the Norwegian Communications Authority may impose on a provider with significant market power in the end-user markets conditions for the offer of end-user services. The conditions may, among other things, comprise publication, reference offers, non-discrimination, price and accounting regulation and a prohibition on unreasonable bundled sales.
+@@ 40 § 7-12
+# Migration from older infrastructure
+A provider with significant market power shall notify the Norwegian Communications Authority of plans to decommission or replace all or parts of infrastructure that is subject to specific obligations under this chapter. Such notice shall be given in advance and in good time before the decommissioning or replacement is planned to begin.
+When it is necessary to ensure competition and the rights of end-users, the Norwegian Communications Authority may impose the following on a provider under the first paragraph:
+a. A duty to draw up a detailed plan for the decommissioning or replacement. The plan shall comprise suitable conditions for the migration, including a timetable for implementation, requirements for sufficient advance notice, transitional terms and an overview of necessary alternative access products that have at least comparable quality to the existing access product.
+b. A duty to ensure that access is offered to alternative access products of at least comparable quality to that in the existing infrastructure, and which make it possible for the access seekers to reach the same end-users.
+The Norwegian Communications Authority may revoke an access obligation for infrastructure that is to be closed down or replaced by new infrastructure, when suitable conditions for migration under the second paragraph have been introduced.
+If suitable conditions under the second paragraph are not introduced, the Norwegian Communications Authority may impose further conditions for replacement or decommissioning of infrastructure, including requirements for a transitional period, in order to ensure competition and the rights of end-users. The Norwegian Communications Authority may order that infrastructure to which access has already been ordered shall not be withdrawn.
+The Norwegian Communications Authority may require the decommissioning or replacement to be stopped when the time limit for notice under the first paragraph or orders under the second paragraph are not complied with.
+The Ministry may issue regulations on migration from older infrastructure.
+@@ 41 § 7-13
+# Functional separation
+The Norwegian Communications Authority may in special cases and after approval from the EFTA Surveillance Authority order a vertically integrated provider with significant market power to introduce functional separation when
+a. there are substantial and persistent competition problems or market failure in wholesale in markets for access products
+b. obligations imposed under §§ 7-1, 7-2 or 7-4 to 7-7 have not led to sustainable competition
+c. there is no or little possibility that sustainable infrastructure-based competition will be achieved within a reasonable time horizon, and when
+d. functional separation will be the most effective means of remedying the competition problems or market failure in question.
+In this Act, functional separation means that activities connected with relevant access products and services are separated into an operationally independent business unit separate from the provider's other business areas. The separate business unit shall offer access products and services to all providers, including the vertically integrated provider's other business units, on the same terms, within the same time limits and by use of the same systems and processes.
+The Norwegian Communications Authority may, in addition to ordering functional separation under the first paragraph, impose one or more specific obligations that follow from §§ 7-1, 7-2, 7-4, 7-5 and 7-7.
+Orders under the first paragraph shall follow the procedures in §§ 14-2 and 14-3.
+The Ministry may issue regulations on functional separation.
+@@ 42 § 7-14
+# Voluntary separation of access networks
+A provider with significant market power shall inform the Norwegian Communications Authority at least three months before the provider plans to transfer control of all or substantial parts of the access network to other ownership or to a separate business unit. The provider shall as early as possible inform the Norwegian Communications Authority of changes to such plans, and of the final result of the process.
+A provider under the first paragraph may under § 9-3 offer to undertake commitments connected with access to the provider's network during an implementation period after the voluntary separation of the access network has been carried out, in order to ensure effective and non-discriminatory access for third parties. The offer shall be sufficiently detailed, including with regard to the timetable and the framework for the implementation and duration of the offer.
+In order to assess the effect of the planned separation and any offer under the second paragraph, the Norwegian Communications Authority shall carry out a market analysis of the different markets connected with the access network.
+The Norwegian Communications Authority shall, on the basis of the market analysis, impose, maintain, change or withdraw obligations under the procedures in §§ 14-2 and 14-3, and may at the same time decide that the offer under the second paragraph shall be made wholly or partly binding.
+The Norwegian Communications Authority may decide how long commitments under the second paragraph shall be binding. The duration may be longer than stated in § 6-5. The Norwegian Communications Authority may decide that commitments that have been made binding for a particular period shall be extended when the original period expires.
+@@ 43 § 8-1
+# Access to conditional access services for radio and television
+A provider of a conditional access service for digital radio and television shall meet any reasonable request for access from content providers. The terms for access shall be objective, reasonable, fair and non-discriminatory, be based on relevant criteria and be publicly available. The provider shall document and give reasons for refusal of a request for access. The Norwegian Communications Authority may impose the same requirements on a provider of other functions that may restrict access to digital radio and television.
+The Norwegian Communications Authority may make exceptions from the requirement in the first paragraph if a market analysis shows that a provider does not have significant market power in the relevant market, and access to digital radio and television services is not reduced.
+A provider that gives access to conditional access systems for digital radio and television shall establish accounting separation between such activity and other activity. If the Norwegian Communications Authority, after a market analysis, cf. § 6-3, finds that such an order is not proportionate, the duty of accounting separation shall be revoked.
+The Ministry may issue regulations on conditional access services and other functions that may restrict access to radio and television, including laying down requirements for the transmission and reception of digital television services and television programmes. The Ministry may issue regulations with requirements for the holder of intellectual property rights to products and conditional access services.
+@@ 44 § 9-1
+# Co-investment in new very high capacity networks
+A provider with significant market power may offer the Norwegian Communications Authority to undertake commitments on co-investment in connection with the build-out of new very high capacity networks that consist of optical fibre elements up to the end-user's property or a base station.
+If the offer of co-investment meets the requirements in § 9-2, and at least one provider has entered into an agreement to co-invest, the Norwegian Communications Authority shall in a decision lay down that the offer under the first paragraph shall be binding for a period of at least seven years. During this period the Norwegian Communications Authority shall not impose obligations under § 6-4 for the part of the network to which the co-investment applies. The Norwegian Communications Authority may decide to make such an offer of co-investment binding even if an agreement with another provider has not been entered into, provided that an agreement on co-investment is entered into before a decision to refrain from regulation under § 6-4 enters into force. The procedures under § 9-3 shall be followed.
+The Norwegian Communications Authority may in special cases, in order to remedy substantial competition problems in particular markets that cannot be remedied in another way, make exceptions from the second paragraph second sentence, and impose, maintain or change obligations under § 6-4.
+The Norwegian Communications Authority may order a provider with significant market power to present an annual declaration of conformity on compliance with the commitments on co-investment under the second paragraph.

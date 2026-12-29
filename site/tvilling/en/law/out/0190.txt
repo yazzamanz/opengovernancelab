@@ -1,0 +1,334 @@
+@@ 0 § 5-27
+# Investigators' right to information
+(1) The company's senior employees, members of the board and the corporate assembly, the auditor and any state-authorised accountants under the Accountants Act shall, on request and notwithstanding any duty of confidentiality, give the investigator all information known to them which may be of significance for the matters being investigated. The duty to provide information under this provision applies correspondingly to persons who have previously held positions or offices as mentioned in the first sentence.
+(2) The company shall further give the investigator access to carry out the examinations the investigator finds necessary, and shall hand over the information the investigator requires for the performance of the assignment. A demand for information to be handed over shall be made in writing to the company, and the company shall be given a time limit for compliance of at least one week.
+(3) The investigator's demand under the second paragraph concerning documents or other objects which may contain information of significance for the investigation, and which the company is required by law to prepare or keep, is a special basis for enforcement under the Enforcement Act § 13-2 first paragraph.
+(4) The company's banks shall, notwithstanding any duty of confidentiality, give the investigator access to information on the company's customer relationship with the bank.
+@@ 1 § 5-28
+# The investigation report
+(1) The investigators shall submit a written report on the investigation to the district court.
+(2) The court shall call the general meeting to consider the investigation report. The report shall be sent to every shareholder with a known address no later than one week before the meeting.
+@@ 2 § 6-1
+# The board
+(1) The company shall have a board with at least three members. In a company that has a corporate assembly, the board shall have at least five members.
+(2) The board itself elects its chair when the chair has not been elected by the general meeting, cf. nevertheless § 6-37. The board shall always elect its chair if it has been agreed that the company shall not have a corporate assembly, cf. § 6-35 second paragraph.
+(3) The general manager may not be a member of the board.
+@@ 3 § 6-2
+# General manager
+(1) The company shall have a general manager.
+(2) The general manager is appointed by the board. In the articles of association, the board's authority may nevertheless be assigned to the corporate assembly, or to the general meeting if the company does not have a corporate assembly. If it has been agreed that the company shall not have a corporate assembly, cf. § 6-35 second paragraph, the authority shall lie with the board.
+@@ 4 § 6-3
+# Election of board members
+(1) The members of the board are elected by the general meeting, which also decides whether deputy members shall be elected.
+(2) The first paragraph does not apply to board members whom the employees of the company shall elect under § 6-4, or who shall be elected by the corporate assembly under § 6-37.
+(3) It may be laid down in the articles of association that the general meeting's right of election under the first paragraph shall be transferred to others. More than half of the members of the board shall nevertheless be elected by the general meeting, unless the right of election is transferred to a company body established by the articles of association. The right of election may not be transferred to the board or to a member of the board.
+@@ 5 § 6-4
+# Employees' right to elect board members
+(1) When a company with more than 30 employees does not have a corporate assembly (cf. § 6-35), a majority of the employees may demand that one board member and one observer, with deputy members, be elected by and from among the employees.
+(2) When a company with more than 50 employees does not have a corporate assembly (cf. § 6-35), a majority of the employees may demand that up to one third and at least two of the members of the board, with deputy members, be elected by and from among the employees.
+(3) When a company has more than 200 employees and it has been agreed that the company shall not have a corporate assembly (cf. § 6-35 second paragraph), the employees shall elect one board member with a deputy member or two observers with deputy members in addition to the representation that follows from the second paragraph.
+(4) The King may issue regulations on the calculation of the number of employees, including on the use of average figures. The King may also issue regulations on the election, including on conditions for the right to vote and eligibility for election, the method of election and on the settlement of disputes about the election, and on the cessation of office as a board member. The King may make exceptions from the first, second or third paragraph.
+@@ 6 § 6-5
+# Employees' right to elect board members in groups of companies
+(1) When a company belongs to a group of companies, a written agreement may be entered into between the group and a majority of its employees, or between the group and one or more local trade unions representing a majority of the employees in the group, that the employees in the group shall be regarded as employed by the company in the application of § 6-4.
+(2) When a company belongs to a group of companies, and no agreement has been entered into under the first paragraph, the King may, on application from the group, a majority of its employees or one or more local trade unions representing a majority of the employees in the group, decide that the employees in the group shall be regarded as employed by the company in the application of § 6-4.
+(3) The first and second paragraphs apply correspondingly when a company belongs to a group of undertakings that are linked through ownership interests or common management.
+(4) The King may decide that this section shall apply to parts of a group of companies or such a group.
+@@ 7 § 6-6
+# Term of office of board members
+(1) Board members serve for two years. In the articles of association the term of office may be made shorter or longer, but not more than four years. In by-elections a shorter term of office may be laid down.
+(2) The term of office is counted from the election unless otherwise decided. It ends at the close of the ordinary general meeting in the year in which the term of office expires.
+(3) Even if the term of office has expired, the board member shall remain in office until a new member has been elected.
+(4) The first and second paragraphs do not apply to a board member elected under § 6-4, cf. § 6-5.
+@@ 8 § 6-7
+# Resignation and removal before the term of office ends
+(1) A board member has the right to resign before the term of office has expired. The board and whoever elected the board member shall be given reasonable advance notice.
+(2) A board member may be removed by whoever elected the board member. This does not apply to a board member elected under § 6-4, cf. § 6-5.
+@@ 9 § 6-8
+# By-elections
+(1) If the office of a board member ceases before the term of office has expired, and there is no deputy member, the rest of the board shall arrange for the election of a new board member for the remainder of the term of office. The same applies if a board member is deprived of legal capacity or is made subject to bankruptcy disqualification under the Bankruptcy Act §§ 142 and 143.
+(2) If the election falls to the general meeting, it may be postponed until the next ordinary general meeting if the board still forms a quorum.
+@@ 10 § 6-9
+# Deputy members and observers
+The provisions of the Act on board members apply correspondingly to deputy members and observers as far as appropriate.
+@@ 11 § 6-10
+# Remuneration
+Remuneration to board members, deputy members and observers is determined by the general meeting, but by the corporate assembly for board members elected by it. In the event of bankruptcy, the right to remuneration lapses from the opening of bankruptcy proceedings.
+@@ 12 § 6-11
+# Requirements for board members and the general manager
+(1) The general manager and at least half of the members of the board shall be resident in an EEA state, the United Kingdom of Great Britain and Northern Ireland or the Swiss Confederation. The Ministry may by individual decision make exceptions from the first sentence.
+(2) Only persons of full legal age and capacity may be board members.
+@@ 13 § 6-11a
+# Requirements for gender composition of the board
+(1) The gender composition of the board shall meet the following requirements:
+1. If the board has three or four members, a maximum of two board members may be of the same gender.
+2. If the board has five or six members, a maximum of three board members may be of the same gender.
+3. If the board has seven members, a maximum of four board members may be of the same gender.
+4. If the board has eight members, a maximum of five board members may be of the same gender.
+5. If the board has nine or more members, a maximum of 60 per cent of the board members may be of the same gender.
+(2) The first paragraph applies correspondingly to deputy members.
+(3) For board members whom the employees shall elect under § 6-4 or who shall be elected from among the employees under § 6-37 first paragraph, the requirements for gender composition in § 6-11 b apply.
+@@ 14 § 6-11b
+# Requirements for gender composition for board members elected by and from among the employees
+(1) When two or more board members are to be elected under § 6-4, these board members may not all be of the same gender. The same applies to deputy members. The first and second sentences do not apply if more than 80 per cent of the total number of employees in the company at the time the election takes place are of the same gender.
+(2) For companies with more than 200 employees, the gender composition among board members elected by and from among the employees under § 6-4 or from among the employees under § 6-37 first paragraph shall meet the requirements in § 6-11 a first and second paragraphs, nevertheless such that if two board members are to be elected by and from among the employees, these board members may not be of the same gender. The number of employees under the first sentence shall be calculated in the same way as under § 6-4.
+@@ 15 § 6-12
+# Management of the company
+(1) The management of the company falls to the board. The board shall ensure that the activities are properly organised.
+(2) The board shall lay down plans and budgets for the company's activities. The board may also lay down guidelines for the activities.
+(3) The board shall keep itself informed of the company's financial position and has a duty to see to it that its activities, accounts and asset management are subject to satisfactory control.
+(4) The board initiates the examinations it finds necessary to be able to perform its tasks. The board shall initiate such examinations if one or more of the board members so demand.
+(5) If it has been agreed that the company shall not have a corporate assembly, cf. § 6-35 second paragraph, the board has the authority set out in § 6-37 fourth paragraph.
+@@ 16 § 6-13
+# The board's supervisory responsibility
+(1) The board shall supervise the day-to-day management and the company's activities otherwise.
+(2) The board may lay down instructions for the day-to-day management.
+(3) In companies that have only one shareholder, the board shall ensure that agreements between the company and the shareholder are recorded in writing.
+@@ 17 § 6-14
+# Day-to-day management
+(1) The general manager is in charge of the day-to-day management of the company's activities and shall follow the guidelines and orders the board has given.
+(2) The day-to-day management does not include matters which, in view of the company's circumstances, are of an unusual nature or of great importance.
+(3) The general manager may otherwise decide a matter under authorisation from the board in the individual case or when the board's decision cannot be awaited without material inconvenience to the company. The board shall be notified of the decision as soon as possible.
+(4) The general manager shall ensure that the company's accounts are in accordance with law and regulations, and that the asset management is arranged in a satisfactory manner.
+@@ 18 § 6-15
+# The general manager's duties towards the board
+(1) The general manager shall at least every month inform the board of the company's activities, position and development of results.
+(2) The board may at any time demand that the general manager give the board a more detailed account of particular matters. Such an account may also be demanded by the individual board member.
+@@ 19 § 6-16
+# Relationship of subsidiaries to the parent company
+(1) The board of a subsidiary has a duty to give the board of the parent company information that is necessary to be able to assess the position of the group and the result of the group's activities.
+(2) The parent company shall notify the board of a subsidiary of circumstances that may be of significance for the group as a whole. The parent company shall also notify the subsidiary's board of decisions that may be of significance for the subsidiary, before a final decision is made.
+@@ 20 § 6-16a
+# Guidelines on the determination of salary and other remuneration to leading persons in listed companies
+(1) The provisions of this section apply to companies with shares admitted to trading on a regulated market. The Ministry may in regulations lay down that the provisions shall also apply to companies with shares admitted to trading on a corresponding market outside the EEA or on other types of trading venues.
+(2) The board shall prepare guidelines on the determination of salary and other remuneration to the individual members of the board and the corporate assembly, the general manager and other leading persons. It may be laid down in the articles of association that the guidelines shall be prepared by another body.
+(3) The guidelines shall be clear and understandable, and contribute to the company's business strategy, long-term interests and financial sustainability.
+(4) The board may in special circumstances temporarily depart from the guidelines, provided that the guidelines state the procedural conditions for departing from the guidelines and which parts of the guidelines may be departed from. The first sentence applies correspondingly to the general meeting's determination of remuneration to the members of the board under § 6-10.
+(5) The guidelines shall be considered and approved by the general meeting upon every material change and at least every fourth year. If the general meeting does not approve the guidelines, remuneration shall be paid in accordance with the approved guidelines in force, or, if there are none, in accordance with the company's practice. The board shall present a proposal for guidelines no later than at the next general meeting.
+(6) Guidelines approved by the general meeting and the result of the vote, together with the date, shall be published on the company's website without delay. The guidelines in force shall be free of charge and publicly available.
+(7) The Ministry may in regulations issue more detailed rules on the content of the guidelines.
+@@ 21 § 6-16b
+# Report on salary and other remuneration to leading persons in listed companies
+(1) The provisions of this section apply to companies with shares admitted to trading on a regulated market. The Ministry may in regulations lay down that the provisions shall also apply to companies with shares admitted to trading on a corresponding market outside the EEA or on other types of trading venues.
+(2) The board shall for each financial year ensure that a report is prepared which gives an overall overview of salary and remuneration, paid and outstanding, covered by the guidelines in § 6-16 a. The general meeting shall hold an advisory vote on the report.
+(3) The board shall in the report for the following financial year explain how the result of the general meeting's vote under § 5-6 fourth paragraph has been taken into account.
+(4) The auditor shall, before the report is considered by the general meeting, check that the report contains the information required under this provision and regulations issued under the provision.
+(5) The report shall be published on the company's website without delay after the ordinary general meeting has been held. The report shall remain publicly available and free of charge for a period of ten years. If the company chooses to let the report be publicly available beyond this, personal data shall be removed from the report.
+(6) The Ministry may in regulations issue more detailed rules on the content of the report under the second paragraph.
+@@ 22 § 6-17
+# Remuneration from others than the company
+(1) A board member, the general manager or any employee of the company may not, in connection with a legal transaction for the company, accept remuneration from others than the company. This also applies to remuneration which a contracting party or his or her representative has stipulated from the company.
+(2) Remuneration which a board member or the general manager may not accept may not be accepted by their related parties either.
+(3) Remuneration agreed or accepted in breach of the prohibition in the first or second paragraph falls to the company. The same applies to returns on the remuneration and assets that have taken its place.
+(4) This section does not prevent a board member who does not take part in the day-to-day management from acting as an intermediary in relation to the company for ordinary intermediary's remuneration if
+1. the board member does not also represent the company, and
+2. the transaction forms part of intermediary activities which the board member carries on as a business.
+@@ 23 § 6-18
+# Petition for debt settlement and bankruptcy proceedings
+(1) A petition for debt settlement negotiations or bankruptcy proceedings for the company may only be filed by the board.
+(2) During bankruptcy proceedings the board represents the company as bankruptcy debtor.
+@@ 24 § 6-19
+# The board's procedure
+(1) The board shall consider matters at a meeting, unless the chair of the board finds that the matter can be submitted in writing or be considered in another way. The manner of consideration shall be satisfactory.
+(2) The chair of the board shall ensure that the board members as far as possible can take part in a joint consideration of the matters dealt with. Each board member and the general manager may demand that the matter be considered at a meeting. If a matter is to be considered at a meeting, the chair of the board decides the form of the meeting. More than half of the members of the board may nevertheless demand that the meeting be held as a physical or electronic meeting.
+(3) The board's proceedings are led by the chair of the board. If neither the chair nor the deputy chair takes part, the board elects a leader for the board's proceedings.
+(4) The general manager has the right and duty to take part in the board's consideration of matters and to speak, unless otherwise decided by the board in the individual matter.
+@@ 25 § 6-20
+# Demand for consideration by the board, etc.
+(1) The chair of the board shall ensure that relevant matters which fall to the board are considered.
+(2) The board members and the general manager may demand that the board consider particular matters.
+@@ 26 § 6-21
+# Preparation of matters
+(1) The general manager prepares matters to be considered by the board in consultation with the chair of the board.
+(2) A matter shall be prepared and presented such that the board has a satisfactory basis for its consideration.
+@@ 27 § 6-22
+# Notice of board proceedings
+Notice of board proceedings is given in an expedient manner and with the necessary time limit.
+@@ 28 § 6-23
+# Rules of procedure for the board
+(1) In companies where the employees are represented on the board, the board shall lay down rules of procedure for the board which give more detailed rules on the board's work and procedure.
+(2) The rules of procedure shall, among other things, contain rules on which matters shall be considered by the board and the general manager's tasks and duties towards the board. The rules of procedure shall also contain rules for calling and conducting meetings.
+(3) The King may issue regulations on rules of procedure for the board.
+@@ 29 § 6-24
+# When the board may make a decision
+(1) The board may make a decision when more than half of the members are present or take part in the board's proceedings, unless stricter requirements are laid down in the articles of association.
+(2) The board may nevertheless not make a decision unless all the board members have as far as possible been given the opportunity to take part in the consideration of the matter.
+(3) If someone is unable to attend and there is a deputy member, the deputy member shall be called.
+@@ 30 § 6-25
+# General majority requirement
+(1) A decision of the board requires that the majority of the board members taking part in the consideration of a matter have voted in favour. In the event of a tie, what the chair of the meeting has voted for applies. Those who have voted for a proposal that entails a change must nevertheless always constitute more than one third of all the board members.
+(2) Stricter voting rules may be laid down in the articles of association.
+@@ 31 § 6-26
+# Majority requirement for elections and appointments
+(1) In elections and appointments, the person who receives the most votes is regarded as elected or appointed. The board may decide in advance that a new vote shall be held if no one receives a majority of the votes cast.
+(2) If the votes are equal in the election of the chair of the board or the chair of the meeting, the election is decided by drawing lots. In other cases of a tie, what the chair of the meeting has voted for applies.
+(3) Stricter voting rules may be laid down in the articles of association.
+@@ 32 § 6-27
+# Disqualification
+(1) A board member may not take part in the consideration or decision of questions which are of such particular significance to the member personally or to any related party that the member must be regarded as having a prominent personal or financial special interest in the matter. The same applies to the general manager.
+(2) Nor may a board member or the general manager take part in a matter concerning a loan or other credit to himself or herself or the provision of security for his or her own debt.
+@@ 33 § 6-28
+# Abuse of position in the company, etc.
+(1) The board and others who represent the company under §§ 6-30 to 6-32 may not do anything that is liable to give certain shareholders or others an unreasonable advantage at the expense of other shareholders or the company.
+(2) The board and the general manager may not comply with any decision of the general meeting or another company body if the decision is contrary to law or to the company's articles of association.
+@@ 34 § 6-29
+# Board minutes
+(1) Minutes shall be kept of the board's proceedings. They shall at least state the time and place, the participants, the manner of consideration and the board's decisions. It shall be evident that the procedure meets the requirements in § 6-24.
+(2) If the board's decision is not unanimous, it shall be stated who has voted for and against. A board member and the general manager who do not agree with a decision may demand that their opinion be entered in the minutes.
+(3) The minutes shall be signed by all the members who have taken part in the board's proceedings. If the board has at least five members, and the decision was made at a meeting, the board may elect two to sign. In that case a copy shall be sent to all the board members with a time limit for comments, which may where applicable be demanded to be included in the minutes.
+(4) The minutes shall be kept throughout the lifetime of the company.
+@@ 35 § 6-30
+# External representation
+The board represents the company externally and signs on its behalf.
+@@ 36 § 6-31
+# Authorisation to sign on behalf of the company
+(1) The board may give board members, the general manager or named employees the right to sign on behalf of the company. Such authorisation may be laid down in the articles of association, which may also limit the board's authority to give the right to sign on behalf of the company.
+(2) The right to sign on behalf of the company may be revoked at any time. Authorisation laid down in the articles of association may be revoked by the board when the general meeting's decision cannot be awaited without harm to the company.
+(3) The provisions on the general manager in § 6-27 apply correspondingly to an authorised signatory who is not the general manager or a member of the board.
+@@ 37 § 6-32
+# The general manager's external representation
+The general manager represents the company externally in matters that form part of the day-to-day management.
+@@ 38 § 6-33
+# Exceeding of authority
+If someone who represents the company externally under the rules in §§ 6-30 to 6-32 has exceeded his or her authority in a disposition on behalf of the company, the disposition is not binding on the company when the company proves that the contracting party understood or ought to have understood that the authority was exceeded, and it would be contrary to honesty to invoke the disposition.
+@@ 39 § 6-34
+# Defects in the election of a board member or appointment of the general manager
+After the election of a board member or appointment of the general manager has been registered in the Register of Business Enterprises, defects in the election or appointment may not be invoked against a third party, unless the company proves that the third party knew of the defect.
+@@ 40 § 6-35
+# Corporate assembly. Election of members of the corporate assembly
+(1) In companies with more than 200 employees, a corporate assembly shall be elected with 12 members or a higher number, divisible by three, determined by the general meeting.
+(2) It may be agreed between the company and a majority of the employees or local trade unions representing a majority of the employees that the company shall not have a corporate assembly, cf. § 6-4 third paragraph. The King may issue more detailed rules on the conclusion of such an agreement and the content of the agreement.
+(3) Two thirds of the members of the corporate assembly, with deputy members, are elected by the general meeting. In the articles of association the right of election may be transferred to others, including to the employees of the company or of a group of companies or a group to which the company belongs. The right of election under the second sentence may not be transferred to the corporate assembly itself or the board, or to members of these bodies. More than half of the members of the corporate assembly shall be elected by the general meeting.
+(4) One third of the members of the corporate assembly, with deputy members, are elected by and from among the employees. A majority of the employees or local trade unions representing a majority of the employees may decide that observers and deputy members shall be elected in addition. The number of observers may constitute up to one half of the employees' members.
+(5) If a company belongs to a group of companies or another group of undertakings that are linked through ownership interests or common management, a written agreement may be entered into between the group of companies or the group and a majority of the employees, or between the group of companies or the group and one or more local trade unions representing a majority of the employees in the group of companies or the group, that the employees in the group of companies or the group shall be regarded as employed by the company in the application of the first paragraph, and that elections under the fourth paragraph shall be held by and from among the employees in the group of companies or the group.
+(6) If a company belongs to a group of companies or another group of undertakings that are linked through ownership interests or common management, and no agreement has been entered into under the fifth paragraph, the King may, on application from the group of companies or the group, or a majority of the employees in the group of companies or the group or one or more local trade unions representing a majority of the employees in the group of companies or the group, decide that the employees in the group of companies or the group shall be regarded as employed by the company in the application of the first paragraph, and that elections under the fourth paragraph shall be held by and from among the employees in the group of companies or the group.
+(7) The King may by regulations, or by decision in the individual case, make exceptions from the provisions of the first and fourth paragraphs or decide that the sixth paragraph shall be applied to parts of the group of companies or the group. The King may also issue supplementary regulations to the first, fourth, fifth and sixth paragraphs, including on conditions for the right to vote and eligibility for election, the method of election, on the settlement of disputes about the election and on the cessation of office as a member of the corporate assembly. The King may moreover issue regulations on the calculation of the number of employees and on the use of average figures.
+@@ 41 § 6-36
+# Requirements for members of the corporate assembly, etc.
+(1) §§ 6-6, 6-7 and § 6-8 apply correspondingly to the term of office and cessation of office as a member of the corporate assembly. § 6-6 first and second paragraphs on the length of the term of office and § 6-7 second paragraph first sentence on the removal of a member do not apply to a member elected by the employees under § 6-35 fourth and fifth paragraphs.
+(2) Members of and observers on the board and the general manager may not be a member of or observer in the corporate assembly. At least half of the members of the corporate assembly shall be resident in an EEA state, the United Kingdom of Great Britain and Northern Ireland or the Swiss Confederation. The Ministry may by individual decision make exceptions from the second sentence.
+(3) The provisions of the Act on the members of the corporate assembly apply to observers and deputy members as far as appropriate.
+(4) The corporate assembly itself elects a chair from among its members.
+@@ 42 § 6-37
+# Tasks of the corporate assembly
+(1) It falls to the corporate assembly to elect members of the board and the chair of the board. One third of the members of the corporate assembly may demand a new election of members of the board and that the election of the board shall take place by proportional representation. Up to one third, but at least two of the members of the board, with deputy members, shall be elected from among the company's employees if one third of the members of the corporate assembly so demand. Half of the members elected by and from among the employees may demand that the members of the board be elected by the shareholder-elected and the employee-elected members in separate groups. If special reasons so indicate, the King may in the individual case make exceptions from the provisions of this paragraph. The King may also issue supplementary rules on the election of the board.
+(2) The corporate assembly shall supervise the board's and the general manager's management of the company. Each of the members and observers may at a meeting of the corporate assembly demand information on the company's operations to the extent they find it necessary. The corporate assembly may itself or through a committee initiate examinations.
+(3) The corporate assembly shall give an opinion to the general meeting on whether the board's proposal for the profit and loss account and balance sheet, and where applicable also the consolidated profit and loss account and consolidated balance sheet, should be approved, and on the board's proposal on the application of profit or covering of loss. The board's proposal and the auditor's report shall be sent to the members of the corporate assembly no later than one week before the matter is to be considered. The corporate assembly may also give an opinion to the general meeting on the board's statement on the determination of salary and other remuneration to senior employees under § 6-16 a. The second sentence applies correspondingly to the statement.
+(4) On the proposal of the board, the corporate assembly makes decisions in matters concerning:
+1. Investments of considerable scope in relation to the company's resources.
+2. Rationalisation or reorganisation of operations that will entail a major change in or redeployment of the workforce.
+If it has been agreed that the company shall not have a corporate assembly, the board shall make decisions as mentioned in the first sentence, cf. § 6-12 fifth paragraph. The articles of association may moreover provide that the consent of the corporate assembly shall be required for certain kinds of transactions that do not fall under the day-to-day management. The King may issue regulations on the more detailed delimitation of the corporate assembly's authority under the first sentence and on the procedure in the corporate assembly.
+(5) The corporate assembly may adopt recommendations to the board on any matter whatsoever.
+(6) Other powers may not be assigned to the corporate assembly unless the Act gives specific authority for it.
+@@ 43 § 6-38
+# Rules of procedure, etc.
+(1) The chair of the corporate assembly shall call a meeting as often as necessary, and also when at least one sixth of the members or the board so demand. The manner of consideration shall be satisfactory. Unless the corporate assembly decides otherwise for the individual case, board members, observers and the general manager have the right to take part and to speak at meetings of the corporate assembly. The chair of the board and the general manager have a duty to take part unless this is clearly unnecessary or there is a valid reason for absence. In the latter case a substitute shall be designated. § 6-19 third paragraph and § 6-29 apply correspondingly to the chairing of meetings and the keeping of minutes. §§ 6-24 to 6-26 apply correspondingly to quorum and voting.
+(2) § 6-27 on disqualification and § 6-28 on abuse of position in the company also apply to the members of and observers in the corporate assembly.
+(3) The remuneration is determined by the general meeting. § 6-17 applies correspondingly to remuneration as an intermediary, etc.
+@@ 44 § 6-39
+# Investigation
+The employees' representatives in the corporate assembly may request that the district court by order appoint one or more investigators to clarify whether the duty to provide information under § 6-37 second paragraph has been fulfilled and to bring out the correct information. § 5-26 applies correspondingly. When the report has been submitted to the court, it shall be sent to the chair of the corporate assembly. The corporate assembly shall be called to a meeting where the report is distributed and read out.
+@@ 45 § 6-40
+# Corporate assembly under a provision in the articles of association
+(1) It may be provided in the articles of association that the company shall have a corporate assembly even if the conditions in § 6-35 are not met. Provisions on the corporate assembly laid down in or under the Act then apply correspondingly, unless the articles of association provide otherwise.
+(2) If the company belongs to a group of companies or a group of undertakings that are linked through ownership interests or common management, it may be provided in the articles of association that employees in the group of companies or the group shall have the right to vote and be eligible in the election of members of the corporate assembly.
+@@ 46 § 6-41
+# Audit committee
+(1) In companies that are public-interest entities under the Auditors Act § 1-2 sixth paragraph, an audit committee shall be elected. The audit committee is a preparatory and advisory working committee for the board.
+(2) The first paragraph does not apply to companies which in the last financial year met at least two of the following three criteria:
+1. an average number of employees of under 250,
+2. a balance sheet total of less than NOK 300 million at the end of the financial year,
+3. a net turnover of less than NOK 350 million.
+In companies that are exempt from the requirement for an audit committee under the first sentence, the board shall perform the tasks assigned to the audit committee. When the board performs such tasks, a chair of the board who is a senior employee of the company may not take part in the meeting.
+(3) The first paragraph does not apply to a wholly owned subsidiary if an audit committee has been established in the parent company which meets the requirements set for an audit committee in the subsidiary.
+@@ 47 § 6-42
+# Election of the audit committee and its composition
+(1) The members of the audit committee are elected by and from among the members of the board. Board members who are senior employees of the company may not be elected as members of the audit committee.
+(2) The audit committee shall collectively have the competence which, in view of the company's organisation and activities, is necessary to perform its tasks. At least one of the members of the audit committee shall be independent of the enterprise and have qualifications in accounting or auditing.
+(3) It may be laid down in the articles of association that the full board shall function as the company's audit committee if the board at all times meets the requirements under the first paragraph second sentence and the second paragraph.
+@@ 48 § 6-43
+# Tasks of the audit committee
+(1) The audit committee shall:
+a. inform the board of the result of the statutory audit and the assurance of mandatory sustainability reporting, explain how the audit and the assurance contributed to financial reporting and sustainability reporting with integrity and the audit committee's role in that process,
+b. prepare the board's follow-up of the financial reporting process and the process for the sustainability reporting, including the digital reporting process and the process for identifying the information reported in accordance with the standards for sustainability reporting, and make recommendations or proposals to ensure its integrity,
+c. as regards the company's financial reporting and sustainability reporting, monitor the systems for internal control, risk management and internal audit without this breaching the audit committee's independent role,
+d. have continuous contact with the company's elected auditors about the audit of the annual accounts and the assurance of the sustainability reporting, including in particular monitoring the performance of the audit in the light of matters the Financial Supervisory Authority has pointed out in accordance with the Audit Regulation Article 26 no. 6,
+e. assess and monitor the auditor's independence under the Auditors Act and the Audit Regulation, in particular that services have been provided in accordance with the Audit Regulation Article 5 and the Auditors Act § 12-4 a,
+f. assess the auditor's confirmation of independence and carry out discussions, as stated in the Audit Regulation Article 6 no. 2,
+g. be responsible for preparing the company's election of auditor and give its recommendation in accordance with the Audit Regulation Article 16.
+(2) The first paragraph applies correspondingly where an independent assurance services provider has been elected to provide assurance of the sustainability reporting, cf. § 7-6 first paragraph.
+@@ 49 § 7-1
+# The general meeting's election of auditor
+(1) The general meeting shall elect one or more auditors, and may elect one or more deputy auditors. The corporate assembly shall put forward a proposal. If the undertaking has a duty to have an audit committee under § 6-41, the audit committee's opinion on the proposal for auditor shall be submitted to the general meeting before the election.
+(2) The auditor's remuneration shall be approved by the general meeting.
+@@ 50 § 7-1a
+# Special duties in the audit of public-interest entities – the Audit Regulation
+For companies that are public-interest entities under the Auditors Act § 1-2 sixth paragraph, the rules in the Audit Regulation apply, cf. the Auditors Act § 12-1.
+@@ 51 § 7-2
+# Cessation of the auditor's engagement
+(1) The auditor serves until another auditor has been elected. Companies that are public-interest entities under the Auditors Act § 1-2 sixth paragraph may, under the Audit Regulation Article 17 no. 1 second subparagraph, elect a particular audit firm for a continuous engagement period of at most ten years. The engagement period may be extended to at most:
+a. 20 years on the conditions for carrying out a tendering process stated in the Audit Regulation Article 17 no. 4 letter a, cf. the Auditors Act § 12-1.
+b. 24 years on the conditions for the election of several auditors stated in the Audit Regulation Article 17 no. 4 letter b, cf. the Auditors Act § 12-1.
+(2) The company may not remove the auditor before the expiry of the term of office without just cause. Disagreement concerning accounting treatment or audit procedures is not regarded as just cause for removal.
+(3) If the auditor's engagement ceases before the expiry of the term of office, the board shall without delay arrange for the election of a new auditor. The same applies if the auditor no longer meets the conditions for being eligible for election as auditor of the company.
+(4) The company shall without undue delay notify the Register of Business Enterprises that the auditor's engagement has ended. If the undertaking elected a new auditor at an extraordinary general meeting or the engagement otherwise ceased before the expiry of the term of office, companies that are public-interest entities under the Auditors Act § 1-2 sixth paragraph shall send the reasons for this to the Financial Supervisory Authority. The Ministry may in regulations lay down rules that notification of the reasons for ending an audit engagement under the second sentence shall also apply to other public limited liability companies subject to an audit obligation.
+@@ 52 § 7-3
+# New election of auditor
+(1) The general meeting may only hold a new election of auditor when it is stated in the notice of the meeting that a proposal for a new election will be put forward. The auditor has the right to give the general meeting an account of his or her view of the proposal.
+(2) If the general meeting has rejected a proposal for a new election of auditor, shareholders representing at least one twentieth of the share capital may, within one month after the general meeting, petition that the district court by order appoint an auditor in addition to the company's other auditors. The petition shall be granted if it is found to have reasonable grounds.
+(3) The court determines the term of office and remuneration of an auditor it has appointed. If the auditor wishes to resign before the term of office has expired, the court shall be given reasonable advance notice.
+@@ 53 § 7-4
+# Auditor's report
+(1) The auditor shall for each financial year submit an auditor's report to the general meeting. The auditor's report shall be in the hands of the board no later than two weeks before the ordinary general meeting. In companies as mentioned in § 5-11 b, the auditor's report shall be in the hands of the board no later than 22 days before the general meeting.
+@@ 54 § 7-5
+# The auditor takes part in the general meeting
+(1) The auditor shall take part in the general meeting when the matters to be considered are of such a nature that this must be regarded as necessary. Otherwise the auditor has the right to take part in the general meeting.
+(2) The auditor may take part in the general meeting electronically. If the general meeting is held as a physical meeting, the board may demand that the auditor take part physically.
+@@ 55 § 7-5a
+# Meeting between the board and the auditor
+(1) The board of companies that are medium-sized or large undertakings under the Accounting Act shall each year have a meeting with the auditor without the general manager or others from the day-to-day management being present. If a majority of the members of the board also form part of the company's day-to-day management, the whole board shall nevertheless take part in the meeting, with the exception of the general manager.
+(2) The purpose of the meeting shall be that the board and the auditor discuss key accounting matters and other matters which the auditor believes the board should be informed of, including accounting matters where the auditor sees material weaknesses and deficiencies in the assessments made by the day-to-day management.
+(3) The requirement under the first paragraph does not apply to:
+1. subsidiaries that have the same auditor as the parent company if the parent company is covered by the requirement in the first paragraph,
+2. subsidiaries that have the same auditor as the parent company, if the parent company, without being covered by the requirement in the first paragraph, nevertheless holds such a meeting with the auditor as mentioned there.
+(4) The meeting shall be held as a physical or electronic meeting. The auditor takes part in the meeting in the same way as the board members. If the meeting is held as a physical meeting, the auditor may take part electronically if this is approved by the board members.
+@@ 56 § 7-6
+# Sustainability reporting
+(1) In a company that has a duty to prepare sustainability reporting under the Accounting Act § 2-3, the auditor shall provide assurance of the sustainability reporting. The general meeting may instead elect another auditor to provide assurance of the sustainability reporting or an independent assurance services provider if this is permitted under the Auditors Act § 1-3. The remuneration shall be approved by the general meeting.
+(2) The person who provides assurance of the sustainability reporting shall each financial year submit an assurance report on sustainability reporting under the Auditors Act § 9-7 a to the general meeting. The report shall be in the hands of the board no later than two weeks before the ordinary general meeting. In companies as mentioned in § 5-11 b, the report shall be in the hands of the board no later than 22 days before the general meeting.
+(3) §§ 7-2, 7-3 and 7-5 apply correspondingly to the person elected to provide assurance of the sustainability reporting under the first paragraph.
+@@ 57 § 8-1
+# What may be distributed as dividend
+(1) The company may only distribute dividend to the extent that after the distribution it has remaining net assets that provide cover for the company's share capital and other restricted equity under §§ 3-2 and 3-3. The calculation shall be made on the basis of the balance sheet in the company's last approved annual accounts, nevertheless such that it is the registered share capital at the time of the decision that shall be used as the basis.
+(2) From the amount that may be distributed under the first paragraph, a deduction shall be made for credit and provision of security, etc. under §§ 8-7 to 8-10 from before the balance sheet date which under these provisions shall lie within the limits of the funds the company may distribute as dividend. A deduction shall nevertheless not be made for credit and provision of security, etc. repaid or discontinued before the time of the decision, or credit to a shareholder to the extent that the credit is settled by a set-off against the dividend. From the amount that may be distributed under the first paragraph, a deduction shall also be made for the company's own shares in which the company has acquired a contractual charge before the balance sheet date, by an amount corresponding to the claim the charge is to secure. This nevertheless does not apply if a deduction has been made for the claim under the first sentence.
+(3) In the calculation under the first paragraph, a deduction shall be made for other dispositions after the balance sheet date which under the Act shall lie within the limits of the funds the company may use for distribution of dividend, or which are covered by § 12-1 first paragraph no. 2.
+(4) The company may only distribute dividend to the extent that after the distribution it has adequate equity and liquidity, cf. § 3-4.
+@@ 58 § 8-2
+# Decision on dividend
+(1) A decision on distribution of dividend is made by the general meeting after the board has presented a proposal on distribution or other application of profit. If the company has a corporate assembly, it may be provided in the articles of association that a decision on distribution of dividend shall be made by the corporate assembly subject to the general meeting's adoption of the annual accounts and the annual report. A higher dividend than the board has proposed or accepts may not be decided. Within the limits of the board's proposal, the corporate assembly may determine the highest amount that may be distributed as dividend.
+(2) The general meeting may, after it has approved the annual accounts for the last financial year, authorise the board to decide on distribution of dividend on the basis of the company's annual accounts. The authorisation may not apply for a longer period than until the next ordinary general meeting. The general meeting's decision on authorisation of the board shall without delay be notified to the Register of Business Enterprises. The board may not make use of the authorisation before it has been registered.
+@@ 59 § 8-2a
+# Distribution of dividend on the basis of an interim balance sheet
+(1) The company may distribute extraordinary dividend on the basis of an interim balance sheet that has been adopted and audited under the rules for annual accounts. The balance sheet date may not lie further back in time than six months before the day on which the decision on extraordinary dividend is made.
+(2) The provisions in § 8-1 on what may be distributed as dividend apply correspondingly to the distribution of extraordinary dividend.
+(3) A decision on extraordinary dividend is made by the general meeting. § 8-2 first paragraph applies correspondingly.
+(4) If it is decided to distribute extraordinary dividend, the interim balance sheet shall be sent to the Register of Company Accounts.
+(5) Distribution to the shareholders may only be made when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+@@ 60 § 8-2b
+# Submission of interim balance sheets to the Register of Company Accounts
+(1) The Ministry may in regulations issue more detailed provisions on the submission of interim balance sheets to the Register of Company Accounts and provisions requiring the company to submit electronically.
+(2) The Ministry may in regulations issue provisions imposing a fee for registering interim balance sheets in the Register of Company Accounts and on the size and collection of the fee.
+@@ 61 § 8-2c
+# Right of access to interim balance sheets registered in the Register of Company Accounts
+(1) Everyone has the right to acquaint themselves with the content of the interim balance sheet at the Register of Company Accounts.
+(2) The Ministry may in regulations issue more detailed provisions on how the content of interim balance sheets shall be made available and on payment of a fee for access.
+@@ 62 § 8-3
+# Payment of dividend
+(1) The dividend falls to the shareholders who are shareholders at the time the decision is made, unless otherwise stated in the decision.
+(2) The right to dividend may not be separated from the right of ownership for a longer period than two years.
+(3) The payment date may not be set later than six months after the decision.
+@@ 63 § 8-4
+# Complaint to the district court
+(1) Shareholders who own at least one twentieth of the share capital may request the district court to determine a higher dividend than that determined under § 8-2. The court shall by order determine a higher dividend if it is unreasonably low having regard to the shareholders, the company's liquidity and the circumstances otherwise.
+(2) The court may not decide to distribute more than five per cent of the company's equity according to the balance sheet and not more than permitted under § 8-1 and the company's articles of association.
+(3) The court may dismiss the request if the shareholders have not made a reasonable attempt in advance to get the board and, where applicable, the general meeting to agree to a decision on a higher dividend.

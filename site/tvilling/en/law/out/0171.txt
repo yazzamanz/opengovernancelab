@@ -1,0 +1,388 @@
+@@ 0 heading
+Part I. Contracting and dissolution of marriage.
+@@ 1 heading
+Conditions for contracting a marriage.
+@@ 2 heading
+Verification of the conditions for marriage.
+@@ 3 heading
+Contracting of marriage – solemnisation.
+@@ 4 heading
+Dissolution of marriage. Separation.
+@@ 5 heading
+Procedure in cases concerning dissolution of marriage and separation.
+@@ 6 heading
+Part II. Property relations between spouses.
+@@ 7 heading
+The spouses' right to dispose of their assets, etc.
+@@ 8 heading
+The settlement on the death of one of the spouses.
+@@ 9 heading
+The spouses' mutual duty of support, etc.
+@@ 10 heading
+Spouses' liability for debts.
+@@ 11 heading
+Agreements on the property regime, etc.
+@@ 12 heading
+Gifts between spouses.
+@@ 13 heading
+Marriage settlements.
+@@ 14 heading
+Division of the property on separation, divorce, etc.
+@@ 15 heading
+The right to particular assets, etc. on division, right of use of the home, etc.
+@@ 16 heading
+Special rules for assets that are separate property.
+@@ 17 heading
+Part III. Maintenance and pension after separation and divorce.
+@@ 18 heading
+The right to maintenance and spouse's pension.
+@@ 19 heading
+Part IV. Interim decisions, etc.
+@@ 20 heading
+Registration of the spouses' assets. Interim measures and interim decisions.
+@@ 21 heading
+Part V. Procedural provisions
+@@ 22 heading
+The procedure for division of the property on separation and divorce, etc.
+@@ 23 heading
+Part VI. Transitional provisions. Amendments to other Acts.
+@@ 24 heading
+Commencement. Transitional provisions. Amendments to other Acts.
+@@ 25 § 1
+# Gender
+Two persons of opposite sex or of the same sex may contract a marriage.
+@@ 26 § 1a
+# Age for marriage
+A person who is under 18 years of age may not contract a marriage.
+@@ 27 § 1b
+# Voluntariness
+Women and men have the same right to choose a spouse freely. Marriage shall be contracted of one's own free will and with one's own consent.
+@@ 28 § 2
+# Right to contract a marriage for persons who have been placed under guardianship
+A person who has been placed under guardianship must have the consent of the guardian to contract a marriage if giving such consent falls within the guardian's mandate. If the guardian refuses, the county governor may nevertheless give permission if there is no reasonable ground for the refusal.
+@@ 29 § 3
+# Prohibition of marriage between close relatives.
+Marriage may not be contracted between relatives in the direct ascending or descending line or between siblings. Nor may marriage be contracted between other relatives if they are first cousins or relatives closer than first cousins. The county governor may consent to a marriage under the second sentence if strong grounds so indicate.
+For adopted children the prohibition applies in relation to both the original family and the adoptive parents and their family. If the adopted child has been adopted anew, the county governor may nevertheless consent to marriage between the adopted child and one of the original adoptive parents or a relative of that parent.
+@@ 30 § 4
+# Prohibition of marriage when a previous marriage subsists.
+No one may contract a marriage as long as a previous marriage or registered partnership subsists.
+When a marriage contracted under foreign law is not recognised in the realm, the first paragraph applies correspondingly. The parties to such a marriage may nevertheless marry each other if the other conditions of the Act for contracting a marriage are met. The county governor may, upon petition, give permission for a party to a marriage as mentioned in the first sentence to marry another person when special grounds so indicate. The Ministry determines which county governors shall deal with such petitions.
+@@ 31 § 5
+# Duty to provide information and guidance on communicable disease that may be transmitted by sexual intercourse.
+A person who suffers from a communicable disease that may be transmitted by sexual intercourse may not contract a marriage unless the other party has been made aware of the disease and both parties have received oral guidance from a doctor on the dangers of the disease.
+A statutory duty of confidentiality does not prevent a doctor from giving information to the solemniser of the marriage about the disease or from being called as a witness in a matrimonial case.
+@@ 32 § 5a
+# Lawful residence
+In order to contract a marriage in Norway, a foreign national must be lawfully resident in the realm.
+@@ 33 § 6
+# When verification shall take place, and who shall carry out the verification.
+Before a marriage may be contracted, it shall be verified whether the conditions for marriage are met.
+The verification is carried out by the National Population Register authority or by a Norwegian foreign service employee. A Norwegian foreign service employee verifies the conditions for marriage only for Norwegian nationals who are permanently resident in the consular district, and only in cases where the verification cannot be carried out by the Norwegian National Population Register authority.
+@@ 34 § 7
+# Proof that the conditions for marriage are met.
+For use in verifying whether the conditions for marriage are met, the parties to the marriage shall obtain the following proof:
+a. Each of them shall present a birth certificate from the National Population Register authority when the verification is not carried out by the National Population Register authority. If it is difficult to obtain such a certificate within a reasonable time, other satisfactory proof of name and age may be accepted.
+b. (Repealed)
+c. If either of the parties to the marriage has been placed under guardianship and it falls within the guardian's mandate to consent to marriage, it shall be substantiated that consent to or permission for the marriage has been given under § 2 first sentence, cf. second sentence.
+d. The parties to the marriage shall both declare in writing on their honour and conscience that they are not as closely related as mentioned in § 3. In the case of marriage between persons mentioned in § 3 first paragraph second sentence or between an adopted child and one of the original adoptive parents or a relative of that parent, the parties to the marriage shall, where applicable, present the permission of the county governor as mentioned in § 3 first paragraph third sentence or second paragraph second sentence.
+e. Each of the parties to the marriage shall declare in writing on his or her honour and conscience whether he or she has previously contracted a marriage or registered partnership, or whether he or she is in possession of an undivided estate after a former cohabitant under the Inheritance Act § 32. If so, proof shall be presented that the previous marriage or the registered partnership has ended by death or by divorce, or has been dissolved under § 24.
+Proof that the former spouse or the registered partner is dead is as a rule furnished by a certificate from a domestic or foreign public authority. If such a certificate cannot be obtained, the parties may present their information and proof to the district court judge concerned, cf. the Inheritance Act § 84 first paragraph. If the administration of the estate does not come under a Norwegian district court, the question may be brought before the district court judge at the place where the conditions for marriage are verified. The court decides by order whether the proof shall be accepted. The order may be appealed against by the person whom the decision goes against. If the proof is accepted, the court shall notify the county governor, who may appeal against the order.
+Proof that the marriage or the registered partnership has ended by divorce or been dissolved under § 24 is furnished by presenting the licence or the judgment with a certificate that it is final. Whether a foreign divorce shall be accepted as a basis for contracting a marriage in this country is decided by the Ministry under the rules in the Act of 2 June 1978 no. 38 § 4.
+f. Each of the parties to the marriage shall declare in writing on his or her honour and conscience whether he or she suffers from a communicable disease that may be transmitted by sexual intercourse. If so, it shall be substantiated that the other party has been made aware of the disease, and that both parties have received guidance from a doctor on the dangers of the disease.
+g. Each of the parties to the marriage shall declare in writing on his or her honour and conscience whether he or she has or is expecting a child with someone else or has adopted children. The duty to provide information does not apply to children who have been given up for adoption.
+h. A foreign national who is not permanently resident in Norway shall present documentation from the authorities in his or her home country that there is nothing to prevent him or her from contracting a marriage in Norway, or, if such documentation cannot be presented, documentation showing that he or she is not registered as married or as a registered partner in his or her home country. The National Population Register authority or a Norwegian foreign service employee may make exceptions from the requirement in the first sentence when special grounds so indicate. The Ministry issues regulations on when a foreign national shall be regarded as permanently resident in Norway.
+i. If either of the parties to the marriage has answered in the affirmative to questions as mentioned in letter e, f or g, it shall be substantiated that the other party to the marriage has been made aware of this.
+j. Each of the parties to the marriage shall provide a sponsor who shall declare on his or her honour and conscience that he or she knows the party, and state whether the party has previously contracted a marriage or registered partnership and whether the parties to the marriage are related as mentioned in § 3.
+The sponsors must be of full age and legal capacity. In special cases the county governor may consent to a marriage being contracted without sponsors, or to there being only one sponsor for both parties.
+k. A foreign national who is to contract a marriage in Norway must present documentation showing that the person concerned is lawfully resident in the realm.
+l. Each of the parties to the marriage shall separately declare on his or her honour and conscience that the marriage is being contracted of his or her own free will, and that they recognise each other's equal right to divorce.
+@@ 35 § 8
+# Check of the division of property after a previous marriage.
+A person who has previously been married or been a party to a registered partnership must substantiate that the estate of the previous marriage or the registered partnership has been handed over to the district court for administration, or present a declaration from the former spouse or former partner or the heirs that private division has been commenced.
+This does not apply if a declaration is presented from the former spouse or partner that there was no property to be divided in the marriage or the registered partnership, or from the heirs of a deceased spouse or partner that they consent to the survivor retaining the estate undivided.
+If the previous marriage or registered partnership was dissolved otherwise than by death, and more than two years have passed since it was dissolved, it is sufficient that the person who wishes to contract a new marriage states that the property has been divided, or that there was nothing to divide between the spouses or the parties.
+A declaration as mentioned in the first paragraph may not be given by anyone who is under 18 years of age or has been deprived of legal capacity, unless the guardian has given consent to private division under § 96 first paragraph first sentence letter c.
+The first, second and fourth paragraphs apply correspondingly to a person who has been in possession of an undivided estate after a former cohabitant under the Inheritance Act chapter 6.
+The Ministry may grant exemption from compliance with the rules in this section when special grounds so indicate.
+@@ 36 § 9
+# Check that the parties to the marriage have legal capacity.
+If the solemniser of the marriage, the National Population Register authority or a Norwegian foreign service employee has reason to believe that either of the parties to the marriage lacks legal capacity because of a serious mental disorder or serious mental disability, it may be required that a certificate be presented from a public medical officer or from another doctor designated by a public medical officer. In this section, legal capacity means the ability to have a normal understanding of what contracting a marriage entails, and the ability to have a normal motivation for contracting a marriage.
+@@ 37 § 10
+# Certificate that the conditions for marriage have been verified.
+If the National Population Register authority or a Norwegian foreign service employee has found that the parties to the marriage meet the conditions for marriage under the Act, and there are also no impediments as mentioned in § 8 or § 9, the parties to the marriage shall receive a certificate that there is nothing to prevent the marriage from being contracted. The certificate is valid for four months after it is issued.
+A decision not to issue a certificate of verification may be appealed to the county governor.
+@@ 38 § 11
+# The procedure for solemnisation of marriage.
+Marriage is contracted by the parties to the marriage appearing before a solemniser of marriages. While both are present, they shall declare that they wish to contract a marriage with each other. The solemniser shall then declare them to be spouses.
+At least two witnesses shall be present during the solemnisation.
+@@ 39 § 12
+# Solemnisers of marriages
+Solemnisers of marriages are:
+a. priests of the Church of Norway and persons who have been granted the right to solemnise marriages pursuant to the Religious Communities Act, when the King has approved the form for contracting marriage.
+b. mayors, deputy mayors and municipal employees or elected representatives to whom the municipal council itself gives such authority.
+c. a posted foreign service employee, cf. the Foreign Service Act § 14.
+d. the Governor of Svalbard. The Governor may delegate the authority to solemnise marriages to employees of the Governor.
+e. a special solemniser of marriages appointed by the Ministry in cases where this is needed because of long distances or for other reasons. The appointment is valid for four years.
+@@ 40 § 12a
+# Solemnisation of marriages in the municipality
+The municipality shall offer solemnisation of marriage to the inhabitants of the municipality and to persons who are not resident in Norway but who meet the conditions for contracting a marriage in Norway under chapter 1.
+The Ministry may issue regulations on the municipal offer of solemnisation of marriage with rules that the offer shall be accessible and on payment for solemnisation.
+@@ 41 § 13
+# Right of a solemniser of marriages to refuse to solemnise a marriage
+A solemniser of marriages as mentioned in § 12 letter a may refuse to solemnise a marriage if one of the parties to the marriage is not a member of the religious or life stance community, or if neither of them belongs to the solemniser's congregation, local branch or corresponding unit of the religious or life stance community.
+Priests of the Church of Norway and solemnisers of marriages in other religious communities may also refuse to solemnise a marriage if one of the parties to the marriage is divorced and the former spouse is living, or if the parties to the marriage are of the same sex.
+The solemniser shall apply the first and second paragraphs in such a way that women and men are treated equally.
+@@ 42 § 14
+# Check that the conditions for marriage have been verified.
+Before solemnisation takes place, the solemniser shall receive a certificate from the National Population Register authority or a Norwegian foreign service employee that the conditions for marriage have been verified and that the rules in §§ 6 to 10 have been complied with.
+A solemniser of marriages who is aware that a condition for contracting a marriage is not met shall not solemnise the marriage. If a solemniser finds that there is reason to doubt whether a condition is met, the solemnisation may be postponed and the parties to the marriage ordered to obtain proof that the condition is met.
+If solemnisation has been refused on grounds other than those mentioned in § 13 second paragraph, each of the parties may appeal to the county governor, who may order the solemniser to solemnise the marriage.
+@@ 43 § 15
+# Further provisions on the form for contracting marriage.
+The King may issue further rules on the form for contracting marriage.
+@@ 44 § 16
+# Invalidity.
+A marriage has not been contracted if the provisions of § 11 first paragraph, cf. § 12, have not been complied with. The same applies if the marriage was contracted without there being a valid certificate of verification in accordance with § 10.
+Upon petition from one of the parties, the marriage may nevertheless be approved as valid when there are special grounds. Such approval may also be given when one or both parties are dead. The Ministry determines which county governors shall deal with such petitions.
+Each of the spouses may bring an action to have the marriage declared invalid if he or she has been forced to contract the marriage by unlawful conduct. This applies irrespective of who has exercised the coercion.
+The right to bring an action lapses if proceedings have not been brought within one year after the spouse was freed from the coercion. In no case may an action be brought later than five years after the contracting of the marriage.
+If solemnisation has been carried out despite one or both parties lacking legal capacity, an action to have the marriage declared invalid may be brought within six months after the solemnisation.
+§ 28 first paragraph, cf. third paragraph applies correspondingly. A guardian may bring an action on behalf of a spouse who lacks legal capacity.
+@@ 45 § 16a
+# The county governor's right to bring proceedings concerning the validity of the marriage.
+The county governor may bring proceedings to obtain a judgment that a marriage subsists or does not subsist.
+@@ 46 § 17
+# Registration.
+The King issues rules on the registration and notification of solemnisations of marriage.
+@@ 47 § 18
+# On disqualification of solemnisers of marriages.
+Kinship or other circumstances that lead to disqualification under the Public Administration Act § 6 do not prevent the solemniser from solemnising the marriage.
+@@ 48 § 18a
+# Recognition of marriages contracted under foreign law
+A marriage that has been contracted under foreign law is recognised in the realm if the marriage was validly contracted in the country of solemnisation. A regulated form of cohabitation under foreign law that essentially has the same legal effects as marriage in the country where it was entered into is recognised as a marriage in this country when both parties have consented to this in writing. The Ministry may by regulations issue further rules on the cases in which a regulated form of cohabitation under foreign law is considered to have the same legal effects as marriage in the country where it was entered into.
+A marriage is nevertheless not recognised if this would obviously be offensive to the Norwegian legal order (ordre public).
+@@ 49 § 18b
+# Recognition of certain marriages for parties with a connection to Norway at the time of solemnisation
+A marriage that has been validly contracted under foreign law is not recognised in the realm if at least one of the parties was a Norwegian national or permanently resident in the realm at the time of solemnisation, and one or more of the following circumstances exist:
+a. the marriage was contracted without both parties being present during the solemnisation,
+b. one of the parties was under 18 years of age,
+c. one of the parties was already married,
+d. the parties are first cousins or relatives closer than first cousins.
+Marriages under the first paragraph letter d shall nevertheless be recognised where this is required under the EEA Agreement. The Ministry may issue regulations on recognition under the first sentence.
+The county governor may nevertheless recognise the marriage if strong grounds so indicate. A party who wishes the marriage to be recognised must submit a petition to the county governor for this. The Ministry determines which county governors shall deal with such petitions. The Ministry may in regulations issue further rules on the county governor's tasks, case processing, cooperation with other bodies and duty of confidentiality. The Ministry may in regulations also issue further rules on the processing of appeals against the county governor's decisions, including determining which body shall be the appeals body.
+@@ 50 § 18c
+# Recognition of certain marriages for parties without a connection to Norway at the time of solemnisation
+A marriage that has been validly contracted under foreign law between parties who were neither Norwegian nationals nor permanently resident in the realm at the time of solemnisation is not recognised in the realm if one or both of the parties were under 18 years of age at that time.
+The county governor may nevertheless recognise the marriage if the parties are over 18 years of age, were over 16 years of age at the time of solemnisation and the person who was a minor at the time of solemnisation wishes the marriage to be recognised. The county governor may also recognise the marriage if strong grounds so indicate. § 18 b third paragraph second to fifth sentences apply correspondingly.
+@@ 51 § 19
+# Dissolution of marriage.
+A marriage may be dissolved by divorce after prior separation pursuant to § 21 or without prior separation pursuant to §§ 22 and 23. A marriage may further be dissolved pursuant to § 24.
+@@ 52 § 20
+# Separation.
+A spouse who does not find it possible to continue cohabitation may demand a separation.
+A separation ceases to have legal effect if the spouses continue or resume cohabitation. Cohabitation during a transitional period until cohabitation is ended, or brief attempts to resume cohabitation, nevertheless do not have this effect.
+@@ 53 § 21
+# Divorce after separation.
+Each of the spouses may demand a divorce when they have been separated for at least one year.
+@@ 54 § 22
+# Divorce after the end of cohabitation.
+Each of the spouses may demand a divorce if cohabitation has been ended for at least two years.
+@@ 55 § 23
+# Divorce on the grounds of abuse and forced marriage
+A spouse may demand a divorce if the other spouse has intentionally attempted to kill him or her or the children or has wilfully subjected them to serious maltreatment. The same applies if the spouse has behaved in a manner that is likely to arouse serious fear of such conduct.
+A demand for divorce under the first paragraph must be brought within six months after the spouse learned of the act, and no later than two years after it took place.
+A spouse may also demand a divorce if he or she has been forced to contract the marriage by unlawful conduct. This applies irrespective of who has exercised the coercion. § 16 fourth paragraph applies correspondingly.
+@@ 56 § 24
+# Dissolution of marriages contracted contrary to §§ 1 a, 3 or 4.
+Each of the spouses may demand that the marriage be dissolved if it was contracted contrary to §§ 1 a, 3 or 4.
+If neither of the spouses brings proceedings, the county governor shall bring proceedings to have the marriage dissolved. If strong grounds so indicate, the county governor may nevertheless decide that proceedings shall not be brought or that the bringing of proceedings shall be postponed.
+A spouse may demand a divorce when the other spouse has contracted a new marriage contrary to § 4.
+A demand may not be made for dissolution of a new marriage contrary to § 4 under the first or second paragraph if the previous marriage has been dissolved.
+@@ 57 § 25
+# The effect of separation and divorce.
+Separation and divorce take effect on the day the county governor's licence is granted or judgment is delivered, when not otherwise specifically provided.
+A licence or judgment for divorce does not give the right to contract a new marriage before the licence has become final or the judgment legally binding.
+If the licence decision has been the subject of an appeal, the decision is not regarded as final until after the expiry of the time limit for bringing an action in § 29 fifth paragraph.
+@@ 58 § 25a
+# Scope
+The rules in this chapter apply in cases:
+a. concerning separation and divorce that are brought before the county governor, or
+b. concerning whether a marriage subsists or does not subsist, concerning dissolution of marriage and concerning separation that are brought before the courts (matrimonial case).
+@@ 59 § 26
+# Mediation, etc.
+Spouses with children of the marriage under 16 years of age shall, in cases concerning separation and divorce under §§ 20 and 22, attend mediation before the case is brought before the court or the county governor, cf. § 27. The purpose of the mediation is to arrive at an agreement on parental responsibility, the right of contact or where the child or children shall live permanently, with importance attached to what will be the best arrangement for the child/children. The Children Act §§ 52 to 54 apply correspondingly. The Ministry lays down by regulations further rules on who may carry out mediation under the first sentence, and on the approval of such bodies.
+A person who is to be approved as a mediator shall present a police certificate as mentioned in the Police Databases Act § 39. The Ministry may in regulations issue further rules on the requirement for a police certificate.
+Mediation under the first paragraph is not required when the case has already been brought before the court with a claim for divorce under § 23 or dissolution under § 24. Nor are mediation and orientation necessary when proceedings are brought by the guardian under § 28 second paragraph.
+The spouses have a duty to attend in person unless compelling reasons prevent this. When mediation has been attempted, a certificate to this effect shall be issued. The Ministry lays down by regulations further rules on exceptions from the duty to attend mediation. The Ministry also lays down rules on the conditions for issuing a certificate that mediation has been attempted.
+A person who carries out mediation has a duty of confidentiality regarding what emerges about personal circumstances in connection with the assignment. The Act of 19 June 1997 no. 62 on family counselling services §§ 6, 7, 9 and 10 apply correspondingly.
+The Ministry may issue further rules on the content of the mediation, and on the summoning and the procedure.
+@@ 60 § 26a
+# Duty to provide information to the child welfare service
+Mediators who work within the framework of this Act shall in their work be attentive to circumstances that may lead to measures by the child welfare service.
+Mediators who work within the framework of this Act shall, notwithstanding the duty of confidentiality, report to the child welfare service without undue delay
+a. when there is reason to believe that a child is being or will be maltreated, subjected to serious deficiencies in daily care or other serious neglect,
+b. when there is reason to believe that a child has a life-threatening or other serious illness or injury and is not being brought for examination or treatment,
+c. when there is reason to believe that a child with a disability or a child in special need of help is not having his or her special need for treatment or training met,
+d. when a child exposes his or her development to serious danger by committing serious or repeated offences, by problematic use of intoxicants, or by other markedly harmful acts,
+e. when there is reason to believe that a child is being or will be exploited for human trafficking.
+Mediators who work within the framework of this Act also have a duty to provide information upon order in accordance with the Child Welfare Act § 13-4.
+@@ 61 § 27
+# Which authority decides the case.
+Separation and divorce are granted by the county governor when not otherwise provided by the second or third paragraph.
+The decision is made by a court:
+a. when the case concerns dissolution of marriage under § 23 or § 24
+b. when the case concerns divorce under § 22, and the parties do not agree that the conditions are met
+c. when a case concerning separation or divorce is brought by the guardian under § 28.
+Separation under § 20 and divorce under § 22 are also decided by a court when the demand is made in a case concerning divorce that has been brought before the court on other grounds, or in connection with a case concerning questions under this Act or questions under the Children Act concerning children of the marriage, which is connected with the demand for separation or divorce.
+@@ 62 § 28
+# Rights as a party for a spouse under guardianship, etc.
+Cases before the county governor concerning separation or divorce and matrimonial cases before the courts are brought by or against a spouse personally even when he or she is a minor or has been deprived of legal capacity under the Guardianship Act § 22. When a case has been brought, the guardian may appear in support of this spouse. The guardian shall be notified of the case by the county governor. If a case has been brought before the courts, the writ of summons shall also be served on the guardian.
+A guardian may bring a case on behalf of a spouse who lacks legal capacity if it is urgently necessary out of regard for this spouse. These cases are in all instances dealt with by the courts, which also decide whether there are grounds for bringing the case.
+If a spouse has been placed under guardianship without having been deprived of legal capacity, and it falls within the guardian's mandate to appear in or bring a case concerning separation or divorce or a matrimonial case, the rules in the first and second paragraphs apply correspondingly to the guardian.
+@@ 63 § 29
+# Case processing by the county governor, etc.
+When a petition for separation or divorce has been received by the county governor, the parties may be summoned to a meeting in person if the county governor considers this appropriate.
+The Ministry issues further regulations on what information the county governor should require before separation or divorce is granted.
+The county governor's decision on separation under § 20 and divorce under § 21 and § 22, cf. § 27, shall be served on the parties if they have not waived service. The time limit for appealing against the decision is three weeks, and runs for each of the parties from the time the decision is served on him or her. A petition for reinstatement on account of failure to observe the time limit for appeal must be submitted as soon as possible, and no later than one month after the time limit for appeal expired. If a divorce licence has been granted, reinstatement is excluded if one of the spouses has in the meantime contracted a new marriage. The parties may waive in advance the right to appeal against the decision. Otherwise the rules of the Public Administration Act apply to notification of and appeals against the county governor's decisions.
+If one of the parties dies while the case is pending, § 30 f applies correspondingly to appeals against the county governor's decisions.
+An action concerning the validity of a decision on separation or divorce may be brought only when the party has fully exercised his or her right to appeal against the decision. The action must be brought within one month after the final decision was served on the party, and must be directed against both the state represented by the Ministry and the other spouse. If a divorce licence has been granted, reinstatement may not be granted on account of failure to observe the time limit for bringing an action if one of the spouses has in the meantime contracted a new marriage. § 30 e second paragraph applies correspondingly. If one of the spouses contracts a marriage after an action has been brought, the case shall be dismissed.
+@@ 64 § 29a
+# Obtaining information from the National Population Register
+The National Population Register authority shall, notwithstanding the duty of confidentiality, provide the information that is necessary for the performance of tasks under this Act.
+@@ 65 § 30
+# The parties to a matrimonial case
+A matrimonial case may be brought before the courts only by one of the spouses personally or by a person who claims to be or not to be the defendant's spouse, when not otherwise provided by the Act.
+If such a case is brought by one spouse, the other spouse is summoned as the opposing party. If the case is brought by others, both spouses are summoned as opposing parties. If a case concerning dissolution is brought on the grounds of a previous marriage, the spouse in the previous marriage shall also be summoned as an opposing party.
+@@ 66 § 30a
+# The county governor's right to appear in order to safeguard public interests
+In cases brought to obtain a judgment that a marriage subsists or does not subsist, or to have it dissolved under § 24 first paragraph, the county governor may appear in order to safeguard public interests. The court shall notify him of the case. The county governor may lodge an appeal and petition for reopening. Otherwise, joining the case is permitted only under § 30 f.
+@@ 67 § 30b
+# When a matrimonial case may be brought in Norway
+Unless otherwise laid down by agreement with a foreign state, a matrimonial case may be brought before a Norwegian court:
+a. when the defendant is domiciled in the realm, or
+b. when the claimant is domiciled in the realm and either has lived here for the last two years or has previously been domiciled here, or
+c. when the claimant is a Norwegian national and it is substantiated that she or he, because of her or his nationality, will not be able to bring a case in the country where the person concerned is domiciled, or
+d. when both spouses are Norwegian nationals and the defendant does not oppose the case being brought before a Norwegian court, or
+e. when divorce is applied for on the basis of a separation granted in the realm during the five preceding years, or
+f. when the marriage was contracted in this country, and it is substantiated that the claimant will not be able to bring a case in the country of which he or she is a national or in which he or she is domiciled.
+@@ 68 § 30c
+# Venue
+A matrimonial case is brought at the defendant's general venue under the Dispute Act § 4-4. In cases as mentioned in § 30 second paragraph second and third sentences, the case is brought where one of the defendants has a general venue.
+If the case comes under Norwegian jurisdiction without the defendant having a general venue in the realm, the case may be brought in the judicial district where the spouses had their last joint domicile or where the claimant is domiciled.
+If the case is brought by the county governor, it may be brought in the judicial district where one of the spouses could have been sued.
+@@ 69 § 30d
+# Inclusion of other claims in a matrimonial case
+In a matrimonial case the following may also be dealt with:
+a. questions concerning maintenance,
+b. questions under the Children Act concerning children of the marriage,
+c. questions under the other provisions of the Marriage Act unless a petition has been made for public division of the estate, and
+d. claims that are a consequence of the action.
+If questions as mentioned in the first paragraph letters a and b have not been included in the case, the court shall on its own initiative examine whether the parties disagree on such questions, and if so make a decision in the matter. This nevertheless does not apply if the parties agree to leave the question out, or one party fails to appear and the party appearing wishes to leave the question out, or if one of the parties is resident outside the realm.
+When questions under the Children Act concerning children of the marriage are included in the case under the first paragraph, the procedural rules in the Children Act chapter 7 apply to the consideration of these questions.
+Otherwise a matrimonial case may be joined with civil disputes concerning other legal relationships only in so far as the conditions in the Dispute Act § 15-1 are present, and only to the extent the court permits it.
+For questions brought into the case under the first paragraph letters a and c, § 30 b on the jurisdiction of Norwegian courts and § 30 c on venue apply correspondingly. For questions brought into the case under the first paragraph letter b, § 30 c on venue applies correspondingly. For questions brought into the case under the first paragraph letter b, the Children Act § 82 on the jurisdiction of Norwegian courts applies correspondingly, unless otherwise provided by agreement with another state. Unless otherwise provided by agreement with another state, Norwegian courts also have jurisdiction to deal with questions under the first paragraph letter b if:
+a. one of the child's parents is habitually resident in this country,
+b. one of them has parental responsibility for the child and
+c. it is in the best interests of the child that questions under the Children Act are dealt with.
+@@ 70 § 30e
+# Legal force, reinstatement and reopening
+A legally binding judgment on questions as mentioned in § 25 a first paragraph letter b (matrimonial case) has effect for and against everyone and is taken as a basis in all matters where the question is of significance. If the judgment is for divorce or for separation, the same applies even if the judgment is not legally binding, unless otherwise decided.
+If a marriage has been declared not to subsist, or if it has been dissolved, reinstatement on account of failure to observe the time limit for appeal and reopening are excluded if one of the spouses has contracted a new marriage before the decision on reinstatement or referral to a main hearing has been served on him or her.
+@@ 71 § 30f
+# Death of a party. Right of children and heirs to join the case
+If a party dies before judgment has been delivered in a case concerning his or her own marriage, the case is dismissed. If the case concerns dissolution of marriage under § 24 first paragraph or the question of whether a marriage subsists, or whether a separation is without legal effect under § 20 second paragraph, it may nevertheless be continued both by and against the children or heirs of the deceased if the decision is of legal significance.
+If the party dies after judgment has been delivered, appeal and reopening may on the same condition be used by or against the children or the heirs if the judgment is for dissolution of the marriage or for separation, or the case concerns the question of whether the marriage subsists, or whether a separation is without legal effect under § 20 second paragraph.
+If several persons entitled to bring an action or appeal have joined the case, they must act jointly. If a single person has joined, others entitled to bring an action or appeal may join that person.
+@@ 72 § 31
+# The main rule on spouses' right of disposal.
+Marriage entails no limitation on a spouse's right to dispose of what he or she owns when the marriage is contracted or later acquires, unless otherwise provided.
+Assets acquired by both spouses become co-owned by them. The Act of 18 June 1965 no. 6 on co-ownership applies to such assets unless otherwise provided or following from the special relationship between spouses.
+In assessing who has acquired assets that have served the spouses' joint personal use, such as the joint home and ordinary household goods, importance shall be attached to a spouse's work in the home.
+@@ 73 § 32
+# The right to dispose of the joint home.
+A spouse may not without the written consent of the other spouse:
+a. Transfer, mortgage, lease out, or enter into or terminate a tenancy or subtenancy agreement for a property that is used as the joint home.
+b. Transfer or charge a unit, share or bond to which the right to rent the joint home is attached.
+If consent is refused or cannot be obtained within a reasonable time, the spouse or the other party to the agreement may demand that the district court decide the question of whether the disposition shall be permitted. Permission shall be given if the court finds that there is no reasonable ground for the other spouse to refuse consent. The decision is made by order. The provisions of the Inheritance Act chapter 17 part V apply correspondingly.
+@@ 74 § 33
+# The right to dispose of ordinary household goods, etc.
+A spouse may not without the consent of the other spouse transfer, hire out or charge ordinary household goods in the joint home or objects that are intended for the use of the children.
+The provision in § 32 second paragraph applies correspondingly.
+@@ 75 § 34
+# The duration of the limitations on the right of disposal on separation and divorce.
+Until it has been decided what shall happen to the individual asset or right in the settlement between the spouses, the provisions of this chapter also apply after separation and divorce.
+If the assets are separate property, the provisions apply until the spouses are separated or divorced.
+@@ 76 § 35
+# Setting aside of unlawful dispositions.
+If a spouse has acted contrary to § 32 or § 33, the other spouse may demand that the agreement be set aside by judgment. An agreement covered by § 33 may nevertheless not be set aside if the other party, at the time of delivery, had reasonable grounds to believe that the spouse had the right to enter into the agreement.
+An action must be brought within six months after the spouse learned of the agreement, and no later than one year after the registration in the land register if the agreement concerns real property, or after the delivery if it concerns other assets.
+@@ 77 § 36
+# Transfer of a co-ownership share in joint assets.
+When assets covered by § 32 or § 33 are co-owned by the spouses, the rules in this chapter apply correspondingly to a spouse's share in the co-ownership.
+If a spouse transfers his or her co-ownership share in assets that have served joint personal use, the other spouse has a right to redeem the share at the valuation for division of property. The same applies when a spouse has demanded that the co-ownership be dissolved. A demand for redemption must be made without undue delay and no later than six weeks after the spouse has received such notice as laid down in the Co-ownership Act § 11 fourth paragraph first sentence. Within the same time limit, a valuation for division of property must have been demanded. When a final valuation is available, the spouse must within two weeks offer settlement in the manner provided in the Co-ownership Act § 11 fourth paragraph second sentence.
+@@ 78 § 37
+# Limitations on freedom of contract, etc.
+The restrictions on the right of disposal laid down in this chapter may as a main rule not be departed from by agreement between the spouses. The spouses may nevertheless agree that the restrictions shall not apply to assets that are separate property under the provisions of chapter 9. Such an agreement must be entered into in the form of a marriage settlement.
+@@ 79 § 38
+# Spouses' joint responsibility for the support of the family.
+The spouses are jointly responsible for the expenses and the work required for the joint household and for meeting other joint needs, the upbringing of the children and the particular needs of each spouse. The spouses contribute by providing money, by work in the home or in another way.
+A spouse may to a reasonable extent demand money from the other spouse to cover expenses as mentioned in the first paragraph. A spouse who does not fulfil the duty to make necessary funds available to the other may be ordered to pay specific amounts. §§ 81 second paragraph, 83, 84, 85 second paragraph, 92 and 93 apply correspondingly as far as appropriate.
+@@ 80 § 39
+# Duty to provide information on financial circumstances.
+Spouses have a duty to give each other the information that is necessary to assess their financial position. For this purpose a spouse may demand that the other spouse and the tax authorities provide information on or a copy of the joint tax return or the other spouse's tax return and assessment of wealth and income tax. A spouse may also demand information from companies, undertakings or other institutions that carry on financing activities or insurance activities, and from others who have funds under management.
+@@ 81 § 40
+# The main rule on the spouses' liability for debts.
+A spouse may not incur debts with effect for the other spouse unless there is specific legal authority for this.
+@@ 82 § 41
+# Right in certain cases to enter into agreements on the liability of both spouses.
+During cohabitation, a spouse may, with liability for both spouses, enter into ordinary agreements concerning the daily household and the upbringing of the children and ordinary agreements to meet the necessary needs of the individual spouse. This also applies to the renting of a joint home. Such agreements are deemed to have been entered into with liability for both spouses unless otherwise apparent from the circumstances.
+If the other party understood or ought to have understood that the agreement went beyond what the spouse had a right to under the first paragraph, only this spouse is bound.
+@@ 83 § 42
+# Agreement on exemption from division (separate property).
+Spouses may by marriage settlement agree that what they own or later acquire shall be exempt from division (separate property). Such an agreement may also be entered into with a view to a forthcoming marriage.
+The agreement may be limited to apply to the property of one spouse or to parts of the property of one or both spouses. The agreement may also be made limited in time or conditional on the spouses not having joint direct heirs.
+Spouses may by marriage settlement agree that separate property shall not apply in the settlement after the death of one of the spouses. Such an agreement may be limited to apply only if a specified one of the spouses dies first. The surviving spouse may choose to disregard limitations as mentioned in the first and second sentences unless otherwise agreed or clearly presupposed.
+@@ 84 § 43
+# Right to an undivided estate with property that is separate property.
+Spouses may by marriage settlement agree that the survivor shall have the right to remain in possession of an undivided estate with separate property, or with parts of separate property, cf. § 42.
+If the surviving spouse exercises the right to an undivided estate under this section, his or her own property that is separate property is also included in the undivided estate unless otherwise agreed by marriage settlement.
+On termination of the undivided estate, the division shall take place under the rules in the Inheritance Act § 29 third paragraph unless a more equal distribution of the property is provided for in the marriage settlement.
+Agreements under the first to third paragraphs may be limited to apply only if a specified one of the spouses dies first.
+@@ 85 § 44
+# Agreement on exemption from § 59 on unequal division.
+Spouses may by marriage settlement agree that the rules on unequal division in § 59 first and/or third paragraph shall not apply in a later settlement on division.
+The agreement may be limited to apply to the property of one spouse or to parts of the property of one or both spouses. The agreement may also be made conditional on the division taking place after a specified time or on the spouses having joint direct heirs.
+The agreement may also be limited to apply to the settlement after the death of one of the spouses or of a specified one of the spouses.
+@@ 86 § 45
+# Agreement on division of the marital property.
+Spouses may by marriage settlement agree that marital property shall be divided.
+@@ 87 § 46
+# Alteration and modification of agreements.
+Agreements between spouses under the rules in §§ 42 to 44 may be revoked or altered by a new marriage settlement.
+An agreement between spouses under the rules in §§ 42 to 44 may be set aside in whole or in part if it would have an unreasonable effect on one of the parties. Instead of setting the agreement aside, the court may decide that the spouse who is placed in an unreasonably poor position shall be awarded an amount from the other spouse. If both spouses have exclusively separate property, a claim for modification must be made within three years after the spouses were divorced. If one or both spouses have assets that are also marital property, a claim must be made before the division has been concluded.
+@@ 88 § 47
+# Persons lacking legal capacity
+A spouse who is a minor or has been deprived of legal capacity in financial matters must have the consent of a guardian to enter into agreements in accordance with the rules in §§ 42 to 46. The same applies to a spouse who has been placed under guardianship without having been deprived of legal capacity, if giving such consent falls within the guardian's mandate.
+@@ 89 § 48
+# Stipulation by a donor or testator.
+A donor or testator may stipulate an arrangement as mentioned in §§ 42 to 44 as a condition for the inheritance or the gift. For inheritance, this must be stipulated by will. The recipient may not alter such stipulations unless there is specific authority for this or it was clearly presupposed by the donor or the testator.
+@@ 90 § 49
+# Replacement of and return on property that is separate property.
+That which takes the place of property that is separate property becomes separate property unless the spouses have provided otherwise by marriage settlement, or it has been laid down by a donor or testator. The same applies to the return on such property.
+@@ 91 § 50
+# Gifts.
+Gifts between spouses must be made by marriage settlement in order to be valid. This nevertheless does not apply to gifts that must be regarded as customary, nor to gifts that consist of a pension, life insurance, an annuity, a retired farmer's benefits or similar benefits that provide security for the other spouse.
+It may not validly be agreed that what a spouse acquires in the future shall pass to the other without consideration. Such an agreement may nevertheless be entered into concerning ordinary household goods in the joint home.
+The rules in this section also apply to gifts that are to be fulfilled after the marriage has been contracted.
+@@ 92 § 51
+# Claims of earlier creditors against the recipient of a gift in certain cases.
+If a spouse has given the other a gift, a person who at that time had a claim against the donor, and who cannot obtain full satisfaction from him or her for the claim, may hold the other spouse liable for the value of what has been transferred. This nevertheless does not apply if it is proved that the donor was still undoubtedly solvent. If consideration has been given, it shall be deducted in calculating the value of what has been transferred.
+The creditor's claim against a recipient of a gift who acted in good faith is limited to the enrichment that the recipient has obtained through the gift. Proceeds that the recipient of the gift has gained in good faith before the claim was asserted by legal action may not be claimed back.
+The rules on reduction of liability in the Creditors' Security Act § 5-12 second paragraph apply correspondingly.
+@@ 93 § 52
+# Waiver of a share.
+If a spouse, on division of the property, has waived any part that he or she has the right to dispose of, and that is not under the Act to pass to the other spouse, a person who at that time had a claim against the spouse and who cannot obtain full satisfaction from him or her may hold the other spouse liable for the value of what the latter has received in excess. This nevertheless does not apply if it is proved that the spouse who made the waiver was still undoubtedly solvent. If consideration has been given, it is deducted in calculating the value of what has been transferred. The rules in § 51 second and third paragraphs apply correspondingly.
+@@ 94 § 53
+# Insolvency proceedings against the donor.
+If the estate of a spouse who has made a gift or waived a disposable share on division becomes subject to public insolvency proceedings, the rules in §§ 51 and 52 apply only when the estate does not wish to set aside the gift or the waiver.

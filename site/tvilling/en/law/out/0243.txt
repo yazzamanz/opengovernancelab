@@ -1,0 +1,170 @@
+@@ 0 § 7-6
+# Extraordinary right of termination.
+Even if the agreement continues to run after the opening of debt settlement proceedings, the debtor may, regardless of the provisions of the agreement on termination, terminate the agreement with customary notice, or if there is no such custom, with three months' notice. If the bankruptcy estate enters into the debtor's agreement, it may, regardless of the provisions of the agreement on termination, terminate the agreement with customary notice, or if there is no such custom, with three months' notice.
+If the agreement is terminated before there is a right to do so under the agreement, the other party may claim to have the loss the party concerned thereby suffers covered as a dividend claim.
+Extraordinary termination under the first paragraph does not interfere with the other party's right to the extent that it is protected by registration or in another corresponding manner.
+@@ 1 § 7-6a
+# Extraordinary termination etc. during reconstruction negotiations.
+@@ 2 § 7-7
+# The other party's right to cancel.
+If the bankruptcy estate does not enter into the debtor's agreement, or does not perform or provide security under § 7-5, the other party may cancel the agreement. The other party has the same right to cancel if the debtor during debt settlement proceedings does not perform or provide security under § 7-5. Default on the part of the debtor which is not directly connected with the insolvency may also be invoked by the other party as a ground for cancellation under the rules that apply to the agreement concerned.
+If the other party has, before the opening of debt settlement proceedings or bankruptcy, wholly or partly delivered its performance, the party concerned may, for the part delivered, cancel only if a valid reservation has been made concerning return of the performance or if the performance was a monetary performance. The other party is entitled only to a dividend on a monetary performance that is to be returned because of cancellation.
+@@ 3 § 7-8
+# The other party's claim for compensation.
+If an agreement lapses or is cancelled as a result of the opening of debt settlement proceedings or bankruptcy, the other party may claim to have its loss resulting from the agreement not being duly performed covered as a dividend claim.
+@@ 4 § 7-9
+# Duty to return.
+If the other party's performances have been handed over to the bankruptcy estate after the opening of the estate proceedings, the estate shall return the performance if it does not enter into the agreement under the foregoing rules.
+If the other party's performance has been handed over to the debtor after the opening of debt settlement proceedings, the debtor shall return the performance, make settlement in accordance with the contract or provide security for such settlement.
+@@ 5 § 7-10
+# Agreement on lease of real property in the event of bankruptcy.
+The bankruptcy estate enters, without a separate resolution, into agreements on the lease of real property that the debtor has concluded in connection with its business activity, if the debtor has taken up use before the opening of the administration of the estate. This nevertheless does not apply if the bankruptcy estate, no later than four weeks after the opening, declares that it will not enter into the agreement and places the leased property at the lessor's disposal within the time limit. Otherwise, § 7-6 first paragraph second sentence applies correspondingly.
+Even if the bankruptcy estate declares that it will not enter into the agreement, it must pay the rent as an obligation of the estate as regards the time from the opening of the administration of the estate until the declaration reaches the lessor, or until the later time when the leased property is placed at the lessor's disposal. If there are assets on the property that are included in the bankruptcy seizure, the leased property is not regarded as placed at the lessor's disposal before the assets have either been removed or abandoned. Otherwise, § 7-6 second paragraph applies correspondingly.
+The fact that the debtor has defaulted on its duty to pay rent does not give the lessor a right to demand eviction, unless a petition for eviction has been received by the enforcement officer or the district court before the opening of the administration of the estate.
+A provision in an agreement that a lease may not be transferred together with a transfer of the enterprise carried on in the premises is not binding on the bankruptcy estate.
+@@ 6 § 7-11
+# Position of employment contracts in the event of bankruptcy.
+The bankruptcy estate enters, without a separate resolution, into an employment contract with an employee in the debtor's business activity. This nevertheless does not apply if the bankruptcy estate, no later than three weeks after the opening of bankruptcy, declares that it will not enter into the employment contract. Such a declaration shall be in writing and may be given collectively for all employees by letter to the elected representatives or by notice posted at the workplace. The declaration shall also provide information on the employee's rights and duties in connection with the bankruptcy. The employee has a duty to be at the disposal of the bankruptcy estate in the period before the bankruptcy estate has decided the question of entering into the employment contract.
+If the bankruptcy estate enters into the employment contract, it becomes entitled and bound on the terms of the contract. Claims for wages and other remuneration are paid as claims against the estate from and including the opening of bankruptcy. The employee may nevertheless terminate the contract with one month's notice. The estate may withdraw from the employment contract with one month's notice. If the estate withdraws from the employment contract, the contract remains in existence until it is terminated under the ordinary rules of the employment relationship and the period of notice has expired. The remuneration is then paid as a dividend claim from the expiry of one month after the estate gave notice that it would withdraw from the employment contract. If the employee has performed work for the bankruptcy estate in this period, the remuneration is nevertheless covered as a claim against the estate.
+If the bankruptcy estate does not enter into the employment contract, the contract remains in existence until it is terminated under the ordinary rules of the employment relationship and the period of notice has expired. The remuneration is paid as a dividend claim from and including the opening of bankruptcy. Remuneration for work performed for the bankruptcy estate after the opening of bankruptcy is nevertheless covered as a claim against the estate.
+The employee has the right to take other work one month after the estate gave notice as mentioned in the second paragraph fourth sentence that it would withdraw from the employment contract, and during the period of notice under the third paragraph. The employee shall notify the estate as early as possible of taking up a new employment relationship. Other income the employee has had in the same period is deducted from the dividend claim to the extent that it replaces income in the debtor's service. If the employee has not obtained other work, a dividend may be claimed only if the employee has within 14 days registered with the Labour and Welfare Service as a job seeker, provided that the person concerned has had the opportunity to do so. A dividend may not be claimed if the employee does not accept an offer of suitable work.
+Employer's national insurance contributions are not payable on dividend payments relating to wages and other remuneration under the employment contract.
+@@ 7 § 7-12
+# Agreements on production royalties.
+If the debtor has undertaken to pay a charge (royalty) on its production, the claim for the charge for production that has been commenced before the opening of the administration of the estate and in which investments of significance have been made may be invoked only as a dividend claim, even if the production is completed or what is produced is sold by the bankruptcy estate or by the debtor after the opening of debt settlement proceedings. The bankruptcy estate or the debtor must nevertheless pay in full as much of the charge as corresponds to the contribution the other party has made after the opening of the bankruptcy or the debt settlement proceedings.
+@@ 8 § 7-13
+# Gifts.
+The right under a promise of a gift lapses if the donor opens debt settlement proceedings or goes bankrupt, and the gift has not been completed before the opening of the administration of the estate.
+If a completed gift is set aside, no dividend may be claimed on the value of the gift.
+@@ 9 § 7-14
+# Agreements on a right to enter into long-term power contracts etc.
+The provisions of this section apply to agreements on the purchase of power where the buyer carries on power-intensive industrial activity as further specified in regulations issued by the King, and the agreement has a term of seven years or more.
+An agreement that a person who, on the conclusion of the power contract, has given the seller a guarantee for the buyer's performance of a power contract as mentioned in the first paragraph shall, in the event of default, be able to enter into the power contract, transfer the buyer's contractual position to a new buyer or redeem the contract with the seller, may without a separate act of perfection be invoked against the buyer's estate, creditors pursuing individual enforcement and later-created rights in the buyer's contractual position. Such an agreement must be concluded no later than at the same time as the conclusion of the power contract. Any surplus after the guarantor's recourse claim with interest and costs has been covered accrues to the power buyer, the power buyer's estate or holders of other rights in the buyer's contractual position.
+The second paragraph applies correspondingly where a guarantor, on the conclusion of a power contract as mentioned in the first paragraph, has given a lender a guarantee for a loan agreement concluded by the buyer in order to prepay all or parts of the consideration under the power contract.
+@@ 10 § 8-1
+# Set-off. Main rule.
+A person who at the opening of the administration of the estate has a claim on the debtor that may be lodged in the estate may use it for set-off, at its full amount, against a claim which the debtor then has but which is included in the estate.
+Set-off may not take place if set-off, because of the nature of the claims, would be excluded even if the debtor were solvent. The fact that the counterclaim was originally for something other than money, or that the counterclaim falls due later than the debtor's claim, nevertheless does not exclude set-off. However, set-off may not be claimed when the debtor's claim had fallen due before the opening of the estate proceedings, while the counterclaim first falls due after this time.
+If under the foregoing rules set-off is excluded at one stage of the insolvency proceedings, set-off may not take place at a later time either.
+@@ 11 § 8-2
+# Set-off with claims that have belonged to a third party.
+A claim on the debtor that has been acquired from a third party by transfer or execution lien later than three months before the reference date may not be used for set-off against a claim that the debtor had when the other person acquired their claim. The same applies regardless of the time of the acquisition, if the acquirer at that time knew or ought to have known that the debtor was insolvent.
+If a claim on an insolvent debtor is transferred in such a way that the acquirer obtains a right of set-off, the estate may claim compensation from the transferor for the loss that the set-off entails, if the transferor at the time of the transfer knew or ought to have known that the debtor was insolvent and that the acquirer was indebted to the debtor.
+@@ 12 § 8-3
+# Set-off where the creditor has become indebted to the debtor in order to be able to set off.
+Set-off may not take place when the creditor has become indebted to the debtor in such circumstances that the incurring of the debt in connection with the set-off must be equated with a payment that may be set aside.
+@@ 13 § 8-4
+# Subordinated counterclaim.
+Subordinated claims may not be used for set-off, unless the ordinary claims are covered in full or the principal claim and the counterclaim arise from the same legal relationship.
+@@ 14 § 8-5
+# Conditional counterclaim.
+If a counterclaim that could otherwise be used for set-off is conditional, the creditor must on the due date pay its debt to the estate if the condition has not then been fulfilled. If the condition is fulfilled before the estate is taken up for closing, the creditor may, as a claim against the estate, demand payment of such an amount that the creditor is placed as if set-off had taken place.
+If, when the estate is taken up for closing, it is uncertain whether or when the condition will be fulfilled, § 133 first paragraph of the Act on debt settlement proceedings and bankruptcy applies correspondingly.
+@@ 15 § 8-6
+# Compensation for lost right of set-off.
+If the estate transfers a claim in such a way that a creditor loses the right to set off, the estate shall compensate the loss he thereby suffers.
+@@ 16 § 8-7
+# The right to a dividend in the case of joint and several liability.
+If several debtors are jointly and severally liable, the creditor's right to a dividend in a debtor's estate is not reduced by:
+1. part payment from a co-debtor who had the right to recover the amount paid from the debtor,
+2. part payment by dividend from a co-debtor's estate,
+3. part payment that the creditor has received from a co-debtor later than three months before the reference date.
+The part payment nevertheless reduces the creditor's right to a dividend to the extent that the co-debtor has had its recourse claim covered by the debtor, provided that the coverage is not set aside.
+The rules in this section do not give the creditor a right to be paid in total more than the highest amount on which the creditor may claim a dividend in a single debtor's estate, not including any dividend under § 9-7 no. 1.
+@@ 17 § 8-8
+# Recourse between the estates of the jointly and severally liable debtors.
+If the sum of the dividends the creditor may claim in the estates of the jointly and severally liable debtors exceeds the amount to which the creditor is entitled in total, the excess shall be distributed between the debtors or their estates, so that the amounts finally charged to each of them correspond, as far as possible, to what the one concerned should have borne according to the legal relations between them. Otherwise, no recourse may be invoked against the estates.
+@@ 18 § 8-9
+# The right to a dividend where both the principal claim and the recourse claim are lodged at the same time.
+When a claim and a claim for recourse from a co-obligor for the same claim are lodged in an estate, the dividend shall be calculated jointly for both claims. The person entitled to recourse may claim only the part of the dividend that remains after the common creditor has received what is due to that creditor. If several co-debtors have such a right to a dividend, the surplus after the common creditor has received full payment shall be distributed between them according to the principle in § 8-8.
+@@ 19 § 8-10
+# Set-off with and security for a recourse claim.
+If a co-debtor has security in the debtor's assets for its recourse claim, and the principal claim is lodged in the estate, the co-debtor's right to use the security is reduced by the amount paid to the creditor as a dividend on the part of the principal claim that corresponds to the secured part of the recourse claim.
+The rules in the first paragraph apply correspondingly where the co-debtor has the right to obtain coverage by set-off.
+@@ 20 § 8-11
+# The right to a dividend of a jointly and severally liable debtor who has paid the claim.
+A debtor who later than three months before the reference date has paid the claim has the same right to a dividend in the estate of a jointly and severally liable co-debtor as the creditor would have had if the creditor had not received payment.
+@@ 21 § 8-12
+# Distribution of the dividend between jointly and severally liable debtors who have paid the claim.
+If several debtors have together paid the claim, the dividend that they may claim in the estates of the co-obligors shall be distributed between them according to the principle in § 8-8.
+@@ 22 § 8-13
+# The right to a dividend when the creditor has a charge or other security right in a third party's assets.
+§§ 8-7 to 8-12 apply correspondingly in cases where the creditor has a charge or other security right in assets that on the reference date belong to a third party.
+@@ 23 § 8-14
+# The right to a dividend when the creditor has a charge in the debtor's assets.
+When the creditor has a charge, which the estate must respect, in assets that on the reference date belong to the debtor, a dividend may be claimed only on the part of the claim that is not covered by the charged asset. If the charged asset has been transferred to the chargee under the Bankruptcy Act § 117c, a dividend may be claimed only on the part of the claim that exceeds the calculated value at the time of the transfer.
+If at the time of the dividend payment it has not been established how large a part of the claim will be covered by the charged asset, there shall, when the chargee has lodged the claim, provisionally be set aside a dividend on what exceeds the part of the claim for which it is obvious that the charged asset will provide coverage.
+If the creditor also has a charge in assets that belong to the debtor, but in which the estate cannot have a right to seek coverage, the Mortgages and Pledges Act § 1-12 second paragraph applies correspondingly.
+@@ 24 § 8-15
+# The estate's right to demand that the debtor's charged assets be sold by forced sale through the enforcement authorities with extinguishing effect for uncovered charges
+The estate has the right at any time to demand that the estate's charged assets be sold through the enforcement authorities with extinguishing effect for uncovered charges. The provisions of the Enforcement Act § 8-16 first paragraph, § 10-6 cf. § 8-16 first paragraph, § 11-20 and § 12-6 cf. § 11-20 on the lowest bid that may be accepted do not apply in this case.
+Without the consent of the holders of rights in the charged asset who would in that event be affected, a sale as mentioned in the first paragraph may nevertheless not be carried out when it appears that the estate will not receive any share of the proceeds of sale, and when moreover the chargees either have no right to a dividend in the estate or have expressly waived this right, or when it is established that the estate will not be able to give any dividend to the chargees. The first sentence does not apply if the estate demands a forced sale in order to recover a statutory charge under the Mortgages and Pledges Act § 6-4.
+The rules in this section apply during bankruptcy and in the case of public administration of the insolvent estate of a deceased person.
+@@ 25 § 8-16
+# Redemption of chargees in the debtor's assets.
+A creditor who has a charge in the debtor's assets, and who has taken steps to recover its claim, has a duty at any time to allow itself to be redeemed wholly or partly by the estate. Redemption or other payment on the part of the estate does not give subsequent chargees a right to move up in priority.
+@@ 26 § 8-17
+# Right of retention and other security right.
+When the creditor has a right of retention or other security right, which the estate must respect, in assets that on the reference date belong to the debtor, §§ 8-14 to 8-16 apply correspondingly.
+@@ 27 § 9-1
+# Scope of the chapter.
+The rules in this chapter apply during bankruptcy and in the case of public administration of the insolvent estate of a deceased person.
+@@ 28 § 9-2
+# Claims against the estate and claims ranking equally with them.
+Before all other debt, reasonable costs of the debtor's funeral shall be covered. In the event of bankruptcy, this applies when the death has occurred before the opening of bankruptcy.
+After claims as mentioned in the first paragraph, the following claims shall be covered before other debt:
+1. the costs of the administration of the estate, including reasonable costs incurred by a petitioner in connection with a petition for a prohibition on disposal before bankruptcy if the petition has been granted, and reasonable costs in connection with a petition for the opening of bankruptcy, when the petition has not been decided or withdrawn before the opening of bankruptcy,
+2. other obligations incurred by the debtor's estate during the administration of the estate.
+To the extent that there are funds for it, the following are also covered:
+1. the costs of immediately preceding debt settlement proceedings or public administration of the debtor's estate as a deceased person;
+2. other obligations incurred by the debtor's estate with the permission of the debt settlement committee during immediately preceding debt settlement proceedings or with the consent of the court during public administration of the estate of a deceased person;
+3. claims as mentioned in § 9-4 incurred by the debtor's estate during immediately preceding debt settlement proceedings or during public administration of the estate of a deceased person, and claims that at such time have arisen from consumer purchases or other agreements with a consumer during continued operation of the debtor's business.
+@@ 29 § 9-3
+# Preferential claims of the first class.
+After the claims mentioned in § 9-2, the following claims shall be covered:
+1. Claims for wages or other remuneration for work in the debtor's service, except:
+a. remuneration as an elected officer when the debtor is an association or a foundation,
+b. remuneration to an employee who has had an ownership interest in the enterprise of at least 20 per cent,
+c. remuneration to an employee who has been general manager,
+d. remuneration to an employee who has been a board member, except the employees' elected representatives.
+The exceptions under letters b-d cover remuneration earned while the employee was in such a position. Remuneration under letters b and d may nevertheless be given preferential status if the employee shows on a balance of probabilities that he has not had significant influence over the operation of the enterprise. When the state has covered claims for remuneration as mentioned in letters c and d under the state wage guarantee scheme, cf. the Wage Guarantee Act § 1 fourth paragraph no. 1, or claims as mentioned in the Wage Guarantee Act § 1 fourth paragraph no. 2, the state's recourse claim against the estate has preferential status.
+The due date of the claim must not be further back than four months before the reference date. The preferential right is limited to wages for six months. For claims for remuneration other than fixed wages, the preferential right is limited to six times what the employee has on average earned per month in the last year before the reference date or in the part of it that the employee has been in the debtor's service. The rules in the second and third sentences nevertheless do not apply to an earned final settlement for piecework.
+The preferential right does not cover wages and other remuneration for work for a period of notice beyond the periods of notice that follow from the Working Environment Act § 15-3 first to fourth paragraphs, unless a longer period of notice follows from a collective agreement concluded earlier than six months before the reference date.
+The preferential right covers only what exceeds other income that the creditor has had in the same period, to the extent that it replaces income in the debtor's service. Unemployment benefit paid during unemployment under the National Insurance Act chapter 4 is not regarded in this connection as other income. A public authority may claim repayment by the estate of unemployment benefit paid, with the same preferential right as the claim it replaces.
+2. Claims for earned holiday pay for up to 30 months due to an employee who is not covered by no. 1 a-d. The claim must not have been earned further back than 24 months before the reference date, unless the due date of the claim is not further back than four months before the reference date. Holiday pay on a claim for wages or other remuneration for work is covered only to the extent that the claim has priority under no. 1 second, fourth and fifth paragraphs. For holiday pay on a claim for wages and other remuneration for work earned after the reference date, the claim must also have priority under no. 1 third paragraph second sentence.
+3. Claims on an employer for a pension and for compensation for loss of remuneration for work. The provisions of no. 1 apply correspondingly, nevertheless so that in total only claims under nos. 1 and 3 for up to six months may be covered.
+4. Claims for maintenance for a spouse or children relating to the last six months before the reference date.
+5. Claims under the provisions of legislation on liability for deduction of maintenance for a spouse or children, when the due date for payment of the amount is not further back than six months before the reference date.
+6. Interest up to the reference date and recovery costs relating to claims that have preferential status under nos. 1 to 5.
+Claims as mentioned in the first paragraph have preferential status even if the due date is further back than four months before the reference date if the creditor without undue delay:
+1. has sought recovery of the claim, but has not managed to obtain an execution lien that the estate must respect, or
+2. has taken steps as mentioned in the Bankruptcy Act § 63 to have bankruptcy opened in the debtor's enterprise, but has not within four months after the due date managed to submit a bankruptcy petition that is granted.
+The claims that have preferential status under this section rank equally among themselves.
+@@ 30 § 9-4
+# Preferential claims of the second class.
+After the claims mentioned in §§ 9-2 and 9-3, the following claims shall be covered:
+1. claims for tax to the state or a municipality on wealth or income;
+2. claims under the provisions of legislation on liability for tax deductions;
+3. claims for value added tax;
+4. claims for national insurance contributions to the National Insurance scheme.
+The ordinary due date of the claims must nevertheless not be further back than six months before the reference date. For advance tax for personal taxpayers, cf. the Tax Payment Act chapters 5 and 6, the time limit is two years. For advance tax for non-personal taxpayers, cf. the Tax Payment Act chapter 6, the time limit is one year. The preferential right does not cover tax that has been or could have been assessed by amendment of a tax assessment under the Tax Administration Act chapter 12.
+The claims that have preferential status under this section rank equally among themselves.
+To remedy negative consequences resulting from the outbreak of covid-19, the Ministry may in regulations make temporary exceptions from the preferential right under this section. Exceptions may be made wholly or partly, including being limited to reconstruction under the temporary Act on reconstruction to remedy financial problems resulting from the outbreak of covid-19.
+@@ 31 § 9-5
+# Preferential right on transfer of claims.
+When a preferential claim passes to a new creditor, the preferential right follows with it. Amounts that have been deducted from a claim with preferential status under § 9-3 and that relate to claims as mentioned in § 9-4 nevertheless have preferential status only under § 9-4. The rules in the preceding sentence do not apply to deductions made by the estate.
+On payment of preferential claims, the preferential right passes to any recourse claim that the person making the payment may obtain.
+@@ 32 § 9-6
+# Ordinary bankruptcy claims.
+After claims as mentioned in §§ 9-2 to 9-4 have been covered, the remaining claims, except claims as mentioned in § 9-7, are covered, ranking equally among themselves.
+@@ 33 § 9-7
+# Subordinated claims.
+After all other claims, the following claims shall be covered in the order stated below, with claims mentioned under the same number ranking equally among themselves:
+1. a. Interest which after the opening of the administration of the estate accrues on claims as mentioned in §§ 9-3, 9-4 and 9-6. The calculation is made at the same rate of interest for all claims. The interest is set by the King.
+b. Claims as mentioned in § 6-2 second paragraph.
+c. The part of a claim that corresponds to a promised discount in cases where the conditions for obtaining the discount have not been met. For cash discounts, this applies only to the part of the discount that exceeds 2 per cent of the amount of the claim.
+2. Claims which by agreement shall rank behind the other creditors, when nothing else follows from the agreement.
+3. Claims which for a reason other than those mentioned in this section shall rank behind the other creditors.
+4. a. Claims for additional tax imposed as a result of incorrect or incomplete information to the tax authorities, and other tax or duty claims of a corresponding nature.
+b. Coercive fines set pursuant to statute, criminal fines, disciplinary fines, contractual penalties to the extent that they are not compensation for loss suffered, and confiscation.
+5. Claims under a promise of a gift.

@@ -1,0 +1,313 @@
+@@ 0 heading
+Chapter I. General provisions.
+@@ 1 heading
+Chapter II. Special provisions for ships in the Norwegian International Ship Register.
+@@ 2 heading
+Chapter III. Regulations, penalties, deletion, etc.
+@@ 3 heading
+Chapter IV. Bareboat registration
+@@ 4 heading
+Chapter V. Commencement, etc.
+@@ 5 § 1
+# Conditions for registration.
+On application, mechanically propelled passenger ships, cargo ships and hovercraft, as well as drilling platforms and other mobile installations, may be registered in the Norwegian International Ship Register when they are not entered in the register of another country, and:
+1. the owner satisfies the nationality conditions in § 1 of the Maritime Code; or
+2. the owner, if the owner does not satisfy the nationality conditions in § 1 of the Maritime Code,
+a. is a limited liability company, public limited liability company or limited partnership with its head office in Norway; or
+b. is a shipowning partnership, with a managing owner who satisfies the provisions on managing owners in chapter 5 of the Maritime Code.
+3. The owner, if the owner does not satisfy the conditions in no. 1 or 2, has appointed a representative who is authorised to accept service of legal proceedings on behalf of the owner. The representative must meet the nationality requirements that apply to a managing owner in § 103 of the Maritime Code.
+The operation of ships registered pursuant to no. 2 or 3 above shall be managed by a Norwegian shipping company with its head office in Norway.
+The King may by regulations permit the registration of other vessels and installations.
+A ship that is regarded as Norwegian under § 1 first paragraph is nevertheless not regarded as Norwegian for as long as it is bareboat registered in another state in accordance with § 16.
+A ship that is entered in the ship register of another country is nevertheless regarded as Norwegian if it is bareboat registered in a Norwegian ship register in accordance with § 14.
+@@ 6 § 2
+# Registration authority. Call sign.
+The Norwegian International Ship Register is kept by the official whom the King designates.
+Ships registered in the Norwegian International Ship Register shall be assigned a call sign by the Ship Registers that differs clearly from call signs assigned to other Norwegian ships.
+@@ 7 § 3
+# Application of Norwegian law other than this Act.
+Norwegian law applies to every ship in the Norwegian International Ship Register unless otherwise expressly provided in or pursuant to statute.
+The King may make exceptions from the Maritime Code for ships in the Norwegian International Ship Register.
+@@ 8 § 4
+# Limitation of trading area.
+Ships registered in the Norwegian International Ship Register are not permitted to carry cargo or passengers between Norwegian ports or to sail on a regular route with passengers between a Norwegian and a foreign port. In this Act, an installation for oil and gas activities on the Norwegian continental shelf is also regarded as a Norwegian port.
+The King may by regulations lay down a trading area for ships registered in the Norwegian International Ship Register other than that stated in the first paragraph.
+For supply ships, auxiliary vessels, drilling platforms and other mobile installations registered in the Norwegian International Ship Register, the King may by regulations lay down the trading area.
+The prohibition in the first paragraph does not apply to ships in the Norwegian International Ship Register that are bareboat registered in another state under § 16.
+@@ 9 § 5
+# Fees.
+For registration or annotation in the Norwegian International Ship Register, a fee is payable as laid down by the King. The same applies to certificates of encumbrances relating to the Norwegian International Ship Register.
+Claims for registration fees and fees for transcripts, etc. connected with ships registered in the Norwegian International Ship Register constitute grounds for enforcement by attachment.
+@@ 10 § 6
+# Pay and working conditions.
+Working and pay conditions and other employment matters on ships in this register are laid down in a collective agreement that expressly states that it applies to such service. A collective agreement without such a statement does not apply to service on ships in this register.
+Norwegian trade unions have the right to take part in all negotiations on the conclusion of collective agreements. Collective agreements may be concluded with Norwegian and/or foreign trade unions.
+A collective agreement as mentioned in the first paragraph shall expressly state that the agreement is subject to Norwegian law and Norwegian courts. However, the parties to the collective agreement may depart from the provisions in the Act of 27 January 2012 no. 9 on labour disputes § 8 second and third paragraphs and chapters 3 to 5, if the collective agreement, instead of referring to Norwegian courts, expressly provides that disputes concerning the agreement shall be subject to the courts and procedural rules, including rules on mediation, of another country.
+An individual employment agreement for service on ships in this register shall expressly state that the agreement is subject to Norwegian law and Norwegian courts, but that legal proceedings against the shipping company in connection with the employee's service on the ship may be brought either before a Norwegian court or before a court in the country where the employee is domiciled. An agreement as mentioned in the first sentence does not prevent proceedings from being brought in another country when it follows from the 2007 Lugano Convention that there shall be a right to do so.
+@@ 11 § 7
+# Hours of work and hours of rest
+The Act on ship safety and security (Ship Safety and Security Act) §§ 23 and 24 apply to ships in this register.
+Hours of work beyond normal working hours shall be remunerated as laid down in an agreement between the parties.
+@@ 12 § 8
+# The Ship Labour Act
+The provisions in the Ship Labour Act §§ 3-3 to 3-8, § 4-2 third paragraph, § 4-6 first paragraph letter a, § 5-2 first paragraph second sentence and second and third paragraphs, § 5-3 second paragraph and third paragraph letters a to d, § 5-4, § 5-6 second paragraph, § 5-7, § 5-9, § 5-10, § 5-12, § 5 A-2, §§ 6-1 to 6-3, § 7-2, § 7-3, §§ 7-5 to 7-12, § 8-4 and § 11-2 may be departed from in a collective agreement.
+Expenses in connection with engagement and signing on shall be borne by the shipping company or other employer.
+@@ 13 § 9
+# Regulations and authority to obtain information.
+The King may issue regulations to supplement and implement the Act. The Ministry may in regulations lay down that any legal action concerning the correctness of decisions under § 12 second paragraph must be brought within a specific time limit from the time when notice of the setting of the time limit reached the party concerned.
+The Ministry may at any time require the employer to document the information that is necessary for the implementation and follow-up of the Act.
+@@ 14 § 10
+# Provisions that shall be available to the crew.
+The master shall ensure that a copy of this Act and of provisions issued pursuant to the Act is kept on board and is available to the crew. If the employment agreement refers to a collective agreement, the master shall ensure that a copy of it is kept on board for the use of the crew.
+@@ 15 § 11
+# Penalties.
+Any person who intentionally or with gross negligence materially contravenes the provisions in § 4 or regulations issued pursuant to those provisions, or the duty to produce documentation as mentioned in § 9 second paragraph, shall be punished by fines. Complicity is not punished.
+In assessing whether a contravention of the first paragraph is material, particular weight shall be given to the extent and effects of the contravention and the degree of fault shown.
+@@ 16 § 12
+# Deletion.
+If a ship has been registered on the basis of incorrect or incomplete information about matters of material importance to the right to registration, or if it does not at all times satisfy the conditions in § 1 first paragraph, the registrar may delete the ship from the register. Ships that have been granted permission under § 16 for temporary registration in the ship register of another country shall not be deleted from the ship register.
+The Ministry may decide that a ship shall be deleted from the register if:
+a. § 1 second paragraph, § 4 or § 5 has been contravened; or
+b. § 6 third and fourth paragraphs have been contravened; or
+c. the duty to produce documentation as mentioned in § 9 second paragraph has been contravened; or
+d. the duty to provide a guarantee or take out such insurance as mentioned in § 4-7 of the Ship Labour Act has been contravened.
+If an encumbrance on the ship is registered, the ship shall not be deleted under the first or second paragraph without the written consent of the holder of the right, but an annotation shall be made on the ship's folio in the register concerning the matter that should have led to deletion. In that case the encumbrance retains its priority, but new legal rights may not be registered.
+@@ 17 § 13
+# Administrative fine
+The Norwegian Maritime Authority may impose an administrative fine on an undertaking if the undertaking or someone who has acted on behalf of the undertaking has contravened the trading area limitations laid down in or pursuant to § 4.
+The Ministry may in regulations issue supplementary rules on the imposition and assessment of administrative fines, including rules on minimum and maximum amounts and on interest and fees if an administrative fine is not paid when due.
+@@ 18 § 14
+# Bareboat registration in the Norwegian International Ship Register
+Ships as mentioned in § 1 that are registered in the ship register of another country and are bareboat chartered by someone who meets the conditions in § 1 may be bareboat registered in the ship register for a period of up to ten years following a written request from the bareboat charterer. The period may not be longer than the duration of the bareboat charter party. If the consent under the second paragraph no. 3 is limited in time, permission under the first sentence shall apply for the same period, but not exceed ten years. The ship register may extend the period by up to five years at a time following a new written request from the bareboat charterer.
+Before the ship can be registered under the first paragraph, the bareboat charterer must produce the following documentation:
+1. a copy of the bareboat charter party,
+2. a transcript from the ship register in the primary state documenting who is the owner of the ship and all registered holders of rights,
+3. written consent to bareboat registration in a Norwegian ship register from the owner of the ship and all holders of rights, and
+4. documentation from the ship register in the primary state showing that the ship is temporarily permitted to be bareboat registered in the Norwegian International Ship Register and to sail under the Norwegian flag.
+Ships registered under this provision are subject to Norwegian jurisdiction and shall fly the Norwegian flag.
+Mortgages or other legal rights may not be annotated in respect of ships that are registered under the first paragraph.
+The Ministry may in regulations issue further rules on bareboat registration, including requirements for the bareboat charter party, documentation and procedure.
+@@ 19 § 15
+# Deletion of bareboat registered ships
+Ships that are registered under § 14 shall be deleted from the register when:
+a. the bareboat charter party ceases,
+b. the conditions for registration under § 14 first paragraph are no longer met,
+c. the registrar receives notice from the bareboat charterer or the owner of the ship that the ship shall be deleted from the register,
+d. the ship, under the law of the state of the primary register, no longer has the right to sail temporarily under the Norwegian flag,
+e. the registrar receives notice under § 13 second paragraph of the Maritime Code that a ship has been lost or has been broken up, or
+f. notice that a ship has been lost or has been broken up has not been given within the time limit under § 13 second paragraph of the Maritime Code, but the registrar becomes aware of the matter in another way. In that case, before the ship is deleted, the owner shall be given the opportunity to comment.
+@@ 20 § 16
+# Bareboat registration under a foreign flag
+On application from the owner of the ship, ships that are let on a bareboat charter party and are registered in the Norwegian International Ship Register may be granted permission for bareboat registration in a foreign ship register for a period of up to ten years. The period may not be longer than the duration of the bareboat charter party. The ship register may, following a written request from the owner of the ship, extend the period by up to five years at a time.
+For permission or an extension to be granted, the owner of the ship must produce the following documentation:
+1. a copy of the bareboat charter party,
+2. written consent to bareboat registration in the foreign ship register from the owner of the ship and all holders of rights in the ship, and
+3. documentation from the foreign ship register showing that the ship is permitted to be bareboat registered there.
+A ship that is bareboat registered under the first paragraph has the right to fly temporarily the flag of another country, and shall during this period not be regarded as Norwegian in accordance with § 1 of this Act. It does not have the right to fly the Norwegian flag and shall not be provided with a Norwegian certificate of nationality.
+Mortgages and other legal rights remain registered when the ship is registered in the ship register of another country under the first paragraph, and new mortgages and other legal rights may still be registered in the ship register.
+The Ministry may in regulations issue further rules on bareboat registration, including requirements for the bareboat charter party, documentation and procedure.
+@@ 21 § 17
+# Lapse of permission for bareboat registration
+The right to fly a foreign flag under § 16 lapses when the bareboat charter party ceases or the ship no longer has the right to sail temporarily under the flag of the foreign ship register. Notice of cessation shall be given by the owner of the ship as soon as possible and no later than 30 days after the cessation. The right to fly a foreign flag also lapses if notice has not been given within the time limit, but the registrar becomes aware of the matter in another way. In that case, before the right lapses, the owner shall be given the opportunity to comment.
+When the permission for bareboat registration lapses under the first paragraph, the ship has the right to fly the Norwegian flag again.
+@@ 22 § 18
+# Commencement.
+This Act enters into force on 1 July 1987.
+@@ 23 § 19
+# Repeal and amendment of other Acts and provisions.
+From the time the Act enters into force, the Acts mentioned below are amended as follows: – – –
+From the time the Act enters into force, the following are repealed: – – –
+@@ 24 heading
+Patient records and other treatment-related health registers
+@@ 25 heading
+Duty of confidentiality, right of access and right to object to the processing of health data
+@@ 26 heading
+Duties of the enterprise when processing health data
+@@ 27 heading
+Commencement, etc.
+@@ 28 § 1
+# Purpose of the Act
+The purpose of the Act is that the processing of health data shall take place in a manner that
+a. gives patients and users healthcare of good quality by making relevant and necessary data available to health personnel quickly and efficiently, while safeguarding protection against data being given to unauthorised persons, and
+b. ensures patients' and users' privacy, patient safety and right to information and participation.
+@@ 29 § 2
+# Definitions
+In this Act, the following definitions apply:
+a. healthcare: any act that has a preventive, diagnostic, therapeutic, health-preserving, rehabilitative or nursing and care purpose, and that is performed by health personnel, cf. the Health Personnel Act § 3 first paragraph
+b. health data: personal data concerning the physical or mental health of a natural person, including the provision of health services, which give information about the person's state of health, cf. the General Data Protection Regulation Article 4 no. 15
+c. processing of health data: any operation or set of operations performed on health data, whether automated or not, for example collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or all other forms of making available, alignment or combination, restriction, erasure or destruction, cf. the General Data Protection Regulation Article 4 no. 2
+d. treatment-related health register: a patient record and information system or another register, record or the like, in which health data are stored systematically so that data about the individual can be found again, and which is to provide a basis for healthcare or the administration of healthcare to individuals
+e. controller: the controller for the processing of health data under the General Data Protection Regulation Article 4 no. 7.
+@@ 30 § 3
+# Material scope
+The Act applies to all processing of health data that is necessary to provide, administer or quality-assure healthcare to individuals.
+For information that is subject to the duty of confidentiality under the Health Personnel Act § 21, and for information about deceased persons, the provisions in this Act on the processing of health data apply as far as appropriate.
+The King in Council may by regulations or individual decision decide that the Act shall apply in whole or in part to the processing of health data for purposes other than healthcare.
+@@ 31 § 5
+# Relationship to the General Data Protection Regulation and the Personal Data Act
+The General Data Protection Regulation and the Personal Data Act apply in so far as nothing else follows from this Act.
+@@ 32 § 6
+# Right to process health data
+Treatment-related health registers must have a legal basis in statute.
+Health data in treatment-related health registers may only be processed when this is necessary in order to provide healthcare, or for the administration, internal control or quality assurance of the healthcare.
+When health data are processed for internal control or quality assurance, the data shall as far as possible be processed without the data subject's name and national identity number being shown.
+@@ 33 § 7
+# Requirements for treatment-related health registers
+Treatment-related health registers shall support patient pathways in clinical practice and be easy to use and to navigate.
+Treatment-related health registers shall be designed and organised in such a way that requirements laid down in or pursuant to statute can be met. This applies, among other things, to rules on:
+a. the duty of confidentiality, cf. § 15,
+b. the prohibition against unlawful acquisition of health data, cf. § 16,
+c. the right to object to the processing of health data, cf. § 17,
+d. the right to information and access, cf. § 18,
+e. the duty of health personnel to keep records, cf. the Health Personnel Act § 39,
+f. making health data available, cf. §§ 19 and 20 and
+g. information security, logs and internal control, cf. §§ 22, 22 a and 23.
+The enterprise shall take into account the need for efficient interaction when procuring and further developing its treatment-related health registers.
+The Ministry may in regulations issue further provisions on a duty to have electronic systems, on the approval of software and certification and on the use of standards, standard systems, code sets and classification systems.
+@@ 34 § 8
+# Duty of enterprises to ensure that there are treatment-related health registers
+Enterprises that provide healthcare shall ensure that they have treatment-related health registers for the performance of the duty of health personnel to keep records, cf. the Health Personnel Act § 39.
+The Ministry may issue regulations providing that enterprises that provide health and care services under the Specialist Health Services Act, the Health and Care Services Act, the Pharmacy Act and the Dental Health Services Act shall adopt the following national e-health solutions in the enterprise:
+a. the health network: national infrastructure with common services and common components for the exchange of information with enterprises in the health and care sector
+b. the national summary care record established under § 13
+c. the electronic communication chain for the transfer of prescription information established under § 12.
+The Ministry may also issue regulations providing that enterprises mentioned in the second paragraph shall make digital services available on a national portal for residents.
+The Ministry may issue regulations on:
+a. payment for the use of the health network
+b. a duty for regional health authorities and municipalities to pay for the national e-health solutions mentioned in the second and third paragraphs being made available to enterprises in the health and care services or to the general public
+c. a duty for pharmacies and suppliers of medical dressings and appliances that have made the solution mentioned in the second paragraph letter c available in the enterprise to pay for the solution
+d. the detailed content of the duty to pay and of the solutions, who is the controller, and the responsibility of state undertakings for offering the solutions.
+The total payment by the enterprises shall not exceed the costs of the management and operation of the solutions.
+Regulations on the duty of the municipalities under the second and third paragraphs may not be laid down until a substantial proportion of the municipalities have made available or adopted the solution in question.
+@@ 35 § 9
+# Cooperation between enterprises on treatment-related health registers
+Two or more enterprises may cooperate on treatment-related health registers, cf. § 8. The enterprises shall in that case enter into a written agreement on
+a. what the cooperation covers,
+b. how the rights of the patient or user shall be safeguarded,
+c. how the health data shall be processed and secured, also in the event of changes in or cessation of the cooperation, and
+d. the responsibility as controller.
+The Ministry may by regulations or individual decision lay down conditions for such cooperation.
+@@ 36 § 9a
+# Treatment-related health register of interpreted genetic variants
+Enterprises that carry out examinations under the Biotechnology Act § 4-1, § 5-1 second paragraph letter a or § 5-1 second paragraph letter b may cooperate on the establishment of a treatment-related health register of interpreted genetic variants. Directly personally identifiable data, such as name or national identity number, may not be processed in the register. The data may be made available to the register notwithstanding the duty of confidentiality.
+The purpose of the processing of the health data shall be to provide and quality-assure healthcare to patients who can be linked to an interpreted gene variant. The first paragraph does not provide a basis for the establishment of a health register of genomes or exomes. It is not permitted to use the data in the register to reconstruct all or parts of genomes or exomes.
+The health data may be processed without the consent of the data subject, but the data subject has the right to object to the processing. The controller shall ensure that the data subject, as soon as possible after the data have been collected, receives the information necessary for the person to gain insight into what the right to object to the processing of the data entails.
+The health data may, in accordance with the purpose in the second paragraph and notwithstanding the duty of confidentiality, be made available from the register if the person who is given access to the data
+a. is subject to a statutory duty of confidentiality,
+b. shows that the processing will have a legal basis under the General Data Protection Regulation Articles 6 and 9 and
+c. has given an account of which appropriate technical and organisational measures will be taken to safeguard information security.
+The controller shall assess whether the conditions for making the data available are met.
+The Ministry shall issue regulations on which health data may be processed in a register on the basis of the first paragraph and on the manner and form in which the data shall be made available to the register.
+@@ 37 § 10
+# Establishment of national treatment-related health registers and national data infrastructure
+The King in Council may issue regulations on the establishment of national treatment-related health registers that in specific areas replace registers under §§ 8 and 9.
+The King in Council may issue regulations on national data infrastructure for digital interaction. The data infrastructure may include health data and other personal data that are used in interaction between health personnel in order to provide, administer or quality-assure healthcare. The data infrastructure may make available health data and other personal data that are necessary to provide, administer or quality-assure healthcare.
+The regulations under the first and second paragraphs shall contain further provisions on the operation, processing and securing of the health data, on the responsibility as controller, on access control and on how the rights of the patient or user shall be safeguarded.
+@@ 38 § 11
+# Systems for case processing, administration, etc. of healthcare
+In the case processing, administration, settlement and implementation of healthcare, decisions may be made that are based solely on automated processing of health data or other personal data, when the decision has little intrusive effect on the individual.
+Directly identifiable health data may be processed in closed test environments in order to develop and test treatment-related health registers if it is impossible or disproportionately difficult to achieve the purpose by using pseudonymous, anonymous or fictitious data.
+The King in Council may issue regulations on the processing of health data and other personal data, also with the use of automated decisions, for the case processing, administration, settlement and implementation of healthcare to individuals. The regulations may contain further provisions on the processing of the data, which data may be processed, whose data may be processed, the right of the individual to object to the processing of the data and on the responsibility as controller. The regulations may permit automated decisions to be made even if the decision does not have little intrusive effect on the individual.
+The duty of confidentiality does not prevent the processing of the data. The health data may be processed regardless of consent from the patient. The degree of personal identification shall not be greater than necessary for the purpose in question. Data on diagnosis or illness may only be processed when this is necessary to achieve the purpose of the processing of the data.
+@@ 39 § 12
+# The Prescription Intermediary
+The King in Council may issue regulations with further provisions on the processing of health data in the national database for prescriptions (the Prescription Intermediary (Reseptformidleren)).
+The data may be processed without the consent of the patient.
+The regulations shall contain further provisions on the purpose of the processing of the data, which data shall be processed, and who is the controller of the data.
+@@ 40 § 13
+# National summary care record
+The King in Council may issue regulations on the processing of health data in the national summary care record.
+The national summary care record is a central treatment-related health register that extends across enterprises. The record shall contain a limited set of relevant health data that are necessary to provide sound healthcare.
+Data may be recorded and otherwise processed without the consent of the patient. The data subject has the right to object to health data being processed in the register.
+Health personnel with an official need in the provision of healthcare may, with the consent of the data subject, be given access to necessary and relevant health data from the national summary care record. Consent means any freely given, specific, informed and unambiguous indication of the patient's wishes by which the person, by a statement or by a clear affirmative action, gives consent to such access being given, cf. the General Data Protection Regulation Article 4 no. 11. When it is necessary in order to provide sound healthcare, the King in Council may in regulations make exceptions from the requirement of consent. In the case of exceptions from consent, the Health Personnel Act § 25 first paragraph and § 29 apply correspondingly.
+The King in Council may in regulations issue further provisions on the content of the summary care record, the operation of the summary care record and the processing of the health data. This includes, among other things, which data shall be processed, who is the controller, rules on erasure, access and access control, and the rights of the patient.
+@@ 41 § 14
+# Recording and reporting of health data
+Enterprises and health personnel that offer or provide services covered by the Pharmacy Act, the Public Health Act, the Health and Care Services Act, the Medicines Act, the Infection Control Act, the Specialist Health Services Act or the Dental Health Services Act have a duty, notwithstanding the duty of confidentiality, to record or report data as provided in regulations under §§ 11 to 13.
+The King may in regulations issue further provisions on the collection of health data for registers covered by §§ 11 to 13, among other things on time limits, requirements as to form, the use of reporting forms and standards.
+The recipient of the data shall notify the person who has recorded or reported the data if the data are deficient.
+@@ 42 § 15
+# Duty of confidentiality
+Any person who processes health data under this Act has a duty of confidentiality under the Health Personnel Act §§ 21 et seq. Others who gain access to or knowledge of health data from a treatment-related health register have the same duty of confidentiality.
+@@ 43 § 16
+# Prohibition against unlawful acquisition of health data
+It is prohibited to read, search for or in any other way acquire, use or possess health data from treatment-related health registers unless this is justified by healthcare to the individual or the administration of such services, or has a specific legal basis in statute or regulations.
+@@ 44 § 17
+# Right to object to the processing of health data
+The patient or user may object to
+a. health data in a treatment-related health register established on the basis of §§ 8 to 10 being made available to health personnel under § 19, cf. the Health Personnel Act § 29 and the Patients' and Users' Rights Act § 5-3,
+b. data on user fees paid in connection with decisions on exemption cards and reimbursement being recorded automatically in a system established on the basis of § 11, and
+c. health data being recorded or processed in other ways in the national summary care record established on the basis of § 13.
+d. health data being recorded or processed in other ways in a register established on the basis of § 9 a.
+The rules on competence to make decisions in the Patients' and Users' Rights Act §§ 4-3 to 4-7 apply correspondingly to the right to object to the processing of the data.
+@@ 45 § 18
+# Information and access
+The patient or user has the right to information and access in accordance with § 22 a, the Patients' and Users' Rights Act § 3-6 third paragraph and § 5-1 and the General Data Protection Regulation Articles 13 and 15.
+When it is necessary in order to give access, the controller may obtain personal data from the National Population Register. This applies regardless of whether the data are subject to a duty of confidentiality under the Population Register Act.
+The King may in regulations issue further provisions on the right of access to treatment-related health registers.
+@@ 46 § 19
+# Health data in connection with healthcare
+Within the limits of the duty of confidentiality under the Health Personnel Act, the controller shall ensure that relevant and necessary health data are available to health personnel and other cooperating personnel when this is necessary to provide, administer or quality-assure healthcare. The personnel may, within the limits of this duty of confidentiality, process the data in so far as this is necessary to provide, administer or quality-assure healthcare.
+Unless otherwise laid down in or pursuant to statute, the controller shall decide in what manner the data shall be made available. The data shall be made available in a manner that safeguards information security.
+The Ministry may in regulations issue further provisions on how health data in treatment-related health registers may be made available.
+@@ 47 § 20
+# Health data for purposes other than healthcare
+The controller may make health data available for purposes other than healthcare when the individual consents or this is laid down in or pursuant to statute. Consent means any freely given, specific, informed and unambiguous indication of the data subject's wishes by which the person, by a statement or by a clear affirmative action, gives consent to the processing of health data relating to that person, cf. the General Data Protection Regulation Article 4 no. 11.
+@@ 48 § 21
+# Personal data from the National Population Register
+The controller may obtain personal data from the National Population Register when this is necessary to fulfil the controller's duties under the Act. This applies regardless of whether the data are subject to a duty of confidentiality under the Population Register Act.
+When it is necessary in order to perform tasks that the health and care services or the health and care administration are required to perform by statute or regulations, Norsk helsenett SF may
+a. obtain personal data from the National Population Register notwithstanding the duty of confidentiality, process the data and combine the data with other necessary data
+b. share data as mentioned in letter a with enterprises in the health and care services and the health and care administration.
+The Ministry may issue regulations on the responsibility as controller and the processing of data under the second paragraph.
+@@ 49 § 22
+# Technical and organisational security measures
+The controller and the processor shall implement necessary technical and organisational measures to safeguard security in the processing of personal data. The measures shall be appropriate to the risk involved in the processing of the personal data, cf. the General Data Protection Regulation Article 32. The controller and the processor shall also carry out risk assessments of the network and information systems that are used to deliver services in accordance with this Act.
+The security measures shall be proportionate and adapted to the risk. In assessing what constitutes an adequate level of security, account shall be taken of the privacy of the individual, critical functions of society, the ability of the health and care services to perform their tasks and technological developments.
+The controller and the processor shall implement measures to prevent, detect and reduce the consequences of harmful incidents. This includes measures such as access management, logging and subsequent checks. The controller and the processor may require an exhaustive and extended police certificate, cf. the Police Databases Act § 41 no. 2, from persons who are to have privileged access to network and information systems.
+The Ministry may in regulations lay down further requirements for technical and organisational security measures.
+@@ 50 § 22a
+# Documentation of making data available
+The making available of health data under this Act and the Health Personnel Act shall be documented in a log or in the patient's record. In a log, information shall be documented at least on:
+a. the identity and the organisational affiliation of the person who receives the health data
+b. the basis for making the data available
+c. the period of time for which the data are made available
+d. which data or documents are made available.
+The data subject has the right of access to the documentation.
+If the overview shows that someone has unlawfully retrieved record data, the enterprise from which the data were retrieved and the data subject shall be notified, cf. the General Data Protection Regulation Articles 33 and 34.
+The Ministry may issue regulations on the documentation of making health data available.
+@@ 51 § 23
+# Internal control
+The controller shall implement technical and organisational measures to ensure and demonstrate that the processing is performed in accordance with the General Data Protection Regulation, the Personal Data Act and this Act, cf. the Regulation Article 24.
+The controller shall document the measures. The documentation shall be available to the staff of the controller and of the processor. The documentation shall also be available to the supervisory authorities.
+The Ministry may in regulations issue further provisions on internal control.
+@@ 52 § 24
+# Transfer or cessation of an enterprise
+On the transfer or cessation of an enterprise, a treatment-related health register may be transferred to another enterprise. The individual patient or user may object to the transfer of his or her record and instead require that the register be transferred to another specified enterprise. If it is practically possible, the patient or user shall be made aware of this right.
+The Ministry may in regulations issue further provisions on the transfer of health data on the cessation or transfer of an enterprise.
+@@ 53 § 25
+# Duty of preservation or erasure
+Health data shall be kept until, in view of the nature of the healthcare, it is no longer assumed that they will be needed. The same applies to data on who has had access to or been given health data that are linked to the name or national identity number of the patient or user.
+If the data are not thereafter to be preserved under the Archives Act or other legislation, they shall be erased.
+The King may in regulations issue further provisions on the preservation or erasure of data as mentioned in the first paragraph.
+@@ 54 § 26
+# Supervision
+The Norwegian Data Protection Authority supervises compliance with the Act and regulations issued pursuant to the Act. This does not apply to supervisory tasks that rest with the Norwegian Board of Health Supervision or the county governor under the Health Supervision Act.
+@@ 55 § 30
+# Penalty for breach of the duty of confidentiality
+Contravention of § 15 on the duty of confidentiality is punished under the Penal Code § 209, nevertheless such that complicity is also punished.
+@@ 56 § 30a
+# Penalty for unlawful acquisition of health data
+Any person who intentionally or with gross negligence contravenes the prohibition in § 16 against unlawful acquisition of health data shall be punished by fines or imprisonment for up to one year.
+Gross unlawful acquisition of health data is punished by imprisonment for up to three years. In deciding whether the unlawful acquisition of health data is gross, particular weight shall be given to
+a. the risk of serious harm or inconvenience to the patient or user
+b. whether there is an intended gain from the contravention
+c. the duration and extent of the contravention
+d. the fault shown
+e. whether the act was committed by someone on whom a criminal sanction has previously been imposed for similar acts.
+@@ 57 § 32
+# Commencement
+The Act enters into force from the time the King decides. The King may decide that the individual provisions of the Act shall enter into force at different times.
+@@ 58 § 33
+# Continuation of regulations
+Regulations issued pursuant to the Act of 18 May 2001 no. 24 on health registers and the processing of health data also apply after this Act has entered into force.

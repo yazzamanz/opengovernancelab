@@ -1,0 +1,367 @@
+@@ 0 heading
+General provisions.
+@@ 1 heading
+Prohibition of advertising.
+@@ 2 heading
+Penalties and administrative fines
+@@ 3 heading
+Commencement of the Act.
+@@ 4 heading
+Import and export.
+@@ 5 heading
+Sale of alcoholic beverages.
+@@ 6 heading
+II. Sale of alcoholic beverages in groups 2 and 3.
+@@ 7 heading
+III. Sale of alcoholic beverages in group 1.
+@@ 8 heading
+Municipal serving licences.
+@@ 9 heading
+State serving licences.
+@@ 10 heading
+Production
+@@ 11 heading
+Fees, duties and use of the profits of AS Vinmonopolet
+@@ 12 heading
+Special requirements and prohibitions.
+@@ 13 § 1-1
+# Purpose of the Act.
+The regulation of the import of and trade in alcoholic beverages under this Act has as its aim to limit to the greatest possible extent the harm to society and individuals that the use of alcohol may entail. As part of this, the Act aims to limit the consumption of alcoholic beverages.
+@@ 14 § 1-2
+# Scope of the Act.
+The Act applies to import to, export from, and trade in alcoholic beverages in Norway.
+The Ministry may issue regulations on the application of the Act to Svalbard, Jan Mayen and the continental shelf and may lay down special rules having regard to local conditions.
+@@ 15 § 1-3
+# Definitions
+In this Act, alcoholic beverage is used as a common term for beverages containing more than 2.5 per cent alcohol by volume, nevertheless such that the age limit provision in § 1-5 also applies to beverages between 0.7 and 2.5 per cent alcohol by volume.
+In this Act, the following terms mean:
+- alcohol-free beverage: beverage containing less than 0.7 per cent alcohol by volume
+- low-alcohol beverage: beverage containing from and including 0.7 up to and including 2.5 per cent alcohol by volume
+- alcoholic beverage in group 1: beverage containing more than 2.5 and at most 4.7 per cent alcohol by volume
+- alcoholic beverage in group 2: beverage containing more than 4.7 and less than 22 per cent alcohol by volume
+- alcoholic beverage in group 3: beverage containing from and including 22 up to and including 60 per cent alcohol by volume
+Spirits means beverages containing produced alcohol, undiluted or mixed with other products. Any beverage containing 22 per cent alcohol by volume or more is regarded as spirits.
+Liquids which, because of denaturing or for other reasons, are unsuitable as an intoxicant are not regarded as alcoholic beverages under this Act, nor are liquids to which only the quantity of alcohol necessary for dissolution or preservation has been added.
+The provisions of this Act do not apply to alcohol which, pursuant to another Act, is sold, purchased, handed over or sent for medical or technical or scientific use, or to spirit for disinfection use.
+The Ministry may issue regulations on which products containing alcohol shall be regarded as alcoholic beverages, and on which alcoholic beverages shall be regarded as spirits. In cases of doubt, the Ministry may decide the questions with binding effect.
+@@ 16 § 1-4
+# Definition of sale, serving and wholesale
+Sale means the transfer of alcoholic beverages to a consumer for consideration for drinking outside the place of sale.
+Serving means sale for drinking on the premises. It is also regarded as serving when the licence holder knows that drinking takes place in parts of his building that are at his disposal, or in other places in his possession, or on the immediate appurtenances of the building.
+Wholesale means the transfer of alcoholic beverages for consideration which is not covered by the first and second paragraphs.
+@@ 17 § 1-4a
+# Licence requirement
+Sale, serving and production of alcoholic beverages may only take place on the basis of a licence under this Act.
+@@ 18 § 1-4b
+# Licence holder
+A licence under this Act is granted to the person for whose account the enterprise is operated.
+@@ 19 § 1-4c
+# Duty to register – wholesale of alcoholic beverages
+Wholesale of alcoholic beverages may only take place on the basis of registration with the tax authorities as an enterprise liable to duty. Wholesale of goods on which excise duty has been paid may nevertheless take place on the basis of registration under this Act in accordance with regulations issued by the Ministry.
+Wholesale of alcoholic beverages which is not to a buyer abroad may only be made to a person who holds a licence for retail sale, serving or production of the beverage concerned, or who may engage in wholesale. Wholesale may nevertheless not be made to a person who only holds a licence for sale or serving on a single specified occasion, unless the manager and deputy have documented knowledge of the Alcohol Act and provisions issued pursuant to it, or to a person who holds an ambulatory serving licence. The seller has a duty to make certain that the buyer has the necessary licence or may engage in wholesale.
+The Ministry may issue regulations on the right of a person who engages in wholesale to use alcoholic beverages as gifts, pay or dividend, and to sell alcohol to employees for their own use.
+Wholesale shall be conducted in such a way that the conditions mentioned in this Act and in provisions issued pursuant to the Act are fulfilled at all times, and otherwise in a proper manner. The Ministry may issue regulations on the content of the duty to ensure that the activity is conducted in accordance with provisions issued in or pursuant to the Act.
+Control of the conduct of wholesale is the responsibility of the tax authorities.
+@@ 20 § 1-5
+# Age limits
+Sale, serving or handing over of alcoholic beverages in group 3 may not be made to anyone who is under 20 years of age.
+Sale, serving or handing over of low-alcohol beverages and alcoholic beverages in groups 1 and 2 may not be made to anyone who is under 18 years of age.
+A person who sells, hands over or serves alcoholic beverages in group 3 must have reached the age of 20, and a person who sells, hands over or serves low-alcohol beverages and alcoholic beverages in groups 1 and 2 must have reached the age of 18. This nevertheless does not apply to the sale of low-alcohol beverages when a person over 18 years of age has daily supervision of the sale. The Ministry may issue regulations on exceptions from the age limit provisions for persons with a trade certificate if the trade certificate has a natural connection with sales and serving activities and the training provides sufficient instruction in the alcohol legislation. The Ministry may issue regulations on exceptions from the age limit provisions for apprentices and others under training.
+The Ministry may issue regulations on the age limit for the import of alcoholic beverages.
+@@ 21 § 1-6
+# The licence period.
+A municipal licence for the sale of alcoholic beverages in groups 2 and 3 may be granted for 4 years at a time, and shall expire no later than 30 September of the year after a new municipal council takes office.
+A municipal licence for the sale of alcoholic beverages other than those mentioned in the first paragraph and for the serving of alcoholic beverages may be granted for periods of up to 4 years, and shall expire no later than 30 September of the year after a new municipal council takes office. Such licences may also be granted for a specified part of the year, and for a single specified occasion.
+The municipality may decide that licences under the first and second paragraphs shall nevertheless not expire, but continue to apply for a new period of up to four years, expiring no later than 30 September of the year after a new municipal council takes office. The municipality may decide that no licences shall expire or lay down further guidelines on the licences for which renewal must be applied for. In laying down these guidelines, the municipality may attach weight to the same circumstances as when considering a new application, cf. § 1-7a . Instead of requiring renewal, the municipality may amend or lay down new conditions for licences to the same extent as when considering a new licence, cf. §§ 3-2 and 4-3 .
+Decisions under the third paragraph may only be made if the municipality, after the municipal election, has carried out a review of the alcohol policy in the municipality, including an assessment of the licensing policy.
+State serving licences are granted until further notice.
+State production licences are granted until further notice, but may, if special circumstances so indicate, be granted for a specified period.
+If the question of renewal of a licence granted has not been finally decided by the expiry of the licence period, the licence remains valid until the end of the month in which a final decision on a new licence is made, but nevertheless not beyond 3 months from the beginning of the new licence period.
+@@ 22 § 1-7
+# Licence for sale and serving
+A licence for sale and serving is granted by the municipality unless a State licence is granted under chapter 5 . A licence for serving on trains or on board ships that are not covered by the State licensing authority under § 5-2 is granted by the municipality which the ship or train has as the base for its activity. When such an activity has several municipalities as its area of operation, a licence must be granted by all the municipalities.
+Before the municipal council decides the application, a statement shall be obtained from the social services and the police. A statement may also be obtained from the tax and duty authorities. In municipalities that have a military training area, a statement shall be obtained from the military unit concerned.
+The municipality may order the applicant to document the information that is necessary to be able to determine whether the requirements in §§ 1-7b and 1-7c are fulfilled, including, where necessary, ordering the applicant to present a financing plan, operating budget and liquidity budget for the enterprise.
+Notification of licences granted is sent to the police and the tax and duty authorities.
+The municipality may delegate the licensing authority to an inter-municipal association. Decisions made by the inter-municipal association may be appealed to the appeals body of the host municipality.
+@@ 23 § 1-7a
+# The municipality's exercise of discretion when considering an application for a licence for sale or serving, etc.
+In assessing whether a licence should be granted, the municipality may, among other things, attach weight to the number of places of sale and serving, the character of the place, its location, target group, traffic and public order conditions, business policy considerations and consideration for the local environment otherwise. Weight may also be attached to whether the licence applicant and persons mentioned in § 1-7b first paragraph are suited to hold a licence.
+The municipality may decide that no more than a specified number of licences for sale or serving shall be granted.
+@@ 24 § 1-7b
+# Requirements as to conduct
+The licence holder and persons who have substantial influence on the enterprise must have shown irreproachable conduct in relation to the alcohol legislation and provisions in other legislation that are connected with the purpose of the Alcohol Act, as well as the tax, duty and accounting legislation.
+A person who owns a substantial part of the enterprise or of a company that operates the enterprise, who receives a substantial part of its returns or who by virtue of his or her position as a manager has substantial influence on it, will always be deemed to have substantial influence on the enterprise.
+In assessing whether a person has substantial influence on the enterprise, account may also be taken of the influence on the enterprise of the person's related parties. Related parties means
+1. spouse or person with whom the person concerned lives in a relationship resembling marriage
+2. relatives in direct ascending or descending line, and siblings
+3. spouse of, or person who lives in a relationship resembling marriage with, a person mentioned in number 2
+In assessing the conduct of the licence holder and other persons under the first paragraph, account may not be taken of circumstances that are more than 10 years old.
+The Ministry may issue regulations on the content and documentation of the conduct requirements.
+The conduct requirements do not apply to a licence for AS Vinmonopolet, to the right to engage in wholesale under § 1-4c , or to a licence under § 5-3 and chapter 6 .
+@@ 25 § 1-7c
+# Manager and deputy
+For each licence, a manager with a deputy shall be designated, who must be approved by the licensing authority. Exceptions may be made from the requirement of a deputy when it would be unreasonable, among other things having regard to the size of the place of sale or serving. The requirement of a manager and deputy does not apply to a licence for AS Vinmonopolet and to a State licence under chapter 6 .
+The manager and deputy must be employed at the place of sale or serving or work in the enterprise by virtue of ownership. Only a person who has managerial authority over the sale or serving, including responsibility for supervising the exercise of the licence, may be designated as manager. In the manager's absence, the manager's duties rest with the deputy. The licence holder must immediately apply for approval of a new manager if the manager leaves.
+The manager and deputy must be over 20 years of age and have documented knowledge of the Alcohol Act and provisions issued pursuant to it. The documentation requirement does not apply when a licence is granted for a single specified occasion under § 1-6 second paragraph and an ambulatory licence under § 4-5 .
+The manager and deputy must have shown irreproachable conduct in relation to the alcohol legislation and provisions in other legislation that are connected with the purpose of the Alcohol Act.
+In assessing the conduct of the manager and deputy under the fourth paragraph, account may not be taken of circumstances that are more than 10 years old.
+At the request of the licensing authority, the manager and deputy have a duty to prove their identity.
+The Ministry may issue regulations on the content and documentation of the conduct and qualification requirements, including on payment for taking a test. The Ministry may issue regulations on the further content of the duty of the manager and deputy to ensure that the licence is exercised in accordance with provisions issued pursuant to this Act.
+@@ 26 § 1-7d
+# Municipal alcohol policy action plan
+The municipality shall prepare an alcohol policy action plan. The Ministry may issue regulations on the content of the municipal alcohol policy action plan.
+@@ 27 § 1-7e
+# Requirements for a licence under § 4-2 third paragraph
+A licence under § 4-2 third paragraph may only be granted if the production is to take place at the place of serving, and the production and the serving will form part of the overall character of the place and the food and drink it offers.
+@@ 28 § 1-7f
+# Requirements for a licence under § 3-1b and § 3-1c first paragraph second sentence
+A licence under § 3-1b may only be granted if the production is to take place at the place of sale, and the production and the sale will form part of the overall character of the place and the goods it offers for sale.
+A licence under § 3-1b first paragraph second sentence and second paragraph and a licence under § 3-1c first paragraph second sentence for alcoholic beverages in group 2 may only be granted for up to 15,000 litres per year and on the following conditions:
+1. The alcoholic beverage must be covered by the product list in the commentary to heading 22.06 of the Customs Tariff and may not have spirits added or be mixed with products containing alcohol outside the product list in the commentary to heading 22.06 of the Customs Tariff.
+2. At least one third of the ingredients that give the product its character must be of the producer's own production.
+@@ 29 § 1-7g
+# Sale and serving in the same premises
+A licence for sale and serving may not be granted for the same premises unless the conditions in § 3-1c are fulfilled.
+@@ 30 § 1-8
+# Revocation of sales and serving licences
+The municipal council may, during the licence period, revoke a licence for the rest of the licence period, or for a shorter time, if the conditions in § 1-7b are no longer fulfilled, or if the licence holder does not fulfil his or her obligations under this Act or provisions issued pursuant to it. The same applies in the event of contravention of provisions issued in or pursuant to other legislation when the provisions are connected with the purpose of this Act.
+A licence may also be revoked if repeated dealing in narcotics takes place at the place of serving, or if repeated discrimination on grounds mentioned in § 186 of the Penal Code takes place at the place of serving.
+The Ministry lays down in regulations further provisions on the revocation of licences under the first and second paragraphs, including rules on case processing and standardised sanctions for different types of contraventions.
+A licence may be revoked if it has not been used during the last year. The Ministry issues regulations on the delimitation and supplementing of the right of revocation under this paragraph.
+State serving licences may be revoked by the Ministry at any time, even if the conditions under the first paragraph are not met.
+@@ 31 § 1-8a
+# Right of the police to close premises
+The police may close a place that engages in the sale or serving of alcoholic beverages without having a licence.
+The police may close a place of sale or serving for up to two days when it is necessary to prevent disturbance of public peace and order, to safeguard the safety of individuals or the general public or to avert or stop offences.
+@@ 32 § 1-9
+# Control of sales and serving licences
+Control of the exercise of a municipal licence for the serving of alcoholic beverages, a municipal licence for the sale of alcoholic beverages other than by Vinmonopolet and a State licence under § 5-3 first paragraph is the responsibility of the municipality.
+Control of the exercise of a State licence under §§ 5-2 and 5-3 second paragraph is the responsibility of the Ministry.
+The licensing authority may at any time demand access to the premises and accounts of the place of sale and serving, including demanding to receive necessary information on accounts and operations from the licence holder. The licence holder has a duty, without compensation or consideration, to hand over necessary product samples to the licensing authority.
+The Ministry may issue regulations on control of sale and serving and on the exercise of the control.
+The Ministry may issue regulations on internal control to ensure that requirements laid down in or pursuant to this Act are complied with.
+@@ 33 § 1-10
+# Transfer, death and bankruptcy
+The licence lapses on transfer of the enterprise. The same applies on transfer of all or a dominant proportion of the shares or units in a company that owns such an enterprise. The enterprise may nevertheless continue on the previous licence for up to three months, provided that the licensing authority has been notified of this and a new licence is applied for without undue delay, and no later than within 30 days, after the transfer. If an application for a new licence has not been finally decided by the municipality within three months, the municipality may give permission for operations to continue on the previous licence for up to one further month. Alcoholic beverages forming part of the stock may be transferred together with the enterprise in accordance with regulations issued by the Ministry.
+The licence lapses on the death of the licence holder. The estate of the deceased may nevertheless continue the enterprise in accordance with the previous licence for three months after the death if the licensing authority is notified of it, or within the same time limit transfer alcoholic beverages to licence holders under this Act.
+The licence lapses on the bankruptcy of the licence holder. The bankruptcy estate may, in the period until the final conclusion of the administration of the estate, transfer alcoholic beverages forming part of the estate to licence holders under this Act.
+A chargee may, after a bankruptcy, receive permission from the Ministry to sell charged alcoholic beverages to the holder of a licence under this Act. The Ministry may issue regulations on the content and exercise of the permission.
+@@ 34 § 1-11
+# Rules on case processing
+For applications for a licence or other permits under this Act that fall within the Services Act, the case processing time limit mentioned in § 11 first paragraph first sentence of the Services Act shall be four months. § 11 second paragraph of the Services Act, that a permit is deemed to have been granted when the case processing time limit has expired, does not apply to licences or other permits under this Act.
+The Ministry may issue regulations on rules on case processing to supplement the rules in the Services Act for licences and other permits in this Act. The rules on case processing may depart from the rules in the Public Administration Act.
+@@ 35 § 1-14
+# Information for statistical purposes, etc.
+The Ministry may issue regulations on a duty for the licensing authority, the licence holder, a person who has a permit for duty-free sale at airports, a person who hands over alcoholic beverages in connection with private import and a person who engages in wholesale to provide information for statistical purposes.
+A register shall be kept with information on holders of licences under this Act, and of those who may engage in wholesale. The Ministry may issue regulations on the keeping and use of the register, and on the duty of the licensing authorities, the tax authorities and the customs authorities to provide information to the register.
+@@ 36 § 1-15
+# Duty to provide information and to notify
+The police and the tax and duty authorities have a duty, notwithstanding the duty of confidentiality, to give the information that is necessary for the processing of sales and serving licences. The licensing authority may, notwithstanding the duty of confidentiality, obtain information from the National Population Register when it is necessary to process such cases.
+If the police or the tax and duty authorities uncover circumstances that may be assumed to be of substantial importance to the question of a licence, they have a duty, on their own initiative and notwithstanding the duty of confidentiality, to inform the licensing authority of it. The Ministry may issue regulations on the duty to notify and to provide information.
+The provision does not apply to State licences under chapter 6 .
+@@ 37 § 1-16
+# Appeals and legal actions concerning the validity of decisions in appeal cases
+The municipality's individual decisions under § 1-8 and chapters 3 , 4 and 7 may be appealed to the county governor.
+The county governor may review whether the decision is lawful in content, has been made by the right body and whether it has been made in a lawful manner.
+Legal actions concerning the validity of individual decisions under § 1-8 and chapters 3 , 4 and 7 of the Alcohol Act, where the county governor has made a decision under the second paragraph of this section, may be brought against the municipality.
+@@ 38 § 2-1
+# The right to import alcoholic beverages
+Alcoholic beverages may only be imported from abroad by a person who may engage in wholesale, or holds a production licence, a sales licence extended to apply to import under § 3-1b first paragraph or a serving licence extended to apply to import under § 4-2 third paragraph.
+In accordance with regulations issued by the Ministry, alcoholic beverages may nevertheless be imported by AS Vinmonopolet without a licence as mentioned in the first paragraph. Without such a licence, alcoholic beverages may also be imported by the missions of foreign powers in Norway for official use, when this takes place duty-free or in accordance with regulations issued by the Ministry.
+Alcoholic beverages may be imported from abroad by private individuals for personal use (private import) without a licence as mentioned in the first paragraph. The Ministry may in regulations lay down further requirements that must be fulfilled for the import to be deemed to be private import.
+@@ 39 § 2-2
+# The right to export alcoholic beverages
+As part of business activity, alcoholic beverages may only be exported by a person who holds a production licence or who may engage in wholesale.
+@@ 40 § 2-3
+# Legal basis for regulations on the import and export of alcoholic beverages.
+The Ministry may issue regulations on the import and export of alcoholic beverages.
+@@ 41 § 2-4
+# Requirements for a person who hands over alcoholic beverages in connection with private import
+Enterprises may only hand over alcoholic beverages to private individuals who import alcoholic beverages for personal use if the enterprise is registered with the Norwegian Directorate of Health as a deliverer of alcoholic beverages in connection with private import.
+The Ministry may in regulations lay down further requirements to ensure proper handing over of alcoholic beverages in connection with private import and to ensure that enterprises that carry out such handing over act in accordance with provisions laid down in or pursuant to this Act or other legislation that is connected with the purposes behind this Act.
+The Norwegian Directorate of Health may decide to refuse or withdraw a registration if the enterprise does not fulfil its obligations under this Act or provisions issued pursuant to it. The same applies in the event of contravention of provisions issued in or pursuant to other legislation when the provisions are connected with the purpose of this Act.
+In assessing whether a registration should be refused or withdrawn, and for how long, weight may, among other things, be attached to the type of contravention, the gravity of the contravention, whether the enterprise can be blamed for the contravention and what has been done to rectify the matter. Weight may also be attached to how the enterprise has previously practised such handing over.
+@@ 42 § 2-5
+# Time restrictions on the handing over of alcoholic beverages
+Handing over of alcoholic beverages in connection with private import may take place from 08.30 to 18.00. On the day before Sundays and public holidays, the handing over may take place from 10.00 to 16.00. This does not apply to the day before Ascension Day.
+Handing over of alcoholic beverages in connection with private import is prohibited on Sundays and public holidays, 1 and 17 May and Christmas Eve.
+@@ 43 § 2-6
+# Supervision of private import of alcoholic beverages
+The Norwegian Directorate of Health supervises compliance with the provisions on private import of alcoholic beverages laid down in or pursuant to this Act.
+Everyone has a duty to give the information that is necessary for carrying out the supervision of private import of alcoholic beverages.
+@@ 44 § 3-1
+# The right to sell alcoholic beverages
+Sale of alcoholic beverages in groups 2 and 3 may only be carried out by AS Vinmonopolet on the basis of a municipal licence, a permit as mentioned in § 3-1a or a licence under § 3-1b or § 3-1c .
+Sale of alcoholic beverages in group 1 may only be carried out on the basis of a municipal licence, a permit as mentioned in § 3-1a or a licence under § 3-1b or § 3-1c . This also applies where the sale is to be operated by a company wholly or partly owned by the municipality. The licence applies to specified premises and a specified type of enterprise.
+AS Vinmonopolet may not hold a licence for the sale of alcoholic beverages not covered by the company's exclusive right under the first paragraph or a production licence, and may not engage in wholesale of alcoholic beverages. A licence for AS Vinmonopolet for the sale of alcoholic beverages with a higher alcohol content than 4.7 per cent by volume may only be granted if a licence is also granted for the sale of other alcoholic beverages in the municipality.
+AS Vinmonopolet shall not discriminate between suppliers and products on the basis of nationality or country of origin. The Ministry may issue regulations on purchasing, product range, terms of delivery and pricing.
+Only alcoholic beverages that have been supplied by a person who holds a production or sales licence or who may engage in wholesale, or that have been imported or produced under the authority of § 3-1b or by AS Vinmonopolet under the authority of § 2-1 second paragraph, may be sold. AS Vinmonopolet may nevertheless arrange auctions of alcoholic beverages on behalf of persons without the right to trade in alcoholic beverages. The Ministry may issue further regulations on such auctions, including on fees.
+@@ 45 § 3-1a
+# Sale of alcoholic beverages at airports
+Duty-free sale of alcoholic beverages may take place with a permit from the customs and excise authorities. A permit may only be granted for sale to travellers on their way abroad from Norwegian airports or to travellers arriving at Norwegian airports from abroad. A permit may not be granted for travellers on their way to or from Svalbard, Jan Mayen and the continental shelf.
+For such sale, § 3-1 fifth paragraph applies correspondingly.
+@@ 46 § 3-1b
+# Sale of alcoholic beverages produced in one's own enterprise
+A municipal licence under § 3-1 second paragraph may, if the requirements in § 1-7f first paragraph are fulfilled, be extended to cover import or production, for sale in one's own enterprise, of alcoholic beverages in group 1 to which spirits have not been added. If the requirements in § 1-7f second paragraph are also fulfilled, it may also be extended to cover production, for sale in one's own enterprise, of alcoholic beverages in group 2.
+A municipal licence under § 3-1 second paragraph may further, if the requirements in § 1-7f are fulfilled, cover sale in one's own enterprise of alcoholic beverages in group 2 produced in accordance with a State production licence under chapter 6 .
+Licences granted for a specified part of the year or for a single specified occasion, cf. § 1-6 second paragraph, may not be extended to cover permission for import or production for sale in one's own enterprise or to cover sale in one's own enterprise of alcoholic beverages in group 2 produced in accordance with a State production licence under chapter 6 .
+The provisions in chapters 1 and 3 apply as far as appropriate to licences under the first and second paragraphs.
+Production on the basis of an extended licence under the first paragraph may not take place in the same plant as production under chapter 6 of the Act.
+@@ 47 § 3-1c
+# Sales licence for the same premises for which a serving licence has been granted
+A municipal sales licence for self-produced alcoholic beverages in group 1 may be granted for the same premises for which a serving licence has been granted if
+a. the licence holder has the right to produce,
+b. the licence is to be exercised at the licence holder's place of production, and
+c. the licence is to apply to smaller premises where it is not practically feasible to have separate premises for sale and serving.
+If the requirements in § 1-7f second paragraph are fulfilled, the licence may cover the sale of self-produced alcoholic beverages in group 2.
+The Ministry may issue regulations on the content of the requirements in the first paragraph letters b and c, and on other requirements to ensure that beverages sold and beverages served are kept separate.
+@@ 48 § 3-2
+# Conditions attached to the licence
+Conditions may be set for the licence in accordance with general rules of administrative law.
+@@ 49 § 3-3
+# Determination of the number of sales licences for AS Vinmonopolet
+The Ministry may determine the maximum number of sales licences and the distribution of these. The municipal council determines the maximum number of sales outlets for AS Vinmonopolet within the municipality and approves their location. The provision in § 1-7a first paragraph first sentence applies correspondingly.
+@@ 50 § 3-4
+# Time restrictions on sale from the outlets of AS Vinmonopolet
+Sale from the outlets of AS Vinmonopolet may take place from 08.30 to 18.00. On the day before Sundays and public holidays, sale may take place from 10.00 to 16.00. This does not apply to the day before Ascension Day. The opening hours of the outlets of AS Vinmonopolet may nevertheless not be longer than the sales hours laid down for other alcoholic beverages in the municipality.
+The opening hours of the outlets of AS Vinmonopolet are determined by the Ministry. The Ministry may decide that the sales hours shall be limited to the first 5 working days of the week.
+Sale from the outlets of AS Vinmonopolet is prohibited on Sundays and public holidays, 1 and 17 May and Christmas Eve.
+@@ 51 § 3-4a
+# Time restrictions on the sale of alcoholic beverages under §§ 3-1b and 3-1c
+Sale of alcoholic beverages under §§ 3-1b and 3-1c may take place from 08.00 to 18.00.
+The municipal council may, generally for the municipality or for the individual place of sale, restrict or extend the hours of sale in relation to what follows from the first paragraph. Sale of beverages as mentioned in the first paragraph is nevertheless prohibited after 20.00 on working days, and after 18.00 on days before Sundays and public holidays except the day before Ascension Day. It may be decided that sale shall not take place at specified times of the day or on specified days of the week.
+Sale of alcoholic beverages as mentioned in the first paragraph shall not take place on Sundays and public holidays, 1 and 17 May.
+@@ 52 § 3-7
+# Time restrictions on the sale and handing over of alcoholic beverages with at most 4.7 per cent alcohol by volume
+Sale and handing over of alcoholic beverages in group 1 may take place from 08.00 to 18.00. On days before Sundays and public holidays, the sale shall cease at 15.00. This does not apply to the day before Ascension Day.
+The municipal council may, generally for the municipality or for the individual place of sale, restrict or extend the hours of sale in relation to what follows from the first paragraph. Sale and handing over of beverages as mentioned in the first paragraph is nevertheless prohibited after 20.00 on working days, and after 18.00 on days before Sundays and public holidays except the day before Ascension Day. It may be decided that sale shall not take place at specified times of the day or on specified days of the week.
+Sale and handing over of beverages as mentioned in the first paragraph shall not take place on Sundays and public holidays, 1 and 17 May.
+@@ 53 § 3-8
+# Places of sale that may not be granted a licence
+The Ministry may issue regulations providing that certain types of places of sale shall not be eligible for a licence for the sale of alcoholic beverages.
+@@ 54 § 3-9
+# Exercise of the licence
+The licence shall be exercised in such a way that the conditions mentioned in the licensing decision, in this Act and in provisions issued pursuant to it are fulfilled at all times, and otherwise in a proper manner.
+The Ministry may issue regulations that supplement and specify the content of the duty to exercise the licence in accordance with provisions issued in or pursuant to this Act.
+@@ 55 § 4-1
+# Serving of alcoholic beverages
+Several serving licences for the same premises may only be granted to one licence holder, unless serving hours that do not overlap are laid down in the licences, cf. § 4-4 .
+Only alcoholic beverages that have been supplied by a person who holds a production or sales licence or who may engage in wholesale, or that have been produced or imported under the authority of § 4-2 third paragraph, may be served.
+@@ 56 § 4-2
+# Scope of the licence.
+The licence may apply to alcoholic beverages in group 1, alcoholic beverages in groups 1 and 2 or all alcoholic beverages.
+The licence may be general or apply only to serving to participants in a private party.
+The licence may be extended to cover production of alcoholic beverages other than spirits, or to import of such alcoholic beverages as the licence applies to, for serving in one's own enterprise. Licences granted for a specified part of the year or for a single specified occasion, cf. § 1-6 second paragraph, may not be extended to cover permission for import for serving in one's own enterprise. State serving licences may also be extended to cover such import. The provisions in chapters 1 and 4 of the Act apply as far as appropriate.
+The licence applies to specified premises and a specified type of enterprise. The licence may for a single occasion be extended to apply also outside the serving premises.
+Production on the basis of a municipal permit attached to a serving licence may not be carried out in the same plant as production under chapter 6 of the Act.
+@@ 57 § 4-4
+# Time restrictions on the serving of alcoholic beverages
+Serving of alcoholic beverages in group 3 may take place from 13.00 to 24.00. Serving of other alcoholic beverages may take place from 08.00 to 01.00.
+The municipal council may, generally for the municipality or for the individual place of serving, restrict or extend the hours of serving in relation to what follows from the first paragraph.
+The serving hours laid down may be extended for a single occasion.
+Serving of alcoholic beverages in group 3 is prohibited between 03.00 and 13.00. Serving of other alcoholic beverages is prohibited between 03.00 and 06.00.
+The hours for serving alcoholic beverages in group 3 may not be set beyond the time when other alcoholic beverages may be served.
+Consumption of alcoholic beverages that have been served must cease no later than 30 minutes after the end of the serving hours.
+At places of overnight accommodation, alcoholic beverages in groups 1 and 2 may be served to overnight guests without regard to the limitations in this section.
+At tastings internal to the trade, alcoholic beverages in groups 1, 2 and 3 may be served from 06.00 to 03.00 without regard to the limitations in this section. The Ministry may issue regulations on which requirements must be fulfilled for an activity to be regarded as a tasting internal to the trade, including on a duty to notify the licensing authority of the tasting.
+@@ 58 § 4-5
+# Ambulatory serving licence.
+The municipal council may grant one or more licences that are not attached to a specified person or place of serving, and may permit one or more of these licences to be exercised at a place or places approved for a single occasion and for serving to participants in a private party. An ambulatory licence may not be extended to cover production or import of alcoholic beverages for serving in one's own enterprise.
+@@ 59 § 4-6
+# Legal basis for regulations on alcohol-free beverages.
+The Ministry may issue regulations on the duty of places of serving to stock a reasonable selection of alcohol-free festive beverages and other alcohol-free beverages, on their duty to include such beverages in their wine lists, price lists and the like and on the serving of them.
+@@ 60 § 5-2
+# Serving licence on trains, aircraft and ships
+The Ministry may, after having obtained necessary statements, grant
+1. a licence to serve alcoholic beverages in groups 1 and 2 on trains that are means of public transport
+2. a licence to serve alcoholic beverages in groups 1 and 2 on board aircraft on domestic flights
+3. a licence to serve alcoholic beverages on board ships that are means of public transport, and on board cruise ships on trips lasting several days.
+A licence under the first paragraph no. 3 only gives the right to serve alcoholic beverages to the passengers and, with the consent of the master, to the crew and others accompanying the ship.
+A licence under the first paragraph no. 3 for serving on board ships that are means of public transport further only gives the right to serve alcoholic beverages in group 3 if the ship operates between Norway and abroad or in coastal traffic lasting more than four days.
+Before the Ministry decides the application, a statement may be obtained from the tax and duty authorities.
+The Ministry may order the applicant to document the information that is necessary to be able to determine whether the requirements in §§ 1-7b and 1-7c are fulfilled.
+The Ministry lays down the further conditions and restrictions for the exercise of the licence that it at any time finds necessary.
+@@ 61 § 5-3
+# Serving licence for the messes of the Armed Forces for military employees, etc.
+Messes for military employees that are operated in accordance with the guidelines for such activity may be granted a licence by the Ministry to serve alcoholic beverages.
+When special reasons so indicate, the Ministry may give the Armed Forces and the Norwegian Directorate for Civil Protection the right to grant a serving licence to messes for military employees at installations that are security classified out of regard for the security of the realm.
+Before a licence under the first paragraph is granted, statements shall be available from the police, the social services and the municipal council. Notification of licences granted is sent to the police.
+The Ministry lays down the further conditions and restrictions for the exercise of the licence that it at any time finds necessary.
+Otherwise, the licence under the first paragraph is granted in accordance with the provisions in chapter 4 .
+@@ 62 § 6-1
+# Production of alcoholic beverages
+Production of alcoholic beverages may only take place on the basis of a licence granted by the Ministry, or under § 3-1b first paragraph or § 4-2 third paragraph. The licence may cover alcoholic beverages other than spirits, spirits, or all alcoholic beverages. The licence requirement does not apply to production for one's own use of alcoholic beverages other than spirits.
+The production plant shall be arranged in a satisfactory manner. The Ministry may issue regulations on this.
+@@ 63 § 6-2
+# Conditions for the granting of a production licence
+A production licence is granted if the following conditions are fulfilled:
+1. The licence holder, and a person who owns a substantial part of the enterprise or of a company that operates the enterprise or receives a substantial part of its income or by virtue of his or her position as a manager has substantial influence on it, has shown irreproachable conduct in relation to legislation of importance to how the enterprise is to be conducted, including the alcohol legislation, the customs legislation, the tax and duty legislation, the accounting and company legislation and the food legislation.
+2. Satisfactory security has been provided for the fulfilment of claims for alcohol duty.
+3. The stock of goods is satisfactorily secured.
+4. The licence holder does not operate another enterprise that is incompatible with the production of alcoholic beverages.
+The Ministry may issue regulations to supplement this section.
+@@ 64 § 6-3
+# Requirements for the application
+The application shall be in writing and be accompanied by an application fee. The applicant shall in the application, without being asked, present the information that is necessary to be able to determine whether the requirements of the Act for granting a licence are fulfilled. It shall also contain information on other enterprises the applicant operates.
+The Ministry may issue regulations on which requirements shall be set for the application and on the application fee.
+@@ 65 § 6-4
+# Obtaining statements
+Before the application is decided, a statement shall be obtained from the police, the duty authorities, the tax authorities, the customs authorities and the Norwegian Food Safety Authority.
+@@ 66 § 6-5
+# Duty to provide information
+The police, the duty authorities, the tax authorities, the customs authorities and the Norwegian Food Safety Authority have a duty, notwithstanding the duty of confidentiality, to give the information that is necessary for the processing of cases under this chapter. The licensing authority may, notwithstanding the duty of confidentiality, obtain information from the National Population Register when it is necessary to process cases under this chapter.
+@@ 67 § 6-6
+# Exercise of a production licence
+The licence shall be exercised in such a way that the conditions mentioned in the licensing decision, in this Act and in provisions issued pursuant to the Act are fulfilled at all times, and otherwise in a proper manner. The Ministry may set new conditions if this is necessary to ensure the implementation of the Act.
+A person who holds a production licence is responsible for ensuring that the distribution of the goods takes place in a secure manner and in accordance with rules issued in or pursuant to this Act, from the start of production or the time the goods arrive in the country and until they have been delivered to another licence holder. This applies even if the distribution has been left to others.
+If bottling or other parts of the activity have been left to others, the licence holder is responsible for ensuring that this takes place in a secure manner and in accordance with rules issued in or pursuant to this Act.
+The Ministry may issue regulations on distribution and bottling. The Ministry may also issue regulations on a duty for the licence holder to provide information for statistical purposes.
+@@ 68 § 6-7
+# Notification and approval
+Before a licence is put to use, notification of this shall be sent to the Ministry. Further, notification shall be given before the enterprise is closed down or interrupted. Notification shall be given of the establishment or closing down of a warehouse, of changes in the management of the enterprise and of the transfer of substantial parts of the shares or company interests. Further, notification shall also be given if the scope of the enterprise changes substantially and of other circumstances of importance to the control of the enterprise.
+A new warehouse or a change in the arrangement of a warehouse must be approved by the licensing authority before the change is implemented. The same applies if a new bottling plant is put to use, or the arrangement of a bottling plant is changed.
+@@ 69 § 6-8
+# Control of the exercise of the production licence
+Control of the exercise of a production licence is the responsibility of the Ministry.
+The Ministry may at any time demand access to the premises of the enterprise and to its accounts. The licence holder has a duty to give the necessary information on accounts and operations so that the control can be carried out. The licence holder has a duty to hand over necessary product samples without compensation.
+The Ministry may issue regulations on the control of the exercise of the licence. The Ministry may also issue regulations on internal control and accounting to ensure that requirements laid down in or pursuant to this Act are complied with.
+@@ 70 § 6-9
+# Licence fee
+For a licence for the production of alcoholic beverages, an annual fee shall be paid, calculated on the basis of the quantity of alcoholic beverages sold. The Ministry determines a minimum fee that shall be paid before the licence is exercised and no later than 1 February in the following years.
+The Ministry may issue regulations on the calculation and payment of the fee.
+@@ 71 § 6-10
+# Revocation of a licence
+The Ministry may revoke the licence if the conditions mentioned in § 6-2 are no longer fulfilled or the licence holder otherwise does not fulfil his or her obligations under this Act or in the event of contravention of other legislation that is connected with the purpose of this Act.
+The licence shall be revoked if it is no longer exercised.
+@@ 72 § 7-1
+# The licence fees
+For a licence for the sale of alcoholic beverages other than by Vinmonopolet and for the serving of alcoholic beverages, an annual licence fee shall be paid, calculated in relation to the expected quantity of alcoholic beverages sold.
+The Ministry issues regulations on fee rates and payment of the fee. For a licence that applies to serving on a single specified occasion and an ambulatory licence, the Ministry may decide on a separate fee rate. The licensing authority determines the fee.
+The fee accrues to the municipality, with the exception of the fee for a licence under §§ 5-2 and 5-3 second paragraph, which accrues to the State.
+@@ 73 § 7-2
+# The State's share of the profits of AS Vinmonopolet.
+In connection with the national budget, the Storting determines each year a share of the net profits of AS Vinmonopolet to be transferred to the Treasury.
+@@ 74 § 8-1
+# Prohibition of the production and redistillation of spirits.
+It is prohibited for persons other than those who have a permit for it to carry out production or redistillation of spirits.
+@@ 75 § 8-2
+# Prohibition of unlawful keeping and storage of alcoholic beverages
+It is prohibited to keep or store spirits that have been unlawfully produced or redistilled, and to keep or store alcoholic beverages that are assumed to have been or to be intended to be the object of unlawful trade.
+The prohibition in the first paragraph of the storage of unlawfully produced or redistilled spirits also covers storage for one's own use.
+@@ 76 § 8-2a
+# Prohibition of the purchase of unlawfully produced or redistilled spirits
+It is prohibited to purchase spirits that have been unlawfully produced or redistilled.
+@@ 77 § 8-3
+# Prohibition of the production, storage and trade of fermenting or fermented undistilled liquid.
+It is prohibited to produce or transfer or have in one's possession a fermenting or fermented undistilled liquid, unless it must be assumed
+1. that the liquid is intended for the making of, or is, a product other than spirits
+2. that the liquid is intended for the making of spirits that may lawfully be produced, or
+3. that the liquid is intended for the making of, or is, a product that does not contain more than 2.50 per cent alcohol by volume.
+Transfer for consideration of liquid as mentioned is prohibited even if it is intended for the making of alcoholic beverages as mentioned under no. 1.
+@@ 78 § 8-4
+# Preparations used for alcoholic beverages.
+The Ministry may issue provisions on control and prohibition of the import of and trade in grape juice, malt extract, preparations and other goods that are mainly used in the production of or as an additive to alcoholic beverages.
+@@ 79 § 8-5
+# Prohibition of apparatus for the production of spirits, etc.
+Without a permit from the Ministry, it is prohibited to have in one's possession, import or trade in apparatus, including parts and equipment, that is intended for or that is found suitable for the production or redistillation of spirit or spirits.

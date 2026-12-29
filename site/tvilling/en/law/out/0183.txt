@@ -1,0 +1,374 @@
+@@ 0 heading
+Scope of the Act
+@@ 1 heading
+Authority under the Act
+@@ 2 heading
+Case processing
+@@ 3 heading
+Part II. Advance payment of tax and tax settlement
+@@ 4 heading
+Advance payment of tax
+@@ 5 heading
+Advance tax deductions and withholding tax
+@@ 6 heading
+Advance tax – personal and non-personal taxpayers
+@@ 7 heading
+Instalment tax
+@@ 8 heading
+Tax settlement
+@@ 9 heading
+Distribution of tax between the tax creditors
+@@ 10 heading
+Part III. General provisions on payment and settlement, etc.
+@@ 11 heading
+Payment
+@@ 12 heading
+Due dates
+@@ 13 heading
+Advance tax deductions, employer's national insurance contributions, deductions from wages for Svalbard, tax on artistes, withholding tax on share dividends and top-up tax
+@@ 14 heading
+Advance tax and underpaid tax
+@@ 15 heading
+Domestic value added tax and inheritance tax
+@@ 16 heading
+Domestic excise duties, customs duty and value added tax and excise duties arising on importation
+@@ 17 heading
+Other claims
+@@ 18 heading
+Credit balances
+@@ 19 heading
+Interest
+@@ 20 heading
+Part IV. Special provisions on payment and settlement
+@@ 21 heading
+Enforcement and provision of security
+@@ 22 heading
+Other enforcement
+@@ 23 heading
+Credit and provision of security – value added tax, excise duties and customs duty
+@@ 24 heading
+Chapter 15 (Repealed)
+@@ 25 heading
+Part V. Miscellaneous provisions
+@@ 26 heading
+Rules on liability
+@@ 27 heading
+Introductory provision
+@@ 28 heading
+Liability for tax and national insurance contributions
+@@ 29 heading
+Liability for advance tax deductions and withholding tax
+@@ 30 heading
+Liability for value added tax and inheritance tax
+@@ 31 heading
+Liability for excise duties
+@@ 32 heading
+Liability for income tax, national insurance contributions and value added tax
+@@ 33 heading
+Legal proceedings
+@@ 34 § 1-1
+# Scope
+(1) The Act applies to the payment and collection of tax and duty claims.
+(2) Tax and duty claims means:
+a. tax on wealth and income and tonnage tax under the Taxation Act (wealth and income tax) and national insurance contributions under the National Insurance Act chapter 23, including advance tax deductions, withholding tax under §§ 5-4, 5-4a and 5-4b, advance tax and underpaid tax under chapters 5 to 7 of this Act, and claims for tax assessed by summary joint settlement under the Tax Administration Act § 12-4
+b. tax on wealth and income under the Act of 29 November 1996 no. 68 on tax to Svalbard (Svalbard tax). For tax assessed by deduction from wages, special rules apply in the Svalbard Tax Act § 5-2.
+c. tax on income under the Act of 13 December 1996 no. 87 on tax on fees to foreign artistes, etc. (tax on artistes)
+d. tax on wealth and income under the Act of 13 June 1975 no. 35 on the taxation of subsea petroleum deposits, etc. (petroleum tax), including instalment tax and underpaid tax under the said Act
+e. employer's national insurance contributions under the National Insurance Act chapter 23, including claims assessed by summary joint settlement under the Tax Administration Act § 12-4
+f. inheritance tax under the Act of 19 June 1964 no. 14 on tax on inheritance and certain gifts
+g. value added tax under the Value Added Tax Act
+h. excise duties covered by the Act of 19 May 1933 no. 11 on excise duties
+i. excise duties covered by the Act of 19 June 1959 no. 2 on duties relating to motor vehicles and boats
+j. customs duty covered by the Customs Duty Act
+k. compensation for value added tax under the Act of 12 December 2003 no. 108 on compensation of value added tax for municipalities, county authorities, etc.
+l. financial activities tax on wages under the National Insurance Act chapter 23
+m. top-up tax under the Top-Up Tax Act.
+(3) Unless otherwise specifically provided, the rules on tax and duty claims apply correspondingly as far as appropriate to:
+a. interest under chapter 11, and costs and fees set pursuant to this Act, the Act of 19 June 1964 no. 14 on tax on inheritance and certain gifts, the Customs Duty Act, the Movement of Goods Act, the Tax Administration Act and the Cash Register Systems Act § 8,
+b. additional tax imposed pursuant to the Tax Administration Act, additional duty imposed pursuant to the Act of 19 June 1964 no. 14 on tax on inheritance and certain gifts and additional duty imposed pursuant to the Customs Duty Act,
+c. coercive fines under § 5-16, the Act of 19 June 1964 no. 14 on tax on inheritance and certain gifts § 43, the Customs Duty Act § 12-1, the Movement of Goods Act § 12-1, the Tax Administration Act § 14-1 and the Cash Register Systems Act § 7.
+@@ 35 § 1-2
+# Other public claims
+The Ministry may in regulations decide that all or parts of the Act shall apply to other claims that accrue to the state when there is a basis for enforcement of the claim.
+@@ 36 § 1-3
+# Claims for repayment
+(1) When, on an increase of a tax and duty claim or on any correction of a completed settlement, a claim arises for repayment of an amount previously paid out to the debtor, the amount, including interest paid as compensation, shall be regarded as a tax and duty claim. The amount may be collected regardless of whether the recipient has acted in good faith. The rules on due dates in § 10-53 apply correspondingly.
+(2) The first paragraph applies correspondingly when the claim is directed at a chargee or the person to whom the claim has been assigned. The claim may also be directed at the taxpayer under the rules in the first paragraph.
+@@ 37 § 1-4
+# Basis for enforcement by execution
+Tax and duty claims are a basis for enforcement by execution against assets.
+@@ 38 § 2-1
+# Tax and duty claims, etc.
+(1) The Ministry may decide that the Collection Authority shall exercise the authority assigned to the tax office in this Act.
+(2) The Ministry may in regulations decide that Norwegian Customs shall collect further specified claims under the rules in this Act.
+@@ 39 § 3-1
+# Relationship to the Public Administration Act
+(1) The Public Administration Act applies with the special provisions laid down in this Act.
+(2) For the issuing of advance payments, special case processing rules are laid down in § 4-3.
+@@ 40 § 3-2
+# Duty of confidentiality
+(1) The rules on the duty of confidentiality that apply to the assessment of the individual tax and duty claims apply correspondingly, on collection of such claims, to anyone who holds an office, position or assignment connected with this Act.
+(2) Lists of arrears or extracts from such lists shall not in any way be made publicly available.
+@@ 41 § 3-3
+# Exceptions from the rules of the Public Administration Act on grounds, right of appeal, deferred implementation, etc.
+(1) The Public Administration Act §§ 16, 24 and 25 do not apply to decisions made in the tax settlement.
+(2) The Public Administration Act chapters IV to VI on individual decisions do not apply to decisions under § 16-20.
+(3) The Public Administration Act § 42 does not apply to decisions made in the tax settlement and decisions on annual motor vehicle tax.
+(4) An appeal against the tax office's decision is submitted to the tax office.
+@@ 42 § 3-4
+# Obtaining information from the National Population Register authority
+The tax office may require that the National Population Register authority, without being prevented by any duty of confidentiality it otherwise has, shall provide the information that is necessary for the tax office's work under this Act.
+@@ 43 § 3-5
+# Compilation, profiling and automated decisions
+(1) The tax office may compile personal data that have been obtained when this is necessary for its work, including for control, guidance, analysis and statistical purposes. The tax office may use personal data that have been obtained for profiling for the same purposes, when the profiling is necessary to target measures that promote compliance with the Act. The degree of personal identification shall not be greater than is necessary for the purpose.
+(2) The tax office may make decisions based solely on automated processing. The processing must ensure the party's right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to a manual review of the decision.
+(3) The tax office may use special categories of personal data as mentioned in the General Data Protection Regulation Articles 9 and 10 in compilation, profiling and automated decisions.
+(4) The Ministry may issue regulations on compilation, profiling and automated decisions, including on the purpose of the processing, which personal data may be processed and whom personal data may be processed about.
+@@ 44 § 3-6
+# Use of personal data in the development and testing of IT systems
+(1) The tax office may process personal data that have been obtained in order to develop and test IT systems if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+(2) The Ministry may in regulations lay down further rules on processing under the first paragraph.
+@@ 45 § 4-1
+# Definitions
+(1) In this Act:
+a. non-personal taxpayer means: Norwegian and foreign companies and entities that are independent taxable persons, bankruptcy estates and estates under administration of such persons, the state, the county authorities and the municipalities.
+b. personal taxpayer means: Any taxpayer, including bankruptcy estates and estates under administration of such taxpayers, that does not fall under letter a. The estate of a deceased person is treated as a personal taxpayer in the application of the provisions in chapters 4 to 6.
+c. employer means: Anyone who personally or through an agent pays wages or other remuneration or benefits from which advance tax deductions, withholding tax under § 5-4 or attachment of earnings shall be deducted.
+(2) When employees are placed at the disposal of others, both the client and the contractor are responsible for fulfilment of the duties and the liability under this Act. The duties and the liability also rest on the person who states that they are the employer in cases under the Immigration Act §§ 23 third paragraph and 24 second paragraph. Those responsible may agree that one of them shall perform the duties under this Act. Such an agreement nevertheless gives release from these duties only when and in so far as this is decided by the tax office.
+(3) The Ministry may in regulations lay down further rules to supplement this section, including on who shall be regarded as an employer.
+@@ 46 § 4-2
+# Principles for the issuing of advance payments
+(1) Advance payments of wealth and income tax (tax) and national insurance contributions that shall be paid before tax assessment takes place are issued and calculated under the provisions in this part of the Act.
+(2) For personal taxpayers who shall make advance payment of tax and national insurance contributions during the income year, the following are issued and calculated:
+a. advance tax deductions under the provisions in chapter 5, and
+b. advance tax under the provisions in chapter 6.
+(3) For non-personal taxpayers who shall make advance payment of tax during the year after the income year, advance tax is issued under the provisions in chapter 6.
+(4) Natural resource tax under the Taxation Act chapter 18 shall for personal taxpayers be issued under the rules that apply to the issuing of advance tax for non-personal taxpayers.
+@@ 47 § 4-3
+# Special case processing rules for the issuing of advance payments
+The rules of the Public Administration Act do not apply to the issuing of advance tax deductions and advance tax under chapters 4 to 6. The case processing rules of the Tax Administration Act apply correspondingly as far as appropriate.
+@@ 48 § 4-4
+# Duty to provide information
+(1) Taxpayers have a duty to send the notifications and to provide the information necessary for the tax office to be able to set and adjust advance tax deductions, advance tax and withholding tax under § 5-4 in accordance with the provisions in this part of the Act. The Ministry lays down further rules on the duty to notify.
+(2) The first paragraph applies correspondingly to employers.
+(3) A taxpayer who does not comply with the duty to send a notification or an order to provide information, or who provides incorrect or incomplete information, is not entitled to have the tax office's decision concerning advance tax deductions or advance tax changed.
+@@ 49 § 4-5
+# Place where advance payments are issued
+(1) Advance payments are issued by the tax office.
+(2) The Directorate of Taxes may exercise the functions that lie with the tax offices.
+@@ 50 § 4-6
+# Special rules for advance tax deductions and advance tax
+(1) If the tax rules are changed after the advance payments have been issued, and this means that the amounts deducted or paid during the income year will not correspond to the tax that is expected to be assessed, the Ministry may, for all taxpayers or individual groups, decide that advance tax deductions or advance tax shall be made at other rates or with other amounts than those set when the advance payments were issued.
+(2) The Ministry may in regulations lay down rules on differentiation of advance tax deductions and advance tax during the income year.
+@@ 51 § 4-7
+# Additional advance payment
+Advance payment of tax may be made with a higher amount than that issued when it must be assumed that the advance payment issued will be insufficient to cover the tax that will be assessed. Such payment may be made before the tax settlement is available, but no later than 31 May in the tax assessment year.
+@@ 52 § 4-8
+# Authority during war, etc.
+(1) When the realm is at war, or war threatens or the independence or security of the realm is in danger, the provisions in this part of the Act and decisions in force on advance payment and final issuing of national insurance contributions and tax to the state, the county authorities and the municipalities may be departed from by decision of the King, when this is found necessary to facilitate the issuing, payment, collection or distribution of advance payments of tax and national insurance contributions. The King may, among other things, lay down special rules for individual groups of taxpayers and lay down rules that no provisional distribution of advance payments under § 8-3 shall be made before a decision on the final distribution is made.
+(2) When an area is cut off from contact with the Government or it is found necessary for other reasons, the King may authorise the county governor or other local administrative bodies, including military authorities, to issue such provisions as mentioned in the first paragraph. Authorisation may be given regardless of the administrative division in force. If it is strictly necessary, the county governor may issue the provisions even if authorisation from the King has not yet been given.
+(3) The provisions laid down pursuant to the first and second paragraphs are announced in the manner found appropriate and shall be communicated to the Storting as soon as possible.
+@@ 53 § 5-1
+# Tax deduction cards
+(1) Before the beginning of the income year, the tax office shall issue tax deduction cards stating the size of the deduction and how deductions shall be made, for all taxpayers who must be expected to receive income of significance that is subject to deduction. The tax office may at any time during the income year issue a new tax deduction card when an error has been made in the tax deduction card, or when other special reasons make it unreasonable not to issue a new tax deduction card. Tax deduction cards are made available to the employer electronically.
+(2) The employer has a duty to obtain tax deduction cards before the beginning of the income year for the personal taxpayers for whom the employer has a duty to make advance tax deductions, and to ensure that the tax deduction card information is up to date before each payroll run, so that the advance tax deduction is made according to the most recently calculated tax deduction card. The employer may not use the information for purposes other than those that follow from this Act.
+(3) Before the beginning of the income year, the tax office prepares a tax deduction notice for the taxpayer, which shows the calculated advance tax deduction, the basis for calculating the tax deduction, and information on who has requested a tax deduction card for the taxpayer in the preceding income year. The tax office shall prepare new tax deduction notices if changes are made to the tax deduction card. The tax office shall in addition notify the taxpayer when new employers request the tax deduction card.
+(4) The Directorate of Taxes registers who has requested a tax deduction card for a taxpayer.
+(5) The taxpayer has a right of access to their own tax deduction card information and to information on which employers have requested and received a tax deduction card from the Tax Administration.
+(6) Deduction tables and forms for tax deduction cards are laid down by the Directorate of Taxes.
+(7) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 54 § 5-2
+# Setting the size of the advance tax deduction
+(1) The advance tax deduction is set so that the amounts deducted during the year, together with any advance tax, will as far as possible correspond to the amount that the tax and national insurance contributions are expected to come to under the rates and rules that apply for the year in question.
+(2) The advance tax deduction may be set so that the deduction alone shall correspond to the expected assessed tax and national insurance contributions.
+(3) In setting the size of the advance tax deduction and in other decisions made at the advance payment stage, no account is taken of an amount corresponding to 12 per cent of the minimum standard deduction under the Taxation Act §§ 6-30 to 6-32.
+(4) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 55 § 5-3
+# Exemption from advance tax deductions and repayment of advance tax deductions paid in
+(1) A taxpayer who will obviously not have any tax assessed may be exempted from advance tax deductions.
+(2) The taxpayer shall be exempted from deductions for the rest of the year when the tax office finds it highly probable that what has already been paid in is sufficient to cover the tax and national insurance contributions that will be assessed for the income year. If the income has ceased or there are other special circumstances that make it highly probable that what has been paid in as advance tax deductions is significantly more than the tax and national insurance contributions that will be assessed for the income year, the tax office may decide that the excess shall be paid back to the taxpayer. Such a decision shall be made only when it would seem unreasonable to postpone the repayment until the tax settlement has been carried out.
+(3) Advance tax deductions and tax paid in relating to earlier income years may in special cases, for example in the case of erroneous payments, be repaid to the taxpayer or to the employer.
+(4) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 56 § 5-4
+# Duty to make advance tax deductions and duty to deduct withholding tax from income under the rules in the Taxation Act chapter 20
+(1) The employer has a duty on their own initiative to make advance tax deductions in accordance with the tax deduction card in force at any time and the rules in this chapter. If an employee in an employment relationship receives a benefit as mentioned in § 5-6 from someone other than the person in whose service the employee is, the duties under this chapter nevertheless rest on the person in whose service the employee is. An employer who pays wages, etc. to a taxpayer under the rules in the Taxation Act chapter 20 (withholding tax scheme) has a duty to deduct withholding tax in accordance with the tax deduction card in force at any time and the rules on withholding tax on such payments in this chapter.
+(2) Insurance companies have a duty to make advance tax deductions to cover the policyholder's income tax on taxable annual return on the savings part of a life insurance policy, cf. the Taxation Act § 5-20 second paragraph, when a policyholder who is a personal taxpayer asks for this.
+(3) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 57 § 5-4a
+# Duty to deduct withholding tax from share dividends to foreign shareholders and from dividend compensation
+(1) Limited liability companies, public limited liability companies and equivalent companies and associations that pay dividends that are taxable under the Taxation Act § 10-13 have a duty to deduct withholding tax to cover income tax on such dividends. The same applies to a provider of a share savings account on withdrawals from a share savings account that are taxable under the Taxation Act § 10-13. In deducting the withholding tax, no account is taken of the deduction for the risk-free return allowance under the Taxation Act § 10-12.
+(2) A borrower who under a securities lending agreement, cf. the Taxation Act § 9-11, pays dividend compensation as mentioned in the Taxation Act § 10-11 third paragraph to a contracting party resident abroad has a duty to deduct withholding tax to cover income tax on such compensation.
+(3) The withholding tax is calculated by the company or the borrower at the amount the tax will come to under the Storting's tax resolution for the year in question.
+(4) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 58 § 5-4b
+# Duty to deduct withholding tax from interest and payment for intangible property rights and certain physical assets
+(1) Anyone who pays interest or consideration for the use of or the right to use intangible property rights or ships, vessels, rigs, etc., aircraft and helicopters that is taxable under the Taxation Act §§ 10-80 or 10-81 shall deduct withholding tax to cover income tax on such interest or consideration.
+(2) The withholding tax is calculated by the person with the duty to deduct at the amount the tax will come to under the Storting's tax resolution for the year in question.
+@@ 59 § 5-5
+# Size of the advance tax deduction
+(1) If the employer has not received the information that appears in the tax deduction card, and this is not due to neglect or lack of due care on the employer's part, the advance tax deduction shall be made according to the most recently calculated tax deduction card. If the employer does not have access to information from the most recently calculated tax deduction card, an advance tax deduction of 50 per cent shall be made. The same applies when advance tax deductions shall be made from benefits under the National Insurance Act chapters 4, 8 to 11 and 14 and from disability benefits, other benefits, etc. that are taxed as wages. Advance tax deductions from other national insurance benefits subject to deduction, pensions, interim pay, life annuities and similar benefits and payments are made at 30 per cent.
+(2) The employer has a duty to make advance tax deductions with a higher amount than that which follows from the tax deduction card or the first paragraph, when the taxpayer makes a demand for this in good time before the deduction shall be made.
+(3) Advance tax deductions under § 5-6 first paragraph letter d are calculated by the company at the total tax rate for ordinary income.
+(4) Advance tax deductions under § 5-6 first paragraph letter e are calculated by the payer at the amount the tax will come to under the Storting's tax resolution for the year concerned.
+(5) The Ministry may in regulations lay down rules that advance tax deductions shall be made according to a table from one part of the income subject to deduction and at a specific percentage rate from the remaining income.
+(6) When tax deduction cards have been issued to several municipalities for a taxpayer, the employer shall make advance tax deductions according to the tax deduction card for the municipality to which the taxpayer believes they shall pay tax.
+(7) A person who has a duty to make advance tax deductions under the provisions in this chapter, but who shows that advance tax deductions or the equivalent are paid abroad on the individual taxpayer's income, may be exempted by the tax office from the duty to deduct under this chapter if satisfactory security is provided for the amount of the deduction.
+@@ 60 § 5-6
+# Payments from which advance tax deductions shall be made
+(1) Unless otherwise provided, advance tax deductions shall be made from taxable:
+a. wages and other benefits covered by the Taxation Act § 5-10, but see the second paragraph,
+b. pensions, life annuities, support payments and other benefits covered by the Taxation Act §§ 5-40 to 5-42,
+c. lot or share paid to an active participant in fishing, sealing and whaling activity – including the master fisherman – and which is consideration for work or for the use of gear that the participant provides. Advance tax deductions shall also be made from taxable national insurance benefits paid in replacement of a lot or share as mentioned,
+d. return on the savings part of a life insurance policy (endowment insurance) when a taxpayer who is a personal taxpayer asks for this.
+e. pensions, life annuities, disability benefit under the National Insurance Act chapter 12 and disability benefits from other schemes, which are covered by the Taxation Act § 5-1 first paragraph, § 5-40 or § 5-42 letter a, cf. the Taxation Act § 2-3 fourth paragraph, to persons who are not resident in the realm.
+(2) Remuneration to cover costs in connection with the performance of work, assignments or offices is subject to deduction even if it is not taxable, cf. the Taxation Act § 5-11 second paragraph.
+(3) The Ministry may in regulations limit the duty to deduct under the first and second paragraphs. The Ministry may also decide that deductions shall be made from benefits other than those mentioned in the first paragraph.
+@@ 61 § 5-7
+# Payments from which advance tax deductions shall not be made
+(1) Advance tax deductions shall not be made from:
+a. statutory holiday pay, wages and benefits taxed as wages, during the holiday period. Taxpayers paid monthly may be exempted from deductions for one month during the summer holiday period and for half a month before Christmas. Taxpayers paid weekly, daily or hourly may be exempted from deductions for 4 weeks during the summer holiday period and 2 weeks before Christmas. The Ministry may in regulations decide that for taxpayers who have a short-term connection with the realm, advance tax deductions shall be made throughout the year without any deduction-free periods.
+b. life annuities, pensions, interim pay and supplementary benefit to a person who has reached the age of 67, for one month before Christmas. The exemption does not apply to amounts that cannot be drawn until after the end of the year.
+c. farm retirement benefits in kind and maintenance payments.
+(2) The exemption under the first paragraph letters a and b does not apply when the deduction is calculated under § 5-5 fourth paragraph.
+(3) The Ministry may in regulations lay down further rules on the implementation of the exemption from deductions under the first paragraph, including that other benefits shall be excepted from the duty to deduct or that exemption shall in certain cases be granted for periods other than those mentioned in the first paragraph letter a.
+@@ 62 § 5-8
+# Further provisions on the calculation basis for advance tax deductions
+(1) Cash benefits are included in the calculation basis for advance tax deductions at their gross amount.
+(2) Benefits in kind are included to the extent and at the amounts that follow from the Ministry's regulations. The Ministry may in regulations lay down rules on individual valuation of benefits in kind.
+(3) The Ministry may in regulations lay down rules that remuneration as mentioned in § 5-6 second paragraph shall be regarded as subject to deduction at the amount that results after the remuneration has been reduced by a deductible amount at set rates.
+(4) The Ministry may in regulations lay down rules on calculation of the lot or share that under § 5-6 first paragraph letter c shall form the basis for the advance tax deduction.
+@@ 63 § 5-9
+# Reductions in the calculation basis for advance tax deductions
+(1) The calculation basis shall be reduced by:
+a. pension contributions that the employer deducts from the wages, and for which the taxpayer will be entitled to a deduction in the tax assessment under the Taxation Act § 6-47 first paragraph letters a and b and § 6-72,
+b. trade union dues that the employer deducts from the wages, and for which the taxpayer will be entitled to a deduction in the tax assessment under the Taxation Act § 6-20,
+c. the deduction under the Taxation Act § 6-61 for seafarers resident in Norway. The deduction shall be 29 per cent, limited upwards to the amount set by the Ministry.
+(2) The Ministry may in regulations decide that, in calculating the deduction, reductions other than those mentioned above shall be made in the calculation basis for advance tax deductions.
+@@ 64 § 5-10
+# Implementation of advance tax deductions and withholding tax under § 5-4 (withholding tax scheme)
+(1) The advance tax deduction or the withholding tax under § 5-4 first paragraph (withholding tax scheme) is implemented by the employer, or the company as mentioned in § 5-4 second paragraph, calculating the amount of the deduction and withholding this in the settlement with the taxpayer. The advance tax deduction or the withholding tax is implemented when the taxpayer becomes entitled to have the remuneration paid out, even if settlement of it does not take place until a later time.
+(2) The employer has a duty to ensure that advance tax deductions or withholding tax are implemented also in cases where the taxpayer personally collects their remuneration. The taxpayer then has a duty to pay the advance tax deduction or the withholding tax to the employer.
+(3) When the taxpayer receives benefits in kind, the employer shall implement advance tax deductions or withholding tax as far as the cash benefits suffice. If the cash benefits do not cover the total calculated deduction, the employer has a duty to report the matter to the tax office immediately.
+(4) The Ministry may in regulations lay down further rules to supplement this section.
+@@ 65 § 5-10a
+# Implementation of withholding tax on share dividends to foreign shareholders and on dividend compensation
+(1) The withholding tax is implemented by the company or the borrower as mentioned in § 5-4a calculating the withholding tax and withholding this on payment of dividends or dividend compensation. The withholding tax is implemented when the taxpayer becomes entitled to have the dividends or the dividend compensation paid out, even if settlement does not take place until a later time.
+(2) If the taxpayer receives any part of the dividends as benefits in kind, the company shall implement withholding tax as far as the cash dividends suffice. If the dividends set do not cover the total calculated withholding tax, the company has a duty to ensure that the shareholder pays in enough to cover the withholding tax before the dividends are paid out.
+(3) The Ministry may in regulations lay down further rules to supplement this section, including on when the company may make deductions at a lower rate than that which follows from the Storting's tax resolution.
+@@ 66 § 5-11
+# Information on advance tax deductions and withholding tax
+(1) The employer shall, without being asked, submit information on advance tax deductions and the date of payment of benefits from which deductions shall be made, for each calendar month under the rules in the Employer Reporting Act. The same applies to withholding tax under § 5-4 first paragraph (withholding tax scheme). Insurance companies that have a duty to deduct under § 5-4 second paragraph shall submit information on advance tax deductions made under the rules in the Employer Reporting Act. Companies, etc. that have a duty to deduct under § 5-4a first paragraph shall submit information in the manner decided by the Ministry.
+(2) The Ministry may in regulations lay down rules on the employer's duty to keep payroll accounts, and on the information on wages and other benefits, amounts deducted, etc. that shall be submitted.
+(3) The Ministry may in regulations lay down rules that depart from the rules in this section.
+@@ 67 § 5-13
+# Control of employers and others with a duty to deduct
+(1) The tax office shall check that employers and others who under this Act, the Debt Collection by the State Act or the Enforcement Act have a duty to make deductions submit information and make advance tax deductions, deduct withholding tax and carry out attachment of earnings in accordance with the rules and the orders that have been given. The tax office, or the public authority authorised by the tax office, may carry out an inspection of the books of anyone who has a duty to make deductions, and may in this connection require the production of tax deduction cards, deduction orders and other documents and accounting material of significance for the control. Documents also means electronically stored documents. The duties above also apply to electronic programs and program systems. The Office of the Auditor General may also carry out such inspections and require the production of documents as mentioned.
+(2) When examining the enterprise's archives, the tax office may make copies to a data storage medium for later examination at the premises of the employer or the tax office. The Ministry may in regulations lay down provisions to supplement and implement the control of employers and others with a duty to deduct, including limitations on which copying methods the tax office may use.
+(3) The Ministry may issue regulations on inspection of books and examination of the enterprise's archives (the implementation of control of employers).
+@@ 68 § 5-13a
+# Bookkeeping orders
+The tax office may order employers and others who under the Act have a duty to make advance tax deductions or deduct withholding tax, or to carry out attachment of earnings under the Debt Collection by the State Act or the Enforcement Act, to fulfil their duty to arrange the bookkeeping, specification, documentation and retention of accounting information in accordance with rules laid down in, or pursuant to, the Act of 19 November 2004 no. 73 on bookkeeping. A bookkeeping order is directed to the board of a company, cooperative undertaking, association, entity or organisation and is sent to each member. A deadline for compliance shall be set. The deadline shall be a minimum of four weeks and not longer than one year.
+@@ 69 § 5-13b
+# Audit orders
+(1) When the annual accounts of an employer that has a duty to make advance tax deductions, deduct withholding tax under § 5-4 first paragraph (withholding tax scheme) or carry out attachment of earnings under the Debt Collection by the State Act or the Enforcement Act have been adopted in contravention of provisions in or pursuant to the Accounting Act or the Bookkeeping Act or good accounting practice or bookkeeping practice, the tax office may order that one or more annual accounts be audited by a state authorised auditor in accordance with the provisions in the Auditors Act for the following companies:
+a. limited liability companies in which a decision has been made pursuant to an authorisation under the Limited Liability Companies Act § 7-6,
+b. companies as mentioned in the Accounting Act § 1-2 first paragraph no. 13 that are organised under a foreign company form that in all essentials corresponds to the definition of a limited liability company in the Limited Liability Companies Act § 1-1 second paragraph, and that do not have an audit obligation under the Auditors Act § 2-1.
+(2) An audit order may be given on the basis of circumstances as mentioned in the first paragraph relating to the annual accounts for the last accounting year and the three preceding years.
+(3) An audit order may not be made to apply to more than three accounting years.
+(4) An audit order is directed to the board of the company.
+(5) A company that receives an audit order may appeal against the order if it believes that it does not have a duty or lawful authority to comply with the order. The appeal must be in writing and shall be submitted within three weeks. The tax office may decide that the order shall not be put into effect before the appeal has been decided.
+(6) The Ministry may in regulations lay down further rules on audit orders.
+@@ 70 § 5-13c
+# Orders to retain accounting material
+(1) The tax office may in connection with a control order employers or others who under the Act have a duty to make advance tax deductions or deduct withholding tax under § 5-4, or to carry out attachment of earnings under the Debt Collection by the State Act or the Enforcement Act, to retain accounting material under the Bookkeeping Act § 13 first paragraph nos. 1 to 4 for more than five years after the end of the accounting year.
+(2) In sole proprietorships, orders under the first paragraph are directed to the owner of the undertaking. In companies, cooperative undertakings, associations, institutions or entities, the order is directed to the general manager of the enterprise, or the chair of the board if the enterprise does not have a general manager.
+@@ 71 § 5-14
+# Control information from third parties
+(1) In the performance of the control of employers under § 5-13, the following have a duty:
+a. financial institutions (cf. the Financial Institutions Act § 1-3) and others that carry on lending activity or loan brokering as a business,
+b. investment firms (cf. the Securities Trading Act § 2-7 first paragraph) and others that have money under management, and
+c. pension funds
+on demand from the tax office to provide information on deposit and debt accounts that a named person, estate, company or entity has or has at its disposal in the institution concerned. When information is obtained under the first sentence, they have a duty to provide information on supporting vouchers and transactions, including on who the parties to the transactions are.
+(2) Anyone who performs or has performed work or assignments for the employer has a duty on the same conditions as in the first paragraph first sentence to provide information on their employment relationship or assignment connected with the employer. If the employer shall equip an employee with an ID card under rules laid down pursuant to the Working Environment Act § 4-1 seventh paragraph, the tax office may require the employee to show the ID card.
+(3) Persons carrying on a business have a duty on the same conditions as in the first paragraph first sentence to provide information on any financial dealings that they have or have had with the employer, when the information relates to the activities of both parties. Information on and a specified statement of deliveries and purchases of goods, services, consideration and other matters relating to the dealings and the settlement of them may be required. This also applies to sales made through an intermediary.
+(4) A person who has been authorised by the tax office to carry out an inspection of books under § 5-13 may also require information under the first to third paragraphs.
+@@ 72 § 5-15
+# Appeals against orders
+(1) A person who receives an order under §§ 5-13a, 5-13c or 5-14 may appeal against the order if they believe that they do not have a duty or lawful authority to comply with the order. The appeal may be oral.
+(2) The deadline for appeals against orders under § 5-14 is one week. The deadline for appeals against orders under §§ 5-13a and 5-13c is three weeks.
+(3) The person who has given the order shall either reverse it, or as soon as possible submit the appeal to the immediately superior administrative body for decision.
+@@ 73 § 5-16
+# Coercive fines
+(1) The Directorate of Taxes and the tax office may impose on a person who has not complied with the duty to provide information under § 5-14 a daily running coercive fine until compliance takes place.
+(2) The tax office may impose on a person who has not complied with a bookkeeping order under § 5-13a within the set deadline a daily running coercive fine until the matter is remedied. The coercive fine shall normally amount to one court fee unit per day, cf. the Act of 17 December 1982 no. 86 on court fees § 1 second paragraph. In special cases, the coercive fine may be set lower or higher, but limited upwards to 10 court fee units per day. The total coercive fine may not exceed one million kroner.
+(3) A decision on a coercive fine imposed on a company, cooperative undertaking, association, entity or organisation under the first paragraph is directed to the general manager of the enterprise or the chair of the board if the enterprise does not have a general manager. A decision on a coercive fine under the second paragraph is directed to the board of the company, cooperative undertaking, association, entity or organisation, and is sent to each member.
+(4) A decision on a coercive fine under the first and second paragraphs may be appealed to the Directorate of Taxes within 6 weeks.
+(5) The fine accrues to the Treasury.
+@@ 74 § 5-17
+# Conversion of withholding tax under § 5-4 first paragraph (withholding tax scheme)
+Tax deducted under § 5-4 first paragraph and tax paid, cf. § 10-10 first paragraph, are converted to advance payment of tax when the taxpayer leaves the withholding tax scheme within an income year, cf. the rules in the Taxation Act chapter 20.
+@@ 75 § 6-1
+# Advance tax – personal taxpayers
+(1) Personal taxpayers shall pay advance tax on wealth and income from which advance tax deductions are not made. On wealth and income that has been taken into account in setting the size of the advance tax deduction under § 5-2 second paragraph, advance tax shall nevertheless not be paid. The Ministry may in regulations decide that individual groups of taxpayers shall pay advance tax also on income from which advance tax deductions shall be made under this Act.
+(2) Advance tax shall be paid from the time when the wealth is acquired or the income begins to accrue.
+@@ 76 § 6-2
+# Advance tax – non-personal taxpayers
+Non-personal taxpayers shall pay the tax during the year after the income year. Advance tax shall not be paid for top-up tax under the Top-Up Tax Act.
+@@ 77 § 6-3
+# Setting advance tax for personal taxpayers
+(1) The advance tax is set at the amount that the tax and national insurance contributions are expected to come to under the rates and rules that apply for the year in question.
+(2) Advance tax is issued on the basis of wealth and income in the last tax assessment. In setting the advance tax, a deduction shall be made for amounts that must be expected to be covered through advance tax deductions under the rules in chapter 5. Such a deduction shall nevertheless not be made when the wage income is not expected to exceed 10 per cent of the total income in the tax assessment.
+(3) When a taxpayer asks to have the advance tax set on a higher basis than that which follows from the rules in this chapter, the request shall as a general rule be granted.
+(4) The tax office may at any time increase or reduce the advance tax when an error has been made in the original issuing.
+(5) Advance tax that has been issued may be changed when it is highly probable that the taxpayer, with the advance tax originally set, will have underpaid tax or a credit balance in the tax settlement for the year in question corresponding to at least one fifth of the advance amount issued.
+(6) The tax office may exempt a taxpayer from the duty to pay remaining instalments of advance tax or make a decision on repayment of advance tax, when the conditions in § 5-3 second paragraph are met.
+@@ 78 § 6-4
+# Setting advance tax by discretionary assessment for personal taxpayers
+(1) For personal taxpayers, the advance tax is as a general rule set by discretionary assessment:
+a. when the taxpayer has not previously been subject to taxation at the tax office, or
+b. when the taxpayer's total annual income in the last tax assessment has gone up or down by at least one quarter in relation to the last tax assessment but one.
+(2) Apart from the cases mentioned in the first paragraph, the advance tax may be set by discretionary assessment:
+a. when the taxpayer's income or wealth situation has changed significantly since the income year on which the issuing is based,
+b. when the basis for the issuing is to a significant degree affected by extraordinary losses or incidental income, or
+c. when for other special reasons it must be assumed that advance tax issued under the rules in § 6-1 will be significantly higher or lower than the tax and national insurance contributions that are expected to be assessed.
+(3) Advance tax on income from fishing may always be set by discretionary assessment on the basis of the income that the taxpayer can under normal circumstances be expected to earn during the year.
+@@ 79 § 6-5
+# Setting advance tax for non-personal taxpayers
+(1) For non-personal taxpayers, the advance tax is set equal to the tax assessed in the last tax assessment.
+(2) Advance tax is not issued when the assessed tax for the income year in question is expected to be less than 2,000 kroner.
+(3) The tax office may increase or reduce the advance tax issued when an error has been made in the issuing.
+(4) The tax office may on demand from the taxpayer waive the advance tax, when it is highly probable that no tax will be assessed for the income year in question. If it is highly probable that there will be a larger discrepancy between advance tax issued and assessed tax, the tax office may on demand from the taxpayer change the issuing. The Ministry may in regulations lay down further provisions on what will constitute a larger discrepancy in this context.
+(5) The Ministry may in regulations lay down rules on the issuing of advance tax for specific groups of taxpayers that depart from the provision in this section, including that advance tax shall not be issued.
+@@ 80 § 6-6
+# Further provisions on the calculation basis for advance tax
+(1) The Ministry may decide that the calculation basis for the advance tax shall be increased or reduced by a percentage rate set for the individual year.
+(2) The tax office may decide that the calculation basis for the advance tax shall be increased or reduced by a percentage addition or deduction for specific groups of taxpayers, when as a result of economic developments or for other reasons a general rise or fall must be expected in the income of this group in relation to the income in the last tax assessment.
+@@ 81 § 6-7
+# Time of issuing advance tax
+(1) For personal taxpayers, the advance tax is issued before the beginning of the income year. For new persons liable to tax, the advance tax shall be issued as soon as possible after the time when the duty to pay advance tax arose, cf. § 6-1 second paragraph.
+(2) For non-personal taxpayers, the advance tax is issued before the end of the income year.
+(3) A tax deduction card with advance tax issued may be made available to the taxpayer by electronic communication.
+@@ 82 § 6a-1
+# Instalment tax
+@@ 83 § 7-1
+# Carrying out the tax settlement
+(1) When the tax assessment has been completed, advance tax deductions, advance tax issued and additional advance payments paid in within the deadline in § 4-7 shall be deducted from the assessed tax. The tax settlement is carried out by the tax office.
+(2) When the assessed tax comes to a larger amount than the advance payment credited to the taxpayer, the shortfall is to be paid in as underpaid tax.
+(3) When the assessed tax comes to a smaller amount than the advance payment that shall be credited to the taxpayer, the excess part of the advance amount shall be waived. The part of the waived amount that has been paid in shall be paid back to the taxpayer.
+(4) The Ministry may in regulations lay down rules that
+a. other advance amounts shall also be included in the tax settlement, and on the crediting of advance tax deductions that have not been paid in by the employer.
+b. grants from Enova for energy efficiency measures in a person's own home shall be included in the tax settlement.
+@@ 84 § 7-2
+# New tax settlement
+(1) If the assessed tax is changed under the Tax Administration Act § 9-4, chapter 12 or chapter 13, a new tax settlement shall be carried out.
+(2) The Ministry may in regulations lay down rules on a new tax settlement in cases other than those under the first paragraph.
+@@ 85 § 7-3
+# Repayment of advance tax deductions, etc.
+(1) A credit balance that is lower than a set threshold amount under § 10-4 may be credited to the taxpayer in the tax settlement for the current income year.
+(2) A taxpayer who has been paid wages or other remuneration from which advance tax deductions have been made, but who is not subject to taxation for the income year to which the deduction relates, may demand the deducted amount back only in the following cases:
+a. when the tax authorities consider the taxpayer not to be liable to tax in this country for the income year in question
+b. when tax has not been assessed because the income has not reached a taxable size.
+@@ 86 § 7-4
+# Final provisions
+(1) The provisions in this chapter have no bearing on the duty to pay interest on advance tax issued that is not waived under § 7-1 third paragraph. Legal measures for the recovery of advance tax retain their effect also after the tax assessment and the tax settlement have been carried out.
+(2) The Ministry may in regulations lay down further rules to supplement and implement this chapter.

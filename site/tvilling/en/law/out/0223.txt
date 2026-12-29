@@ -1,0 +1,186 @@
+@@ 0 § 1
+# Purpose
+The purpose of the Act is to promote efficient and sustainable use of society's resources. Sustainable means economic, social and environmental sustainability. The Act shall also contribute to ensuring that the public sector attends to security and preparedness considerations and acts in a manner that inspires confidence.
+@@ 1 § 2
+# Scope
+The Act applies when a contracting authority as mentioned in the second paragraph enters into goods, service or building and construction contracts, including concession contracts, or conducts design contests, with an estimated value that is equal to or exceeds NOK 500,000 exclusive of value added tax.
+The Act applies to the following contracting authorities:
+a. state authorities,
+b. county and municipal authorities,
+c. bodies governed by public law,
+d. associations with one or more contracting authorities as mentioned in letters a to c,
+e. public undertakings that carry out utilities activities as defined in international agreements by which Norway is bound, and
+f. other enterprises that carry out utilities activities on the basis of an exclusive or special right as defined in international agreements by which Norway is bound.
+The Act does not apply to procurements that may be exempted under Article 123 of the EEA Agreement. The provisions of §§ 5a to 5p on societal considerations do not apply to defence and security procurements unless otherwise laid down in regulations issued under this Act. The provisions on societal considerations in §§ 5a, 5b, 5c, 5e, 5f, 5g, 5h, 5i, 5j, 5k and 5l do not apply to utilities contracts or concession contracts. The Ministry may in regulations lay down further exceptions from the scope of the Act.
+The Ministry may in regulations lay down that the Act shall apply to building and construction contracts and associated service contracts which contracting authorities as mentioned in the second paragraph letters a to d do not themselves enter into, but to which they provide direct grants of more than 50 per cent.
+The Ministry may in regulations lay down that the Act shall apply to Svalbard, and lay down special rules out of regard for the local conditions.
+@@ 2 § 3
+# Holders of rights
+Holders of rights under the Act are enterprises established
+a. in Norway
+b. in other EEA States, to the extent that they have rights under the EEA Agreement
+c. in a state that is a party to the WTO Agreement on Government Procurement, to the extent that they have rights under that agreement
+d. in a state that is a party to another international agreement by which Norway is bound, to the extent that they have rights under the agreement in question.
+Enterprises that are not covered by the first paragraph may take part in competitions for public contracts. These enterprises nevertheless do not have the rights that follow from this Act or regulations issued under the Act.
+@@ 3 § 4
+# Fundamental principles
+The contracting authority shall act in accordance with fundamental principles of competition, equal treatment, predictability, verifiability and proportionality.
+@@ 4 § 5a
+# Duty to have a procurement strategy and procurement routines
+The contracting authority shall have a procurement strategy to attend to those societal considerations in §§ 5b to 5p that are relevant to the contracting authority's activity. The strategy shall be publicly available.
+The contracting authority shall have suitable routines to attend to those societal considerations in §§ 5b to 5p that are relevant to the contracting authority's activity.
+@@ 5 § 5b
+# Climate and environmental considerations
+The contracting authority shall take the climate and the environment into account in all procurements in order to reduce the overall climate footprint and environmental impact of the procurement.
+In procurements that are subject to a duty of publication under regulations issued under this Act, a contracting authority that weights the award criteria shall give climate and environmental considerations a weight of at least thirty per cent. If the contracting authority states the award criteria in order of priority, climate and environmental considerations shall be among the three with the highest priority. Award criteria under the first and second sentences may be replaced by or combined with climate and environmental requirements in the requirement specification if this gives a better climate or environmental effect. Reasons for this shall be given in the procurement documents.
+The obligations under the first and second paragraphs do not apply if the procurement by its nature has an insignificant climate footprint and environmental impact, or if the obligations are at the expense of essential interests within health, security or preparedness. Reasons for this shall be given in the procurement documents.
+@@ 6 § 5c
+# Standardised minimum requirements and criteria on climate and the environment
+The obligations under § 5b do not apply if the contracting authority is required, by statute or by regulations issued under this Act, to set standardised minimum requirements or criteria for climate footprint or environmental impact. The requirements or criteria must apply to the main performance being procured.
+The Ministry may issue regulations on standardised minimum requirements and criteria on climate footprint and environmental impact.
+@@ 7 § 5d
+# Security and preparedness
+The contracting authority may set requirements or criteria at all stages of a procurement process to attend to security and preparedness considerations. The contracting authority should consider setting such requirements in procurements where it is relevant.
+@@ 8 § 5e
+# Contract terms on pay and working conditions
+In service contracts and building and construction contracts, the contracting authority shall set contract terms to the effect that employees and hired workers of the supplier and subcontractors who directly contribute to performing the contract have at least:
+a. pay and working conditions that are in accordance with applicable regulations on a collective agreement made generally applicable, issued under the Act of 4 June 1993 no. 58 on general application of collective agreements § 5, or
+b. pay and working conditions that are in accordance with provisions on working hours, pay, including overtime supplements, shift and rota supplements and inconvenience supplements, and coverage of expenses for travel, board and lodging in an applicable nationwide collective agreement for the industry in question.
+The requirement applies when the value of the contract is equal to or exceeds the threshold for the duty of publication for goods and service contracts.
+The contracting authority shall in the contract require that the supplier and subcontractors on request document compliance with the contract term.
+@@ 9 § 5f
+# Contract terms on pay and working conditions in building, construction and cleaning contracts
+In building and construction contracts and contracts for cleaning services, the contracting authority shall set contract terms to the effect that employees and hired workers of the supplier and subcontractors who directly contribute to performing the contract have the following:
+a. mandatory occupational pension in accordance with the Act on mandatory occupational pensions
+b. HSE cards in accordance with requirements for HSE cards laid down in regulations issued under the Working Environment Act §§ 1-4 and 4-1 on HSE cards at building and construction sites and approval of cleaning enterprises and on the purchase of cleaning services.
+In building and construction contracts, the contracting authority shall in addition set contract terms on the duty to provide information and on language skills in accordance with requirements on safety, health and the working environment at building or construction sites laid down in regulations issued under the Working Environment Act §§ 1-4 and 4-1 on safety, health and the working environment at building or construction sites.
+The requirement applies when the value of the contract is equal to or exceeds the threshold for the duty of publication for goods and service contracts.
+The contracting authority shall in the contract require that the supplier and subcontractors on request document compliance with the contract terms.
+@@ 10 § 5g
+# Contract terms on payment of pay and other remuneration via a bank or another undertaking entitled to provide payment services
+In contracts for the performance of building and construction work or cleaning services, the contracting authority shall set contract terms to the effect that pay and other remuneration shall be paid via a bank or another undertaking entitled to provide payment services. The requirement applies to payments to employees and hired workers who directly contribute to the performance of the work or the service.
+The requirement applies when the value of the contract is equal to or exceeds the threshold for the duty of publication for goods and service contracts.
+The contracting authority shall set contract terms to the effect that the supplier and subcontractors on request document compliance with the contract term.
+All agreements the supplier enters into on the performance of work under the contract shall contain corresponding provisions.
+The exception for other methods of payment under the Taxation Act § 6-51 third paragraph applies as far as appropriate.
+The exception in the Working Environment Act § 14-15 second paragraph applies as far as appropriate.
+@@ 11 § 5h
+# Contract terms on the use of apprentices
+In service contracts and contracts for building and construction work, the contracting authority shall set contract terms to the effect that the supplier is affiliated to an apprenticeship scheme. The contracting authority shall also set contract terms to the effect that at least ten per cent of the work is performed by apprentices, and that at least one of those taking part in the work of performing the contract shall be an apprentice.
+The requirements under the first paragraph apply when the following conditions are met:
+a. The value of the contract is equal to or exceeds the threshold for the duty of publication.
+b. The contract has a duration of more than three months.
+c. The main element of the contract comprises work for which it is relevant to use labour with a trade or journeyman's certificate.
+d. There is a particular need for apprenticeship places. This means that the shortfall of apprenticeship places is more than ten per cent of the number of applicants for apprenticeship places within an education programme.
+Foreign suppliers may fulfil the contract term by using an apprentice from an apprenticeship scheme in the country of origin. If the country of origin does not have an apprenticeship scheme, the contract term may be fulfilled by using a trainee from a training scheme in the country of origin.
+The requirements under the first paragraph do not apply when such a contract term is disproportionate in view of the content of the contract, the extent of the work for which it is relevant to use labour with a trade or journeyman's certificate, or for other reasons.
+The contract term is fulfilled if a supplier that is affiliated to an apprenticeship scheme can document one of the following circumstances:
+a. that genuine attempts have been made to enter into a contract with an apprentice without success
+b. that the apprentice cannot be used in the contract work because of circumstances relating to the apprentice, and genuine attempts to enter into a contract with a new apprentice have not succeeded.
+@@ 12 § 5i
+# Requirements for control
+The contracting authority shall carry out the necessary control to verify that the contract terms as mentioned in §§ 5e first paragraph, 5f first paragraph, 5g and 5h are complied with. The risk assessment and the subsequent document control shall be documented.
+Suppliers and subcontractors shall on request hand over the necessary documentation to the contracting authority in order to document compliance with contract terms as mentioned in §§ 5e, 5f and 5g.
+@@ 13 § 5j
+# Supervision of requirements for pay and working conditions
+The Norwegian Labour Inspection Authority shall, within its area of authority, supervise compliance with the duties under §§ 5e, 5f, 5i and 5p. The Authority issues orders and makes individual decisions that are necessary for the implementation of the provision. The Working Environment Act §§ 18-4, 18-5, 18-6 first, second, sixth, seventh and eighth paragraphs and §§ 18-7, 18-8, 18-10, 18-10 a, 18-12 and 18-13 apply correspondingly.
+The Norwegian Ocean Industry Authority has corresponding supervisory responsibility and authority within its area of authority.
+@@ 14 § 5k
+# Contract terms on limiting the number of tiers in the supply chain
+The contracting authority shall set contract terms to the effect that the supplier does not have more than two tiers in the supply chain below it when the supplier is to perform building and construction work or cleaning services.
+The requirement applies when the value of the contract is equal to or exceeds the threshold for the duty of publication for goods and service contracts.
+The contracting authority may allow more tiers in the supply chain if this is necessary to ensure sufficient competition. The maximum number of tiers shall be stated in the contract.
+After the contract has been entered into, the contracting authority may accept more tiers if, because of unforeseen circumstances, this is necessary to have the contract carried out.
+@@ 15 § 5l
+# Documentation of tax and duty matters
+The contracting authority shall require that the chosen supplier makes information available or presents a certificate for tax and value added tax which documents compliance in tax and duty matters. This applies only to Norwegian suppliers.
+The information or the certificate shall not be older than six months counted from the date on which the contracting authority gives notice of who has won the contract.
+In the case of building and construction contracts, the supplier shall require that Norwegian subcontractors make information available or present a certificate for tax and value added tax which documents compliance in tax and duty matters when entering into contracts in connection with the assignment that exceed a value of NOK 500,000 exclusive of value added tax.
+Breach of the supplier's duty under the third paragraph to require documentation gives the contracting authority the right to require that the supplier replaces the subcontractor in question with a subcontractor that can provide documentation of tax and duty matters. The contracting authority may also require that the supplier replaces a subcontractor that has not fulfilled its obligations to pay taxes and duties. Any financial claims from subcontractors or costs otherwise resulting from the termination for breach of agreements with subcontractors in this connection shall be borne by the supplier.
+@@ 16 § 5m
+# Human rights and decent working conditions
+In procurements where there is a risk of violations of fundamental human rights and decent working conditions, the contracting authority should set requirements or criteria to counteract the occurrence of such violations.
+@@ 17 § 5n
+# Universal design
+The contracting authority shall set requirements for universal design in public contracts in accordance with rules laid down in regulations under this Act.
+@@ 18 § 5o
+# Innovation
+To open the way for new or significantly changed goods, services, production methods, etc., the contracting authority may set suitable requirements or criteria that promote innovation. The contracting authority may also allow alternative tenders.
+An innovative procurement may for example take place through the use of a competitive procedure with negotiation, an innovation partnership or a competitive dialogue.
+@@ 19 § 5p
+# Requirements for sanctions for breach of contract terms on societal considerations
+Where the contracting authority is required to, or has chosen to, include contract terms to attend to societal considerations under §§ 5b to 5m, the contracting authority shall include in the contract suitable sanctions for the supplier's or the subcontractor's breach of the contract terms.
+@@ 20 § 7a
+# Rules on procurement of health and social services
+The Ministry shall by regulations issue separate rules on the procurement of health and social services.
+In drawing up the regulations, the Ministry shall attach particular weight to the special characteristics of health and social services. The regulations shall contribute to promoting important considerations such as diversity, quality, continuity and user participation within this area of services.
+@@ 21 § 8
+# Legal proceedings
+Legal proceedings concerning breach of the Act or regulations issued under the Act shall be brought before the district court without conciliation proceedings.
+Until a contract has been entered into, the court may set aside decisions that the contracting authority has made in contravention of the Act or regulations issued under the Act.
+The Ministry may issue regulations on mandatory venue.
+@@ 22 § 9
+# Interim injunction
+The Dispute Act applies to the hearing of petitions for an interim injunction unless otherwise provided in this Act or regulations issued under the Act. After a contract has been entered into, the court may not order an interim injunction against the contracting authority for breach of the Act or regulations issued under the Act.
+The Ministry may issue regulations to the effect that the contracting authority's right to enter into a contract is suspended if a petition for an interim injunction is submitted during a prescribed standstill period.
+The Ministry may issue regulations on petitions for interim injunctions, including laying down that the contracting authority may set a time limit for submitting a petition for an interim injunction against decisions to reject or turn down a request to take part in the competition.
+@@ 23 § 10
+# Compensation
+The supplier is entitled to compensation for loss it has suffered as a result of breach of the Act or regulations issued under the Act.
+@@ 24 § 11
+# Dispute resolution body
+The King may establish a body for the resolution of disputes concerning rights and duties under the Act and regulations issued under the Act. Contracting authorities that are covered by the Act have a duty to take part in the proceedings before the body.
+The Ministry may issue regulations on the procedure of the body.
+The Freedom of Information Act applies to the activity of the dispute resolution body.
+@@ 25 § 12
+# Administrative fine
+If the dispute resolution body concludes that the contracting authority or someone acting on its behalf has, with intent or gross negligence, carried out an illegal direct procurement, the body shall impose an administrative fine on the contracting authority. If the body concludes that the contracting authority or someone acting on its behalf has negligently carried out an illegal direct procurement, the body may impose an administrative fine on the contracting authority.
+An administrative fine under the first paragraph may not be imposed if the contracting authority has published a notice of intent under rules laid down in regulations, and has entered into the contract at the earliest after the expiry of ten days counted from the day after the date of the notice.
+In deciding whether an administrative fine shall be imposed under § 12 first paragraph second sentence and in setting the amount of the fine, particular weight shall be attached to the gravity of the breach, the size of the procurement, whether the contracting authority has carried out repeated illegal direct procurements, and the preventive effect. The fine may not be set higher than 15 per cent of the value of the procurement.
+Decisions to impose an administrative fine may not be appealed. The fine falls due for payment two months after the decision was made. The right to impose a fine lapses two years after the contract was entered into. The time limit is interrupted when the dispute resolution body sends the contracting authority a notification that it has received a complaint alleging an illegal direct procurement.
+A decision to impose an administrative fine is a basis for enforcement of an execution lien, with the limitations that follow from the Enforcement Act § 1-2.
+Legal proceedings concerning the body's decision must be brought within two months after the parties received the decision. The court may review all aspects of the case. The right to bring legal proceedings also applies to state authorities and bodies.
+If the dispute resolution body makes a decision to impose an administrative fine, and the court later delivers a judgment on the same contract under §§ 13 and 14, the body shall set aside the decision and repay the fine.
+@@ 26 § 13
+# Legal proceedings to declare a contract ineffective
+The court shall declare a contract with a value that is equal to or exceeds the EEA threshold values ineffective
+a. when the contracting authority has carried out an illegal direct procurement,
+b. when the contract is awarded under a framework agreement with several suppliers in contravention of rules on the reopening of competition laid down in regulations, or is awarded under a dynamic purchasing system in contravention of regulations, or
+c. when the contracting authority has breached a statute or regulations in a way that has affected the supplier's opportunity to be awarded the contract, and has at the same time committed a breach of rules on a standstill period or suspension laid down in regulations which has deprived the supplier of the opportunity to take legal steps before the contract was entered into.
+The court may not declare a contract ineffective under the first paragraph letter a if the contracting authority has published a notice of intent under rules laid down in regulations and has entered into the contract at the earliest after the expiry of ten days counted from the day after the date of the notice.
+The court may not declare a contract ineffective under the first paragraph letter b if the contracting authority has sent notification of the choice of supplier to the suppliers concerned under rules in regulations and has entered into the contract at the earliest after the expiry of a voluntary standstill period in accordance with rules on a standstill period laid down in regulations.
+If essential considerations of the public interest make it necessary to maintain the contract, the court may refrain from declaring the contract ineffective. If the consequence of declaring a contract ineffective could seriously threaten a larger defence or security programme that is crucial to Norway's security interests, the court may not declare the contract ineffective. In such cases the court shall impose sanctions under § 14 first paragraph letter a no. 1.
+A contract may be declared ineffective for future performance of the contract. If what has been performed under the contract can be returned in substantially the same condition and quantity, the contract may be declared ineffective from the time the contract was entered into. If the contract is declared ineffective for future performance of the contract, the court shall in addition impose an administrative fine on the contracting authority under § 14 second paragraph.
+@@ 27 § 14
+# Legal proceedings to shorten the duration of a contract or impose an administrative fine on the contracting authority
+The court shall shorten the duration of a contract or impose an administrative fine on the contracting authority
+a. when the value of the contract is equal to or exceeds the EEA threshold values and
+1. the court refrains from declaring a contract ineffective under § 13 fourth paragraph, or
+2. the contracting authority has committed breaches of the rules on a standstill period or suspension other than those covered by § 13 first paragraph letter c, or
+b. when the value of the contract is equal to or exceeds a national threshold value laid down in regulations, but not the EEA threshold values, and the contracting authority has carried out an illegal direct procurement.
+The court shall impose an administrative fine on the contracting authority when the contract is declared ineffective for future performance of the contract under § 13.
+The court may impose sanctions as mentioned in the first paragraph for contracts with a value that is equal to or exceeds a national threshold value laid down in regulations, but not the EEA threshold values, when the contracting authority has committed a breach of a statute or regulations that has affected the supplier's opportunity to be awarded the contract. This presupposes that the contracting authority has at the same time committed a breach of rules on a standstill period in regulations which has deprived the supplier of the opportunity to take legal steps before the contract was entered into.
+The court may not impose sanctions under the first paragraph letter b if the contracting authority has published a notice of intent under rules in regulations and has entered into the contract at the earliest after the expiry of ten days counted from the day after the date of the notice.
+In determining sanctions, particular weight shall be attached to the gravity of the breach, the size of the procurement, whether the contracting authority has committed repeated breaches, the possibility of restoring competition, and the preventive effect. The court may combine the sanctions. The administrative fine may not be set higher than 15 per cent of the value of the procurement.
+@@ 28 § 15
+# Special procedural rules and time limits for legal proceedings under §§ 13 and 14
+In legal proceedings concerning breaches covered by §§ 13 and 14, the claimant has a duty to notify the contracting authority's contracting party of the proceedings. The notification is given by sending a copy of the writ of summons.
+The court shall, irrespective of the parties' claims, impose sanctions under §§ 13 and 14 if the conditions for doing so are met.
+A legally binding judgment to the effect that a contract is declared ineffective, or that the duration of a contract is shortened, is binding on everyone and shall be applied as a basis in all matters.
+Sanctions under §§ 13 and 14 may only be imposed when legal proceedings are brought within two years after the contract was entered into. If the dispute resolution body receives a complaint alleging an illegal direct procurement, the time limit is interrupted.
+If the contracting authority has entered into a contract without publishing a notice of the competition, but has published a notice of the conclusion of the contract under rules laid down in regulations, sanctions under § 13 first paragraph letter a or § 14 first paragraph letter b may only be imposed when legal proceedings are brought within 30 days counted from the day after the date of the notice. If the dispute resolution body receives a complaint alleging an illegal direct procurement, the time limit is interrupted.
+If the contracting authority has published a notice of the competition and given the suppliers concerned a notification that a contract has been entered into, sanctions under § 13 first paragraph letters b and c, § 14 first paragraph letter a no. 2 and § 14 third paragraph may only be imposed when legal proceedings are brought within 30 days counted from the day after the notification was sent.
+When the dispute resolution body makes a decision in a case concerning an illegal direct procurement and the time limit for bringing legal proceedings in the fourth or fifth paragraph expires within 30 days of the decision, a new time limit of 30 days applies, counted from the day after the date of the dispute resolution body's decision.
+@@ 29 § 16
+# Regulations
+The Ministry may issue regulations to supplement and implement the Act.
+The Ministry may issue regulations on the contracting authority's right to terminate a contract.
+The Ministry may issue regulations on the use of electronic invoices in public procurement.
+The Ministry may issue regulations to the effect that the contracting authority shall set specified energy and environmental requirements that originate in the EEA Agreement, the WTO Agreement on Government Procurement or other international agreements by which Norway is bound.
+@@ 30 § 17
+# Orders
+The Ministry may issue to the contracting authority orders that are necessary to ensure fulfilment of Norway's obligations under the EEA Agreement, the WTO Agreement on Government Procurement or other international agreements by which Norway is bound. To ensure that the duty under such an order is fulfilled, the Ministry may impose on the contracting authority a running coercive fine after the expiry of the time limit set for complying with the order, until the order has been complied with. The Ministry may issue regulations on coercive fines.
+@@ 31 § 18
+# Commencement and transitional provisions
+The Act applies from the time the King decides. From the same time the Act of 16 July 1999 no. 69 on public procurement is repealed.
+The Ministry may issue regulations on transitional provisions.

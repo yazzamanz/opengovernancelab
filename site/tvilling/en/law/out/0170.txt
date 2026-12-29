@@ -1,0 +1,195 @@
+@@ 0 heading
+Introduction
+@@ 1 heading
+Basic metrological infrastructure
+@@ 2 heading
+Requirements for the sale etc. of measuring instruments
+@@ 3 heading
+Requirements for the use of measuring instruments (measurements)
+@@ 4 heading
+Requirements for the indication of measurement values
+@@ 5 heading
+Special duties and requirements
+@@ 6 heading
+Sanctions for breach of the rules
+@@ 7 heading
+Supplementary provisions
+@@ 8 § 1
+# Purpose
+The purpose of the Act is to ensure a metrological infrastructure that enjoys confidence nationally and internationally, and to contribute to an efficient use of society's resources.
+The Act shall contribute to measurements and measurement results being satisfactorily accurate in view of the purpose of efficient use of society's resources and the safeguarding of interests worthy of protection.
+@@ 9 § 2
+# Scope and definitions
+This Act imposes requirements on measuring instruments, measurements (use of measuring instruments), the indication of measurement results and the quantitative content of products only when this is specifically provided in or pursuant to this Act. The Act does not apply to measurements and the use of measurement results for private purposes.
+In this Act, measurement means the use of measuring instruments or measurement methods for the purpose of determining the quantitative magnitude of what is being measured. The quantitative magnitude (the measurement result) is indicated in units of measurement, per cent or number.
+In this Act, measuring instrument means any tool, equipment, instrument or system used to obtain a measurement result. The Norwegian Metrology Service may in regulations or individual decisions lay down further provisions on what shall be regarded as a measuring instrument or parts of a measuring instrument under the first sentence. The Ministry may in the same way also determine that something which is a measuring instrument under the Act shall nevertheless not be regarded as a measuring instrument.
+@@ 10 § 3
+# Authority
+The Norwegian Metrology Service is the national metrology authority. The King may determine that others than the Norwegian Metrology Service shall be the metrology authority in particular fields. In these particular fields the authority has the same powers as those given to the Norwegian Metrology Service in this Act, unless otherwise provided.
+The authority shall have the necessary metrological competence and documented traceability for the measurements the authority carries out. The Ministry may lay down further requirements for the authority's competence and other matters of significance for the authority's metrological activities under the Act.
+@@ 11 § 4
+# Units of measurement
+The King lays down in regulations the units of measurement that apply in Norway.
+The King may in regulations permit other units of measurement to be indicated in special cases in addition to the applicable units of measurement.
+@@ 12 § 5
+# Realisation of units of measurement
+The national need for the realisation of units of measurement shall be met. The Norwegian Metrology Service shall implement the measures necessary to ensure this.
+If the Norwegian Metrology Service does not itself realise the units of measurement that are needed, the Norwegian Metrology Service may designate laboratories that shall be responsible for realising one or more units of measurement that shall be the national reference for other measurements. The Norwegian Metrology Service may set conditions for the designation and may amend or withdraw the designation.
+The King may in regulations lay down criteria for the designation of laboratories and for the amendment and withdrawal of such designation.
+@@ 13 § 6
+# Norwegian standard time
+Standard time in Norway is one hour ahead of Coordinated Universal Time (UTC+1).
+The King may lay down a different standard time for particular seasons.
+@@ 14 § 7
+# Requirements for the properties of measuring instruments on sale etc.
+The King may in regulations determine that further requirements shall be laid down for measuring instruments that are offered for sale or sold, when
+a. requirements are imposed on such measuring instruments when they are used, cf. chapter 4,
+b. it follows from international obligations that requirements shall be imposed, or
+c. it is otherwise considered necessary to ensure the purpose of the Act, cf. § 1.
+The further requirements that shall be imposed on the properties of these measuring instruments are laid down by the Norwegian Metrology Service in regulations or individual decisions.
+The King may in regulations or individual decisions determine that other forms of transfer shall also be treated as equivalent to sale under this Act.
+@@ 15 § 8
+# Conformity assessment
+A conformity assessment establishing that the measuring instrument meets the requirements laid down (decision on conformity) shall have been carried out and documented before the measuring instrument is offered for sale, unless otherwise determined by the Norwegian Metrology Service. In this Act, conformity assessment means an assessment that determines whether a measuring instrument has such properties that it meets the requirements laid down in or pursuant to this Act.
+The Norwegian Metrology Service lays down in regulations which conformity assessments shall be carried out and the procedures for carrying out conformity assessments. In special cases the Norwegian Metrology Service may lay down requirements for conformity assessments and procedures for conformity assessments in individual decisions.
+@@ 16 § 9
+# Lapse of a decision on conformity
+The Norwegian Metrology Service may in regulations or individual decisions determine that a decision on conformity shall have a limited period of validity. When a decision on conformity is renewed, the requirements existing at the time of renewal shall be applied, unless special circumstances indicate otherwise.
+A decision on conformity may also become invalid before the expiry of the period of validity if it proves that the requirements on which the decision is based are clearly inadequate. A final decision that the decision is invalid may be made by the Norwegian Metrology Service at the earliest one year after notice of the invalidity has been given in Norsk Lysingsblad (the Norwegian Gazette) or in another appropriate manner. If continued offering and sale of the measuring instrument may have major consequences for society, the Ministry may decide that the decision shall be declared invalid immediately.
+@@ 17 § 10
+# Requirements for measurements to ensure sufficiently accurate measurement results
+The King lays down in regulations the purposes of use to which the further requirements for measuring instruments and measurement methods laid down pursuant to this chapter shall apply. Purpose of use means what the measurement result obtained by the measurement is to be used for.
+In cases where requirements shall apply, cf. the first paragraph, the Norwegian Metrology Service lays down in regulations or individual decisions
+a. further requirements for the properties of measuring instruments when they are in use,
+b. further provisions on the permitted purposes of use of measuring instruments, and
+c. requirements for use, installation, maintenance, surroundings and other matters that may affect the measurement result obtained by using a measuring instrument.
+Requirements under this provision may be laid down only when this is considered necessary to ensure the purpose of the Act of sufficiently accurate measurements and measurement results.
+@@ 18 § 11
+# Requirements for the use of particular measuring instruments and measurement methods
+When it has been determined under § 10 that requirements shall be imposed on measurements made for certain purposes of use, the Norwegian Metrology Service may in regulations or individual decisions lay down which measuring instruments and measurement methods shall be permitted for use in measurement for these purposes of use.
+@@ 19 § 12
+# Requirements for measuring instruments already taken into use
+Requirements for measuring instruments also apply to measuring instruments that are already in use when the requirements are laid down. The Norwegian Metrology Service lays down in regulations or individual decisions the extent to which new requirements for measuring instruments shall nevertheless not apply to measuring instruments that have already been taken into use.
+@@ 20 § 13
+# Requirement for a valid decision on conformity
+If a measuring instrument is subject to a requirement for a decision on conformity under § 8, use of the measuring instrument is permitted only when such a decision exists. The Norwegian Metrology Service may grant exceptions from this requirement. In cases where the decision is invalid pursuant to § 9 second paragraph, use of the measuring instrument is no longer permitted.
+@@ 21 § 14
+# Requirements owing to the location of the measuring instrument
+The provisions of this chapter also apply to measuring instruments that are not subject to further requirements under § 10, if
+a. the measuring instrument is located in the same place as measuring instruments on which further requirements are imposed, and
+b. the measuring instrument may be confused with the measuring instruments that are subject to further requirements.
+@@ 22 § 15
+# Requirements for the indication of measurement results
+There shall be conformity between the actual measurement result and the measurement result indicated, in cases where requirements are imposed on the measurement and the measurement result under chapter 4, cf. § 10.
+The Norwegian Metrology Service may in regulations or individual decisions lay down further requirements for how satisfactory indication of measurement results shall be ensured and when conformity is considered to exist.
+@@ 23 § 16
+# Requirements for the quantitative content of products
+The Ministry may in regulations determine
+a. that products may be marketed or sold only in certain quantitative sizes, and
+b. that a product's weight, volume, alcohol content or other quantitative content shall be indicated on the product.
+When the quantitative content of a product is indicated, the Norwegian Metrology Service may in regulations issue further provisions on the requirements that shall apply to
+a. the quantitative content of the product, including how the quantitative content shall be calculated,
+b. control of the quantitative content of the product, including requirements for approval schemes, and
+c. marking that shall give information on the quantitative content of the product, including special requirements for the marking of products that are subject to control under this provision.
+@@ 24 § 17
+# Duties to ensure compliance with the rules
+The Ministry may in regulations determine that those responsible under this Act shall themselves implement specific measures to ensure compliance with the rules. The Ministry may also impose requirements for approval schemes for measuring instruments in use.
+Those responsible under this Act shall ensure that it is possible to carry out control of whether the requirements of the Act are met. The Norwegian Metrology Service may issue further provisions on this in regulations or individual decisions.
+The Ministry may in regulations order a person who sells or otherwise transfers measuring instruments
+a. to inform the buyer of a measuring instrument that the measuring instrument is subject to special requirements under this Act or under provisions laid down pursuant to the Act, and
+b. to report to the Norwegian Metrology Service on the sale of measuring instruments.
+@@ 25 § 18
+# Duties of others who have tasks relating to measuring instruments and measurements
+Repairers, installers, those who carry out maintenance and others who have tasks relating to measurements and measuring instruments that are subject to requirements laid down in or pursuant to this Act must have sufficient competence for the tasks they perform. It must be possible to document the competence at the request of the Norwegian Metrology Service. The Norwegian Metrology Service may in regulations or individual decisions specify further what constitutes sufficient competence. The Ministry may in regulations impose requirements for approval schemes when this is considered necessary to ensure sufficient competence among these operators.
+The Ministry may in regulations also determine that such operators must notify the Norwegian Metrology Service when carrying out assignments connected with measurements and measuring instruments.
+@@ 26 § 19
+# Requirements for the marking of measuring instruments
+The Norwegian Metrology Service may in regulations or individual decisions determine that measuring instruments shall be marked with
+a. an approval mark or control mark, including a requirement for reference to the approval document,
+b. technical product specifications,
+c. the applicable conditions for use of the measuring instrument, and
+d. who is the supplier or producer of the measuring instrument and the identification number of the measuring instrument.
+@@ 27 § 20
+# Supervision
+The Norwegian Metrology Service carries out the necessary supervision of compliance with the provisions laid down in or pursuant to this Act.
+The Norwegian Metrology Service may leave it to others with special competence and sufficient independence to perform supervisory tasks on its behalf. The provisions of §§ 22-24 apply correspondingly to those who perform supervisory tasks on behalf of the Norwegian Metrology Service, unless the Norwegian Metrology Service determines otherwise.
+@@ 28 § 21
+# Control carried out by the Norwegian Metrology Service on request
+The Norwegian Metrology Service may on request check the condition of a measuring instrument in relation to the rules if
+a. it is impossible or disproportionately difficult to have it checked in another way that the instrument meets the requirements laid down, or
+b. there are other special reasons that indicate such a check.
+Additional costs incurred by the Norwegian Metrology Service in carrying out the check shall be charged in full to the person requesting it.
+@@ 29 § 22
+# Unimpeded access
+The Norwegian Metrology Service shall have unimpeded access to places and installations when this is considered necessary to carry out supervision under this Act.
+If necessary, assistance from the police may be required to ensure such access.
+The Norwegian Metrology Service does not have access to private homes unless there is another legal basis.
+@@ 30 § 23
+# Right to information
+The Norwegian Metrology Service may require producers, importers, dealers and others who transfer products and measuring instruments, users of measuring instruments, repairers, installers, those who carry out maintenance and others who have tasks relating to measurements and measuring instruments to present information that is of significance for the supervision.
+A corresponding duty to provide information applies to employees and others who act on behalf of those covered by the first paragraph.
+The Norwegian Metrology Service may lay down further provisions on how the information shall be given.
+@@ 31 § 24
+# Practical assistance and facilitation of the supervisory work
+Any person who is made subject to supervision under this Act shall make arrangements so that the supervision can be carried out in practice and shall give the necessary assistance during the supervision.
+A person who is subject to supervision may not claim reimbursement of costs incurred during the performance of necessary supervision.
+The Norwegian Metrology Service may in regulations or individual decisions lay down further provisions on how arrangements shall be made for the performance of the supervision.
+@@ 32 § 25
+# Information for assessing the need for new rules etc.
+The Norwegian Metrology Service may to a reasonable extent require information on and investigate factual circumstances considered necessary to assess whether there is a need to implement new rules or instruments to ensure the purpose of the Act. Such information may include the technical condition of measuring instruments, routines and procedures for measurement methods, and statistics.
+@@ 33 § 26
+# Rectification, cessation and rendering unusable
+In the event of breach of the provisions of this Act or of provisions laid down pursuant to the Act, the Norwegian Metrology Service may require the matter to be rectified within a set time limit.
+If the unlawful situation is material, the Norwegian Metrology Service shall require the unlawful situation to cease immediately unless cessation must be considered highly unreasonable. When rectification under the first paragraph has not been made within the set time limit, this may in itself result in the situation being considered material. When ordering cessation, the Norwegian Metrology Service may also require that measuring instruments or devices that present a measurement result shall be marked, sealed, removed or otherwise rendered unusable until the matter has been rectified.
+If there is reason to believe that the person responsible will not personally comply with the requirement of cessation, or if it is considered appropriate for other reasons, the Norwegian Metrology Service may itself implement necessary measures to prevent the unlawful situation, including marking, sealing, temporarily removing or otherwise rendering unusable the measuring instrument. The costs of the Norwegian Metrology Service's implementation of the cessation are covered by the person responsible.
+The Ministry may in regulations lay down further provisions on when cessation shall be ordered.
+@@ 34 § 27
+# Prohibition of sale and withdrawal
+If products and measuring instruments do not satisfy requirements laid down in or pursuant to this Act, the Norwegian Metrology Service may decide to prohibit the sale or other distribution of these products and measuring instruments. The Norwegian Metrology Service may also require that products and measuring instruments already put on offer for sale or another type of distribution be withdrawn. A prohibition of sale or other distribution and an order for withdrawal may be decided for individual products and individual instruments or for specified consignments of goods, production series and the like. The provision in § 26 third paragraph applies correspondingly to decisions under this provision.
+@@ 35 § 28
+# Revocation of approval
+The Norwegian Metrology Service may revoke an approval given under this Act or under provisions laid down pursuant to the Act if:
+a. the holder of the approval, or a person acting on the holder's behalf, contravenes provisions of this Act or provisions laid down pursuant to the Act, and
+b. it is considered unjustifiable to allow the approval to continue to apply.
+@@ 36 § 29
+# Coercive fine
+The Norwegian Metrology Service may impose a coercive fine to ensure that duties under this Act or under provisions laid down pursuant to the Act are fulfilled. A coercive fine may be imposed as a single fine or as a running fine until the situation giving grounds for the coercive fine has ceased.
+The Norwegian Metrology Service may waive an accrued coercive fine in whole or in part.
+The King may issue regulations on the size and duration of the coercive fine and any other provisions on its determination and implementation.
+@@ 37 § 30
+# Administrative fine
+The Norwegian Metrology Service may impose an administrative fine on a person who intentionally or negligently contravenes the provisions of §§ 4, 7-9, 10 second paragraph and 11-13 (cf. §§ 10 first paragraph and 14), 15-19 and 22-25. The same applies to contravention of provisions issued pursuant to these provisions when it is laid down in the regulations that contravention of the provision in question may result in such an administrative sanction.
+When not otherwise determined, the time limit for paying the administrative fine is four weeks. The King issues regulations on the assessment of administrative fines. Either criteria for the assessment of the administrative fine and a maximum amount, or fixed rates by which the administrative fine is assessed, shall be laid down. The regulations may also contain provisions on interest and an additional fine if an administrative fine is not paid when due.
+A final decision on an administrative fine is a basis for enforcement of execution.
+An administrative fine may be imposed on an undertaking under this provision when the contravention has been committed by someone who has acted on behalf of the undertaking. This applies even if no individual person can be made subject to an administrative fine. Undertaking here means a company, sole proprietorship, association or other body, foundation, estate or public enterprise.
+In deciding whether an administrative fine shall be imposed on an undertaking, particular weight shall be given to
+a. the gravity of the contravention,
+b. whether the undertaking could have prevented the contravention by guidelines, instruction, training, control or other measures,
+c. whether the contravention was committed to promote the interests of the undertaking,
+d. whether the undertaking has had or could have obtained any advantage from the contravention,
+e. whether there is repetition, and
+f. the financial capacity of the undertaking.
+@@ 38 § 31
+# Fees and charges
+The Ministry may issue regulations on fees for the processing of approvals and other decisions made under this Act or under provisions laid down pursuant to the Act. The Ministry may also in regulations impose fees for supervision and control carried out to ensure compliance with the Act or provisions laid down pursuant to the Act. The fees shall go towards covering the costs of the metrological activities.
+If it is not considered appropriate to impose fees directly on the individual, the Ministry may in regulations lay down a general charge that shall cover the costs of the metrological activities.
+– – –
+In the event of late payment of fees and charges, interest shall be paid in accordance with the Act of 17 December 1976 no. 100 on interest on overdue payments etc.
+Orders for fees and charges are a basis for enforcement of execution.
+@@ 39 § 32
+# Rules on case processing
+The Ministry may lay down supplementary regulations on case processing under this Act.
+@@ 40 § 33
+# Commencement
+This Act enters into force from the time the King determines.
+@@ 41 § 34
+# Repeal and amendment of other Acts
+When this Act enters into force, the following Acts are repealed:
+1. Act of 29 June 1894 no. 1 on a common standard time for the Kingdom of Norway.
+2. Act of 31 October 1946 no. 2 on measures and weights.
+– – –
+@@ 42 § 35
+# Transitional provisions
+Regulations issued pursuant to the Act of 31 October 1946 no. 2 on measures and weights and the Act of 29 June 1894 no. 1 on a common standard time for the Kingdom of Norway also apply after this Act has entered into force, unless they conflict with provisions of this Act or provisions laid down pursuant to the Act.
+The Ministry lays down in regulations for which measuring instruments, and in which situations, further requirements shall be continued in a transitional period until a new assessment of whether further requirements shall apply has been made pursuant to §§ 7 and 10.
+The Ministry may also lay down other special transitional rules in regulations.

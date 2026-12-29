@@ -1,0 +1,115 @@
+@@ 0 § 56
+# Compensation
+The controller shall compensate damage that has arisen as a result of information having been processed contrary to provisions laid down in or pursuant to this Act, even if no one is to blame for the damage. In the event of breach of the rules on disclosure and the duty of confidentiality in §§ 19 to 35, the ordinary rules on compensation apply. The compensation shall correspond to the financial loss incurred by the injured party as a result of the unlawful processing of the information.
+The compensation may also include such compensation for damage of a non-economic nature (redress) as seems reasonable, unless it is established that the damage is not due to error or neglect on the part of the controller.
+When a claim is made after a person has been charged in a criminal case, the procedural rules in the Criminal Procedure Act chapter 31 nevertheless apply as far as they are appropriate and unless otherwise provided pursuant to this Act.
+@@ 1 § 57
+# Legal remedies
+The data subject may, irrespective of the rights under § 55 first paragraph and § 59, bring an action against the controller or the processor if the data subject's rights under the Act have been infringed as a result of the processing of the information about the data subject.
+The data subject may, irrespective of the right under § 60 third paragraph, bring an action against the Data Protection Authority when the Data Protection Authority has made a decision that is legally binding on the data subject. The same applies if the Data Protection Authority does not deal with a petition for a check within 3 months, or does not within 3 months provide information on the progress or outcome of the case.
+@@ 2 § 58
+# Supervisory competence of the Data Protection Authority
+The Data Protection Authority shall supervise that the Act and regulations issued pursuant to the Act are complied with, and that errors or deficiencies are rectified. This does not apply to information processed by the Police Security Service, where the Storting's Oversight Committee for the intelligence, surveillance and security services exercises supervision pursuant to § 68 and the Act of 3 February 1995 no. 7 on the oversight of intelligence, surveillance and security services.
+@@ 3 § 59
+# Checks by the Data Protection Authority on petition from the data subject
+The Data Protection Authority shall, on petition from the data subject, or from a person who believes that he or she is registered, check that the information about the person concerned has been processed in accordance with the Act and that the rules on access have been complied with.
+The provision in § 54 last paragraph applies correspondingly.
+@@ 4 § 60
+# Measures available to the Data Protection Authority and coercive fines
+The Data Protection Authority may order the controller to cease processing of information contrary to §§ 15 and 16, or set conditions that must be met for the processing to be in accordance with these provisions. In the case of processing of information outside criminal cases, the Data Protection Authority may in addition order the controller to cease processing contrary to this Act, or set conditions that must be met for the processing to be in accordance with the Act. The Data Protection Authority may nevertheless not issue orders on access to information that is exempt from the right of access under § 49, or issue orders on compliance with the rules on disclosure and the duty of confidentiality in chapters 5 and 6 or on good conduct checks in chapter 7.
+The Data Protection Authority may issue a remark if it finds that processing of information in the individual criminal case is contrary to the Act. The same applies to processing as mentioned in the first paragraph last sentence. Such a remark shall be communicated to the controller, with a copy to the controller's superior body.
+Decisions of the Data Protection Authority under the first paragraph may be appealed to the Privacy Appeals Board. The King issues further rules in regulations.
+In the case of orders as mentioned in the first paragraph, the Data Protection Authority may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.
+@@ 5 § 61
+# Access
+The Data Protection Authority and the Privacy Appeals Board may require the information that is necessary for them to be able to carry out their tasks.
+The Data Protection Authority and the Privacy Appeals Board may, as part of their tasks under the Act, require admission to the places where information is processed and where there are aids for the processing. The Data Protection Authority may carry out tests and checks that they consider necessary, and require assistance from the staff at the place to the extent that this is needed to have the tests or checks carried out.
+The right to require information or access to premises and aids in accordance with the first and second paragraphs is not limited by provisions on the duty of confidentiality.
+@@ 6 § 62
+# Duty of confidentiality and police certificate
+Persons who through supervision gain access to information subject to a duty of confidentiality under § 23 are subject to the same duty of confidentiality.
+An exhaustive and extended police certificate shall be required for persons who are to carry out supervision.
+@@ 7 § 63
+# Data protection adviser
+A scheme with a data protection adviser shall be established.
+The King issues regulations on the further content of the scheme.
+@@ 8 § 64
+# The requirement of necessity for the Police Security Service
+The Police Security Service may process information when it is necessary for police purposes, intelligence activities and administrative activities in the service. In addition, the conditions in the second and third paragraphs must be met.
+In the individual criminal case, the right to process information follows the rules in the Criminal Procedure Act.
+Outside the individual criminal case, information may only be processed by the Police Security Service where
+1. a. on the opening of a preventive case, there is reason to investigate whether someone is preparing an offence that it is the task of the Police Security Service to prevent,
+b. it is otherwise considered necessary for preventive purposes to process information of significance for the performance of the tasks in the Police Act §§ 17 b or 17 d, including information on a foreign national where, following a specific security assessment, it is considered necessary to process such information. In this assessment of necessity, it must be taken into consideration whether the processing is proportionate on the basis of whether the foreign national comes from a country or areas to which, according to the current threat assessment, a risk is attached in relation to the tasks under the Police Act §§ 17 b and 17 c, or his background otherwise. Correspondingly, the Police Security Service may also process information on reference persons in Norway for such foreign nationals, or
+c. it is necessary for the implementation of freezing of assets under the Police Act § 17 g,
+2. it is necessary for the service's preparation of threat assessments,
+3. it is necessary for the cooperation with the police authorities and security and intelligence services of other countries,
+4. it is necessary for personnel vetting or accreditation, with the limitations that follow from § 67,
+5. it is necessary in order to document what surplus information has been made available to others, or
+6. it is necessary in order to prepare analyses and intelligence assessments as mentioned in the Police Act § 17 a.
+@@ 9 § 65
+# Time-limited exception from the requirements of purpose limitation, necessity and relevance
+Information may in any event be processed for 4 months if it is necessary in order to clarify whether the requirements in § 4, § 64 third paragraph and § 6 first paragraph no. 1 are met.
+The provisions in § 8 second and third paragraphs apply correspondingly.
+@@ 10 § 65a
+# Processing of openly available information for intelligence purposes
+The Police Security Service may process openly available information if it is assumed to be necessary for the preparation of analyses and intelligence assessments, cf. the Police Act § 17 a. Information is not openly available if access requires actively covert conduct or the circumvention of passwords or similar protection mechanisms. Processing under the first sentence may take place by means of automated analysis tools. When information under this paragraph is collected, stored or processed by means of automated analysis tools, §§ 6 and 7 on requirements for the quality of the information and the processing of special categories of personal data do not apply.
+Information processed under the first paragraph shall be blocked and may only be used for the following purposes:
+1. preparation of analyses and intelligence assessments, cf. the Police Act § 17 a
+2. opening of, or use in, a preventive case, cf. § 64 third paragraph no. 1 letter a
+3. investigation of offences as mentioned in the Police Act § 17 b, cf. the Criminal Procedure Act § 224.
+The information shall be erased after 5 years at the latest. The head of the Police Security Service, or the person whom the head authorises, may decide that further specified information shall be retained for a further 5 years at a time, but not longer than 15 years in total, if the information, following a specific assessment, is still necessary for purposes as mentioned in the second paragraph no. 1.
+The King issues in regulations further rules on the processing of information under this provision, including on disclosure, deferred erasure, restriction of access and control.
+@@ 11 § 66
+# Duty to inform, access and the relationship to the Freedom of Information Act
+The rules on the duty to inform in § 48 and the right of access in § 49 second and third paragraphs do not apply to the Police Security Service.
+The Freedom of Information Act does not apply to access to information processed by the Police Security Service pursuant to this Act. Nor may decisions on access at the Police Security Service be appealed under the Freedom of Information Act.
+For access to information processed in connection with security clearance, the provisions laid down in or pursuant to the Security Act apply.
+Access to case documents in a case concerning freezing of assets may be given under the rules in the Criminal Procedure Act, which apply as far as they are appropriate.
+@@ 12 § 67
+# Personnel vetting
+For use in a current case concerning personnel vetting, the Police Security Service may process information that is of significance for the question of security clearance. If the Police Security Service receives information that raises doubt as to whether a person who already has security clearance is suitable from a security point of view, the information may be processed and passed on to the clearance authority.
+The Police Security Service shall not collect or process information solely because the information may be of significance for a future personnel vetting.
+The provisions in § 20 apply correspondingly to the disclosure of personnel vetting information.
+@@ 13 § 68
+# Supervision and the data subject's petition for a check
+The Storting's Oversight Committee for the intelligence, surveillance and security services exercises supervision pursuant to the Act of 3 February 1995 no. 7 on the oversight of intelligence, surveillance and security services.
+The Committee shall, on petition from the data subject or from a person who believes that he or she is registered, check that the information about the person concerned has been processed in accordance with the Act. A petition for a check of the processing of information in the Police Security Service is submitted in accordance with the Act of 3 February 1995 no. 7 on the oversight of intelligence, surveillance and security services.
+The provision in § 54 last paragraph applies correspondingly.
+@@ 14 § 69
+# Regulations
+The King may in regulations issue further rules for the implementation of this Act, including on
+1. further delimitation of the scope of the Act, cf. § 3, and that the Act may apply to others than the police and the prosecuting authority,
+2. special rules for the processing of information in criminal cases,
+3. consent, cf. § 2 no. 7,
+4. what information may be processed under §§ 5 and 64,
+5. implementation of the time-limited exception, cf. §§ 8 and 65,
+6. the registers as mentioned in chapter 3, including what information may be processed,
+7. information security in the processing of information under this Act, cf. § 15, including further rules on organisational and technical security measures, who is the controller for the various processing operations and who shall be informed in the event of non-conformities,
+8. internal control, cf. § 16,
+9. access, including for purposes as mentioned in the Police Databases Act § 29, and who has an official need for information, cf. § 21,
+10. disclosure of non-verified information, cf. § 27,
+11. implementation of the provisions on disclosure and the duty of confidentiality, cf. chapters 5 and 6, including that information in further specified registers is always covered by the duty of confidentiality.
+12. use and issue of police certificates, including
+a. use of police certificates in special cases, cf. § 38,
+b. noting of pending cases, cf. § 41 no. 2,
+c. on how a renewed good conduct check shall be carried out, cf. § 43,
+d. that a police certificate may be issued before the conditions for obtaining a police certificate are met, how applicants shall identify themselves, where an application for a police certificate shall be submitted, how certificates shall be sent if they are not sent directly to the applicant, the processing time for dealing with police certificates and requirements for the storage of police certificates, cf. §§ 44 and 47,
+13. criminal record certificates, cf. § 46, and accreditation, cf. among other provisions § 64 third paragraph no. 4,
+14. who has the right to information and how information shall be given, cf. § 48,
+15. how access shall be carried out and the processing of cases concerning access, cf. §§ 49 and 66,
+16. when and how rectification, blocking and erasure shall be carried out, cf. §§ 50 and 51, including that erasure of information in the registers of the police may take place when danger to life and health or weighty privacy considerations so indicate, cf. the Archives Act § 13 second paragraph.
+17. storage and use of blocked information, cf. § 52,
+18. when written disclosure may be excepted, if it is assumed that this could be misused, cf. § 54,
+19. who is the appeals body for the decisions that are subject to appeal, cf. § 55, and further rules on the processing of complaints concerning breach of the duty of confidentiality, cf. § 55 first paragraph no. 2,
+20. exceptions from the Public Administration Act chapter VI and procedural rules in appeal cases, cf. § 55,
+21. the application of the procedural rules in the Criminal Procedure Act chapter 31 in cases concerning compensation as mentioned in § 56 third paragraph,
+22. the right of the Data Protection Authority to charge a fee for the processing of repeated or manifestly unfounded petitions
+23. the division of responsibility for supervisory authority under § 58 between the Data Protection Authority and other control bodies that have supervisory authority laid down in an Act or in regulations issued pursuant to an Act,
+24. procedural rules in connection with checks under §§ 59 and 60,
+25. procedure in cases concerning freezing of assets outside criminal cases,
+26. special rules for the processing of information by the military police.
+The King may further in regulations issue further rules on the processing of information that follow from conventions etc. as mentioned in § 22 second paragraph.
+@@ 15 § 70
+# Commencement
+The Act enters into force from the time the King decides. The King may decide that different provisions of the Act may enter into force at different times.
+The King may issue further transitional provisions.

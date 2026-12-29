@@ -1,0 +1,346 @@
+@@ 0 heading
+Chapter I. Purpose, scope, etc.
+@@ 1 heading
+Chapter VII A. Civilian labour preparedness
+@@ 2 heading
+Chapter VIII. Supervision, enforcement and sanctions, etc.
+@@ 3 heading
+Chapter IX. Penalties
+@@ 4 heading
+Chapter II. General provisions on the Civil Defence
+@@ 5 heading
+Chapter III. Service in the Civil Defence
+@@ 6 heading
+Chapter IV. Municipal duties
+@@ 7 heading
+Chapter V. Municipal preparedness duty
+@@ 8 heading
+Chapter V A. Processing of information as a result of adverse events
+@@ 9 heading
+Chapter VI. Civil protection measures
+@@ 10 heading
+Chapter VI A. Protection of European critical infrastructure
+@@ 11 heading
+Chapter VII. Requisition of real property, movable property and rights
+@@ 12 § 1
+# Purpose
+The purpose of the Act is to protect life, health, the environment, material assets and critical infrastructure and to facilitate the use of the overall resources of civil society by the use of non-military power when the realm is at war, when war threatens, when the independence or security of the realm is in danger, and in the case of adverse events in peacetime.
+@@ 13 § 2
+# Geographical scope of the Act
+The Act applies to Svalbard, Jan Mayen and the dependencies to the extent and with the local adaptations that the King decides.
+With the exception of chapter VII A, the Act does not apply to activity in sea areas in connection with exploration for, extraction of and exploitation of natural deposits on the seabed or in its subsoil in Norwegian internal waters, Norwegian sea territory and the part of the continental shelf that is subject to Norwegian sovereignty.
+@@ 14 § 3
+# Definitions
+In this Act the following terms mean:
+a. Adverse events: events that deviate from the normal, and that have caused or may cause loss of life or damage to health, the environment, material assets and critical infrastructure.
+b. The Civil Defence authorities: the Ministry and whoever is authorised.
+c. Self-protection measures: measures that persons or enterprises implement for their property or enterprise for the protection of life, health, the environment and material assets.
+d. Critical infrastructure: installations, systems or parts of these that are necessary to maintain central functions of society, people's health, safety, security and economic or social welfare and where disruption or destruction of these could have significant consequences.
+e. European critical infrastructure: critical infrastructure whose disruption or destruction could have significant consequences for two or more EEA states. The significance of the consequences shall be assessed on the basis of the cross-sectoral criteria in § 24a fourth paragraph.
+f. Service: courses, exercises and operations.
+g. Employment and service relationships: employment or service agreements for remuneration or employment relationships established through an order on compulsory work under § 28 e where the employee or service provider is a natural person.
+@@ 15 § 4
+# Tasks and responsibilities of the Civil Defence
+The task of the Civil Defence is to plan and implement measures for the protection of the civilian population, the environment and material assets. The Civil Defence shall, among other things:
+a. establish and operate a system for warning the population, cf. § 16,
+b. be in charge of tasks in connection with evacuation of the population, cf. § 17,
+c. be responsible for the shelter service for public shelters, cf. § 22 first paragraph,
+d. assist the emergency and preparedness services with personnel and equipment in connection with measures to prevent and limit damage,
+e. lead rescue operations at the scene of the incident and have authority to maintain order when emergency services vested with such authority are not present. Authority under this provision shall as far as possible be exercised in consultation with the police,
+f. after approval from the Ministry, assist in international assignments in connection with adverse events, cf. § 10,
+g. carry out supervisory tasks where the Civil Defence has been designated as supervisory authority, cf. § 29.
+The Ministry may issue regulations on the organisation, tasks and responsibilities of the Civil Defence.
+@@ 16 § 5
+# Duty of the general public to assist in emergencies
+Everyone has a duty, when the leader of the operation of the Civil Defence so requires, to take part in operations in the event of acute danger of damage to life, health, the environment or material assets, and to place property, buildings and equipment at its disposal. Assistance under this provision also includes a duty to assist with information that is considered necessary for the conduct of the operation of the Civil Defence in emergencies.
+Interventions under this provision may only be made if this is necessary to safeguard life or protect assets that are greater than what is lost or is in danger of being lost through the intervention, and the matter cannot be handled by the Civil Defence alone.
+Authority under the first paragraph shall as far as possible be exercised in consultation with the police.
+The State shall pay compensation for personal injury resulting from operations under this provision. The Act of 16 June 1989 no. 65 on occupational injury insurance applies correspondingly to compensation under this provision. The State shall also pay compensation for material damage resulting from assistance under the first paragraph.
+The Ministry may issue regulations on compensation for personal injury and damage to equipment resulting from operations under this provision.
+@@ 17 § 6
+# Ranks, position titles and uniforms, etc. in the Civil Defence
+No one may without entitlement use the ranks, position titles, uniforms, identification, badges or signals of the Civil Defence. The same applies to ranks, position titles, uniforms, identification, badges or signals that can easily be confused with the Civil Defence's own.
+The Ministry may issue regulations on ranks, position titles and uniforms, etc. in the Civil Defence.
+@@ 18 § 7
+# Duty to provide information and duty to notify
+On the order of the Civil Defence authorities, public authorities, educational institutions and employers have a duty, notwithstanding any duty of confidentiality, to give the Civil Defence authorities information about persons of an age liable for service that is necessary to assess orders on compulsory service and further service in the Civil Defence.
+On the order of the Civil Defence authorities, persons of an age liable for service have a duty to give the Civil Defence authorities information that is necessary to assess orders on compulsory service and further service in the Civil Defence. The information shall be documented if the Civil Defence authorities so require.
+The Civil Defence authorities may require written confirmation that call-ups, notice of and orders on compulsory service and other information about compulsory service have been received.
+Persons liable for service and persons being considered for service in the Civil Defence shall give notice of permanent or temporary moves within or outside Norway and of stays abroad of more than two months.
+The Ministry may lay down the further content of the duty to provide information and the duty to notify in regulations, and may in this connection issue provisions on whom information may be obtained from, what information may be obtained, in what form the information shall be given and what written confirmations may be required.
+@@ 19 § 7a
+# Conduct assessment
+The Civil Defence authorities shall require a conduct assessment under the Police Databases Act § 45 of persons being considered for service in the Civil Defence, unless a conduct assessment has been carried out under the Defence Act § 59. Such a conduct assessment may also be required of persons liable for service, if it is necessary to assess whether they are suited to a particular service in the Civil Defence.
+The conduct assessment shall include pending cases, cf. the Police Databases Act § 41 no. 2.
+The Ministry may issue regulations on the right to require a conduct assessment under this provision.
+@@ 20 § 8
+# Recruitment meeting and orders on compulsory service in the Civil Defence
+The Civil Defence authorities may order persons between 18 and 55 years of age who are staying in Norway to perform compulsory service in the Civil Defence. In deciding whether a person shall be ordered to perform compulsory service, particular regard shall be had to the needs of the Civil Defence, information obtained, assessments of state of health, and tests and interviews.
+Persons who are presumed to be suitable for service may be called to a recruitment meeting. Those who are called have a duty to attend. Those who apply for it may have the duty to attend postponed when there are weighty welfare grounds.
+Those who are called to a recruitment meeting have a duty to undergo medical examinations and other tests that are necessary to assess whether they can serve in the Civil Defence. The same applies to those who are called up for service, and those who are in service.
+The Ministry may issue regulations on calls to and the conduct of recruitment meetings, remuneration for attending, examinations and tests and the assessment of the state of health.
+@@ 21 § 8a
+# Processing of personal data
+The Civil Defence authorities may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to exercise authority or perform other tasks under this Act.
+The Ministry may issue regulations on the processing of personal data under this Act, including on the purpose of the processing, requirements for the processing, responsibility as controller, collection of personal data, what personal data may be processed, the right to further processing, disclosure, entry in registers and access to registers.
+@@ 22 § 9
+# Call-up for and performance of service
+Persons liable for service are called up for service in accordance with the needs of the Civil Defence. The call-up shall contain information on the time of attendance, the place of service and the length of the service.
+Those who are called up have a duty to attend courses, exercises and operations and to comply with orders and instructions for the service. The person liable for service may not leave the service without permission.
+Persons liable for service may be ordered to serve as officers or instructors.
+Persons liable for military service may not be called up for or kept in service in the Civil Defence if this prevents the performance of compulsory military service.
+The Ministry may issue regulations on the performance of civil defence service, including on call-up for courses, exercises and operations, and on remuneration for such service. The Ministry may issue regulations on exemption from service, including on temporary exemption when the interests of society or weighty welfare grounds so require, and on temporary exemption for employees of enterprises that perform or support critical functions of society.
+@@ 23 § 9a
+# Length of the period of service
+Persons liable for service may be ordered to perform up to 19 months of ordinary service in the Civil Defence.
+The Storting decides how long the period of service shall be for the various service positions, including the period of service for training for officer positions and for other specialist training and for extraordinary exercises.
+In preparedness situations the Ministry may order persons liable for service to serve for as long as is considered necessary. Preparedness situations means adverse events in peacetime and wartime where a greater effort is required of the crews than can be achieved within the ordinary period of service.
+@@ 24 § 9b
+# Prohibition against using intoxicating or narcotic substances and testing for intoxication
+Persons liable for service shall not use alcohol or other intoxicating or narcotic substances during service. Nor shall they attend for service under the influence of alcohol or other intoxicating or narcotic substances.
+The rules in the Road Traffic Act § 22 second and third paragraphs apply correspondingly to the assessment of whether the person liable for service is considered to be under the influence of alcohol or other intoxicating or narcotic substances under the first paragraph.
+The police may carry out an alcohol test (preliminary breath test) and a preliminary test of whether a person liable for service is under the influence of another intoxicating or narcotic substance if there is reason to believe that the provisions in the first paragraph have been contravened or the person liable for service has, with or without fault, been involved in an accident or serious incident. An alcohol test (preliminary breath test) may also be carried out by selected officers in the Civil Defence.
+If the test result or other circumstances give reason to believe that the provisions in the first paragraph have been contravened, the police may carry out a special examination of whether there are signs and symptoms of intoxication, and present the person liable for service for an evidential breath test, blood test, saliva test and clinical medical examination in order to seek to establish the influence. Such presentation shall as a general rule take place when the person liable for service refuses to cooperate in an alcohol test or a preliminary test of whether the person liable for service is under the influence of another intoxicating or narcotic substance. An evidential breath test may be taken by the police. A blood test and saliva test may only be taken by a doctor, nurse, medical secretary or biomedical laboratory scientist. A clinical medical examination may be carried out when there is suspicion of influence of substances other than alcohol or other special grounds indicate it.
+The Ministry may issue regulations on the further content of the prohibition against the use of intoxicating or narcotic substances and on exceptions from this prohibition. The Ministry may in regulations decide that the person liable for service shall not use alcohol or other intoxicating or narcotic substances in his or her free time in connection with courses, exercises and operations, both on and outside the areas of the Civil Defence.
+@@ 25 § 9c
+# Lump-sum compensation in the event of death and medical disability
+Persons liable for service who during service suffer injury or illness that results in a minimum of 2 per cent medical disability are entitled to lump-sum compensation. If the illness is not connected with the service, the right to compensation nevertheless arises only at a minimum of 15 per cent medical disability.
+In the event of death during service, the surviving dependants are entitled to lump-sum compensation.
+The Ministry may issue regulations on when illness or injury shall be considered to have been suffered during service and on how the compensation mentioned in the first and second paragraphs shall be calculated and paid out.
+@@ 26 § 10
+# Service abroad
+Deployment of personnel liable for service in the Civil Defence for service outside the borders of the country requires an agreement between the individual and the Civil Defence authorities.
+@@ 27 § 11
+# Disciplinary measures against persons liable for service
+Personnel liable for service who contravene or neglect duties of service in the Civil Defence may be subjected to disciplinary punishment. Disciplinary punishment may be imposed for intentional and negligent conduct.
+The Ministry may issue regulations on disciplinary matters for personnel liable for service in the Civil Defence, including who may be given authority to impose disciplinary punishment.
+@@ 28 § 12
+# Duties of the municipality
+The municipality shall contribute to the implementation of the tasks and measures of the Civil Defence.
+Furthermore, the municipality shall, among other things:
+a. make rooms and municipal land available for operations or for training and exercise purposes for the Civil Defence, and provide heating, light and cleaning in such rooms. The municipality has a duty to permit alterations of the rooms that are made available,
+b. make municipal land available for the construction of civil defence installations,
+c. provide accommodation, meals and other assistance to the Civil Defence when this is necessary,
+d. perform tasks in connection with storage and maintenance of the equipment of the Civil Defence, cf. § 13,
+e. build, equip, fit out and maintain public shelters, cf. §§ 20 et seq.,
+f. fulfil the municipal preparedness duties that follow from §§ 14 and 15,
+g. plan and assist in the implementation of evacuation under §§ 15, 17 and 18.
+Unless otherwise specifically provided in or pursuant to the Act, the municipality is responsible for costs incurred under this provision.
+The Ministry may issue regulations on requirements for rooms and municipal land for use for operations, training and exercise purposes, and on the distribution of expenses between the municipalities. The Ministry may issue regulations on other tasks for the municipality that are necessary to implement measures under this Act.
+@@ 29 § 13
+# Procurement, storage and maintenance of the equipment of the Civil Defence
+The Civil Defence authorities procure equipment for the Civil Defence and decide on the location of stores, following a national assessment.
+The municipalities shall store and maintain the equipment of the Civil Defence.
+Costs of storage and maintenance of the equipment of the Civil Defence are covered by the municipalities.
+The Ministry may issue regulations on maintenance, storage and location of the equipment of the Civil Defence, including provisions on the distribution of expenses between the municipalities.
+@@ 30 § 14
+# Municipal preparedness duty – risk and vulnerability analysis
+The municipality has a duty to survey which adverse events may occur in the municipality, and to assess the probability of these events occurring and how they may in that case affect the municipality. The result of this work shall be assessed and compiled in a comprehensive risk and vulnerability analysis.
+The risk and vulnerability analysis shall form the basis for the municipality's work on public security and preparedness, including in the preparation of plans under the Act of 27 June 2008 no. 71 on planning and building applications (Planning and Building Act).
+The risk and vulnerability analysis shall be updated in step with the revision of municipal sub-plans, cf. the Act of 27 June 2008 no. 71 on planning and building applications (Planning and Building Act) § 11-4 first paragraph, and otherwise upon changes in the risk and vulnerability situation.
+The Ministry may issue regulations with further provisions on the conduct of the risk and vulnerability analysis.
+@@ 31 § 15
+# Municipal preparedness duty – preparedness plan for the municipality
+On the basis of the risk and vulnerability analysis under § 14, the municipality shall prepare a preparedness plan.
+The preparedness plan shall contain an overview of the measures the municipality has prepared to handle adverse events. As a minimum, the preparedness plan shall contain a plan for the municipality's crisis management, notification lists, an overview of resources, an evacuation plan and a plan for information to the population and the media.
+The preparedness plan shall be up to date and be revised at least once a year. The municipality shall ensure that the plan is exercised regularly.
+The Ministry may issue regulations with further provisions on the content of the preparedness plan and other requirements under this provision.
+@@ 32 § 15a
+# The right of the Norwegian Directorate for Civil Protection to process information
+The Norwegian Directorate for Civil Protection may obtain, carry out assessments, analyses and compilations of and in other ways process personal data and other information, when this is necessary to prevent and reduce the consequences of adverse events, including to support the municipalities' work on risk and vulnerability analyses under § 14.
+On the order of the Norwegian Directorate for Civil Protection, insurance companies and bodies that administer public insurance schemes have a duty, notwithstanding any duty of confidentiality, to give the Norwegian Directorate for Civil Protection personal data and other information about damage and claims settlements resulting from adverse events. The duty to provide information applies only to information that is necessary for the purpose stated in the first paragraph.
+The Norwegian Directorate for Civil Protection may make information obtained under the second paragraph available to other public bodies notwithstanding any statutory duty of confidentiality, when this is necessary for the purpose stated in the first paragraph.
+The Ministry may issue regulations on the obtaining, making available and other processing of information under this provision. Regulations may, among other things, be issued on what personal data and other information may be required from insurance companies and bodies that administer public insurance schemes, what personal data may be processed, the purpose of the processing, how personal data and other information shall be disclosed and processed and which public bodies may be given access to personal data and other information.
+@@ 33 § 16
+# Warning
+The Civil Defence may establish and operate a system for warning the civilian population.
+The owner or user of property has a duty to place it at the disposal of the system for warning the population. The Civil Defence may demand access to property with a view to the establishment and operation of such systems.
+An enterprise that in the municipal risk and vulnerability analysis is assessed as a particular risk to its surroundings may be ordered to establish and pay for its own arrangements for warning the general public.
+The Ministry may issue regulations with further provisions on warning under this provision.
+@@ 34 § 17
+# Evacuation in war or when war threatens
+When the realm is at war, war threatens or the independence or security of the realm is in danger, the King may decide on evacuation of the population.
+When evacuation has been decided, everyone shall, on the order of the Civil Defence authorities, move at the time and in the manner that is determined. The individual may be ordered to stay at a specified place. No one may without the consent of the Civil Defence authorities return to the evacuated area. The King may decide that others than the Civil Defence authorities are also given authority under this provision.
+Orders on evacuation may also include stocks of goods, means of transport, livestock and other resources that are considered necessary to meet the basic needs of the population.
+Evacuation shall as far as possible be carried out in consultation with the police.
+The Civil Defence authorities may order municipalities affected to assist during evacuation decided under this provision. The municipalities may be given authority to exercise the right of requisition under the provisions in chapter VII.
+@@ 35 § 18
+# Assistance from the general public in evacuation in war or when war threatens
+The owner or user of a means of transport or a house may be ordered to assist the authorities with the transport of evacuees or by giving evacuees lodging. What in the judgement of the authorities is absolutely necessary for the holder himself or herself, his or her household or for the conduct of his or her business activity may not be required to be given up.
+Remuneration for performance under the first paragraph is determined according to the rules in § 27.
+In the event of evacuation by order, the State pays the transport expenses of the move. The municipality from which people are moved pays the remuneration for lodging for the evacuees, but may demand to have this refunded by the evacuees. Other expenses of the stay are paid by the evacuees.
+@@ 36 § 19
+# Regulations on evacuation in war or when war threatens
+The Ministry may issue regulations on evacuation, including provisions on the planning, initiation and implementation of evacuation. Regulations may further be issued on the legal position of evacuated persons and on the payment, distribution and refund of expenses connected with evacuation.
+@@ 37 § 20
+# Establishment of public and private shelters
+The municipality shall build, equip and fit out public shelters for use by the population.
+A public or private developer shall build, equip and fit out private shelters for use by those who normally stay on the individual property.
+The requirement to build a private shelter under the second paragraph may on application be waived against payment of an amount that shall be used to establish installations or upgrade public shelters.
+Together with an order on the fitting out of a shelter under the second paragraph, it may to a reasonable extent be decided that the shelter shall be fitted out so that it can also be used by persons who are normally on other properties. The owner or user of the other property or properties has in that case a duty to contribute to covering the expenses of the fitting out.
+The owner and user of real property, as well as public authorities, may be ordered to give the Civil Defence authorities information about real property that is being considered for use as a shelter.
+The Ministry may issue regulations on shelters. This may include provisions on the State's grants for the building of public shelters and on the transfer of unused funds for use in another municipality, cf. the third paragraph.
+@@ 38 § 21
+# Duty to maintain shelters
+The owner and user of a public or private shelter have a duty to keep the shelter in proper condition.
+Shelters may in peacetime be used for other purposes if the protective capacity of the room is not reduced and the room can quickly be made ready as a shelter when needed.
+Structural alterations that may affect the protective capacity of the shelter shall be submitted to the Civil Defence authorities for approval before the measure is implemented.
+The Ministry may issue regulations on further duties under this provision.
+@@ 39 § 22
+# Shelter service in preparedness situations
+The Civil Defence is responsible for making ready and operating public shelters (shelter service) in preparedness situations. The municipality has a duty to contribute to the implementation of the tasks of the Civil Defence under this provision.
+The owner and user of private shelters are responsible for the shelter service in private shelters.
+The Ministry may issue regulations on shelter service.
+@@ 40 § 23
+# Self-protection measures at enterprises
+Enterprises may be ordered to prepare and implement necessary self-protection measures against adverse events.
+Self-protection measures may be ordered jointly for several enterprises.
+An enterprise that has been ordered to take self-protection measures under the first paragraph has a duty on request to give assistance to another enterprise and the emergency and preparedness services, as far as this is possible having regard to its own preparedness. An enterprise that gives assistance may demand a refund of expenses incurred from the party that receives assistance.
+The individual enterprise may be ordered to give the Civil Defence authorities and the supervisory authority information of significance for self-protection measures under this provision.
+The Ministry may issue regulations on self-protection and systematic health, environment and safety work (internal control) at enterprises.
+@@ 41 § 24
+# Self-protection measures for real property
+The owner and user of real property may be ordered to prepare and implement self-protection measures for the property.
+The Ministry may issue regulations on self-protection for real property.
+@@ 42 § 24a
+# Identification and designation of European critical infrastructure
+Each individual ministry shall identify and designate European critical infrastructure within its area of authority and which is covered by the scope of Directive 2008/114/EC.
+The owner or operator of the object has a duty towards the Ministry to propose which objects may potentially be European critical infrastructure.
+The assessment shall be made on the basis of sector-based criteria that take account of the particular characteristics of the individual sectors of European critical infrastructure.
+Furthermore, the assessment shall be made on the basis of the following criteria:
+a. the potential number of dead or injured,
+b. the size of the economic loss and deterioration of goods and services, including potential environmental consequences, and
+c. the consequences with regard to the confidence of the population, physical suffering and disruption of daily life, including the loss of essential services.
+For infrastructures that deliver important services, account shall be taken of the acceptable period of time for functional failure and the possibility of restoring functionality.
+The designation shall be made on the basis of an agreement with the EEA states that may be affected to a significant degree.
+The King may issue regulations with further provisions on the designation of European critical infrastructure and which sectors shall be covered.
+@@ 43 § 24b
+# Operator security plan
+Designated European critical infrastructure shall have an operator security plan. The operator security plan shall identify critical assets and specify which security solutions have been or shall be implemented with a view to protecting them.
+The procedure for preparing the operator security plan shall at least cover the following:
+a. identification of important assets,
+b. the conduct of a risk analysis based on serious threat scenarios, the vulnerability of each asset and potential consequences,
+c. identification, selection and prioritisation of countermeasures and procedures with an assessment between permanent and graduated security measures.
+The operator security plan shall be implemented no later than one year after an infrastructure has been designated as European critical infrastructure.
+The operator security plan shall be updated regularly.
+@@ 44 § 24c
+# Security liaison officer
+The owner or operator of designated European critical infrastructure shall have a security liaison officer.
+The security liaison officer shall function as a point of contact in connection with security-related questions between the owner or operator of European critical infrastructure and the ministry responsible in the relevant sector.
+@@ 45 § 24d
+# Reporting
+The ministries shall carry out an assessment of risk, threats and vulnerability in the sector where a European critical infrastructure has been designated no later than one year after the designation.
+The ministries shall every two years prepare a general report on the types of risk, threats and vulnerability that have been registered against sectors where European critical infrastructure has been designated. The report shall further contain information on the number of designated infrastructures and the number of EEA states that are dependent on the designated infrastructure. The report shall be sent to the authority that the King designates.
+Enterprises that own designated European infrastructure shall assist the ministries with information in order to fulfil the reporting duty.
+If it may harm national security interests that information in the reports becomes known to unauthorised persons, such information shall be given a security classification under the Security Act § 5-3.
+@@ 46 § 25
+# Requisition
+The Ministry may demand the surrender of ownership, right of use or other special disposal of real property to the extent that it is necessary for the fulfilment of the provisions of the Act. The same applies to rights and movable property of any kind and electric power. Surrender for use includes the right to make the alterations to the object or the real property that are considered necessary.
+Ownership of real property may only be demanded surrendered when the purpose of the surrender cannot be achieved through a time-limited right of use or other special disposal of the property.
+The Ministry may give permission for others also to demand such surrender as mentioned in the first paragraph. The Ministry may decide that the party that is given such permission shall cover the expenses of the surrender in whole or in part.
+The Ministry may order the owner or user of movable property to make the thing available at a stated place.
+A demand for surrender shall be made in writing. When surrender has taken place, a written receipt shall be issued stating what has been surrendered, and the time and place of the surrender.
+The surrender may be demanded carried out immediately, even if compensation has not been paid or determined. The requisitioning authority shall in that case ensure that the descriptions and information that are necessary for determining compensation are obtained. An appraisal under § 27 shall be held as soon as possible. When necessary, requisitioning may be carried out with assistance from the police.
+The Ministry may issue regulations on requisition.
+@@ 47 § 26
+# Preparatory measures with a view to requisition
+As part of preparatory measures, the authorities that the Ministry decides may designate real property and movable property that shall be surrendered under § 25, and order the owner and user of movable property to make the thing available at a stated place in specified cases.
+The owner and user of real property or movable property have a duty, on demand from the authorities, to acknowledge receipt of notice of measures or orders as mentioned, and to give information and to give access for inspection. Movable property may if necessary be ordered brought to a particular place for inspection. Such orders shall be complied with without compensation, unless otherwise decided by the Ministry.
+Real property and movable property may, by decision of authorities designated under the first paragraph, be improved or in another way altered in order to be made suitable for the intended purpose.
+The Ministry may issue regulations on preparatory measures under this provision.
+@@ 48 § 27
+# Compensation
+Compensation for surrender under § 25 and loss and expenses in complying with orders under § 26 is, in the absence of an amicable agreement, determined by appraisal under the Act of 1 June 1917 no. 1 on appraisal and expropriation cases, unless otherwise provided in or pursuant to this Act.
+The Ministry may set rates for the use of housing, storage rooms and farm and operational buildings, and for electric power, goods and other movable property. The same applies to expenses in complying with orders under §§ 25 and 26 first paragraph, and for performance under § 18. The rates may be set for all or parts of the realm.
+On surrender of the right of use of rooms for up to two days and nights, no other remuneration is given than compensation for damage proven to have been caused, or losses or expenses that have arisen as a result of the surrender. If the same possessor in the course of the same calendar year several times surrenders the right of use of rooms that are otherwise in use, remuneration shall be given if the period in total amounts to more than three days and nights.
+The Ministry may issue regulations on compensation in the event of requisition. Such rules may be given with effect for requisitioning that has already taken place. It may in this connection be decided that compensation shall be determined and paid out according to the rules in the Act of 29 June 1951 no. 19 on military requisitions. The determination of compensation may in that case be assigned to the bodies that are established pursuant to the said legislation.
+@@ 49 § 28
+# Coordination of requisitions
+When military authorities have a right of requisition under the Act of 29 June 1951 no. 19 on military requisitions, § 8 of the same Act applies correspondingly to demands for surrender under this Act to the extent that the Ministry decides.
+@@ 50 § 28a
+# When the enabling provisions in this chapter apply
+When the realm is at war, war threatens or the independence of the realm is in danger, the King in Council may decide that §§ 28 c to 28 f shall apply in order to support the defence of the country, protect the civilian population or safeguard the basic functionality of society.
+@@ 51 § 28b
+# Basic requirements for decisions on civilian labour preparedness
+Regulations under §§ 28 c to 28 f shall be necessary to achieve purposes stated in § 28 a, and they shall be proportionate. They shall, among other things, be limited to the enterprises, industries, agencies and areas where they are needed. The regulations shall be communicated to the Storting as soon as possible after they have been adopted and may enter into force no earlier than 48 hours after communication, unless delay would entail danger. The regulations may only apply for up to three months at a time.
+The requirement of necessity and proportionality applies correspondingly to individual decisions made on the basis of regulations as mentioned in the first paragraph. Duties imposed in the individual decisions lapse when the regulations cease to apply, unless otherwise laid down in the regulations.
+Regulations under §§ 28 c to 28 f shall be submitted to the social partners for comment before they are adopted, unless it is obviously unnecessary or will entail an unjustifiable delay.
+@@ 52 § 28c
+# Regulation of the right to establish and terminate employment and service relationships
+The King may issue regulations on the right to establish and terminate employment and service relationships, including requirements for permission from public authorities. Acts in force or private regulation of significance for the establishment and termination of employment and service relationships may be departed from to the extent that it is required for the implementation of measures under the first sentence.
+@@ 53 § 28d
+# Regulation of employment and service relationships
+The King may issue regulations that fill out, supplement or depart from public and private regulation of employment and service relationships. The regulations may, among other things, depart from public, collective or individual regulation of working hours, health, environment and safety and the right to holiday and leave of absence and give rules on stopping an impending or ongoing industrial dispute. The regulations may also lay down exceptions from qualification and safety requirements.
+The regulations shall as far as possible safeguard the working environment and safety in the enterprise and ensure the physical and mental health and welfare of the employees.
+@@ 54 § 28e
+# Orders on compulsory work
+The King may issue regulations providing that persons of legal capacity between 18 and 72 years of age are ordered to continue in or establish an employment relationship (compulsory work). Compulsory work may only be imposed on Norwegian nationals and others who have a connection to Norway. Members of the Storting and judges appointed as senior officials may not be ordered to perform compulsory work. The same applies to persons who are or have been nationals of a country with which Norway is at war.
+The regulations shall contain necessary exemptions from and limitations on the compulsory work, including for pregnant women, persons with special care responsibilities and persons with reduced capacity for work as a result of their own health situation. The same applies to necessary exemptions and limitations as a result of other statutory compulsory service. The regulations may contain provisions on the further content and effects of the compulsory work, including on the relationship to the ordinary employer and position. Acts in force and private regulation that prevent the specific regulation of the compulsory work may be departed from to the extent that it is required.
+Persons who are ordered to perform compulsory work shall as far as possible have at least as good conditions as persons in ordinary employment relationships in a comparable position. The compulsory work may not include tasks that under international law are considered direct participation in hostilities.
+The King in Council may decide that compulsory work under this section takes precedence over other statutory compulsory service, with the exception of compulsory service under the Defence Act.
+@@ 55 § 28f
+# Rules on case processing and exceptions from the Public Administration Act and the Personal Data Act
+The King may issue regulations on rules on case processing for decisions made on the basis of this chapter, and providing that the Public Administration Act and the Personal Data Act shall not apply, in whole or in part.
+@@ 56 § 28g
+# Advance designation, exercises and registration
+In order to prepare orders on compulsory work under § 28 e, the King may issue regulations providing that persons may in advance be designated for compulsory work in positions that will form part of the civilian crisis management apparatus, or in other positions that will be of significance for safeguarding the purposes mentioned in § 28 a.
+Persons designated in advance may be ordered to take part in short courses and exercises. Persons designated in advance who will form part of the civilian crisis management apparatus may be ordered to take part in courses and exercises of longer duration.
+In order to carry out the advance designation, facilitate compulsory work or conduct exercises, persons may be ordered to report for registration by attending in person, and when needed to undergo necessary tests and examinations, including health examinations.
+The King may issue regulations on the conduct of preparations under this section, including on who may make advance designations, on case processing, on the keeping of overviews of available labour and personnel designated in advance and on the conduct of exercises and remuneration. In the regulations, persons designated in advance may be given limited duties in order to fulfil the role of being designated in advance, including to attend at a particular place on the outbreak of war.
+Regulations under this section shall be submitted to the social partners according to the rules in the Public Administration Act § 37 second to fourth paragraphs.
+@@ 57 § 28h
+# Duty to provide information
+Individuals, enterprises and public bodies have a duty, notwithstanding any duty of confidentiality, to give information that is necessary for the implementation of decisions under this chapter. This does not apply to information as mentioned in the Criminal Procedure Act § 119 first paragraph and the Dispute Act § 22-5 first paragraph.
+@@ 58 § 28i
+# Processing of personal data
+In order to perform tasks laid down in or pursuant to this chapter, public bodies and private parties may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10.
+The King may issue regulations on the processing, including on the purpose of the processing, responsibility as controller, what types of personal data may be processed, whom personal data may be processed about, automated decisions, the right to further processing and disclosure, entry in registers and access to registers.
+@@ 59 § 28j
+# Compensation and recompense
+Anyone who suffers substantial loss or inconvenience as a result of decisions made pursuant to this chapter is as far as possible entitled to reasonable compensation and recompense.
+The King may issue regulations on compensation and recompense under the first paragraph, including that a private employer shall pay compensation and recompense.
+Anyone who because of decisions made pursuant to §§ 28 c to 28 e becomes unable to fulfil other public or private obligations is exempted from the duty to pay that non-fulfilment would otherwise have entailed. The King may issue regulations on such exemption.
+@@ 60 § 29
+# Supervision
+The Ministry designates who shall supervise provisions given in or pursuant to this Act. It may in this connection be decided that an organisation or institution shall organise and supervise self-protection measures at particular enterprises, cf. § 23.
+Supervisory bodies with responsibility in the relevant sector shall carry out supervision under §§ 24a, 24b, 24c and 24d.
+For supervision of the legality of the municipality's fulfilment of duties under §§ 12, 13, 14, 15, 20 and 21, the Local Government Act chapter 30 applies.
+@@ 61 § 30
+# Special provisions on supervision of self-protection measures at enterprises
+Expenses that a designated supervisory body incurs in organising and supervising self-protection measures at particular enterprises, cf. § 23, may be apportioned among and demanded paid by the enterprises.
+The Ministry may issue regulations on supervision of self-protection measures at enterprises.
+@@ 62 § 31
+# Right of the supervisory authority to information
+Anyone who is subject to supervision under this Act shall, when the supervisory authority so requires, and notwithstanding any duty of confidentiality, present the information that is necessary for the exercise of the supervision.
+Information as mentioned in the first paragraph may also be required presented by other public supervisory authorities notwithstanding the duty of confidentiality that otherwise applies.
+The supervisory authority may decide in what form information under this provision shall be given.
+@@ 63 § 32
+# Right of access, etc.
+The supervisory authority shall have unhindered access to any place and to any installation that the supervisory authority finds necessary in order to carry out supervision under this Act. If necessary, assistance from the police may be requested to secure such access.
+The supervisory personnel shall identify themselves in accordance with the Public Administration Act § 15, and if possible contact a representative of the owner or user of the object.
+@@ 64 § 33
+# Conduct of supervision
+The person who owns or manages the object of supervision has the right to be present during the supervision, and may to a reasonable extent also be ordered to be present. The supervisory authority may decide that the right to be present shall not apply during the supervisory authority's interviews with employees at the object of supervision. The same applies if it must be assumed that presence may result in the purpose of the supervision not being achieved.
+The supervisory authority shall prepare a written report on the supervision. The report shall be made available to the party that has received the order on the supervision. In cases where it is assumed that it may harm a source of information if it emerges that he or she has given information, the report may omit to mention who has given the information in question.
+The Ministry may issue regulations on the conduct of supervision.
+@@ 65 § 34
+# Orders and individual decisions
+The Civil Defence authorities and the supervisory authority give the orders and make the individual decisions otherwise that are necessary for the implementation of the provisions in this Act or provisions given pursuant to the Act. A time limit shall be set for when orders shall have been carried out.
+If an order is not complied with within the time limit set, the Civil Defence authorities or the supervisory authority may wholly or partly stop the activity until the order has been carried out.
+In the event of imminent danger, the supervisory authority may stop the activity and require that necessary measures be implemented immediately, even if an order has not been given.
+If an order upheld in a final and enforceable judgment is not complied with, the supervisory authority may itself carry out the order or have it carried out at the expense of the party against whom the judgment is directed, without an order of the court under the Act of 26 June 1992 no. 86 on enforcement § 13-14 being necessary.
+In the event of imminent danger, the order may be enforced according to the rules in the Enforcement Act § 13-14 without a judgment being required.
+When necessary, orders and measures under this provision may be carried out with assistance from the police.
+@@ 66 § 35
+# Coercive fine
+In orders under this Act, a running coercive fine may be set for each day, week or month that passes after the expiry of the time limit that has been set for compliance with the order, until the order has been complied with.
+A coercive fine may also be set as a one-off fine.
+@@ 67 § 36
+# Administrative fine
+The Civil Defence authorities or the supervisory authority may impose an administrative fine on natural persons and undertakings that
+a. contravene §§ 6 first paragraph, 7 first, second or fourth paragraph, 8 second or third paragraph, 9 second paragraph, 9 b first paragraph, 16 second paragraph, 20 second paragraph, 21 first paragraph, 24 b, 24 c first paragraph, 24 d third paragraph or 32 first paragraph
+b. contravene regulations issued pursuant to §§ 7, 8, 9, 9 b, 16, 20, 21 or 25 when it is laid down in the regulations that the contravention may result in an administrative fine
+c. do not comply with decisions made pursuant to §§ 7 third paragraph, 9 third paragraph, 16 third paragraph, 20 fourth or fifth paragraph, 25 first or fourth paragraph, 26 first or second paragraph or 31 first paragraph.
+Natural persons may only be given an administrative fine for intentional or negligent contraventions.
+The Ministry may issue regulations on the imposition of administrative fines, including on what considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed and on the setting of the amount of administrative fines. The Ministry may also issue regulations on payment of administrative fines, including on interest and additional charges if the administrative fine is not paid when due.
+The right to impose an administrative fine becomes time-barred after 2 years. The time limit is counted from the time when the contravention took place. The time limit is interrupted by the Ministry giving advance notice of or making a decision on an administrative fine. The Ministry may issue further provisions on limitation in regulations, including departing from the provisions on the limitation period and interruption of the time limit for particular types of contraventions.

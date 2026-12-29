@@ -1,0 +1,110 @@
+@@ 0 § 8-6
+# Prohibition on using alcoholic beverages as winnings or prizes
+It is prohibited to auction off alcoholic beverages or to use them as winnings or prizes, and to allow this to take place.
+The prohibition nevertheless does not prevent the use of alcoholic beverages as winnings or prizes in a private context.
+Auction of alcoholic beverages between persons who have the right to sell alcoholic beverages is nevertheless permitted. Vinmonopolet may nevertheless arrange the auction of alcoholic beverages on behalf of persons without the right to sell alcoholic beverages.
+@@ 1 § 8-6a
+# Prohibition on handing out alcoholic beverages for marketing purposes
+It is prohibited to hand out alcoholic beverages to consumers for marketing purposes.
+@@ 2 § 8-8
+# Unlawful purchase
+It is prohibited to purchase alcoholic beverages in group 3 on behalf of anyone who is under 20 years of age or other alcoholic beverages for anyone who is under 18 years of age.
+@@ 3 § 8-9
+# Prohibition on serving and drinking
+It is prohibited to drink or serve alcohol unless a licence for this has been granted, even if this is done without payment:
+1. in premises, with adjoining areas, where a serving business is carried on,
+2. in premises that are ordinarily generally accessible to the public,
+3. in assembly premises or other common premises,
+4. in another place where public meetings, parties, exhibitions or other events take place,
+5. in a street, square, road, park or other public place,
+6. on a ship, aircraft, train, bus or other domestic means of transport for the general public.
+Nor may the owner or another responsible person, in places as mentioned in the first paragraph, store or serve alcohol or permit the serving or drinking of alcohol.
+The prohibition on drinking and serving alcohol in premises as mentioned in the first paragraph nos. 1, 2 and 3 does not apply when the owner, lessee, operator or an employee has the premises at their disposal for their own use for a private party. The prohibition on drinking and serving alcohol in premises as mentioned in the first paragraph no. 3 does not apply when residents of a housing cooperative or other cooperative housing arrangement have the premises at their disposal for their own use for a private party.
+Nor does the prohibition on drinking and serving alcohol in premises as mentioned in nos. 2 and 3 apply when the premises are let or lent to a private individual for a single specific occasion for a private party, and the lessor is not otherwise responsible for other parts of the event.
+@@ 4 § 8-11
+# Prohibition on sale, handing over and serving to intoxicated persons
+It is prohibited to sell, hand over or serve alcoholic beverages to persons who are obviously under the influence of intoxicating substances, or to serve alcoholic beverages in such a way that the person concerned must be assumed to become obviously under the influence.
+@@ 5 § 8-12
+# Prohibition on sale at a discount.
+It is prohibited for holders of a sales licence to make special discount offers in the sale of alcoholic beverages.
+@@ 6 § 8-13
+# Prohibition on import and sale of certain alcoholic beverages
+It is prohibited to serve, sell or sell wholesale spirits containing more than 60 per cent alcohol by volume. It is further prohibited to import such spirits into the country without a production licence, cf. § 6-1 . The Ministry may nevertheless decide that certain particular types of spirits which may have a higher alcohol content shall be exempt from this provision.
+@@ 7 § 9-1
+# Advertising of means of producing alcoholic beverages.
+Without a permit from the Ministry, it is prohibited in newspapers, magazines etc., by display in shops or in any other manner to advertise apparatus – including parts and equipment – which is intended for or which is found to be suitable for the production or redistillation of ethyl alcohol, spirits or isopropanol.
+It is prohibited, through books, publications, advertisements in the press or in any other manner, to encourage the unlawful production or redistillation of ethyl alcohol, spirits or isopropanol or to give guidance which by its form appears suited to promoting such production or redistillation among the general public or a larger group of persons.
+It is further prohibited to advertise substances that are specially intended for, or in the advertising are described as suitable for, addition to alcoholic beverages. The same applies to advertising of materials, production instructions, apparatus and other means of making such beverages.
+The Ministry may issue regulations on the delimitation, supplementing and implementation of the first, second and third paragraphs. The Ministry may make exceptions from the prohibition in the third paragraph when special grounds exist.
+@@ 8 § 9-2
+# Advertising of alcoholic beverages.
+Advertising of alcoholic beverages is prohibited. The prohibition also applies to advertising of other goods with the same brand or distinguishing mark as alcoholic beverages. Nor may such goods be included in advertising of other goods or services.
+The Ministry issues regulations on the delimitation, supplementing and implementation of, and exceptions from, the provisions in the first paragraph. The Ministry may make further exceptions from the prohibitions when special grounds exist.
+@@ 9 § 9-3
+# Supervision
+The Norwegian Directorate of Health supervises compliance with the provisions on the prohibition of advertising laid down in or pursuant to this Act. The Norwegian Directorate of Health may carry out such investigation and inspection, including demanding the handing over of and seizing documents etc., as it finds necessary to perform its tasks under the Act. The Norwegian Directorate of Health may examine all premises, land, installations and equipment, including means of transport, that the trader uses in its business activity. Representatives or employees of the trader have a duty to give necessary guidance and assistance in the carrying out of the inspection. The Norwegian Directorate of Health may request assistance from the police to carry out the inspection.
+Everyone has a duty to give the information that is necessary for the performance of the Norwegian Directorate of Health's tasks under chapter 9 of the Act .
+The duty of confidentiality that follows from statute, order or agreement does not prevent the duty to provide information, or the right to carry out investigation and inspection, under this section. This nevertheless does not apply to information, documents, objects, product samples or anything else covered by the duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117 to 120 , with the exception of § 118 first paragraph first sentence. When there are reasonable grounds for suspicion of contravention of the Alcohol Act § 9-2 , and special considerations make it necessary, a provider of access to an electronic communications network or service may be ordered to give information on a contractually unlisted telephone number or other subscription information, as well as an electronic communications address, even if the information is covered by the Criminal Procedure Act § 118 first paragraph second sentence.
+@@ 10 § 9-4
+# Rectification and coercive fine
+If the Norwegian Directorate of Health finds that the prohibition of advertising has been contravened, it may order that the matter be rectified. At the same time a time limit for the rectification is set. The Norwegian Directorate of Health may obtain written confirmation from the contravener that the unlawful situation shall cease.
+At the same time as an order for rectification is given, a coercive fine may be set. The fine runs from when the time limit for rectification is exceeded, and may be set in the form of a single fine or a daily fine. The fine accrues to the State.
+If a contravention of provisions whose observance the Norwegian Directorate of Health supervises under § 9-3 entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the contravention, the court may, upon petition from the Norwegian Directorate of Health and under the rules in the Marketing Control Act §§ 43 a to 43 c , order
+a. a hosting service provider or an owner of an online interface to remove content on the interface or to include a clear warning that consumers see when they access the online interface,
+b. an internet access provider to restrict access to an online interface,
+c. a hosting service provider to remove, disable or restrict access to an online interface,
+d. a registry for top-level domains or a domain registrar to delete, suspend or re-register a fully qualified domain name to the Norwegian Directorate of Health.
+In the assessment of whether an order under the third paragraph shall be given, account shall be taken of, among other things, freedom of information and expression, the interests of consumers, the interests of the defendant and the possibilities for less intrusive measures.
+The Norwegian Directorate of Health may make a decision under the first paragraph first sentence with temporary effect if there are reasonable grounds to assume that there is a contravention of § 9-2 , and there is a risk of serious harm to the interests of consumers.
+A decision with temporary effect shall apply for a specified period which may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions in the fifth paragraph are met.
+If the Norwegian Directorate of Health, on uncovering a contravention, finds particular reason to believe that new breaches of the prohibition of advertising will be committed which cannot be stopped under the first and second paragraphs, it may determine in advance that a fine will run from the time a new contravention begins. Such a coercive fine may be set for up to one year.
+The Ministry may issue regulations on the setting, calculation and collection of coercive fines.
+@@ 11 § 9-5
+# Appeal
+Decisions under § 9-4 may be appealed to the Market Council.
+In the proceedings before the Market Council, the rules of procedure laid down in or pursuant to the Marketing Control Act apply as far as they are appropriate.
+@@ 12 § 9-6
+# Limitations on the authority to reverse decisions and issue instructions
+The King may not instruct the Norwegian Directorate of Health on the handling of individual cases under § 9-2 directed at providers of television, on-demand audiovisual services or video-sharing platforms, or reverse the Norwegian Directorate of Health's decisions in such cases.
+@@ 13 § 10-1
+# General provisions on penalties.
+Anyone who intentionally or negligently contravenes provisions laid down in or pursuant to this Act shall be punished by fines or imprisonment for up to 6 months.
+If the contravention is particularly serious, the penalty is fines or imprisonment for up to 2 years. In the decision, weight is given to whether the contravention is of large extent or whether there are other circumstances of a particularly aggravating nature.
+Contravention of §§ 2-1 , 3-1 , 3-1b , 8-1 , 8-2 and 8-3 that concerns a very considerable quantity of alcoholic beverages is punished under the Penal Code § 233 .
+If the contravention concerns the production, redistillation or transfer for payment of spirits or liquid as described in § 8-3 , a sentence of imprisonment shall always be imposed unless particularly mitigating circumstances exist.
+Attempts are punished in the same way.
+@@ 14 § 10-2
+# Penalty for repeated contravention.
+If the offender has previously been punished under provisions laid down in or pursuant to this Act or the Alcohol Act of 5 April 1927, fines or imprisonment for up to 2 years may be imposed.
+@@ 15 § 10-3
+# Destruction of alcoholic beverages etc.
+If the conditions for confiscation under the Penal Code are met, the prosecuting authority may decide that spirits and fermenting or fermented undistilled liquid be destroyed. The same applies to other alcoholic beverages when they have been poured into glasses or are found in an opened container. A decision on confiscation of lawfully produced spirits shall be in writing and state the grounds. The owner or possessor shall as far as possible be notified of the prosecuting authority's decision by a copy of the decision and may demand that the case be brought before the court within 1 month after the seizure was made.
+@@ 16 § 10-4
+# Seizure for the Treasury.
+Alcoholic beverages that are assumed to have been the object of, or are assumed to be intended for, contravention of this Act, and whose owner and possessor are not known, accrue to the Treasury provided that the owner has not come forward within 1 month after the goods came into the possession of the public authorities.
+@@ 17 § 10-5
+# Administrative fine
+The Norwegian Directorate of Health may impose an administrative fine on enterprises that intentionally or negligently contravene
+1. the requirement of registration in § 2-4 or the requirements in §§ 1-5, 2-5 and 8-11 on the handing over of alcoholic beverages in connection with private import,
+2. the requirements for the licence holder in §§ 6-6, 6-7 and 6-8 or
+3. the prohibition of advertising in §§ 9-1 and 9-2.
+The same applies to contravention of regulations issued pursuant to these provisions and regulations that shall be complied with pursuant to these provisions, if it is laid down in regulations that contravention may entail such a sanction.
+The Ministry may issue regulations on which considerations may or shall be given weight in the assessment of whether an administrative fine shall be imposed.
+The Ministry lays down in regulations provisions on the determination and payment of the administrative fine, including on interest and an additional charge if the administrative fine is not paid when due.
+The Norwegian Directorate of Health's right to impose an administrative fine becomes time-barred after 2 years. The time limit is counted from the time the contravention took place. The time limit is interrupted by the supervisory authority giving advance notice or making a decision on an administrative fine. The Ministry may issue further provisions on limitation in regulations, including departing from the provisions on the limitation period and its interruption for particular types of contraventions.
+Decisions on an administrative fine for breach of the prohibitions of advertising in §§ 9-1 and 9-2 may be appealed to the Market Council. In the proceedings before the Market Council, the rules of procedure laid down in or pursuant to the Marketing Control Act apply as far as they are appropriate.
+@@ 18 § 11-1
+# Commencement of the Act.
+The Act enters into force from the time the King decides .
+@@ 19 § 11-2
+# Transitional provisions.
+Sales and serving licences granted under the authority of the Alcohol Act of 5 April 1927 continue to apply with the following limitations:
+The provision in § 1-6 applies, as regards the spirits sales outlets, after the expiry of the licence period on 31 December 1991.
+The provision in § 4-1 has, as regards the serving of spirits, the effect that the serving managers of A/S Vinmonopolet become licence holders from the commencement of the Act.
+The provision in § 4-2 second paragraph applies, for municipal licences, after the expiry of the current licence period. For state licences the provision applies 9 months after the commencement of the Act.
+@@ 20 § 11-3
+# Repeal of other Acts.
+– – –
+@@ 21 § 11-4
+# Amendments to other Acts.
+With effect from the commencement of the Act, the following amendments are made to other Acts: – – –

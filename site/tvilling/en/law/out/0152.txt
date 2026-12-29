@@ -1,0 +1,294 @@
+@@ 0 heading
+Chapter I. Classification and closure of roads.
+@@ 1 heading
+Chapter VIII. Miscellaneous provisions.
+@@ 2 heading
+Chapter IX. Final provisions.
+@@ 3 heading
+Chapter II. The road authorities.
+@@ 4 heading
+Chapter II A. Supervision of national roads.
+@@ 5 heading
+Chapter II B. Personal data.
+@@ 6 heading
+Chapter III. Planning, construction and maintenance of roads.
+@@ 7 heading
+Chapter IV. Road expenses.
+@@ 8 heading
+Chapter V. Structures etc., accesses, fences and gates.
+@@ 9 heading
+Chapter VI. Interference with property etc.
+@@ 10 heading
+Chapter VII. Private roads.
+@@ 11 § 1
+A public road is a road or street that is open to general traffic and that is maintained by the State, a county authority or a municipality under the rules in chapter IV. All other roads or streets are in this Act to be regarded as private.
+A storage area, parking area, stopping place, bridge, ferry quay or other quay that is directly connected with a road or street is also regarded as a road.
+@@ 12 § 1a
+The purpose of this Act is to secure the planning, building, maintenance and operation of public and private roads, so that the traffic on them can proceed in a manner that serves road users and society well at all times. It is an overriding objective for the road authorities to create the safest and best possible flow of traffic and to take account of the neighbours, a good environment and other interests of society otherwise.
+@@ 13 § 2
+Public roads are national roads, county roads and municipal roads.
+– – –
+The Ministry may issue further provisions on the grouping and classification of public roads.
+@@ 14 § 3
+All roads that were national roads under the former Roads Act are national roads under this Act, unless otherwise laid down pursuant to the Act.
+After the county authority – in Oslo the municipality – has expressed its opinion, the Ministry may adopt a county road, municipal road or private road as a national road.
+@@ 15 § 4
+All roads that were county roads or rural district roads under the former Roads Act are county roads under this Act, unless otherwise laid down pursuant to the Act.
+After the municipality has expressed its opinion, the county authority may adopt a municipal road or private road as a county road.
+@@ 16 § 5
+All roads that, without having been adopted as rural district roads under the former Roads Act, were maintained by a municipality are municipal roads under this Act, unless otherwise laid down pursuant to the Act.
+The municipality may make a decision to adopt a private road as a municipal road. Even if no such decision has been made, a road is to be regarded as a municipal road when the municipality has taken over the maintenance under rules in the Planning and Building Act.
+@@ 17 § 6
+Decisions on the building of a public road are made by the Storting for a national road, by the county authority concerned for a county road and by the municipality concerned for a municipal road.
+@@ 18 § 7
+After the county authority – in Oslo the municipality – has expressed its opinion, the Ministry may make a decision that a national road shall be closed or converted into a county road or a municipal road.
+After the municipality has expressed its opinion, the county authority may make a decision that a county road shall be closed or converted into a municipal road.
+The municipality may make a decision that a municipal road shall be closed.
+Decisions under the first and second paragraphs may nevertheless not be put into effect unless the road meets technical requirements under further guidelines given by the Ministry.
+@@ 19 § 8
+If a public road is closed, the authority concerned may make a decision that the road land shall wholly or partly be used for another public road purpose or for the benefit of traffic or road users. It is also regarded as being for the benefit of traffic or road users that bridges, walls, stretches of road or other parts of the road are, in the judgement of the road authority, worthy of preservation so that they should be maintained for coming generations.
+A closed public road that is not used for another purpose under the first paragraph may be laid out by the authority concerned for use as a private road under this Act.
+If a public road is closed, and the road land is not used for another purpose under the first paragraph, and the road is not laid out as a private road either, the owner of property adjoining the road has the right to demand that the road land be added to his property against compensation fixed by judicial appraisal, or, if a new road is to be built across his property, against a deduction fixed by judicial appraisal in the compensation for interference with property for such a road. If several properties adjoin the road, any dispute about the distribution shall be decided by judicial appraisal.
+@@ 20 § 9
+The Norwegian Public Roads Administration, with a Directorate of Public Roads, is the road authority for national roads, under the leadership of a Director General of Public Roads. The Ministry issues further provisions on how the Norwegian Public Roads Administration shall be organised, and what area of administration it shall have. The Ministry may issue provisions that authority which the Norwegian Public Roads Administration has to make decisions concerning the development, operation and maintenance of particular national roads shall be assigned to a state development company for roads. The Norwegian Public Roads Administration may in regulations decide that authority concerning the development, operation and maintenance of national roads shall be assigned to the county authority and the municipality.
+The road authority for county roads is the county authority. The county authority may in regulations decide that authority concerning the development, operation and maintenance of a county road shall be assigned to the Norwegian Public Roads Administration and the municipality.
+The road authority for municipal roads is the municipality.
+@@ 21 § 10
+The Norwegian Public Roads Administration, a state development company for roads with tasks under § 9 first paragraph, the county authority and the municipality have an independent responsibility for public security and emergency preparedness for national roads, county roads and municipal roads respectively. The Norwegian Public Roads Administration is responsible for national tasks concerning public security and emergency preparedness, the national register of road data and traffic information for public roads.
+The Ministry may in regulations issue further provisions on responsibility and the duty to cooperate under the first paragraph.
+@@ 22 § 11
+The rules in the Public Administration Act apply to administrative decisions under this Act.
+The Directorate of Public Roads is the appeals body for decisions made by a state development company for roads unless otherwise provided by the third paragraph. The Ministry may in regulations issue provisions that depart from the provision in the first sentence.
+The county governor is the appeals body in access cases for national roads.
+The Norwegian Public Roads Administration is the appeals body where authority has been assigned to the county authority or the municipality by regulations under § 9 first paragraph fourth sentence.
+The county authority is the appeals body where authority has been assigned to the Norwegian Public Roads Administration or the municipality by regulations under § 9 second paragraph second sentence.
+@@ 23 § 11a
+# The Road Supervisory Authority
+The Road Supervisory Authority shall supervise that the Norwegian Public Roads Administration and the state development company for roads fulfil the duties that follow from § 11 b.
+The Ministry lays down instructions for the Road Supervisory Authority.
+@@ 24 § 11b
+# Duty to have and use management systems etc.
+The Norwegian Public Roads Administration and the state development company for roads shall have and use adequate and effective management systems to ensure safety in connection with the national roads.
+The Ministry may in regulations issue supplementary rules on the duty under the first paragraph.
+@@ 25 § 11c
+# Duty to provide information
+The Norwegian Public Roads Administration and the state development company for roads shall, within a set time limit, provide the information and documents that the Road Supervisory Authority requires. The same applies to contractors, consultants and others who perform tasks for or who otherwise interact with the Norwegian Public Roads Administration or the state development company for roads. The Road Supervisory Authority may decide in what form the information shall be given.
+The duty to provide information applies only to the information that the Road Supervisory Authority finds necessary in order to be able to perform its tasks under the Act.
+@@ 26 § 11d
+# Orders for rectification
+The Road Supervisory Authority may order rectification within a set time limit if the supervision shows non-conformity with the duty to have and use management systems pursuant to § 11 b.
+The costs of carrying out the order shall be covered by the responsible enterprise.
+@@ 27 § 11e
+# Coercive fine
+If an order under § 11 d has not been complied with within the time limit, the Road Supervisory Authority may make a decision on a coercive fine.
+The coercive fine may be set as a running fine or as an amount that falls due on each breach. A coercive fine does not run if compliance becomes impossible and the cause of this does not lie with the responsible party.
+The size of the coercive fine shall be set having regard to how important it is that the order is carried out, and what costs it is likely to entail.
+The imposition of a coercive fine may be appealed separately.
+The Ministry may issue supplementary rules on the setting of coercive fines.
+@@ 28 § 11f
+# Processing of personal data
+The road authorities under chapter II and the supervisory authority under chapter II A may process personal data when it is necessary in order to perform tasks given in or pursuant to this Act, or in order to fulfil international obligations within the scope of the Act. The same applies to a state development company for roads that has been assigned tasks pursuant to § 9 first paragraph.
+The Ministry may issue regulations on the processing of personal data, such as provisions on the purpose of the processing, what data may be processed, how data shall be processed, conditions for any disclosure, the use of processors, requirements for erasure and requirements for the compilation of personal data for use in research and for statistical purposes.
+@@ 29 § 12
+The planning of national roads, county roads and municipal roads shall take place under the rules on planning in the Planning and Building Act.
+@@ 30 § 13
+The Ministry issues provisions on the construction of public roads (road standards).
+@@ 31 § 14
+When the Storting has made a decision on the building or improvement of national roads, the Directorate of Public Roads may lay down that the municipality concerned shall see to interference with property under §§ 49 and 50, cf. § 60, and to having the work done on stretches of national road that lie in the municipality. The work shall be done in accordance with an approved plan.
+@@ 32 § 15
+When the county authority has made a decision on the building or improvement of a county road, the county authority may lay down that the municipality concerned shall see to interference with property under §§ 49 and 50, cf. § 60, and to having the work done on stretches of county road that lie in the municipality. The work shall be done in accordance with an approved plan.
+@@ 33 § 16
+The Ministry issues further provisions on the operation and maintenance of public roads. In cases of doubt the Ministry decides with final effect what shall be regarded as maintenance.
+@@ 34 § 17
+The Directorate of Public Roads may lay down that stretches of national road in a municipality shall be maintained by the municipality.
+@@ 35 § 18
+The county authority may lay down that stretches of county road in a municipality shall be maintained by the municipality.
+@@ 36 § 20
+The State bears the expenses of the planning, building, improvement, maintenance and operation of national roads, including the expenses of interference with property. A state development company for roads bears these expenses for national roads for which the company is responsible. The county authority bears these expenses for county roads and the municipality for municipal roads.
+What is laid down in the first paragraph does not prevent the road authorities from agreeing, in special cases, on a further specified distribution as regards expenses of the planning, building and improvement of roads.
+If a municipality meets expenses under this section, imposed by order of the State or county pursuant to §§ 14, 15, 17 or 18, the expenses that the municipality has shall be refunded under guidelines laid down by the Ministry.
+@@ 37 § 21
+This section applies to agreements between the road authority concerned and the company that is to finance and be in charge of the development of a public road, and be in charge of the operation and maintenance of the road for at least ten years after it has been opened to traffic.
+The section applies only if it follows from the agreement that at least half of the company's remuneration shall be paid after the road has been opened to traffic, and that this remuneration shall be paid in accordance with the agreement until the company's duty to operate and maintain the road ends.
+If bankruptcy proceedings are opened in respect of the company's estate, the bankruptcy estate does not have the right to enter into an agreement as mentioned in this section in the company's place.
+The Ministry may issue provisions on the supplementing and implementation of this section.
+@@ 38 § 22
+If bankruptcy proceedings are opened in respect of a state development company for roads, the estate does not have the right to enter, in the company's place, into the company's agreements with the State on the development, operation and maintenance of national roads.
+@@ 39 § 26
+If at least 2/3 of the interested owners or users of registered land or other real property have given an undertaking to make a contribution to the building or improvement of a county road or municipal road by work or money or in another way, and they have made a decision to cover at least half of the contribution that the municipality or the county authority has counted on from the interested parties, all interested parties have a duty to contribute an apportioned share to the project, so that the remainder is also covered. It shall be decided by judicial appraisal how the contribution that is lacking from the interested parties shall be divided among them.
+No one may be ordered to make a larger contribution than what corresponds to the benefit that the judicial appraisal finds that he will have from the road, where applicable with a deduction for his voluntary contribution. When the said consideration has been taken into account, regard may in setting the compulsory contribution also be had to the financial capacity of the person liable to contribute. The question of who shall be regarded as having an interest in the road shall be decided by judicial appraisal.
+The municipality bears the expenses of a first-instance judicial appraisal under this section.
+@@ 40 § 27
+With the consent of the Storting, the Ministry may lay down that tolls shall be charged on a public road, set the size of the charges, and set conditions on specific use of the proceeds of the charges. The tolls may be used for all measures for which this Act provides a legal basis. In addition, they may be used for investments in fixed facilities and installations for public transport by rail, including tramway and underground railway.
+With the consent of the Storting, the Ministry may lay down special schemes for tolls in urban areas, with rates that are adapted to the special needs in the area, on the basis of the transport solutions in the area, the use of land, the local environment or the like. On the basis of the needs, rates may be set that are based on the weight of the vehicle, influence the choice of means of travel, vary according to the time of day, vary according to the environmental properties of the different vehicles or the like. The provisions on conditions and use of tolls in the first paragraph apply correspondingly. As part of a plan for a comprehensive and coordinated transport system in an urban area, tolls may be used for measures for the operation of public transport.
+The Ministry may in regulations lay down temporarily changed toll rates for use in limited periods within existing toll schemes in urban areas when there is a danger of exceeding, and upon exceeding, the limit values for the concentration of pollution in outdoor air laid down in regulations pursuant to the Pollution Control Act § 9. The use of the rates requires a decision by the municipality and the county authority. Income from the changed rates shall go towards paying down the projects that are prioritised in the toll scheme concerned. The Ministry may in the regulations nevertheless lay down provisions that income from the changed rates may be used for measures to reduce traffic in the period concerned.
+With the consent of the Ministry, the right to collect tolls may be charged as security. Such a charge covers the right that the chargor has to the property or properties where the toll station is or is to be situated or to property that is connected with the operation of the toll collection. A charge on the right to collect tolls obtains legal protection by being registered in the land register on the property or properties mentioned in the preceding sentence. Creditors other than the chargee have no right to satisfaction from the right to collect tolls.
+Companies or other legal persons that have been authorised by the Ministry to collect tolls may process personal data when it is necessary in order to perform this task. The same applies to companies or other legal persons that perform services in the field of tolls pursuant to regulations under this Act, and when the Norwegian Public Roads Administration performs tasks in the field of tolls. Personal data as mentioned in the General Data Protection Regulation Article 9 no. 1 may be processed under the first and second sentences only if it is strictly necessary on the basis of the purpose of the processing. Those who have a legal basis under the first and second sentences to process personal data may disclose data to third parties when international legal acts or agreements by which Norway is bound allow such disclosure.
+The Ministry may issue regulations on the processing of personal data, such as provisions on the purpose of the processing, what data may be processed, how data shall be processed, conditions for any disclosure, the use of processors, conditions for the processing of sensitive personal data, requirements for erasure and requirements for any compilation of personal data for use in research and for statistical purposes.
+The Ministry may in regulations lay down general provisions on rates under the first and second paragraphs and provisions on the duty to pay tolls.
+@@ 41 § 27A
+In special geographical circumstances and when the local conditions are otherwise suitable for it, the Ministry may, with the consent of the Storting, lay down that a financing contribution shall be collected on the sale of fuel for motor vehicles and set the size of the contribution. The contribution funds may be used only for financing the building of public roads.
+The Ministry issues further provisions on the implementation of this section.
+@@ 42 § 28
+If others than the State, a county authority or a municipality have a special duty to make a contribution to the construction or maintenance of a public road, the provisions in this Act shall not make any change in this. The provisions in § 20 make no change in the duty that under older local rules in individual municipalities may rest on the owners of adjoining land to see to snow clearance and the like on pavements.
+@@ 43 § 29
+Along public roads there shall be building lines laid down pursuant to this Act, unless otherwise provided by the land-use element of the municipal master plan or a zoning plan under the Planning and Building Act. The building lines shall safeguard the requirements that must be made of the road system and of the traffic and of the environment on property that borders on the road and contribute to safeguarding environmental considerations and other considerations of society.
+The building lines shall run at a distance of 50 metres from a national road and county road and 15 metres from a municipal road. For a pedestrian and cycle path the distance is 15 metres (whether the road is a national road, county road or municipal road). The provisions in this paragraph apply unless otherwise provided by the provisions in the third, fourth and fifth paragraphs. The distance shall be calculated from the centre line of the carriageway, or the pedestrian and cycle path, respectively. If the road has separated carriageways, or if there is doubt about what should be regarded as the centre line, the road authority decides from what line the distance shall be calculated.
+The Ministry may for specially determined stretches of national road set a larger or smaller distance than that mentioned in the second paragraph, but not larger than 100 metres. For a county road the county authority may for specially determined stretches set a larger distance than that mentioned in the second paragraph, but not larger than 50 metres.
+For a county road the county authority may for a specially determined stretch set the building line at a smaller distance than that mentioned in the second paragraph, but not smaller than 15 metres.
+At level junctions between
+1. public roads,
+2. public roads and other roads that are open to general traffic,
+3. public roads and a railway or tramway,
+the building line shall follow the straight line between points on the centre line of the roads (the railway, the tramway) 60 metres from the point of intersection of the centre lines at junctions with a national road and county road and 40 metres from the point of intersection at other junctions. In special cases the road authority may lay down another building line for the individual junction. If the crossing roads do not come under the same road authority, the highest of these authorities makes the decision in the matter.
+Before a decision is made under the third, fourth or fifth paragraph, the municipality concerned shall be given the opportunity to state its opinion. The owners of the properties for which the decision has effect shall be given written notice of the decision.
+The distances stated in this section shall be measured horizontally and in a straight line.
+@@ 44 § 30
+Without special permission from the road authority, structures, including movable kiosks, storage or other larger installations, may not be placed within building lines that are laid down in or pursuant to § 29.
+The provisions in the first paragraph shall apply correspondingly to loading ramps, walls and similar installations, to blasted and excavated spaces and to substations and other structures etc. in connection with lines as mentioned in § 32. The same applies to fences that may obstruct a clear view, unless otherwise provided by §§ 44 et seq.
+Under further provisions laid down by the road authorities, timber may be placed beside a public road.
+@@ 45 § 30a
+Compensation on account of building lines laid down in or pursuant to § 29, cf. § 30, may, except in an expropriation case, be claimed only by a person who has applied for permission under § 30 and who, after having received a refusal, has appealed the matter to a higher authority and has had the decision on the appeal go against him. The claim becomes time-barred one year after the person concerned has received notice of the decision or has become aware of it or ought to have made himself aware of it.
+The first paragraph applies correspondingly to claims for compensation for prohibitions laid down in or pursuant to the provisions in §§ 32-35.
+@@ 46 § 31
+The road authority may order that trees, bushes and other vegetation within building lines that are laid down in or pursuant to § 29 shall be removed or cut back to the extent that this is found necessary out of consideration for traffic or road maintenance.
+The owner or holder of rights is entitled to compensation fixed by judicial appraisal for damage and inconvenience that is a consequence of the order, and for expenses of removal or cutting back.
+If the owner or holder of rights will not comply with the order in the first paragraph within the time limit set in the order or later, the road authority may see to it that the work is done. In that case the owner or holder of rights shall have compensation fixed by judicial appraisal for damage and inconvenience.
+If written notice has been given in time that it is not permitted to plant such vegetation, the owner or holder of rights is not entitled to compensation.
+@@ 47 § 32
+An electric or other power line, a line for electronic communications, a water, sewage or other pipe or channel of any kind, a cable hoist, cableway or private railway track or a fixture for a line etc. as mentioned may not without special permission from the road authority be laid over, under, along or closer to a public road than 3 metres from the edge of the road, measured horizontally. If consideration for safe traffic, road maintenance or possible later improvement of the road so indicates, the road authority may for specially determined stretches set a larger distance, but not larger than to the building line for the road concerned. These rules also apply if another Act gives the opportunity to run a line or channel over, under or along the property area of a public road.
+The Ministry may issue regulations on conditions for permission, case processing, division of expenses and fees in connection with permission under this section and § 30.
+If a time limit set in a decision on the commencement and completion of line work, the removal or relocation of lines, or the reinstatement of road land after line work, has been exceeded, the road authority may make a decision on a coercive fine. The decision on a coercive fine is a basis for enforcement of attachment. The Ministry may issue regulations on the setting, calculation and remission of coercive fines.
+@@ 48 § 33
+Advertising signs or similar installations may not without permission be placed beside a public road or placed so that they are directed at road traffic or are visible to road users. An advertising sign or similar installation that shows the name of an enterprise or what enterprise it is, or that in another way advertises the enterprise, may nevertheless be placed on the enterprise's buildings without permission. If the road authority finds that such an advertising sign or similar installation is dangerous to traffic, it may order its removal under the rule in the fourth paragraph.
+Permission may be given until further notice or for a limited time if the road authority finds that the advertising sign or installation will not be dangerous to traffic. Advertising dangerous to traffic is regarded as an installation that may be mistaken for a traffic signal, road sign or road marking, or obstruct the clear view along the road, or that may draw road users' attention away from the road or the traffic.
+With a view to avoiding danger to road users, the Ministry may prohibit certain kinds of advertising signs and similar installations and the placing of such signs and installations in certain places or beside certain stretches of road.
+If an advertising sign or similar installation is placed in contravention of what is laid down in or pursuant to this Act, or if the advertising sign or installation is altered so that it comes to contravene the Act, the road authority may immediately see to it that it is removed, relocated or altered. The responsible party must then bear the cost, if he does not himself see to removing, relocating or altering the advertising sign or installation within a set time limit. If the road authority finds it necessary out of consideration for traffic safety, advance notice under the Public Administration Act may be omitted. Notice that concerns many individual parties may be published in a newspaper that is commonly read in the place.
+Decisions under the first, second and fourth paragraphs are made by the Norwegian Public Roads Administration for national roads, the county authority for county roads and the municipality for municipal roads.
+@@ 49 § 34
+When a structure or other installation as mentioned in §§ 30 or 32 wholly or partly lies or is placed in contravention of this Act or of provisions issued pursuant to the Act, the structure or installation may not without special permission from the road authority be altered in any way so that the structure or installation comes to contravene the Act to a greater degree. Nor may the structure or installation without such permission be taken into use for a purpose substantially different from before.
+@@ 50 § 35
+If a structure or other installation as mentioned in §§ 30, 32 or 33 is demolished or destroyed by fire or in another way, either wholly or to such a great extent that repair will amount to a substantial renewal, rebuilding may be carried out only in accordance with the provisions in §§ 29, 30, 32 and 33.
+@@ 51 § 36
+If a structure or other installation as mentioned in §§ 30 or 32 is placed or altered in contravention of what is laid down in or pursuant to this Act, the road authority may require that the installation shall be removed, relocated or altered. The responsible party must then bear the cost, if he does not himself see to removing, relocating or altering the installation within a set time limit.
+@@ 52 § 37
+The road authority may require that an older structure or other installation as mentioned in §§ 30, 32 or 33, against compensation fixed by judicial appraisal, be removed or relocated to such a distance from the road or road junction as follows from the provisions in §§ 29, 32 or 33. An installation placed in contravention of the provisions that apply before the Act is brought into force is to that extent subject to the rules in § 36.
+@@ 53 § 38
+When work on a plan for a public road has come so far that the road line can be shown on the ground, the road authority may decide that land that will lie within building lines under § 29 may not be built on or used in a way that will contravene this Act.
+When a plan for a public road has been finally adopted, land that will lie within building lines that are laid down in or pursuant to § 29 may not be built on or used in a way that will contravene this Act.
+Before a decision is made under the first paragraph for a national road or county road, the municipality concerned shall be given the opportunity to express its opinion.
+If the road line has not been finally adopted at the latest 2 years – for a trunk road at the latest 10 years – after a prohibition was imposed, the prohibition lapses. The road authority may extend the time limit, but not by more than 1 year at a time.
+@@ 54 § 40
+An access from a public road may be built or used only in accordance with a zoning plan or the land-use element of the municipal master plan under the Planning and Building Act.
+If there is no zoning plan as mentioned, or the plan does not cover the access, an access from a public road may not be built or used without permission from the road authority.
+The road authority may require that an access from a public road shall be built in accordance with a plan that it approves.
+If work on the access has not been started within 3 years after permission was given, the permission lapses.
+@@ 55 § 41
+The road authority may order that an access from a public road be relocated or altered, or restrict the use or refuse the use of such an access.
+Compensation may be claimed for necessary expenses of relocating or altering a lawful access. Likewise, in connection with the relocation of an access, compensation may be claimed for necessary expenses of relocating, altering or lengthening a private road up to the access. The same applies to expenses of relocating, rebuilding or altering structures or facilities that the access makes necessary. Account shall be taken of the increase in value that the new access or road adds to the property. This is done by a deduction in the compensation or by a refund from the owner if the access or road has already been built.
+@@ 56 § 42
+If an access is built or used in contravention of what is laid down in or pursuant to this Act, the road authority may order that the access shall be closed, altered or relocated at the expense of the responsible party.
+@@ 57 § 43
+An access shall be built and maintained in accordance with rules laid down by the Directorate of Public Roads. In so far as nothing else has been laid down, these rules shall apply in place of conditions that may previously have been set for permission for the access. The rules may lay down that special visibility lines shall apply between the access and the public road. If the road authority finds it necessary, such visibility lines may also be made applicable outside the building lines. The road authorities may also set as a condition for permission for an access in the individual case that the owner or user of the access sees to keeping a clear view along such lines as are laid down by the road authority.
+The owner or user of the property is responsible for the maintenance of an access to the property. If the maintenance is not satisfactory, it may, in so far as it is found necessary, be done at the expense of the responsible party.
+If an access is built and maintained in accordance with the rules laid down, the road authority sees to it that watercourses under the access are kept open.
+The Norwegian Public Roads Administration makes decisions under this section for national roads, the county authority for county roads and the municipality for municipal roads.
+@@ 58 § 44
+Unless otherwise laid down under the terms of an expropriation appraisal or an agreement, the following rules apply to fencing beside a public road:
+If the road authority finds that there should be a fence towards a public road out of consideration for the road or the traffic on the road, the fence is put up and maintained by the road authority.
+In so far as a fence must be regarded as necessary to protect the property against livestock, the owner or user of land beside a public road may require that the road authority give compensation fixed by judicial appraisal for expenses of putting up and maintaining a fence. If the owner (user) and the road authority disagree on whether it is necessary to have a fence, the disagreement shall be decided by judicial appraisal.
+An owner (user) who needs a fence to protect the property against livestock may require that another owner (user) instead put up a fence on his property if that gives a considerably easier or cheaper solution. The road authority may also make such a demand. The owner (user) who must put up and maintain a fence may claim compensation fixed by judicial appraisal. The judicial appraisal may decide whether the conditions for requiring a fence are met.
+If the road authority finds that a fence that it has not itself put up should be relocated or altered in accordance with the provisions in § 45, the road authority may require that the owner or user of land beside the road shall do this against compensation fixed by judicial appraisal.
+@@ 59 § 45
+A fence as mentioned in § 44 shall be placed on the road land at the property boundary, unless the road authority, out of consideration for the terrain or for other reasons, lays down another placing.
+The Directorate of Public Roads issues further rules on how fences shall be designed, put up and maintained.
+@@ 60 § 46
+The provisions in §§ 44 and 45 apply only in so far as nothing else is or will be laid down on fences under the Planning and Building Act.
+@@ 61 § 47
+If a fence is put up or designed in contravention of what is laid down in or pursuant to § 45, or if it is not satisfactorily maintained, the road authority may see to it that it is relocated, demolished, altered or repaired.
+@@ 62 § 48
+A gate or cattle grid may not without permission be placed on a public road where there has not previously been such an installation. The permission may be withdrawn on two years' notice. If it is clear that the gate or cattle grid is not necessary, it may nevertheless be required that it shall be removed immediately.
+The Directorate of Public Roads issues rules on how gates and cattle grids shall be, and on their maintenance.
+A lawful gate or cattle grid on a public road may be required to be removed against compensation fixed by judicial appraisal. If the road authority finds it expedient, it may see to it that a cattle grid or other similar installation is laid and maintained instead of a gate.
+The owner of a gate on a public road may, after having received permission for it, lay a cattle grid or other similar installation in order in that way to fulfil his fencing duty.
+An order may be given that an unlawful gate, cattle grid or similar installation on a public road shall be removed or altered within a set time limit. If the time limit is not met, the work may be done at the expense of the responsible party.
+Decisions on permission, orders etc. under this section are made by the Norwegian Public Roads Administration for national roads, the county authority for county roads and the municipality for municipal roads.
+@@ 63 § 49
+Interference with property under this Act is when the right of ownership to real property or a building or anything else that is permanently attached to such property is taken by compulsion, or when a right of use, an easement or another right to, in or over property as mentioned is taken, changed, transferred or extinguished against compensation by compulsion.
+@@ 64 § 50
+Against compensation fixed by judicial appraisal to the person affected, interference with property may be carried out by decision of the road authority in so far as it finds that this is needed for the building, improvement, maintenance and operation of a national road, county road or municipal road. Such interference with property may also concern land and rights for the benefit of a third party in so far as this is needed for the road or the traffic on the road or to provide a third party with access to a public road.
+For the benefit of a person who must tolerate interference with property under the first paragraph, the road authority may make a decision that there shall be interference with the property of another owner or holder of rights, provided that the damage and inconvenience will then, all in all, be considerably less.
+In a decision on interference with property the road authority may wholly or partly leave it to the judicial appraisal to decide what the interference shall consist of or what extent it shall have. The judicial appraisal may then also make a decision under the second paragraph of this section. The judicial appraisal may lay down that, in the case of interference with property under this section, land shall be given as compensation for land and rights that are surrendered.
+The Ministry may issue provisions on the case processing under this section.
+@@ 65 § 51
+In so far as a road collapse, danger of a road collapse or similar circumstances make it necessary, the road authority may make a decision that interference with property shall be carried out immediately, before compensation has been fixed, and without the rules in the Appraisal Procedure Act § 55 applying. A judicial appraisal must in this case be requested as soon as possible, and at the latest within three months after the interference was carried out.
+@@ 66 § 52
+When a right of ownership or another right has been acquired under §§ 50 or 51 or by agreement, a document shall be issued that clearly states what right it is, how far it extends and who shall have the right. A right that is attached to a national road, county road or municipal road shall in the same order lie with the State, the county authority concerned or the municipality concerned.
+Re-registration in the land register or the cadastre in connection with the transfer of road authority takes place by change of name. No document duty shall be paid under § 6 of the Act of 12 December 1975 no. 59 on document duty or court fee under § 21 of the Act of 17 December 1982 no. 86 on court fees on the transfer.
+@@ 67 § 53
+The land consolidation court may make a decision on interference with property for the building, improvement, maintenance and operation of a private road, including a footpath, packhorse track and the like, against compensation to the person affected, if it must be regarded as clear that the interference will be more of a benefit than a harm. In the same way and on the same conditions the land consolidation court may also give a right to use a road that is already there. Each of the parties in such a case may demand a decision on whether the right of way already exists, that it be determined in more detail, or to have the use relocated.
+Such interference with property may also concern land and rights for the benefit of a person who must tolerate interference with property under the first paragraph or for a third party, provided that the damage and inconvenience will then, all in all, be considerably less.
+The land consolidation court decides what the interference shall consist of, how far it shall extend, and what conditions, if any, shall be set for the interference. The land consolidation court may lay down that compensation for a right of use to a road that is already there shall include a proportionate share of the expenses of the construction and maintenance of the road. A case before the land consolidation court for the fixing of such compensation may be brought by both parties.
+To the extent that the interference with property concerns a right of use or another special right, and annual compensation has been fixed, the parties may after five years demand a new hearing before the land consolidation court of the compensation, how the interference shall be and how far it shall extend and other conditions. On the same conditions the owner or user of the servient property may also demand that the land consolidation court decide whether the interference shall remain in force at all.
+@@ 68 § 54
+When a private road is used as a common access for several properties, each owner, user or person who has a right of use has a duty, each in the same proportion as applies to the use he makes of the road, to keep the road in satisfactory and usable condition. This makes no change in rights that may have been acquired, or in provisions that may otherwise have been issued for the maintenance of the road. The duty may be fulfilled by supplying materials or work or by the payment of money.
+What is laid down in the first paragraph on the maintenance of the road shall on the same conditions also apply to the improvement of a private road.
+If the interested parties do not agree on how the duty of maintenance or improvement shall be distributed, each of them may demand that these questions shall be decided by the land consolidation court.
+If such a decision and a decision under § 53 third paragraph has been made under the rules in § 55, a demand for a decision must have been made within three months after the recipient received notice of the decision or could have made himself aware of it and of the time limit.
+When five years have passed since a binding decision was made under the rules in § 55 or by the land consolidation court, the interested parties or the road association may demand a new decision by the road association or by the land consolidation court.
+@@ 69 § 55
+Those who have duties under § 54 first paragraph constitute a road association. The road association shall meet once a year or when necessary. It makes majority decisions in all questions concerning the road community and is in charge of the daily operation.
+When there is no reason for anything else, each member of the road association has one vote. If someone in the road association is assigned a larger duty than others, the voting right shall be increased correspondingly. In the absence of agreement on such distribution, the road association shall submit its decision in the matter to the land consolidation court for final decision under § 54 third paragraph.
+The road association may for the daily operation elect a board with one or more members to deal with matters for it, and may also adopt articles for the association. On the basis of the proportion under § 54, the road association sets the annual operating contribution from the individual. The road association may also fix the compensation for a right of use to a road that is already there. The road association supervises that the duties are fulfilled as laid down by the road association, the land consolidation court or in another way.
+If someone does not fulfil his share of duties laid down under § 54 and this section, the road association may make a decision that the work shall be done at the expense of the responsible party.
+The road association may otherwise make decisions to
+- set aside money for a fund for improvement measures,
+- take up loans,
+- submit an application for the right to charge tolls,
+- give a conditional right of way to new users and withdraw such a right of use,
+- make an agreement with the owners of the road land,
+- make a claim for expropriation,
+- make decisions on speed-reducing obstacles and other traffic regulation and on parking,
+- enter into contracts on the building, improvement and maintenance of the road.
+What is decided in this section on the rights and duties of the individual also applies if the responsibility for the operation of the road lies with a co-ownership, a cooperative, or is organised in another way.
+@@ 70 § 56
+With the consent of the municipality, tolls may be charged for travel on a private road. The municipality shall also set the size of the charge and may set conditions on specific use of the proceeds of the charge.
+The municipality may also lay down that an additional charge may be demanded from the owner of the vehicle in the event of failure to pay tolls and set the size of the additional charge.
+@@ 71 § 57
+It is prohibited to damage a public road or to damage or remove an installation that belongs to a public road.
+On the property area of a public road it is prohibited without permission from the road authority
+1. to dig, blast, remove materials, fell trees or make other encroachments,
+2. to put up an advertising installation or other installation, to lay timber, firewood, stone, peat, building materials or anything else in a place other than where a public storage area has been specially made for such use.
+3. to throw or lay rubbish, weeds and the like, or to lead in sewage water or drainage water.
+Very close to a public road it is prohibited without permission of the road authority to lay rubbish and the like in such a way that it may be unsightly or a nuisance for road users or for the operation of the road.
+It is prohibited to let animals graze on a fenced-in public road or to tether animals so that they can come onto the property area of a public road.
+@@ 72 § 58
+At the expense of the responsible party or the owner, damage that has been done through breach of the provisions in § 57 first, second or third paragraph may be repaired, and things that have been laid or thrown in contravention of the said provisions may be removed or relocated. When timber or anything else has been laid on a public road outside an enterprise, building, shop or the like that is permanently or temporarily to take over what has been laid there, the enterprise is also responsible for payment of the expenses mentioned above.
+The police may take charge of animals that in contravention of the provisions in § 57 fourth paragraph have come onto a public road or the property area of a public road. If the animal cannot immediately be returned to the owner or someone on his behalf, the police may impound it. The rules in chapter II of the Act of 16 June 1961 no. 12 on various grazing matters apply correspondingly in that case.
+@@ 73 § 59
+The following claims are a basis for enforcement of attachment:
+1. expenses arising from work or measures that the authority concerned has carried out pursuant to this Act at the expense of the responsible party,
+2. a contribution amount that has been distributed among the interested parties by judicial appraisal under § 26,
+3. a financing contribution under § 27 A.
+@@ 74 § 60
+With the exception of a judicial appraisal as mentioned in the second paragraph, a judicial appraisal under this Act shall be held as an appraisal conducted by the district court under the Appraisal Procedure Act.
+The land consolidation court makes decisions and holds judicial appraisals under chapter VII. This applies to decisions and judicial appraisals in connection with a case before the land consolidation court and to decisions and judicial appraisals as a separate case. The Land Consolidation Act § 5-7 applies to the hearing in the land consolidation court of cases under this Act.
+@@ 75 § 61
+Any person who intentionally or negligently breaches what is laid down in or pursuant to §§ 27 A, 30, 32, 33, 34, 35, 38, 40, 41, 43, 45, 48 or 57 is punished by a fine, unless the matter comes under a stricter penal provision.
+@@ 76 § 62
+The Ministry may issue transitional provisions and other regulations for the implementation and supplementing of the provisions in this Act.
+The King may, with the approval of the Storting, adopt or close national roads with effect from the time the Act begins to apply without the provisions in §§ 3 and 7 having been followed.
+The Ministry of Transport may, with the consent of the Storting, adopt a road as a national road and make a decision that a national road is converted into a county road or municipal road in connection with the implementation of the public administration reform without the provisions in §§ 3 and 7 having been followed.
+The Ministry issues further provisions that order the county authorities, the municipalities and private parties to obtain, quality-assure, communicate and standardise data concerning the public road network and the traffic on it, and to cover expenses in connection with this.
+@@ 77 § 63
+Permissions, prohibitions, conditions, rules etc. that have been given or laid down pursuant to any Act or statutory provision that is repealed by this Act continue until they are amended or repealed pursuant to this Act.
+@@ 78 § 64
+The provision in § 52 second sentence also applies to a right of ownership or another right that has been acquired for road purposes before this Act begins to apply.
+In the event of a dispute about such a right, how far the right extends, boundaries etc., or about compensation for the right, a claim may be brought only against the party that had the right before this Act began to apply.
+@@ 79 § 65
+If a road is adopted as a national road or county road under §§ 3 or 4, the road authority may, in the event of a dispute as mentioned in § 64, set as a condition that a claim must be brought against the party that previously had the right.
+@@ 80 § 66
+This Act begins to apply from the day determined by the King.
+It may be laid down that certain parts of the Act shall begin to apply from an earlier or later time than others. It may also be laid down that the Act shall begin to apply for individual counties from a later time than for others.
+@@ 81 § 67
+When this Act begins to apply, the following Acts cease to apply, or they are amended as follows: – – –

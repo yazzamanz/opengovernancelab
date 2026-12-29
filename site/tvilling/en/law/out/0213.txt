@@ -1,0 +1,314 @@
+@@ 0 § 13-2
+# Trade measures against dumping (anti-dumping measures)
+(1) If the Ministry finds that dumping is taking place, and that the dumping causes or threatens to cause material injury to business activity in the customs territory, or materially retards the establishment of such activity, the King may, within the limits that follow from an agreement with a foreign state or international organisation, or from international law otherwise, implement anti-dumping measures. Anti-dumping measures may also be implemented at the request of a third country, where the dumping causes or threatens to cause material injury to a business activity in the country concerned.
+(2) Anti-dumping measures in the form of a special anti-dumping duty may not be imposed beyond what is assumed to correspond to the dumping margin, as calculated under § 13-3 . Anti-dumping duty is imposed on the import of a dumped product that has caused injury, except for products from suppliers that have given price undertakings. If it is practicable, the order imposing the duty shall state which suppliers the measure is directed at.
+(3) The anti-dumping measure shall apply only for as long as is necessary to counteract injury resulting from dumping, and the measure shall be reduced if a closer assessment so indicates. When there is reason to do so, the authorities shall, on their own initiative or on request, assess whether it is necessary to maintain the measure after a certain time.
+(4) Anti-dumping measures may be implemented as a provisional measure. The measure may be implemented at the earliest 60 days after formal investigations were initiated and announced. A provisional measure shall last for as short a time as possible and no longer than four months. If exporters representing a significant proportion of the trade in question so request, the measure may last for up to six months. The duration may be extended to six and nine months respectively if the investigations show that a customs duty lower than the dumping margin will be sufficient to ensure that no injury is caused.
+(5) Anti-dumping measures shall be terminated no later than five years after the day they were implemented, unless it has been shown to be probable, on the basis of a new review, that the dumping and the injury are continuing or will recur.
+(6) Legal actions concerning the validity of decisions to implement anti-dumping measures are heard by Oslo District Court as the court of first instance. The court shall ensure that the proceedings are expedited.
+(7) The Ministry shall announce the implementation of anti-dumping measures in regulations. If possible, the announcement shall state which suppliers are covered.
+(8) The Ministry may issue regulations on anti-dumping measures.
+@@ 1 § 13-3
+# Definition of dumping
+(1) Dumping means the import of a product
+a. at a price that is lower than the comparable price, under ordinary trading conditions, for the sale of a corresponding product intended for consumption in the exporting country concerned, or
+b. if no such domestic market price exists in the exporting country, at a price that either
+1. is lower than the highest comparable export price, under ordinary trading conditions, for a corresponding product exported to another country, or
+2. is lower than the cost of producing the product in the country of origin, with a reasonable addition for administrative and selling costs and general costs as well as profit.
+(2) When the prices are compared, account shall be taken of differences in conditions of sale and delivery, transport costs, taxation and other factors of significance for the comparison.
+(3) The definition in the first paragraph may be departed from if the anti-dumping measure is implemented within a framework of international law that allows for this.
+@@ 2 § 13-4
+# Investigations etc. in anti-dumping cases
+(1) A complaint about dumped imports shall be addressed to the Ministry and be accompanied by the necessary evidence. Decisions to impose anti-dumping measures and provisional measures shall be made only after prior formal investigations. The Ministry shall announce the initiation and conclusion of such investigations, and affected parties shall be informed. As part of the preparation of the case, the Ministry may obtain advice from a specially appointed committee and leave it to other supervisory or control authorities to carry out investigations.
+(2) The investigations shall be discontinued immediately if there is not sufficient evidence, the dumping margin is minimal or the volume is negligible. The affected parties shall be made aware of the information that has been presented, and be given the opportunity to present further evidence that may be relevant. The investigations shall normally be concluded within one year, and in all cases within 18 months after they were initiated.
+(3) Information given to the investigating authorities on condition of confidentiality shall be subject to a duty of confidentiality in so far as nothing else follows from law.
+(4) The Ministry may issue regulations on case processing in anti-dumping cases under this section, including on investigation procedures, notification, announcement and implementation of decisions on anti-dumping measures, and payment and repayment.
+@@ 3 § 13-5
+# Trade measures against subsidies (countervailing measures)
+(1) If the Ministry finds that there is direct or indirect subsidisation of products exported to Norway, and that the subsidisation causes or threatens to cause material injury, the King may, within the limits that follow from an agreement with a foreign state or international organisation, or from international law otherwise, implement countervailing measures.
+(2) Countervailing measures in the form of a special countervailing duty may not exceed what is assumed to correspond to the subsidy that has been established, calculated per unit of the subsidised and exported product. Decisions under the first paragraph shall expressly give an account of the method of calculation in the individual case, which shall be in accordance with the treaty obligations that apply. Countervailing duty shall be imposed on all subsidised products that have caused injury, except for products from suppliers that have renounced the subsidies in question, or that have given price undertakings.
+(3) The countervailing measure shall apply only for as long as is necessary to counteract the injury caused by the subsidies. The measure shall be reduced if a closer assessment so indicates.
+(4) Countervailing measures may be implemented as a provisional measure. The measure may be implemented at the earliest 60 days after formal investigations were initiated and announced. Such a provisional measure may not last longer than 120 days.
+(5) Legal actions concerning the validity of decisions to implement countervailing measures are heard by Oslo District Court as the court of first instance. The court shall ensure that the proceedings are expedited.
+(6) The Ministry shall announce the implementation of countervailing measures in regulations. If possible, the announcement shall state which suppliers are covered by the measure.
+(7) The Ministry may issue regulations on countervailing measures.
+@@ 4 § 13-6
+# Definition of subsidies
+(1) Subsidies mean a financial contribution from a public authority when an advantage is conferred by the fact that
+a. the practice of the public authorities involves direct transfers of money (gifts, loans, capital contributions etc.) or potential direct transfers of money or obligations (loan guarantees etc.)
+b. public claims that are otherwise due are waived or not collected
+c. the public authorities supply goods or provide services beyond general infrastructure, or purchase goods
+d. the public authorities make payments to a funding scheme, or entrust to, or order, a private party to carry out one or more tasks which normally fall to the public authorities, and which are described in letters a to c, and this, without any real reason, departs from the practice that the public authorities normally follow
+e. some form of income or price support is given which directly or indirectly leads to an increase in the export of a product.
+(2) The definition in the first paragraph may be departed from provided that the countervailing measure is implemented within a framework of international law that allows for this.
+@@ 5 § 13-7
+# Investigations etc. in subsidy cases
+(1) A complaint about subsidised imports shall be addressed to the Ministry and be accompanied by the necessary evidence. Decisions to impose countervailing measures and provisional measures shall be made only after prior formal investigations. The Ministry shall announce the initiation and conclusion of such investigations, and affected parties shall be informed. As part of the preparation of the case, the Ministry may obtain advice from a specially appointed committee and leave it to other supervisory or control authorities to carry out investigations.
+(2) The investigations shall be discontinued immediately if there is not sufficient evidence, if the subsidy proportion is minimal, or the volume is negligible. The affected parties shall be made aware of the information that has been presented, and be given the opportunity to present further evidence that may be of significance. The investigations shall normally be concluded within one year, and in all cases within 18 months after they have been initiated.
+(3) Information given to the investigating authorities on condition of confidentiality shall be subject to a duty of confidentiality in so far as nothing else follows from law.
+(4) The Ministry may issue regulations on case processing in subsidy cases, including on investigation procedures, notification, announcement and implementation of decisions on countervailing measures, and on payment and repayment.
+@@ 6 § 13-8
+# Safeguard measures and countermeasures
+(1) If the Ministry finds that, as a result of an unforeseen development, a product is being imported in such increasing quantities and under such conditions that this causes or threatens to cause serious injury to Norwegian producers of like or competing products, the King may, within the limits that follow from an agreement with a foreign state or international organisation, or from international law otherwise, implement safeguard measures.
+(2) Investigations of whether there is reason to implement safeguard measures or countermeasures shall be carried out under § 13-9 . The investigating authorities may obtain information under § 13-1 .
+(3) Safeguard measures shall be used only as far as is necessary to prevent or remedy serious injury and to facilitate necessary adjustments. The measure shall be implemented in the form of a special customs duty on the products in question irrespective of their origin, or in the form of quantitative restrictions which may be allocated in such a way that affected countries are given a proportionate share. Safeguard measures shall not last beyond a period of four years, unless it is established anew that measures are still necessary. Provisional safeguard measures may be implemented with a duration of up to 200 days.
+(4) The King may implement an agreement with another state on trade compensation for negative effects of safeguard measures as mentioned in the first paragraph.
+(5) If Norwegian producers are affected by the safeguard measures of other countries, the King may implement countermeasures in the form of rebalancing measures, including the suspension of customs duty concessions.
+(6) The conditions in the first and second paragraphs may be departed from provided that the safeguard measure is implemented within a framework of international law that allows for this.
+(7) The Ministry shall announce the implementation of safeguard measures and countermeasures in regulations.
+(8) The Ministry may issue regulations on safeguard measures and countermeasures.
+@@ 7 § 13-9
+# Investigations etc. in safeguard cases
+(1) Safeguard measures may be implemented only after prior formal investigations. The Ministry shall announce the initiation and conclusion of such investigations and the implementation of safeguard measures, together with information on the scope and the period to which the decision applies. At least two days shall pass from announcement to implementation.
+(2) As part of the preparation of the case, the Ministry may obtain advice from a specially appointed committee and leave it to other supervisory or control authorities to carry out investigations.
+(3) Information given to the investigating authorities on condition of confidentiality shall be subject to a duty of confidentiality in so far as nothing else follows from law.
+(4) The Ministry may issue regulations on investigation and case processing in cases concerning safeguard measures, including on investigation procedures, notification, announcement and implementation of decisions on measures and on payment and repayment.
+@@ 8 § 13-10
+# Special safeguard measures for agricultural products
+(1) If the imported quantity of an agricultural product exceeds a specified reference level or the import price of a product falls below a specified reference price, the King may, within the limits that follow from an agreement with a foreign state or international organisation, implement special safeguard measures, including imposing a special customs duty on the product concerned in addition to ordinary customs duty.
+(2) Investigations of whether there is reason to implement safeguard measures or countermeasures under the first paragraph shall be carried out as provided in § 13-11 . The investigating authorities may obtain information under § 13-1 .
+(3) Volume-based safeguard duty under this section may not exceed one third of the ordinary rate of customs duty that applies for the year for which the measure was adopted.
+(4) The Ministry shall announce the implementation of safeguard measures in regulations, together with information on the scope and the period to which the decision applies.
+(5) The Ministry may issue regulations on the increase of customs duty under this section.
+@@ 9 § 13-11
+# Investigations etc. in safeguard cases for agricultural products
+(1) Special safeguard measures for agricultural products may be implemented only after prior formal investigations. The Ministry shall announce the initiation and conclusion of such investigations. At least two days shall pass from announcement to implementation.
+(2) Information given to the investigating authorities on condition of confidentiality shall be subject to a duty of confidentiality in so far as nothing else follows from law.
+(3) The Ministry may issue regulations on investigation and case processing in cases concerning special safeguard measures, including on investigation procedures, notification, announcement and implementation of decisions on measures and on payment and repayment.
+@@ 10 § 13-12
+# Suspension of concessions or other obligations
+(1) In cases where the Dispute Settlement Body of the World Trade Organization gives Norway the right to suspend concessions or other obligations under the WTO Agreement, the King may implement the measures that the Dispute Settlement Body has endorsed, including changing the applicable rates of customs duty.
+(2) The Ministry shall announce decisions on measures under the first paragraph in regulations.
+(3) The Ministry may issue regulations on the suspension of concessions or other obligations under the WTO Agreement under this section. The same applies to the suspension of concessions or decisions in dispute bodies under trade agreements other than the WTO.
+@@ 11 § 13-13
+# Trade measures in time of war or in another international crisis situation
+The King in Council may issue regulations on trade measures against one or more countries if the conditions in the security exception provision in the General Agreement on Tariffs and Trade 1994 (GATT 1994) Article XXI are met.
+@@ 12 § 14-1
+# Commencement
+The Act enters into force from the time decided by the King. From the same time, the Act of 21 December 2007 no. 119 on customs duties and movement of goods is repealed.
+@@ 13 § 14-2
+# Transitional provisions
+The Ministry may issue regulations on transitional provisions.
+@@ 14 § 14-3
+# Proposed amendments to other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –
+@@ 15 heading
+Chapter 1 General provisions. Purpose and tasks of the Financial Supervisory Authority
+@@ 16 heading
+Chapter 2 Organisation of the Financial Supervisory Authority
+@@ 17 heading
+Chapter 3 Conduct of supervision
+@@ 18 heading
+Chapter 4 Powers of the Financial Supervisory Authority
+@@ 19 heading
+Chapter 5 Appeals against decisions of the Financial Supervisory Authority
+@@ 20 heading
+Chapter 6 Other provisions
+@@ 21 heading
+Chapter 7 Commencement and transitional provisions. Amendments to other Acts
+@@ 22 § 1-1
+# Purpose of the activities of the Financial Supervisory Authority
+The activities of the Financial Supervisory Authority under this Act shall contribute to financial stability and well-functioning markets.
+@@ 23 § 1-2
+# Who is subject to supervision
+(1) Under this Act, the Financial Supervisory Authority supervises:
+a. banks
+b. credit undertakings
+c. finance undertakings
+d. payment institutions and account information service providers
+e. e-money institutions
+f. non-life insurance undertakings, including the general agent (principal agent) in Norway of foreign non-life insurance undertakings, and reinsurance undertakings
+g. life insurance undertakings, including the general agent (principal agent) in Norway of foreign life insurance undertakings
+h. credit insurance undertakings
+i. defined contribution pension undertakings
+j. marine insurance associations
+k. private, municipal and county authority pension schemes and pension funds and the pension fund of Norges Bank
+l. insurance intermediation undertakings
+m. loan intermediation undertakings
+n. regulated markets
+o. central securities depositories
+p. investment firms and other undertakings that carry on activities in connection with securities trading, and compliance with provisions on securities trading laid down in or pursuant to law
+q. state-authorised auditors and audit firms
+r. state-authorised accountants and accounting firms
+s. crowdfunding undertakings
+t. branches of foreign credit institutions as regards activities carried on in Norway
+u. representative offices in Norway of foreign financial institutions
+v. other undertakings, when this is laid down in or pursuant to law
+w. other undertakings, when this is decided by individual decision pursuant to law.
+(2) When an undertaking as mentioned in the first paragraph is part of a group, other undertakings in the group shall also be supervised under this Act. When supervisory considerations so indicate, this also applies to the part of the activities of the undertakings in the group that is not otherwise covered by this Act.
+(3) Supervision under this Act is also conducted of foreign undertakings that correspond to undertakings as mentioned in the first paragraph, or that carry on activities corresponding to activities as mentioned in the first paragraph, to the extent that the undertaking carries on activities in Norway.
+(4) Rules on the undertakings in this Act apply correspondingly to natural persons as mentioned in the first paragraph.
+(5) The Ministry may make exceptions from this section in regulations or by individual decision.
+@@ 24 § 1-3
+# Supervision of undertakings and markets
+(1) The Financial Supervisory Authority shall supervise that the undertakings operate in an appropriate and sound manner, in accordance with law, provisions issued pursuant to law and the undertakings' objects and articles of association.
+(2) The Financial Supervisory Authority shall see to it that the undertakings under supervision safeguard the interests and rights of consumers in their activities.
+(3) In order to perform its tasks under the Act, the Financial Supervisory Authority shall monitor developments in the economy and markets.
+(4) The Financial Supervisory Authority shall conduct supervision in cooperation with supervisory authorities in other states covered by the EEA Agreement , in accordance with what follows from rules implementing Annex IX to the EEA Agreement . European supervisory cooperation is otherwise regulated in the Act of 17 June 2016 no. 30 on EEA financial supervision .
+(5) The Ministry may issue further regulations on the activities of the Financial Supervisory Authority.
+@@ 25 § 1-4
+# Limitations on the authority to instruct and to reverse decisions
+(1) The Financial Supervisory Authority may not be instructed on the handling of individual cases, with the exception of cases of fundamental or major importance to society. The Financial Supervisory Authority shall be given the opportunity to express its views before a decision on instruction is made.
+(2) The King and the Ministry may not on their own initiative reverse decisions of the Financial Supervisory Authority, cf. the Public Administration Act § 35 , with the exception of cases of fundamental or major importance to society.
+(3) Limitations on the authority to instruct and to reverse decisions under the first and second paragraphs do not apply to the tasks and powers of the Financial Supervisory Authority
+a. as resolution authority as mentioned in the Financial Institutions Act § 20-3
+b. under the Security Act.
+@@ 26 § 2-1
+# Director of the Financial Supervisory Authority
+The Financial Supervisory Authority is headed by a director who is appointed by the King for a fixed term of six years. The fixed term may be repeated for one further period of up to six years.
+@@ 27 § 2-2
+# Board
+(1) The Financial Supervisory Authority shall have a board that considers and decides individual cases where the Ministry's ordinary authority to instruct is limited, cf. § 1-4 . The Ministry may lay down further rules in regulations on the responsibilities and tasks of the board.
+(2) The board shall have seven members. The members are appointed by the King for a period of up to four years. The members may be reappointed for a total period of up to 12 years. The King designates the chair and deputy chair of the board.
+@@ 28 § 2-3
+# Proceedings of the board
+(1) The board shall consider cases at meetings. The chair of the board may decide that a case may be considered in writing or in another satisfactory manner, unless a member demands consideration at a meeting. The board may delegate the handling of cases to the director.
+(2) The director prepares cases to be considered by the board, and is present while the cases are being considered.
+(3) The board has a quorum when more than half of the members take part. The decision of the board is that for which the majority of the participants have voted or, in the event of a tie, that for which the chair of the board meeting has voted.
+(4) The board shall keep minutes.
+@@ 29 § 2-4
+# Relationship to undertakings under supervision
+The board members and employees of the Financial Supervisory Authority may not be employed by or have paid work in, or be a member of the board of directors, supervisory board or corresponding body of, undertakings under supervision.
+@@ 30 § 2-5
+# Limitations on the right to trade in financial instruments
+(1) The board members and employees of the Financial Supervisory Authority may not own shares, bonds, derivatives and other rights to financial instruments issued by undertakings under supervision.
+(2) The board members and employees of the Financial Supervisory Authority may not subscribe for, purchase, sell or exchange instruments traded on a Norwegian regulated market, multilateral trading facility or organised trading facility.
+(3) The board members and employees of the Financial Supervisory Authority may not own units in securities funds that have, or whose articles of association provide that their investment strategy shall have, an over-representation of financial instruments issued by undertakings under supervision.
+(4) The provisions of this section also apply to trades made in the name of others and for the account of others.
+(5) The Ministry may lay down provisions in regulations on the duty of the board members and employees of the Financial Supervisory Authority to report transactions in financial instruments. The Ministry may, by individual decision or in regulations, grant exemption from the provisions of this section.
+@@ 31 § 2-6
+# Notification of loans and guarantees
+(1) The board members of the Financial Supervisory Authority and the director shall notify the Ministry of loans they have been granted by an undertaking under supervision, including branches of foreign undertakings. The board members of the Financial Supervisory Authority and the director shall notify the Ministry of guarantees they provide for loans granted by an undertaking under supervision, including branches of foreign undertakings. The employees of the Financial Supervisory Authority shall give corresponding notification of loans and guarantees to the Financial Supervisory Authority.
+(2) The Ministry may lay down provisions in regulations on the duty of the board members and employees of the Financial Supervisory Authority to provide information on agreements as mentioned in the first paragraph.
+@@ 32 § 2-7
+# Duty of confidentiality
+(1) The board members and employees of the Financial Supervisory Authority, and experts engaged by the Financial Supervisory Authority pursuant to § 6-2 , have a duty of confidentiality towards unauthorised persons concerning what they learn in their work about a customer's affairs. Nor may they make use of it in business activities. The duty of confidentiality under this Act and the Public Administration Act also applies to persons and institutions that receive information subject to a statutory duty of confidentiality from the Financial Supervisory Authority.
+(2) The duty of confidentiality under this Act and the Public Administration Act does not apply towards the following institutions when the information is necessary for the institution to be able to perform tasks that follow from law or rules laid down pursuant to law:
+a. Norges Bank
+b. the Norwegian Banks' Guarantee Fund
+c. the European Central Bank and the central banks of other EEA states
+d. the deposit guarantee schemes of other EEA states
+e. the resolution authorities of other EEA states
+f. the Single Resolution Board
+g. the ministries of other countries that take part in a crisis committee, cf. the Financial Institutions Act § 20-46
+h. supervisory authorities that conduct supervision as mentioned in § 1-2, including the European Banking Authority, the European Insurance and Occupational Pensions Authority and the European Securities and Markets Authority
+i. the European Systemic Risk Board
+j. the International Monetary Fund
+k. the World Bank
+l. the Bank for International Settlements
+m. the Financial Stability Board
+n. the EFTA Surveillance Authority
+o. the Norwegian National Security Authority
+p. a regulated market with a permit under the Securities Trading Act
+q. a central securities depository with a permit under the Central Securities Depository Act
+r. a central counterparty with a permit under the Securities Trading Act.
+(3) The Ministry may issue regulations providing that the duty of confidentiality shall not apply towards resolution authorities, and supervisory authorities when these conduct corresponding supervision as mentioned in § 1-2 , from countries outside the EEA. The Ministry may issue regulations on the exchange of information by the Financial Supervisory Authority with the authorities, bodies and undertakings towards which the duty of confidentiality does not apply.
+@@ 33 § 3-1
+# Duty to provide information and duty to report for undertakings under supervision
+(1) Undertakings under supervision have a duty to provide all information that the Financial Supervisory Authority requires, and shall hand over documentation and information in the manner determined by the Financial Supervisory Authority.
+(2) If the duty to provide information under the first paragraph is not fulfilled, the Financial Supervisory Authority may order the individual officers and employees of the undertaking to provide the information. In such cases the undertaking shall, as a general rule, be notified.
+(3) Undertakings under supervision shall as quickly as possible provide the Financial Supervisory Authority with information on circumstances that may be decisive for whether the enterprise can continue its operations.
+(4) The provisions of this Act on the duty to provide information and the duty to report apply notwithstanding any duty of confidentiality.
+@@ 34 § 3-2
+# Duty to provide information for undertakings in the same group
+(1) The Financial Supervisory Authority may order an affiliated undertaking of, a participating undertaking in, and an affiliated undertaking of a participating undertaking in, an undertaking as mentioned in § 1-2 first paragraph letter a, b, c, f, g, p or s or a corresponding foreign undertaking, to provide the information that the Financial Supervisory Authority requires and that is necessary to supervise such undertakings. The same applies to undertakings that are under common management with the undertaking or participating undertakings. The duty to provide information under the first and second sentences applies only if the undertaking under supervision, following an order from the Financial Supervisory Authority, has not itself handed over the information.
+(2) Subsidiaries and other undertakings in which the undertaking has a participating interest are regarded as affiliated undertakings. Parent companies and other undertakings that have a participating interest in the undertaking are regarded as participating undertakings.
+(3) The Financial Supervisory Authority may order public-interest entities under the Auditors Act § 1-2 sixth paragraph, and persons and undertakings that perform tasks for an audit firm in connection with the audit of such entities, to provide the information on the statutory audit that the Financial Supervisory Authority requires and that is necessary to supervise the audit firm. If the duty to provide information imposed on the undertaking is not fulfilled, the duty to provide information may be imposed on the individual officers, employees and others who carry out assignments for the undertaking. In such cases the undertaking shall, as a general rule, be notified.
+@@ 35 § 3-3
+# Duty to provide information and duty to report for auditors
+(1) The Financial Supervisory Authority may order the auditor of an undertaking under supervision to give a more detailed account of particular circumstances when this is of significance for the supervision of the undertaking.
+(2) An auditor who audits the annual accounts of, or issues auditor's certifications for, undertakings as mentioned in § 1-2 first paragraph has a duty to report to the Financial Supervisory Authority without undue delay any circumstance of which the auditor becomes aware while performing the audit of the annual accounts or in the work on auditor's certifications, if the circumstance may:
+a. involve a contravention of provisions regulating the activities of the undertaking, if the contravention may lead to withdrawal of the undertaking's permit to carry on activities
+b. lead to material uncertainty about the undertaking's ability to continue as a going concern, or
+c. lead to the auditor giving, in the auditor's report, an adverse or qualified conclusion, or concluding that the auditor cannot express an opinion.
+(3) The duty to report under the second paragraph applies correspondingly to circumstances of which the auditor becomes aware while performing the audit of the annual accounts or in the work on auditor's certifications for undertakings with which the undertaking under supervision has close links. Close links means a situation in which two or more natural or legal persons are linked to one another by
+a. a participating interest, that is to say by holding or controlling at least 20 per cent of the voting rights or capital of an undertaking, or
+b. control, that is to say by a link between a parent undertaking and a subsidiary undertaking or by a corresponding link between any natural or legal person and an undertaking. Control is as a general rule considered to exist where persons or undertakings own or control at least 20 per cent of the shares or votes in the undertaking under supervision, and where the undertaking under supervision owns or controls at least 20 per cent of the shares or votes in an undertaking, or where undertakings are part of the same group as the undertaking under supervision. Any subsidiary undertaking of a subsidiary undertaking is also considered a subsidiary of the parent undertaking that is at the head of the undertakings. A situation in which two or more natural or legal persons are permanently linked to a person by control is also considered a close link between such persons. The Ministry may issue further rules in regulations on what shall be regarded as close links.
+(4) An auditor as mentioned in the second paragraph and an auditor of listed undertakings who resigns under the Auditors Act § 9-6 shall send the grounds for the resignation to the Financial Supervisory Authority. The auditor shall report to the Financial Supervisory Authority if the undertaking elects a new auditor at an extraordinary general meeting or the audit engagement otherwise expires before the end of the term of office.
+(5) Circumstances that the auditor reports to the Financial Supervisory Authority in good faith and with due care shall not be regarded as a breach of the duty of confidentiality under law, regulations or agreement, and shall not entail liability.
+@@ 36 § 3-4
+# Duty to provide information for foreign undertakings
+Foreign undertakings as mentioned in § 1-2 third paragraph shall provide the Financial Supervisory Authority with all information that the Financial Supervisory Authority requires in order to be able to check that the rules applying to the activities in Norway are complied with.
+@@ 37 § 3-5
+# Duty to provide information in cases of possible unlawful activity
+(1) If the Financial Supervisory Authority finds it necessary in order to determine whether a decision should be made under § 4-2 , the Financial Supervisory Authority may order the person it assumes is carrying on unlawful activity as mentioned in § 4-2 to provide information on the activity. § 3-1 second paragraph and § 3-3 first paragraph apply correspondingly.
+(2) An order to provide information may also cover the parent company of an undertaking, or the parent company of the group of which the undertaking is a part.
+@@ 38 § 3-6
+# Securing of evidence
+As part of its supervisory work, the Financial Supervisory Authority may request the securing of evidence by the courts under the Courts of Justice Act § 44 . A request for the securing of evidence is submitted to the district court for the place where those to be examined live or are staying or where real evidence is to be examined. Otherwise the Dispute Act § 28-3 third paragraph and § 28-4 apply.
+@@ 39 § 3-7
+# Information from the National Population Register
+The Financial Supervisory Authority may, notwithstanding any duty of confidentiality, obtain from the National Population Register authority the information that is necessary for the Financial Supervisory Authority to be able to perform tasks laid down in or pursuant to law.
+@@ 40 § 4-1
+# Order to rectify
+The Financial Supervisory Authority may order the undertakings it supervises to rectify the situation if the undertaking has not complied with its duties under provisions laid down in or pursuant to law, or has acted in contravention of conditions for a permit. The same applies if the undertaking has not complied with articles of association or internal guidelines laid down under provisions laid down in or pursuant to law.
+@@ 41 § 4-2
+# Order to cease unlawful activity
+If the Financial Supervisory Authority assumes that someone who does not have the necessary permit is carrying on activity covered by § 1-2 , the Financial Supervisory Authority may issue an order to cease the activity.
+@@ 42 § 4-3
+# Coercive fine
+If an order from the Financial Supervisory Authority issued pursuant to law or regulations is not complied with, the Financial Supervisory Authority may decide that the persons or the undertaking, the parent company of the undertaking or the parent company of the group of which the undertaking is a part, that are to comply with the order, shall pay a coercive fine until the situation has been rectified.
+@@ 43 § 4-4
+# Convening of the governing bodies of the undertaking
+The Financial Supervisory Authority may convene meetings of the board of directors, control committee and supervisory board or corresponding bodies of undertakings under supervision. At such meetings and at general meetings, the Financial Supervisory Authority may be represented and put forward proposals, but does not have the right to vote. The Financial Supervisory Authority may demand an extraordinary general meeting. If an extraordinary general meeting is not convened when the Financial Supervisory Authority has demanded it, the Financial Supervisory Authority may convene such a general meeting.
+@@ 44 § 4-5
+# Reporting of offences
+(1) Contravention of provisions applying to undertakings supervised by the Financial Supervisory Authority may be reported by the Financial Supervisory Authority to the prosecuting authority or to the public authority concerned under which the case specifically falls.
+(2) When the Financial Supervisory Authority in its supervisory work comes to suspect that there are circumstances connected with the proceeds of a criminal act or with matters covered by the Penal Code chapter 18 , information on this shall be sent to the National Authority for Investigation and Prosecution of Economic and Environmental Crime, Økokrim.
+@@ 45 § 4-6
+# Outsourcing
+(1) With the exception of agreements on the use of services from ICT service providers as mentioned in Regulation (EU) 2022/2554 Chapter V, cf. the Act on digital operational resilience in the financial sector §§ 1 and 2 , undertakings under supervision shall notify the Financial Supervisory Authority when entering into an agreement on the outsourcing of activity that is critical or important to the undertaking, and when such agreements are amended. The notification shall be given at least 60 days before the implementation of the agreement or the amendment to the agreement.
+(2) The Financial Supervisory Authority may set conditions for the outsourcing. The Financial Supervisory Authority may order the undertaking not to implement an agreement or to terminate an agreement if the Financial Supervisory Authority is of the opinion that outsourcing is taking place to an extent or in a manner that is not considered sound. The same applies if the agreement on outsourcing impedes the supervision of the outsourced activity or of the undertaking's activities as a whole.
+(3) The Financial Supervisory Authority may, in regulations or by individual decision, lay down requirements for notification under the first paragraph. The Financial Supervisory Authority may, in regulations or by individual decision, make exceptions from the duty to notify. The Financial Supervisory Authority may, in regulations or by individual decision, set requirements for the standardisation of the information in the undertaking's internal register of outsourcing agreements.
+@@ 46 § 5-1
+# The Financial Supervision Appeals Board
+(1) Appeals against decisions made by the Financial Supervisory Authority shall be considered by the Financial Supervision Appeals Board. This nevertheless does not apply to appeals against decisions
+a. as mentioned in the Financial Institutions Act § 20-3 on the resolution authority
+b. under the Debt Information Act
+c. under the Security Act.
+(2) The Financial Supervision Appeals Board may not be instructed on the handling of the individual appeal case. The Ministry's general instructions and instructions pursuant to § 1-4 first paragraph directed at the Financial Supervisory Authority shall be applied by the Appeals Board in its handling of appeal cases.
+(3) The Ministry considers appeals against decisions or rulings made by the Financial Supervision Appeals Board at first instance.
+(4) The Financial Supervision Appeals Board may not reverse decisions of the Financial Supervisory Authority on its own initiative.
+(5) The Ministry may issue rules in regulations on the composition and activities, case processing, secretariat and funding of the Financial Supervision Appeals Board, and on reporting on the activities of the Board.
+(6) For cases where there is doubt as to which administrative body is the correct appeals body, the Ministry may determine in regulations which administrative body shall consider the appeal.
+@@ 47 § 5-2
+# Legal action
+(1) A party whose case has been considered by the Financial Supervision Appeals Board may have the validity of the decision reviewed by bringing legal action against the State represented by the Financial Supervision Appeals Board. If the decision concerns a case between private parties made pursuant to the Securities Trading Act chapter 6 , legal action concerning the decision must be brought against the other private party, and the court may review all aspects of the case. The Ministry may issue further rules in regulations on which cases are regarded as a case between private parties.
+(2) The Ministry may, by legal action, have it reviewed whether the decision of the Financial Supervision Appeals Board in an appeal case shall be set aside in whole or in part because it is based on an incorrect factual basis or an erroneous understanding of a question of law. The person at whom the decision is directed shall be notified of the legal action.
+(3) Legal action under the first and second paragraphs must be brought within six months from the time when the notification of the final decision reached the party.
+@@ 48 § 6-1
+# Expenses
+(1) The expenses of the Financial Supervisory Authority and the Financial Supervision Appeals Board shall be apportioned among the undertakings that under § 1-2 are under supervision, and among issuers of transferable securities that are listed on a regulated market in the EEA with Norway as home state, in the budget year. The expenses are apportioned among the various groups of undertakings on the basis of the Financial Supervisory Authority's relative use of resources under further rules laid down in regulations.
+(2) The Ministry may issue regulations on the detailed apportionment of expenses, including
+a. division into groups as mentioned in the first paragraph
+b. the basis of calculation for apportioning the expenses within the various groups of undertakings, including the time for determining the basis of calculation
+c. which undertakings shall be regarded as being under supervision or listed on a regulated market in the EEA with Norway as home state in the budget year
+d. a duty to pay a fee for the Financial Supervisory Authority's processing of licence applications and cases concerning the right to market funds in Norway from foreign undertakings
+e. the determination of annual minimum and maximum amounts that may be apportioned to the individual undertaking within each group of undertakings
+f. the apportionment of the expenses of the Financial Supervision Appeals Board between and within the groups of undertakings
+g. that groups of undertakings shall be exempted from the apportionment of expenses under this provision or regulations issued pursuant to this provision.
+(3) Contributions imposed constitute grounds for enforcement by attachment.
+@@ 49 § 6-2
+# Inquiries etc.
+(1) The Financial Supervisory Authority may engage state-authorised auditors and other experts to carry out assignments within the Financial Supervisory Authority's field of work.
+(2) The Financial Supervisory Authority may appoint committees to conduct independent inquiries within the Financial Supervisory Authority's field of work. Undertakings under supervision and their officers and employees have the same duty to provide information to such a committee as they have to the Financial Supervisory Authority under § 3-1 . As part of the inquiry, the committee may request the taking of evidence by the courts under the Courts of Justice Act § 44 . The members of the committee have a corresponding duty of confidentiality to that stated in § 2-7 first paragraph and must, unless otherwise laid down or assumed on appointment, follow the rules that apply to board members of the Financial Supervisory Authority.
+(3) The Ministry may decide that the expenses of assignments as mentioned in the first and second paragraphs shall be reimbursed in whole or in part by the undertakings where the assignments have been carried out.
+@@ 50 § 6-3
+# The Financial Supervisory Authority's handling of reports, tip-offs etc.
+The Ministry may issue rules in regulations on the Financial Supervisory Authority's handling of cases concerning reports, tip-offs or similar information on contraventions of rules.
+@@ 51 § 6-4
+# Penalties
+(1) Officers or employees of undertakings under supervision who intentionally or negligently contravene § 3-1 , § 3-2 , § 3-3 , § 3-4 , § 3-5 , § 4-1 , § 4-2 , § 4-4 or § 4-6 or a provision or order issued pursuant to these provisions, are punished by fines or imprisonment for up to 1 year or both, in so far as the matter does not fall under any stricter penal provision.
+(2) Persons, officers or employees of undertakings who intentionally or negligently contravene an order issued pursuant to § 4-2 or § 3-5 , are punished as under the first paragraph.
+@@ 52 § 6-5
+# Publication of decisions on administrative sanctions etc.
+@@ 53 § 7-1
+# Commencement
+(1) The Act applies from the time decided by the King. The King may bring the individual provisions of the Act into force at different times.
+(2) From the time the Act enters into force, the Act of 7 December 1956 no. 1 on the supervision of financial institutions etc. is repealed. Regulations issued pursuant to the Act of 7 December 1956 no. 1 on the supervision of financial institutions etc. also apply after this Act has entered into force.
+@@ 54 § 7-2
+# Transitional provisions
+The Ministry may issue transitional provisions. § 6-4 applies only to contraventions that take place after the commencement of the Act.
+@@ 55 § 7-3
+# Amendment of other Acts
+From the time the Act enters into force, the following amendments are made to other Acts: – – –

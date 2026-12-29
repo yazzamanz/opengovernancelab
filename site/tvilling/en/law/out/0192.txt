@@ -1,0 +1,345 @@
+@@ 0 § 12-3
+# The board's proposal to reduce the share capital
+(1) The board shall prepare a proposal for the general meeting's resolution to reduce the share capital, as well as a proposal for the amendments to the articles of association that are necessary. The proposals shall be included in or attached to the notice of the general meeting.
+(2) Reasons shall be given for the proposals. A brief account shall be given of matters that must be given weight in connection with the capital reduction. If the general meeting is not to consider the annual accounts at the same time, the account shall also cover events that have occurred after the last balance sheet date and that are of material significance to the company.
+(3) The notice shall state that the most recently adopted annual accounts with the auditor's report have been made available for inspection at the company's office, unless the general meeting is to consider the annual accounts at the same time.
+@@ 1 § 12-4
+# Notification to the Register of Business Enterprises
+(1) The general meeting's resolution to reduce the share capital shall be notified to the Register of Business Enterprises. The notification shall contain information on whether the calculation under § 12-2 is based on the most recently approved annual accounts or an interim balance sheet, and the date of adoption of the annual accounts or the interim balance sheet. If the resolution on the capital reduction is based on an interim balance sheet, the resolution may at the earliest be registered in the Register of Business Enterprises when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+(2) If the capital reduction has not been notified to the Register of Business Enterprises within two months after the resolution was passed, the capital reduction lapses.
+@@ 2 § 12-5
+# Entry into force without notice to creditors
+(1) If the entire reduction amount is to be used to cover losses under § 12-1 first paragraph no. 1, the capital reduction enters into force when the notification under § 12-4 has been registered. In that case, distribution of dividend may not be resolved until three years have passed from the registration in the Register of Business Enterprises, unless the share capital has again been increased by an amount at least corresponding to the reduction, or the rules in § 12-6 have been followed.
+(2) The capital reduction also enters into force when the notification under § 12-4 has been registered if the company, at the same time as the notification of the capital reduction, gives notification that the share capital has been increased by new subscription of shares against contributions so that the company's restricted equity will be at least as high as before.
+@@ 3 § 12-6
+# Entry into force after notice to creditors
+If the reduction amount is to be used wholly or partly as mentioned in § 12-1 first paragraph no. 2 or 3, the following rules apply:
+1. The Register of Business Enterprises shall, as soon as the resolution on the capital reduction has been registered, announce the resolution in the Brønnøysund Register Centre's electronic publication for announcements and notify the company's creditors that any objection to the reduction being put into effect must be notified to the company within six weeks of the announcement. It shall be stated in the announcement whether the resolution on the capital reduction is based on the most recently approved annual accounts or an interim balance sheet. The announcement shall also state the date of adoption of the annual accounts or the interim balance sheet.
+2. If a creditor with an undisputed claim that has fallen due makes an objection before the time limit under no. 1 has expired, the resolution on the capital reduction may not be put into effect before the claim has been paid. A creditor with a claim that is disputed or has not fallen due may demand that adequate security be provided, if the claim is not already adequately secured. The district court decides disputes as to whether a claim exists and whether the security is adequate. The court may reject a demand for security under the second sentence when it is clear that no claim exists or that the capital reduction will not impair the creditor's possibility of having the claim satisfied. A demand for the court's decision must have been made within two weeks after the creditor made the demand for payment or provision of security.
+3. When the time limit under no. 1 has expired and the position in relation to any creditors who have made an objection has been settled under no. 2, the resolution on the capital reduction enters into force when notification of this is registered in the Register of Business Enterprises. A confirmation signed by the board and the auditor that the position in relation to the company's creditors does not prevent the resolution from entering into force shall accompany the notification.
+4. Distribution to the shareholders may take place only when the reduction of the share capital has entered into force. Distributions made in connection with the capital reduction shall be registered on the shareholder's account in the central securities depository.
+5. The capital reduction lapses if notification under no. 3 has not been sent at the latest one year after the reduction was resolved.
+@@ 4 § 12-7
+# Redemption of shares under the articles of association
+(1) Provisions on redemption of shares by reduction of the share capital may be laid down in the company's articles of association. Both the company and the shareholder may be given the right to demand redemption.
+(2) Redemption at the demand of the company pursuant to a provision in the articles of association may be carried out without notice to creditors under § 12-6 if
+1. the redemption concerns shares that were issued after or at the same time as the redemption rule was registered in the Register of Business Enterprises.
+2. the shares are redeemed without distribution, or the distribution is within the limits of the funds the company may use for distribution of dividend under § 8-1, and
+3. an amount corresponding to the nominal value of the redeemed shares is allocated to a restricted fund.
+@@ 5 § 13-1
+# Which companies are covered
+The provisions in this chapter apply to mergers between public limited liability companies, and to mergers between one or more public limited liability companies and one or more limited liability companies. The provisions in this chapter also apply to mergers between limited liability companies if the consideration in shares is to be provided by a public limited liability company, cf. § 13-2 second paragraph.
+@@ 6 § 13-2
+# Scope of the merger rules
+(1) The combination of companies is subject to the rules on mergers in this chapter when one company (the transferee company) is to take over the assets, rights and obligations of another company (the transferor company) as a whole in return for the shareholders of the latter company receiving as consideration
+1. shares in the transferee company, or
+2. such shares with an additional payment that must not exceed 20 per cent of the total consideration.
+(2) If the transferee company belongs to a group, and one or more of the group companies together hold more than 90 per cent of both the shares and the votes at the general meeting of the transferee company, the consideration in shares may instead be shares in the parent company, or shares in another subsidiary in which the parent company alone or through subsidiaries holds more than 90 per cent of both the shares and the votes at the general meeting. The capital increase in the parent company or the subsidiary may be carried out by using as share contribution a claim that is issued by the transferee company and that corresponds to the equity the transferee company receives through the merger. The claim ranks behind the transferee company's other creditors.
+@@ 7 § 13-3
+# Approval of the merger plan
+(1) The boards of the companies that are to merge shall prepare a joint merger plan. The plan shall be prepared in accordance with the rules in §§ 13-6 to 13-8 and signed by the boards.
+(2) In each company, the resolution on the merger is passed by the general meeting approving the merger plan by the majority required for an amendment to the articles of association. In a transferor company, such a resolution may be passed even if it has already been resolved that the company is to be dissolved for winding up, unless distribution of the liquidation proceeds to the shareholders has begun.
+(3) In a transferor company, the approval also has effect as subscription for the shares that are to be received as consideration from the transferee company.
+(4) The board of each of the companies that are to merge shall give information to the general meeting of the company and to the board of the other companies participating in the merger about material changes in assets, rights and obligations that have taken place in the period between the signing of the merger plan and the consideration of the merger plan at the general meetings that are to pass a resolution on the merger.
+@@ 8 § 13-4
+# Issue of shares in the transferee company
+The shares that the transferee company is to issue as consideration to shareholders of a transferor company are issued in accordance with the rules on capital increase in chapter 10 (merger by takeover) or in accordance with the rules on formation in chapter 2 (merger by formation of a new company), with the special rules that follow from this chapter.
+@@ 9 § 13-5
+# Board resolution in the transferee company
+(1) If the capital increase in the transferee company can be carried out pursuant to an authorisation to the board under the rules in §§ 10-14 to 10-19 which states that it covers mergers, the resolution on the merger may be passed by the board. If the company has a corporate assembly, the resolution may nevertheless not be passed by the board unless the merger plan has been accepted by the corporate assembly.
+(2) If a public limited liability company owns nine-tenths or more of the shares in another public limited liability company or limited liability company and has a corresponding proportion of the votes that may be cast at the general meeting, the resolution in the parent company on a merger with the subsidiary may be passed by the board. The same applies if a limited liability company owns nine-tenths or more of the shares in a public limited liability company and has a corresponding proportion of the votes that may be cast at the general meeting.
+(3) The resolution may not be passed by the board if shareholders representing at least five per cent of the share capital so demand within two weeks after notice to the shareholders was sent out under § 13-12 second paragraph. In that case, the board shall ensure that a general meeting is held within one month after the demand was made.
+@@ 10 § 13-6
+# Contents of the merger plan
+(1) A merger plan shall as a minimum state:
+1. the companies' business names, the municipalities of their registered offices, addresses and organisation numbers;
+2. the time from which transactions in a transferor company shall, for accounting purposes, be regarded as having been made for the account of the transferee company;
+3. the consideration that is to be provided to the shareholders of the transferor company or companies;
+4. conditions for the exercise of rights as a shareholder of the transferee company, and for registration in the register of shareholders;
+5. the rights that shareholders with special rights and holders of subscription rights as mentioned in §§ 11-1, 11-10 and 11-12 in the transferor company or companies shall have in the transferee company;
+6. any special right or advantage that is to accrue to members of the board or the general manager in connection with the merger.
+(2) It may be laid down in the merger plan that the transferee company shall take over the management of the transferor company or companies as soon as the plan has been approved by all the companies participating in the merger.
+@@ 11 § 13-7
+# Proposals in the merger plan concerning the issue of shares in the transferee company, etc.
+(1) The merger plan shall also contain a proposal for a resolution on a capital increase and amendments to the articles of association in the transferee company in accordance with the rules in § 10-21 or § 10-3, cf. § 10-17. New special provisions on the legal position of the shareholders shall be stated.
+(2) In the case of a merger by formation of a new company, the plan shall instead contain a proposal for a memorandum of association for the transferee company. The rules in §§ 2-1 to 2-5 apply correspondingly as far as appropriate.
+@@ 12 § 13-8
+# Appendices to the merger plan
+The following shall accompany the merger plan as appendices:
+1. the articles of association of the companies participating in the merger;
+2. the participating companies' annual accounts, annual report and auditor's report for the last three financial years and any half-yearly report under the Securities Trading Act § 5-6 that has a balance sheet date later than the balance sheet date in the last annual accounts;
+3. interim balance sheets for the participating companies, if the plan is signed more than six months after the balance sheet date of the most recently adopted annual accounts, and no half-yearly report as mentioned in no. 2 accompanies the merger plan as an appendix. The requirement in the first sentence does not apply if all the shareholders of the company participating in the merger consent to this. The interim balance sheet shall have been prepared and audited in accordance with the rules for annual accounts, and the balance sheet dates must not be further back in time than three months before the day on which the plan is signed. The interim balance sheets shall be sent to the Register of Company Accounts. The King may by regulations lay down exceptions from and issue further rules on the requirement for interim balance sheets, and may lay down other requirements for the audit of interim balance sheets than those that follow from the third sentence.
+@@ 13 § 13-9
+# Report on the merger
+(1) When the merger plan is complete, the board of each company shall prepare a detailed written report on the merger and what it will mean for the company.
+(2) The report shall as a minimum:
+1. explain and give reasons for the merger, legally as well as financially;
+2. explain and give reasons for, legally as well as financially, the consideration to the shareholders of the transferor company or companies;
+3. discuss particular difficulties in determining the consideration;
+4. give an account of the significance the merger may have for the employees of the company.
+@@ 14 § 13-10
+# Expert statement on the merger plan
+(1) The board of each company shall ensure that an expert statement on the merger plan is prepared. The provisions in § 2-6 second paragraph apply correspondingly.
+(2) The statement shall as a minimum state:
+1. which methods have been used in determining the consideration to the shareholders of the transferor company and whether the methods have been appropriate. If several methods have been used, the share value under each method of calculation and the significance each of them has had for the consideration shall be stated;
+2. a discussion of particular difficulties in determining the consideration;
+3. whether the consideration to the shareholders is reasonable and objectively justified.
+(3) The statement for the transferee company shall also meet the requirements that follow from § 2-6 first paragraph or § 10-2, but such that the time of the valuation may at the earliest be eight weeks before the general meeting's resolution.
+(4) The requirements in the first and second paragraphs do not apply if all the shareholders of the companies participating in the merger consent to this.
+@@ 15 § 13-11
+# Relationship with the employees and the corporate assembly
+(1) Employee representatives in the companies that are to merge shall have information and have a right to discussion in accordance with the rules in the Working Environment Act § 16-5.
+(2) The merger plan with appendices and the report from the board shall always be made known to the employees of the companies.
+(3) If the company has a corporate assembly, the merger plan and other case documents shall be submitted to the corporate assembly.
+(4) A statement from the corporate assembly shall form part of the case documents in the further consideration of the merger plan in the company. The same applies to written statements received from the employees or representatives of the employees.
+@@ 16 § 13-12
+# Notice to the shareholders
+(1) At the latest one month before the general meeting is to consider the merger plan and up to and including the day of the general meeting, the merger plan and other case documents (cf. §§ 13-6 to 13-11) shall be made available to the shareholders at the company's business office or on the company's website. A shareholder may demand to have the documents sent to them, unless the documents can be downloaded and printed from the company's website throughout the period mentioned in the first sentence. The company may not demand any form of payment for sending the documents to the shareholders. The notice of the general meeting shall state where the documents are available, any other information the shareholders must have in order to gain access to the company's website, and information on the shareholders' rights under the second and third sentences.
+(2) If the resolution in the transferee company is to be passed by the board, the documents shall be made available to the shareholders in accordance with the rules in the first paragraph at the latest one month before the general meeting in each of the transferor companies. The shareholders of the transferee company shall, within the time limit under the first sentence, be notified that the documents are available by written communication to each individual shareholder. The first paragraph second to fourth sentences apply correspondingly.
+@@ 17 § 13-13
+# Notification of the merger plan to the Register of Business Enterprises
+(1) A public limited liability company that is covered by the merger plan shall notify the plan to the Register of Business Enterprises.
+(2) The Register of Business Enterprises shall announce the plan through the Brønnøysund Register Centre's electronic publication for announcements.
+(3) The general meeting that is to consider the merger plan may at the earliest be held one month after the plan has been announced. If the resolution is to be passed by the board in the transferee company, the announcement for this company must take place at the latest one month before the general meeting in the transferor company or companies.
+@@ 18 § 13-14
+# Notification of the merger resolutions to the Register of Business Enterprises
+(1) At the latest one month after the merger plan has been approved by the general meetings, and where applicable by the board, in all the companies participating in the merger, the resolutions shall be notified to the Register of Business Enterprises. If the time limit is exceeded, the resolution lapses.
+(2) The notification to the Register of Business Enterprises under the first paragraph shall state whether interim balance sheets have been prepared under § 13-8 no. 3 and the date of adoption of the interim balance sheets. If interim balance sheets have been prepared, notification of the merger resolutions under the first paragraph may at the earliest be registered in the Register of Business Enterprises when the interim balance sheets have been registered in and announced by the Register of Company Accounts.
+@@ 19 § 13-15
+# Notice to creditors
+The Register of Business Enterprises shall announce the resolutions on the merger in the Brønnøysund Register Centre's electronic publication for announcements and notify the companies' creditors that any objection to the merger must be notified to the company within six weeks of the announcement. It shall be stated in the announcement whether interim balance sheets have been prepared under § 13-8 no. 3. In that case, the announcement shall also state the date of adoption of the interim balance sheets.
+@@ 20 § 13-16
+# Objections from creditors
+(1) If a creditor with an undisputed claim that has fallen due makes an objection before the time limit under § 13-15 has expired, the merger may not be carried out before the claim has been paid.
+(2) A creditor with a claim that is disputed or has not fallen due may demand that adequate security be provided, if the claim is not already adequately secured. The district court decides disputes as to whether a claim exists and whether the security is adequate.
+(3) The court may reject a demand for security under the second paragraph when it is clear that no claim exists or that the merger will not impair the creditor's possibility of having the claim satisfied.
+(4) A demand for the court's decision must have been made within two weeks after the creditor made the demand for payment or provision of security.
+@@ 21 § 13-17
+# Entry into force of the merger
+(1) When the time limit for objections under § 13-15 has expired for all the companies participating in the merger, and the position in relation to any creditors who have made an objection under § 13-16 has been settled, the transferee company shall give notification to the Register of Business Enterprises, on behalf of all the participating companies, that the merger is to enter into force. When the merger has been registered, the following effects of the merger occur:
+1. the transferor company is dissolved;
+2. the transferee company is formed or the share capital of the company is increased;
+3. the transferor company's assets, rights and obligations are transferred to the transferee company;
+4. the shares in the transferor company are exchanged for shares in the transferee company. Shares in the transferor company that are owned by the transferor company itself or the transferee company, or that are owned by someone acting in their own name but for the account of the transferor or the transferee company, may not be exchanged for shares in the transferee company;
+5. claims for consideration in anything other than shares fall due, unless otherwise laid down;
+6. other effects that are determined in the merger plan.
+(2) Even if the position in relation to creditors who have made an objection under § 13-16 has not been settled, the district court may, at the request of the company to which the claims relate, decide that the merger may be carried out and notified to the Register of Business Enterprises.
+(3) In the case of a merger under § 13-2 second paragraph, a declaration from the board of the transferee company that the ownership structure in the group at the time of entry into force meets the requirements under the provision shall be attached to the notification to the Register of Business Enterprises.
+@@ 22 § 13-18
+# Management of the transferor company
+(1) When the merger has been registered in the Register of Business Enterprises, the transferee company may, in accordance with general rules, transfer formal positions as owner or rights holder to assets that have belonged to a transferor company.
+(2) If the merger plan lays down that the transferee company shall take over the management of a transferor company as soon as the plan has been approved by all the companies, cf. § 13-6 second paragraph, the transferee company shall ensure that the transferor company's assets and affairs are kept separate until the merger enters into force.
+(3) Payment of consideration in anything other than shares to shareholders of a company that is registered in a central securities depository shall be registered on the shareholder's account in the central securities depository.
+(4) The transferee company shall retain the company documentation of the transferor company or companies for at least ten years after the end of the financial year in which the merger was registered in the Register of Business Enterprises, cf. § 1-6. If the shares of the transferor company or companies have been registered in a central securities depository, the transferee company shall also retain for at least ten years a copy of the register of shareholders as it stands at the time of registration of the merger.
+(5) The transferee company shall retain the accounting material of the transferor company or companies that is subject to a duty of retention in accordance with the provisions of the Bookkeeping Act.
+@@ 23 § 13-19
+# Special rights in a transferor company
+(1) Shareholders or others who have subscription rights under §§ 11-1, 11-10 or 11-12 or other special rights in a transferor company may demand that the rights be redeemed by the transferor or the transferee company if the rights in the transferee company do not at least correspond to the rights the person concerned had in the transferor company.
+(2) The redemption amount shall be determined according to the actual value of the rights. If agreement is not reached, the redemption amount is determined by judicial assessment, unless another procedure is agreed.
+@@ 24 § 13-20
+# Legal action concerning invalidity
+Legal action claiming that a company's resolution on a merger shall be declared invalid must be brought before the merger has been registered in the Register of Business Enterprises under § 13-17. Legal action brought after the expiry of the time limit shall be dismissed.
+@@ 25 § 13-21
+# Time limit for remedying defects
+If legal action concerning invalidity is brought, the court shall give the company a time limit of three months to put in order the matter on which the legal action is based.
+@@ 26 § 13-22
+# Judgment on invalidity
+(1) A judgment declaring the resolution on the merger invalid has effect for everyone with a right of action in the company.
+(2) If the resolution on the merger has been notified to the Register of Business Enterprises under § 13-14, the court shall without delay notify the judgment to the Register of Business Enterprises, which announces the judgment at the company's expense in the Brønnøysund Register Centre's electronic publication for announcements.
+@@ 27 § 13-23
+# The company's liability
+When the general meeting's resolution is declared invalid, the company is jointly and severally liable with the other companies participating in the merger for the obligations that have arisen after the effects of the merger should have occurred, but before the announcement of the judgment under § 13-22 second paragraph.
+@@ 28 § 13-24
+# Merger between a parent company and a wholly owned subsidiary
+(1) If a public limited liability company owns all the shares in another public limited liability company or limited liability company, the boards of the companies may adopt a merger plan under which the subsidiary's assets, rights and obligations as a whole shall be transferred to the parent company without consideration. The same applies if a limited liability company owns all the shares in a public limited liability company.
+(2) The following rules apply to the implementation of the merger:
+1. The boards shall prepare a joint merger plan in accordance with the rules in § 13-6. § 13-6 first paragraph nos. 3 and 4 do not apply.
+2. § 13-11 applies correspondingly.
+3. At the latest one month before and up to the board's resolution in the parent company, the following documents shall be made available to the shareholders at the company's business office or on the company's website:
+a. the merger plan, cf. no. 1;
+b. the participating companies' annual accounts, annual report and auditor's report for the three last financial years and any half-yearly report under the Securities Trading Act § 5-6 that has a balance sheet date later than the balance sheet date in the last annual accounts;
+c. interim balance sheets for the participating companies. § 13-8 no. 3 applies correspondingly.
+The shareholders of the parent company shall, at least one month before the board's resolution, be notified that the documents are available by written communication to each individual shareholder. § 13-12 first paragraph second to fourth sentences apply correspondingly.
+4. At the latest one month before the board's resolution in the parent company, public limited liability companies participating in the merger shall notify the merger plan to the Register of Business Enterprises. § 13-13 applies correspondingly.
+5. At the latest one month after the merger plan has been adopted by the boards of all the companies participating in the merger, the resolutions shall be notified to the Register of Business Enterprises. §§ 13-14 to 13-16 apply correspondingly.
+6. §§ 13-17 to 13-19 apply correspondingly.
+@@ 29 § 13-25
+# Scope, etc.
+(1) The provisions in §§ 13-25 to 13-36 apply to mergers between one or more public limited liability companies and one or more foreign companies with limited liability that have their registered office or their head office in another EEA state, and that are subject to the legislation of an EEA state other than Norway. A public limited liability company may only be merged with a foreign company under the first sentence that has a company form which, under the company legislation of its state, corresponds to a limited liability company or a public limited liability company. Limited liability companies may also participate in a merger as mentioned in the first and second sentences, and in that case the rules in §§ 13-25 to 13-36 also apply to the limited liability company.
+(2) In the case of a merger under the first paragraph, the following rules apply correspondingly to the Norwegian company as far as appropriate and with the adaptations that follow from §§ 13-25 to 13-36:
+1. § 13-2 first paragraph. The limitation in § 13-2 first paragraph no. 2 nevertheless does not apply if, under the legislation to which one of the participating companies is subject, it is permitted to carry out a merger with a payment additional to the consideration in shares that exceeds 20 per cent of the total consideration,
+2. § 13-3 second to fourth paragraphs,
+3. §§ 13-4 and 13-5,
+4. § 13-8 nos. 1 and 2 and § 13-9,
+5. §§ 13-11 to 13-16,
+6. § 13-17 second paragraph,
+7. § 13-18 first, third and fourth paragraphs,
+8. § 13-19,
+9. §§ 13-21 to 13-23.
+@@ 30 § 13-26
+# Preparation of the merger plan
+(1) The board of the public limited liability company shall, together with the competent bodies of the foreign companies participating in the merger, prepare a joint merger plan. The plan shall be signed by the board.
+(2) The merger plan shall as a minimum state:
+1. the companies' company form, business names and registered offices, including proposals on this for the transferee company after the merger,
+2. the exchange ratio between shares or company interests and any consideration in addition to shares or company interests that is to be provided to the shareholders of the transferor company,
+3. rules on the allotment of shares or company interests in the transferee company,
+4. the likely effects of the merger on employment in the companies,
+5. the time from which the shares or company interests give a right to dividend in the transferee company, and all special conditions that apply to the exercise of this right,
+6. the time from which transactions in a transferor company shall, for accounting purposes, be regarded as having been made for the account of the transferee company,
+7. the rights that shareholders with special rights and holders of subscription rights as mentioned in §§ 11-1, 11-10 and 11-12 in the transferor company or companies shall have in the transferee company, or the measures that are proposed for the benefit of such rights holders,
+8. any special right or advantage that is to accrue to the independent experts, members of the company's control or supervisory bodies, members of the board, the general manager or corresponding decision-makers,
+9. the articles of association of the transferee company after the merger,
+10. the procedure for laying down further rules on the employees' influence in the transferee company, where this is relevant,
+11. information on the valuation of the assets and obligations that are transferred to the transferee company,
+12. the date of the participating companies' annual accounts that have formed the basis for determining the terms of the merger.
+@@ 31 § 13-27
+# Report on the merger
+(1) In addition to what is laid down in § 13-9, the board's report on the merger shall give an account of the significance the merger may have for the creditors and the shareholders of the company.
+(2) The report shall be made available to the shareholders and the employee representatives, or to the employees of the company, at the latest one month before the general meeting is to consider the merger plan.
+@@ 32 § 13-28
+# Expert statement on the merger plan
+(1) The board of each company participating in the merger shall ensure that an expert statement on the merger plan is prepared. The statement shall be prepared by one or more independent experts. The companies may nevertheless jointly request the responsible authority in an EEA state where one of the participating companies is registered to appoint one or more independent experts, or jointly engage one or more independent experts who are approved by such an authority, to examine the joint merger plan and prepare a joint written statement to all the shareholders of the participating companies.
+(2) An auditor shall be used as independent expert under the first paragraph second sentence. The same applies where the companies engage a Norwegian independent expert in accordance with the rules in the first paragraph third sentence. The Ministry may in regulations decide that other professional groups may also be used as independent experts under the first paragraph.
+(3) The statement shall as a minimum have the contents that follow from § 13-10. The statement shall be made available to the shareholders at the latest one month before the general meeting is to consider the merger plan. If a joint written statement under the first paragraph third sentence has been prepared in a language other than Norwegian, Swedish or Danish, an authorised translation of the statement into Norwegian shall be made available to the shareholders within the time limit in the second sentence.
+(4) The requirement for an expert statement under the first to third paragraphs does not apply if all the shareholders of the companies participating in the merger consent to this.
+@@ 33 § 13-29
+# Notification and announcement of the merger plan
+In addition to what is laid down in § 13-13, the notification to the Register of Business Enterprises and the announcement by the Register of Business Enterprises shall contain information on:
+1. the company form, business name and registered office of each of the companies participating in the merger,
+2. the register in which each of the companies is registered, and the companies' registration numbers,
+3. the procedure for the exercise of rights that belong to creditors and minority shareholders, where this is relevant, in each of the companies, as well as the address where complete information on the rules for this procedure can be obtained free of charge.
+@@ 34 § 13-30
+# Conditions for approval of the merger plan
+The general meeting may make it a condition for approving the merger plan that a subsequent general meeting of the company expressly approves the arrangements that are laid down for the employees' influence in the transferee company.
+@@ 35 § 13-31
+# Merger certificate
+(1) When the time limit for objections under § 13-15, cf. § 13-25 second paragraph no. 5, has expired for a public limited liability company participating in the merger, and the position in relation to the creditors who have made an objection under § 13-16 has been settled, the company shall give notification to the Register of Business Enterprises that it has met the conditions for carrying out the merger. The Register of Business Enterprises shall issue a certificate confirming that the documents and formalities required prior to the merger have been prepared and completed.
+(2) If the transferee company is to be subject to the legislation of an EEA state other than Norway, a public limited liability company participating in the merger shall send the certificate under the first paragraph, together with a copy of the merger plan approved by the general meeting, to the responsible authority in that EEA state within six months after the time of issue of the certificate.
+@@ 36 § 13-32
+# Registration of the merger
+(1) If the transferee company is to be subject to the legislation of Norway, the merger shall be registered in the Register of Business Enterprises when the following conditions are met:
+1. all foreign companies participating in the merger have given notification of the merger certificate from the responsible authority in the EEA state in which the company is registered, within six months after the time of issue of the certificate, together with a copy of the merger plan approved by the general meeting of the company,
+2. all the companies participating in the merger have approved the merger plan on the same terms,
+3. arrangements for the employees' influence have been laid down in accordance with § 13-34, where this is relevant,
+4. the transferee company has been lawfully formed where the merger is carried out by formation of a new company,
+5. the legislation does not otherwise prevent registration of the merger.
+(2) In the case of mergers as mentioned in the first paragraph, the Register of Business Enterprises shall without delay notify the registration authorities in the EEA states where the participating companies are registered that the merger has entered into force.
+(3) If the transferee company is to be subject to the legislation of an EEA state other than Norway, the merger shall be registered in the Register of Business Enterprises when the Register of Business Enterprises has received notification from the registration authority where the transferee company is registered that the merger has entered into force.
+@@ 37 § 13-33
+# Legal effects of the merger
+(1) A cross-border merger shall have the legal effects that follow from § 13-17 first paragraph nos. 1 to 6. In addition, the merger shall have the effect that the participating companies' rights and duties that follow from employment contracts or employment relationships and that apply at the time the merger enters into force are transferred to the transferee company.
+(2) The legal effects of the merger occur at the time laid down in the legislation that governs the transferee company. If the transferee company is to be subject to Norwegian law, the legal effects occur when the merger is registered in accordance with § 13-32 first paragraph.
+@@ 38 § 13-34
+# The employees' influence
+The King issues in regulations further rules on the employees' influence in the transferee company, including on the settlement of disputes. The rules in the regulations apply instead of corresponding rules in this Act or other legislation on the employees' right to representation in governing bodies.
+@@ 39 § 13-35
+# Invalidity
+(1) Legal action claiming that a public limited liability company's resolution on a cross-border merger shall be declared invalid must be brought before the Register of Business Enterprises has issued a merger certificate under § 13-31. Legal action brought after the expiry of the time limit shall be dismissed.
+(2) The court before which legal action under the first paragraph has been brought may decide that the legal action shall have suspensive effect on the issue of the merger certificate under § 13-31 or on the registration of the merger under § 13-32.
+(3) A cross-border merger may not be declared invalid after the merger has entered into force.
+@@ 40 § 13-36
+# Cross-border merger between a parent company and a wholly owned subsidiary
+In the case of a cross-border merger where one company owns all the shares in one or more other companies participating in the merger, §§ 13-25 to 13-35 apply with the following adaptations:
+1. The merger plan shall contain the information that follows from § 13-26 second paragraph no. 1, no. 4 and nos. 6 to 12.
+2. § 13-28 on expert statements does not apply.
+3. § 13-3 second paragraph (cf. § 13-25 second paragraph no. 2) on the general meeting's approval of the merger plan does not apply to the transferor company.
+@@ 41 § 14-1
+# Which companies are covered
+(1) The provisions in this chapter apply to demergers of public limited liability companies.
+(2) The provisions in this chapter also apply to the demerger of a limited liability company when a public limited liability company is a transferee company or is to provide the consideration in shares (cf. § 14-2 third paragraph).
+@@ 42 § 14-2
+# Scope of the demerger rules
+(1) The division of a company is subject to the rules on demergers in this chapter when the company's assets, rights and obligations are to be divided between the company itself (the transferor company) and one or more transferee companies in return for the shareholders of the transferor company receiving as consideration
+1. shares in the company or in one or all of the transferee companies, or
+2. such shares with an additional payment that must not exceed 20 per cent of the total consideration.
+(2) A demerger is also subject to the rules in this chapter when the transferor company's assets, rights and obligations are to be divided between two or more transferee companies in return for the shareholders of the transferor company receiving consideration as stated in the first paragraph.
+(3) If a transferee company belongs to a group, and one or more of the group companies together hold more than 90 per cent of both the shares and the votes at the general meeting of the transferee company, the consideration in shares may instead be shares in the parent company, or shares in another subsidiary in which the parent company alone or through subsidiaries holds more than 90 per cent of both the shares and the votes at the general meeting. The capital increase in the parent company or the subsidiary may be carried out by using as share contribution a claim that is issued by the transferee company and that corresponds to the equity the transferee company receives through the demerger. The claim ranks behind the transferee company's other creditors.
+@@ 43 § 14-3
+# Implementation of the demerger
+(1) In the company that is to be divided (the transferor company), the demerger is carried out in accordance with the rules in §§ 14-4 to 14-11.
+(2) In the transferee company or companies, the demerger is carried out in accordance with the rules on formation in chapter 2 (demerger by formation of a new company) or in accordance with the rules on capital increase in chapter 10 (demerger by transfer to an existing company), with the special rules that follow from §§ 14-4 to 14-11.
+(3) When the transferor company continues, § 12-2 applies correspondingly.
+@@ 44 § 14-4
+# Demerger plan, etc.
+(1) The board of the company that is to be divided shall prepare and sign a demerger plan that as a minimum contains information on matters as stated in § 13-6 first paragraph. In addition, the demerger plan shall state:
+1. the division of the company's assets, rights and obligations between the companies participating in the demerger;
+2. the distribution of shares and other consideration among the shareholders of the transferor company.
+(2) In the case of a demerger by transfer to an existing company, the boards of the participating companies shall prepare a joint demerger plan.
+(3) The provisions in §§ 13-7 to 13-13 apply correspondingly.
+@@ 45 § 14-5
+# Duty to provide information
+The board of the company that is to be divided shall give information to its general meeting and to the board of a transferee company about material changes in assets, rights and obligations that have taken place in the period between the signing of the demerger plan and the adoption of the demerger plan.
+@@ 46 § 14-6
+# Resolution on the demerger
+(1) In the company that is to be divided, the resolution on the demerger is passed by the general meeting approving the demerger plan by the majority required for amendments to the articles of association. § 13-3 third paragraph applies correspondingly.
+(2) In the case of a demerger by transfer to an existing company, a resolution is passed in the corresponding manner in the transferee company. § 13-5 applies correspondingly.
+(3) If the shareholders of the transferor company are not to be able to participate in the same proportion in all the companies participating in the demerger, the support of all the votes cast and of the entire share capital represented at the general meeting is required.
+@@ 47 § 14-7
+# Notification to the Register of Business Enterprises, notice to creditors
+The provisions in §§ 13-14 to 13-16 apply correspondingly.
+@@ 48 § 14-8
+# Entry into force, etc.
+(1) The provisions in § 13-17 and § 13-18 first, third, fourth and fifth paragraphs apply correspondingly.
+(2) If there are several transferee companies, each of these shall give notification to the Register of Business Enterprises of the entry into force. The effects of the demerger occur when notification from all the transferee companies has been registered.
+(3) If the transferor company is dissolved by the demerger, at least one of the transferee companies shall notify the dissolution to the Register of Business Enterprises.
+@@ 49 § 14-9
+# Special rights in the transferor company
+The provisions in § 13-19 apply correspondingly.
+@@ 50 § 14-10
+# Invalid demerger
+The provisions in §§ 13-20 to 13-23 apply correspondingly. § 13-23 nevertheless applies such that, if there are several transferee companies participating in the demerger, a transferee company is not liable for obligations incurred by other transferee companies.
+@@ 51 § 14-11
+# Division of assets and obligations
+(1) If it is not possible on the basis of the demerger plan to determine which company is to own an asset, it is owned in co-ownership between the companies according to the ratio between the net values that have accrued to the companies in the demerger.
+(2) If it is not possible on the basis of the demerger plan to determine which company is to be liable for an obligation that had arisen before the effect of the demerger occurs, the companies that have participated in the demerger are jointly and severally liable for the obligation.
+(3) If the company that is to be liable for an obligation under the demerger plan does not fulfil the obligation, the companies that have participated in the demerger are jointly and severally liable for the obligation. The liability is nevertheless, for each of the other companies, limited to an amount corresponding to the net value that accrued to the company in the demerger.
+@@ 52 § 14-11a
+# Special rules for proportionate demergers
+When a demerger takes place by transfer to one or more newly formed companies, and the shares in the newly formed company or companies are to be allotted to the shareholders of the company being divided in the same proportion as they owned shares in the divided company, § 13-8 no. 3, § 13-9 and § 13-10, cf. § 14-4 third paragraph, do not apply.
+@@ 53 § 14-11b
+# Demerger when the transferee companies own all the shares in the transferor company
+If the demerger is to be carried out by dividing the transferor company's assets, rights and obligations between two or more transferee companies that together own all the shares in the transferor company, the demerger may be carried out by the resolution under § 14-6 in the company that is to be divided being passed by the board and without consideration being provided.
+@@ 54 § 14-12
+# Cross-border demerger
+(1) The provisions in this section apply to demergers where the participating companies are or are to be subject to the legislation of at least two different EEA states.
+(2) A public limited liability company may participate in a demerger under the first paragraph if the following conditions are met:
+1. the legislation to which the other participating companies are or are to be subject does not prevent the demerger from being carried out,
+2. the legislation to which the transferee company or companies are or are to be subject gives the employees rights of representation at least as good as those that follow from Council Directive 2005/56/EC Article 16.
+(3) In a Norwegian transferor company, the demerger is carried out in accordance with the rules in the fourth paragraph. In a Norwegian transferee company, the demerger is carried out in accordance with the rules on formation in chapter 2 (demerger by formation of a new company) or in accordance with the rules on capital increase in chapter 10 (demerger by transfer to an existing company), with the special rules that follow from the fourth paragraph.
+(4) The following rules apply correspondingly, as far as appropriate, to the implementation of a cross-border demerger:
+1. § 14-1, § 14-2 first and second paragraphs and § 14-3 third paragraph,
+2. § 13-26, cf. § 14-4 first paragraph second sentence nos. 1 and 2, and § 13-7 and § 13-8 nos. 1 and 2,
+3. § 13-9, cf. § 13-27, and § 13-10,
+4. § 13-11 and regulations laid down pursuant to § 13-34,
+5. §§ 13-12 and 13-13, cf. § 13-29,
+6. § 13-30,
+7. §§ 14-5 and 14-6,
+8. §§ 13-14 to 13-16 and §§ 13-31 and 13-32,
+9. § 13-17, cf. § 13-33,
+10. §§ 14-8, 14-9 and 14-11,
+11. § 13-35.
+@@ 55 § 15-1
+# The conversion resolution
+(1) A public limited liability company may be converted into a limited liability company by the majority required for an amendment to the articles of association. If the conversion entails that the right to dispose of or acquire shares is restricted under the rules in the Limited Liability Companies Act § 4-15 second and third paragraphs, § 5-19 second paragraph applies correspondingly.
+(2) The board shall prepare the proposal for the conversion resolution and amendment to the articles of association. The documents shall be attached to the notice of the general meeting. The proposal shall state the reasons for it and contain an overview of the effects of the conversion.
+@@ 56 § 15-2
+# Notification to the Register of Business Enterprises
+(1) The conversion resolution shall be notified to the Register of Business Enterprises within three months after the resolution was passed.
+(2) If the resolution has not been notified to the Register of Business Enterprises by the expiry of the time limit, registration may not take place. The resolution is then no longer binding. The same applies if registration is refused because of errors that cannot be corrected.
+@@ 57 § 15-3
+# Time of conversion, etc.
+The company is regarded as a limited liability company from the time the conversion resolution is registered in the Register of Business Enterprises.
+@@ 58 § 16-1
+# Resolution on dissolution
+(1) A resolution to dissolve the company is passed by the general meeting by the majority required for an amendment to the articles of association, unless otherwise provided by law.
+(2) If circumstances have arisen which under the articles of association shall entail dissolution of the company, or if the company is to be dissolved as a result of a provision in law, the general meeting shall as soon as possible pass a resolution on dissolution of the company. The resolution is passed by a majority of the votes cast.
+(3) The general meeting may not pass a resolution on dissolution after it has been decided by judgment or order under the rules in this chapter that the company is to be dissolved.
+@@ 59 § 16-2
+# The board's responsibility for winding up the company. The company's other bodies
+(1) The winding up of the company is the responsibility of the board.
+(2) When it has been resolved that the company is to be dissolved, the board takes the place of the general manager.
+(3) The provisions on the board in chapter 6, including the rules on the employees' right to elect members of the board, apply correspondingly during the winding up.
+(4) The rules on the general meeting and the corporate assembly apply during the winding up as far as appropriate.
+@@ 60 § 16-3
+# Notification to the Register of Business Enterprises
+A resolution to dissolve the company shall be notified to the Register of Business Enterprises immediately.

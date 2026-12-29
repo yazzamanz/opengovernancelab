@@ -1,0 +1,267 @@
+@@ 0 § 4-15
+# Separate investment portfolio
+The policyholder may, in accordance with provisions in the rules of the pension scheme, agree that the insurance capital shall be managed as an investment portfolio assigned to the pension scheme. The agreement shall state how the portfolio shall be composed and what right there is to change its composition, as well as any guaranteed return attached to the portfolio.
+Returns in excess of what is assumed in the pension scheme's basis of calculation shall be transferred to the premium fund.
+If the return on the investment portfolio in an accounting period is not as large as assumed in the premium calculation basis for the pension scheme, the difference shall be required to be covered by a transfer from the premium fund or a contribution from the policyholder. The pension institution is liable to the insured persons for the difference being covered.
+The Company Pensions Act §§ 11-3 to 11-5 apply correspondingly.
+@@ 1 § 4-16
+# The pension institution's duty to provide information
+The pension institution shall open and keep a separate account for the insurance capital attached to each pension scheme. The account shall contain accounts and status as at 31 December for the individual year. Further rules shall be laid down by the Financial Supervisory Authority.
+The pension institution shall each year send the policyholder a statement of the account for the pension scheme together with information that will be of material importance to the policyholder's assessment of the insurance relationship. The Financial Supervisory Authority shall issue further rules on this.
+The pension institution shall, at the request of a member, provide information on the conditions for accrual of the right to a pension, what significance ending the employment relationship has for the pension rights, the value of the accrued pension rights and the conditions for management and adjustment of deferred pension rights.
+The pension institution shall issue a pension certificate to employees who leave their position without a right to a pension commencing immediately. The pension certificate shall state which pension rights the person concerned has accrued (deferred rights) at the time of leaving. The pension institution shall later, on request from the holder of the pension certificate, provide updated information on the deferred rights together with information on the conditions for adjustment of deferred rights. When the pension scheme that includes the deferred right is transferred pursuant to § 6-11, the pension institution from which the pension scheme is transferred shall inform the employee who has left.
+@@ 2 § 4-17
+# Obtaining information for use in the work on contractual early retirement pension
+The Labour and Welfare Service shall disclose the total pension capital calculated under the National Insurance Act § 20-4 and other information that is necessary for the pension institution's premium calculation, calculation of future pension, examination of conditions and calculation of contractual early retirement pension for employees born in 1963 or later. The duty of confidentiality under the Labour and Welfare Administration Act § 7 does not prevent the exchange of information between the Labour and Welfare Service and municipal pension institutions to the extent necessary to further tasks under this provision.
+The pension institution has the right to obtain information from the joint body under the AFP Grants Act § 18 which makes it possible to assess whether the conditions for contractual early retirement pension for employees born in 1963 or later are met.
+The pension institution has the right to obtain information from present or former employers on the employee's or pensioner's employment and income that is necessary to administer and calculate contractual early retirement pension for employees born in 1963 or later. A person who is ordered to provide information has a duty to do so without remuneration and notwithstanding any duty of confidentiality.
+@@ 3 § 4-17a
+# Obtaining information for use in the work on early retirement pension and special age limit supplement
+The pension institution has the right to obtain information from present and former employers on the employee's or pensioner's employment that is necessary to administer and calculate early retirement pension and special age limit supplement for employees born in 1963 or later. A person who is ordered to provide information has a duty to do so without remuneration and notwithstanding any duty of confidentiality.
+The Labour and Welfare Service shall disclose information that is necessary for the pension institution's premium calculation, calculation of future pension, examination of conditions and calculation of early retirement pension and special age limit supplement for employees born in 1963 or later. The duty of confidentiality under the Labour and Welfare Administration Act § 7 does not prevent the exchange of information between the Labour and Welfare Service and the pension institution to the extent necessary to further tasks under this provision.
+@@ 4 § 4-18
+# Obtaining information for use in calculating expected future pension benefits from the pension scheme
+The Labour and Welfare Service shall disclose the total pension capital calculated under the National Insurance Act § 20-4 and other information that is necessary for the pension institution's calculation of expected future pension benefits from the pension scheme for its members. The duty of confidentiality under the Labour and Welfare Administration Act § 7 does not prevent the exchange of information between the Labour and Welfare Service and municipal pension institutions to the extent necessary to further tasks under this provision.
+@@ 5 § 4-19
+# Information in the tax return for employer's national insurance contributions and financial activities tax on wages
+Employers with a municipal pension scheme shall provide information on the identifier of the pension institution in the tax return under the Tax Administration Act § 8-6.
+@@ 6 § 4-20
+# Right to make automated decisions
+The pension institution may make decisions that are based solely on automated processing of personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10. The processing must safeguard the party's requirements for proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in an Act or regulations, unless the decision is beyond doubt. The data subject has the right to manual review of the decision.
+The Ministry may in regulations issue further rules on the use of automated decisions.
+@@ 7 § 4-21
+# Transfer of a pension scheme
+The pension scheme and its assets may be transferred to another pension institution under the rules in chapter 6.
+@@ 8 § 4-22
+# Termination of the pension scheme
+If an undertaking with a municipal pension scheme goes bankrupt, or a decision has been made that the undertaking or its activity shall be wound up, the pension scheme shall terminate. The same applies if the undertaking stops paying premiums to the pension scheme and the premium cannot be covered by assets in the premium fund.
+When a pension scheme terminates, the assets of the pension scheme shall be distributed among the members, the pensioners and employees who have left their positions, on the basis of the premium reserve attached to accrued pension rights for each individual person, and used to secure their right to a pension in the pension institution.
+@@ 9 § 5-1
+# Scope, etc.
+The provisions in this chapter apply to pension schemes with defined benefit company pensions where the financing arrangement is based on premium calculation in common schemes.
+Defined benefit company pension schemes as mentioned in the first paragraph may only be included in a common scheme consisting of other defined benefit company pension schemes.
+A joint pension scheme for group undertakings may constitute a common scheme. Company pension schemes in the same joint pension fund may constitute a common scheme.
+A pension institution that has one or more common schemes shall keep accounts for each common scheme.
+The Ministry may issue further rules to supplement, implement and delimit the rules in this chapter.
+@@ 10 § 5-2
+# Premiums for the year
+The annual premium for a pension scheme shall correspond to the sum of the ordinary annual premium, the adjustment premium and special single premiums for benefits for which premiums cannot be set in advance.
+Premiums shall be calculated under § 5-3 unless otherwise provided by the rules in §§ 5-4 and 5-5 on common schemes for premium calculation.
+@@ 11 § 5-3
+# Premium calculation
+The pension scheme shall each year be supplied with a premium which, according to the basis of calculation for the scheme, is sufficient to secure the right to a pension that the members will accrue in the course of the year, with the addition of the year's risk premiums and costs of services (ordinary annual premium). The premium for each year shall be calculated at the beginning of the year and later in the year in step with wage growth.
+The pension scheme shall in addition each year be supplied with a premium to cover upward adjustment in the course of the year of accrued pension rights (adjustment premium). The adjustment premium shall be calculated at the time of the upward adjustment on the basis of wage growth in the course of the year.
+The pension scheme shall also each year be supplied with a premium to cover any pension rights that the members acquire in the course of the year and for which premiums cannot be set in advance on the basis of actuarial calculations. Such a premium shall be calculated at the time the pension rights arise.
+@@ 12 § 5-4
+# Conditions for a common scheme for premium calculation
+The provisions in chapter 3 do not prevent the establishment of common schemes consisting of several pension schemes, so that the premium for the individual pension scheme included in a common scheme is set by calculation based on principles that will counteract the pension cost for the individual members for corresponding pension rights varying with the members' sex and age.
+All the pension schemes in a common scheme shall have pension plans that provide the same types of pension benefits. The ratio between retirement pension benefit and survivor's benefit for the individual member shall be the same under the pension plans for all the pension schemes. All the pension schemes shall be based on the same technical interest rate and in the main the same basis of calculation.
+Pension schemes with pension plans that provide different benefit levels for retirement pension may be included in the same common scheme.
+@@ 13 § 5-5
+# Premium calculation in common schemes
+A common scheme established under § 5-4 shall each year be supplied with a premium corresponding to the sum of the ordinary annual premium set by actuarial calculation for all pension schemes included in the common scheme. The individual pension scheme's share of the total ordinary premium to the common scheme shall be calculated on the basis of the ratio between the right to retirement pension that will be accrued in the course of the year for all members of each of the pension schemes. Costs of services may be exempted from distribution in the common scheme.
+If an employee is admitted as a member of a pension scheme in the course of an insurance year, an additional premium shall be charged for the part of the year that remains. The addition shall be calculated on the basis of the pension scheme's share of the total annual premium to the common scheme and the percentage increase in the pension scheme's basis of calculation under the first paragraph second sentence that the new member represents. Deviations from the actuarially calculated premium shall be included in the calculation of the ordinary annual premium to the common scheme in the following year. The provisions in the first to third sentences apply correspondingly to the calculation of a premium addition for a special wage increase for a member of the pension scheme.
+If a new pension scheme is admitted to a common scheme in the course of an insurance year, the ordinary annual premium shall be calculated on the basis of the total ordinary annual premium to the common scheme calculated for the year, and the percentage increase in the total basis of calculation under the first paragraph second sentence that the pension scheme represents.
+It shall be laid down in the insurance contract whether the adjustment premium as mentioned in § 5-3 second paragraph shall be calculated separately for each pension scheme or wholly or partly by average calculation. In the case of separate calculation, the adjustment premium shall be calculated for each pension scheme in the common scheme on the basis of the percentage increase in the premium reserve for the pension scheme that is required as a result of upward adjustment of the members' accrued pension rights on the basis of wage growth. In the case of average calculation, the common scheme shall each year be supplied with adjustment premiums corresponding to the sum of the annual adjustment premium under § 5-3 second paragraph for all pension schemes included in the common scheme. The individual pension scheme's share of the total adjustment premium to the common scheme shall be calculated on the basis of the ratio between the total premium reserve for each of the pension schemes at the time of the upward adjustment of the pension rights. When the premium reserve is calculated under the rules in this paragraph, the premium reserve attached to pensions in payment shall be excluded from the calculation, unless otherwise laid down. Costs of services may be calculated and charged separately for each pension scheme.
+The adjustment premium for pensions in payment shall be calculated and paid separately for each individual pension scheme.
+It shall be laid down in the insurance contract to what extent premiums as mentioned in § 5-3 third paragraph shall be calculated separately for each pension scheme or wholly or partly by average calculation as mentioned in the first paragraph.
+@@ 14 § 5-6
+# Older employees
+All pension schemes in a common scheme shall have the same rules on admission of members who have less than 10 years left to the pensionable age, and on the right to a pension and inclusion of previous periods of service for such employees when they have been admitted as members, cf. the Company Pensions Act § 3-9 second and third paragraphs, cf. § 5-6 first paragraph letter c.
+@@ 15 § 5-7
+# Payment of premium
+If the premium for an insurance year is not paid by the end of the year or by the expiry of another time limit laid down in a new premium notice under the Act of 16 June 1989 no. 69 on insurance contracts § 14-2, the increase in the insurance obligations that the unpaid premium was to cover shall lapse. The members of the pension scheme shall in that case be notified of this. Repayment of overpaid pension may nevertheless not be claimed as a result of such lapse.
+The Ministry may by regulations lay down further rules on payment of premiums.
+@@ 16 § 6-1
+# Scope and right of transfer
+The provisions in this chapter apply to transfer between pension institutions of:
+a. pension schemes under the Company Pensions Act,
+b. pension schemes under the Occupational Pensions Act
+c. pension schemes under the Defined Contribution Pensions Act,
+d. pension schemes covered by chapter 4,
+e. other collective pension schemes,
+f. paid-up policies, pension certificates, pension capital certificates and corresponding individual pension rights derived from collective pension schemes,
+g. individual pension agreements (pension insurance and annuity contracts, and other pension agreements),
+h. other life insurance contracts.
+A contract as mentioned in the first paragraph letters a to h may be transferred to another pension institution. Transfer means termination of the contract in order to transfer the associated assets to a corresponding contract established in another pension institution.
+Insurance undertakings, pension undertakings, banks and management companies for securities funds are regarded here as pension institutions.
+Conversion, merger and division of a pension scheme in connection with a transfer may be carried out under the rules otherwise in force. The same applies to merger and conversion of paid-up policies, pension certificates, pension capital certificates and other individual pension rights derived from collective pension schemes.
+The Ministry may issue further rules to supplement, implement and delimit the rules in this chapter.
+@@ 17 § 6-2
+# Transfer of collective pension schemes
+For undertakings that transfer a pension scheme as mentioned in § 6-1 first paragraph letters a to d or a collective annuity scheme, the rules in §§ 6-2 to 6-10 apply.
+A transfer must include the entire pension scheme. The transfer of a municipal pension scheme also includes deferred pension rights and assets attached to such rights.
+If the transfer concerns an undertaking that has a joint pension scheme with one or more other undertakings, the undertaking and its group of members, with the associated part of the assets in the pension scheme, shall be separated from the joint pension scheme.
+@@ 18 § 6-3
+# Rights in the new pension scheme
+The rights of the employees and the pensioners after the transfer shall be laid down in the rules of the new pension scheme.
+The new rules may not contain provisions that entail a reduction of employees' right to accrued pension with the associated premium reserve or to accrued pension capital. Pensioners shall be secured pension benefits with an associated premium reserve or pension capital that at least correspond to the right to benefits that applied before the transfer. The right to accrued pension and pension benefits under this provision may be secured by a conditional equity contribution under § 3-19 a.
+The provisions in this section do not prevent the rules of the pension scheme from being amended under the rules otherwise in force with effect for accrual of pension by periods of service after the transfer, nor do they prevent the assets of the pension scheme after the transfer from being managed wholly or partly as a separate investment portfolio under the rules otherwise in force.
+@@ 19 § 6-4
+# The members' right to express their views, etc.
+Before the undertaking transfers the pension scheme, it shall ensure that the members receive full information on the transfer of the pension scheme and on which rights they will have in the new pension scheme. The transferring and the receiving pension institution have a duty to see to it that the undertaking's information is correct and complete.
+The question of transfer of the pension scheme shall be submitted to the steering group for the pension scheme for its opinion.
+Members of the pension scheme shall also be given an opportunity to express their views. Otherwise, an employees' organisation may express its views on behalf of its members. Other arrangements may be laid down in a collective agreement.
+@@ 20 § 6-5
+# Termination. Transfer fee
+A contract on a pension scheme may be terminated by giving notice of two months. Notice of termination shall be given in writing. The requirement of writing does not prevent notice of termination from being sent electronically, if a satisfactory method has been used that authenticates the sender and secures the content of the message.
+The first paragraph does not prevent an agreement that the notice period shall not expire until the first turn of a quarter, half-year or year for pension schemes with an annual premium calculated under the rules in § 4-6.
+On expiry of the notice period, risk attached to members and pensioners in the pension scheme passes to the pension institution to which the pension scheme is transferred.
+The undertaking shall pay a transfer fee to cover costs that the pension institution has in closing the contract and transferring the assets of the pension scheme to another pension institution. The Ministry may issue further rules on transfer fees.
+@@ 21 § 6-6
+# Time limit for settlement
+On expiry of the notice period, the pension institution shall transfer the assets of the pension scheme to the new pension institution. The time limit for settlement is nevertheless two months after the expiry of the notice period when the assets of the pension scheme exceed NOK 300 million.
+The pension institutions may by agreement set a time limit for final settlement other than that which follows from the first paragraph.
+@@ 22 § 6-7
+# Calculation of the assets of the pension scheme
+The assets of a defined benefit pension scheme include the premium reserve to secure accrued pension, including the premium reserve for disability and survivor's benefits, the buffer fund, the pensioners' surplus fund and the premium fund. The pension scheme's share of surplus in the year of transfer is also included.
+In pension schemes with defined contribution pensions, the assets of the pension scheme include the pension capital and the contribution fund, as well as the pension scheme's share of surplus in the year of transfer.
+On transfer, the insurance capital attached to the pension scheme, calculated at the time of the expiry of the notice period, shall be transferred. The pension scheme's share of surplus in the year of transfer up to the time of the expiry of the notice period is also included. Conditional equity contributions in accordance with § 3-19 a are not included.
+If the assets of the pension scheme are managed in one or more separate investment portfolios, the market value of the portfolio on expiry of the notice period shall be used as the basis for the calculation of value. This also applies to return and value guarantees attached to the portfolios. The Company Pensions Act § 11-1 fourth paragraph applies correspondingly.
+@@ 23 § 6-8
+# Premium reserve for disability benefits
+The premium reserve for disability benefits to members who have become disabled before the expiry of the notice period shall be set on the basis of the basis of calculation that applied to the pension scheme on expiry of the notice period. The degree of disability determined shall be used as the basis even if the degree of disability is determined after this time.
+A member who is on sick leave on expiry of the notice period shall here be regarded as disabled if the illness that had then been established has given a right to work assessment allowance or disability benefit within one year after the expiry of the notice period.
+The time limit in the second paragraph may be departed from by agreement between the pension institutions. Such an agreement does not affect the rights of the undertaking or the insured persons against the transferring pension institution under the second paragraph unless the undertaking consents to the obligations being taken over by the receiving pension institution.
+@@ 24 § 6-9
+# Manner of settlement
+The assets of the pension scheme calculated under the rules in §§ 6-7 and 6-8 shall be transferred in money. It may be agreed between the pension institutions that settlement for assets placed in a separate investment portfolio shall take place by transfer of the portfolio.
+When assets are transferred after the expiry of the notice period, a return on the assets shall be paid from the expiry of the notice period until the day the assets are transferred. The return shall be calculated at the interest rate on sight deposits in Norges Bank plus two percentage points, unless a higher interest rate is agreed between the pension institutions.
+If the time limit for settlement under § 6-6 has been exceeded, and this is not due to circumstances on the part of the policyholder or the receiving pension institution, interest on overdue payment shall be paid under the Act of 17 December 1976 no. 100 on interest on overdue payments, etc., from the expiry of the time limit for settlement until the day the assets are transferred. In addition, a return calculated under the second paragraph shall be paid.
+@@ 25 § 6-10
+# Use of transferred assets
+Transferred premium reserve shall be used to secure the rights of the members and the pensioners in accordance with the new rules of the pension scheme and the basis of calculation on which these are based.
+The buffer fund, the pensioners' surplus fund and the premium fund shall after the transfer continue to be part of the assets of the pension scheme and be used under the rules otherwise in force.
+If the transferred premium reserve is not sufficient to secure the rights of the individual members or pensioners according to the basis of calculation in the pension institution to which the transfer is made, the missing premium reserve shall be supplied from the premium fund. If the transferred premium reserve and premium fund are not sufficient to secure the rights according to the new basis of calculation, the missing premium reserve shall be covered by the transferred buffer fund, possibly a conditional equity contribution from the pension institution to which the transfer is made, or by transfers from the undertaking.
+If the transferred premium reserve attached to the members' and the pensioners' right to accrued pension is larger than necessary to secure their rights according to the basis of calculation in the pension institution to which the transfer is made, the excess premium reserve shall be used as a single premium for additions to the pension benefits. In municipal pension schemes, the excess premium reserve shall be transferred to the premium fund.
+Pension capital and the contribution fund in a pension scheme with defined contribution pensions shall after the transfer be managed in accordance with the new rules of the pension scheme and the basis of calculation, if any, on which these are based.
+@@ 26 § 6-11
+# Transfer of pension rights derived from collective pension schemes
+On transfer of a municipal pension scheme, deferred pension rights in the pension scheme, with associated assets, shall at the same time be transferred to the new pension institution. The provisions in § 6-3, § 6-5 third and fourth paragraphs, § 6-7 first, third and fourth paragraphs, § 6-8, § 6-9 and § 6-10 first to fourth paragraphs apply correspondingly.
+On transfer of other pension schemes, pension rights attached to paid-up policies, pension certificates or pension capital certificates shall not be transferred to the new pension institution, unless the person who is entitled to the paid-up policy, the pension certificate or the pension capital certificate so requires under the rules in § 6-13.
+@@ 27 § 6-12
+# Transfer on inclusion of previous periods of service
+If an employee becomes a member of a pension scheme with company pensions that has provisions on inclusion of periods of service, the rules in the Company Pensions Act §§ 4-11 to 4-13 apply. In the calculation of the assets to be transferred, § 6-7 first, third and fourth paragraphs apply correspondingly. Otherwise, § 6-5 fourth paragraph, § 6-9 and § 6-10 first to fourth paragraphs apply correspondingly as far as appropriate.
+@@ 28 § 6-13
+# Transfer of a paid-up policy, pension certificate and pension capital certificate
+A person who is entitled to pension rights attached to a paid-up policy, pension certificate or pension capital certificate may transfer the contract to another pension institution. The notice period for transfer is one month.
+The provisions on requirements as to the form of notice of termination in § 6-5 first paragraph second and third sentences, on the passing of risk in § 6-5 third paragraph, and on the time limit for settlement in § 6-6 apply correspondingly.
+In the calculation, settlement and use of the assets to be transferred, the provisions in §§ 6-7, 6-8, 6-9 and 6-10 first, second, fourth and fifth paragraphs apply correspondingly. If the transferred premium reserve is not sufficient to secure the rights under a paid-up policy, the missing premium reserve shall be covered by the transferred buffer fund. If the transferred premium reserve and buffer fund are not sufficient to secure the rights under a paid-up policy, the missing premium reserve shall be covered by a conditional equity contribution from the pension institution to which the transfer is made.
+@@ 29 § 6-14
+# Transfer of individual pension agreements
+A person who has an individual pension agreement, or an individual annuity insurance, may transfer the contract to another pension institution. The notice period for transfer is one month.
+The provisions on requirements as to the form of notice of termination in § 6-5 first paragraph second and third sentences, on the passing of risk in § 6-5 third paragraph, and on the time limit for settlement in § 6-6 apply correspondingly.
+In the calculation of the assets to be transferred, the provisions in §§ 6-7 and 6-8 apply. Settlement shall be made under the rules in § 6-9.
+Transferred assets shall be used to secure the rights under the new pension agreement under the rules in § 6-10 first and second paragraphs. If the premium reserve for pension insurance is not sufficient to secure the rights under the new contract, the remainder may be covered by transfer from the premium fund or, where applicable, from the buffer fund attached to the insurance. If the premium reserve for pension insurance, transfer from the premium fund and the buffer fund attached to the insurance are not sufficient to secure the rights under the new contract, the missing premium reserve shall be covered by a conditional equity contribution from the pension institution to which the transfer is made. Excess premium reserve shall be used to increase the benefits, unless the policyholder requires that the assets shall be transferred to a premium fund
+A person who has been designated as a beneficiary under the pension agreement shall be notified of the transfer.
+For individual pension agreements, the transferring pension institution may make a reservation that a deduction in the premium reserve shall be calculated (selection deduction). Such a deduction may only be required if the pension institution to which the contract is transferred bases itself on a new health assessment of the insured person. The Ministry may issue further rules.
+@@ 30 § 7-1
+# Non-life insurance activity, etc.
+A permit to carry on activity as a non-life insurance undertaking gives the right to take on insurance that is regarded as non-life insurance. Insurance against damage to or loss of things, rights or other benefits and insurance against liability for compensation or costs, as well as accident insurance, health insurance and other personal insurance that is not life insurance, are regarded as non-life insurance.
+A non-life insurance undertaking does not have the right to market or offer insurance against criminal sanctions if the insurance would be contrary to the legal order. The Ministry may by regulations or individual decision lay down what is meant by insurance contrary to the legal order.
+@@ 31 § 7-2
+# Self-insurance schemes
+A non-life insurance undertaking may be responsible for the administration of self-insurance schemes for undertakings and institutions in connection with the undertaking taking on insurance for the same undertaking or institution. The King may in regulations make exceptions from the condition in the first sentence.
+The company shall keep a separate account for each self-insurance scheme, with settlement at each turn of the year.
+@@ 32 § 7-3
+# Sales channels of non-life insurance undertakings
+A non-life insurance undertaking shall see to it that its agents meet the requirements that follow from the Insurance Contracts Act §§ 2-1, 2-2, 11-1 and 11-2 when entering into insurance contracts with policyholders.
+Claims for compensation under an insurance contract may be reported to the agent. In relation to the Insurance Contracts Act §§ 8-5 and 18-5, the claim is regarded as made against the non-life insurance undertaking on the day the agent received the report.
+@@ 33 § 7-5
+# Premium tariffs
+A non-life insurance undertaking shall have premium tariffs for standardised products or product combinations that the undertaking markets. Those who enquire about such insurance shall in a simple manner be given information by the undertaking on the premium level and on circumstances on the part of the policyholder that under the premium tariffs will be given weight in the calculation of the premiums. The undertaking shall in the premium tariff or in another manner lay down rules on which circumstances on the part of the policyholder will give a right to a premium discount or lead to a premium addition. The King may in regulations issue further rules on premium tariffs.
+Information on the premium for an insurance shall include the total consideration the undertaking will normally charge for taking on the various types of risk covered by the insurance terms for the different products and product combinations, and for providing services attached to the products.
+The undertaking may use different premiums for different customer groups when actuarial calculations or risk statistics give a sound basis for assuming that the insurance risk that customers within the various groups represent will be different.
+In drawing up the premium tariffs and in setting the premium, the undertaking shall ensure that:
+a. the undertaking's premiums will be in reasonable proportion to the risk taken on and the services provided,
+b. the undertaking's premiums will be sufficient to give security that the obligations under insurance contracts entered into are fulfilled, and will be satisfactory in view of the undertaking's finances,
+c. there will be no unreasonable differential treatment between products, product combinations or customer groups.
+The undertaking shall notify the Financial Supervisory Authority of premium tariffs laid down for life insurance as mentioned in the Financial Institutions Act § 2-14 second paragraph and of the principles for drawing up such premium tariffs.
+The Financial Supervisory Authority shall carry out control to see to it that the premiums used are in accordance with the rules in this chapter. The King may prohibit the use of premiums that the King finds to be unsatisfactory or unreasonable.
+The King may lay down rules on the duty of non-life insurance undertakings to provide information on products, premiums and insurance terms in non-life insurance to an information scheme for financial services.
+@@ 34 § 7-6
+# Change of premium tariffs
+A non-life insurance undertaking may change its premium tariffs, and shall in that case lay down from what time the new tariffs shall apply.
+If the undertaking's insurance results show that the undertaking's premiums for one or more insurance products are not in reasonable proportion to the risk taken on and the services provided, the undertaking shall assess whether there is a need for a change of premium. The undertaking shall change premiums that prove not to be sufficient to give security that the obligations under insurance contracts entered into are fulfilled.
+For insurance contracts entered into, a premium increase may not be invoked until from the first main due date, at least one month after the policyholder has received notification of the change laid down.
+@@ 35 § 7-7
+# Calculation of premiums, etc.
+The premium shall be calculated and paid in advance, unless payment by instalments in the course of the insurance period has been agreed. A demand for payment of premium shall state which items are included in the calculation, and give information on other circumstances of importance for the size of the premium.
+@@ 36 § 7-8
+# Equalisation scheme
+@@ 37 § 7-9
+# Claims settlement
+The Ministry may in regulations issue further rules on appraisal services in non-life insurance undertakings.
+@@ 38 § 7-10
+# Regulations
+The King may in regulations lay down further rules to supplement and delimit the provisions in this chapter.
+@@ 39 § 8-1
+# The State
+The provisions of this Act do not apply to schemes that are managed by the State. The King may nevertheless lay down that this Act shall wholly or partly apply to Norges Bank's pension fund.
+@@ 40 § 8-2
+# Livestock insurance
+The provisions of this Act do not apply to insurance of livestock administered by slaughterhouses or dairies. They shall, however, each year submit a statement of the activity to the Financial Supervisory Authority. The Financial Supervisory Authority may, if it is required out of consideration for the policyholders, decide that these schemes too shall be subject to this Act wholly or partly.
+@@ 41 § 8-3
+# Funeral funds and relief funds
+The provisions of this Act do not apply to funeral funds and relief funds that provide a maximum support equal to the National Insurance basic amount. These institutions may, however, be ordered by the Financial Supervisory Authority to send a statement of their activity to the Financial Supervisory Authority. The Financial Supervisory Authority may, if it is required out of consideration for those entitled to the benefits, decide that these schemes too shall be subject to this Act wholly or partly.
+@@ 42 § 8-4
+# Small mutual insurance undertakings
+The King may make exceptions, wholly or partly, from the provisions of this Act for small mutual insurance undertakings.
+@@ 43 § 8-5
+# Marine insurance associations
+The provisions of this Act do not apply to insurance associations that come under the Act of 3 July 1953 no. 2 on marine insurance associations.
+@@ 44 § 8-6
+# Reinsurance
+The King may make exceptions, wholly or partly, from the provisions of this Act for undertakings that only carry on reinsurance activity.
+@@ 45 § 8-7
+# War risk at sea
+The King may make exceptions, wholly or partly, from the provisions of this Act for undertakings that only carry on insurance of war risk at sea.
+@@ 46 § 8-8
+# Other exceptions
+The King may in regulations or by individual decision make exceptions from the Act for insurance undertakings that according to their articles of association may only take on direct insurance for a specified circle of policyholders, and possibly reinsurance in addition.
+The Financial Supervisory Authority shall decide in cases of doubt whether an undertaking falls under the first paragraph.
+@@ 47 § 9-1
+# Criminal liability
+Officers or employees of institutions that are subject to this Act who intentionally or negligently contravene the Act or a provision or order issued under the Act, or who contravene rules otherwise in force for the activity, shall be punished by fines, or in particularly aggravating circumstances by imprisonment for up to 1 year, if the matter does not come under any stricter penal provision.
+If an order from the supervisory authority is not complied with, the ministry concerned may decide that the persons and/or the institution, the institution's parent company or the parent company of the group of which the institution is a part, who are to comply with the order, shall pay a daily running fine until the matter has been rectified. An order to pay such a fine is a basis for enforcement by execution.
+@@ 48 § 10-1
+# Commencement
+The Act applies from the time the King decides. The King may bring the individual provisions into force at different times.
+From the time the Act enters into force, the Act of 10 June 1988 no. 39 on insurance activity is repealed.
+@@ 49 § 10-2
+# Transitional provisions
+The Ministry may issue further transitional provisions.
+Regulations issued pursuant to the Act of 10 June 1988 no. 39 on insurance activity apply until otherwise decided.
+@@ 50 § 1
+# Purpose
+The Act shall facilitate an open and enlightened public discourse by establishing the responsibility of public authorities for promoting and facilitating a broad range of cultural activity in line with the arm's length principle, so that everyone can have the opportunity to take part in cultural activities and experience a diversity of cultural expressions.
+@@ 51 § 2
+# Definitions
+In this Act, cultural activity means to
+a. create, produce, perform, communicate and distribute artistic and other cultural expressions,
+b. protect, promote insight into and pass on cultural heritage,
+c. take part in cultural activity,
+d. develop professional cultural knowledge and expertise.
+@@ 52 § 2a
+# Distance from political authorities
+Decisions that are mainly to be based on artistic or professional cultural judgement shall be made by persons with relevant professional expertise. Political authorities may not review or give instructions on the content of such decisions. This does not prevent overall governance through financial and legal frameworks and general objectives.
+The first paragraph does not apply to
+a. decisions based on professional judgement concerning the cultural environment, including decisions on the award of grants to measures connected with the cultural environment, or to the safeguarding of traditional crafts when the grant is connected with such measures
+b. the processing of appeals under the Public Administration Act § 28 second paragraph.
+@@ 53 § 3
+# Tasks of the State
+The State shall promote and facilitate a broad range of cultural activity throughout the country through legal, financial, organisational, informational and other relevant instruments and measures.
+The State shall design instruments and carry out measures to promote and protect a diversity of cultural expressions in accordance with international rights and obligations.
+@@ 54 § 4
+# Tasks of the county authority and the municipality
+The county authority and the municipality shall provide for financial, organisational, informational and other relevant instruments and measures that promote and facilitate a broad range of cultural activity regionally and locally.
+The county authority and the municipality shall have a written overview of the status and development needs in the cultural field and lay down overall objectives and strategies for this field in the work on plans under the Planning and Building Act chapters 8 and 11. The objectives and strategies should be suited to meeting the challenges that appear from the written overview.
+@@ 55 § 5
+# Joint tasks
+The State, the county authority and the municipality shall ensure
+a. that cultural life has predictable conditions for development,
+b. the promotion of professionalism and quality in the cultural provision and the facilitation of participation in cultural activities,
+c. that persons, organisations and institutions have access to information on schemes of financial support and on other instruments and measures.
+@@ 56 § 6
+# Commencement
+The King shall determine when the Act shall begin to apply.

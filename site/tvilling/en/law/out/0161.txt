@@ -1,0 +1,387 @@
+@@ 0 heading
+Part 1. Purpose, scope and key definitions
+@@ 1 heading
+Definitions
+@@ 2 heading
+Part 2. General provisions
+@@ 3 heading
+General rules of conduct etc.
+@@ 4 heading
+I. Market abuse, unlawful dissemination of inside information, disclosure obligations etc.
+@@ 5 heading
+II. Sale of financial instruments not owned by the seller etc.
+@@ 6 heading
+III. Unfair business methods
+@@ 7 heading
+Ongoing and periodic duty to provide information, publication etc.
+@@ 8 heading
+I. Ongoing duty to provide information
+@@ 9 heading
+II. Periodic duty to provide information etc.
+@@ 10 heading
+III. Publication etc.
+@@ 11 heading
+IV. Equal treatment
+@@ 12 heading
+Mandatory bids and voluntary bids in takeovers
+@@ 13 heading
+Prospectus requirements for offers to the public and admission to trading
+@@ 14 heading
+I. EEA prospectuses
+@@ 15 heading
+II. National prospectuses
+@@ 16 heading
+III. General provisions
+@@ 17 heading
+Implementation of the Markets in Financial Instruments Regulation and the DLT Regulation
+@@ 18 heading
+Part 3. Investment firms
+@@ 19 heading
+Application for and conditions for authorisation
+@@ 20 heading
+I. Application, rules of procedure and withdrawal
+@@ 21 heading
+II. Conditions for authorisation
+@@ 22 heading
+III. Special requirements for multilateral trading facilities and organised trading facilities
+@@ 23 heading
+IV. Growth market for small and medium-sized enterprises
+@@ 24 heading
+V. Cross-border activities and establishment of branches in another EEA State
+@@ 25 heading
+VI. Undertakings with their head office outside the EEA
+@@ 26 heading
+VII. The investment firms' compensation fund
+@@ 27 heading
+VIII Capital matters etc.
+@@ 28 heading
+The activities of investment firms etc.
+@@ 29 heading
+II. Classification of clients
+@@ 30 heading
+III. Investor protection
+@@ 31 heading
+Part 4. Regulated markets
+@@ 32 heading
+Application and conditions for authorisation for a regulated market
+@@ 33 heading
+I. Authorisation, application and withdrawal
+@@ 34 heading
+Chapter 12 Operating requirements for regulated markets
+@@ 35 heading
+Authorisation and operating requirements as a stock exchange
+@@ 36 heading
+Part 5. Data reporting services
+@@ 37 heading
+Authorisation and conditions for data reporting services
+@@ 38 heading
+Part 6. The market for commodity derivatives, emission allowances etc.
+@@ 39 heading
+Setting, reporting and enforcement of position limits
+@@ 40 heading
+Part 7. Securities settlement
+@@ 41 heading
+General provisions
+@@ 42 heading
+OTC derivatives, central counterparties and trade repositories
+@@ 43 heading
+Chapter 17A Securities financing transactions and reuse of collateral
+@@ 44 heading
+Netting of certain financial instruments
+@@ 45 heading
+Part 8. Supervision, sanctions etc.
+@@ 46 heading
+Supervision and administrative measures
+@@ 47 heading
+Supervision of investment firms with their head office in another EEA State
+@@ 48 heading
+Administrative sanctions and criminal penalties
+@@ 49 heading
+Part 9. Commencement, transitional provisions and amendments to other Acts
+@@ 50 heading
+Commencement and transitional provisions
+@@ 51 heading
+Amendments to other Acts
+@@ 52 § 1-1
+# Purpose of the Act
+The purpose of the Act is to facilitate secure, orderly and efficient trading in financial instruments and to ensure investor protection.
+@@ 53 § 1-2
+# Territorial scope of the Act
+The Act applies to activities in Norway, unless otherwise provided. The King decides to what extent the Act shall be made applicable to Norway's economic zone and to Svalbard, Jan Mayen and the dependencies.
+@@ 54 § 1-3
+# Regulations
+The Ministry may by regulations lay down further provisions on investment firms, market operators, regulated markets, data reporting services providers and market participants otherwise if this is, in special cases, necessary out of regard for secure, orderly and efficient trading in financial instruments, the protection of consumers or Norway's foreign policy interests.
+@@ 55 § 2-1
+# Investment services and investment activities
+(1) Investment services and investment activities mean:
+1. reception and transmission of orders in relation to one or more financial instruments,
+2. execution of orders on behalf of a client,
+3. dealing in financial instruments on own account,
+4. portfolio management,
+5. investment advice,
+6. underwriting of financial instruments or placing of financial instruments on a firm commitment basis,
+7. placing of financial instruments where the undertaking does not give a firm commitment,
+8. operation of a multilateral trading facility,
+9. operation of an organised trading facility.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 56 § 2-2
+# Financial instruments
+(1) Financial instruments mean:
+1. transferable securities,
+2. money-market instruments,
+3. units in collective investment undertakings,
+4. options, futures, swaps, forward rate agreements and all other derivative contracts relating to securities, currencies, interest rates, yields or emission allowances, or other derivatives, financial indices or financial measures which may be settled physically or in cash,
+5. options, futures, swaps, forward contracts and all other derivative contracts relating to commodities which must be settled in cash, or which may be settled in cash if one of the parties so wishes for a reason other than default or another event leading to termination of the contract,
+6. options, futures, swaps and all other derivative contracts relating to commodities which may be settled physically, provided that they are traded on a regulated market, a multilateral trading facility or an organised trading facility, except for wholesale energy products that are traded on an organised trading facility and must be settled physically,
+7. options, futures, swaps, forward contracts and all other derivative contracts relating to commodities and having the characteristics of other financial derivatives, which may be settled physically if not otherwise mentioned in no. 6, and which do not have a commercial purpose,
+8. derivatives for the transfer of credit risk,
+9. financial contracts for differences,
+10. options, futures, swaps, forward rate agreements and all other derivative contracts relating to climatic variables, freight rates or inflation rates or other official economic statistics, which must be settled in cash or may be settled in cash if one of the parties so wishes for a reason other than default or another event leading to termination of the contract, as well as all other derivative contracts relating to assets, rights, obligations, indices and measures not otherwise mentioned in this provision, and which have the characteristics of other financial derivatives, having regard, among other things, to whether they are traded on a regulated market, on a multilateral trading facility or an organised trading facility,
+11. emission allowances under the Greenhouse Gas Emission Trading Act.
+(2) Such instruments issued by means of distributed ledger technology as mentioned in Regulation (EU) 2022/858 Article 2 point 1 are also regarded as financial instruments under the first paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 57 § 2-3
+# Definitions relating to investment services and investment activities
+(1) Execution of orders on behalf of a client means the conclusion of agreements to buy or sell financial instruments on behalf of clients, including agreements to sell financial instruments at the time of their issuance when the issuer is the investment firm or the credit institution itself.
+(2) Dealing in financial instruments on own account means trading against the undertaking's own holdings.
+(3) Portfolio management means discretionary management of investors' portfolios of financial instruments on an individual basis and under the investor's mandate.
+(4) Investment advice means a personal recommendation to a client, on the initiative of the client or the investment firm, concerning one or more transactions relating to specific financial instruments.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 58 § 2-4
+# Definitions relating to financial instruments
+(1) Transferable securities mean those classes of securities which are negotiable on the capital market, including:
+1. shares and other securities equivalent to shares, as well as depositary receipts for such securities,
+2. bonds and other debt instruments, as well as depositary receipts for such instruments,
+3. all other securities giving the right to acquire or sell such transferable securities, or giving the right to a cash settlement determined by reference to transferable securities, currencies, interest rates or yields, commodities or other indices or other measures.
+(2) Depositary receipts mean securities which are negotiable on the capital market, which represent ownership of securities issued by a foreign issuer, and which can be admitted to trading on a regulated market and can be traded independently.
+(3) Money-market instruments mean those classes of instruments which are normally dealt in on the money market, such as treasury bills and certificates of deposit, with the exception of instruments of payment.
+(4) Exchange-traded funds mean funds of which at least one class of units or shares is traded throughout the day on at least one trading venue and with at least one market maker which takes action to ensure that the price of the fund's units or shares on the trading venue does not vary significantly from their net asset value and, where applicable, from their indicative net asset value.
+(5) Certificates mean financial instruments as mentioned in the Markets in Financial Instruments Regulation Article 2 no. 1 point 27, cf. § 8-1.
+(6) Structured finance products mean financial instruments as mentioned in the Markets in Financial Instruments Regulation Article 2 no. 1 point 28, cf. § 8-1.
+(7) Derivatives mean financial instruments as mentioned in the first paragraph no. 3 and § 2-2 first paragraph nos. 4 to 10.
+(8) Commodity derivatives mean financial instruments as mentioned in the first paragraph no. 3 which relate to a commodity or an underlying instrument as mentioned in § 2-2 first paragraph no. 10, or financial instruments as mentioned in § 2-2 first paragraph nos. 5, 6, 7 and 10.
+(9) Agricultural commodity derivatives mean commodity derivatives relating to products mentioned in:
+1. Article 1 and Annex I Parts I to XX and XXIV/1 to Regulation (EU) No 1308/2013, or
+2. Annex I to Regulation (EU) No 1379/2013.
+(10) The Ministry may lay down supplementary regulations to this provision.
+@@ 59 § 2-5
+# Closely related parties
+A person's closely related parties mean:
+1. the spouse or a person with whom the person concerned lives in a relationship resembling marriage,
+2. minor children of the person concerned, as well as minor children of a person as mentioned in no. 1 with whom the person concerned lives,
+3. a company within the same group as the person concerned,
+4. a company in which the person concerned or anyone mentioned in no. 1, 2 or 5 has such influence as is mentioned in the Limited Liability Companies Act § 1-3 second paragraph, the Public Limited Liability Companies Act § 1-3 second paragraph or the Partnerships Act § 1-2 second paragraph,
+5. anyone with whom the person concerned must be assumed to have binding cooperation as regards making use of the rights as owner of a financial instrument, including cooperation where a bid is made difficult or prevented.
+@@ 60 § 2-6
+# Ancillary services
+(1) Ancillary services mean:
+1. safekeeping and administration of financial instruments on behalf of clients, including management of cash and collateral, as well as other management services. This does not include activity consisting in the provision and maintenance of securities accounts under Section A point 2 of the Annex to Regulation (EU) No 909/2014,
+2. granting of credit to an investor carrying out transactions in financial instruments, where the undertaking granting the credit is involved in the transaction,
+3. advice on the capital structure, industrial strategy and related matters of undertakings, as well as advice and services in connection with mergers and acquisitions of undertakings,
+4. services related to foreign exchange activities where these take place in connection with the provision of investment services,
+5. preparation and dissemination of investment recommendations, financial analyses and other forms of general recommendations relating to transactions in financial instruments,
+6. services related to underwriting,
+7. services related to the underlying of derivatives and commodity derivatives as defined in § 2-4 nos. 7 and 8, where these services are connected with investment services or ancillary services.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 61 § 2-7
+# Definitions relating to undertakings, trading venues etc.
+(1) Investment firm means an undertaking that provides one or more investment services to third parties or performs investment activities on a professional basis.
+(2) Credit institution means an undertaking as mentioned in the Financial Institutions Act § 1-5 fourth paragraph.
+(3) Market operator means a person who organises or operates a regulated market and may be the regulated market itself.
+(4) Regulated market means a multilateral system which regularly facilitates the bringing together in the system of multiple third-party buying and selling interests in financial instruments admitted to trading on the market, in accordance with objective trading rules laid down by the market itself and the requirements laid down in this Act with regulations, so that binding trades can be concluded.
+(5) Multilateral trading facility or MTF means a multilateral system which facilitates the bringing together in the system of multiple third-party buying and selling interests in financial instruments in accordance with objective trading rules, so that binding trades can be concluded.
+(6) Organised trading facility or OTF means a multilateral system which is not a regulated market or a multilateral trading facility, in which multiple third-party buying and selling interests in bonds, structured finance products, emission allowances or derivatives can interact so that binding trades can be concluded.
+(7) Stock exchange means a regulated market with authorisation under § 13-1.
+(8) Trading venue means a regulated market, a multilateral trading facility or an organised trading facility.
+(9) Multilateral system means a system in which multiple third-party buying and selling interests in financial instruments can interact in the system.
+(10) Systematic internaliser means an investment firm which, in an organised, frequent and systematic manner and on a substantial basis, deals on own account when executing client orders outside a trading venue without operating a multilateral system. Whether the trading is frequent and systematic is assessed on the basis of the number of trades the investment firm carries out on own account outside a trading venue. Whether the basis is substantial is assessed either on the basis of the size of the trading the investment firm carries out outside a trading venue compared with the investment firm's total trading in the individual financial instrument, or on the basis of the size of the trading carried out by the investment firm outside a trading venue compared with the total trading in the EEA in the individual financial instrument. Investment firms may choose to register as a systematic internaliser even if they do not satisfy the criteria in this provision.
+(11) The Ministry may lay down supplementary regulations to this provision.
+@@ 62 § 2-8
+# Other definitions
+(1) Structured deposits mean deposits where the principal shall be repaid in full at maturity and where the return may depend on:
+1. an index or a combination of indices which is not in its entirety linked to an interest rate index,
+2. a financial instrument or a combination of financial instruments,
+3. a commodity or a combination of commodities or other physical or non-physical assets, or
+4. a currency or a combination of currencies.
+(2) Market maker means a person who on a continuous basis offers to buy or sell financial instruments on own account, at prices set by that person.
+(3) Tied agent means a natural or legal person who, under the responsibility and for the account of only one investment firm, markets investment services or ancillary services, obtains assignments, receives and transmits instructions or orders in relation to investment services or financial instruments, places financial instruments or provides advice on such financial instruments or services, cf. § 10-22.
+(4) Home State means the State where the investment firm has its registered office.
+(5) Host State means an EEA State other than the home State, in which an investment firm has a branch, provides investment services or performs investment activities, or in which a regulated market gives remote members or participants access to trading.
+(6) The Ministry may lay down supplementary regulations to this provision, including definitions of other relevant expressions in the Act or regulations under the Act.
+@@ 63 § 3-1
+# The Market Abuse Regulation
+(1) The EEA Agreement Annex IX no. 29a Regulation (EU) No 596/2014 (the Market Abuse Regulation), as amended by Regulation (EU) 2016/1011 on benchmarks and Regulation (EU) 2019/2115 on promoting the use of SME growth markets, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) Where this Act refers to the Market Abuse Regulation, this means the Regulation as implemented and amended at any time under the first or fourth paragraph.
+(3) The Financial Supervisory Authority is the national supervisory authority, cf. § 19-1, and has territorial supervisory authority under the Market Abuse Regulation Article 22.
+(4) The Ministry may lay down supplementary regulations to this provision and lay down provisions by regulations on notifications to be sent to the supervisory authority in connection with delayed disclosure of inside information under the Market Abuse Regulation Article 17 no. 4 third paragraph. The Ministry may also make amendments to, including laying down exceptions from, the provisions implemented under the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 64 § 3-2
+# Application to equity certificates
+Equity certificates are to be regarded as financial instruments under the Market Abuse Regulation Article 3 no. 1 point 1. The provisions of the Market Abuse Regulation on shares apply correspondingly to equity certificates as far as they are appropriate.
+@@ 65 § 3-3
+# Persons discharging managerial responsibilities, duty to notify
+(1) Persons who live together in a relationship resembling marriage shall be regarded as equivalent to spouses under the Market Abuse Regulation Article 3 no. 1 point 26.
+(2) The Financial Supervisory Authority or the party designated by the Financial Supervisory Authority may prepare and publish lists of persons as mentioned in the Market Abuse Regulation Article 3 no. 1 point 25, stated by name and type of office or position in the company.
+(3) The Ministry may by regulations lay down provisions on the monetary threshold at which the duty to notify arises and exceptions from the duty to notify under the Market Abuse Regulation Article 19. The Ministry may also lay down provisions on a duty to send lists prepared under the Market Abuse Regulation Article 19 no. 5 to the Financial Supervisory Authority or the party designated by the Financial Supervisory Authority, and on what information shall be given about the persons listed.
+@@ 66 § 3-4
+# Clarification of personal scope
+The prohibition of insider dealing and market manipulation in the Market Abuse Regulation Article 14 letters a and b and Article 15 also applies to a natural person who, for the account of a legal person, participates in decisions to carry out such acts or omissions.
+@@ 67 § 3-4a
+# Insider lists for issuers on a growth market for small and medium-sized enterprises
+Insider lists for issuers of financial instruments admitted to trading on a growth market for small and medium-sized enterprises in Norway shall include all persons mentioned in the Market Abuse Regulation Article 18 no. 1 letter a.
+@@ 68 § 3-5
+# The Short Selling Regulation
+(1) The EEA Agreement Annex IX Regulation (EU) No 236/2012 (on short selling and certain aspects of credit default swaps (the Short Selling Regulation)), as amended by Regulation (EU) No 909/2014, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) Where this Act refers to the Short Selling Regulation, this means the Regulation as implemented and amended at any time under the first or third paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision and by regulations make amendments to, including laying down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 69 § 3-6
+# Application to equity certificates
+The provisions of the Short Selling Regulation on shares apply correspondingly to equity certificates as far as they are appropriate.
+@@ 70 § 3-7
+# Prohibition of unfair business methods
+(1) No one may use unfair business methods when trading in financial instruments.
+(2) Good business practice shall be observed in approaches which are directed at the general public or at individuals and which contain an offer or an invitation to make an offer to buy, sell or subscribe for financial instruments or which otherwise have the purpose of promoting trading in financial instruments.
+(3) This provision applies to financial instruments that have a connection with Norway.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 71 § 4-1
+# Scope
+The provisions of this chapter apply to shares admitted to trading on a regulated market in an issuer with Norway as its home State. Norway shall be regarded as the home State for issuers as mentioned in § 5-4 second to fourth paragraphs. Where Norway is the host State for an issuer, the legislation of the home State applies as regards the matters regulated in this chapter.
+@@ 72 § 4-2
+# Flagging of shares and voting rights
+(1) If a shareholder's proportion of shares with attached voting rights reaches, exceeds or falls below 5 per cent, 10 per cent, 15 per cent, 20 per cent, 25 per cent, 1/3, 50 per cent, 2/3 or 90 per cent of the votes as a result of acquisition or disposal, the shareholder shall notify the issuer and the Financial Supervisory Authority or the party designated by the Financial Supervisory Authority.
+(2) The first paragraph applies correspondingly to a shareholder's proportion of the share capital.
+(3) Lending and borrowing of shares and return and receipt of lent shares shall be regarded as acquisition and disposal under this section.
+(4) The provisions of this chapter, and regulations laid down pursuant to provisions of this chapter, apply correspondingly to equity certificates.
+(5) The Ministry may by regulations lay down further rules on flagging under this section.
+@@ 73 § 4-3
+# Flagging of other financial instruments
+(1) The duty to send notification under § 4-2 first paragraph applies correspondingly to a person who directly or indirectly holds, acquires or disposes of
+1. financial instruments which on maturity give the holder an unconditional right to acquire, or a right to acquire at the holder's own discretion, already issued shares to which voting rights are attached,
+2. financial instruments which are not covered by no. 1, but which are linked to shares mentioned in no. 1 and have a similar economic effect to financial instruments mentioned in no. 1, regardless of whether they give a right to physical or financial settlement.
+(2) The following shall be regarded as financial instruments under the first paragraph:
+1. transferable securities,
+2. options,
+3. futures,
+4. swaps,
+5. forward rate agreements,
+6. contracts for differences,
+7. all other contracts or agreements with similar economic effects which may be settled physically or financially.
+(3) The number of voting rights shall be calculated on the basis of the total nominal number of shares underlying the financial instrument. If the financial instrument provides exclusively for financial settlement, the number of voting rights shall be calculated on a delta-adjusted basis by multiplying the nominal number of underlying shares by the delta of the instrument. All financial instruments relating to the same underlying issuer shall be aggregated and notified. Only long positions shall be taken into account in the calculation of voting rights. Long positions shall not be netted against short positions relating to the same underlying issuer.
+(4) If a holder, acquirer or disposer has given notification under the first paragraph, notification shall be given again if the person concerned has acquired the underlying shares and such an acquisition results in the total number of voting rights reaching or exceeding the thresholds laid down in § 4-2 first paragraph.
+(5) The Ministry may by regulations lay down further rules on flagging under this provision, including the calculation under the third paragraph.
+@@ 74 § 4-4
+# Flagging as a result of other circumstances
+(1) The duty to send notification under § 4-2 first paragraph applies correspondingly to voting rights which the party subject to the flagging duty holds in the following situations:
+1. voting rights held by a third party with whom the party subject to the flagging duty has undertaken by agreement to pursue a long-term, common strategy, through coordinated exercise of voting rights,
+2. temporary transfer of voting rights to the party subject to the flagging duty for consideration,
+3. shares with voting rights which the party subject to the flagging duty receives as collateral, and where the party subject to the flagging duty may exercise voting rights at its own discretion and declares that it intends to vote for the shares,
+4. shares with voting rights in which the party subject to the flagging duty has been given rights in perpetuity,
+5. shares with voting rights which the party subject to the flagging duty receives for deposit, and where the party subject to the flagging duty may, in the absence of instructions, vote for the shares at its own discretion,
+6. shares with voting rights which a third party holds in its own name on behalf of the party subject to the flagging duty,
+7. grant or revocation of a proxy without instructions to the party subject to the flagging duty.
+Holdings of shares shall be calculated both on the conclusion and on the termination of such agreements, including on the grant and revocation of a proxy.
+(2) The duty to send notification under § 4-2 first and second paragraphs and § 4-3 first paragraph also applies to a natural or legal person who has the right to acquire, dispose of or exercise voting rights which are held or may be exercised under the first paragraph nos. 1 to 4 by a controlled undertaking.
+(3) Controlled undertaking under the second paragraph means an undertaking in which the natural or legal person
+1. holds the majority of the voting rights,
+2. has the right to appoint or remove the majority of the members of the administrative, management or supervisory body and is at the same time a shareholder or participant in the undertaking,
+3. is a shareholder or participant and alone controls the majority of the shareholders' and participants' voting rights under an agreement concluded with other shareholders or participants in the undertaking, or
+4. has the right to exercise, or actually exercises, dominant influence or control.
+The right to appoint and remove members of bodies as mentioned in no. 2 includes rights held by any other undertaking controlled by the shareholder, and rights held by a natural or legal person acting on behalf of the shareholder, or on behalf of another undertaking controlled by the shareholder, even if the person concerned acts in his or her own name.
+(4) The duty to notify under § 4-2 first paragraph also applies to natural or legal persons who directly or indirectly hold shares on behalf of others in their own name.
+(5) The provision in § 4-2 first and second paragraphs applies correspondingly to changes resulting from corporate events.
+(6) The Ministry may by regulations lay down rules on flagging as a result of other circumstances, including consolidation. Exceptions from the rules in this provision may be made by regulations.
+@@ 75 § 4-5
+# Exceptions from the flagging duty
+(1) The duty to send notification under §§ 4-2 and 4-3 does not apply to
+1. acquisitions made exclusively to ensure completion of settlement within a period of two trading days after the trade is executed,
+2. a market maker's acquisition or disposal of a significant holding that reaches or exceeds the threshold of 5 per cent, when it acts as market maker, provided that the market maker does not influence the management of the company or exert influence on the issuer to buy such shares or rights or support the share price
+(2) Shares or exposures as mentioned in § 4-3 first paragraph in the trading book of an investment firm or a credit institution shall not be included in the institution's holdings if the institution does not exercise the voting rights or otherwise use them to influence the management of the company, and the shares or the exposure in the trading book each do not exceed the threshold of 5 per cent.
+(3) A market maker who trades shares or rights to shares in an issuer with Norway as its home State shall without undue delay notify the Financial Supervisory Authority if the market maker wishes to use the exception in the first paragraph no. 2. The market maker shall state which issuers this concerns. Corresponding notification shall be given on cessation of the activity as market maker.
+(4) The Ministry may by regulations lay down rules on exceptions from the flagging duty in §§ 4-2 and 4-3.
+@@ 76 § 4-6
+# Aggregation
+(1) The duty to send notification under §§ 4-2 to 4-4 applies correspondingly when the number of voting rights directly or indirectly held by a natural or legal person under §§ 4-2 and 4-4, added together with the number of voting rights relating to financial instruments directly or indirectly held under § 4-3, reaches, exceeds or falls below the thresholds laid down in § 4-2 first paragraph.
+(2) The Ministry may by regulations lay down further rules on aggregation.
+@@ 77 § 4-7
+# Time limit for notification
+(1) Notification under this chapter shall be given immediately, but no later than the opening of the regulated market on the second trading day, after an agreement on acquisition or disposal has been concluded, or after the party subject to the duty to notify becomes aware of or should have become aware of an acquisition, disposal or other circumstance that causes the duty to notify to arise.
+(2) The Ministry may by regulations lay down rules on the time limit for notification, including making exceptions from the provisions in the first paragraph.
+@@ 78 § 4-8
+# Requirements for notification
+(1) The Ministry may by regulations lay down rules on requirements for notification under §§ 4-2 to 4-7.
+(2) The Financial Supervisory Authority or the party designated by the Financial Supervisory Authority shall publish notifications under §§ 4-2 to 4-7 in accordance with the rules in § 5-12.
+(3) Notification under this chapter may be given in Norwegian or English.
+@@ 79 § 5-4
+# Scope
+(1) §§ 5-5 to 5-10 apply to issuers of transferable securities admitted to trading on a regulated market when Norway is the home State under this provision.
+(2) Norway is the home State for an issuer from the EEA that has its registered office here, if the issuer
+1. has issued shares, or
+2. has issued debt instruments with a denomination per unit of less than 1,000 euros, or an equivalent value in another currency.
+(3) Norway is the home State for an issuer from a country outside the EEA that has issued transferable securities as mentioned in the second paragraph no. 1 or 2, if the securities are admitted to trading on a Norwegian regulated market and the issuer has chosen Norway as its home State, until a new home State has been chosen and published under the fifth and sixth paragraphs.
+(4) Norway is the home State for an issuer not covered by the second and third paragraphs, if the issuer has chosen Norway as its home State. Such an issuer must either have its registered office in Norway or have its transferable securities admitted to trading on a Norwegian regulated market. The choice of Norway as home State under this provision shall apply for at least three years, unless the transferable securities are no longer admitted to trading on a regulated market or a new home State has been chosen and published under the fifth and sixth paragraphs.
+(5) An issuer as mentioned in the third and fourth paragraphs which no longer has securities admitted to trading on a Norwegian regulated market, but which has its securities admitted to trading on a regulated market in one or more other EEA States, may choose a new home State from among one of these States or the State where the issuer has its registered office in the EEA.
+(6) An issuer shall publish its home State under the second to fifth paragraphs in the same manner as mentioned in § 5-12. In addition, the issuer shall disclose its home State to the supervisory authorities in the home State, the host State or host States and the State where the issuer has its registered office in the EEA.
+(7) If issuers as mentioned in the third and fourth paragraphs do not publish their home State within a time limit of three months from the date on which the issuer's transferable securities are first admitted to listing on a regulated market, the issuer shall have Norway as its home State until any subsequent choice of another EEA State has been published by the issuer.
+(8) Norway is the host State for an issuer with another EEA State as its home State whose transferable securities are admitted to trading on a Norwegian regulated market. Issuers with Norway as their host State shall follow the legislation of the home State as regards the matters regulated in §§ 5-5 to 5-10.
+(9) §§ 5-5 to 5-10 do not apply to a State, a regional or local authority in a State, an international public body or organisation of which at least one EEA State is a member, an EEA central bank and the European Central Bank, or the European Financial Stability Facility and corresponding mechanisms established to offer temporary financial assistance to States that have the euro as their currency. Nor do §§ 5-5 to 5-10 apply to issuers that only issue debt instruments with a denomination of at least 100,000 euros or an equivalent amount in another currency, or to issuers of units in securities funds. The Ministry may by regulations make further exceptions from §§ 5-5 to 5-10, and issue rules on the application of the Act to securities funds.
+(10) Unless otherwise provided by the individual provision, §§ 5-5 to 5-14 and rules laid down pursuant to these provisions apply correspondingly to equity certificates as far as appropriate.
+(11) The Ministry may lay down further provisions on scope by regulations, including rules on publication of the choice of home State under the fourth paragraph.
+@@ 80 § 5-5
+# Annual report
+(1) The issuer shall prepare an annual report in accordance with provisions laid down in and pursuant to this Act. The annual report shall be published no later than four months after the end of the financial year. The issuer shall ensure that the annual report remains public for at least ten years.
+(2) The annual report shall include audited annual accounts and a directors' report. The annual report shall in addition contain statements from the persons responsible at the issuer, with a clear indication of their names and roles, on the following matters:
+a. that the annual accounts, to the best of their belief, have been prepared in accordance with applicable accounting standards and that the information in the accounts gives a true and fair view of the assets, liabilities, financial position and results of the undertaking and the group,
+b. that the directors' report gives a true and fair overview of the development, results and position of the undertaking and the group, together with a description of the most central risk and uncertainty factors facing the undertakings, and
+c. that the directors' report, where this is required, has been prepared in accordance with standards for sustainability reporting laid down pursuant to the Accounting Act § 2-6, and in accordance with rules laid down pursuant to the Taxonomy Regulation Article 8 no. 4.
+(3) If the issuer shall prepare consolidated accounts under the Accounting Act § 3-2 third paragraph or the legislation of an EEA State, the audited annual accounts shall consist of consolidated accounts prepared in accordance with Regulation (EC) No 1606/2002, cf. the Accounting Act § 3-9 first and second paragraphs. The company accounts of the parent company shall be prepared in accordance with the legislation of the EEA State where the parent company has its registered office. If the issuer is not required to prepare consolidated accounts, the audited annual accounts shall consist of accounts prepared in accordance with the legislation of the EEA State where the issuer has its registered office.
+(4) The directors' report shall be prepared in accordance with the Accounting Act §§ 2-2 to 2-7 or the legislation of an EEA State, and shall include information to be given under rules laid down pursuant to the Taxonomy Regulation Article 8 no. 4. If the issuer shall prepare consolidated accounts, this also applies to the directors' report for the group.
+(5) The annual accounts shall be audited and the auditor shall give an opinion on the directors' report in accordance with the Auditors Act or national legislation of an EEA State. The signed auditor's report shall be published together with the annual report.
+(6) Mandatory sustainability reporting in the directors' report shall be assured in accordance with the Auditors Act or the legislation of an EEA State. The assurance report shall be published together with the annual report.
+(7) If the auditor in the auditor's report has given an adverse or qualified opinion, or the auditor has pointed out a matter by way of an emphasis of matter or has given information on other matters of which users should be made aware, notification of this shall be sent to the Financial Supervisory Authority and the regulated market concerned as soon as the auditor's report has been received by the issuer. Such notification shall also be sent if there is a corresponding conclusion or mention in the assurance report as mentioned in the sixth paragraph.
+(8) If the corporate assembly or the supervisory board has material objections to the board's proposal for annual accounts and directors' report, or the general meeting does not adopt the annual accounts and the directors' report, notification of this shall be published under § 5-12 immediately after the consideration of the matter has been concluded.
+(9) The Ministry may by regulations lay down rules on the content, preparation, publication and reporting format of annual reports and on responsible persons as mentioned in the second paragraph. The Ministry may also lay down regulations on requirements for auditing, choice of auditor and audit committee.
+@@ 81 § 5-5a
+# Reporting on payments to governments etc.
+Issuers that carry on activities in the extractive industry shall prepare and publish an annual report with information on their payments to governments at country and project level. The same applies to issuers that carry on logging in non-planted forests. The directors' report shall state where the report has been published.
+The issuer's annual report shall contain a statement from the persons responsible at the issuer, with a clear indication of name and job title, that the report under the first paragraph, to the best of their belief, has been prepared in accordance with the requirements in this provision with associated regulations.
+The duty to prepare an annual report under the first paragraph first and second sentences does not apply to an issuer that prepares an annual report under equivalent foreign rules. The same exception applies if information under the first paragraph first sentence is included in the parent company's annual report on the group's payments to governments prepared as consolidated reporting under the rules in this section with associated regulations or under equivalent foreign rules.
+The Ministry may by regulations lay down that the reporting duty under the first paragraph shall apply only to issuers above a given size and payments above given thresholds, and lay down other exceptions from the first paragraph. The Ministry may by regulations also lay down that the report shall contain information other than payments to governments, what is regarded as equivalent foreign rules, and issue further rules on definitions, publication and consolidated reporting.
+@@ 82 § 5-6
+# Half-yearly report
+(1) The issuer shall prepare a half-yearly report for the first six months of the financial year in accordance with provisions laid down in and pursuant to this Act. The half-yearly report shall be published as soon as possible and no later than two months after the end of the accounting period. The issuer shall ensure that the half-yearly report remains public for at least ten years.
+(2) The half-yearly report shall contain:
+1. a condensed set of financial statements (half-yearly accounts),
+2. a half-yearly management report, and
+3. statements from the persons responsible at the issuer, with a clear indication of name and job title, that
+a. the half-yearly accounts, to the best of their belief, have been prepared in accordance with applicable accounting standards and that the information in the accounts gives a true and fair view of the assets, liabilities, financial position and results as a whole of the undertaking and the group, and that
+b. the half-yearly management report, to the best of their belief, gives a true and fair overview of the information mentioned in the fourth paragraph.
+(3) An issuer that has a duty to prepare consolidated accounts under the Accounting Act § 3-9 first and second paragraphs, under national legislation implementing Regulation (EC) No 1606/2002 or corresponding rules in countries outside the EEA, shall when preparing the half-yearly accounts use the international accounting standard for interim financial reporting. If the issuer is not obliged to prepare consolidated accounts, the half-yearly accounts shall at least contain condensed balance sheet figures, condensed figures for profit and loss and explanatory notes on these figures. When preparing the half-yearly accounts, the issuer shall use the same requirements for the application of principles for recognition and measurement as when preparing the annual accounts.
+(4) The half-yearly management report shall at least contain information on important events in the accounting period and their influence on the half-yearly accounts. In addition, a description shall be given of the most central risk and uncertainty factors facing the enterprise in the next accounting period. For issuers of shares, the half-yearly management report shall contain a description of material transactions of closely related parties.
+(5) If an auditor's report or a statement on a limited review by an auditor has been issued on the half-yearly report, it shall be published under § 5-12 together with the half-yearly report. If no auditor's report or statement on a limited review by an auditor has been issued on the half-yearly report, this shall be clearly stated in the half-yearly report.
+(6) The Ministry may by regulations lay down further rules on the content, presentation and publication of half-yearly reports and on responsible persons as mentioned in the second paragraph no. 3. The Ministry may by regulations lay down requirements for further interim reporting, including interim accounts, and on the content, presentation and publication of interim accounts.
+@@ 83 § 5-7
+# Issuers from countries outside the EEA
+The Ministry lays down regulations implementing Directive 2004/109/EC Article 23. The Ministry may also decide that national legislation implementing Article 10 of Directive 2004/25/EC and Articles 1 and 2 of Directive 2006/46/EC shall apply correspondingly to issuers from countries outside the EEA.
+@@ 84 § 5-8
+# Changes in share capital, rights, loans and articles of association
+(1) An issuer of shares shall immediately publish any change in the rights attached to the issuer's shares, including changes in associated financial instruments issued by the company.
+(2) An issuer of shares shall, no later than the end of each month in which a change in share capital or voting rights takes place, publish an overview of the share capital and the number of votes in the company.
+(3) An issuer other than an issuer of shares shall immediately publish any change in the rights attached to the issuer's transferable securities, including changed terms or conditions which may indirectly affect the legal position of the holder, in particular as a result of changed loan terms or interest.
+(4) Information mentioned in the first to fourth paragraphs shall be published under § 5-12.
+@@ 85 § 5-9
+# Information to shareholders etc.
+(1) An issuer of shares shall ensure that facilities and information necessary for the shareholders to be able to exercise their rights are available in Norway. An issuer of shares shall further ensure that data integrity is safeguarded.
+(2) An issuer of shares shall in the notice of a general meeting state the number of shares and voting rights, and give information on the rights of the shareholders.
+(3) An issuer of shares shall enclose with the notice a form for a proxy to vote, unless such a form is available to the shareholders on the company's website and the notice contains the information the shareholders need to gain access to the documents, including the internet address.
+(4) The Ministry may by regulations lay down further rules providing that an issuer of shares shall designate an undertaking as its representative through which a shareholder shall be able to exercise its financial rights, including on which undertakings may be used as a representative and what is regarded as financial rights.
+(5) An issuer of shares shall publish information on the allocation and payment of dividends, and on the issue of new shares, including any arrangements for allotment, subscription, cancellation and conversion.
+(6) If a decision on this has been made at a general meeting, an issuer of shares may use electronic communication when messages, notices, information, documents, notifications and the like shall be given to a shareholder, unless the shareholder has opted out of this. An issuer of shares shall clearly inform of the right to opt out of electronic communication and indicate a simple procedure for opting out.
+(7) The Ministry may by regulations lay down further rules on information to shareholders.
+@@ 86 § 5-10
+# Information to lenders etc.
+(1) The borrower shall ensure that facilities and information necessary for the lenders to be able to exercise their rights are available in Norway. The borrower shall further ensure that data integrity is safeguarded.
+(2) The borrower shall in the notice of a meeting of lenders include information on the place, time, agenda, the lender's right to participate in the meeting, payment of interest, the exercise of any conversion, exchange, subscription or cancellation rights, and on repayment of the loan.
+(3) The borrower shall enclose with the notice a proxy to vote.
+(4) The Ministry may by regulations lay down further rules providing that a borrower shall designate an undertaking as its representative through which the lenders shall be able to exercise their financial rights, including on which undertakings may be used as a representative and what is regarded as financial rights.
+(5) The meeting of lenders may be held in an EEA State other than Norway provided that the denomination per bond is at least 100,000 euros, or an equivalent amount in another currency at the time of issue, and all facilities and all information necessary for the lenders to be able to exercise their rights are made available in the EEA State in question.
+(6) § 5-9 sixth paragraph applies correspondingly to communication with lenders.
+(7) The Ministry may by regulations lay down further rules on information to lenders.

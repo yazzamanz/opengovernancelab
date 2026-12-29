@@ -1,0 +1,300 @@
+@@ 0 heading
+Pension funds and defined contribution pension undertakings
+@@ 1 heading
+Collective and individual life insurance
+@@ 2 heading
+Municipal pension schemes
+@@ 3 heading
+Joint arrangement for premium calculation for pension schemes with defined benefit company pension
+@@ 4 heading
+Transfer
+@@ 5 heading
+Non-life insurance
+@@ 6 heading
+Exemption provisions
+@@ 7 heading
+Penal provisions
+@@ 8 § 1-1
+# Scope
+The Act applies to insurance undertakings and pension undertakings that carry on activities under the Financial Institutions Act, unless otherwise provided by a provision laid down in or pursuant to this Act.
+The rules in chapter 6 on transfer also apply to banks and management companies for securities funds.
+The King may decide that this Act shall apply to pension funds (pensjonsfond) and may issue further rules on this.
+@@ 9 § 1-2
+# Geographical scope
+The Act applies on the continental shelf and in Svalbard, to the extent that Norway's obligations under international law do not provide otherwise. The King decides to what extent the Act shall be made applicable to Norway's economic zone and to Svalbard, Jan Mayen and the dependencies.
+@@ 10 § 1-3
+# Exemptions from the Act
+The King may in special cases exempt insurance undertakings or pension undertakings, and certain forms of activity carried on by such undertakings, from one or more provisions of the Act, and may set conditions for such exemptions.
+@@ 11 § 2-1
+# Pension fund. Pension scheme
+A pension fund is a self-owned institution as mentioned in the Financial Institutions Act § 7-2 third paragraph cf. § 2-16.
+A collective pension scheme as mentioned in the Financial Institutions Act § 2-16 second paragraph is regarded as a pension scheme in this chapter.
+@@ 12 § 2-2
+# Pension funds for several undertakings/employers
+Undertakings, municipalities and other employers that are entitled to establish a joint pension scheme under the Company Pensions Act chapter 12, the Defined Contribution Pensions Act chapter 10 and the Occupational Pensions Act § 7-1 or § 4-2 of this Act, may have such a joint pension scheme in a pension fund (group pension fund). The requirement of affiliation in the Company Pensions Act § 12-1, the Occupational Pensions Act § 7-1 and the Defined Contribution Pensions Act § 10-1 applies correspondingly to the establishment of a pension fund for a joint pension scheme that is not covered by these Acts.
+Two or more municipalities may agree to have their pension schemes in the same pension fund (intermunicipal pension fund). The provisions in § 4-2 second and third paragraphs apply correspondingly.
+Two or more independent undertakings may enter into an agreement to have their pension schemes in the same pension fund (joint pension fund). The agreement shall, in accordance with the rules in § 2-9, state:
+a. which undertakings are covered by the agreement,
+b. the initial capital of the joint pension fund and how large a share each undertaking shall contribute to the joint pension fund, and rules on the duty to contribute capital later,
+c. the highest body of the joint pension fund, with rules on voting rights,
+d. which forms of collective pension schemes the joint pension fund shall take over,
+e. further provisions on the consequences of the acquisition and merger of undertakings that have a pension scheme in the joint pension fund,
+f. the period of notice for undertakings that wish to withdraw from the agreement, and rules on the right to exclude an undertaking from the joint pension fund, and on the settlement in accordance with § 2-9 fourth paragraph when an undertaking leaves the joint pension fund. It shall in any event be possible to give notice of termination with three months' notice with effect from the next turn of the year,
+g. whether the same premium tariff or different premium tariffs shall be used for the various pension schemes in the joint pension fund.
+The King may issue further rules on pension schemes and pension funds covered by this section, including regulations on the right of municipalities to have a pension scheme in an intermunicipal pension fund and the right of undertakings to have a pension scheme in a joint pension fund.
+@@ 13 § 2-3
+# Organisation of the activities
+The activities and financial affairs of a pension fund shall be kept legally separate from the activities of the employer, undertaking, association or other institution that has a pension scheme in the pension fund.
+The board may enter into agreements on the performance of actuarial calculations, registration of members and rights and other specific tasks covered by the day-to-day management of the activities. An agreement on asset management may only be entered into with a bank or life insurance undertaking that is entitled to carry on activities in Norway, and with investment firms, management companies for securities funds and managers of alternative investment funds that are authorised to carry on active management.
+The board shall ensure that written guidelines for prudent asset management are in place at all times, and shall discuss the guidelines at least every year. A statement of the investment strategy shall be prepared, covering methods for measuring and managing investment risk and the allocation of assets in relation to the nature and duration of the pension obligations.
+@@ 14 § 2-4
+# Relationship to the pension schemes and the employer
+The rules of a pension scheme are laid down by agreement between the pension fund and the employer. A parent company in a group, a municipality, an association and the governing body of an association pension scheme are also regarded as an employer here.
+The provisions on collective pension schemes in the Act of 16 June 1989 no. 69 on insurance contracts apply correspondingly as far as they are appropriate. Draft rules shall be submitted to the pension fund's actuary for an opinion before the agreement is entered into.
+An employer, undertaking, association or other institution with a pension scheme in the pension fund may contribute new capital to the pension fund to ensure that its financial soundness is adequate at all times, and that the minimum requirements for initial capital and other capital are met. The same applies to employers affiliated to an association pension scheme.
+@@ 15 § 2-6
+# General rules for the activities
+The provisions on life insurance in chapter 3 with associated regulations apply correspondingly to pension funds with a permit to take over collective pension schemes that are regarded as life insurance, unless otherwise laid down in or pursuant to statute.
+For pension funds with a permit to take over collective pension schemes without an insurance element, the provisions in §§ 3-3, 3-11 to 3-13, 3-19, 3-20, 3-23 and 3-24 apply correspondingly as far as they are appropriate.
+If funds in a pension fund are to be managed as a separate investment portfolio, the agreement shall lay down how the portfolio shall be composed, rules on the right to change the portfolio and other terms that are required.
+The King may issue further rules on the activities of pension funds, including rules for the implementation and delimitation of the provisions in this section.
+@@ 16 § 2-7
+# Information requirements
+The pension undertaking shall ensure that members and pensioners in pension schemes managed by the undertaking receive general information about the pension undertaking, the rules of the pension scheme and changes to the rules.
+Information as mentioned in the first paragraph shall be publicly available.
+Members and pensioners shall on request be sent the pension undertaking's annual accounts with annual report, and the accounts for their own pension scheme if the pension undertaking manages several pension schemes. The same applies to the pension undertaking's statement of the asset management strategy.
+Information from the pension undertaking shall be in Norwegian and be given in writing in a clear and comprehensible manner. The information shall be updated regularly and made available free of charge.
+The pension undertaking may use electronic communication as long as the recipient has not opted out of such communication. The use of electronic communication must enable the recipient to store the information and allow unchanged reproduction of the stored information for use for a period of time that is sufficient for the purpose.
+The Ministry may in regulations issue further rules on information that shall be given to members, potential members and pensioners.
+@@ 17 § 2-8
+# Merger, division and termination
+Merger, division and termination of a pension fund may take place under the rules in the Financial Institutions Act chapter 12 section I or II. The King may lay down further rules on merger, division and termination.
+The provisions in the Company Pensions Act chapters 13, 14 and 15, the Occupational Pensions Act chapter 7 and the Defined Contribution Pensions Act chapters 11, 12 and 13 apply correspondingly as far as they are appropriate, unless the King in his consent under the first paragraph lays down other conditions.
+@@ 18 § 2-9
+# Special rules for joint pension funds
+The undertakings may by unanimity decide to give a particular undertaking the right to join the agreement.
+An undertaking has a right to withdraw from the joint pension fund in accordance with the provisions of the agreement, cf. § 2-2 third paragraph letter f.
+If an undertaking materially breaches its obligations in the joint pension fund, the other undertakings may decide to exclude the undertaking from the joint pension fund and set the date of termination, cf. § 2-2 third paragraph letter f.
+When an undertaking is no longer to have its pension scheme in the joint pension fund, the part of the joint pension fund's assets that relates to this undertaking on the date of termination shall be allocated to the undertaking. The undertaking shall also be allocated a part of the equity of the joint pension fund on the date of termination, calculated according to the ratio between the premium reserve or the retirement pension capital for the undertaking's members and the premium reserve or the retirement pension capital for all members of the joint pension fund. Otherwise the Company Pensions Act § 12-7, the Occupational Pensions Act § 7-1 and the Defined Contribution Pensions Act § 10-5 fourth paragraph apply correspondingly.
+In the event of a merger of several undertakings covered by a joint pension fund, or of activities in the undertakings, the provisions of the agreement on voting rights and capital matters shall be adapted to the changed circumstances. The same applies in the event of a division of an undertaking covered by the joint pension fund.
+@@ 19 § 2-10
+# Reinsurance
+A pension fund shall at all times have reinsurance that is adequate in relation to the pension fund's risk exposure and its financial position.
+The board shall ensure that there are updated guidelines for the nature and extent of the pension fund's reinsurance and that these are followed up.
+@@ 20 § 2-11
+# Requirements for organisation, activities etc. in defined contribution pension undertakings
+The provisions in §§ 2-3, 2-4 except the second paragraph second sentence, 2-7 and 2-8 apply correspondingly to defined contribution pension undertakings as far as they are appropriate.
+The provisions in the Financial Institutions Act § 16-9 and in §§ 3-3, 3-11 to 3-13, 3-20, 3-23, 3-24 and chapter 6 of this Act apply correspondingly as far as they are appropriate.
+The King may issue further rules on the organisation and activities of defined contribution pension undertakings, including rules for the implementation and delimitation of the provisions in this section.
+@@ 21 § 3-1
+# Scope and definitions
+The provisions in this chapter apply to undertakings that provide collective life insurance, individual life insurance or both, unless otherwise provided by the rules on municipal pension schemes in chapter 4 or by the rules on a joint arrangement for premium calculation for pension schemes with defined benefit company pension in chapter 5.
+Collective pension schemes established in accordance with the Company Pensions Act, the Occupational Pensions Act or the Defined Contribution Pensions Act, municipal pension schemes, and collective annuity insurance, group life insurance and other collective life insurance are regarded as collective life insurance.
+Life insurance that is not collective life insurance is regarded as individual life insurance.
+The King may issue further rules to supplement and delimit the provisions in this chapter, including further rules on what shall be regarded as, respectively, collective life insurance, municipal pension schemes, individual life insurance, paid-up policies, pension certificates, pension capital certificates, continuation insurance, single-premium insurance, contractually fixed obligations and obligations linked to the value of a separate investment portfolio.
+@@ 22 § 3-2
+# Distinction between rules on activities
+If an undertaking that carries on collective life insurance activities also carries on individual life insurance activities, the rules in this chapter with associated regulations apply to the overall activities of the company, unless otherwise provided by the second paragraph.
+The King may lay down further rules that shall apply to the undertaking's activities relating to individual life insurance contracts with contractually fixed obligations which were entered into before the date on which the provisions in this chapter enter into force, and which the undertaking has separated out as a portfolio of its own. The undertaking shall in that case keep separate accounts for this portfolio.
+The first and second paragraphs apply correspondingly to an undertaking that only carries on individual life insurance activities.
+@@ 23 § 3-3
+# Price tariffs
+The undertaking shall at all times have price tariffs for the calculation of premiums for all of the products or product combinations that the undertaking offers. The price tariffs shall state the total consideration the undertaking charges for taking over the various types of risk associated with, and for providing the various types of services included in, the different products and product combinations.
+When setting price tariffs, the undertaking shall distinguish between:
+a. the price for covering risk relating to persons,
+b. the price for managing funds relating to the insurance contracts, including the undertaking's risk for the return result,
+c. the price for managing funds in separate investment portfolios with investment choice, and where applicable consideration for a return guarantee linked to the portfolios, and
+d. the price for administrative services.
+The price tariffs may provide that the policyholder, in addition to the calculated premium for the individual contract, shall pay a contract fee at the beginning of the insurance relationship, and an early termination fee if the policyholder ends the insurance relationship before the insurance period has expired. The King may issue further rules on the size of such fees, and make exceptions from the rule in the first sentence for collective life insurance. Beyond this, the undertaking may not demand additions to the premium calculated under the price tariffs in force.
+For paid-up policies, pension certificates and pension capital certificates managed with investment choice, the undertaking may each year demand consideration for administrative services under a separate price tariff. For continuation insurance based on paid-up policies, pension certificates or pension capital certificates, price tariffs for personal risk and for management shall correspond to the price tariffs on which the paid-up policy, pension certificate or pension capital certificate in question is based. The King may issue further rules on price tariffs for continuation insurance, including exceptions from the rule in the second sentence.
+When designing the price tariffs, the undertaking shall ensure that:
+a. the undertaking's premiums will be reasonably proportionate to the risk taken over and the services provided,
+b. the undertaking's premiums will be sufficient to provide security that the obligations under contracts entered into are fulfilled, and will be adequate in view of the undertaking's finances, and
+c. there will be no unreasonable difference in treatment between products, product combinations or customer groups.
+The King may issue further rules on price tariffs. The King may also issue further rules on interest rates and other calculation elements that the undertaking may use when designing the price tariffs.
+@@ 24 § 3-4
+# Sex as a factor in the calculation of risk
+The undertaking may use sex as a factor in calculating the price for covering risk relating to persons and in calculating premiums and benefits if sex is a determining factor in the calculation of risk, and this is based on relevant and accurate actuarial and statistical data. In the case of agreements on private and voluntary insurance outside employment relationships, the use of sex as a factor in the calculation shall not lead to differences in the policyholders' premiums and benefits.
+@@ 25 § 3-5
+# Changes to price tariffs
+The undertaking may change its price tariffs, and shall in that case determine the date from which the new tariffs shall apply.
+In relation to contracts entered into, the undertaking may not make the change applicable before the first ordinary premium due date at least four months after the policyholder has received notification of the change decided.
+@@ 26 § 3-6
+# Calculation of premiums etc.
+When calculating premiums, the undertaking shall use the price tariffs in force at any time, unless otherwise provided by § 3-5 second paragraph. A demand for payment of a premium shall state which items are included in the calculation, and circumstances of significance for the premium calculation.
+The premium shall be calculated for one year at a time, and be paid in advance each year unless payment by instalments during the year has been agreed.
+The King may lay down special rules on the calculation and payment of premiums for single-premium insurance.
+@@ 27 § 3-7
+# Duty of notification and supervision of price tariffs
+The undertaking shall notify the Financial Supervisory Authority of the price tariffs set and the principles for the design of the tariffs. The same applies to changes to price tariffs. The King may issue further rules on the duty of notification.
+The Financial Supervisory Authority shall carry out checks to ensure that the price tariffs used are in accordance with the rules laid down in or pursuant to §§ 3-3 to 3-5, and that the premium calculation takes place in accordance with the rules in § 3-6.
+The Financial Supervisory Authority may prohibit the use of price tariffs that the Financial Supervisory Authority finds to be inadequate or unreasonable.
+@@ 28 § 3-8
+# The insurance capital
+In life and pension insurance, the undertaking shall keep separate customer accounts for each contract with an overview of the insurance capital. The insurance capital relating to a contract shall consist of premium reserve, pension capital, buffer fund, premium fund, contribution fund, the pensioners' surplus fund, pension adjustment fund, adjustment fund and buffer provision for pension schemes with a multi-year return guarantee.
+@@ 29 § 3-9
+# Premium reserve relating to contractually fixed obligations
+The premium reserve for contractually fixed obligations shall be calculated on the basis of the contract's actuarial basis for premium calculation. The premium reserve shall constitute the difference between the present value of the undertaking's future obligations and the present value of the undertaking's future net premiums. Additional benefits resulting from surplus added are included. Net premiums are premiums calculated as stated in § 3-6, less the price for administrative services and the price for management.
+If the interest rate for premium calculation or the biometric assumptions on which the premium calculation is based are changed, the premium reserve for obligations arising after the change is calculated on the basis of the new calculation interest rate or the new biometric calculation basis.
+The premium reserve shall each year be supplied with an amount corresponding to the savings part of the year's premium, annual return in accordance with the interest rate for premium calculation, and the amount that under the calculation basis shall annually be added to the premium reserve as a result of the lapse of the undertaking's obligation towards insured persons who have died during the year. The premium reserve shall also be supplied with surplus under the rules in § 3-18. Releases of the premium reserve, among other things as a result of payments, are deducted.
+If insured events occur during the year that give a right to payment of disability benefits or benefits to survivors, the premium reserve shall be supplied with an amount that fully corresponds to the present value of the undertaking's future obligations.
+The premium reserve shall be allocated to the individual contracts and the insured persons on the basis of the undertaking's obligations.
+The King may lay down further rules on the calculation of the premium reserve, including on the interest rate to be used in the calculation.
+@@ 30 § 3-10
+# Premium reserve for obligations linked to a separate investment portfolio
+The pension capital where the obligations are linked to the value of a separate investment portfolio shall at all times correspond to the value of the investment portfolio allocated to the contract. The share of surplus on the risk result is included.
+If a pension scheme or contract without contractually fixed retirement pension benefits gives a right to contractually fixed disability or survivors' benefits, a premium reserve shall be calculated for such obligations under the rules in §§ 3-9 and 3-19.
+@@ 31 § 3-11
+# Division of the total assets
+The undertaking's total assets shall be divided into the collective portfolio, the investment choice portfolio and the company portfolio. Each of the portfolios may be divided into several sub-portfolios.
+Assets corresponding to insurance capital relating to the undertaking's contracts with contractually fixed obligations shall be included in the collective portfolio. Obligations that are not linked to the value of a separate investment portfolio are regarded as contractually fixed obligations.
+Assets corresponding to insurance capital linked to the value of separate investment choice portfolios shall be included in the investment choice portfolio.
+Assets corresponding to insurance capital relating to contractually fixed disability and survivors' obligations shall be included in the collective portfolio even if funds relating to retirement pension benefits are placed in a separate investment portfolio. Nevertheless, this does not apply when insurance capital relating to contractually fixed disability and survivors' obligations is managed in the investment choice portfolio under the rules in the Company Pensions Act § 11-1.
+Assets that are not included in the collective portfolio or the investment choice portfolio shall be included in the company portfolio. Assets corresponding to a conditional equity contribution under § 3-19 a to cover the annual requirement for additions to the premium reserve may be included in the company portfolio.
+Premium fund, contribution fund, the pensioners' surplus fund, pension adjustment fund and adjustment fund are regarded here as part of the portfolio in which the other funds relating to the contract are included, unless it follows from the contract that the money in the fund shall be placed in another way.
+When selecting assets for the different portfolios, and when changing the composition of portfolios, the undertaking shall comply with the requirements of good business practice and ensure that there is no unreasonable difference in the treatment of customers. The undertaking shall have guidelines for the selection of assets and the changing of portfolios in order to avoid conflicts of interest arising between customers and customer groups or between customers and the undertaking. In the event of a conflict of interest between customers and the undertaking, the interests of the customers shall take precedence.
+The undertaking shall establish a system for registering which assets are included in the various portfolios at any time.
+The rules in this section do not prevent the undertaking from establishing an arrangement for overall asset management.
+The Financial Supervisory Authority may, in accordance with the provisions in this section, decide in which portfolio a contract, and funds corresponding to a provision, shall be included.
+The King may issue regulations to supplement the rules in this section.
+@@ 32 § 3-12
+# Management of the portfolios
+The funds in the collective portfolio may be managed in separate parts determined on the basis of the undertaking's risk for the return result.
+The funds in the investment choice portfolio shall be placed in separate investment portfolios for each contract in the investment choice portfolio in accordance with the requirements that follow from the contract between the undertaking and the policyholder and in accordance with rules laid down in or pursuant to statute.
+@@ 33 § 3-13
+# Allocation of return. Surplus
+Return on the management of funds placed in the collective portfolio shall annually be distributed among the contracts covered. The distribution is made according to the ratio between the insurance capital relating to each of the contracts.
+Return allocated to a contract shall, after deduction of allocation in accordance with the calculation basis for the contract, reduction of conditional equity contribution under § 3-19 a and where applicable provision for the buffer fund under § 3-19, be allocated to the contract as surplus on the return result. The same applies to the allocation of return on funds corresponding to premium fund, contribution fund, the pensioners' surplus fund, pension adjustment fund and adjustment fund. Return on funds in the risk equalisation fund is allocated to that fund.
+Return on the management of funds placed in a separate investment portfolio shall annually be allocated to the contract to which the portfolio is linked. If a return guarantee is linked to an investment portfolio, guaranteed return that is not covered by the return achieved shall be covered by the insurance undertaking. The same applies to the allocation of return on funds in premium fund, contribution fund, the pensioners' surplus fund, pension adjustment fund or adjustment fund managed in a separate investment portfolio.
+Return on funds covered by the company portfolio shall annually be allocated to the undertaking.
+The assets shall be valued in accordance with the rules laid down in the annual accounts regulations for insurance undertakings.
+The King may in regulations issue further rules on the valuation of assets.
+@@ 34 § 3-14
+# Surplus on the risk result
+The undertaking shall each year calculate the risk result separately for each group of pension schemes, other collective schemes or contracts, and individual contracts including paid-up policies, pension certificates and pension capital certificates.
+The risk premiums calculated in advance under the applicable premium calculation basis for a group, less the actual risk costs for the group, are regarded as surplus. In the calculation, the profit for the undertaking that is built into the price tariffs for risk relating to persons shall be disregarded.
+Surplus on the risk result shall annually be distributed among the individual contracts in each group according to the ratio between the risk premiums paid for the individual contract. The undertaking may nevertheless decide that up to half of the year's total surplus on the risk result shall be set aside for the risk equalisation fund.
+The King may issue further rules providing that certain types of contracts may be exempted from the provisions in the first to third paragraphs.
+@@ 35 § 3-15
+# Strengthening of the premium reserve
+The undertaking may, with the consent of the Financial Supervisory Authority, use all or part of the year's surplus under § 3-13 first paragraph and § 3-14 to increase the premium reserve for insurance obligations relating to the contracts to which the surplus would otherwise have been allocated.
+The Financial Supervisory Authority may give an undertaking consent, for a fixed number of years, to dispose of annual surpluses in accordance with the first paragraph under a plan that must have been communicated to the Financial Supervisory Authority. The Financial Supervisory Authority may set as a condition for the consent that the company transfers an amount from the company capital to the premium reserve.
+When considerations of financial soundness or the right of transfer so indicate, the Financial Supervisory Authority may order the undertaking to use all or part of the surplus as stated in the first and second paragraphs.
+Surplus that is used under the rules in the first to third paragraphs shall be added to the premium reserve for the individual contracts.
+@@ 36 § 3-16
+# Surplus allocated to paid-up policies, pension certificates and pension capital certificates with contractually fixed obligations
+The provisions in this section apply to the use of surplus under § 3-13 first and second paragraphs allocated to paid-up policies, pension certificates and pension capital certificates with contractually fixed obligations. The King may in regulations provide that the provisions in this section shall also apply to other types of contracts.
+If the undertaking's risk result is negative for a group of contracts, the contract's share of the risk result may be covered by deduction from surplus on the return result allocated to the contract.
+The undertaking has a right to up to 20 per cent of the surplus on the return result that is allocated to the contract, where applicable after deduction of the share of a negative risk result in accordance with the second paragraph. The undertaking shall lay down in its articles of association how high a percentage it shall use. Within the limitation in the first sentence, different distribution keys may be laid down on the basis of the undertaking's risk for the return result. The King may issue further rules for such surplus sharing.
+@@ 37 § 3-17
+# Negative risk result for paid-up policies, pension certificates and pension capital certificates with investment choice
+The provisions in this section apply to paid-up policies, pension certificates and pension capital certificates allocated a separate investment portfolio with investment choice. The King may in regulations provide that the provisions in this section shall also apply to other types of contracts.
+If the undertaking's risk result is negative for a group of contracts, the contract's share of the risk result may be covered by deduction from return allocated to the contract under § 3-13 third paragraph or from the value of the investment portfolio allocated to the contract.
+@@ 38 § 3-18
+# Use of surplus allocated to the contract
+When §§ 3-15, 3-16 or 3-17 do not provide otherwise, the following applies:
+a. Surplus under § 3-13 first to third paragraphs and § 3-14 allocated to contracts governed by the Company Pensions Act, the Occupational Pensions Act or the Defined Contribution Pensions Act shall be distributed under the rules on the distribution of return in those Acts.
+b. Surplus allocated to other contracts shall be used in accordance with what is laid down in the contract between the undertaking and the policyholder.
+@@ 39 § 3-19
+# Buffer fund
+To secure its obligations under contracts with contractually fixed obligations, the undertaking may set aside all or parts of the surplus on the return result for the individual contract for a buffer fund beyond the minimum requirement for the premium reserve. The same applies to contracts in a separate investment portfolio that are to secure retirement, disability and survivors' benefits under the rules in the Company Pensions Act § 11-1. The Financial Supervisory Authority may, when it finds that considerations of financial soundness so indicate, order the undertaking to set aside the surplus on the individual contract for a buffer fund.
+The undertaking's buffer fund shall be distributed among the individual contracts. The undertaking determines the year's provision for the buffer fund, cf. § 3-13 first paragraph, as a percentage of the premium reserve relating to the individual contract on the basis of the undertaking's risk for the return result. The King may in regulations issue further rules on provisions for the buffer fund, including on the right to use a different percentage for groups of contracts.
+If the return allocated to a contract under § 3-13 first paragraph in a year is negative or is not large enough to cover the annual requirement for an increase in the premium reserve under the premium calculation basis, the requirement may be met by using the buffer fund allocated to the contract.
+Funds that have been set aside for the buffer fund may in a later year be allocated to the contract as surplus.
+@@ 40 § 3-19a
+# Conditional equity contribution for contractually fixed obligations
+If the return allocated to a contract in the collective portfolio in a year is negative or is not large enough to cover the annual requirement for an increase in the premium reserve under the premium calculation basis, and the requirement cannot be met by using the buffer fund allocated to the contract either, the requirement may be met by a conditional equity contribution from the undertaking.
+For contracts that have been supplied with a conditional equity contribution, the undertaking shall use all or parts of the return added beyond allocation in accordance with the calculation basis for the contract to increase the premium reserve and correspondingly reduce the conditional equity contribution.
+On surrender or termination of the contract, the equity contribution shall be regarded as added with final effect.
+@@ 41 § 3-20
+# Premium and contribution funds etc.
+The undertaking's obligations relating to premium fund, contribution fund, buffer provision, the pensioners' surplus fund, pension adjustment fund and adjustment fund shall correspond to the value of the fund at any time.
+§ 3-19 applies correspondingly to such funds to the extent that they are to be supplied with return in accordance with the rule in § 3-13 second paragraph.
+@@ 42 § 3-21
+# Risk equalisation fund
+The risk equalisation fund may only be used to cover the annual requirement for an increase in the premium reserve for the individual contracts when the need for the increase is due to risk relating to persons.
+The risk equalisation fund shall not be distributed among the individual contracts.
+The King may issue further rules on the risk equalisation fund.
+@@ 43 § 3-22
+# Keeping of accounts. Statement of account
+In life and pension insurance, the undertaking shall open and keep an account for each insurance, which shall contain the customer accounts with an overview of the insurance capital, changes in the capital in the last year and the status of the insurance as at 31 December of the year in question. The company shall each year send the policyholder a statement of the account.
+The Ministry issues further rules on this.
+@@ 44 § 3-23
+# Pension overview for members of collective pension schemes
+Undertakings that offer collective pension schemes shall each year prepare a concise document with key information for each member. The title of the document must contain the word «pensjonsoversikt» (pension overview).
+The pension overview shall be dated and contain information about the undertaking, the pension scheme, the individual member's rights, relevant account information and expected future pension. Any changes in the information compared with the preceding year shall be clearly indicated.
+The Ministry may in regulations issue rules on what information shall be given, and on how the information shall be given.
+@@ 45 § 3-24
+# Life insurance benefits in war
+If Norway becomes involved in war, the King may decide that benefits under life insurance contracts shall only be paid in part. The King may also make other necessary changes to the life insurance contracts to cover a deficit in a life insurance undertaking as a result of war.
+@@ 46 § 4-1
+# Scope
+The provisions in this chapter apply to:
+a. pension schemes with defined benefit pension established in a life insurance undertaking or in a pension fund by a municipal employer that is bound by a basic collective agreement entered into between the employers' and employees' organisations in the municipal sector, or by a collective agreement with corresponding requirements for a pension scheme for a municipal employer,
+b. corresponding pension schemes for state health undertakings and other state undertakings,
+c. corresponding pension schemes for undertakings in which a municipality has the controlling influence or has or has had a municipal ownership interest, or which have a close connection to a municipality.
+A pension scheme covered by the first paragraph is regarded here as a municipal pension scheme.
+The Ministry may lay down further rules to supplement and delimit the provisions in this chapter.
+@@ 47 § 4-2
+# Municipal group-like relationships
+A municipality and one or more undertakings in which the municipality has a controlling influence, or several such undertakings, may establish a joint pension scheme. Undertakings in which the municipality has or has had an ownership interest, or which have a close connection to the municipality, may be included in such a joint pension scheme.
+The pension scheme may, in accordance with the provisions in § 4-6, be regarded as a joint arrangement for premium calculation. Otherwise the Company Pensions Act §§ 12-3 and 12-4 apply correspondingly as far as appropriate.
+On termination of the affiliation to the group relationship, the Company Pensions Act §§ 12-5 to 12-7 apply correspondingly.
+@@ 48 § 4-3
+# Municipal line of business
+A life insurance undertaking that carries on activities relating to both municipal and other collective pension schemes shall treat the municipal pension schemes as a separate line of business. Separate accounts shall be kept for the line of business.
+@@ 49 § 4-4
+# The year's premiums
+The annual premium for a pension scheme shall correspond to the sum of the ordinary annual premium, the adjustment premium and special single premiums for benefits for which premiums cannot be set in advance.
+Premiums are calculated under the rules in § 4-5, cf. §§ 4-7 and 4-8, in so far as the rules in § 4-6 on a joint arrangement for premium calculation do not provide otherwise.
+@@ 50 § 4-5
+# Premium calculation
+The pension scheme shall annually be supplied with a premium that under the calculation basis for the scheme is sufficient to secure the right to pension that the members will accrue during the year, with the addition of the year's risk premiums and costs of services (ordinary annual premium). The premium for each year is calculated at the beginning of the year and later in the year in step with wage growth.
+The pension scheme shall in addition each year be supplied with a premium to cover the upward adjustment during the year of accrued pension rights and current pensions (adjustment premium). The adjustment premium is calculated at the time of the upward adjustment on the basis of wage growth during the year and the adjustment of pensions in payment and accrued right to pension for members who have left their position without a right to payment of pension, in accordance with the change in the National Insurance basic amount.
+The pension scheme shall also each year be supplied with a premium to cover other pension rights that the members may acquire during the year, and for which premiums cannot be set in advance on the basis of actuarial calculations. Such a premium is calculated at the time the pension rights arise.
+When calculating premiums under the rules in this section, a deduction shall be made in the pension benefits for the benefits that, on the basis of the rules for the National Insurance scheme in force at any time, may be assumed to be paid from the National Insurance scheme (calculated National Insurance). The Ministry may issue further rules on the determination of calculated National Insurance.
+@@ 51 § 4-6
+# Joint arrangement for premium calculation
+The provisions in § 4-5 do not prevent the establishment of joint arrangements consisting of several pension schemes, so that the premium for the individual pension schemes included in a joint arrangement is determined by a calculation based on principles that will counteract the pension costs for the individual members for corresponding pension rights varying with the members' sex and age.
+A joint arrangement established under the first paragraph shall each year be supplied with premiums corresponding to the sum of the ordinary annual premium determined by actuarial calculations for all pension schemes included in the joint arrangement. The individual pension scheme's share of the total ordinary annual premium to the joint arrangement is calculated on the basis of the ratio between the total pension basis for the members of each of the pension schemes, unless it is laid down in the insurance terms for the pension schemes in the joint arrangement that the calculation shall instead be made on the basis of gross retirement pension benefit less calculated benefit from the National Insurance scheme for all members of each of the pension schemes. Costs of services may be calculated and charged separately for each pension scheme.
+If an employee is admitted as a member of a pension scheme during an insurance year, the pension scheme is charged an additional premium for the part of the year that then remains. The addition shall be calculated on the basis of the pension scheme's share of the total ordinary annual premium to the joint arrangement and the percentage increase in the pension scheme's total basis for the calculation of premiums under the second paragraph second sentence that the new member represents. Deviations from the actuarially calculated premium are included in the calculation of the ordinary annual premium to the joint arrangement in the following year.
+If a new pension scheme is admitted to a joint arrangement during an insurance year, the ordinary annual premium for the pension scheme for the rest of the year shall be calculated on the basis of the total ordinary annual premium to the joint arrangement calculated for that year, and the percentage increase in the total basis for the calculation of premiums under the second paragraph second sentence that the pension scheme entails.
+It shall be laid down in the insurance contract whether the adjustment premium as mentioned in § 4-5 second paragraph shall be calculated separately for each pension scheme or wholly or partly by average calculation. In the case of separate calculation, the adjustment premium shall be calculated for each pension scheme in the joint arrangement on the basis of the percentage increase in the premium reserve for the pension scheme that is required as a result of the upward adjustment of the members' accrued pension rights on the basis of wage growth. The adjustment premium for the upward adjustment of pensions in payment and of accrued right for employees who have left their position without a right to payment of pension shall be calculated in relation to the part of the premium reserve that secures such pension rights. In the case of average calculation, the joint arrangement shall each year be supplied with adjustment premiums corresponding to the sum of annual adjustment premiums under § 4-5 second paragraph for all pension schemes included in the joint arrangement. The individual pension scheme's share of the total adjustment premium to the joint arrangement is calculated on the basis of the ratio between the total premium reserve for each of the pension schemes at the time of the upward adjustment of the pension rights. Costs of services may be calculated and charged separately for each pension scheme.
+It shall be laid down in the insurance contract whether premiums as mentioned in § 4-5 third paragraph shall be calculated separately for each pension scheme or wholly or partly by average calculation as mentioned in the second paragraph.
+The Ministry may lay down further rules on joint arrangements for premium calculation.
+@@ 52 § 4-7
+# Premium calculation on the basis of linear accrual etc.
+When calculating the premiums of the pension schemes, it shall be assumed that the members' right to pension is accrued linearly from the time of membership of the pension scheme until a retirement age of 67 years or another special age limit. If earlier period of service from a state or other municipal pension scheme is to be included, the time of membership is reckoned from a correspondingly earlier time.
+The Company Pensions Act § 9-3 applies correspondingly.
+If a member makes use of a right to leave with a right to payment of pension before reaching retirement age, an additional premium as mentioned in § 4-5 third paragraph shall be demanded.
+@@ 53 § 4-8
+# Change in the assumptions for the actuarial calculation basis
+If it proves that the deduction in the pension benefits for benefits paid by the National Insurance scheme is smaller than assumed in the premium calculation, an additional premium shall be calculated under § 4-5 third paragraph to cover the difference. This also applies if the reason is a change in the rules for the National Insurance scheme that entails that the benefits from the National Insurance scheme are reduced or will be reduced. If the deduction for benefits from the National Insurance scheme is larger than assumed in the premium calculation, the excess premium reserve shall be added to the premium fund.
+If it otherwise proves that material assumptions for the calculation basis used in the calculation of premiums in earlier years fail, a new calculation basis and where applicable changed terms for the pension scheme shall be laid down. A reservation of the right to change the premium in such cases shall appear from the terms of the pension scheme.
+The Company Pensions Act § 9-5 first and second paragraphs apply correspondingly.
+@@ 54 § 4-9
+# Payment of premium
+If the premium for an insurance year is not paid by the end of the year or by the expiry of another time limit set in a new premium notice under the Insurance Contracts Act § 14-2, the increase in the insurance obligations that the unpaid premium was to cover lapses. The members of the pension scheme or pension schemes shall in that case be notified of this. Nevertheless, repayment of pension overpaid may not be demanded as a result of such lapse.
+The Ministry may lay down further rules on the payment of premiums.
+@@ 55 § 4-10
+# Minimum requirement for the premium reserve
+The premium reserve for the pension scheme shall at all times be so large that under the actuarial calculation basis for the scheme it is sufficient to secure the right to accrued pension for the members, including the right to disability pension and survivor's pension.
+The premium reserve for a pension scheme shall at least correspond to the sum of the premium reserves needed under the calculation basis to secure the right to accrued pension for each individual member of the pension scheme, including premium reserve accrued by employees who have left their position. Nevertheless, this does not apply to the premium reserve for a former employee who has the period of service included in another scheme if the associated premium reserve has been transferred. For a member who has had a period of service from another pension scheme included, cf. § 4-7 first paragraph, without transfer of the associated premium reserve, a deduction shall be made corresponding to the premium reserve that will be sufficient to secure the right to pension accrued through such included period of service.
+When calculating the premium reserve, a deduction shall be made in the pension benefits for the benefits that, on the basis of the rules for the National Insurance scheme in force at any time, may be assumed to be paid by the National Insurance scheme, cf. § 4-5 fourth paragraph.
+When calculating the premium reserve, a deduction shall also be made for insurance obligations that have lapsed under § 4-9.
+@@ 56 § 4-11
+# The pension scheme's insurance capital
+The pension scheme's insurance capital consists of the premium reserve, buffer fund, premium fund, and where applicable buffer provision for pension schemes with a multi-year return guarantee.
+@@ 57 § 4-12
+# Control over the pension scheme's funds
+The pension scheme's funds shall be kept separate from the policyholder's funds. The funds are not liable for the policyholder's obligations and may not, by charging or in any other way, be used to secure or to satisfy the policyholder's creditors.
+The funds may not be used to pay pensions or other benefits to employees who have not been admitted as members.
+For premium funds relating to the pension scheme, the Company Pensions Act §§ 10-2 to 10-4 apply correspondingly as far as they are appropriate.
+@@ 58 § 4-13
+# Asset management
+The pension scheme's funds shall be managed in accordance with the rules for asset management in life insurance undertakings and pension funds that apply at any time, unless otherwise provided by § 4-15.
+Return on funds relating to the premium fund shall annually be added to the premium fund.
+@@ 59 § 4-14
+# Surplus
+Surplus added to the pension scheme shall be credited to the policyholder and transferred to the pension scheme's premium fund.
+Surplus on premium reserve relating to pension in payment or relating to a deferred pension right for a former employee shall nevertheless be added to the premium reserve if the pension benefit or the pension right is not adjusted in accordance with the annual change in the National Insurance basic amount.

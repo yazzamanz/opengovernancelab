@@ -1,0 +1,191 @@
+@@ 0 heading
+Chapter 2. Contained use of genetically modified organisms
+@@ 1 heading
+Chapter 3. Deliberate release of genetically modified organisms
+@@ 2 heading
+Chapter 3a. Cloning
+@@ 3 heading
+Chapter 4. Implementation of the Act. Enforcement provisions
+@@ 4 heading
+Chapter 5. The Norwegian Biotechnology Advisory Board
+@@ 5 heading
+Chapter 6. Final provisions
+@@ 6 § 1
+# Purpose of the Act
+The purpose of this Act is to ensure that the production and use of genetically modified organisms and the production of cloned animals take place in an ethically and socially justifiable manner, in accordance with the principle of sustainable development and without harmful effects on health and the environment.
+@@ 7 § 2
+# Substantive scope of the Act
+The Act applies to the production and use of genetically modified organisms. The Act also applies to the production of cloned vertebrates and crustaceans. The provisions of the Act on genetically modified organisms also apply to substances and products that consist of or contain genetically modified organisms.
+The Act does not apply to human beings at any stage of development. The Act nevertheless applies to genetically modified human cells that are grown in culture.
+The Act does not apply to the production of genetically modified organisms by means of mutagenesis or cell fusion (including protoplast fusion) of plant cells from organisms that can exchange genetic material by traditional breeding methods.
+The Act nevertheless applies if the production takes place by means of techniques that involve the recombination of nucleic acid molecules or the use of genetically modified organisms covered by this Act.
+Unless the intention is to produce a cloned individual, the Act does not apply to the cloning of genes, cells and tissue.
+The Act does not apply to the production of non-genetically modified cloned animals that may also occur as a result of natural biological processes.
+@@ 8 § 3
+# Territorial scope of the Act
+The Act applies in the realm, including Svalbard and Jan Mayen. The Act further applies to the Norwegian dependencies in the Antarctic, within the economic zone of Norway and on the Norwegian part of the continental shelf.
+@@ 9 § 3a
+# Duty to notify on the establishment of Norwegian genetic engineering activities abroad
+The King may issue regulations on a duty to notify for Norwegian persons or companies that establish genetic engineering activities abroad. Genetic engineering activities here means activities that fall within the substantive scope of the Act, cf. § 2.
+@@ 10 § 4
+# Definitions
+In this Act, the following definitions apply:
+a. micro-organisms: any cellular or non-cellular microbiological entity that is capable of reproducing or of transferring genetic material, including viruses, viroids and animal and plant cells in culture
+b. organism: any biological entity that can reproduce or transfer genetic material,
+c. genetically modified organism (GMO): an organism, with the exception of human beings, in which the genetic material has been altered in a way that does not occur by natural reproduction or natural recombination
+d. cloned animal: an animal that has hereditary material identical or virtually identical to that of another animal
+e. cloning of animals: any technique for the production of animals with identical or virtually identical hereditary material.
+Techniques that give rise to a genetically modified organism under the first paragraph letter c include, among others:
+1. techniques that involve the recombination of nucleic acids, and techniques that include the formation of new combinations of genetic material by the insertion of nucleic acid molecules, produced by any means whatsoever outside an organism, into a virus, bacterial plasmid or other vector system, and their introduction into a host organism in which they do not naturally occur but in which they are capable of continued reproduction
+2. techniques that involve the direct introduction into an organism of hereditary material made outside the organism, including micro-injection, macro-injection and micro-encapsulation
+3. cell fusion techniques (including protoplast fusion) or hybridisation techniques in which living cells with new combinations of heritable genetic material are formed by the fusion of two or more cells by means of methods that do not occur naturally.
+Unless the techniques involve the use of recombinant nucleic acid molecules or genetically modified organisms, the following techniques do not give rise to a genetically modified organism under the first paragraph letter c:
+a. in vitro fertilisation,
+b. natural processes such as conjugation, transduction, transformation,
+c. induction of polyploidy.
+@@ 11 § 5
+# Definition
+Contained use means any operation in which genetically modified organisms are produced, grown, stored, destroyed or used in any other way, in a closed system in which physical containment measures are employed, where relevant in combination with other special containment measures, to limit the contact of the organisms with human beings and the environment so that these are ensured a high level of safety.
+@@ 12 § 6
+# Safety measures in contained use
+Contained use shall take place in laboratories and installations that are approved under the second paragraph, and in accordance with good microbiological practice. The user shall ensure that the necessary safety measures are taken to prevent harmful effects on health and the environment, including measures to limit harmful effects in the event of unintended release of genetically modified organisms. Records shall be kept of all contained use of genetically modified organisms.
+Laboratories and other installations for contained use of genetically modified organisms shall be approved by the King.
+The King may issue regulations on safety measures in contained use and on the more detailed content of the duty to keep records.
+The King may by regulations make exceptions from rules in this provision for specified forms of teaching activities.
+@@ 13 § 7
+# Duty to notify or approval
+Contained use of genetically modified organisms shall be notified or approved in accordance with regulations issued by the King. Exceptions may be made in the regulations for specified forms of teaching activities.
+Irrespective of regulations under the first paragraph, approval is required for the following forms of contained use:
+a. genetic modification of vertebrates that involves heritable changes, unless it concerns experiments that are approved under the Animal Welfare Act § 13
+b. transfer of human genetic material to animals, plants or micro-organisms that does not take place in the context of research or experiments in order to map the structure, properties and functions of the hereditary material
+c. production and use of genetically modified organisms for placing on the market or other commercial exploitation.
+The King may in regulations decide that production as mentioned in letter c shall, for particular types or quantities of genetically modified organisms, instead be subject to a duty to notify.
+The rules on the duty to notify and the requirement of approval under this provision do not apply to the production and use of animal hybrid cells for the production of monoclonal antibodies or for the isolation of chromosomes and chromosome fragments.
+@@ 14 § 8
+# Impact assessment for contained use
+The King may require that a person who applies for approval of contained use shall arrange for an impact assessment to clarify the consequences of unintended releases of genetically modified organisms. § 11 first paragraph second sentence and second paragraph apply correspondingly.
+@@ 15 § 9
+# Definition
+Deliberate release means any production and use of genetically modified organisms that is not regarded as contained use under § 5.
+The following, among others, are regarded as deliberate release under the Act:
+a. deliberate release of genetically modified organisms for research purposes (field trials)
+b. deliberate release of genetically modified organisms for commercial purposes, for clean-up purposes, etc.
+c. use of genetically modified organisms in greenhouses, aquaculture facilities, animal housing, etc., unless these are approved for contained use as part of an approved laboratory or other installation
+d. routine discharges of genetically modified organisms from contained use
+e. disposal of waste containing living genetically modified organisms
+f. placing on the market of a product that consists of or contains genetically modified organisms
+g. import of genetically modified organisms
+h. transport of genetically modified organisms
+i. export.
+@@ 16 § 10
+# Requirement of approval
+Deliberate release of genetically modified organisms may only take place after approval by the King. Deliberate release as mentioned in § 9 letters a, b, c and f shall as a general rule only be able to take place step by step. A product may not be approved for placing on the market until it has been satisfactorily tested in the natural environments that will be affected by the planned use. Approval is not required for other deliberate release of a product that is approved for placing on the market under this provision.
+Deliberate release of genetically modified organisms may only be approved when there is no danger of harmful effects on the environment and health. In the decision, substantial weight shall moreover be given to whether the deliberate release is of benefit to society and is suited to promoting sustainable development.
+Deliberate release as mentioned in § 9 letter a may be approved without any assessment of ethics, benefit to society or sustainability.
+In the case of an application for clinical trials of medicinal products on human beings, no assessment of ethics, benefit to society or sustainability shall be made under this Act.
+The King may by regulations decide that deliberate release as mentioned in § 9 letters g and h may take place without prior approval when specified conditions are met, e.g. conditions on special packaging and labelling of products. It may be decided that such deliberate release shall instead be subject to a duty to notify.
+Approval or notification of export is not required, unless otherwise provided by regulations issued by the King.
+The King may in regulations decide that particular types of genetically modified organisms may be released into particular environments without approval under the first paragraph first sentence. Such deliberate release shall instead be subject to a duty to notify.
+@@ 17 § 10a
+# Approval of a product that is approved in another EEA country
+Approval is not required for the placing on the market of a product that is approved for placing on the market in another EEA country under the rules laid down in the EEA Agreement Annex XX point 25d (Council Directive 2001/18/EC). The authorities under this Act may prohibit or restrict placing on the market that entails a risk to health or the environment, or that is otherwise contrary to the purpose of this Act. The product may lawfully be placed on the market in Norway until the Norwegian authorities impose a prohibition, if any.
+@@ 18 § 11
+# Impact assessment
+An application for approval of a deliberate release under § 10 shall contain an impact assessment to clarify the risk of harmful effects on health and the environment and other consequences of the deliberate release. The King may in regulations lay down provisions on, among other things, the content of the assessment and on exceptions from the duty to carry out an assessment.
+The King may, in addition to the impact assessment, require further information and investigations before the application is decided.
+An application for deliberate release as mentioned in § 9 second paragraph letter a shall contain
+a. an assessment of environment-related health consequences
+b. an assessment of relevant environmental aspects such as the potential for dispersal and
+c. risk management measures to limit harm to health and the environment from the deliberate release
+The approval authority may make full or partial exceptions from the requirements for an impact assessment when this is in accordance with recommendations from the Norwegian Scientific Committee for Food and Environment and the European Food Safety Authority.
+A product that meets a particularly great unmet need, and where the need cannot be met in any other way, may be given a conditional approval based on somewhat less documentation of harmful effects on health or the environment than is required under § 11. The data basis shall be supplemented afterwards.
+@@ 19 § 11a
+# Prohibition against cloning of animals
+It is prohibited to clone vertebrates and crustaceans.
+@@ 20 § 11b
+# Exemption
+The Ministry, or the body designated by the Ministry, may on application grant exemption from the prohibition in § 11 a for cloning in basic biological and medical research or medical activities. For exemption for cloning in medical activities, it is a condition that the purpose is to achieve new methods of treatment and preventive measures for human beings and animals, and that there is a balance between animal ethics considerations and expected benefit.
+The power to grant exemption does not include cloning of primates.
+An application for exemption shall contain a weighing of the benefit against the strains to which the animal is subjected, including consideration for the animal's integrity, instincts and well-being. A person who applies to produce cloned animals shall examine the alternative methods that exist and give an account of these in the application.
+The King may issue regulations on the more detailed content of an application for exemption.
+@@ 21 § 11c
+# Requirements for the activities
+Records shall be kept of activities carried on pursuant to a permit under § 11 b first paragraph. The authorities may require the handing over of information on cloning pursuant to a permit under § 11 b first paragraph for use in public registers of cloning activities.
+The premises used for cloning pursuant to a permit under § 11 b first paragraph shall be suited to the purpose and equipped and fitted out for the functions to be performed.
+The King may in regulations lay down more detailed requirements for the activities, requirements for the content of the duty to keep records and requirements for information for use in the authorities' registration of cloning of animals.
+@@ 22 § 12
+# Public access
+The Freedom of Information Act applies to cases dealt with under this Act. Even if information is otherwise to be public under the second and third paragraphs, the exceptions in the Freedom of Information Act §§ 20 and 21 apply.
+In cases concerning contained use, the following information shall, notwithstanding any duty of confidentiality, always be public:
+a. description of the genetically modified organism, the name and address of the user, the purpose of the use and the place of use
+b. methods and plans for monitoring and emergency response
+c. assessments of what effects can be foreseen.
+In cases concerning deliberate release, the information shall always be public. At the request of the applicant, the following information may be exempted from access if it is documented that access may significantly harm the applicant's interests:
+a. information on the manufacturing or production process, except information that is relevant to the safety assessment
+b. information on commercial links between a producer or importer and the applicant or the holder of the approval
+c. information revealing the applicant's sourcing, market shares or business strategies
+d. information on DNA sequences, except sequences used to detect, identify and quantify the transformation event (the genetic modification event)
+e. information on breeding patterns and breeding strategies.
+The third paragraph second sentence does not apply to risk assessments or information that forms part of the conclusions of relevant scientific committees or of the conclusions in the assessment reports, and that concerns foreseeable effects on human health, animal health or the environment. Nor does the third paragraph second sentence apply if urgent measures are necessary to protect human or animal health or the environment, for example in emergencies. The Ministry may issue regulations providing that other information too may be exempted from access in cases concerning deliberate release.
+@@ 23 § 13
+# Public consultation
+In cases that require approval under this Act, the approval authority may decide that a public consultation shall be carried out. A public consultation shall always be carried out in cases concerning approval of an application for deliberate release of genetically modified organisms. The consultation shall be held in good time before the application is decided. The consultation process must be carried out in a manner that ensures that the general public, and in particular affected interest groups, have access to relevant information and are given a real opportunity to present views and comments in the case. The decision that a public consultation is to be held shall be announced publicly.
+@@ 24 § 14
+# Duty to label
+The King may issue regulations on the labelling of products that consist of or contain genetically modified organisms or products from cloned animals.
+@@ 25 § 15
+# Conditions in an approval
+In an approval under §§ 6 second paragraph, 7 or 10, or in an exemption under § 11 b, conditions may be laid down. Such conditions may concern, among other things, the choice of technical procedures and input factors that are best with regard to health and the environment, a duty to take out insurance or provide security for liability under §§ 21 and 23, and measures to prevent or limit possible harmful effects. The approval may be made subject to a time limit.
+@@ 26 § 16
+# Amendment and revocation of an approval
+The conditions of an approval may be amended by the King, and if necessary the approval may be revoked if:
+a. it proves that the use in question entails a greater risk to health or the environment than was assumed when the use was approved, or
+b. new technology makes it possible to reduce the risk of harmful effects on health or the environment, or
+c. it otherwise follows from the rules on reversal of decisions that apply in general.
+@@ 27 § 17
+# Supervision and internal control
+The King decides who shall supervise the implementation of this Act and decisions made pursuant to the Act.
+The King may issue regulations on internal control and internal control systems to ensure that requirements laid down in or pursuant to this Act are complied with.
+@@ 28 § 18
+# Right of inspection
+The supervisory authority has access to inspect any place where activities covered by this Act take place. The supervisory authority may require to be allowed to examine documents and other material that may be of significance for its tasks under the Act.
+@@ 29 § 19
+# Duty to provide information
+Anyone who carries on activities covered by this Act is obliged, when ordered by the supervisory authority and notwithstanding any duty of confidentiality, to provide the information that is necessary for the supervisory authority to be able to carry out its tasks under the Act. Information may also be required from other public authorities notwithstanding the duty of confidentiality that otherwise applies.
+The supervisory authority shall be notified immediately if accidents or other unforeseen circumstances occur in the production and use of genetically modified organisms.
+@@ 30 § 20
+# Order to stop activities
+The supervisory authority may issue an order for the immediate stopping of activities carried out in contravention of the Act or decisions made pursuant to the Act. The same applies if the production and use of genetically modified organisms pursuant to the Act or decisions made pursuant to the Act prove to entail a danger of harmful effects on health or the environment. If necessary, an order to stop may be carried out with the assistance of the police.
+@@ 31 § 21
+# Duty to avert and limit damage
+When genetically modified organisms have entered the environment in contravention of the Act or decisions made pursuant to the Act, the person responsible for the activities shall take reasonable measures to avert or limit damage and nuisance. The same applies if genetically modified organisms have been released into the environment in accordance with a decision under the Act, and it proves that the use entails a greater risk to the environment or health than was assumed when the use was approved. The supervisory authority may order the person responsible, within a fixed time limit, to carry out the collection of the organisms or take other measures to combat them, including measures to restore the former state of the environment as far as possible. Measures under this provision may also be carried out on the property of another person.
+If an order under the first paragraph is not complied with within the time limit, the supervisory authority may arrange for the measures to be implemented at the expense of the person responsible. The same applies if an order under the first paragraph may cause the implementation of the required measures to be delayed. The expenses of the supervisory authority are grounds for enforcement by execution.
+Claims under this section become time-barred 5 years after the day on which the measures were carried out. If the person responsible was not known when the measures were carried out, the claim becomes time-barred 5 years after the day on which the supervisory authority obtained or should have obtained the necessary knowledge of the person responsible. If the supervisory authority has made a decision on a claim for reimbursement, the time limit runs from the time when the final decision was made. The claim nevertheless becomes time-barred no later than 30 years after the measures were carried out. The rules in the Limitation Act otherwise apply as far as appropriate.
+@@ 32 § 21a
+# (Request for measures to be carried out)
+Anyone may request the supervisory authority to issue orders or take measures under §§ 20 to 21. The supervisory authority has a duty to assess a request made by a natural or legal person who is affected or is expected to be affected by harmful effects on health or the environment, or who has a sufficient interest in the case. The request must be supported by information that shows it to be probable that there are harmful effects on health or the environment or an imminent danger of such effects.
+The decision of the supervisory authority on the basis of a request as mentioned in the first paragraph second sentence is an individual decision even if no order is issued.
+@@ 33 § 22
+# Fees
+The King may issue regulations on fees for the processing of applications for approval under this Act or regulations issued pursuant to the Act, and for control measures carried out to ensure that the Act or decisions made pursuant to the Act are complied with. Fees are grounds for enforcement by execution.
+@@ 34 § 23
+# Compensation
+A person who is responsible for activities under this Act is liable to pay compensation regardless of any fault on that person's part, when the activities cause damage, nuisance or loss through the deliberate release or discharge into the environment of genetically modified organisms.
+The rules in the Pollution Control Act chapter 8 on compensation for pollution damage otherwise apply as far as appropriate. The supervisory authorities under this Act take the place of the pollution control authorities in the Pollution Control Act § 58. The body that has authority to grant an approval under this Act takes the place of the pollution control authority in the Pollution Control Act § 63 second and third paragraphs.
+@@ 35 § 24
+# Coercive fine
+In the event of contravention of conditions, orders or prohibitions issued under this Act, the King may impose a coercive fine that accrues for as long as the contravention continues. The coercive fine is grounds for enforcement by execution.
+@@ 36 § 25
+# Penalties
+Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this Act, or decisions made under these provisions, shall be punished by fines or imprisonment for up to 1 year.
+If there are especially aggravating circumstances, imprisonment for up to 4 years may be imposed.
+@@ 37 § 26
+# The Norwegian Biotechnology Advisory Board
+The King appoints a board which, on request or on its own initiative, shall give opinions in cases under this Act and on other questions concerning biotechnology. The opinions of the board are public, unless otherwise follows from a statutory duty of confidentiality. § 12 applies correspondingly to the opinions of the board.
+The King may issue more detailed regulations on the activities and composition of the board.
+@@ 38 § 27
+# Commencement
+This Act enters into force from the time the King decides. It may be decided that different parts of the Act shall enter into force at different times.
+@@ 39 § 28
+# Transitional provisions
+– – –

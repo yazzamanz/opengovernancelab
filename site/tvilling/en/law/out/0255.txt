@@ -1,0 +1,285 @@
+@@ 0 § 3-51
+# The service provider's right to rescind the agreement. Notice of breach
+(1) The service provider may, on the conditions stated in this section, rescind an agreement in the event of a material breach on the part of the customer. The same applies if
+a. the service provider has made it clear to the customer that the presentation of information or necessary documentation is a prerequisite for being able to assess whether the customer is to be given an offer of an agreement on specified terms, and it is later shown that the customer has deliberately withheld or falsified information or necessary documentation
+b. bankruptcy proceedings or debt settlement proceedings under the Bankruptcy Act are opened in respect of the customer
+c. the customer dies and adequate security for performance from a co-debtor or guarantor is not in place within a reasonable time or is not provided after notice
+d. the customer has provided a charge as security for the monetary claim and the conditions in the Mortgages and Pledges Act § 1-9 or the Maritime Code § 44 are met
+e. it is clear that the agreement will be materially breached, and at the same time a demand that adequate security for performance of the agreement be provided immediately is not complied with.
+(2) Irrespective of the terms of the agreement, the service provider may rescind an agreement when the customer has acted towards the service provider in a manner clearly contrary to honesty and good faith. The same applies to other service providers in the same group if there are objective grounds for this.
+(3) For services that have been supplied, § 3-48 first paragraph third sentence applies correspondingly.
+(4) If the customer is a consumer, rescission may only take place if the customer has been given a time limit of two weeks to remedy the matter. Nevertheless, this does not apply to rescission under the first paragraph letter a.
+(5) A claim for rescission shall be communicated to the customer in a written document, which shall contain information on the circumstances on which the claim for rescission is based, information on the claims the service provider is making under § 3-52, and information on the handling of complaints under § 3-53 third paragraph third and fourth sentences. The service provider shall at the same time inform the consumer of how rescission may, where applicable, be avoided under the fourth paragraph.
+(6) The rules on notice of breach in § 3-47 first paragraph first sentence and second paragraph apply correspondingly to the service provider's claim for rescission.
+@@ 1 § 3-52
+# The effect of the service provider's rescission of the agreement
+(1) Upon rescission by the service provider, the parties' duty to perform the agreement ceases.
+(2) If an account agreement or credit agreement has been performed in whole or in part, the rules on termination in § 4-42 third paragraph and in § 5-13 second and third paragraphs apply correspondingly. Otherwise, return of what has been received may be demanded as far as this is possible in the circumstances. The same applies to any return or material benefit a party has had from what has been received.
+(3) Late payment interest may be claimed on claims under this section to the extent that this follows from the rules in the Late Payment Interest Act. If the customer is a consumer, late payment interest runs only from the expiry of the time limit under § 3-51 fourth paragraph.
+(4) As security for its own claim, a party may demand that the return of what has been received shall take place at the same time for all parties to the agreement.
+@@ 2 § 3-53
+# Handling of complaints
+(1) The service provider shall have appropriate and effective procedures for handling complaints and claims from customers. A written description of these procedures shall be available to customers.
+(2) Complaints and claims from customers shall be answered in a written document. The answer shall cover all questions the customer has raised, and shall be communicated to the customer as soon as possible. If the complaint or claim has not been answered within 15 business days after receipt, the service provider shall send a preliminary answer to the customer with a clear statement of the reasons why the enquiry has not been answered, and with a statement of when the customer will receive a final answer. In extraordinary cases beyond the service provider's control, the time limit for sending a preliminary answer may be extended by up to 35 business days from receipt.
+(3) When the service provider refuses a request for a financial service, the customer or other contracting party shall immediately be informed in a written document of the refusal and the grounds for the refusal. Nevertheless, this does not apply if otherwise provided by or pursuant to statute. The document shall provide information on the right to complain and on the possibility of dispute resolution by an established complaints body under § 3-54. The same applies upon termination or rescission by the service provider, and if a service provider does not acknowledge full liability for errors or misuse in connection with a service supplied.
+@@ 3 § 3-54
+# Handling of disputes by complaints bodies
+(1) The King may approve complaints bodies for the handling of disputes when the body has been established by agreement between one or more service providers or organisations for service providers on the one side and one or more organisations representing the customers of the service providers on the other side.
+(2) The King may by regulations issue rules on the activities of the complaints body, including on
+a. who may bring cases before the complaints body
+b. conditions for the handling of cases by the complaints body
+c. the effect of the proceedings between the parties, including the relationship to the ordinary courts, the right to bring cases directly before the district court and the enforceability and final and binding effect of the complaints body's decisions
+d. the relationship to other legislation on the handling of disputes by complaints bodies
+e. the duty to provide information to the service provider's customers.
+@@ 4 § 3-55
+# Supervision
+(1) The Consumer Authority and the Market Council shall, out of consideration for consumers, supervise that the provisions laid down in or pursuant to this Act are complied with by a service provider that is a trader. Supervision is carried out in accordance with the rules in the Marketing Control Act §§ 32 to 41, § 42 first paragraph second sentence and §§ 43 to 43 c unless otherwise provided by the third paragraph or regulations under the fourth paragraph.
+(2) A service provider may be ordered to pay an administrative fine for intentional or negligent contravention of rules mentioned in the first paragraph if the contravention is considered material or has taken place repeatedly. The administrative fine shall be paid by the service provider against which the decision is directed.
+(3) The provisions laid down in or pursuant to the Financial Supervision Act §§ 2-4, 2-5, 2-6 and 2-7 apply correspondingly as far as appropriate to employees of the Consumer Authority and members of the Market Council, unless otherwise provided by regulations under the fourth paragraph.
+(4) The King may by regulations lay down further rules on the supervisory powers of the Consumer Authority and the Market Council, on the relationship to other supervisory bodies and to supplement the rules mentioned in the third paragraph. The King may by regulations issue further rules on the determination of the amount of administrative fines, cf. the second paragraph.
+(5) The rules in this section entail no limitations on the supervision by the Financial Supervisory Authority under rules otherwise in force.
+@@ 5 § 3-56
+# Relationship to other Acts. Definitions
+(1) §§ 3-57 and 3-58 do not apply to services covered by the Securities Trading Act, the Securities Funds Act or the Crowdfunding Act.
+(2) "Financial agent" means a service provider that mediates financial services on assignment from one or more service providers, and that acts fully and completely under the principal's responsibility for the financial services mediated.
+(3) "Financial broker" means a service provider that mediates financial services as an independent intermediary and does not undertake to promote the interests of either of the parties in particular.
+@@ 6 § 3-57
+# Requirements for the independence of financial brokers, etc.
+A financial broker shall safeguard the interests of the parties in a sound manner in accordance with good brokerage practice and shall not arrange its affairs or act in a manner that is liable to create doubt about its position as an independent intermediary. In the assessment of the financial broker's independence, particular regard shall be had to the nature of the assignment, the position of the parties and the interests of the financial broker. The following interests are regarded as equivalent to the interests of an undertaking, namely those of
+a. other undertakings in the same group
+b. employed brokers and advisers, senior employees and elected officers of the undertaking
+c. close associates of the undertaking or of a person mentioned in letter a or b.
+@@ 7 § 3-58
+# Special duties in connection with financial assignments
+(1) A financial agent may not receive remuneration from anyone other than its principal. Other assignment undertakings may receive consideration or another financial advantage from the service provider only if the assignment undertaking has assessed a majority of the financial services available in the market for the product category to which the assignment relates. Assignment undertakings that provide independent advice may not claim consideration for their activity from anyone other than their principal and may not undertake an assignment if personal or financial interests may come into conflict with the principal's interests or specially laid down requirements for the assignment or for the service being mediated.
+(2) In addition to the duties that apply to the assignment undertaking as a service provider under this Act, an assignment undertaking shall ensure the following:
+a. Documentation necessary for an agreement to be concluded shall be obtained, and the parties shall be notified of all known information that must be assumed to be of significance in the assessment of whether the agreement is to be entered into, including that necessary information for use in credit assessment and in calculating the effective interest rate shall be passed on to the service provider.
+b. The principal shall be advised against using a service provider, and the service provider shall be advised against entering into an agreement with a customer, if it is doubtful whether the service provider or the customer will be able to perform its duties under the financial contract.
+c. The assignment undertaking shall, within the scope of the financial assignment, ensure that the service provider's duties towards the customer are performed, to the extent that these have not been performed by a service provider that is subject to a requirement of a duty to notify or a special permit as mentioned in § 1-2 sixth paragraph.
+(3) For assignment undertakings that are not covered by the rules in the Loan Brokering Act, the rules laid down in and pursuant to the Loan Brokering Act §§ 6-1 to 6-3 on the duty to be insured, etc. apply correspondingly as far as appropriate. For the client funds of the assignment undertaking, the rules laid down in and pursuant to the Insurance Distribution Act § 8-3 apply correspondingly as far as appropriate.
+(4) The King may by regulations lay down further rules on the duties and rights of financial brokers.
+@@ 8 § 4-1
+# The right to account agreements and payment services
+(1) The payment service provider may not without objective grounds refuse to provide payment services on ordinary terms.
+(2) When the customer is a consumer, it may not be made a special condition for an agreement on a payment account that the customer must at the same time enter into an agreement on other services. If the customer has several payment accounts with the same payment service provider, it is sufficient that the customer is given the opportunity to enter into an agreement on one payment account without a condition of entering into an agreement on other services.
+(3) A payment service provider may refuse to provide services outside the EEA or to enter into an agreement with a customer who is not resident or registered in the EEA. The same applies if the customer or the payment service provider does not meet conditions laid down in or pursuant to the Anti-Money Laundering Act for it to be possible to provide the service, and if it follows from statute or rules issued pursuant to statute that the customer shall be rejected.
+(4) The payment service provider may require the customer to obtain information about the customer itself that is necessary for entering into an agreement.
+(5) When the customer is a consumer, a request for a payment account shall be decided no later than ten business days after the payment service provider has received the necessary information from the customer. Otherwise, the rules of § 3-53 apply.
+@@ 9 § 4-2
+# Consent to payment transactions
+(1) A payment transaction is considered authorised only if the payer has given its consent to the payment transaction being executed.
+(2) Consent to execute a payment transaction or a series of payment transactions shall be given in the form and in the manner agreed between the payer and the payment service provider. Consent to execute a payment transaction may also be given via the payee or a payment initiation service provider.
+(3) The consent shall be given before the payment transaction is executed, unless it has been agreed between the payer and the payer's payment service provider that consent may be given after the payment transaction has been executed.
+(4) The payer may withdraw the consent to execute the payment transaction at any time before the expiry of the time limits for cancelling the payment order under § 4-7.
+@@ 10 § 4-3
+# Direct debit mandate
+(1) The payer may give a payee authority to initiate a series of direct debits on the payer's account (direct debit mandate).
+(2) The mandate shall be given in a written document. The mandate shall clearly and unambiguously state
+a. the payee
+b. the account that may be debited
+c. the maximum amount for the total debits
+d. the times or the period of time to which the maximum amount applies
+e. the payer's consent to the payment transactions that are to be executed in accordance with letters a to d.
+(3) The payer shall notify its payment service provider in writing of a direct debit mandate under the first and second paragraphs. The payer's payment service provider shall before each direct debit check that written notification of the mandate has been received from the payer, and that the account is debited in accordance with the mandate.
+(4) The payer may at any time withdraw consent to transactions that have not been initiated, or make other changes to the mandate. The payer shall by written notification or in the agreed manner notify its payment service provider of the withdrawal or the changes. The payment service provider shall ensure that debits cease or that the changes are carried out in accordance with the notification no later than the business day after the notification was received.
+(5) The first to fourth paragraphs apply only to the extent that nothing else follows from rules in Regulation (EU) no. 2018/389 on strong customer authentication or rules mentioned in § 1-11 first paragraph letter b in the case of direct debits in euro.
+@@ 11 § 4-4
+# Standing payment order
+A standing payment order shall clearly and unambiguously state
+a. the payee
+b. the account that may be debited
+c. the maximum amount for the total debits
+d. the times or the period of time to which the maximum amount applies
+e. the payer's consent to the payment transactions that are to be executed in accordance with letters a to d.
+@@ 12 § 4-5
+# Receipt of payment orders
+(1) The payer's account shall not be debited before the payment order has been received.
+(2) On business days, a payment order is considered to have been received at the same time as it is delivered to or registered with the payer's payment service provider. Payment orders delivered or registered on a day that is not a business day are considered to have been received on the first following business day.
+(3) The payer's payment service provider may determine that payment orders that have not been delivered or registered within a time limit near the end of the business day shall be considered to have been received on the following business day.
+(4) If it has been agreed that a payment order is not to be executed until a specific day, at the expiry of a specific period of time or on the day when the payer makes funds available, the payment order shall be considered received on the agreed day if this is a business day, and otherwise on the following business day.
+@@ 13 § 4-6
+# Refusal of payment orders
+(1) Unless otherwise specifically provided, the payment service provider may not refuse to execute an authorised payment order when all the terms of the payer's account agreement are met. This applies regardless of whether the payment order has been initiated by the payer, including through a payment initiation service provider, by the payee or through the payee.
+(2) If the payment service provider refuses to initiate a payment transaction or carry out a payment order, the customer shall be notified of this at once in the agreed manner and no later than within the time limit for crediting the payee's account under § 4-12. The notice shall provide information on the grounds for the refusal to carry out the payment order, and on the procedure for correcting any factual errors that led to the refusal.
+(3) When the payment service provider refuses to execute a payment order, the payment order is not regarded as received under the rules on crediting of the payee's account in § 4-12 and the rules on the payment service provider's liability for non-execution, defective execution or late execution of payment transactions in § 4-28.
+@@ 14 § 4-7
+# Cancellation of payment orders
+(1) After the payment order has been received by the payer's payment service provider, a payment order may not be cancelled by the payer, unless otherwise provided by the second to fifth paragraphs.
+(2) When the payment transaction is initiated by or through the payee, the payer may not cancel the payment order after the payee has been given consent to the execution of the payment transaction. Direct debits may nevertheless be cancelled no later than by the end of the business day before the agreed debit day.
+(3) The payer may not cancel a payment order after a payment initiation service provider has been given consent to the initiation of the payment transaction.
+(4) When a payment order is not to be executed immediately, the customer may cancel the payment order no later than by the end of the business day before the agreed debit day, cf. § 4-5 fourth paragraph.
+(5) After the expiry of the time limits in the first to fourth paragraphs, the payment order may be cancelled only if this has been agreed between the customer and the payment service provider concerned. For payment orders mentioned in the second and third paragraphs, consent from the payee is also required. The payment service provider may charge a fee for cancellation of payment orders only if this has been agreed in the account agreement.
+@@ 15 § 4-8
+# Confirmation of the availability of funds in the payer's payment account
+(1) Upon enquiry from the issuer of a card-based payment instrument, the account provider shall immediately state whether there are sufficient funds to execute a payment transaction linked to the payment instrument. Nevertheless, the first sentence applies only if
+a. the payer has given consent to the account provider providing this information,
+b. the payer has initiated the card-based payment transaction for the amount in question and has given consent to the issuer of the card-based payment instrument being able to ask the account provider for this information, and
+c. the payment account is accessible on the internet at the time of the enquiry.
+(2) The account provider's answer as to whether there are sufficient funds in the account for the transaction shall be a confirming "yes" or a negative "no". At the request of the payer, the account provider shall give the payer information on the identity of the issuer, and the answer that was given by the account provider.
+(3) The issuer shall identify itself to the account provider before each request for information under the first paragraph and shall communicate with the account provider in a secure manner.
+(4) The first to third paragraphs do not apply to card-based payment instruments that are e-money. Nor do the rules provide a basis for blocking funds in the payment account.
+@@ 16 § 4-9
+# Spending limits for payment instruments
+If a payment instrument is used to give consent to the execution of payment transactions, cf. § 4-2, the payer and the payer's payment service provider may agree on spending limits for payment transactions executed by use of the payment instrument.
+@@ 17 § 4-10
+# Consent to the blocking of amounts in the payer's account
+(1) The payer's payment service provider may block funds in the payer's account when the following conditions are met:
+a. the payment transaction is initiated by or through the payee in connection with a card-based payment transaction
+b. the payer has given consent to the payment transaction, cf. § 4-2
+c. the exact amount to be paid was not known at the time when the payer consented to the payment transaction, and
+d. the payer has given specific consent to an exact amount being blocked in the account.
+(2) The blocked funds in the payer's account shall be released as soon as the payer's payment service provider receives information on the exact transaction amount, and at the latest immediately after the payment order has been received.
+@@ 18 § 4-11
+# Transfer time for the payment service provider
+(1) Unless otherwise provided by the second to fourth paragraphs, the payer's payment service provider shall, after the payment order has been received under § 4-5, ensure that the amount is credited to the payee's payment service provider no later than by the expiry of the following time limits:
+a. the same business day, in the case of a domestic payment transaction in Norwegian kroner
+b. the first following business day, in the case of a payment transaction in euro that is executed within the EEA without currency conversion
+c. the first following business day, in the case of a cross-border payment transaction in euro that is executed within the EEA, when no more than one currency conversion from Norwegian kroner to euro has been made in Norway
+d. the fourth following business day, in the case of other payment transactions to a payee in the EEA.
+(2) The time limits in the first paragraph may be extended by one business day when the payment transaction is initiated by use of a paper-based payment instrument.
+(3) In the case of a cross-border payment transaction to a payee outside the EEA, the payer's payment service provider shall ensure that the amount is transferred to the payee's payment service provider no later than by the expiry of the seventh business day after the payment order was received, unless otherwise agreed.
+(4) If a payment transaction is initiated by or via the payee, the payee's payment service provider shall within the agreed time limit transmit the payment order to the payer's payment service provider. In the case of a direct debit, the transmission shall take place in such a way that settlement can take place on the agreed due date.
+@@ 19 § 4-12
+# Time for calculation of interest, crediting and debiting of accounts
+(1) The date for calculation of interest when the customer's account is credited shall be no later than the day the amount is credited to the account. The date for calculation of interest when the customer's account is debited shall be no earlier than the day the amount is debited from the account.
+(2) After the amount has been credited to the payee's payment service provider in accordance with § 4-11, this payment service provider shall immediately credit the amount to and make it available in the payee's account, unless a currency conversion must be made by the payee's payment service provider with a currency that is not the currency of an EEA State. In the case of payment transactions within one and the same payment service provider, the first sentence applies correspondingly immediately after the payer's account has been debited. If the payee does not have an account with the payment service provider, the amount shall be made available to the payee on the same business day.
+(3) When a consumer makes a deposit in cash in the same currency as that in which an account is held, the payment service provider shall, immediately after the cash has been received, credit the amount and make it available in the account. When a deposit in cash is made by someone who is not a consumer, the amount shall be credited and made available in the account no later than the following business day. In both cases, the date for calculation of interest on the amount shall be the same day as the amount is credited to the account.
+@@ 20 § 4-13
+# Right of retention, set-off and charging of fees
+(1) The payment service provider may not exercise a right of retention or effect set-off against funds standing to the credit of an account, except for claims that are due and arise from the account agreement. The payment service provider may nevertheless exercise a right of retention or effect set-off for claims that have arisen as a result of a criminal offence that the customer commits or is an accessory to, unless the claim has been acquired from a third party.
+(2) The payment service provider may not exercise a right of retention or effect set-off against funds that the payment service provider has at its disposal in order to execute a payment order. The payee may nevertheless agree with its payment service provider that the fees the payee is to pay may be deducted from the transferred amount before the remaining amount is credited to the account. When such a procedure for charging fees has been agreed, the transaction amount and the fees shall be separated from each other in the information given to the payee.
+(3) If fees have been charged against a transferred amount in contravention of the second paragraph, the payment service provider representing the party that initiated the payment transaction shall ensure that the payee receives the full amount of the transaction.
+(4) For the correction of erroneous credits, the rules in § 4-25 apply.
+(5) The rules in this section do not prevent a separate security right in deposits from being created under legal rules otherwise in force.
+@@ 21 § 4-14
+# Information when a payment initiation service provider is used
+(1) A payment initiation service provider shall, immediately after the payment order has been initiated, make the following information available to the payer and, when relevant, to the payee:
+a. a confirmation that the payment order has been correctly initiated with the account provider
+b. the amount of the payment transaction
+c. a reference that makes it possible for the payer and for the payee to identify the payment transaction
+d. when relevant, the amount of any fees to be paid to the payment initiation service provider for the transaction, including with a breakdown of the individual elements in relevant cases.
+(2) A payment initiation service provider shall, immediately after the payment order has been initiated, in addition make available to the payee
+a. all information that was transferred with the payment transaction
+b. a reference that makes it possible for the payee to identify the payer.
+@@ 22 § 4-15
+# Information upon execution of payment orders
+(1) Before the payment service provider carries out a payment order that has been initiated by the payer and is covered by an account agreement, the payment service provider shall on request provide information on the fees that must be paid, and on how long it may take to execute the payment transaction. If relevant, individual elements of the fees shall be specified.
+(2) The payer's payment service provider shall for each payment transaction give the payer information as mentioned in § 4-19 fourth paragraph immediately after the payment order has been received. The same applies when the payer does not have an account with the payment service provider.
+(3) The payee's payment service provider shall give the payee information as mentioned in § 4-19 fourth paragraph immediately after the payment transaction has been executed.
+@@ 23 § 4-16
+# Conditions for third-party mandate services
+(1) The customer may, by agreement with a payment initiation service provider or account information service provider (a third-party mandate undertaking), use third-party mandate services on the customer's own payment accounts that are accessible on the internet, cf. § 1-6. It may not be made a condition that there must be an agreement between the account provider and the third-party mandate undertaking on the performance of third-party mandate services.
+(2) If the account provider has denied the third-party mandate undertaking access, the account provider shall immediately and in the agreed manner inform the customer of the denial and state the reason. If possible, the information shall be given before access is denied. The first and second sentences do not apply if objectively justified security considerations are threatened, or if it would be contrary to statute or rules issued pursuant to statute to give the customer this information.
+(3) The third-party mandate undertaking shall ensure that the customer's personalised security credentials are not accessible to anyone other than the issuer of the security credentials and the customer itself. If the third-party mandate undertaking is to transmit the customer's personalised security credentials, this shall be done through secure and efficient channels.
+(4) Unless otherwise specifically provided, the third-party mandate undertaking shall not utilise, store or in any other way use access to information for purposes other than performing the third-party mandate service that the customer has expressly requested, and shall not ask for sensitive payment data, including personalised security credentials that can be used to commit fraud. Information on account number and account holder does not constitute sensitive payment data for the third-party mandate undertaking.
+(5) Third-party mandate services shall be performed only when the customer has given its express consent to the third-party mandate service. The third-party mandate service shall be performed in accordance with the customer's consent.
+(6) The King may by regulations issue further rules on conditions as mentioned in the first to fifth paragraphs and in §§ 4-17 and 4-18.
+@@ 24 § 4-17
+# Conditions for payment initiation services
+The payment initiation service provider shall not at any time, in connection with a payment initiation service, be in possession or control of the customer's funds. Nor shall the payment initiation service provider change the payee, the amount or other features of the transaction. The payment initiation service provider shall not ask for information other than that which is necessary to perform the payment initiation service, and shall ensure that any other information obtained about the payer is communicated only to the payee, provided that the payer has first given express consent to this.
+@@ 25 § 4-18
+# Conditions for account information services
+The account information service provider shall, in connection with account information services, have access only to the information from the designated payment accounts and payment transactions associated with these. The account information service provider shall give the customer any other relevant information under the rules in § 3-22 first paragraph.
+@@ 26 § 4-19
+# Account information
+(1) The account agreement shall state that the customer is entitled, in a written document, regularly and at least every month, to account information that shall as a minimum include information on
+a. the period covered by the account information
+b. the date and balance of the previous account information
+c. the updated balance
+d. transaction information for each payment transaction executed, cf. the fourth paragraph.
+(2) If credit is linked to the account or terms on compensation for overrunning have been agreed, the account information shall also provide information on
+a. the nominal interest rate applied
+b. credit costs that are not covered by the first paragraph, cf. the fourth paragraph
+c. the minimum amount, if any, that the customer is obliged to pay.
+(3) When the customer is a consumer, the following account information shall be made available to the customer in a written document at least once every year in connection with a payment account:
+a. all fees incurred and interest rates associated with the account agreement, cf. § 4-20
+b. interest rates and fee rates for alternative types of accounts offered by the payment service provider, cf. § 4-20
+c. the rules that apply to the deposit guarantee.
+(4) Transaction information for payment transactions executed shall include
+a. a reference identifying the payment transaction
+b. relevant information on the payee or the payer and any further information that accompanied the transaction
+c. the amount in the currency that was used when the account was debited or credited, that is stated in the payment order, or that has been made available to the customer
+d. any fees or interest the customer is to pay, and a breakdown of these when relevant
+e. any exchange rate used by the payment service provider, and the transferred amount after the currency conversion
+f. the debit or credit day, cf. § 4-12, or the date when the payment order was received.
+(5) The King may by regulations issue further rules that supplement or limit the duty to provide information under this section, and may issue rules on how information shall be formulated.
+@@ 27 § 4-20
+# Statement of fees incurred
+(1) When the customer is a consumer, the payment service provider shall at least once a year give the customer a statement of all fees incurred, and if relevant, interest rates for deposits held and overdraft facility credit owed in connection with a payment account, cf. § 4-19 third paragraph letter a.
+(2) In the statement under the first paragraph, the following information shall be specified:
+a. the fee incurred for each individual service, and the number of times the service has been used in the period
+b. if services are combined in a package, the fee incurred for the package as a whole, and the number of times the package fee has been charged in the period and any additional fees for services beyond the number covered by the package fee
+c. the total amount of fees incurred in the period for each individual service, for each package of services and for services beyond the number covered by the package fee
+d. any interest rate for an overdraft facility that applies to the payment account, and the total amount of interest charged for the overdraft facility in the period
+e. any nominal interest rate that applies to deposits held in the payment account, and the total amount of interest earned in the period
+f. the total amount of fees for all services charged to the payment account in the period.
+(3) The Financial Supervisory Authority may lay down a technical standard for the presentation format that the payment service provider shall use.
+@@ 28 § 4-21
+# Consideration and fees
+(1) The payment service provider shall not make any claim for a fee or other consideration beyond that which has been agreed with the customer, cf. § 3-1 fifth paragraph.
+(2) If a recurring fee is charged, the payment service provider may charge a fee only for the period up to the time of termination.
+(3) A payment service provider may not charge a fee or other consideration for
+a. providing a draft account agreement, cf. § 3-25 letter a and § 3-9 second paragraph letter a
+b. termination of an account agreement that has been entered into for an indefinite period or for a specific period of more than six months if the customer terminates the agreement after the expiry of six months, except in the case of an agreement on a lock-in period as mentioned in § 4-44 second paragraph
+c. receiving notice from the customer in accordance with § 4-23 second paragraph. Direct costs of replacing the payment instrument may nevertheless be claimed
+d. giving notice that execution of a service or a payment order is refused, unless otherwise agreed, the refusal is not due to circumstances on the part of the service provider and it is objectively justified, cf. § 4-6.
+@@ 29 § 4-22
+# Overrunning
+(1) If the customer has in good faith and with due care debited the account with an amount greater than that which is available under the account agreement or under an agreed overdraft facility, the payment service provider shall not charge fees, interest or other costs for the overrunning of the account. The payment service provider may set a reasonable time limit for the customer to repay the overrun amount. In the case of overrunning that is otherwise due to the use or similar disposal of funds, the account may on agreed terms be debited with fees and interest costs.
+(2) If a material overrunning has persisted for more than one month, the payment service provider shall at once notify the customer of the overrunning in a written document. The notice shall provide information on the amount of the overrunning, the nominal interest rate, any agreed terms on compensation for overrunning and other costs incurred as a result of the overrunning.
+@@ 30 § 4-23
+# Duties in connection with the issue and use of payment instruments
+(1) Accounts and payment instruments shall be used in accordance with the terms for issue and use. As soon as the payment instrument has been received, the customer shall take all reasonable precautions to protect personalised security credentials. The terms for issue and use shall be objective, not involve discrimination and be proportionate to the purpose.
+(2) The issuer shall inform the customer of how notice is to be given under § 4-24 first paragraph. The issuer shall ensure that notice can be received at any time. When the notice has been received, the issuer shall at once prevent any further use of the payment instrument. The issuer shall confirm that notice has been received, in such a way that this can be documented by the customer for at least 18 months.
+(3) A payment instrument shall be sent to the customer only on the basis of a request from the customer, unless the payment instrument replaces a previously issued payment instrument. The issuer shall ensure that the personalised security credentials of the payment instrument are not accessible to anyone other than the customer. In connection with the sending, the issuer bears the risk for both security credentials and the payment instrument.
+@@ 31 § 4-24
+# The customer's duty to give notice of errors and misuse. Correction
+(1) If the customer becomes aware of loss, theft or unauthorised use or appropriation of a payment instrument or of unauthorised account access, the customer shall without undue delay notify the party stated by the payment service provider under § 4-23 second paragraph.
+(2) For the customer to be able to demand that the payment service provider correct an unauthorised or incorrectly executed payment transaction, the payment service provider must have been notified without undue delay after the customer became aware that correction of the transaction may be demanded, and no later than 13 months after the time of the debit. The time limit of 13 months does not apply if the payment service provider has not given or made available to the customer the information on the payment transaction in accordance with the rules in chapters 3 and 4.
+(3) If a payment initiation service provider is involved in the payment transaction, the correction shall be made by the account provider.
+@@ 32 § 4-25
+# Notice and correction of erroneous crediting or debiting of accounts
+(1) If the payment service provider becomes aware that an account has been erroneously credited or debited, the customer shall be notified without undue delay. If the error has been corrected in such a way that there is no real possibility that the customer may have received incorrect information on the amount available in the account, it is nevertheless sufficient that the notice is given in connection with account information as mentioned in § 4-19.
+(2) A payment service provider that by mistake has credited the wrong account or credited the wrong amount may, by the expiry of the third business day, correct the error by debiting the account. The same applies to a payment service provider that by mistake has credited an account with another payment service provider, if the payment service provider has the right to make such a correction with the other payment service provider.
+(3) The payment service provider's right to correct errors under the second paragraph does not apply if the crediting of the account has been carried out in accordance with a payment order from a third person.
+(4) If crediting as mentioned in the second paragraph is connected with a criminal offence on the part of the payee or of another person who has the right to debit the payee's account, the payment service provider may in all cases make a correction to the account.
+(5) This section does not prevent the payment service provider from claiming recovery under general rules.
+@@ 33 § 4-26
+# Incorrect account number or identification
+(1) A payment order that has been executed in accordance with the stated account number or other unique identifier shall be considered correctly executed as regards the payee designated by the account number or other unique identifier, and the payment service provider may not be held liable under § 4-28. This applies even if the customer has provided further information in addition to the account number or other unique identifier.
+(2) Even if the payment service provider may not be held liable under the first paragraph, the payment service provider shall take reasonable measures to have the amount returned. The payee's payment service provider is obliged to cooperate, including by giving the payer's payment service provider all relevant information. The payment service provider may demand that a third person who has wrongfully received funds as a result of the customer having provided incorrect information in the payment order repay these funds.
+(3) If it is not possible to have the amount returned, the payment service provider shall, upon written request from the payer, give the payer all information to which the payment service provider has access and which is relevant for having the amount returned.
+@@ 34 § 4-27
+# The payer's right to a refund in the case of direct debits
+(1) The payer's payment service provider shall refund the full amount of a payment transaction and loss of interest when the payment transaction has been initiated by or via the payee and the payer can show that
+a. the payer has not authorised the exact amount of the payment transaction, cf. § 4-2, and
+b. the amount exceeded the amount the payer could reasonably have expected on the basis of its previous spending pattern, the terms of the account agreement and the circumstances otherwise.
+Changes in the exchange rate may not be invoked under letter b if the rate was calculated on the basis of an agreed reference exchange rate, cf. § 3-15.
+(2) Unless terms as mentioned in the third paragraph have been agreed, the payer may claim a refund of a previously authorised payment transaction that has been initiated by the payee. The claim for a refund must be made to the payer's payment service provider no later than eight weeks after the debit day. The payer's payment service provider shall refund the full amount and the loss of interest within ten days after the claim was received.
+(3) In the account agreement, the payer and the payer's payment service provider may agree on terms to the effect that the payer is not entitled to a refund if the consent to execute the payment transaction was given directly to the payer's payment service provider and, when relevant, information on the future payment transaction was given or made available to the payer at least four weeks before the due date by the payment service provider or the payee.
+@@ 35 § 4-28
+# Liability for transactions initiated by the payer
+(1) The payer's payment service provider is liable to the payer for the correct execution of a payment transaction that has been initiated directly by the payer. If the payer's payment service provider documents performance to the payer in accordance with § 4-11, the payee's payment service provider is liable to the payee.
+(2) If a payment service provider is liable under the first paragraph, the amount shall without undue delay be returned to the payer or made available to the payee, and the state of the account in question shall, where applicable, be restored to what it would have been if the defectively executed payment transaction had not taken place, including interest and other costs. § 4-24 second paragraph applies correspondingly.
+(3) The date for calculation of interest for the crediting of the payer's account shall be no later than the day when the amount was debited from the account. The date for calculation of interest for the payee's account shall be the date for calculation of interest on which the amount would have been credited to the payee's account if the payment transaction had been executed correctly.
+(4) On request, the payer's payment service provider shall immediately attempt to trace a payment transaction that has been initiated by the payer. The result shall be communicated to the payer as soon as possible.
+(5) If a payment order is initiated through a payment initiation service provider, the account provider shall return the amount of the non-executed or defective payment transaction and, when relevant, restore the state of the account in question to what it would have been if the defectively executed payment transaction had not taken place.
+@@ 36 § 4-29
+# Liability for transactions initiated by or via the payee
+(1) The payee's payment service provider is liable to the payee for performance in accordance with § 4-11 fourth paragraph and shall immediately retransmit the payment order to the payer's payment service provider when required. The same applies to performance in accordance with § 4-12. If the payer's payment service provider documents performance to the payee, the payer's payment service provider is liable to the payer.
+(2) For liability under the first paragraph, § 4-28 second and third paragraphs apply correspondingly.
+@@ 37 § 4-30
+# Liability and excess amounts in the case of unauthorised payment transactions
+(1) The payment service provider is liable to the customer for loss due to an unauthorised payment transaction, cf. § 4-2, unless otherwise provided by the rules in the second to fifth paragraphs.
+(2) The customer is liable for an excess of up to 450 kroner if the loss is due to loss, theft or unauthorised appropriation of a payment instrument. The customer is nevertheless not liable for such an excess if the customer could not have detected the loss, theft or unauthorised appropriation in advance, and has not acted fraudulently either.
+(3) The customer is liable for the entire loss in the case of an unauthorised payment transaction if the loss is due to the customer having, through gross negligence, failed to perform one or more of its duties under § 4-23 first paragraph or § 4-24 first paragraph. If the payment transaction has taken place by use of an electronic payment instrument, the customer is nevertheless liable only for up to 12,000 kroner.
+(4) The customer is liable for the entire loss if the loss is due to the customer having intentionally breached its duties in such a way that the customer must have understood that the breach could entail an imminent danger that the payment instrument could be misused.
+(5) The customer is not liable for loss due to the payment service provider itself, someone acting on behalf of the payment service provider, or someone the payment service provider itself represents. Unless the customer has acted fraudulently, the customer is also not liable for loss in the following cases:
+a. when loss arises after the customer has given notice in accordance with § 4-24 first paragraph
+b. when the duty to facilitate the giving of notice under § 4-23 second paragraph has been breached
+c. when the payer's payment service provider has not required strong customer authentication.
+@@ 38 § 4-31
+# Reduction of the customer's liability under § 4-30
+(1) The customer's liability under § 4-30 may be reduced when this is reasonable in view of the nature of the personalised security credentials linked to the payment instrument, the circumstances that existed when the instrument was lost, stolen or appropriated without authorisation, and any lack of due care or other circumstances on the part of the payment service provider that contributed to the loss arising.
+(2) The customer's liability may also be reduced if a supplier of goods or services that has received the payment understood or ought to have understood that the use of the payment instrument was wrongful.
+(3) Reduction may not take place if the loss is due to the customer having acted fraudulently or having intentionally failed to perform its duties under § 4-23 first paragraph or § 4-24 first paragraph.

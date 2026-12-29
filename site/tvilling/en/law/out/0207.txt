@@ -1,0 +1,254 @@
+@@ 0 § 12-6
+# Commencement after notice to creditors
+If the reduction amount is, in whole or in part, to be used as mentioned in § 12-1 first paragraph no. 2 or 3, the following rules apply:
+1. As soon as the decision on the capital reduction has been registered, the Register of Business Enterprises shall announce the decision in the Brønnøysund Register Centre's electronic announcement publication and notify the company's creditors that any objection to the reduction being put into effect must be notified to the company within six weeks of the announcement. The announcement shall state whether the decision on the capital reduction is based on the most recently approved annual accounts or an interim balance sheet. The announcement shall state the date on which the annual accounts or the interim balance sheet were adopted.
+2. If a creditor with an undisputed claim that has fallen due raises an objection before the time limit under no. 1 has expired, the decision on the capital reduction may not be put into effect before the claim has been paid. A creditor with a claim that is disputed or has not fallen due may demand that adequate security be provided, if the claim is not already adequately secured. The district court decides disputes as to whether a claim exists and whether the security is adequate. The court may reject a demand for security under the second sentence when it is clear that no claim exists or that the capital reduction will not impair the creditor's possibility of having the claim satisfied. A petition for the court's decision must be submitted within two weeks after the creditor made the demand for payment or the provision of security.
+3. When the time limit under no. 1 has expired and the position in relation to any creditors who have raised objections has been settled under no. 2, the decision on the capital reduction enters into force when notification of this is registered in the Register of Business Enterprises. A confirmation signed by the board that the position in relation to the company's creditors does not prevent the decision from entering into force shall accompany the notification.
+4. Distribution to the shareholders may not take place until the reduction of the share capital has entered into force.
+5. The capital reduction lapses if notification under no. 3 has not been sent at the latest one year after the reduction was decided.
+@@ 1 § 12-7
+# Redemption of shares laid down in the articles of association
+(1) The company's articles of association may contain provisions on the redemption of shares by reduction of the share capital. Both the company and the shareholder may be given the right to demand redemption.
+(2) Redemption under a provision in the articles of association may be carried out without notice to creditors under § 12-6 if
+1. the redemption concerns shares issued after or at the same time as the redemption rule was registered in the Register of Business Enterprises, and
+2. the shares are redeemed without distribution, or the distribution is within the limits of the funds the company may use for the distribution of dividend under § 8-1.
+(3) If the company has a duty to comply with a demand for redemption from a shareholder, the capital reduction and necessary amendments to the articles of association may be carried out by the board, unless otherwise provided in the articles of association.
+@@ 2 § 13-1
+# Which companies are covered
+The provisions of this chapter apply to mergers between limited liability companies. In the case of a merger between one or more limited liability companies and one or more public limited liability companies, and in the case of a merger where the consideration in shares is to be provided by a public limited liability company (cf. § 13-2 second paragraph), the provisions of chapter 13 of the Public Limited Liability Companies Act apply.
+@@ 3 § 13-4
+# Issue of shares in the acquiring company
+The shares which the acquiring company is to issue as consideration to shareholders in a transferring company are issued under the rules on capital increase in chapter 10 (merger by acquisition) or under the rules on formation in chapter 2 (merger by formation of a new company), with the special rules that follow from this chapter.
+@@ 4 § 13-5
+# Board decision in the acquiring company
+(1) If the capital increase in the acquiring company can be carried out pursuant to a board authorisation under the rules in §§ 10-14 to 10-19 which states that it covers mergers, the decision on the merger may be made by the board. If the company has a corporate assembly, the decision may nevertheless not be made by the board unless the merger plan has been accepted by the corporate assembly.
+(2) If a limited liability company owns nine tenths or more of the shares in another limited liability company and has a corresponding proportion of the votes that may be cast at the general meeting, the decision in the parent company on a merger with the subsidiary may be made by the board.
+@@ 5 § 13-6
+# Contents of the merger plan
+(1) A merger plan shall at least state:
+1. the companies' business names, municipalities of registered office, addresses and organisation numbers;
+2. from what time transactions in a transferring company shall, for accounting purposes, be regarded as having been made for the account of the acquiring company;
+3. the consideration to be provided to the shareholders in the transferring company or companies;
+4. conditions for the exercise of rights as a shareholder in the acquiring company and for entry in the register of shareholders;
+5. what rights shareholders with special rights and holders of subscription rights as mentioned in §§ 11-1, 11-10 and 11-12 in the transferring company or companies shall have in the acquiring company;
+6. any special right or advantage that is to accrue to members of the board or the general manager in connection with the merger.
+(2) The merger plan may provide that the acquiring company shall take over the management of the transferring company or companies as soon as the plan has been approved by all the companies participating in the merger.
+@@ 6 § 13-8
+# Appendices to the merger plan
+The following shall be appended to the merger plan:
+1. the acquiring company's articles of association;
+2. the most recent annual accounts, annual report and auditor's report for the companies participating in the merger.
+@@ 7 § 13-9
+# Report on the merger
+(1) When the merger plan is complete, the board of each company shall prepare a written report on the merger and what it will mean for the company. The report shall explain the reasons for the proposal for the merger and the significance the merger may have for the employees of the company.
+(2) The requirements in the first paragraph do not apply if all the shareholders in the company consent to this. The board shall nevertheless prepare a written report on the significance the merger may have for the employees of the company.
+@@ 8 § 13-10
+# Statement on the merger plan
+(1) The board of each company shall ensure that a statement on the merger plan is prepared. The provisions of § 2-6 second paragraph apply correspondingly.
+(2) The statement shall at least state:
+1. which methods have been used in determining the consideration to the shareholders in the transferring company and whether the methods have been appropriate. If several methods have been used, the share value under each method of calculation and the significance each of them has had for the consideration shall be stated;
+2. an account of particular difficulties in determining the consideration;
+3. whether the consideration to the shareholders is reasonable and objectively justified.
+(3) The statement for the acquiring company shall also meet the requirements that follow from § 2-6 first paragraph or § 10-2 third paragraph, but such that the time of the valuation may be no earlier than eight weeks before the decision of the general meeting.
+(4) The requirements in the first and second paragraphs do not apply if all the shareholders in the company consent to this.
+@@ 9 § 13-12
+# Notification of the shareholders
+(1) The merger plan and other case documents (cf. §§ 13-6 to 13-11) shall be sent to each individual shareholder at the latest two weeks before the general meeting is to consider the plan.
+(2) If the decision in the acquiring company is to be made by the board under § 13-5, the documents shall be sent to the shareholders at the latest two weeks before the general meeting in each of the transferring companies. If the company has a provision in its articles of association as mentioned in § 5-11 a, the documents may instead be made available to the shareholders on the acquiring company's website and at the company's registered office. In that case, the shareholders shall, within the time limit under the first sentence, be notified that the documents are available in this way by written communication to each individual shareholder. The notification shall make the shareholders aware that they may demand to have the documents sent to them free of charge.
+@@ 10 § 13-13
+# Notification of the merger decisions to the Register of Business Enterprises
+At the latest one month after the merger plan has been approved by the general meetings, and where applicable by the board, in all the companies participating in the merger, the decisions shall be notified to the Register of Business Enterprises. If the time limit is exceeded, the decision lapses.
+@@ 11 § 13-14
+# Notice to creditors
+The Register of Business Enterprises shall announce the decisions on the merger in the Brønnøysund Register Centre's electronic announcement publication and notify the companies' creditors that any objection to the merger must be notified to the company within six weeks of the announcement.
+@@ 12 § 13-15
+# Objections from creditors
+(1) If a creditor with an undisputed claim that has fallen due raises an objection before the time limit under § 13-14 has expired, the merger may not be carried out before the claim has been paid.
+(2) A creditor with a claim that is disputed or has not fallen due may demand that adequate security be provided, if the claim is not already adequately secured. The district court decides disputes as to whether a claim exists and whether the security is adequate.
+(3) The court may reject a demand for security under the second paragraph when it is clear that no claim exists or that the merger will not impair the creditor's possibility of having the claim satisfied.
+(4) A petition for the court's decision must be submitted within two weeks after the creditor made the demand for payment or the provision of security.
+@@ 13 § 13-16
+# Commencement of the merger
+(1) When the time limit for objections under § 13-14 has expired for all the companies participating in the merger, and the position in relation to any creditors who have raised objections under § 13-15 has been settled, the acquiring company shall, for all the participating companies, notify the Register of Business Enterprises that the merger shall enter into force. When the merger has been registered, the following effects of the merger take place:
+1. the transferring company is dissolved;
+2. the acquiring company is formed or the share capital of the company is increased;
+3. the transferring company's assets, rights and obligations are transferred to the acquiring company;
+4. the shares in the transferring company are exchanged for shares in the acquiring company. Shares in the transferring company that are owned by the transferring company itself or the acquiring company, or that are owned by someone acting in their own name but for the account of the transferring or acquiring company, may not be exchanged for shares in the acquiring company;
+5. claims for consideration in a form other than shares fall due, unless otherwise provided;
+6. other effects laid down in the merger plan.
+(2) Even if the position in relation to creditors who have raised objections under § 13-15 has not been settled, the district court may, at the request of the company to which the claims relate, decide that the merger may be carried out and notified to the Register of Business Enterprises.
+(3) In the case of a merger under § 13-2 second paragraph, the notification to the Register of Business Enterprises shall be accompanied by a declaration from the board of the acquiring company that the ownership structure in the group at the time of commencement meets the requirements under the provision.
+@@ 14 § 13-17
+# Management of transferring companies
+(1) When the merger has been registered in the Register of Business Enterprises, the acquiring company may, under general rules, transfer formal positions as owner or holder of rights to assets that have belonged to a transferring company.
+(2) If the merger plan provides that the acquiring company shall take over the management of a transferring company as soon as the plan has been approved by all the companies, cf. § 13-6 second paragraph, the acquiring company shall ensure that the transferring company's assets and affairs are kept separate until the merger enters into force.
+(3) The acquiring company shall retain the company documentation of the transferring company or companies for at least ten years after the end of the financial year in which the merger was registered in the Register of Business Enterprises, cf. § 1-6.
+(4) The acquiring company shall retain the accounting material of the transferring company or companies that is subject to a duty of retention in accordance with the provisions of the Bookkeeping Act.
+@@ 15 § 13-19
+# Legal action concerning invalidity
+Legal action claiming that a company's decision on a merger shall be declared invalid must be brought before the merger has been registered in the Register of Business Enterprises under § 13-16. Legal action brought after the expiry of the time limit shall be dismissed.
+@@ 16 § 13-21
+# Judgment on invalidity
+(1) A judgment declaring the decision on the merger invalid has effect for everyone with a right to bring legal action in the company.
+(2) If the decision on the merger has been notified to the Register of Business Enterprises under § 13-13, the court shall without delay notify the judgment to the Register of Business Enterprises, which announces the judgment at the company's expense in the Brønnøysund Register Centre's electronic announcement publication.
+@@ 17 § 13-22
+# Liability of the company
+When the decision of the general meeting is declared invalid, the company is jointly and severally liable with the other companies participating in the merger for the obligations that have arisen after the effects of the merger should have taken place, but before the announcement of the judgment under § 13-21 second paragraph.
+@@ 18 § 13-23
+# Merger between a parent company and a wholly owned subsidiary
+(1) If a limited liability company owns all the shares in another limited liability company, the boards of the companies may adopt a merger plan to the effect that the subsidiary's assets, rights and obligations as a whole shall be transferred to the parent company without consideration.
+(2) The following rules apply to the implementation of the merger:
+1. The boards shall prepare a joint merger plan under the rules in § 13-6. The requirements in § 13-6 first paragraph nos. 3 and 4 do not apply.
+2. § 13-11 applies correspondingly.
+3. At the latest one month before the board's decision in the parent company, each shareholder in this company shall be sent the merger plan, cf. no. 1. The same applies to the most recent annual accounts, annual report and auditor's report for the companies participating in the merger. Documents as mentioned in the second sentence may instead be made available for inspection by the shareholders at the parent company's registered office or on its website. In that case, the shareholders shall, within the time limit under the first sentence, be notified that the documents are available in this way by written communication to each individual shareholder. The notification shall make the shareholders aware that they may demand to have the documents sent to them free of charge.
+4. At the latest one month after the merger plan has been adopted by the boards of all the companies participating in the merger, the decisions shall be notified to the Register of Business Enterprises. §§ 13-13 to 13-15 apply correspondingly.
+5. §§ 13-16 to 13-18 apply correspondingly.
+(3) If a limited liability company owns all the shares in a public limited liability company, § 13-24 of the Public Limited Liability Companies Act applies. The same applies when a public limited liability company owns all the shares in a limited liability company.
+@@ 19 § 13-24
+# Merger between companies with the same owner
+(1) If two limited liability companies have the same owner, who owns all the shares in the companies, these may adopt a merger plan to the effect that the assets, rights and obligations of one company as a whole shall be transferred to the other company without consideration.
+(2) In the implementation of the merger, the rules in § 13-3 second paragraph and § 13-23 second paragraph nos. 1, 2, 4 and 5 apply.
+@@ 20 § 13-25
+# Cross-border mergers
+In the case of a merger between one or more limited liability companies and one or more foreign companies with limited liability which have their registered office or their head office in another EEA state, and which are subject to the legislation of an EEA state other than Norway, the provisions of §§ 13-25 to 13-36 of the Public Limited Liability Companies Act apply correspondingly. A limited liability company may only be merged with a foreign company under the first sentence which has a company form that, under the company legislation of its state, corresponds to a limited liability company or a public limited liability company.
+@@ 21 § 14-1
+# Which companies are covered
+(1) The provisions of this chapter apply to the demerger of limited liability companies.
+(2) If a public limited liability company is an acquiring company, or if the consideration in shares is to be provided by a public limited liability company (cf. § 14-2 third paragraph), chapter 14 of the Public Limited Liability Companies Act nevertheless applies.
+@@ 22 § 14-4
+# Demerger plan, etc.
+(1) The board of the company that is to be divided shall prepare and sign a demerger plan which at least contains information on matters as stated in § 13-6 first paragraph. In addition, the demerger plan shall state:
+1. the allocation of the company's assets, rights and obligations among the companies participating in the demerger;
+2. the allocation of shares and other consideration among the shareholders in the transferring company.
+(2) In the case of a demerger by transfer to an existing company, the boards of the participating companies shall prepare a joint demerger plan.
+(3) The provisions of §§ 13-7 to 13-12 apply correspondingly.
+@@ 23 § 14-7
+# Notification to the Register of Business Enterprises, notice to creditors
+The provisions of §§ 13-13 to 13-15 apply correspondingly.
+@@ 24 § 14-8
+# Commencement, etc.
+(1) The provisions of § 13-16 and § 13-17 first, third and fourth paragraphs apply correspondingly.
+(2) If there are several acquiring companies, each of these shall notify the Register of Business Enterprises of the commencement. The effects of the demerger take place when notification from all the acquiring companies has been registered.
+(3) If the transferring company is dissolved by the demerger, at least one of the acquiring companies shall notify the dissolution to the Register of Business Enterprises.
+@@ 25 § 14-9
+# Special rights in the transferring company
+The provisions of § 13-18 apply correspondingly.
+@@ 26 § 14-10
+# Invalid demerger
+The provisions of §§ 13-19 to 13-22 apply correspondingly. § 13-22 nevertheless applies such that if there are several acquiring companies participating in the demerger, an acquiring company is not liable for obligations incurred by other acquiring companies.
+@@ 27 § 14-11a
+# Special rules on pro rata demergers
+When a demerger takes place by transfer to one or more newly formed companies, and the shares in the newly formed company or companies are to be allotted to the shareholders in the company being divided in the same proportion as they owned shares in the divided company, §§ 13-9 and 13-10, cf. § 14-4 third paragraph, do not apply.
+@@ 28 § 14-11b
+# Demerger when the acquiring companies own all the shares in the transferring company
+If the demerger is to be carried out by the transferring company's assets, rights and obligations being allocated among two or more acquiring companies which together own all the shares in the transferring company, the demerger may be carried out by the decision under § 14-6 in the company that is to be divided being made by the board and without consideration being provided.
+@@ 29 § 14-12
+# Cross-border demergers
+In the case of a demerger where the participating companies are or are to be subject to the legislation of at least two different EEA states, the provisions of § 14-12 of the Public Limited Liability Companies Act apply correspondingly.
+@@ 30 § 15-1
+# The conversion decision
+(1) A limited liability company may be converted into a public limited liability company by the majority required for amendment of the articles of association, if the general meeting in the same decision resolves that the company, after it has been converted into a public limited liability company, shall invite persons other than the shareholders or specific named persons to subscribe for new shares in the company.
+(2) At the time of the conversion the company must have equity that at least corresponds to the share capital the company is to have as a public limited liability company. The rules of the Public Limited Liability Companies Act on a statement in § 2-6 apply correspondingly, but such that the time of the valuation may be no earlier than eight weeks before the decision of the general meeting.
+(3) The board shall prepare the proposal for the conversion decision and the amendment of the articles of association. Reasons shall be given for the proposal, and it shall contain an overview of the effects of the conversion.
+(4) Documents as mentioned in the second and third paragraphs shall be attached to the notice of the general meeting.
+@@ 31 § 15-3
+# Time of conversion, etc.
+The company is regarded as a public limited liability company from the time when the conversion decision is registered in the Register of Business Enterprises.
+@@ 32 § 16-5
+# The company's position during the winding-up
+(1) When dissolution has been decided, the company shall add the words «under avvikling» (in the process of winding up) to its business name on letters, announcements and other documents.
+(2) The company's activity may continue during the winding-up to the extent that this is desirable for an appropriate implementation of the winding-up.
+(3) During the winding-up, annual accounts shall be presented, audited and sent to the Register of Company Accounts under the same rules as otherwise. The requirement that annual accounts during the winding-up shall be audited does not apply to a company that has registered a decision in the Register of Business Enterprises to dispense with auditing under § 7-6.
+@@ 33 § 16-6
+# Winding-up balance sheet, etc.
+(1) The board shall draw up an overview of the company's assets, rights and obligations, and prepare a balance sheet with a view to the winding-up.
+(2) The overview and the balance sheet shall be audited. This nevertheless does not apply to a company that has registered a decision in the Register of Business Enterprises to dispense with auditing under § 7-6.
+(3) The overview and the balance sheet shall be made available at the company's office for inspection by the shareholders. If the overview and the balance sheet are to be audited under the second paragraph, these shall be made available in audited form. The same applies if the overview and the balance sheet have been audited.
+(4) A copy of the balance sheet shall be sent to all shareholders with a known address. The same applies to the auditor's statement if the balance sheet is to be audited under the second paragraph or it has been audited.
+@@ 34 § 16-9
+# Distribution to the shareholders
+(1) Distribution to the shareholders of any surplus other than dividend under § 8-1 may not take place before the company's obligations have been covered and at least six weeks have passed since the announcement of the notice to creditors in the Brønnøysund Register Centre's electronic announcement publication under § 16-4.
+(2) Distribution may nevertheless be made when only uncertain or disputed obligations remain and a sufficient amount is set aside to cover them. Unless otherwise agreed, the amount shall be deposited in a joint account for the company and the creditor concerned, such that withdrawal may not take place without the written consent of both parties or a final judgment.
+@@ 35 § 16-10
+# Final dissolution
+(1) After the distribution has been completed, the board shall present an audited final settlement to the general meeting. The requirement that the final settlement shall be audited does not apply to a company that has registered a decision in the Register of Business Enterprises to dispense with auditing under § 7-6.
+(2) When the final settlement has been approved by the general meeting, the Register of Business Enterprises shall be notified that the company has been finally dissolved.
+(3) The provisions of §§ 17-3 to 17-5 also apply after final dissolution.
+(4) The board shall ensure that the company documentation is retained for at least ten years after the end of the financial year in which the company was finally dissolved, cf. § 1-6.
+(5) The board shall ensure that the company's accounting material that is subject to a duty of retention is retained in accordance with the provisions of the Bookkeeping Act.
+@@ 36 § 16-15
+# Dissolution by order of the district court
+(1) If the general meeting does not make a decision on dissolution, the district court shall by order decide that the company is dissolved in the following cases:
+1. when the company shall be dissolved as a result of a provision in an Act or the articles of association;
+2. when the company has not notified the Register of Business Enterprises of a board that meets the conditions that follow from the provisions laid down in or pursuant to an Act;
+3. when the company, under the Act or under a decision of the tax and duty authorities pursuant to an Act, shall have an auditor, and the company has not notified the Register of Business Enterprises of an auditor who meets the conditions laid down in an Act;
+4. when the annual accounts, annual report and auditor's report which the company shall send to the Register of Company Accounts under § 8-2 of the Accounting Act have not been submitted within six months after the time limit for such submission, or when the Register of Company Accounts, at the expiry of the time limit, cannot approve the submitted material as annual accounts, annual report and auditor's report.
+(2) The court may only decide that the company is dissolved as a result of a provision in the articles of association when a shareholder has made a demand for this and the general meeting has failed to make a decision on dissolution under § 16-1.
+@@ 37 § 16-16
+# Handling of cases concerning dissolution under § 16-15
+(1) When the conditions in § 16-15 first paragraph nos. 1 to 3 are met, the Register of Business Enterprises shall send the company notice of this. In cases as mentioned in § 16-15 first paragraph no. 4, notice is sent by the Register of Company Accounts. The company shall be given a time limit of one month to rectify the matter and be informed of the consequences of exceeding the time limit.
+(2) If the company has not rectified the matter by the expiry of the time limit, the Register of Business Enterprises or the Register of Company Accounts shall repeat the notice by announcement in the Brønnøysund Register Centre's electronic announcement publication. The announcement shall state that the conditions for dissolution of the company are met, and that the company has a time limit of four weeks from the announcement to rectify the matter. The consequences of exceeding the time limit shall also be stated.
+(3) If it is found appropriate, notice under this provision may instead be given by the district court.
+@@ 38 § 17-1
+# Liability for compensation
+(1) The company, a shareholder or others may demand that the general manager, a board member, a member of the corporate assembly, an investigator or a shareholder compensate damage which they, in the said capacity, have intentionally or negligently caused to the person concerned.
+(2) The company, a shareholder or others may also demand compensation from a person who has intentionally or negligently contributed to the causing of damage as mentioned in the first paragraph. Compensation may be demanded from the contributor even if the person who caused the damage cannot be held liable because he or she has not shown intent or negligence.
+@@ 39 § 18-4
+# Calculation of time limits
+(1) In calculating time limits that are reckoned in days, the day on which the time limit begins to run is not counted. On the other hand, the day of the meeting, or the day on which the act to which the time limit applies may at the earliest be carried out or must at the latest have been carried out, is included.
+(2) Time limits that are reckoned in weeks, months or years end on the day in the last week or the last month which by its name or number corresponds to the day on which the time limit begins to run. If the month does not have this number, the time limit ends on the last day of the month.
+(3) If a time limit for an act ends on a Saturday, a public holiday or a day that by legislation is equated with a public holiday, the time limit is extended to the next following working day.
+@@ 40 § 19-1
+# Contravention of the Act and regulations
+(1) A founder, member of the board or the corporate assembly, general manager, person authorised to sign for the company or auditor who intentionally or negligently contravenes a provision laid down in or pursuant to this Act is punished by fines or, in aggravating circumstances, by imprisonment for up to one year.
+(2) A senior employee who has been given authority to make decisions on behalf of the company within limited subject areas, and who intentionally or negligently contravenes a provision laid down in or pursuant to this Act in the exercise of his or her authority, is punished by fines or, in aggravating circumstances, by imprisonment for up to one year.
+(3) The limitation period for the right to institute criminal proceedings is five years.
+@@ 41 § 19-2
+# Gross lack of judgement
+(1) A member of the board, general manager or auditor who shows gross lack of judgement in the performance of his or her office for the company is punished by fines or, in aggravating circumstances, imprisonment for up to one year. The same applies to a senior employee who has been given authority to make decisions on behalf of the company within limited subject areas, and who shows gross lack of judgement in the exercise of his or her authority.
+(2) The limitation period for the right to institute criminal proceedings is five years.
+@@ 42 § 20-1
+# Special rules for limited liability shipping companies
+If the company may only engage in shipping and activity with drilling platforms or similar mobile installations, the following special rules apply:
+1. A general partnership may be elected as a board member or appointed as general manager.
+2. The articles of association may provide that one or more specific persons or a general partnership shall for an indefinite period be a member of the board or general manager, either alone or together with others. In that case, the person or partnership concerned may be removed by the general meeting by at least two thirds of the votes cast, if no reservation has been made for removal by a smaller number of votes.
+@@ 43 § 20-2
+# Limited liability shipping companies with a general partnership as board member or general manager
+If a general partnership is a board member or general manager under § 20-1 no. 1, the following applies:
+1. The individual partners in the general partnership are regarded as board members or general managers, but they exercise the office in their capacity as partners in the general partnership and as a partnership matter within it.
+2. If the board has members other than the general partnership, the partners in the latter have only one vote on the board.
+3. A decision to remove or dismiss the general partnership as board member or general manager must be made jointly for all the members of the general partnership and may be made out against this partnership.
+4. When a new partner joins the general partnership, the office also passes to the new partner. On withdrawal, the office lapses for the person withdrawing. On the withdrawal of the last person who was a partner at the time of the election, the office also lapses for the other partners in the general partnership.
+5. If, after the election, an impediment as mentioned in § 6-11 arises for one of the partners in the general partnership, it also has effect for the other partners. The office nevertheless does not lapse for the other partners if the person to whom the impediment applies withdraws from the general partnership within three months.
+6. If there are no board members other than the partners in the general partnership, the limited liability company is represented by the person who has the right to sign for the general partnership.
+@@ 44 § 20-4
+# Special provisions for state-owned limited liability companies
+In companies where the state owns all the shares, the following special rules apply:
+1. The board is elected by the general meeting, even if the company has a corporate assembly. § 6-4 nevertheless applies to the employees' right to elect members and observers to the board. The articles of association may provide that all members and observers to the board shall be elected by the corporate assembly.
+2. The King may review the corporate assembly's decision under § 6-35 first paragraph, cf. § 6-37 fourth paragraph of the Public Limited Liability Companies Act, or the board's decision under § 6-12 fifth paragraph if important public interests so indicate.
+3. The holding of an extraordinary general meeting may be demanded by the ministry to which the company belongs, by the board or by two members of the corporate assembly.
+4. The general meeting is not bound by the proposal of the board or the corporate assembly on the distribution of dividend.
+@@ 45 § 20-5
+# General meeting in state-owned limited liability companies
+(1) In companies where the state owns all the shares, the Ministry is responsible for giving notice of both ordinary and extraordinary general meetings and decides the manner of giving notice. Notice shall be given with at least the period of notice laid down in § 5-10 second paragraph, unless shorter notice in special cases is absolutely necessary. The general manager and members of the board and the corporate assembly are called to the meeting, and also the auditor who audits the company's annual accounts if the matters to be considered are of such a nature that his or her presence may be regarded as desirable. The auditor shall otherwise be called when the Office of the Auditor General so demands.
+(2) Matters that have not been notified to those who are entitled to notice under the rules that apply to notice of general meetings may only be decided by the general meeting when the attending members of the board and the corporate assembly unanimously consent to it. If the general manager or a member of the board or the corporate assembly disagrees with the decision made by the person representing the company's shares, the person concerned shall demand that his or her dissent be entered in the minutes.
+@@ 46 § 20-6
+# Requirements for gender composition of the board in state-owned limited liability companies
+(1) The rules in § 6-11 a second and third paragraphs apply correspondingly to the board in state-owned limited liability companies.
+(2) If two or more board members are to be elected by and from among the employees under § 6-4, not all of these board members may be of the same gender. The same applies to deputy members. The first and second sentences do not apply if more than 80 per cent of the total number of employees in the company at the time the election takes place are of the same gender.
+(3) For companies with more than 200 employees, the gender composition among board members elected by and from among the employees under § 6-4 or from among the employees under § 6-35, cf. § 6-37 first paragraph of the Public Limited Liability Companies Act, shall meet the requirements in § 6-11 a second and third paragraphs, but such that if two board members are to be elected by and from among the employees, these board members may not be of the same gender. The number of employees under the first sentence shall be calculated in the same way as under § 6-4.
+(4) The first, second and third paragraphs apply correspondingly to a limited liability company that is a wholly owned subsidiary of a state-owned limited liability company or a state-owned public limited liability company, or of a state enterprise.
+@@ 47 § 21-2
+# Transitional rules
+1. A limited liability company formed before the Act enters into force is regarded as a limited liability company and follows the rules of this Act, unless the company, before the Act enters into force, has been registered in the Register of Business Enterprises as a public limited liability company.
+– – –
+5. The requirement in § 3-1 second paragraph second sentence that the shares shall be for equal amounts does not apply to companies that had shares with different nominal values when the Act of 4 June 1976 no. 59 on limited liability companies entered into force. In the case of a capital increase, shares may not be issued for amounts other than those of the earlier shares. At the general meeting, the shares with the lowest nominal value give one vote and the other shares correspondingly more votes when not otherwise provided in the articles of association.
+6. §§ 2-11 to 2-18 apply only when the company is formed after the Act has entered into force. If the company has held a constituent general meeting before the Act enters into force, the rules that applied previously apply.
+– – –
+16. An increase of the share capital decided before the Act enters into force may be carried out and registered in the Register of Business Enterprises under the rules that applied previously.
+17. §§ 10-12 and 10-13 apply only when the decision on the capital increase is made after the Act has entered into force. If the decision was made before the Act enters into force, the rules that applied previously apply.
+– – –
+24. Regulations issued pursuant to the Act of 4 June 1976 no. 59 on limited liability companies also apply after this Act has entered into force.
+25. For companies formed before the Act enters into force, § 4-15 second paragraph applies only in so far as the company's articles of association contain provisions that transfer or other change of ownership is conditional on consent from the company. If the company has such a provision in its articles of association, §§ 4-16 and 4-17 apply to changes of ownership that take place after the commencement of the Act.
+For companies formed before the Act enters into force, § 4-15 third paragraph applies only in so far as the company's articles of association contain provisions on a right of pre-emption on transfer or other change of ownership. If the company has such a provision in its articles of association, §§ 4-19 to 4-23 apply to changes of ownership that take place after the commencement of the Act.
+26. The King may issue further transitional rules.

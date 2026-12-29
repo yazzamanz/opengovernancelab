@@ -1,0 +1,513 @@
+@@ 0 heading
+Part One – The purpose of the Act. Fundamental conditions for hearing civil cases
+@@ 1 heading
+Purpose and application of the Act
+@@ 2 heading
+Parties, procedural capacity and representatives
+@@ 3 heading
+Counsel and legal assistants
+@@ 4 heading
+Subject-matter and territorial jurisdiction
+@@ 5 heading
+I Subject-matter jurisdiction
+@@ 6 heading
+II Territorial jurisdiction (venue)
+@@ 7 heading
+Convention on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters, adopted in Lugano on 30 Oct 2007.
+@@ 8 heading
+Chapter I. Scope
+@@ 9 heading
+Protocol 2 on the uniform interpretation of the Convention and on the Standing Committee
+@@ 10 heading
+Chapter II. Jurisdiction
+@@ 11 heading
+Section 1. General provisions
+@@ 12 heading
+Section 10. Provisional measures, etc.
+@@ 13 heading
+Section 2. Special rules on jurisdiction
+@@ 14 heading
+Section 3. Jurisdiction in matters relating to insurance
+@@ 15 heading
+Section 4. Jurisdiction in matters relating to consumer contracts
+@@ 16 heading
+Section 5. Jurisdiction in matters relating to individual contracts of employment
+@@ 17 heading
+Section 6. Exclusive jurisdiction
+@@ 18 heading
+Section 7. Agreements on jurisdiction
+@@ 19 heading
+Section 8. Examination of jurisdiction and admissibility
+@@ 20 heading
+Section 9. Lis pendens – related actions
+@@ 21 heading
+Chapter III. Recognition and enforcement
+@@ 22 heading
+Section 1. Recognition
+@@ 23 heading
+Section 2. Enforcement
+@@ 24 heading
+Section 3. General provisions
+@@ 25 heading
+Chapter IV. Authentic instruments and court settlements
+@@ 26 heading
+Chapter V. General provisions
+@@ 27 heading
+Chapter VI. Transitional provisions
+@@ 28 heading
+Chapter VII. Relationship to Council Regulation (EC) No 44/2001 and other instruments
+@@ 29 heading
+Chapter VIII. Final provisions
+@@ 30 heading
+Protocol 1 on certain questions of jurisdiction, procedure and enforcement
+@@ 31 heading
+Part Two – Mediation and clarification
+@@ 32 heading
+Duties before an action is brought
+@@ 33 heading
+Proceedings before the conciliation board
+@@ 34 heading
+Out-of-court mediation
+@@ 35 heading
+Mediation and judicial mediation in the ordinary courts
+@@ 36 heading
+I Amicable settlement and mediation
+@@ 37 heading
+II Judicial mediation
+@@ 38 heading
+Part Three – Proceedings at first instance
+@@ 39 heading
+General procedure
+@@ 40 heading
+I General
+@@ 41 heading
+II Preparation of the case
+@@ 42 heading
+III The main hearing
+@@ 43 heading
+Small claims procedure
+@@ 44 heading
+Part Four – General provisions
+@@ 45 heading
+The basis for the court's rulings, guidance and case management
+@@ 46 heading
+Legal costs
+@@ 47 heading
+Pleadings
+@@ 48 heading
+Court hearings and court records
+@@ 49 heading
+I Court hearings
+@@ 50 heading
+II Court records
+@@ 51 heading
+Public access and right of access
+@@ 52 heading
+Joinder of claims and actions. Third-party intervention
+@@ 53 heading
+Management of the progress of the case. Special measures
+@@ 54 heading
+I Division
+@@ 55 heading
+II Rescheduling and adjournment
+@@ 56 heading
+III Defaults and default judgment
+@@ 57 heading
+IV Stay of proceedings
+@@ 58 heading
+Valuation
+@@ 59 heading
+Effects of legal action, etc.
+@@ 60 heading
+Judicial rulings and court settlements
+@@ 61 heading
+I Form and procedure
+@@ 62 heading
+II Content of the ruling
+@@ 63 heading
+III Correction, supplementary judgment and reversal
+@@ 64 heading
+IV Court settlements
+@@ 65 heading
+V Enforceability and res judicata effect
+@@ 66 heading
+Part Five – Evidence
+@@ 67 heading
+General rules on evidence
+@@ 68 heading
+Prohibition of evidence and exemption from giving evidence
+@@ 69 heading
+Duty of parties to attend and give evidence
+@@ 70 heading
+Witness evidence
+@@ 71 heading
+Expert evidence
+@@ 72 heading
+Real evidence
+@@ 73 heading
+Taking of evidence in legal proceedings
+@@ 74 heading
+Securing of evidence outside legal proceedings
+@@ 75 heading
+Chapter 28 A. Right to information in the event of infringement of intellectual property rights, etc.
+@@ 76 heading
+Part Six – Legal remedies
+@@ 77 heading
+Appeal to the court of appeal
+@@ 78 heading
+Appeal to the Supreme Court
+@@ 79 heading
+Reopening
+@@ 80 heading
+Part Seven – Interim security
+@@ 81 heading
+Arrest
+@@ 82 heading
+Interim injunction
+@@ 83 heading
+Part Eight – Special forms of procedure
+@@ 84 heading
+Group actions
+@@ 85 heading
+Cases concerning administrative decisions on coercive measures in the health and social services sector
+@@ 86 heading
+Part Nine – Commencement and amendments to other Acts
+@@ 87 heading
+Commencement and amendments to other Acts
+@@ 88 § 1-1
+# Purpose of the Act
+(1) The Act shall facilitate a fair, sound, swift, efficient and confidence-inspiring hearing of legal disputes through public proceedings before independent and impartial courts. The Act shall attend to the need of individuals to have their rights enforced and their disputes resolved, and the need of society to have the rules of law respected and clarified.
+(2) In order to achieve the purposes set out in the first paragraph,
+- the parties shall be allowed to argue their case and present evidence,
+- the parties shall be given access to, and an opportunity to respond to, the opposing party's arguments and evidence,
+- the parties shall, at one stage of the case, be able to present it orally and to present their evidence directly before the court,
+- the proceedings and the costs shall be reasonably proportionate to the importance of the case,
+- differences in the parties' resources shall not be decisive for the outcome of the case,
+- reasons shall be given for important rulings, and
+- it shall be possible to have rulings of material importance reviewed.
+@@ 89 § 1-2
+# The significance of international law for the application of the Act
+The Act applies subject to the limitations that are recognised in international law or that follow from agreement with a foreign state.
+@@ 90 § 1-3
+# Subject matter of the action, connection of the parties and circumstances of the action
+(1) An action may be brought before the courts concerning legal claims.
+(2) The person bringing the action must show a genuine need to have the claim determined against the defendant. This shall be decided on the basis of an overall assessment of the current relevance of the claim and the parties' connection to it.
+@@ 91 § 1-4
+# Right of organisations, etc. to bring an action
+(1) Associations and foundations may bring an action in their own name concerning matters which it lies within the purpose and natural scope of the organisation to attend to, when the conditions in § 1-3 are otherwise met.
+(2) Public bodies charged with promoting special interests may correspondingly bring an action in order to safeguard those interests.
+@@ 92 § 1-4a
+# Disputes between the state and a municipality or county authority concerning the validity of a decision by a state body
+(1) A municipality or a county authority may bring an action against the state concerning the validity of a decision by a state body that
+a. sets aside or amends the individual decision of the municipality or county authority following an appeal,
+b. reverses the individual decision of the municipality or county authority without an appeal,
+c. sets aside the decision of the municipality or county authority following a review of legality, cf. Local Government Act chapter 27.
+d. orders the municipality or county authority to pay the costs of a party under Public Administration Act § 36,
+e. imposes duties on the municipality or county authority following supervision,
+f. allocates rights or duties between municipalities or county authorities.
+(2) The first paragraph does not apply to individual decisions made pursuant to the Child Welfare Act.
+(3) The first paragraph applies correspondingly to participating municipalities in a host municipality cooperation, cf. Local Government Act chapter 20, and to the Longyearbyen Local Council.
+(4) The action must be brought within six months after the decision was made.
+(5) A final and binding ruling is also binding on a third party who met the conditions in § 15-3 and who had been notified of the action by the claimant in accordance with the procedure laid down in § 15-4. The notice shall state what consequences it may have either to intervene or not to intervene in the case. The notice shall set a time limit for intervening in the case, which shall be at least 3 weeks. The time limit shall expire no later than 1 month before the conclusion of the preparation of the case.
+(6) A municipality or county authority may, in connection with an action under the first paragraph, submit a claim for compensation from the state. Compensation may only be awarded where the decision whose validity is the subject of the action is held to be invalid.
+@@ 93 § 1-5
+# Against whom an action concerning the validity of public decisions shall be brought
+An action concerning the validity of administrative decisions shall be brought against the authority that has made the decision at final instance. If this is a state body, the court shall give notice of the action to any municipality or county authority that has made a decision in the case at an earlier instance.
+@@ 94 § 2-1
+# Capacity to sue and be sued
+(1) The following have the capacity to sue and be sued:
+a. any natural person,
+b. the state, municipalities and county authorities,
+c. companies, including limited liability companies, general partnerships and limited partnerships,
+d. cooperative undertakings, savings banks and foundations,
+e. bankruptcy estates and estates of deceased persons under public administration,
+f. other associations and independent public enterprises, when specially provided by statute.
+(2) Associations other than those under the first paragraph have the capacity to sue and be sued to the extent that this follows from an overall assessment in which particular weight is given to
+- whether the association has a permanent organisational structure,
+- whether there is a board or other body that represents the association externally,
+- whether the association has a formalised membership arrangement,
+- whether the association has its own funds, and
+- the purpose of the association and the subject matter of the action.
+@@ 95 § 2-2
+# Procedural capacity
+(1) Procedural capacity is the capacity to act on one's own in legal proceedings, including to bring and to receive service of an action.
+(2) Persons who are of full legal age and capacity have procedural capacity unless otherwise provided by this section. The same applies to a foreign national who does not have full legal capacity under the law of his or her home country, if the foreign national would have had full legal capacity under Norwegian law.
+(3) Minors have procedural capacity only when this follows from a special statutory provision. Persons who have been deprived of legal capacity under Guardianship Act § 22 have procedural capacity only if the case concerns assets, dispositions or matters outside the area covered by the deprivation of legal capacity, unless otherwise provided by a special statutory provision.
+(4) A person who, owing to his or her mental health condition, is unable to safeguard his or her own interests in the case does not have procedural capacity. If the person does not have a guardian, the court shall ensure that a guardian is appointed.
+(5) The case may be dismissed if it undoubtedly cannot have any sensible purpose and has been brought by a person who is abusing the judicial system by having repeatedly brought such cases.
+@@ 96 § 2-3
+# Representative
+(1) For persons who do not have procedural capacity, and for legal subjects other than natural persons, the representative shall attend to all the party's rights and duties in the legal proceedings. A party may only have one representative at a time.
+(2) For persons who lack procedural capacity under § 2-2 fourth paragraph, the guardian is the representative.
+@@ 97 § 2-4
+# Representative of minors and persons who have been deprived of legal capacity, etc.
+(1) For persons who lack procedural capacity under § 2-2 third paragraph, the guardian is the representative. If the parents of a minor are joint guardians, Guardianship Act § 18 applies.
+(2) A minor over the age of 15 shall be notified of the court hearings. The court shall state that the minor has a right, but not a duty, to be present at the court hearing. Pleadings shall be communicated to the minor at the same time as to the guardian, unless the minor has personally declared that this is unnecessary. The right of minors to access to documents is governed by § 14-1 first paragraph.
+(3) If the action concerns funds that are managed by the county governor under Guardianship Act chapter 7, the writ of summons shall also be served on the county governor. The county governor has the right to intervene in the case if the person lacks procedural capacity under § 2-2 third paragraph. In that event, the procedural acts of the county governor shall benefit the person even if they conflict with the person's own procedural acts.
+@@ 98 § 2-5
+# Representative of legal subjects other than natural persons
+(1) For legal subjects other than natural persons, the representative is the person who may accept service on behalf of the legal subject, cf. Courts of Justice Act § 191. If this is more than one person, the board shall choose who is to be the representative.
+(2) The representative may delegate the authority to act as representative to another person who is employed by the legal subject or connected with the part of the enterprise to which the action relates. Such delegation may be made for a single case or for particular types of case and must be made in writing. The delegation may not limit the rights that the representative shall have under § 2-3 first paragraph.
+@@ 99 § 3-1
+# Right to use counsel
+(1) A party may be represented by counsel.
+(2) A party may only have one counsel at a time. The court may allow a party to have more than one counsel when there are special grounds. If more than one counsel is present at the court hearing, it shall be made clear in advance to the court and the opposing party who at any given time has the right to perform procedural acts on behalf of the party.
+(3) Where this Act uses the term party, the rule shall apply correspondingly to counsel when it is not specially provided, or does not follow from the context, that the procedural right or duty in question rests with the party personally.
+@@ 100 § 3-2
+# Duty to use counsel
+If a party is unable to present the case in a comprehensible manner, the court may order the party to appear with counsel.
+@@ 101 § 3-3
+# Who may act as counsel
+(1) Lawyers may act as counsel in cases heard under this Act. In oral hearings before the Supreme Court, however, only a lawyer with the right to conduct cases before the Supreme Court may be used.
+(2) An authorised associate lawyer may act as a lawyer under this Act when not otherwise provided by Courts of Justice Act § 219.
+(3) One of the party's closest relations may act as counsel, except before the Supreme Court or when the court rejects the person concerned as unsuitable. If the dispute is connected with business activity, the same applies to employees and other persons connected with that part of the enterprise.
+(4) The court may allow another suitable person of full legal age and capacity to act as counsel. A jurist who provides legal assistance as part of business activity may only act as counsel if the conditions in Lawyers Act § 68 are met.
+(5) Persons with a foreign licence to practise as a lawyer may act as counsel when the court, in view of the nature of the case and the circumstances otherwise, finds no reason for concern.
+(6) The King shall lay down by regulations the extent to which, and the conditions on which, persons with a foreign licence to practise as a lawyer have the right to act as counsel.
+@@ 102 § 3-4
+# Authority to act as counsel
+(1) Counsel may perform all procedural acts on behalf of his or her party. Limitations in counsel's authority have no effect in relation to the court and the opposing party.
+(2) Lawyers need only produce a written authority when the court finds reason to require it. Other counsel shall produce a written authority unless the party is present and confirms the authority. If the authority is not sufficiently proven, the proceedings may nevertheless go ahead if postponement would cause harm.
+@@ 103 § 3-5
+# Relationship between the acts of the party and of counsel
+(1) The party may act alongside counsel.
+(2) The acts and omissions of counsel have effect for and against the party.
+(3) A party who is present is bound by the acts of counsel unless the party immediately objects.
+@@ 104 § 3-6
+# Termination of counsel's authority
+(1) An authority to act as counsel may be revoked at any time. The revocation has effect in relation to the court and the opposing party when it has been communicated to them.
+(2) Counsel has the right to withdraw from the engagement. Counsel who withdraws has a duty to perform those procedural acts that cannot be deferred without exposing the party to loss. The withdrawal has effect in relation to the court and the opposing party when it has been communicated to them.
+@@ 105 § 3-7
+# Legal assistant
+(1) A party may be assisted by a legal assistant. The legal assistant must meet the conditions for acting as counsel under § 3-3.
+(2) The court shall decide the extent to which the legal assistant shall be allowed to make submissions and to examine parties and witnesses alongside or instead of counsel.
+(3) What is submitted by the legal assistant has effect for and against the party unless the party immediately objects.
+@@ 106 § 3-8
+# Determination by the court of counsel's remuneration
+(1) The party or counsel may request that the court determine counsel's remuneration. In the determination, account shall be taken of the costs that it is reasonable to cause the party to incur in view of the engagement, the importance of the case and the relationship between the party and counsel.
+(2) A petition under the first paragraph must be submitted within one month after service of the ruling in the case at the instance concerned.
+(3) If a party's claim for legal costs under chapter 20 clearly exceeds what appears to be necessary in the case, the court shall in the ruling draw the party's attention to the right to request that the court determine counsel's remuneration under the first paragraph, and to the time limit under the second paragraph.
+@@ 107 § 4-1
+# Subject-matter jurisdiction
+(1) The conciliation boards hear cases as specified in § 6-2.
+(2) The district courts are the ordinary first instance for actions brought before the courts, when not otherwise provided by the first and third paragraphs.
+(3) The courts of appeal hear cases as first instance where specially provided, appeals as specified in § 29-1 and petitions for reopening as specified in § 31-1 third paragraph.
+(4) The Supreme Court hears cases as specified in §§ 30-1 and 31-1.
+@@ 108 § 4-2
+# Transfer of a case to a court with subject-matter jurisdiction
+(1) If an action has been brought before a district court that does not have subject-matter jurisdiction, the case shall be referred to a competent court.
+(2) If an action has been brought directly before a district court contrary to § 6-2 second paragraph, the case shall be referred to a conciliation board with territorial jurisdiction. If several conciliation boards are competent, the claimant may choose the conciliation board to which the case shall be referred. The transfer has the effect that the writ of summons is deemed to be a conciliation complaint.
+@@ 109 § 4-3
+# International jurisdiction
+(1) Disputes in international matters may only be brought before the Norwegian courts when the facts of the case have a sufficient connection to Norway.
+(2) If no venue can be shown under §§ 4-4 and 4-5, but the case is nevertheless subject to Norwegian jurisdiction, an action may be brought before Oslo District Court. If the defendant has an asset in the realm that may serve to satisfy the claimant's claim, an action may instead be brought where the asset is located.
+@@ 110 § 4-4
+# General venue
+(1) An action may be brought at the general venue of the defendant.
+(2) Natural persons have their general venue where they are domiciled. A person who is domiciled in several judicial districts has a general venue in all of those judicial districts.
+(3) Enterprises registered in the Register of Business Enterprises have their general venue at the place where, according to the registration, the business office of the enterprise is located. Foreign business enterprises with a branch, agency or similar place of business in Norway have their general venue at that place of business if the action concerns the activity there.
+(4) The state has its general venue in Oslo. County authorities and municipalities have their general venue where the main administration is located.
+(5) Enterprises or associations without a general venue under the third and fourth paragraphs have their general venue where the board has its seat or, where no such seat can be shown, at the same place as the person on whom the writ of summons is to be served.
+(6) Estates have their general venue in the judicial district where they are being administered.
+@@ 111 § 4-5
+# Venue that may be chosen by the claimant
+(1) Real property: Actions concerning real property may be brought in the judicial district where the property is located. If the property is located in several judicial districts, an action may be brought in one of these. The same applies if the action concerns several adjoining real properties located in different judicial districts.
+(2) Contractual relationships: Actions concerning contractual relationships may be brought at the place where the obligation on which the action is based has been performed or is to be performed. This does not apply to monetary claims if the defendant has a general venue in Norway under § 4-4.
+(3) Compensation outside contractual relationships: Actions for compensation and redress outside contractual relationships, and actions against an insurer for cover for such damage, may be brought at the place where the damage arose, or where the effect occurred or may occur. If the effect has occurred at several places, the action may be brought where the main part of the effect has occurred.
+(4) Employment relationships: Actions by an employee against an employer concerning claims arising from individual employment relationships may be brought at the place of work or the place where the employee usually performs his or her work. If there is no such place, an action may be brought at the place of business from which the employee was engaged.
+(5) Maritime matters: Actions arising from maritime matters may be brought in the judicial district where the ship has its home port. If the ship has been arrested, an action concerning the monetary claim secured by the arrest may be brought where the arrest was made. The same applies where the ship has been released or arrest has been averted by the provision of security. Actions against the master of the ship under Maritime Code § 73, and actions against the master or crew concerning obligations incurred in service, may be brought in the judicial district where the ship is in port when the writ of summons is served.
+(6) Inheritance matters: Actions against heirs may be brought where the deceased last had his or her general venue. This does not apply if the estate is under public administration, if the administration has been concluded, or if more than 6 months have passed since the death.
+(7) Consumer matters: A consumer who has entered into an agreement with a trader concerning goods or services for personal use may bring an action against the trader at the consumer's general venue. This does not apply if the consumer has personally attended and entered into the agreement at the trader's permanent place of business.
+(8) Cases against the state and county authorities: Actions against the state may be brought at the claimant's general venue. Actions against county authorities may be brought before the court in the county where the claimant has his or her general venue.
+(9) Cases against insurance companies: Actions against insurance companies concerning insurance payments may be brought at the claimant's general venue.
+@@ 112 § 4-6
+# Agreed venue
+(1) An action may be brought before the court agreed by the parties. Such an agreement may either exclude or be in addition to the venues that follow from §§ 4-3 to 4-5.
+(2) An agreement that extends or limits the international jurisdiction of the Norwegian courts must be in writing.
+(3) An agreement between a consumer and a trader that limits the right to bring an action beyond what follows from §§ 4-4 and 4-5 must be entered into in writing. An agreement entered into before the dispute arose is not binding on the consumer.
+@@ 113 § 4-7
+# Consideration of the question of venue. Transfer
+(1) If an action has been brought before a court that does not have territorial jurisdiction, the court shall refer the case to a court with territorial jurisdiction. If there are several courts with territorial jurisdiction, the claimant may choose the court to which the case shall be referred.
+(2) Courts of Justice Act § 38 applies to the transfer of a case to another court.
+(3) If no Norwegian courts have territorial jurisdiction, the case shall be dismissed.
+@@ 114 § 4-8
+# The 2007 Lugano Convention
+The Convention on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters, with protocols and annexes, adopted in Lugano on 30 October 2007 (the 2007 Lugano Convention), applies as statute. The annexes apply as they are binding on Norway at any given time.
+@@ 115 § 5-1
+# Scope
+(1) The chapter applies to the handling of legal disputes before an action is brought before the district court under chapter 9 or 10, except cases concerning administrative decisions on coercive measures under chapter 36.
+(2) § 5-2 first paragraph first and second sentences also apply before a case is brought before the conciliation board.
+@@ 116 § 5-2
+# Notice of claim and basis for the claim
+(1) Before an action is brought, the party shall give written notice to the person against whom it may be relevant to bring an action. The notice shall state the claim that may be submitted and the basis for it. The notice shall invite the other party to respond to the claim and its basis.
+(2) The person receiving the notice shall respond to the claim and its basis within a reasonable time. If the claim is disputed in whole or in part, the basis for this shall be stated. If the party for its part considers that it has a claim against the person who has given the notice, the party shall at the same time give written notice of its claim and the basis for it, and invite the other party to respond to this.
+(3) Written notice under the first and second paragraphs shall be on paper to private parties unless otherwise agreed or the parties have an ongoing business relationship in which written communication usually takes place electronically.
+@@ 117 § 5-3
+# Duty to disclose important evidence
+(1) A person who gives notice of a claim or disputes a notified claim has a duty at the same time to disclose important documents or other evidence of which the party itself is aware and of which the party cannot expect the other party to be aware. This applies regardless of whether the evidence supports the party itself or the other party.
+(2) The duty under the first paragraph applies subject to the limitations that follow from the rules on prohibition of evidence and exemption from giving evidence in chapter 22 and other rules on evidence in the Act.
+@@ 118 § 5-4
+# Attempt at amicable settlement
+The parties shall explore whether it is possible to resolve the dispute amicably before an action is brought, and shall make further attempts to do so, where relevant through mediation before the conciliation board, by out-of-court mediation or by bringing the dispute before an out-of-court dispute resolution board.
+@@ 119 § 6-1
+# Principles for the activity of the conciliation board
+(1) The proceedings before the conciliation board shall facilitate the parties' obtaining, by mediation or judgment, a simple, swift and inexpensive resolution of the case.
+(2) The rules in Parts One, Four and Five of the Act apply to the conciliation board as far as they are appropriate and not otherwise provided in this chapter.
+@@ 120 § 6-2
+# Cases heard by the conciliation board
+(1) The conciliation board may hear cases that may be brought by a writ of summons to the district court under the rules on general procedure or small claims procedure in this Act. The conciliation board shall nevertheless not hear
+a. family cases, except cases that concern only the division of travel costs in connection with contact,
+b. cases against a public authority, institution or official concerning matters that are not exclusively of a private law nature,
+c. cases concerning patents, layout designs of integrated circuits, plant breeders' rights, trade marks and designs,
+d. cases concerning the validity of an arbitral award or a court settlement,
+e. cases decided by a board when it is provided by statute that the board's decision is binding on the parties if the case is not brought before the courts, or
+f. other cases where it is provided by statute that mediation before the conciliation board shall not take place.
+(2) Before a case concerning assets may be heard by the district court, the conciliation board shall hear the case when the conditions in the first paragraph are met. This rule nevertheless does not apply when
+a. the amount in dispute is at least NOK 200,000, and both parties have been assisted by a lawyer,
+b. out-of-court mediation under chapter 7 has been carried out,
+c. the dispute has been heard on its merits by an appeals or complaints board with the consent of the other party, or by such a board that is publicly approved under a special statutory provision, or
+d. a new claim or a new party is brought into the case under the rules in §§ 15-1 to 15-3.
+@@ 121 § 6-3
+# Conciliation complaint
+(1) A case before the conciliation board is brought by a conciliation complaint. The conciliation complaint shall be submitted in writing or orally to the conciliation board under the rules in chapter 12.
+(2) The conciliation complaint shall state
+a. the conciliation board,
+b. the names and addresses of the parties, any representatives under §§ 2-3 to 2-5 and counsel,
+c. the claim that is made, and a prayer for relief that states specifically the outcome the complainant would seek by judgment, and
+d. a statement of grounds, which must always give a concise description of the facts on which the claim is directly based.
+(3) Copies of documents on which the claim is directly based should be enclosed. If the complainant claims compensation for the costs of out-of-court debt collection, the demand for payment under Debt Collection Act § 10, cf. § 12, shall be enclosed.
+(4) When a case is to be heard by the conciliation board under Enforcement Act § 7-7, the petition for execution is regarded as a conciliation complaint.
+(5) If the conciliation board is not permitted to hear the case, the complaint shall be dismissed. The complainant shall first be given an opportunity to correct errors that can be remedied under § 16-5. A complaint that has been submitted to the wrong conciliation board under the rules in chapter 4 shall be referred to the correct conciliation board under § 4-7.
+@@ 122 § 6-4
+# Reply
+(1) If the conciliation board proceeds with the case, the complaint shall be served on the respondent with an order to submit a reply within a time limit normally set at two weeks. The reply shall be submitted in writing or orally under the rules in chapter 12. The conciliation board shall give necessary guidance on what the reply must contain and on the consequences if a reply is not submitted within the time limit, or is deficient.
+(2) In the reply, the respondent shall state whether the claim in the complaint is accepted or disputed, or state any objections to the conciliation board hearing the case. The reply should also give brief grounds for the respondent's position if the claim is disputed. Copies of important documents should be enclosed.
+(3) If a reply is not submitted in time, and there is no reason to believe that the respondent has valid absence under § 16-12 second paragraph, default judgment shall be given if the conditions are met. If there is reason to believe that the respondent has valid absence, the conciliation board shall either set a new time limit or summon to a meeting.
+(4) If the respondent has in the reply accepted the prayer for relief in the complaint, judgment shall be given in accordance with this.
+(5) When a case has been taken up for hearing under Enforcement Act § 7-7, the record of the defendant's objections is regarded as a reply.
+@@ 123 § 6-5
+# Summons to a meeting
+(1) The conciliation board shall summon the parties to a meeting for the hearing of the case in accordance with § 13-2. The meeting should be held within three months after the complaint was submitted.
+(2) In the summons, the parties shall be invited to send copies of any new documents to the conciliation board and the opposing party no later than one week before the meeting. The parties shall be made specifically aware of the time limits for giving notice of the presentation of evidence under § 6-8 fourth paragraph, for giving notice of the use of a lawyer under § 6-7 fifth paragraph and for requiring that the proceedings be discontinued under § 6-11 second paragraph.
+@@ 124 § 6-6
+# Duty of the parties to attend
+(1) A party with a general venue in the municipality or a neighbouring municipality has a duty to attend in person or by a representative under § 2-3 unless the party has valid absence. A party to a case concerning business activity carried on personally may instead attend by one of his or her employees.
+(2) A party who does not have a duty to attend in person under the first paragraph may attend by counsel.
+(3) If the complainant fails to attend and there is no reason to believe that there is valid absence, the case shall be dismissed. If it is the respondent who fails to attend, default judgment shall be given if the conditions are met. If the conditions for dismissal or default judgment are not met, the case shall be adjourned to a new meeting unless the party in attendance requires that the proceedings be discontinued. Dismissal of the case as a result of the complainant's failure to attend under the first sentence does not prevent a new conciliation complaint concerning the claim from being submitted.
+@@ 125 § 6-7
+# Counsel and assistants
+(1) As counsel before the conciliation board, the parties may use
+a. a lawyer and an authorised associate lawyer,
+b. a jurist,
+c. a holder of a debt collection licence with a debt collection assignment for the case,
+d. a spouse or cohabitant, a relative in the direct ascending or descending line or a sibling,
+e. an employee or other person connected with the business activity to which the case relates,
+f. a suitable person of full legal age and capacity with the permission of the conciliation board in the individual case.
+(2) As counsel during a meeting, the parties may also use
+a. a person of full legal age and capacity who is employed by and is under the professional direction of counsel under the first paragraph letters a to c, or
+b. a member of the panel of permanent meeting representatives under the sixth paragraph.
+(3) The following may not be used as counsel before the conciliation board: a person who
+a. performs work or holds an office for the conciliation board, or
+b. carries on legal aid activity commercially or on a regular basis without being covered by the first or second paragraph.
+(4) As legal assistant during a meeting, the parties may be assisted by a person who may act as counsel before the conciliation board.
+(5) If a party wishes to attend with a lawyer as counsel, assistant or representative, the opposing party and the conciliation board shall be notified of this no later than one week before the meeting. In that event, the opposing party may attend with a lawyer without separate notice.
+(6) At each conciliation board there shall be a panel of permanent meeting representatives. The members of the panel shall be appointed by the municipality for up to four years at a time. The King shall issue regulations on the number of meeting representatives, their qualifications and remuneration, etc.
+@@ 126 § 6-8
+# Hearing of the case at a meeting
+(1) The conciliation board shall, by mediation, attempt to have the dispute resolved amicably in accordance with the purpose of proceedings before the conciliation board under § 6-1 first paragraph. § 8-2 applies correspondingly. If the parties have declared that they do not want judgment by the conciliation board, the board may put forward proposals for a solution and express views on the dispute without the limitations in § 8-2 first paragraph third sentence.
+(2) The parties shall be given an opportunity to present their view of the case and to respond to the view of the opposing party. The conciliation board shall decide whether counsel or an assistant for a party in attendance shall be allowed to speak in addition to the party.
+(3) Documents shall be reviewed during the parties' presentation of the case. If a party produces new documentary evidence at the meeting, the opposing party shall be given an opportunity to assess and respond to the material. If necessary, the case must be adjourned under the seventh paragraph.
+(4) The conciliation board may allow other evidence to be presented if it is of material importance and will not delay the case excessively. The conciliation board may not appoint an expert or order anyone to attend as a witness or to give access to evidence. If a party wishes to call witnesses who attend voluntarily, or to present evidence that the court itself is to examine, the opposing party and the conciliation board shall have notice of this no later than one week before the meeting.
+(5) Parties and witnesses do not give an affirmation, but shall be urged to give truthful evidence and be made aware of the liability for false statements.
+(6) If the parties reach agreement, a court settlement may be entered into under the rules in § 19-11. If the parties have previously declared that they do not want judgment, the court hearing shall be concluded when the mediation is concluded. If the conciliation board assumes that there may be a basis for giving judgment under § 6-10, the parties shall be asked whether they want this and whether, in that case, they have anything further to submit.
+(7) Efforts shall be made to complete the hearing of the case at the first court hearing. Adjournment shall be decided only if there is reason to believe that continued proceedings will lead to the case being decided by the conciliation board.
+@@ 127 § 6-9
+# Public access, right of access and court record
+(1) The meetings of the conciliation board are public to the extent provided in Courts of Justice Act chapter 7. If the parties have declared that they do not want judgment by the conciliation board, the mediation may be conducted behind closed doors if both parties request this.
+(2) The parties and the public have a right of access to the case documents of the conciliation board to the extent that follows from chapter 14.
+(3) The court record of the meeting of the conciliation board shall contain what is provided in § 13-6.
+@@ 128 § 6-10
+# Power of the conciliation board to give judgment
+(1) The conciliation board may give judgment if both parties consent.
+(2) If the case concerns assets with an amount in dispute below NOK 200,000, the conciliation board may give judgment when one of the parties requests it.
+(3) On petition from the complainant, the conciliation board may also give judgment if
+a. the conditions for default judgment are met, or
+b. the respondent in a case concerning a monetary claim does not plead anything other than inability to pay or other manifestly untenable objections.
+(4) The conciliation board may only give judgment if the members agree that the basis is sufficient.
+@@ 129 § 6-11
+# Discontinuance of the case
+(1) After a reply has been received, the conciliation board may discontinue the proceedings if it is unlikely that the case will be suitable for further proceedings before the conciliation board.
+(2) Up to one week before the court hearing, the respondent may require that the proceedings be discontinued if the case has been brought before a board as mentioned in § 6-2 first paragraph letter e or § 6-2 second paragraph letter c. This nevertheless does not apply if the case has previously been discontinued under this provision.
+(3) Following unsuccessful mediation, the case shall be discontinued if the conciliation board does not wish to give judgment.
+(4) A party may require that the proceedings be discontinued when the court hearing has not been concluded within three hours. The proceedings shall be discontinued at the request of a party if the case has not been concluded within three months after the conciliation complaint was served. The right to make such requests may be waived.
+(5) A case that has been discontinued may only be brought before the conciliation board again
+a. when one year has passed,
+b. if the opposing party has consented in advance, or
+c. if proceedings before a board as mentioned in the second paragraph have been concluded.
+@@ 130 § 6-12
+# Rulings of the conciliation board
+(1) Claims that are the subject matter of the dispute shall be determined by judgment. Other rulings shall be made by decision.
+(2) Outside meetings, the chair of the conciliation board – or the secretariat of the conciliation board in accordance with regulations under Courts of Justice Act § 27 sixth paragraph – shall make those rulings on the proceedings that may be made by the preparatory judge under § 19-2 second paragraph. If there is no doubt about the ruling, the chair of the conciliation board may also give judgment under § 6-4 third and fourth paragraphs.
+(3) In cases where there is a dispute, reasons shall be given for the judgment. In the reasons, the conciliation board shall briefly explain what the case concerns, reproduce the parties' prayers for relief and give an account of the factors to which the conciliation board has given decisive weight in its ruling. It is not necessary to reproduce the parties' prayers for relief if these are included in the court record of the meeting that is sent out together with the judgment.
+(4) Decisions that conclude the case shall refer to the statutory provision on which the ruling is based.
+(5) The judgment shall be given within one week after the case has been taken up for judgment.
+@@ 131 § 6-13
+# Legal costs
+(1) Compensation for legal costs before the conciliation board shall be awarded only for the following items:
+a. the fee for the proceedings before the conciliation board, and the fee for the petition for execution when a case is heard by the conciliation board under Enforcement Act § 7-7,
+b. travel expenses for parties with a duty to attend in person,
+c. an amount of up to half the court fee for expenses of attendance for parties without a duty to attend in person,
+d. an amount of up to four times the court fee for legal assistance with a conciliation complaint or reply and preparation of the case otherwise, but up to half a court fee if the complainant in addition claims compensation for the costs of out-of-court debt collection under the second paragraph, and
+e. an addition to the amounts in letters c and d for the general rate of value added tax when the legal relationship in the case does not mainly arise from activity of the party that is subject to value added tax.
+(2) Claims for compensation for the costs of out-of-court debt collection are not regarded as legal costs under this section.
+(3) Claims for compensation from the state under § 20-12 for errors in the proceedings before the conciliation board shall be submitted to the district court. The state, represented by the Ministry, is the opposing party.
+(4) The King may issue regulations on standard rates for legal assistance under the first paragraph letter d.
+@@ 132 § 6-14
+# Legal remedies against rulings of the conciliation board
+(1) Judgments of the conciliation board may be reviewed by bringing an action before the district court under the rules in chapters 9 and 10. The time limit for the writ of summons is one month. Reinstatement may be granted for failure to meet the time limit. § 9-2 fourth paragraph applies to a simplified writ of summons.
+(2) Appeal is only permitted against rulings on
+a. legal costs, court fees or the determination of fees, or
+b. alteration of a judgment to a greater extent than § 19-8 or § 19-9 allows.
+(3) The appeal shall be submitted to the district court, which shall make a new ruling on the merits of what is to be reviewed. The first paragraph fourth sentence on simplified form applies correspondingly to the notice of appeal. The case shall otherwise be heard under the rules on appeal to the court of appeal against decisions.
+(4) If the conciliation board has given default judgment, the respondent may require reinstatement. The rules in §§ 16-12 to 16-14 do not apply. The time limit for requiring reinstatement is one month. Reinstatement may be granted for failure to meet the time limit. The decision of the conciliation board on reinstatement may only be appealed if it refuses reinstatement. Reinstatement under the first sentence may only be required once in the same case. Instead of reinstatement, the respondent may issue a writ of summons to the district court under the first paragraph. Reinstatement before the conciliation board may not otherwise be petitioned for.
+(5) Judgments of the conciliation board may be reopened by petition to the district court under the rules in chapter 31.
+@@ 133 § 7-1
+# Agreement on out-of-court mediation
+(1) The parties may, for a legal dispute, agree on out-of-court mediation under the Dispute Act. The agreement shall be in writing and state that the rules of the Dispute Act on out-of-court mediation shall apply. An agreement entered into before the dispute has arisen is not binding on a consumer.
+(2) The parties may at any time require that the mediation be concluded.
+@@ 134 § 7-2
+# The mediator
+(1) The parties may agree who shall be the mediator, or how the mediator shall be appointed. At the request of the parties, the district court shall appoint a mediator from the court's panel of judicial mediators. The request shall be in writing and signed by both parties. It shall state what the dispute concerns. If the court refuses to appoint a mediator, the parties may jointly appeal against the decision. § 29-3 third paragraph does not apply.
+(2) The mediator shall be impartial and independent of the parties and qualified for the office. The mediator shall on his or her own initiative disclose circumstances that may be liable to give rise to justified doubt about impartiality or independence. § 8-4 second paragraph applies correspondingly to a mediator appointed by the court.
+(3) With the consent of the parties, the mediator may use an assistant. The parties may require that the district court appoint the assistant, who need not be taken from the court's panel of judicial mediators. The second paragraph applies correspondingly to the assistant.
+(4) The mediator and assistant may, as a condition for taking part in the out-of-court mediation, require an advance or security for their claim for remuneration under § 7-4. For a mediator and assistant appointed by the court, the King may lay down further rules by regulations.
+@@ 135 § 7-3
+# Conduct of the mediation
+(1) The party shall take part in the mediation in person or be represented by a person with authority to enter into an agreement on an amicable settlement.
+(2) The mediator shall follow the parties' agreement on the procedure for the mediation as far as this provides for sound proceedings.
+(3) In the absence of an agreement on the procedure, the mediator shall determine this in consultation with the parties. Meetings may be held with the parties separately or jointly. The mediator shall act impartially and work for an amicable settlement. The mediator may put forward proposals for a solution and express views on strengths and weaknesses in the parties' legal and factual arguments.
+(4) A record of the mediation shall be kept that shows who takes part. If statements are given by outside persons, it shall be stated who they are. A party who puts forward an offer of settlement may require that this be recorded.
+(5) The mediation is concluded by the entry into an amicable agreement, by the mediator declaring that further mediation is considered inexpedient, or by one or both parties declaring that they do not want continued mediation. It shall be stated in the record that the mediation has been concluded.
+(6) § 8-6 on prohibition of evidence and duty of confidentiality after judicial mediation applies correspondingly to out-of-court mediation under this chapter.
+@@ 136 § 7-4
+# Remuneration of the mediator
+(1) The mediator and the assistant are entitled to remuneration for their work. Unless otherwise agreed, the parties are liable for equal shares of the claims for remuneration.
+(2) For a mediator and assistant appointed by the court, it may be required that the remuneration be determined by the court. The King may lay down further rules on remuneration by regulations.
+@@ 137 § 8-1
+# Amicable settlement of disputes before the courts
+(1) The court shall at every stage of the case consider the possibility of having the legal dispute resolved amicably, in whole or in part, through mediation or judicial mediation, unless the nature of the case or the circumstances otherwise suggest that such a solution is not advisable.
+(2) Before the conciliation board, this takes place through mediation under the rules in § 6-8.
+@@ 138 § 8-2
+# Mediation
+(1) Mediation takes place by the court seeking, at a court hearing or by other contact with the parties, to lay the foundation for an amicable arrangement. During the mediation the court shall not hold meetings with each party separately or receive information that cannot be made known to all the parties affected. The court may not put forward proposals for a solution, give advice or express views that are liable to weaken confidence in the court's impartiality.
+(2) If the parties reach agreement, the settlement may be entered into as a court settlement under § 19-11.
+@@ 139 § 8-3
+# Judicial mediation
+(1) The court shall decide that judicial mediation shall be carried out under §§ 8-4 to 8-6 when it finds that the case is suitable for it. Judicial mediation may be carried out instead of or in addition to mediation under § 8-2.
+(2) In making the ruling, weight shall be given to the parties' attitude to judicial mediation and the possibilities of achieving a settlement or a simplification of the case. Weight shall further be given to whether an imbalance of strength between the parties, the costs of judicial mediation, previous attempts at mediation or other circumstances make judicial mediation inadvisable.
+@@ 140 § 8-4
+# The judicial mediator
+(1) The judicial mediator may be the preparatory judge in the case, one of the other judges of the court or a person from the panel of judicial mediators for the court. The court may, with the consent of the parties, appoint a judicial mediator from outside the panel of judicial mediators. With the consent of the parties, the court may also appoint an assistant for the judicial mediator.
+(2) The same requirements of impartiality apply to judicial mediators and assistants as to judges. The appointment of a judicial mediator or of an assistant may be appealed on the ground of disqualification.
+(3) An assistant, and a judicial mediator who is not a judge of the court, shall have remuneration determined by the court. Remuneration shall be determined according to the rates for free legal representation unless the court, the parties and the judicial mediator or assistant have agreed otherwise. The King may issue further regulations on remuneration.
+(4) The head of the court shall draw up a panel of judicial mediators. Courts may have a joint panel. The duty to draw up a panel of judicial mediators does not apply to the Supreme Court. The members of the panel should together cover the expertise needed for judicial mediation before the court. Judicial mediators on the panel shall have the necessary competence as mediators. The King may issue regulations on panels of judicial mediators, including requirements for qualifications.

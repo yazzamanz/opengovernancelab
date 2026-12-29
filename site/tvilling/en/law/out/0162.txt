@@ -1,0 +1,322 @@
+@@ 0 § 5-12
+# Publication, submission and storage of information
+(1) An issuer or another person who has applied for admission to trading without the issuer's consent shall publish information under this Act in an effective and non-discriminatory manner. Publication shall take place at no cost to holders and potential holders of the transferable securities and shall to a reasonable extent ensure access to the information in the EEA. The information shall, at the same time as it is published, be sent electronically to the regulated market concerned, which shall store it in a secure manner.
+(2) Information mentioned in §§ 5-5, 5-5a and 5-6 shall be sent electronically to the Financial Supervisory Authority at the same time as publication under the first paragraph takes place. The Ministry may lay down further rules on such submission.
+(3) Information that is confidential or secret for reasons of national security, relations with foreign states or the defence of the country may not be published pursuant to the first paragraph.
+(4) The first paragraph first and second sentences and the second paragraph apply to issuers with Norway as home and host state. For issuers with Norway as host state, the said provisions nevertheless apply only where admission to trading takes place solely on a Norwegian regulated market. Such issuers shall, in addition to publishing the information, send it to the official storage mechanism of the country concerned.
+(5) The Ministry may in regulations lay down further rules on the publication and storage of information, including that publication and storage shall take place in a manner other than that stated in this provision. The Ministry may lay down regulations on connection to a common European access point for officially appointed storage mechanisms for information subject to a storage obligation.
+@@ 1 § 5-13
+# Language
+(1) Issuers with Norway as home state and which have transferable securities admitted to listing only on a Norwegian regulated market shall provide information in Norwegian.
+(2) An issuer with Norway as home state and which has transferable securities admitted to listing on a regulated market both in Norway and in a host state shall provide information in Norwegian and, at the issuer's choice, either in a language as determined by the competent authority of the host state, or in English.
+(3) The Financial Supervisory Authority may decide that an issuer as referred to in the first and second paragraphs may be exempted from the requirement to provide information in Norwegian. The requirement to provide information in Norwegian under the first and second paragraphs does not apply to reports as mentioned in the Securities Trading Act § 5-5a third paragraph. The Financial Supervisory Authority may delegate the authority under the first sentence to a regulated market.
+(4) An issuer with Norway as host state and which does not have transferable securities admitted to listing on a regulated market in the home state shall provide information in Norwegian, Swedish, Danish or English.
+(5) If transferable securities are admitted to listing on a regulated market without the issuer's consent, the obligations in the first to fourth paragraphs rest on the person who has requested such admission without the issuer's consent.
+(6) If securities with a nominal value of at least 100,000 euros or, for bonds in a currency other than euros, with a nominal value equivalent to at least 100,000 euros on the date of issue, are admitted to listing on a regulated market in Norway, the issuer shall publish the information either in Norwegian or in English.
+@@ 2 § 5-14
+# Equal treatment
+(1) Issuers of financial instruments admitted to trading on a Norwegian regulated market shall treat the holders of their financial instruments equally. The issuer may not subject the holders of the financial instruments to differential treatment that is not objectively justified on the basis of the common interest of the issuer and the holders.
+(2) In connection with trading in or issuance of financial instruments or rights to such instruments, the issuer's governing bodies, elected officers or senior employees may not take measures that are liable to give themselves, individual holders of financial instruments or third parties an unreasonable advantage at the expense of other holders or the issuer. The same applies to trading in or issuance of financial instruments or rights to such instruments within a group of which the issuer forms part.
+@@ 3 § 6-1
+# Mandatory bid obligation on acquisition of shares
+(1) A person who through acquisition becomes the owner of shares representing more than 1/3 of the votes in a Norwegian company whose shares are listed on a Norwegian regulated market (listed company) is obliged to make a bid for the purchase of the remaining shares in the company. The mandatory bid obligation lapses if a sale is made in accordance with § 6-8, cf. § 6-9.
+(2) The following are also regarded as acquisitions under the first paragraph, namely acquisition of:
+1. shares representing more than 50 per cent of the votes in a company whose most essential activity consists in owning shares in a company as mentioned in the first paragraph,
+2. an interest in a general partnership or limited partnership that owns shares in a company as mentioned in the first paragraph, where the participants are solely related parties as mentioned in § 2-5,
+3. a corresponding interest in a foreign company equivalent to forms of company as mentioned in nos. 1 and 2, and other foreign undertakings if the takeover supervisory authority so decides.
+(3) § 6-5 applies correspondingly to acquisitions as mentioned in the second paragraph nos. 1 and 3.
+(4) The Ministry may in regulations lay down rules imposing a mandatory bid obligation on acquisition of rights or other interests connected with shares, including further rules on which rights or interests shall be capable of triggering a mandatory bid obligation and further rules on such mandatory bid obligation.
+(5) The first to fourth paragraphs also apply when the acquirer has previously made a voluntary bid. The first to fourth paragraphs nevertheless do not apply if the following conditions are met:
+1. the voluntary bid was made in accordance with the rules on mandatory bids,
+2. the mandatory bid threshold as mentioned in the first paragraph is passed as a result of the bid, and
+3. it was stated in the bid document that the voluntary bid is made in accordance with the rules on mandatory bids, and that this entails that a mandatory bid obligation will not arise even if the mandatory bid threshold as mentioned in the first paragraph is passed as a result of the bid.
+(6) The first paragraph applies correspondingly to acquisition from someone with whom the person concerned is consolidated under § 6-5, when the acquirer alone or together with one or more of the related parties passes the mandatory bid threshold as a result of the acquisition.
+@@ 4 § 6-2
+# Exceptions for certain types of acquisition
+(1) A mandatory bid obligation under § 6-1 and § 6-6 does not arise on acquisition in the form of
+1. inheritance or gift,
+2. consideration on division of an estate, or
+3. consideration on a demerger or merger of a limited liability company or public limited liability company.
+(2) The takeover supervisory authority may in special cases impose a mandatory bid obligation on acquisitions as mentioned in the first paragraph.
+(3) The takeover supervisory authority may in special cases make exceptions from the mandatory bid obligation on acquisition from someone with whom the person concerned is consolidated under § 6-5, cf. § 6-1 sixth paragraph.
+@@ 5 § 6-3
+# Exceptions for certain institutions
+A mandatory bid obligation under § 6-1 and § 6-6 does not arise when a financial institution acquires shares in a company in order to avoid or limit losses on an exposure. The institution shall immediately notify the takeover supervisory authority of such acquisition. The takeover supervisory authority may impose on the institution a duty, within a set time limit, to make a bid as mentioned in § 6-1 or to dispose of shares so that the mandatory bid obligation lapses.
+The mandatory bid obligation under § 6-1 and § 6-6 does not apply to the State Finance Fund.
+@@ 6 § 6-4
+# The takeover supervisory authority
+The Financial Supervisory Authority is the takeover supervisory authority for companies established in Norway and companies listed on a regulated market in Norway.
+@@ 7 § 6-5
+# Consolidation
+(1) In relation to the rules on the mandatory bid obligation, shares owned or acquired by related parties as mentioned in § 2-5 are regarded as equal to a shareholder's own shares. A mandatory bid obligation arises regardless of whether the acquisition is made by the shareholder personally or by the shareholder's related parties as mentioned in § 2-5. In assessing whether a repeated mandatory bid obligation arises, bids previously made by related parties as mentioned in § 2-5 are regarded as equal to an acquirer's previously made bids.
+(2) The takeover supervisory authority decides whether consolidation under the first paragraph shall be carried out. The takeover supervisory authority's decision shall be communicated to the participants in the group that is subject to consolidation.
+@@ 8 § 6-6
+# Repeated mandatory bid obligation and subsequent acquisitions
+(1) A shareholder who owns shares representing more than 1/3 of the votes in a listed company is obliged to make a bid for the purchase of the remaining shares in the company (repeated mandatory bid obligation) if the shareholder through acquisition becomes the owner of shares representing 40 per cent or more of the votes in the company. The first sentence applies correspondingly if the shareholder through acquisition becomes the owner of 50 per cent or more of the votes in the company. The first and second sentences do not apply to acquisitions that take place in connection with the making of a bid as mentioned in § 6-1.
+(2) A shareholder who has passed a mandatory bid threshold as mentioned in § 6-1 or § 6-6 first paragraph in a manner that does not trigger a mandatory bid obligation, and who has therefore not made a mandatory bid, is obliged, on any subsequent acquisition that increases the proportion of votes, to make a bid for the purchase of the remaining shares in the company.
+(3) The mandatory bid obligation under the first and second paragraphs nevertheless does not apply if a sale of shares is made in accordance with § 6-8, cf. § 6-9.
+@@ 9 § 6-7
+# Consent to acquisition of shares
+If an acquisition is, under the company's articles of association, dependent on the consent of the board, the board is deemed to have consented if the matter has not been decided within three weeks after notification of the acquisition was received by the company.
+@@ 10 § 6-8
+# Notification to the takeover supervisory authority
+(1) When an agreement has been entered into on an acquisition that will trigger a mandatory bid obligation under §§ 6-1 to 6-6, the person who has or will have a mandatory bid obligation shall immediately give notification of this to the takeover supervisory authority and to the company. The notification shall state whether a bid will be made for the purchase of the remaining shares in the company or whether a sale will be made pursuant to § 6-9. The takeover supervisory authority shall publish the notification.
+(2) The person subject to the mandatory bid obligation and the company shall inform their employees immediately after the notification has been published.
+(3) If notification under the first paragraph is not given, or the mandatory bid obligation is otherwise disputed, the takeover supervisory authority shall make a decision concerning the questions raised by the case.
+(4) Notification of a sale may be changed to notification of the making of a bid, provided that the bid is made within the time limit laid down in § 6-10 first paragraph.
+(5) Until a bid is made or a sale has been completed, no rights in the company may be exercised for the part of the shares that exceeds the mandatory bid threshold other than the right to receive dividend on the shares and to exercise a pre-emptive right in the event of a capital increase.
+@@ 11 § 6-9
+# Sale of shares
+(1) Sale of shares pursuant to a notification or decision as mentioned in § 6-8 shall be made within four weeks after the mandatory bid obligation arose.
+(2) The sale shall comprise the part of the shares that exceeds the threshold as mentioned in § 6-1. In the case of a mandatory bid obligation under § 6-6, the sale may be limited to the shares acquired in the subsequent acquisition.
+@@ 12 § 6-10
+# The bid
+(1) A bid shall be made without undue delay and at the latest within four weeks after the mandatory bid obligation arose.
+(2) The bid shall comprise all of the company's shares, including shares with limited voting weight or without voting rights.
+(3) A bid may not be made conditional.
+(4) The bid price shall be at least as high as the highest consideration the bidder has paid or agreed in the period of 6 months before the mandatory bid obligation arose. The Ministry may in regulations lay down rules on the bid price, including rules that the takeover supervisory authority may, on specified conditions, change the price that follows from the first sentence. If it is clear that the market price when the mandatory bid obligation arises is higher than the price that follows from the first sentence, the bid price shall be at least as high as the market price.
+(5) If the bidder, after the mandatory bid obligation arose and before the expiry of the bid period, has paid or agreed a higher consideration than the bid price, a new bid shall be deemed to have been made with a bid price equivalent to the higher consideration. The provisions of § 6-12 second paragraph apply correspondingly to the new bid.
+(6) Settlement pursuant to the bid shall be made in money. A bid may nevertheless give the shareholders the right to choose another form of settlement.
+(7) The settlement shall be guaranteed by a financial institution authorised to provide such a guarantee in Norway. The takeover supervisory authority may issue further regulations on guarantees as mentioned in the first sentence.
+(8) Settlement shall take place as soon as possible, and at the latest within 14 days after the expiry of the bid period.
+(9) The bidder shall not treat shareholders differently when making a bid.
+@@ 13 § 6-11
+# The bid period
+(1) The bid shall state a time limit for shareholders to accept the bid (the bid period). The time limit may not be set shorter than four weeks and not longer than six weeks.
+(2) The Ministry may issue further regulations on the opportunity to depart from the Act's general requirements as to the longest permitted bid period.
+@@ 14 § 6-12
+# New bid
+(1) Before the expiry of the bid period the bidder may make a new bid, if the bid is approved by the takeover supervisory authority. The company's shareholders have the right to choose between the bids.
+(2) If a new bid is made, the bid period shall be extended so that at least two weeks remain until the expiry of the time limit.
+@@ 15 § 6-13
+# Requirements for the bid document
+(1) A person who has a mandatory bid obligation shall prepare a bid document that reproduces the bid and gives correct and complete information on matters of significance for the assessment of the bid.
+(2) The bid document shall specifically state:
+1. the bidder's name and address, and the form of organisation and organisation number if the bidder is an undertaking,
+2. information on which shares or classes of shares the bid concerns,
+3. information on related parties as mentioned in § 6-5, including the basis for the consolidation and any shareholder agreements,
+4. which shares, and loans as mentioned in the Limited Liability Companies Act § 11-1 and the Public Limited Liability Companies Act § 11-1, in the listed company are owned by the bidder or someone as mentioned in § 6-5,
+5. the bid price and the method used to determine the bid price, the time limit for settlement and form of settlement, and the guarantees provided for fulfilment of the bidder's obligations,
+6. the principles applied in the valuation of assets offered as settlement, including information on matters that must be given weight in assessing the question of subscribing for or acquiring securities,
+7. the time limit for acceptance of the bid and how the bid is to be accepted,
+8. how the purchase of the shares is to be financed,
+9. special advantages which, by agreement, are granted to members of the management or governing bodies of the company or which any of these have been given the prospect of,
+10. what contact the bidder has had with the management or governing bodies of the company before the bid was made,
+11. the purpose of taking over control of the company and plans for further operation,
+12. reorganisation etc. of the company and of the group of which the company forms part,
+13. the significance that completion of the bid will have for the employees, including the legal, economic and work-related effects, and the legal and tax consequences of the bid,
+14. the largest and smallest proportion of shares that the bidder undertakes to acquire,
+15. information on payment of compensation offered for rights that may be set aside as a result of a decision as mentioned in § 6-17 fourth paragraph,
+16. information on the choice of law and legal venue concerning disputes that may arise in connection with agreements entered into between the bidder and the shareholders.
+(3) The bid document shall be signed by the bidder.
+@@ 16 § 6-14
+# Approval and publication of the bid
+(1) The bid and the bid document shall be approved by the takeover supervisory authority before the bid is made or published.
+(2) After the bid has been approved, the person subject to the mandatory bid obligation shall send it to all shareholders whose place of residence is known. The company is obliged to assist so that the dispatch can take place.
+(3) After the bid has been approved, the person subject to the mandatory bid obligation and the company shall make the bid known to their employees.
+(4) A bid document that has been approved by the supervisory authority in another EEA state shall be deemed approved from the time when there is notification from the EEA state that the bid document has been prepared in accordance with national rules implementing Directive 2004/25/EC, and approved by the supervisory authority in the EEA state concerned. The takeover supervisory authority may nevertheless require that the bid document be translated.
+@@ 17 § 6-15
+# Fee
+The takeover supervisory authority may charge the bidder a fee to cover expenses of approval as mentioned in § 6-14.
+@@ 18 § 6-16
+# The company's statement on the bid
+(1) When a bid is made under the rules on the mandatory bid obligation, the company's board shall prepare and publish a document containing the board's reasoned assessment of the consequences of the bid in relation to the interests of the company, including what effect the bidder's strategic plans as stated in the bid document may have for the employees and for the location of the company's activities. If the board does not find itself able to give the shareholders a recommendation as to whether or not they should accept the bid, a further account shall be given of the background to this. Information shall also be given on the position, if any, of the board members and the general manager on the bid in their capacity as shareholders in the company. If the board receives within a reasonable time a separate statement from the employees on the effect of the bid on employment, this shall be attached to the document.
+(2) The statement shall be available at the latest one week before the expiry of the bid period.
+(3) The statement shall be sent to the takeover supervisory authority, and made known to the shareholders and the employees.
+(4) If a bid has been made by someone who is a member of the board of the company, or if the bid has been made in agreement with the company's board, the takeover supervisory authority decides who shall give a statement as mentioned in the first paragraph on behalf of the company.
+@@ 19 § 6-17
+# Restriction of the company's freedom of action
+(1) After the company has been notified that a bid is to be made under § 6-1, § 6-2 second paragraph or § 6-6 and until the bid period has expired and the result is clear, the board or the general manager may not make decisions on
+1. issuance of shares or other financial instruments by the company or by a subsidiary,
+2. merger of the company or a subsidiary,
+3. sale or purchase of significant areas of activity of the company or its subsidiaries, or other dispositions of material significance for the nature or scope of the activity, or
+4. purchase or sale of the company's shares.
+(2) This section does not apply to dispositions that are part of the company's normal day-to-day business operations, or to cases where the general meeting has given the board or the general manager authorisation to make the decisions in question with a view to takeover situations.
+(3) The company's general meeting may, through the articles of association, determine that EEA rules corresponding to Directive 2004/25/EC Article 9(2) and (3), cf. Article 12(2), shall apply to the company.
+(4) The company's general meeting may, through the articles of association, also determine that EEA rules corresponding to Directive 2004/25/EC Article 11, cf. Article 12(2), shall apply. In any decision under the first sentence, the company's general meeting shall determine the further terms for calculation and payment of compensation pursuant to Article 11(5) of the same Directive.
+(5) Companies that have made a decision pursuant to the third and fourth paragraphs shall notify the decision to the takeover supervisory authority, and to the competent authorities in other Member States where the company is admitted to listing on a regulated market, or where such listing has been requested.
+(6) Notice of a general meeting to decide on measures laid down in the articles of association as mentioned in the third and fourth paragraphs may, regardless of the time limit for notice of a general meeting under the Public Limited Liability Companies Act § 5-11 b no. 1, be sent to the shareholders at the latest two weeks before the meeting is to be held. The articles of association may set a longer time limit for notice of a general meeting to make a decision as mentioned in the fourth paragraph.
+@@ 20 § 6-18
+# Publication of the result of a bid made
+The bidder shall immediately publish the result of any bid made.
+@@ 21 § 6-19
+# Voluntary bids
+(1) The provisions of § 6-10 last paragraph and §§ 6-12 to 6-18 apply correspondingly to voluntary bids which entail that a mandatory bid obligation under § 6-1 arises if the bid is accepted by those who are able to make use of it.
+(2) The first paragraph does not apply to bids directed specifically at individual shareholders, unless the bid is made simultaneously or in a connected manner and has the same content.
+(3) A person who has made a decision to make a voluntary bid as referred to in the first paragraph shall immediately give notification to the takeover supervisory authority and to the company. The takeover supervisory authority shall publish the notification. The bidder and the company shall inform their employees immediately after the notification has been published.
+(4) The bid shall be made within a reasonable time after the decision to make a voluntary bid has been made.
+(5) A voluntary bid as referred to in the first paragraph shall state a time limit for shareholders to accept the bid. The time limit may not be set shorter than two weeks and not longer than 10 weeks. The Ministry may issue further regulations on the opportunity to depart from the Act's general requirements as to the longest permitted bid period.
+@@ 22 § 6-20
+# Exercise of shareholder rights upon neglect of the mandatory bid obligation
+Shareholders who neglect their mandatory bid obligation under § 6-1, § 6-2 second paragraph or § 6-6 may not, while the mandatory bid obligation exists, exercise rights in the company other than the right to dividend and to a pre-emptive right in the event of a capital increase, without the consent of a majority of the other shareholders.
+@@ 23 § 6-21
+# Forced sale of shares
+(1) If a bid under § 6-1, § 6-2 second paragraph or § 6-6 has not been made and the time limit for sale under § 6-9 is exceeded, the takeover supervisory authority may sell the shares under the rules on forced sale as far as they are appropriate. The Enforcement Act § 10-6, cf. § 8-16, does not apply.
+(2) The takeover supervisory authority shall notify the person subject to the mandatory bid obligation that a forced sale will be made at the latest two weeks before the sale is made.
+@@ 24 § 6-22
+# Compulsory transfer of shares in connection with a mandatory bid obligation and a voluntary bid
+(1) If the bidder, after making a mandatory bid or a voluntary bid under § 6-19, has acquired more than nine tenths of the voting shares in the target company and a corresponding part of the votes that may be cast at the general meeting, the bidder may decide on transfer of the remaining shares pursuant to the Act relating to public limited liability companies § 4-25. Remaining shareholders have the right to demand that the bidder take over the shares.
+(2) If compulsory transfer of shares takes place within three months after the expiry of the time limit for the bid under § 6-11, the bid price shall be used as the basis for determining the redemption price unless special reasons indicate another price.
+(3) If the bidder, after having made a voluntary bid, has acquired an ownership share as stated in the first paragraph, compulsory transfer of shares may take place without a mandatory bid first having been made if the following conditions are met:
+1. compulsory transfer is initiated at the latest four weeks after the acquisition of shares through the voluntary bid has been completed,
+2. the redemption price is at least equivalent to the lowest amount the bid price would have been in a mandatory bid, and
+3. a guarantee is provided equivalent to that provided when making a mandatory bid under § 6-10 seventh paragraph. The Public Limited Liability Companies Act § 4-25 fifth paragraph does not apply to the extent that such a guarantee has been provided.
+@@ 25 § 6-23
+# Takeover bids with a connection to several states
+(1) The provisions of this chapter apply correspondingly in relation to
+1. a company with its registered office in another state, whose shares or other securities that can be equated with shares are not listed on a regulated market in the state where the company has its registered office, but on a Norwegian regulated market, and
+2. a company with its registered office in Norway, whose shares are listed on a regulated market in another EEA state.
+(2) The Ministry may, for cases as mentioned in the first paragraph, issue further regulations on the application of the provisions of this chapter, and on the takeover supervisory authority and on the choice of law.
+(3) The takeover supervisory authority may by individual decision wholly or partly make exceptions from the provisions of this chapter in relation to a company with its registered office in Norway, whose shares are listed on a regulated market both in Norway and in a state outside the EEA. The same applies in relation to a company with its registered office in a state outside the EEA, whose shares are listed on a regulated market in Norway.
+@@ 26 § 7-1
+# The Prospectus Regulation
+(1) The EEA Agreement Annex IX no. 29bd Regulation (EU) 2017/1129 (on prospectuses for public offers and listing on a regulated market (the Prospectus Regulation)), as amended by Regulation (EU) 2019/2115 on promoting the use of SME growth markets, Regulation (EU) 2020/1503 (the Crowdfunding Regulation) and Regulation (EU) 2021/337 on the EU Recovery prospectus, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) Where this Act refers to the Prospectus Regulation, this means the Regulation as implemented or amended at any time under the first or third paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+@@ 27 § 7-2
+# Application to equity certificates
+Equity certificates are to be regarded as securities as defined in the Prospectus Regulation Article 2 letter a. The provisions of the Prospectus Regulation on shares and § 7-4 first paragraph apply correspondingly to equity certificates as far as appropriate.
+@@ 28 § 7-3
+# Threshold amount for the duty to prepare an EEA prospectus
+A public offer for subscription or purchase of securities is exempt from the requirement to prepare an EEA prospectus under Article 3 no. 1 of the Prospectus Regulation if the total consideration for each such offer in the EEA is less than 8 million euros calculated over a period of twelve months.
+@@ 29 § 7-4
+# Responsibility for the EEA prospectus
+(1) When a public offer for subscription or purchase of shares is made by the company that has issued the shares, the board or equivalent governing body of the undertaking is responsible for ensuring that the EEA prospectus meets relevant information requirements. The same applies to admission to trading on a regulated market.
+(2) In cases other than those under the first paragraph, at least the offeror, the person applying for admission to trading, or any guarantors, according to the circumstances, shall be responsible for ensuring that the EEA prospectus meets the information requirements.
+@@ 30 § 7-5
+# Duty to prepare national prospectuses
+(1) For offers for subscription or purchase of securities with a total consideration of between 1 million euros and 8 million euros calculated over a period of 12 months, national prospectuses shall be prepared under the rules of this chapter.
+(2) Securities under the first paragraph means transferable securities with the exception of money market instruments with a maturity shorter than 12 months.
+(3) § 7-2 applies correspondingly as far as appropriate.
+@@ 31 § 7-6
+# Exceptions from the duty to prepare national prospectuses
+Article 1 no. 4 and no. 6 first sentence of the Prospectus Regulation, cf. § 7-1, on exceptions from the duty to prepare a prospectus for a public offer apply correspondingly to national prospectuses.
+@@ 32 § 7-7
+# Content of and responsibility for national prospectuses
+(1) National prospectuses shall contain the information that is necessary to enable the investors to make a well-founded assessment of the financial position and prospects of the issuer and any guarantors, and of rights attached to the securities offered. In the assessment of what is necessary information, regard shall be had, among other things, to special circumstances of the offeror and the nature of the securities offered. The information shall be presented in a concise, easily understandable and analysable form.
+(2) National prospectuses shall contain information on the name and position of persons who are responsible for the prospectus. § 7-4 applies correspondingly.
+(3) National prospectuses shall contain a declaration of responsibility signed by those responsible for the prospectus that the information is, as far as they are aware, in accordance with the facts, and that no information has been omitted that is of such a nature that it may alter the import of the prospectus, and that they have taken all reasonable measures to ensure this.
+(4) The Ministry may in regulations lay down provisions on the content of national prospectuses, including requirements as to language and presentation of the information in a specified order.
+@@ 33 § 7-8
+# Registration of national prospectuses in the Register of Business Enterprises
+National prospectuses shall be registered in the Register of Business Enterprises before publication.
+@@ 34 § 7-9
+# Validity and publication of national prospectuses
+(1) National prospectuses are valid for 12 months after registration in the Register of Business Enterprises, provided that a supplement as mentioned in § 7-10 is prepared where this is required.
+(2) National prospectuses shall be published at the latest when the offer period starts. Publication takes place by the prospectus being made electronically available on the website of the offeror or the arranger.
+(3) If information about an offer is given in advertisements or in another manner, information shall at the same time be given that further information appears in the national prospectus, and where the prospectus is electronically available. The information shall be in conformity with the information in the prospectus.
+(4) An acceptance form may only be issued together with a complete national prospectus.
+@@ 35 § 7-10
+# Supplements to national prospectuses
+(1) Any new material circumstance, error or inaccuracy that may have significance for the assessment of the securities, and which arises or becomes known between the time of registration of the national prospectus in the Register of Business Enterprises and the time of expiry of the acceptance period, shall be stated in a supplement to the prospectus.
+(2) The supplement shall be registered in accordance with § 7-8 and published without undue delay in accordance with § 7-9.
+@@ 36 § 7-11
+# Withdrawal of acceptance given in connection with national prospectuses
+(1) If the national prospectus does not contain information on the price or the procedure for determining the price, acceptance of the offer may be withdrawn within two days after the final price and number of securities offered have been registered in the Register of Business Enterprises.
+(2) Acceptance of an offer made before a supplement to a national prospectus was published, cf. § 7-10, may be withdrawn within two days after publication if the new circumstance, error or inaccuracy arose or became known before delivery of the securities. The last date for withdrawal of the acceptance shall be stated in the supplement.
+(3) The Ministry may in regulations lay down provisions on registration as mentioned in the first paragraph.
+@@ 37 § 7-12
+# The prospectus authority
+(1) The Financial Supervisory Authority is the prospectus authority under the Prospectus Regulation and may carry out control of national prospectuses on its own initiative.
+(2) The Ministry may in regulations determine that national prospectuses shall be sent to the Financial Supervisory Authority for control before the prospectus is published.
+@@ 38 § 7-13
+# Special measures available to the prospectus authority
+(1) If there is reason to believe that rules laid down in or pursuant to chapter 7 have been contravened, the Financial Supervisory Authority may:
+1. order that a public offer of securities or admission to trading on a regulated market shall be suspended for up to ten consecutive working days,
+2. prohibit advertising of a public offer of securities or admission to trading on a regulated market for up to ten consecutive working days,
+3. suspend, or order relevant trading venues to suspend, trading for up to ten consecutive working days.
+(2) The Financial Supervisory Authority may make a decision to refuse to process and approve a prospectus prepared by an issuer, an offeror or a person applying for admission to trading on a regulated market, who has contravened provisions laid down in or pursuant to chapter 7, if the contravention means that there is reason to fear that processing and approval of the prospectus may weaken investor protection or confidence in the securities market.
+(3) If the Financial Supervisory Authority has taken measures or imposed a prohibition under Article 42 of the Markets in Financial Instruments Regulation, cf. § 8-1, the Financial Supervisory Authority may stop the control of a prospectus submitted for approval, or suspend an offer of securities or admission to trading on a regulated market, or restrict the offer or the admission to trading, until the measure or the prohibition has ceased.
+(4) The Financial Supervisory Authority may order issuers, offerors or persons applying for admission to trading on a regulated market to provide supplementary information in the prospectus when this is necessary for reasons of investor protection.
+(5) The Financial Supervisory Authority may publish, or require the issuer to publish, all material information that may affect the assessment of securities offered to the public or admitted to trading on a regulated market, in order to ensure investor protection or a well-functioning market.
+@@ 39 § 7-14
+# Fee to cover expenses of prospectus control
+(1) The Financial Supervisory Authority may charge a fee to cover expenses of control of prospectuses from the person who has prepared the prospectus.
+(2) The Register of Business Enterprises may charge the offeror a fee to cover expenses of registration of prospectuses.
+(3) The Ministry may in regulations lay down further provisions on the calculation and collection of fees.
+@@ 40 § 7-15
+# Supplementary regulations
+The Ministry may lay down supplementary regulations to §§ 7-1 to 7-14, including lay down further exceptions from the prospectus obligation.
+@@ 41 § 8-1
+# The Markets in Financial Instruments Regulation
+(1) The EEA Agreement Annex IX (Regulation (EU) No 600/2014) on markets in financial instruments (the Markets in Financial Instruments Regulation) as amended by Regulation (EU) No 1033/2016 and Regulation (EU) 2022/2554, cf. the Act on digital operational resilience in the financial sector § 1, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) Where this Act refers to the Markets in Financial Instruments Regulation, this means the Regulation as implemented in the first paragraph.
+(3) The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+@@ 42 § 8-2
+# Implementation of the DLT Regulation
+(1) The EEA Agreement Annex IX no. 31cc Regulation (EU) 2022/858 (on a pilot regime for market infrastructures based on distributed ledger technology) applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) The Ministry may lay down supplementary regulations to this provision and may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph for the implementation of Norway's obligations under the EEA Agreement.
+@@ 43 § 9-1
+# Authorisation to provide investment services and perform investment activities and ancillary services
+(1) Investment services provided to third parties, and investment activities carried on on a commercial basis, may only be performed by investment firms that have authorisation for this from the Financial Supervisory Authority, and by credit institutions that have authorisation to provide such services and carry on such activities under the Financial Institutions Act. The authorisation shall state which investment services and ancillary services the undertaking may provide. The investment firm shall apply to the Financial Supervisory Authority for approval before it offers ancillary services beyond what is stated in the authorisation.
+(2) Authorisation under the first paragraph shall only be given where the licensing authority considers that the conditions for providing investment services or carrying on investment activities in §§ 9-9 to 9-25 and §§ 9-38 to 9-48 are met, and where the organisation of the undertaking and the relationship to close links are of such a nature that effective and satisfactory supervision of the investment firm can be carried out. Close links means a relationship as defined in the Financial Supervision Act § 3-3 third paragraph with associated provisions in regulations.
+(3) Services as mentioned in § 2-1 first paragraph nos. 1 to 7 that are provided on a commercial basis in connection with interests in companies as defined in the Partnerships Act § 1-2 first paragraph letters a, b, c and e and interests in corresponding foreign companies may only be provided by undertakings that have authorisation to provide corresponding investment services under the first paragraph.
+(4) The provisions of chapters 9 and 10 and regulations issued pursuant to them, with the exception of §§ 9-32 and 9-33, apply correspondingly to the provision of services as mentioned in the third paragraph.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 44 § 9-2
+# Systematic internalisation
+(1) Investment firms shall notify the Financial Supervisory Authority on commencement or cessation of systematic internalisation.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 45 § 9-3
+# Exceptions from the requirement of authorisation
+(1) The requirement of authorisation in § 9-1 and the other provisions of chapters 9 and 10 do not apply to:
+1. Norges Bank,
+2. Folketrygdfondet,
+3. public authorities that manage public debt, and institutions established by two or more EEA states to provide financial assistance to members with significant economic problems,
+4. management companies for securities funds,
+5. insurance companies,
+6. pension funds,
+7. depositaries for securities funds, pension funds and alternative investment funds,
+8. a central securities depository with the exception of what is stated in the Central Securities Depositories Regulation Article 73, cf. the Central Securities Depository Act § 1-1,
+9. managers of alternative investment funds,
+10. crowdfunding undertakings.
+(2) The first paragraph applies correspondingly to:
+1. a person who provides investment services on isolated occasions as part of other professional activity regulated by law or self-regulated,
+2. a person who only provides investment services to companies within the same group,
+3. a person who only provides investment services as part of the administration of a scheme for employees' ownership interests,
+4. a person who only provides investment services as mentioned in nos. 2 and 3,
+5. a person who only carries on investment advice in the course of another professional activity, provided that no separate remuneration is paid for the investment advice,
+6. a person who does not provide other investment services or carry on other investment activities than dealing on own account in financial instruments that are not commodity derivatives, emission allowances or derivatives thereof. The requirement of authorisation under § 9-1 and the other provisions of chapters 9 and 10 nevertheless apply if the undertaking:
+a. is a market maker,
+b. is a member of or participant in a regulated market or a multilateral trading facility, or has direct electronic access to a trading venue, cf. § 9-22, unless it is a non-financial undertaking that executes transactions on a trading venue which in an objectively measurable manner reduce risk directly related to the commercial activity or liquidity financing of the undertaking or undertakings in the same group,
+c. engages in high-frequency algorithmic trading, cf. § 9-22, or
+d. deals on own account when executing client orders,
+7. a. a person who deals on own account, including market makers, in commodity derivatives or emission allowances or derivatives thereof, except persons who deal on own account when they execute client orders, or
+b. a person who provides investment services, except dealing on own account, in commodity derivatives or emission allowances or derivatives thereof, to the customers or suppliers of their main business, provided:
+i. that this, for each of these cases, at individual level and at aggregate level, is an ancillary activity to their main business at group level,
+ii. that these persons do not form part of a group which has as its main business to provide investment services under Directive 2014/65/EU, to perform an activity mentioned in Annex I to Directive 2013/36/EU or to act as a market maker for commodity derivatives,
+iii. that these persons do not engage in high-frequency algorithmic trading, cf. § 9-22, and
+iv. that these persons on request inform the Financial Supervisory Authority of the basis on which they consider that their activity under letters a and b is an ancillary activity to their main business,
+8. a person who is a transmission system operator as defined in Article 2 no. 4 of Directive 2009/72/EC or Article 2 no. 4 of Directive 2009/73/EC when the operator performs its tasks, and any person who acts as a service provider on behalf of the operator with a view to performing the operator's tasks, under these Directives or under Regulation (EC) No 714/2009 or Regulation (EC) No 715/2009, or under rules or guidelines adopted pursuant to this body of rules, and any operator or administrator of an energy balancing system, a pipeline network or a system for maintaining the balance between the supply of and demand for energy. This exception from the requirement under § 9-1 first paragraph and the other provisions of chapters 9 and 10 applies to persons only when they carry on investment activities or provide investment services in connection with commodity derivatives in order to perform tasks as mentioned in the first sentence. The requirement of authorisation in § 9-1 and the other provisions of chapters 9 and 10 nevertheless apply to the operation of a secondary market, including a platform for trading in financial transmission rights on secondary markets,
+9. a person who is subject to the obligation to surrender allowances under the Greenhouse Gas Emission Trading Act, and who does not provide other investment services or carry on other investment activities than dealing on own account in emission allowances, unless the person subject to that obligation executes client orders or engages in high-frequency algorithmic trading, cf. § 9-22,
+10. a person who only provides services as mentioned in § 9-1 third paragraph to clients who undertake a total committed investment amount equivalent to at least 5,000,000 kroner, or to professional clients as mentioned in § 10-6.
+(3) The provisions of § 9-23 on algorithmic trading, § 9-24 on direct electronic access and § 9-25 on general clearing members nevertheless apply to members of or participants in a regulated market or a multilateral trading facility who are covered by the exceptions in the first paragraph nos. 4, 5, 6 or 9, or the second paragraph nos. 7 or 9.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 46 § 9-4
+# Application of the Act to credit institutions
+(1) The following provisions do not apply to credit institutions that have authorisation to provide one or more investment services or carry on investment activities:
+1. § 9-6, § 9-7, § 9-9, § 9-10, § 9-11 second paragraph nos. 1 to 5 and §§ 9-12 to 9-15,
+2. § 9-18 second paragraph second sentence,
+3. § 9-32 second and third paragraphs and § 9-33 second and third paragraphs,
+4. §§ 9-39 to 9-49,
+5. § 20-2.
+(2) § 9-38 does not apply to credit institutions that are banks, and which only provide investment services as mentioned in the Securities Trading Act § 2-1 first paragraph no. 1 and no. 5, if the bank is a member of the Norwegian Banks' Guarantee Fund and does not handle clients' financial instruments or funds apart from arranging settlement.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 47 § 9-5
+# Application of the Act to sale of and advice on structured deposits
+(1) The following provisions and regulations issued pursuant to them shall apply to investment firms and credit institutions when they sell or give advice to clients on structured deposits:
+1. § 9-11, § 9-16 first paragraph nos. 1, 2, 6 and 8, § 9-19 and § 9-38,
+2. §§ 10-2 to 10-18 and §§ 10-21 to 10-23,
+3. Chapters 19 to 21
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 48 § 9-6
+# Application for authorisation
+(1) An application for authorisation shall state which of the services as mentioned in § 2-1 the undertaking is to provide. The application shall also contain information showing that the statutory requirements in chapters 9 and 10 are met, and other information of significance for the assessment of whether authorisation shall be given. The licensing authorities may request further information.
+(2) The undertaking's articles of association, operating plan and internal procedures for organisation as mentioned in § 9-16 to § 9-19 shall be attached to the application.
+(3) Authorisation may only be given after consultation with the authorities in another EEA state if the applicant is:
+1. a subsidiary of an investment firm, a market operator or a credit institution with authorisation in another EEA state,
+2. a subsidiary of a parent undertaking of another investment firm or a credit institution with authorisation in another EEA state, or
+3. controlled by the same natural or legal persons who control an investment firm or a credit institution with authorisation in another EEA state.
+(4) A decision on authorisation shall be communicated to the applicant as soon as possible and at the latest six months after the application was received. If the application does not contain the information that is necessary to decide whether authorisation shall be given, the time limit is calculated from the time such information was received.
+(5) The investment firm may start its activities immediately after authorisation has been given.
+(6) The Ministry may lay down supplementary regulations to this provision.

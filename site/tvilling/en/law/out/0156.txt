@@ -1,0 +1,331 @@
+@@ 0 § 21-5
+# General duty to testify and to provide evidence
+Everyone has a duty to testify about factual circumstances and to give access to objects etc. that may constitute evidence in legal proceedings, subject to the limitations that follow from the prohibitions of evidence and exemptions from the duty to provide evidence in chapter 22 and other rules of evidence in the Act.
+@@ 1 § 21-6
+# Offer of evidence
+(1) The parties shall state in offers of evidence to the court what evidence they will present.
+(2) The party shall state what the evidence is intended to prove, and shall briefly give an account of important information that will be provided by the evidence, in so far as the party cannot assume that the opposing party is aware of it.
+@@ 2 § 21-7
+# General limitations on the right to present evidence
+(1) The parties may only present evidence about factual circumstances that may be of significance for the ruling to be made.
+(2) The court may refuse the presentation of evidence that
+a. has not been clarified as provided in § 21-6 second paragraph,
+b. is not suited to strengthening the basis for the ruling to any appreciable extent, or
+c. the court finds it necessary to have presented in another manner.
+@@ 3 § 21-8
+# Limitation on grounds of proportionality
+(1) There shall be a reasonable relationship between the significance of the dispute and the extent of the presentation of evidence. If notice has been given of a presentation of evidence of an extent that goes beyond this, the court may limit the presentation of evidence in order to achieve the purpose of the Act under § 1-1, but within the framework of the limitations that follow from the purpose.
+(2) If the presentation of evidence can be limited in different ways, the party has the choice between these.
+@@ 4 § 21-9
+# Presentation of evidence where the case is heard orally
+In cases that are heard orally, the evidence shall be presented directly before the adjudicating court, with the exceptions that follow from §§ 21-10 to 21-12 and other rules of evidence. § 30-11 first paragraph applies to the presentation of evidence in cases that are heard orally in the Supreme Court.
+@@ 5 § 21-10
+# Remote examination
+(1) Parties, witnesses and experts may be examined before the adjudicating court by remote examination when it is appropriate and justifiable.
+(2) Before the court makes a ruling on remote examination under the first paragraph, the parties shall be given the opportunity to express their views.
+(3) Remote examination shall be carried out by video examination. If equipment for video examination is not available, audio examination may be used if the conditions under the first paragraph are nevertheless met. The court shall decide where the examination is to be carried out. The King may issue further regulations on remote examination.
+@@ 6 § 21-11
+# Taking of evidence outside the main hearing
+(1) For use in the ruling in cases that are heard orally, judicial examination of parties, witnesses and experts and inspection of real evidence may be carried out by the taking of evidence under the rules in chapter 27 if
+a. it must be assumed that the evidence will be more reliable than if it is to be presented before the adjudicating court, and disproportionate additional costs will not be incurred,
+b. there is an imminent risk that it will not be possible to present the evidence before the adjudicating court, or
+c. presentation of the evidence before the adjudicating court will entail costs or inconvenience that are not in reasonable proportion to the significance of the evidence or of the case.
+(2) Evidence taken under the first paragraph may be presented at the oral hearing if the parties have had opportunities to safeguard their interests or the conditions in § 21-12 are met. Evidence that has been taken or secured in the same case on another basis may be presented if none of the parties has demanded that the evidence be presented directly before the adjudicating court, or if the conditions in § 21-12 are met.
+@@ 7 § 21-12
+# Written statements as evidence
+(1) A written statement in the case from an expert under § 25-5 may be presented as evidence.
+(2) A written statement in the case from others may be presented as evidence if the parties agree to it, or if they give an opportunity to examine the person who gave the statement. The evidence shall not be presented until it is clear that the person concerned will appear. If it is impossible to examine the person who gave the statement, it may be presented as evidence if this does not conflict with the purpose of the Act under § 1-1.
+@@ 8 § 21-13
+# Presentation of evidence in cases that are dealt with in writing
+(1) In cases that are dealt with in writing, the evidence shall be presented by documentation in accordance with § 26-2.
+(2) When evidence cannot be presented before the adjudicating court, examination of parties, witnesses and experts and inspection of real evidence may be carried out by the taking of evidence for use in the ruling. Written statements may be used under the rules in § 21-12.
+@@ 9 § 22-1
+# Prohibition of evidence concerning information of significance for the security of the realm or relations with a foreign state
+(1) Evidence may not be presented about anything that is kept secret out of regard for the security of the realm or relations with a foreign state.
+(2) The King may consent to the evidence being presented.
+@@ 10 § 22-2
+# Prohibition of evidence concerning deliberations in government conferences
+Evidence may not be presented about deliberations in government conferences.
+@@ 11 § 22-3
+# Prohibition of evidence concerning information subject to a statutory duty of confidentiality
+(1) Evidence may not be presented when this will breach a statutory duty of confidentiality of a person who has the information as a result of service or work for the state or a municipality, a family counselling office, a provider of postal services, a provider or installer of an electronic communications network or service, a technical inspection body or the state airport company.
+(2) The Ministry may consent to the evidence being presented. Consent may only be refused when presentation of the evidence may expose the state or public interests to harm or have an unreasonable effect on the person who is entitled to secrecy.
+(3) After weighing the regard for the duty of confidentiality against the regard for the elucidation of the case, the court may decide by order that the evidence shall be presented even if consent has been refused, or that the evidence shall not be received even if the Ministry has consented. The Ministry shall be allowed to give an account of its position before the court makes a ruling. The account shall be communicated to the parties.
+@@ 12 § 22-3a
+# Prohibition of evidence concerning information subject to a statutory duty of confidentiality for guardians
+Evidence may not be presented when this will breach an appointed guardian's statutory duty of confidentiality under the Guardianship Act.
+To the extent that the person with a guardian is not able to understand what consent entails, the court may decide by order whether the evidence may be presented. The same applies if the person with a guardian is a minor and cannot consent personally, and the guardian makes decisions that fall to the person who has parental responsibility under § 17 second paragraph of the Guardianship Act. The rules in § 31 of the Children Act apply to the minor's right of co-determination in connection with the court's decision.
+@@ 13 § 22-4
+# Prohibition of evidence concerning court hearings and court rulings
+(1) Evidence may not be presented about the content of hearings or statements about which a court, on the basis of statute, has ordered those present to maintain confidentiality. The person who is entitled to secrecy may consent to the evidence being presented.
+(2) Evidence may not be presented with information from judges and jurors about the basis for rulings they have made.
+(3) § 7-3 sixth paragraph and § 8-6 apply to evidence about anything that has emerged during out-of-court mediation or judicial mediation.
+@@ 14 § 22-5
+# Prohibition of evidence and exemption from the duty to provide evidence for confidences to particular professionals
+(1) The court may not receive evidence from priests in the Church of Norway, priests or ministers in registered religious communities, lawyers, defence counsel in criminal cases, patent attorneys entered on the list mentioned in Article 134 no. 1 of the Convention on the Grant of European Patents of 5 October 1973, mediators in matrimonial cases, doctors, psychologists, pharmacists, midwives or nurses about anything that has been confided to them in their position. The same applies to subordinates and assistants who, by virtue of their position, have come to know of what has been confided to the persons mentioned.
+(2) The court may exempt a party or a witness from giving access to evidence about anything that has been confided in the course of pastoral care, social welfare work, medical treatment, legal assistance or similar activity, even if the circumstance is not covered by the first paragraph.
+(3) The person who is entitled to secrecy under this section may consent to the evidence being presented.
+@@ 15 § 22-6
+# Prohibition of evidence concerning character and credibility
+(1) Evidence may not be presented about a party's or a witness's character, sexual conduct or general credibility. The court may nevertheless permit the presentation of evidence that is of material significance for the ruling, and shall decide how and to what extent this may take place.
+(2) Questions as to whether the party or the witness has been convicted of an offence shall as a rule be put and answered in writing. The same procedure may be used for other questions about the person or private life of the party or the witness.
+(3) Written statements about the good or bad name or reputation of a party or a witness may not be used.
+(4) Evidence may not be presented about a party's or a witness's credibility where the evidence is based on testing of physiological reactions.
+@@ 16 § 22-6a
+# Prohibition of evidence concerning internal information in criminal cases
+(1) Evidence may not be presented about the internal case preparation of the police and the prosecuting authority in criminal cases.
+(2) The Director of Public Prosecutions may consent to the evidence being presented. Consent may only be refused in so far as the information may be exempted from access under the rules of criminal procedure.
+(3) Even if consent has been refused, the court may decide by order that the evidence shall be presented when it is strictly necessary for the elucidation of the case, and the regard for the elucidation of the case clearly outweighs the considerations that indicate secrecy. The Director of Public Prosecutions shall be allowed to give an account of his or her view before the court makes a ruling. The account shall be communicated to the parties.
+@@ 17 § 22-7
+# Prohibition of evidence obtained in an improper manner
+The court may in special cases refuse the presentation of evidence that has been obtained in an improper manner.
+@@ 18 § 22-8
+# Exemption from the duty to provide evidence for close relations concerning information communicated by the party
+(1) The party's present and former spouse or cohabitant, relatives in the direct ascending or descending line and siblings may refuse to give access to evidence about what has been communicated to them by the party.
+(2) The court may exempt a party's fiancé or fiancée, foster parents, foster children and foster siblings from the duty to provide evidence about circumstances as mentioned in the first paragraph.
+@@ 19 § 22-9
+# Exemption from the duty to provide evidence for incriminating personal information
+(1) A party or a witness may refuse to give access to evidence that may entail a penalty for
+a. the person concerned personally,
+b. a relative mentioned in § 22-8 first paragraph and the spouse or cohabitant of that relative,
+c. a present and former spouse or cohabitant and that person's relatives in the direct ascending and descending line and siblings, or
+d. a person who is the spouse or cohabitant of someone who is covered by letter c.
+(2) The court may order a party or witness to testify in cases as mentioned in the first paragraph when it is reasonable after an overall assessment of the nature of the case, the significance of the testimony for the elucidation of the case and the consequences for the party or the witness of testifying.
+(3) The court may grant exemption from giving access to evidence where there is a risk of a material loss of social reputation or a material loss of welfare of another kind for the party or the witness or any of his or her closest relations under the first paragraph, when, on the basis of an assessment of the nature of the case, the significance of the testimony for the elucidation of the case and the circumstances otherwise, it would be unreasonable to order the party or the witness to give access to the evidence.
+(4) The court may grant exemption from the duty to give access to evidence that affects the fiancé or fiancée, foster parents, foster children and foster siblings of the person concerned as mentioned in the first to third paragraphs.
+@@ 20 § 22-10
+# Exemption from the duty to provide evidence for trade secrets
+A party or a witness may refuse to give access to evidence that cannot be made available without revealing a trade secret. The court may nevertheless order that the evidence shall be made available when, after a weighing of interests, it finds this to be required.
+@@ 21 § 22-11
+# Exemption from the duty to provide evidence for the mass media – protection of sources
+(1) The editor of a printed publication may refuse to give access to evidence about who is the author of an article or report in the publication or the source of information in it. The same applies to evidence about who is the source of other information that has been confided to the editor for use in his or her activity.
+(2) When weighty public interests indicate that information under the first paragraph should be given, and it is of material significance for the clarification of the case, the court may nevertheless, after an overall assessment, order that the evidence shall be produced or that the name shall be disclosed. If the author or the source has uncovered circumstances which it was of importance to society to have made known, such an order may only be made when it is particularly required that the name be made known.
+(3) The rules in this section apply correspondingly to
+a. others who have gained knowledge of the author or the source through their work for the publishing house, editorial office, press agency or printing house concerned, and
+b. staff in broadcasting or other media activity that has in the main the same purpose as newspapers and broadcasting.
+@@ 22 § 22-12
+# Duty of confidentiality and closed doors
+(1) When evidence dealt with in this chapter is presented with the consent of the person concerned, the court shall impose a duty of confidentiality on those present, unless the consent provides otherwise. If the court has imposed a duty of confidentiality, the oral hearing concerning the evidence shall take place behind closed doors.
+(2) If the evidence is presented pursuant to an order from the court, the court may impose a duty of confidentiality and decide that the oral hearing concerning the evidence shall take place behind closed doors. The same applies where the court has not granted exemption from the duty to provide evidence under § 22-5 second paragraph, § 22-8 second paragraph or § 22-9 third and fourth paragraphs.
+(3) When evidence dealt with in § 22-10 is presented pursuant to an order from the court, the court shall impose on those present a duty of confidentiality and a prohibition on use of the trade secret that can be derived from the evidence. The court may decide that the oral hearing concerning the evidence shall take place behind closed doors. The court may in special cases limit the parties' opportunity to use legal assistants under § 3-7 to what the court considers necessary.
+(4) Prohibitions and orders under the third paragraph first sentence shall apply until it is established in a final and enforceable judgment or order that the information does not constitute trade secrets, or the protection lapses as a result of the information becoming generally known or readily accessible.
+@@ 23 § 23-1
+# Duty of parties to appear
+(1) A party who does not have a valid reason for absence has a duty to appear in person at a court hearing to which the party is summoned under the rules in § 13-2. A duty to appear in person shall be imposed at the request of another party or when the court finds it necessary that the party takes part. The court may on request exempt a party from appearing if the conditions for remote examination are present or the court does not find sufficient reason for the party to be present.
+(2) The party has a duty to be present throughout the court hearing unless the court grants exemption from this. The court may decide that a party who is exempted from appearing shall remain available for contact during the time the court hearing is in progress.
+(3) If a party who is subject to deprivation of liberty in an institution is summoned, § 24-2 applies correspondingly.
+(4) In cases where the court under § 21-3 second paragraph has a duty to ensure a sound factual basis for the ruling, it may in accordance with § 24-5 decide that a party who fails to appear without a valid reason for absence shall be brought before the court, and that a party who appears intoxicated shall be detained.
+@@ 24 § 23-2
+# Examination of parties
+(1) A party has a duty to give a party statement in person if another party or the court demands it. The statement shall be given directly before the court if the party is present at the court hearing. Otherwise the statement shall be given by remote examination under § 21-10 or by the taking of evidence under § 21-11.
+(2) A party shall be examined first by his or her counsel, then by other parties and thereafter by the court. A party who does not have counsel shall be examined first by the court. The court may change the order if it is appropriate. Otherwise the rules on examination of witnesses in §§ 24-4, 24-7, 24-8, § 24-9 second to fifth paragraphs and §§ 24-10 and 24-11 apply correspondingly to examination of parties.
+(3) When parties testify about claims in which they do not have the status of a party, the rules on witnesses apply.
+(4) The King may in regulations lay down rules that recordings made under § 13-7 shall be played in order wholly or partly to take the place of direct testimony before the court, when the regard for sound case processing does not tell against it. The King may lay down further rules on playing recordings in regulations.
+@@ 25 § 24-1
+# Duty to give evidence as a witness
+(1) Everyone who may have something to testify that is of significance for the factual basis for the ruling in the case has a duty to appear as a witness at a court hearing following a summons in accordance with § 13-3.
+(2) The duty to give evidence as a witness applies to persons who live or are staying in Norway, and who do not have a valid reason for absence under § 13-4 first paragraph. The Act of 21 March 1975 no. 9 on the Nordic duty to give evidence as a witness applies to persons who are resident or are staying in the other Nordic countries. §§ 24-10 and 24-11 apply to the duty of children, mentally ill persons and mentally disabled persons to give evidence as witnesses.
+(3) Whether the witness shall be summoned to testify directly before the adjudicating court, by remote examination or by the taking of evidence shall be decided under the rules in §§ 21-10 and 21-11.
+(4) The King may in regulations lay down rules that recordings made under § 13-7 shall be played in order wholly or partly to take the place of direct testimony before the court, when the regard for sound case processing does not tell against it. The King may lay down further rules on playing recordings in regulations.
+@@ 26 § 24-2
+# Duty to appear for witnesses who are deprived of their liberty
+If the witness is subject to deprivation of liberty in an institution, the institution has a duty to ensure that the witness is able to appear in order, if possible, to testify. If the testimony must be given in another manner than assumed in the summons, the institution shall immediately notify the court of this.
+@@ 27 § 24-3
+# Duty to appear for witnesses in cases of prohibition of evidence and exemption from the duty to provide evidence
+(1) A witness who is only to testify about questions which, according to what has been stated, cannot be answered without consent or an order from the court, should as a rule not be summoned as long as consent has not been given, or there is no reason to assume that the witness may be ordered to testify.
+(2) If a witness is summoned who has a right to refuse to testify about the matter on which questions are to be put, it may be added in the witness summons that appearance is unnecessary if the witness is determined to refuse to testify. If the witness gives notice in sufficient time before the court hearing that he or she will refuse to testify, the summons shall be withdrawn if the refusal is found to be justified.
+@@ 28 § 24-4
+# Duty to prepare the testimony and bring evidence
+(1) The court may order a witness to bring documents and other evidence which the witness has a duty to produce.
+(2) The witness has a duty on request to refresh his or her knowledge of the case, among other things by examining or going through evidence to which the witness has access, such as accounts, minutes of meetings etc., and if necessary to make notes or bring objects to the court.
+@@ 29 § 24-5
+# Witnesses who fail to appear or appear intoxicated
+The court may decide that a witness who fails to appear without a valid reason for absence shall be brought to the same or a later court hearing, and that a witness who appears intoxicated may be held in custody until he or she is sober.
+@@ 30 § 24-6
+# Separate examination – the right to follow the proceedings
+(1) The witnesses shall be examined separately and shall not follow the proceedings before they have been examined, unless both parties consent and the court finds it unobjectionable. Witnesses may be confronted with each other when their testimonies give reason for it.
+(2) A witness who to a material degree assists or has assisted a party in the matter that the case concerns shall generally be permitted to follow the entire proceedings when the party requests it. § 25-6 second paragraph applies to expert witnesses.
+@@ 31 § 24-7
+# Order to leave the courtroom during a witness's testimony
+The court may decide that a party or other persons shall leave the courtroom while a witness is being examined, when there is particular reason to fear that the witness will otherwise not give unreserved testimony. The court shall ensure that any questions the party may have for the witness are put. After the examination, the court shall make an excluded party acquainted with the testimony.
+@@ 32 § 24-8
+# Introduction to the examination of a witness
+(1) The court shall ask the witness about his or her name, year and day of birth, occupation, place of residence and relationship to the parties. The court may ask the witness about other circumstances that may be of significance for assessing the testimony.
+(2) Instead of place of residence the witness may state his or her place of work, but the witness may then be ordered to state his or her place of residence to the court. If there is a risk that the witness or someone to whom the witness stands in such a relationship as mentioned in § 22-8 may be subjected to an offence that violates life, health or liberty, or a material loss of welfare of another kind, the presiding judge may decide that information about the place of residence or place of work shall only be disclosed in writing to the court.
+(3) The court may decide that information as mentioned in the first paragraph first sentence shall only be disclosed in writing to the court when it is necessary to safeguard the purpose of a decision on a blocked address under § 10-4 of the Population Register Act, a fictitious identity under § 14 a of the Police Act or a concealed address under the Child Welfare Act. The same applies in child welfare cases that concern a concealed address. The court may not make a decision under the first and second sentences if it will give rise to material misgivings out of regard for a party's opportunity to counter the opposing party's arguments and evidence.
+(4) If the court assumes that the witness, under rules on prohibition of evidence or exemption from the duty to provide evidence, will have a limited duty to testify in the case, the witness shall be made aware of this. A witness who claims not to have a right or duty to testify must show that the ground is probable. In the absence of other evidence it is sufficient that the witness confirms it by affirmation.
+(5) Before testimony is given, the court shall exhort the witness to testify truthfully and completely and make clear to the witness the liability that follows from false testimony and affirmation. The court shall then ask the witness: «Do you affirm that you will tell the pure and whole truth and not conceal anything?» To this the witness, standing, shall answer: «I so affirm on my honour and conscience.»
+@@ 33 § 24-9
+# Conduct of the examination of witnesses
+(1) The witness shall be examined first by the party who has summoned the witness, then by other parties and thereafter by the court. The court shall begin the examination of witnesses it has summoned of its own motion, but may leave this to the parties. When a party demands it, the court shall examine the witnesses for that party.
+(2) The witness shall testify orally. The witness should normally give a coherent account of all or particular parts of the facts of the case before more detailed questions are put.
+(3) Notes may be used to support the memory. The witness must state when, by whom and for what purpose the note was made. In the testimony the witness may refer to a written statement that has been produced under § 21-12, but shall in addition answer questions from the parties and the court.
+(4) The court shall ensure that the examination takes place in a manner that is suited to eliciting clear and truthful testimony, and that shows consideration for the witness. Questions which by their content or form invite an answer in a particular direction must not be put unless this is done to test the reliability of information that the witness has previously given, or other special reasons make it justifiable. Questions that do not concern the case shall be disallowed.
+(5) The court shall take over the examination if it is being conducted in an unsatisfactory manner, or other reasons indicate it.
+(6) The court may on the same conditions as under § 24-8 third paragraph decide that, in the conduct of the examination of the witness, physical or technical measures shall be put in place to keep the witness's identity secret.
+@@ 34 § 24-10
+# Children as witnesses
+(1) If it is requested that a child under 12 years of age be examined as a witness, the court shall decide, after weighing the regard for the child against the elucidation of the case, whether examination shall be carried out. The child shall only be summoned when there is reason to believe that the child can be examined.
+(2) If the witness is a child under 16 years of age, the court shall decide how the examination shall be conducted, having regard to the child's interests and to a sound elucidation of the case. No affirmation shall be given.
+(3) The child's guardian or another person with responsibility for the child shall be given the opportunity to be present during the examination unless special reasons tell against it.
+@@ 35 § 24-11
+# Seriously mentally ill and mentally disabled persons as witnesses
+§ 24-10 first to third paragraphs apply correspondingly to the examination of a witness who is seriously mentally ill or mentally disabled to a considerable degree.
+@@ 36 § 25-1
+# What expert evidence is
+Expert evidence is a professional assessment of factual circumstances in the case.
+@@ 37 § 25-2
+# Conditions for appointing an expert
+(1) The court may appoint an expert at the request of a party or of its own motion under § 21-3 second paragraph when it is necessary in order to obtain a sound factual basis for the ruling.
+(2) When the case may have significance for a party beyond the specific ruling, and the party for that reason will present expert witnesses, the court may appoint experts if it is necessary to ensure balance between the parties in the presentation of evidence.
+@@ 38 § 25-3
+# Number of experts. Choice of expert. Expert panels
+(1) One expert shall be appointed. If it does not lead to disproportionate costs or delays, more than one expert may be appointed if the character of the expert questions, the significance of the case or other circumstances indicate it. The court may appoint new experts in addition to those previously appointed.
+(2) Persons who have the necessary expertise and experience shall be chosen as experts. If a panel of experts has been established, appointment shall be made from the panel when it is not desirable to appoint others. An expert whose appointment is requested by both parties and who is willing shall be appointed unless special reasons tell against it.
+(3) A person who would have been disqualified as a judge in the case shall not be appointed as an expert. It does not preclude appointment that the person concerned has been an expert in a lower instance.
+(4) The King may establish panels of experts for particular types of case and panels to evaluate expert statements in particular professional fields.
+@@ 39 § 25-4
+# Terms of reference. Instructions
+The court shall determine what the expert is to examine, and give the necessary instructions. The court may order the parties to prepare proposals for terms of reference for the experts.
+@@ 40 § 25-5
+# The expert statement. Oral testimony
+(1) The expert shall give a written statement unless the court has decided otherwise. Several experts may give a joint statement unless the court has decided otherwise. The court may decide that the expert shall give a supplementary statement.
+(2) The expert has a duty to appear to testify at a court hearing following a summons from the court in accordance with § 13-3 fourth paragraph. The expert shall be summoned if the regard for the performance of the assignment or the elucidation of the case otherwise indicates it. The court shall as a rule comply with a request from a party for this.
+(3) The expert may follow the proceedings, may consult other experts, and shall be permitted to put questions to parties, witnesses and other experts when it is necessary in order to perform the assignment as an expert.
+(4) Before oral testimony in court, the expert shall confirm by affirmation on honour and conscience that the assignment as an expert has been performed and will be completed conscientiously and to the best of his or her conviction. The examination shall otherwise take place under the rules for witnesses.
+@@ 41 § 25-6
+# Expert witnesses
+(1) A party may present witnesses as expert evidence.
+(2) An expert witness may follow the proceedings in their entirety and may be permitted to put questions to parties, witnesses and experts. The examination shall otherwise take place under the rules for ordinary witnesses.
+@@ 42 § 26-1
+# Real evidence
+Real evidence is persons and objects (real property, movable property, documents, electronically stored material etc.) where the person or the object, or its characteristics, condition or content, contains information that may be of significance for the factual basis for the ruling in the case.
+@@ 43 § 26-2
+# Presentation of documentary evidence
+Documentary evidence shall be presented by the evidence being gone through, and what is important being pointed out. The review shall not be more detailed than the need for a sound presentation of evidence indicates.
+@@ 44 § 26-3
+# Presentation of other real evidence
+Other real evidence shall be presented by the adjudicating court itself inspecting it or having it inspected under the rules in chapter 27.
+@@ 45 § 26-4
+# Persons as evidence
+Persons have a duty to make themselves available for examination to the extent that this can be carried out without disproportionate strain and is not degrading.
+@@ 46 § 26-5
+# Objects as evidence
+(1) Everyone has a duty to make available as evidence objects which the person concerned has in his or her possession or can obtain.
+(2) In order to fulfil the duty under the first paragraph, the parties and others may be ordered to answer questions as to whether they know of items of evidence, and to make necessary investigations in that connection. They may also be ordered to prepare compilations, extracts or other processing of information that can be obtained from items of evidence.
+(3) The court may refuse access to evidence under the first or second paragraph if this will entail costs that are not in reasonable proportion to the dispute and the possible value of the evidence, or to which the party has approximately the same opportunity to gain access personally. The court may set as a condition that the person who has requested access to evidence advances the expenses.
+@@ 47 § 26-6
+# Form of a request for access to evidence
+(1) A request for access to or questions about real evidence shall be specified in such a way that it is clear which items of evidence the claim concerns.
+(2) The court may relax the requirement of specification if it is disproportionately difficult to comply with, and there is a clear possibility that the claim may give access to evidence.
+@@ 48 § 26-7
+# Dispute about access to evidence
+(1) In a dispute about access to items of evidence, the court may demand that the object be produced for a ruling on whether it constitutes evidence.
+(2) If the request for access to evidence is contested on the basis that there is a prohibition of evidence or an exemption from the duty to provide evidence, the item of evidence may not be produced unless the court by virtue of a special statutory provision may decide that the evidence shall nevertheless be presented. If only parts of the item of evidence are subject to a prohibition of evidence or an exemption from the duty to provide evidence, the remainder shall if possible be produced. § 24-8 third paragraph second and third sentences apply correspondingly.
+(3) The court shall to the extent necessary make further provisions on the manner in which the evidence shall be made available, how it shall be kept and other matters of significance for the presentation of the evidence. The evidence shall not be made known before the dispute about access to evidence has been decided with binding effect.
+@@ 49 § 26-8
+# Enforcement
+(1) If a person who is not a party refuses to comply with a final and enforceable order on access to evidence, the court may make a ruling that the order shall be enforced.
+(2) The same applies in relation to a party in cases where the court has a duty to ensure a sound factual basis for the ruling, cf. § 21-3 second paragraph.
+@@ 50 § 27-1
+# Conditions for the taking of evidence
+(1) The taking of evidence with judicial examination of parties, witnesses and experts and inspection of real evidence for use in the ruling may be carried out when it follows from § 21-11 first paragraph in cases that are heard orally, and from § 21-13 in cases that are dealt with in writing.
+(2) For use during the preparation of the case, the taking of evidence may be carried out if it is particularly important to gain access to the evidence at this stage.
+@@ 51 § 27-2
+# Request for the taking of evidence. The court's ruling
+(1) The court that has the case may decide that evidence shall be taken at the request of a party, or of its own motion in cases where the court under § 21-3 second paragraph has a duty to ensure a sound factual basis for the ruling.
+(2) If it proves that there is a need for the taking of evidence, a request for this must be submitted as soon as possible during the preparation of the case. Grounds shall be given for the request and the offer of evidence shall be clarified in accordance with § 21-6 second paragraph. If the request has been submitted too late, the court may refuse to have the evidence taken under § 16-6 third paragraph.
+(3) The evidence may be taken by the court that has the case, or by another court by letter of request under §§ 44 to 51 of the Courts of Justice Act. If the evidence is to be taken by another court, the letter of request shall give necessary information about the case and what is to be clarified.
+(4) If expertise is necessary in order to carry out an inspection of evidence, the court may appoint an expert under § 25-2 and leave the inspection to the expert.
+@@ 52 § 27-3
+# Conduct of the taking of evidence
+(1) The taking of evidence shall be conducted in accordance with the general rules for the means of evidence as far as they are appropriate.
+(2) The parties shall be notified of judicial examination and judicial inspection of evidence, cf. § 13-2 first paragraph. The evidence may be taken even if the parties fail to appear. A party who was not notified or had a valid reason for absence may demand that evidence be taken anew. The parties shall be notified of inspection of evidence by an expert and given the opportunity to safeguard their interests in so far as this is compatible with the assignment.
+(3) Objections concerning the duty to testify, the duty to give access to real evidence and other disputes in connection with the taking of evidence shall as far as possible be decided by the court that has the case. If this would cause disproportionate delay or other inconvenience, the ruling may be made by the court taking the evidence.
+(4) The court that has the case may bring rulings made by the court taking the evidence before its superior court. If it is a superior court that has the case, it may reverse rulings under the first sentence.
+(5) If there are defects in the taking of evidence, the parties may demand that the court that has the case rectifies these, if necessary by evidence being taken anew. The court may of its own motion rectify the defects.
+@@ 53 § 27-4
+# Direct examination and remote examination
+The taking of evidence that has been decided pursuant to § 21-11 first paragraph letter a shall preferably be conducted as direct examination before the court taking the evidence. In other cases the taking of evidence may be conducted by direct examination or by remote examination under § 21-10.
+@@ 54 § 27-5
+# Carrying out an inspection of evidence
+(1) The person who carries out the inspection of evidence shall take the measures that are necessary to achieve the purpose of the inspection.
+(2) Statements from parties or witnesses may be obtained. In that case § 27-4 second sentence applies correspondingly. The court may decide that information for use in the inspection shall be obtained by judicial examination under § 27-4.
+(3) If it is appropriate and can be carried out without material inconvenience or cost, the inspection may be extended to apply to other matters than that which is the subject of inspection.
+@@ 55 § 27-6
+# Account of the inspection
+(1) The person who has carried out the inspection shall in writing or in another appropriate manner give an account of the inspection and what emerged from it. An account shall be given of statements that have been obtained.
+(2) The court may obtain further information about the inspection.
+@@ 56 § 27-7
+# Taking of evidence outside the courts
+If the parties agree, evidence may be taken outside the courts.
+@@ 57 § 28-1
+# Securing of evidence
+In the securing of evidence outside legal proceedings, judicial examination of parties and witnesses may be carried out and access to real evidence may be given and inspection of it carried out.
+@@ 58 § 28-2
+# Conditions for the securing of evidence
+The securing of evidence may be requested when the evidence may be of significance in a dispute in which the person submitting the request could become a party or intervener, and there is either an imminent risk that the evidence will be lost or materially weakened, or it is for other reasons particularly important to gain access to the evidence before an action is brought.
+@@ 59 § 28-3
+# Request for the securing of evidence. The court's ruling
+(1) A request for the securing of evidence shall be submitted to the court where an action could, if applicable, have been brought. If it is clear that the securing of evidence should take place at another court, the claim may be submitted to that court. If a claim for the securing of evidence has already been submitted in the matter, the new claim shall be submitted to the same court. § 4-7 applies correspondingly.
+(2) In addition to the person against whom the request is directly aimed, the person against whom it is likely that any action will be brought shall be stated as the opposing party.
+(3) The securing of evidence may be implemented immediately if rapid implementation is necessary to secure the evidence. If possible, the opposing party shall be notified before the securing of evidence so that the opposing party can be represented during it. If notification cannot be carried out in time, the court shall as far as possible appoint a representative for the opposing party and as soon as possible inform the opposing party of what has been done.
+(4) If there is reason to fear that notification of the opposing party could prevent the evidence from being secured, the court may make a ruling that the securing of evidence shall be held before the opposing party is notified. Neither the opposing party nor the public shall be made aware of the case before the securing of evidence has been carried out, or more than six months have passed since the case was concluded. The person who has submitted the request should not be given access to the evidence before the ruling is final, if it may be important for the opposing party to prevent this. § 32-8 applies correspondingly. The time limit for requesting an oral hearing is two weeks from when the holding of the securing of evidence was communicated.
+(5) If it proves that the person who submitted the request under the fourth paragraph does not have a claim or a right that the securing of evidence could serve to secure, the person concerned has a duty to compensate the damage the opposing party has suffered as a result of the securing of evidence. The same applies if, after a subsequent oral hearing, it proves that the request for the securing of evidence under the fourth paragraph was otherwise unfounded as a result of incorrect or misleading information having been given intentionally or negligently during the case about why there was reason to carry out the securing of evidence.
+(6) The court may set as a condition for holding the securing of evidence under the fourth paragraph that the person who has submitted the claim covers or provides security for the costs that are incurred. The court may also set as a condition that such security as the court determines is provided for possible compensation to the opposing party.
+@@ 60 § 28-4
+# Conduct of the securing of evidence
+The rules on access to real evidence and the taking of evidence in legal proceedings apply correspondingly to the conduct of the securing of evidence as far as they are appropriate.
+@@ 61 § 28-5
+# Costs of the securing of evidence
+(1) The party who requests the securing of evidence has a duty to cover the costs that are incurred by opposing parties under § 28-3 second paragraph, and the costs of a representative being appointed under § 28-3 third paragraph.
+(2) If the request for the securing of evidence has been made necessary by an opposing party under § 28-3 second paragraph having without reasonable ground opposed assisting in the securing of evidence and access to evidence or having without reasonable ground contested the request, the duty under the first paragraph may wholly or partly lapse. Both the person who has submitted the request and other parties may in such cases be wholly or partly awarded legal costs from the party who has not been willing to assist.
+@@ 62 § 28A-1
+# Right to information in the event of infringement of intellectual property rights etc.
+(1) When there is reasonable ground to believe that an intellectual property right has been infringed, the court may at the request of the right holder order the infringer to provide information on the origin and distribution networks of goods or services that the infringement concerns (information order). Such information may also be demanded from a person who:
+a. has contributed to an infringement,
+b. has been in possession of an infringing product in the course of business activity,
+c. has used an infringing service in the course of business activity,
+d. has provided a service that has been used in an infringement in the course of business activity, or
+e. has been identified by the infringer or someone as mentioned in letters a to d as involved in the production or distribution of a product, or the supply of a service, that the infringement concerns.
+(2) Information on origin and distribution networks includes among other things:
+a. the name and address of producers, distributors, suppliers and others who have had the goods in their possession, or have supplied or received the services,
+b. the name and address of intended wholesalers and retailers, and
+c. information on how much has been produced, supplied, received or ordered, and on what price has been paid and obtained for the goods or services.
+(3) Intellectual property rights include copyright and other rights under the Copyright Act, patents, supplementary protection certificates as mentioned in §§ 62 a and 62 b of the Patents Act, the right to business names and other distinctive business signs, rights in circuit layouts, plant breeders' rights, design rights, trade mark rights, designations that are protected under the Regulations of 5 July 2002 no. 698 on the protection of designations of origin, geographical indications and designations of traditional specialities for foodstuffs, and geographical indications that are protected under §§ 25, 26 or 31 of the Marketing Control Act. This chapter applies correspondingly in the event of contravention of § 30 of the Marketing Control Act, and in the event of contravention of §§ 25 and 26 of the Marketing Control Act that consists in imitation of another person's product, distinctive sign, advertising material or other creations.
+(4) The first and second paragraphs apply correspondingly when someone has taken material preparatory measures with a view to performing an act that will constitute an infringement, or has otherwise acted in such a way that there is particular reason to fear that the person concerned will commit an infringement.
+@@ 63 § 28A-2
+# Requirement of proportionality etc.
+(1) An information order may only be made when the information may be of significance for the enforcement of a right as mentioned in § 28A-1, and the right holder's interest in obtaining the information outweighs the inconvenience to the person against whom the order is directed and other opposing interests.
+(2) The provisions on prohibition of evidence and exemption from the duty to provide evidence in §§ 22-3, 22-5 and 22-7 to 22-12 apply correspondingly to the duty to provide information under this chapter.
+@@ 64 § 28A-3
+# The request for an information order and its processing
+(1) An information order may be requested in connection with an action concerning infringement or independently of such an action. The request shall be submitted by pleading. If the request is submitted during a main hearing, it must be made orally.
+(2) A request for an information order that is submitted independently of an infringement action shall be submitted to the court where an action concerning the infringement that is invoked as the basis for the request could have been brought. The request may also be submitted to the court where the person against whom the request is directed has his or her ordinary venue. If the request is directed against several persons, it may be submitted where one of these has a venue.
+(3) The request shall state the person from whom information is demanded as the opposing party. When the request is submitted in an infringement action and is directed against a person other than the opposing party in the action, both shall be stated as the opposing party. An account shall be given of what kind of information is demanded and the grounds for this.
+(4) In an infringement action, a request for an information order may be submitted until the case is taken up for judgment. If the request is submitted during the main hearing, it may only be directed against the opposing party or a witness. If the request is directed against a witness, it must be submitted before the witness's testimony is concluded. After the preparation of the case has been concluded, new witness evidence may not be offered with a view to the witness being ordered to provide information on origin and distribution networks that is without significance for the ruling in the infringement action. If the witness is also to testify about circumstances that may be of significance for the ruling in the action, § 9-16 applies. If it is relevant to request that a witness be ordered to provide information under § 28A-1, this shall be stated when the evidence is offered.
+(5) The person against whom the request is directed shall have the opportunity to express his or her views before it is decided.
+@@ 65 § 28A-4
+# The court's ruling
+(1) A dispute as to whether information shall be provided under § 28 A-1 shall be decided by order.
+(2) In an infringement action the court shall determine whether the request shall be decided by a separate order, or whether the ruling shall be deferred until the judgment or order that concludes the case. The ruling may in both cases be appealed separately.
+(3) The court shall decide how an information order shall be complied with. The information order may be to the effect that the person against whom it is directed shall testify in court or give access to real evidence. The rules in chapters 23, 24, 26 and 27 apply correspondingly as far as they are appropriate. The court may also decide that the person against whom the order is directed shall prepare a separate written statement instead of testifying. If a person who is not a party refuses to comply with a final and enforceable order that requires the person concerned to prepare a separate written statement, the court may make a ruling that the order shall be enforced.
+@@ 66 § 28A-5
+# Legal costs and expenses
+(1) When an information order is requested independently of an action concerning infringement or in relation to persons other than the opposing party in an infringement action, the person who submits the request has a duty to cover necessary costs and expenses that are incurred by the person from whom information is demanded. If the request has been made necessary by the person from whom information is demanded having without reasonable ground contested the claim, the duty under the first sentence may wholly or partly lapse, and the person who has submitted the request may be wholly or partly awarded legal costs.
+(2) Between the parties to an action concerning infringement, the provisions on legal costs in chapter 20 apply to costs and expenses connected with the processing and implementation of a request for information.
+@@ 67 § 29-1
+# The court of appeal as appellate instance
+The court of appeal is the appellate instance for rulings of the district courts and courts that sit with a single judge or have only one professional judge.
+@@ 68 § 29-2
+# Rulings that may be appealed etc.
+(1) Judgments, orders and decisions may be appealed.
+(2) Rulings on the procedure may not be appealed after the case has been decided.
+(3) In cases that are heard orally, the limitation on the right of appeal under the second paragraph takes effect when the court hearing for final consideration is opened. The limitation lapses if the case is adjourned.
+(4) These limitations on the right of appeal do not apply to a ruling to dismiss or discontinue the case or to a ruling that is directed against persons other than the parties.
+(5) The second to fourth paragraphs apply correspondingly to rulings on parts of the case.
+@@ 69 § 29-3
+# Grounds of appeal
+(1) A judgment or order may be appealed on the ground of errors in the assessment of factual circumstances, the application of law or the procedure on which the ruling is based.
+(2) An order on the procedure which under the Act shall be made on the basis of a discretionary assessment of appropriate and sound processing may, as regards the discretionary weighing, only be challenged on the ground that the ruling is unsound or clearly unreasonable.
+(3) A decision may only be appealed on the ground that the court has relied on an incorrect general interpretation of the law as to which rulings the court may make under the provision applied, or on the ground that the ruling is manifestly unsound or unreasonable.

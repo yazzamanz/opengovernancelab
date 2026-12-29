@@ -1,0 +1,291 @@
+@@ 0 § 15-3
+# Reporting of positions
+(1) An investment firm or a market operator operating a trading venue on which commodity derivatives, emission allowances or derivatives with emission allowances as the underlying are traded shall report positions in the following manner:
+1. If the number of persons and their open positions exceed a minimum threshold, the investment firm or market operator shall publish a weekly report on the aggregate positions held by the different categories of persons as mentioned in the fifth paragraph, for the different commodity derivatives or emission allowances or derivatives thereof traded on their trading venues. The report shall state:
+a. the number of long and short positions per category,
+b. changes in the positions since the previous report,
+c. the percentage of the total number of open positions for each category, and
+d. the number of persons holding a position in each category.
+2. The weekly report shall be sent to the Financial Supervisory Authority of Norway and the European Securities and Markets Authority.
+3. The investment firm or market operator shall at least daily give the Financial Supervisory Authority of Norway a complete overview of positions held by all persons on the trading venue concerned, including the members and their clients.
+(2) An investment firm that trades in commodity derivatives, emission allowances or derivatives with emission allowances as the underlying outside a trading venue shall at least daily give the supervisory authority of the trading venue where the commodity derivatives, emission allowances or derivatives with emission allowances as the underlying are traded a complete overview of its positions, including positions held by the clients and in turn the clients' clients down to end-client level, in
+1. the said instruments traded on a trading venue in cases where this is relevant, and
+2. in economically equivalent OTC contracts.
+For positions in commodity derivatives for which a common position limit has been set under § 15-1 seventh paragraph, the overview mentioned in the first sentence shall instead be sent to the central supervisory authority.
+(3) Members of a regulated market, participants in multilateral trading facilities and clients of organised trading facilities shall at least daily report the following to the investment firm or market operator operating the trading venue:
+1. information on their own positions held through contracts traded on this trading venue, and
+2. information on the positions held by the clients and the clients' clients down to end-client level.
+(4) The duties under the first to third paragraphs do not apply to the commodity derivatives that are transferable securities as mentioned in § 2-4 first paragraph no. 3.
+(5) An investment firm or a market operator operating a trading venue shall classify persons holding positions in commodity derivatives, emission allowances or derivatives with emission allowances as the underlying according to the nature of their main business, as either:
+1. an investment firm or credit institution,
+2. an investment fund, either an undertaking for collective investment in transferable securities under Directive 2009/65/EC, or an alternative investment fund manager under Directive 2011/61/EU,
+3. other financial undertakings, including insurance undertakings and reinsurance undertakings under Directive 2009/138/EC, and institutions for occupational retirement provision under Directive 2003/41/EC,
+4. a commercial undertaking, or
+5. operators with compliance obligations under Directive 2003/87/EC.
+(6) The reports mentioned in the first paragraph no. 1 and the overviews mentioned in the second paragraph shall distinguish between positions which in an objectively measurable way reduce the risks relating to the commercial activity, and other positions.
+(7) The Ministry may lay down supplementary regulations to this provision.
+@@ 1 § 15-4
+# Duty to provide information and orders
+(1) The Financial Supervisory Authority of Norway may require information, including all relevant documentation, on the size and purpose of positions and exposures held through commodity derivatives, and on any assets or liabilities in the underlying market.
+(2) The Financial Supervisory Authority of Norway may require that the size of a position be reduced to a size equal to or below a position limit established under § 15-1 and supplementary regulations if the person concerned acts in breach of the rules in this chapter with associated regulations, or it is considered necessary in order to counteract market abuse, or maintain orderly pricing and settlement conditions.
+(3) The Financial Supervisory Authority of Norway may make a decision ordering a person to refrain from entering into new commodity derivative contracts if the person concerned acts in breach of the rules in this chapter with associated regulations, or it is considered necessary in order to counteract market abuse or maintain orderly pricing and settlement conditions.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 2 § 15-5
+# Scope
+(1) § 15-4 on the duty to provide information and orders and § 21-4 on administrative fines for breach of § 15-1 apply regardless of whether the market participant is established or has activities in Norway, as long as the matter concerns a position in a commodity derivative traded on a trading venue in Norway or in economically equivalent OTC contracts and the position limit has been established by the Financial Supervisory Authority of Norway under § 15-1 and supplementary regulations.
+(2) Position limits established by a supervisory authority under § 15-1 first, sixth and seventh paragraphs in accordance with Directive 2014/65/EU Article 57 shall be used as the basis for the decisions of the Financial Supervisory Authority of Norway under the Securities Trading Act § 15-4 on the duty to provide information and orders and the Securities Trading Act § 21-4 on administrative fines for breach of the Securities Trading Act § 15-1.
+@@ 3 § 16-1
+# Execution of assignments
+Investment services as mentioned in § 2-1 first paragraph no. 2 shall be performed in the name of the investment firm. The investment firm is liable to the principal and to the party with whom it enters into an agreement for the fulfilment of orders it has executed. The investment firm is not liable to the principal if the principal has approved the other party in advance.
+@@ 4 § 16-2
+# The investment firm's security right
+(1) Investment firms have a right of retention in the financial instruments they have bought for a principal, in respect of claims arising from the assignment.
+(2) If the principal does not pay within three days after the settlement deadline, the firm may sell the financial instruments for the principal's account to cover its claims, unless otherwise agreed.
+(3) A covering sale as mentioned in the second paragraph shall be made at the stock exchange price or a price that is reasonable according to the state of the market.
+@@ 5 § 16-3
+# General rules on invalidity
+In the purchase or sale of financial instruments through an investment firm, the general rules on the invalidity of agreements apply correspondingly in the relationship between the buyer and the seller.
+@@ 6 § 16-4
+# Objection in the event of delay
+If a party has not fulfilled its duties by the time set in the agreement, the other party must give notice immediately if that party wishes to invoke the delay as grounds for terminating the agreement, unless otherwise agreed.
+@@ 7 § 17-1
+# OTC derivatives, central counterparties and trade repositories
+(1) The EEA Agreement Annex IX no. 31bc (Regulation (EU) No 648/2012) on OTC derivatives, central counterparties and trade repositories (EMIR), as amended by
+a. Regulation (EU) No 1002/2013
+b. Directive 2014/59/EU
+c. Regulation (EU) 2015/1515
+d. Directive (EU) 2015/849
+e. Regulation (EU) No 600/2014
+f. Regulation (EU) No 575/2013
+g. Regulation (EU) 2017/610
+h. Regulation (EU) 2017/979
+i. Regulation (EU) 2019/460
+j. Regulation (EU) 2019/834
+k. Regulation (EU) 2019/876
+l. Regulation (EU) 2015/2365
+m. Regulation (EU) 2017/2402
+applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) The Ministry may in regulations give further rules on OTC derivatives, central counterparties and trade repositories.
+(3) The Ministry may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 8 § 17-2
+# National supervisory authority
+The Financial Supervisory Authority of Norway is the competent authority under the provisions implemented in § 17-1 first paragraph or in regulations issued to supplement these provisions.
+@@ 9 § 17-3
+# Duty of confidentiality and disclosure of information
+(1) Any person who performs services or work for a central counterparty has a duty of confidentiality regarding what they learn in the course of their activities about the personal or business affairs of others, unless otherwise provided by Act or regulations.
+(2) The duty of confidentiality under the first paragraph does not prevent the disclosure to a regulated market of information that is necessary for the regulated market to be able to fulfil its duties under § 12-5.
+(3) When the EFTA Court hears a case concerning the provisions implemented in § 17-1 first paragraph or in regulations issued to supplement these provisions, any person may, notwithstanding any statutory duty of confidentiality, give the Court the information that the Court may require under the Agreement on the European Economic Area and the Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice.
+(4) The Ministry may in regulations give further rules on the duty of disclosure under the first and second paragraphs, including on limitations to it and on the purposes for which the information may be used, and on whether and to what extent it shall be possible to demand payment for costs of the disclosure.
+@@ 10 § 17-4
+# Organisation of a central counterparty
+(1) A central counterparty shall be organised as a public limited liability company.
+(2) The Ministry may in regulations or by individual decision make exceptions from this provision.
+@@ 11 § 17-5
+# Participation in a central counterparty on behalf of a client
+Participation in a central counterparty on behalf of a client may only be undertaken by an investment firm, a credit institution or an undertaking carrying on activities covered by § 2-1.
+@@ 12 § 17-6
+# Permission from the district court and assistance from the police
+(1) On-site inspection under EMIR Article 63 as implemented in § 17-1 first paragraph requires permission from the district court.
+(2) The Financial Supervisory Authority of Norway may require assistance from the police to carry out the court's decision on on-site inspection.
+(3) A petition for permission under the first paragraph shall be submitted by the Financial Supervisory Authority of Norway or the EFTA Surveillance Authority to the district court at the place where this can most practically be done. The court shall make its ruling by decision. An appeal against the decision does not have suspensive effect. The Criminal Procedure Act § 201 first paragraph, §§ 117 to 120 cf. § 204, § 207, § 208, § 209, § 213 and chapter 26 and the Public Administration Act § 15 second paragraph apply as far as appropriate. If notice of on-site inspection may be omitted under EMIR Article 63 cf. § 17-1, and the Financial Supervisory Authority of Norway or the EFTA Surveillance Authority so requests the court, the party against whom the petition is directed shall not be notified of the petition or the decision.
+@@ 13 § 17-7
+# Enforcement
+The Financial Supervisory Authority of Norway shall verify the authenticity of the basis for enforcement under the provisions on enforcement in EMIR Article 68 no. 4 as implemented in § 17-1 first paragraph.
+@@ 14 § 17-8
+# Relationship to the Creditors' Recovery Act § 7-3
+A central counterparty may take measures as mentioned in EMIR Article 48 nos. 5 to 7 notwithstanding the Creditors' Recovery Act § 7-3 first paragraph.
+@@ 15 § 17-9
+# Withdrawal of authorisation of a central counterparty
+The Financial Supervisory Authority of Norway may wholly or partly withdraw an authorisation granted under Article 17 of EMIR, cf. § 17-1, if the undertaking commits serious or systematic breaches of Article 4 or 15 of SFTR, cf. § 17A-1, or regulations issued to supplement this Regulation, such that there is reason to fear that continuation of the activity may harm confidence in the securities market or the institutions operating in the market.
+@@ 16 § 17A-1
+# Securities financing transactions and reuse of collateral
+(1) The EEA Agreement Annex IX no. 31bh (Regulation (EU) 2015/2365) on transparency of securities financing transactions and of reuse (SFTR), as amended by Regulation (EU) 2019/463, applies as law with the adaptations that follow from Annex IX, Protocol 1 to the Agreement and the Agreement otherwise.
+(2) The Ministry may in regulations give further rules on securities financing transactions and reuse.
+(3) The Financial Supervisory Authority of Norway may in regulations lay down provisions to the effect that legal and supervisory frameworks in third countries are equivalent to what follows from SFTR as implemented in the first paragraph.
+(4) The Ministry may in regulations make amendments to, including lay down exceptions from, the provisions implemented in the first paragraph in order to implement Norway's obligations under the EEA Agreement.
+@@ 17 § 17A-2
+# Permission from the district court and assistance from the police
+(1) On-site inspection under SFTR Article 9, as implemented in § 17A-1 first paragraph, cf. EMIR Article 63, as implemented in § 17-1 first paragraph, requires permission from the district court.
+(2) The Financial Supervisory Authority of Norway may require assistance from the police to carry out the court's decision on on-site inspection.
+(3) A petition for permission under the first paragraph shall be submitted by the Financial Supervisory Authority of Norway or the EFTA Surveillance Authority to the district court at the place where this can most practically be done. The court shall make its ruling by decision. An appeal against the decision does not have suspensive effect. The Criminal Procedure Act § 201 first paragraph, §§ 117 to 120 cf. § 204, § 207, § 208, § 209, § 213 and chapter 26 and the Public Administration Act § 15 second paragraph apply as far as appropriate. If notice of on-site inspection may be omitted, and the Financial Supervisory Authority of Norway or the EFTA Surveillance Authority so requests the court, the party against whom the petition is directed shall not be notified of the petition or the decision.
+@@ 18 § 17A-3
+# Enforcement
+The Financial Supervisory Authority of Norway shall verify the authenticity of the basis for enforcement under the provisions on enforcement in SFTR Article 9, as implemented in § 17A-1 first paragraph, cf. EMIR Article 68 no. 4, as implemented in § 17-1 first paragraph.
+@@ 19 § 18-1
+# Scope
+This chapter applies to financial instruments as mentioned in § 2-4 seventh paragraph and agreements on trading in currency. The Ministry may in regulations decide that this chapter shall also apply to agreements on other financial instruments.
+@@ 20 § 18-2
+# Set-off
+A written agreement between two parties that the parties' obligations under agreements as mentioned in § 18-1 shall be set off at market price on a continuous basis or in the event of default may be invoked notwithstanding the Creditors' Recovery Act §§ 7-3 and 8-1.
+@@ 21 § 19-1
+# Supervision of trading in financial instruments, etc.
+(1) Supervision of the activities of investment firms, trading venues, market operators, data reporting services providers and central counterparties, and of compliance with the provisions laid down in or under this Act, shall be carried out by the Financial Supervisory Authority of Norway.
+(2) The Financial Supervisory Authority of Norway shall check that annual accounts, annual reports, half-yearly accounts and other financial reporting, as well as audit committees, the choice of auditor and reporting on payments to governments, from issuers of transferable securities which are admitted to trading on a regulated market in the EEA, or for which such admission is sought, and which have Norway as their home state, are in accordance with Acts or regulations.
+(3) The Ministry may in regulations lay down further provisions on the supervision of trading in financial instruments. The Ministry may in this connection lay down regulations on checks and measures as mentioned in the second paragraph, among other things to ensure that correct information is given in cases where the financial reporting and the reporting on payments to governments under the second paragraph are not in accordance with Acts or regulations.
+@@ 22 § 19-2
+# Control activities, duty to provide information and duty to notify
+(1) Investment firms, central counterparties, data reporting services providers and market operators, as well as ICT third-party service providers as referred to in Chapter V of Regulation (EU) 2022/2554, cf. the Act on digital operational resilience in the financial sector § 1, have a duty to give the Financial Supervisory Authority of Norway the information that is required on matters concerning the undertaking's business and activities. The same applies to undertakings in the same group. The same also applies to the tied agents of investment firms. The undertaking has a duty to present, and where applicable hand over for checking, documentation under § 9-16 first paragraph no. 8, including audio recordings and electronic communications under § 9-17, and other physical and electronic documentation concerning the activities.
+(2) The auditor of undertakings as mentioned in the first paragraph has a duty on request to give the Financial Supervisory Authority of Norway information on the activities of the undertakings.
+(3) If circumstances arise which entail a risk that undertakings as mentioned in the first paragraph will not be able to meet the capital and liquidity requirements laid down, or other circumstances arise which may involve a high risk connected with the operation of the undertaking, the undertaking shall immediately notify the Financial Supervisory Authority of Norway of this. A central counterparty shall in addition immediately notify the Financial Supervisory Authority of Norway if other material changes of significance for the authorisation occur.
+(4) In the event of suspicion of breach of the Securities Trading Act chapter 3 or of disorderly market conditions, or in the event of material breaches of the rules of a trading venue, the operator of the trading venue and companies in the same group have a duty immediately to report to and assist the Financial Supervisory Authority of Norway. The information and the assistance shall be given at no cost to the Financial Supervisory Authority of Norway. If the operator of a trading venue has reason to believe that unreasonable business methods have been used, that someone has acted contrary to good business practice or has otherwise acted in breach of the provisions of this Act, this shall be communicated to the Financial Supervisory Authority of Norway.
+(5) An undertaking has a duty to give the information that the Financial Supervisory Authority of Norway considers necessary to determine whether there has been a breach of provisions laid down in or under this Act concerning financial instruments issued by the undertaking. The same applies to others who regularly perform management functions for the issuer.
+(6) The Financial Supervisory Authority of Norway may require to be given the information it finds necessary in its control activities from a central securities depository in the manner the Financial Supervisory Authority of Norway finds appropriate.
+(7) Issuers as mentioned in § 19-1 second paragraph and their auditor have a duty to give the Financial Supervisory Authority of Norway the information on the issuer's affairs that the Financial Supervisory Authority of Norway requires in order to carry out checks under § 19-1 second paragraph. Issuers as mentioned in § 19-1 second paragraph, their board members and other elected officers, senior employees and auditor shall notify the Financial Supervisory Authority of Norway of financial reporting from the issuer that they consider does not give a true and fair view in accordance with the relevant rules for financial reporting.
+(8) The Financial Supervisory Authority of Norway may impose on an issuer, an offeror or a person seeking admission to trading, and others over whom the said undertakings and persons have a controlling influence, or who have a controlling influence over them, a duty to give information and hand over documents.
+(9) The Financial Supervisory Authority of Norway may impose on the auditor and management of an issuer, an offeror or persons seeking admission to trading, and on financial intermediaries, a duty to give information.
+(10) The Financial Supervisory Authority of Norway may order any person to obtain the documentation that the Authority requires in order to check that the person concerned has complied with the provisions of EMIR, cf. § 17-1, or of regulations issued to supplement these provisions.
+(11) The duty to provide information under this provision applies notwithstanding any duty of confidentiality. The duty of an undertaking to provide information applies correspondingly to its employees, board members and other elected officers, and to others who regularly perform management functions for the undertaking.
+(12) The Ministry may in regulations lay down further provisions on the content of the duty to provide information or the duty to notify, including provisions on exceptions from the duty of confidentiality, on the format in which the information shall be given, and on the processing by the Financial Supervisory Authority of Norway of information that is obtained.
+@@ 23 § 19-3
+# Duty of any person to provide information in the event of suspicion of breach of the Securities Trading Act
+(1) If the Financial Supervisory Authority of Norway suspects a breach of chapter 3, 4, 5 or chapters 8 to 15 or regulations issued to supplement these provisions, any person may be ordered to give the information the Financial Supervisory Authority of Norway requires, including to produce documents, electronically stored information and printouts from a storage medium.
+(2) In the event of suspicion of breach of the Market Abuse Regulation, cf. § 3-1, in connection with commodity derivatives, the Financial Supervisory Authority of Norway may require the information to be handed over in a standardised format, and require transaction reporting to be handed over by the market participants on the trading venues where the underlying commodities are traded. In addition, the Financial Supervisory Authority of Norway may require direct access to the trading systems.
+(3) The duty to provide information in the first and second paragraphs applies notwithstanding any duty of confidentiality, with the exception of information that the person concerned would have been prevented from giving in a criminal case. The duty to provide information applies in any event notwithstanding:
+1. any statutory duty of confidentiality otherwise incumbent on tax authorities and authorities whose task is to monitor the public regulation of business activity,
+2. the duty of confidentiality under the Population Register Act,
+3. the duty of confidentiality under the Currency Register Act,
+4. the duty of confidentiality as mentioned in the Electronic Communications Act § 3-10 as regards information on contractually unlisted telephone numbers or other subscription information and electronic communication addresses.
+(4) In the event of suspicion of breach of Articles 14 and 15 of the Market Abuse Regulation, cf. § 3-1, the duty of confidentiality as mentioned in the Electronic Communications Act § 3-10 does not apply as regards information on traffic data, if exemption from such duty of confidentiality has been granted under this provision. A petition for exemption from the duty of confidentiality shall be submitted by the Financial Supervisory Authority of Norway to the district court at the place where this can most practically be done. The court may by order grant such exemption. In assessing whether exemption shall be granted, weight shall be given, among other things, to the consideration of the duty of confidentiality and the clarification of the case. The Criminal Procedure Act § 52 second paragraph and § 170 a apply correspondingly. On petition from the Financial Supervisory Authority of Norway, the court may decide to postpone notification of the order if this is strictly necessary for the handling of the case. The Criminal Procedure Act § 100 a applies correspondingly.
+(5) The police and the prosecuting authority shall, at the request of the Financial Supervisory Authority of Norway and notwithstanding any statutory duty of confidentiality, give the Financial Supervisory Authority of Norway the information that is necessary to fulfil Norway's obligations on exchange of information and supervisory cooperation under the EEA Agreement.
+(6) The information under this provision may be required to be given in writing or orally within a set time limit and may be written down or stored as an audio recording. A person summoned for questioning has the right to be assisted by a lawyer.
+(7) This provision applies even if securing of evidence has been decided under § 19-5 and shall be applied correspondingly where the Financial Supervisory Authority of Norway is requested by an authority of another state which carries out supervision as mentioned in the Financial Supervision Act to obtain information on the basis of suspicion of a corresponding breach of the legislation of the state concerned.
+(8) The Ministry may in regulations lay down further provisions on the content of the duty to provide information, including provisions on exceptions from the duty of confidentiality, on the format in which the information shall be given, on the processing by the Financial Supervisory Authority of Norway of information that is obtained, and further provisions on judicial review under the fourth paragraph.
+@@ 24 § 19-4
+# Duty to provide information to the takeover supervisory authority
+(1) The takeover supervisory authority may, notwithstanding any duty of confidentiality, require information that is assumed to be of significance for matters covered by chapter 6 from investment firms, other undertakings and persons.
+(2) The Ministry may in regulations lay down further provisions on the duty to provide information, including exceptions from the duty of confidentiality and requirements for the processing of surplus information.
+@@ 25 § 19-5
+# Securing of evidence
+(1) In order to search for evidence, the Financial Supervisory Authority of Norway may, when there are reasonable grounds to believe that the provisions of chapter 3, chapter 7 sections I and II, § 9-23, chapter 15 or regulations issued to supplement these provisions have been breached, or it is necessary to fulfil Norway's treaty obligations towards another state, require:
+1. to be given access to premises, properties and other places of storage where evidence of a breach may be found,
+2. to be given access to a home if there are particular grounds to believe that evidence is kept there,
+3. to take away items, including copies of documents and other information and electronically stored information that may be of significance as evidence, for closer examination,
+4. to seal business premises, books, business papers or electronic storage media for as long as the investigation lasts and this is considered necessary.
+(2) A petition for access to secure evidence shall be submitted by the Financial Supervisory Authority of Norway to the district court at the place where this can most practically be done. The court shall make its ruling by decision before the securing of evidence is put into effect. The party against whom the petition is directed shall not be notified of the petition or the decision. An appeal against the decision does not have suspensive effect. The Criminal Procedure Act § 200, § 201 first paragraph, §§ 117 to 120, cf. §§ 204, 207, 208, 209, 213 and chapter 26 and the Public Administration Act § 15 second and third paragraphs apply as far as appropriate.
+(3) The Financial Supervisory Authority of Norway may require assistance from the police to implement a decision on securing of evidence.
+(4) If there is no time to await the court's decision, the Financial Supervisory Authority of Norway may require the police to close off areas where the evidence may be, until the court's decision is available.
+(5) The Ministry may in regulations lay down further provisions on securing of evidence and the processing of surplus information.
+@@ 26 § 19-6
+# Duty of confidentiality of the Financial Supervisory Authority of Norway
+(1) Any person who performs work or services for the Financial Supervisory Authority of Norway or the Ministry has a duty of confidentiality towards unauthorised persons regarding the identity of persons who have given reports, tip-offs or similar information on breaches of the Act and associated regulations, and regarding other information that may make the identity known, unless use of the information is necessary as part of further investigations of the breach or subsequent legal proceedings in the case. The duty of confidentiality under the first sentence also applies to the identity of the natural person to whom the information relates. The duty of confidentiality under the first and second sentences applies towards the parties to the case and their representatives.
+(2) Any person who performs work or services for the Financial Supervisory Authority of Norway or the Ministry has a duty of confidentiality towards unauthorised persons regarding information concerning sanctions and other measures relating to breach of provisions of this Act, or regulations issued under the Act, if publication of the information may cause serious disturbance in the financial markets or inflict disproportionately great harm on the parties concerned. The Public Administration Act § 13 and §§ 13 b to 13 e do not apply to information as mentioned in the first sentence.
+(3) If the investigations of the Financial Supervisory Authority of Norway give reason to believe that someone has suffered or will suffer a loss as a result of non-compliance with provisions laid down in or under an Act, the Financial Supervisory Authority of Norway may, notwithstanding the duty of confidentiality under the Financial Supervision Act § 2-7 first paragraph, notify the person concerned and disclose information as far as is necessary to investigate the matter.
+(4) The Ministry may in regulations lay down further provisions on the duty of confidentiality under this provision and under the Financial Supervision Act § 2-7 in connection with the exercise of supervisory authority under this Act.
+@@ 27 § 19-7
+# Orders, etc.
+(1) If the Financial Supervisory Authority of Norway has reason to believe that someone is acting in breach of provisions laid down in or under this Act, including decisions made pursuant to the Act, the Financial Supervisory Authority of Norway may order the person concerned to rectify the matter. The order for rectification may include any measure that is necessary to bring the breach to an end, including stopping activities or correcting false or misleading information.
+(2) An order for rectification may also be given if investment firms act in breach of internal guidelines and instructions as mentioned in § 9-16, or market operators or data reporting services providers act in breach of their own rules and terms of business. The same applies if the management or board of the undertakings does not meet the requirements of § 9-10, § 11-7, § 14-5 or Article 27 of EMIR, cf. § 17-1, or regulations issued to supplement these provisions.
+(3) The first paragraph applies correspondingly if the Financial Supervisory Authority of Norway is notified by the supervisory authority of another EEA state that a Norwegian investment firm has breached rules applying to the firm's activities in the country concerned. The Financial Supervisory Authority of Norway shall in that case notify the supervisory authority of the orders that are given.
+(4) The Financial Supervisory Authority of Norway may by order prohibit investment firms from carrying on activities that are not considered to be satisfactorily regulated in an Act, regulations issued pursuant to an Act or internal guidelines and instructions as mentioned in § 9-16, when the activities may expose the firm or its clients to an unjustifiably high risk. The Financial Supervisory Authority of Norway may also order that such activities may only take place on specified conditions.
+(5) If an owner with a qualifying holding is not considered suitable to ensure sound and prudent management of the undertaking, has not obtained permits under § 9-13 second paragraph, § 11-10 sixth paragraph or § 13-3 first paragraph or acts in breach of the permit for the acquisition, the Financial Supervisory Authority of Norway may order that the voting rights attached to the shares may not be exercised, or that the shares shall be disposed of, following the procedure in § 13-4.
+(6) The Financial Supervisory Authority of Norway may issue orders to fulfil duties to provide information and to notify under §§ 19-2 and 19-3.
+(7) The Financial Supervisory Authority of Norway may order undertakings as mentioned in § 19-1 second paragraph to obtain the documentation that the Financial Supervisory Authority of Norway requires in order to carry out checks under § 19-1 second paragraph. The first paragraph applies correspondingly if the Financial Supervisory Authority of Norway has reason to believe that someone is acting in breach of Acts or regulations that are subject to checks under § 19-1 second paragraph.
+(8) The Financial Supervisory Authority of Norway may order a stop to the marketing or sale of financial instruments or structured deposits when the investment firm that has manufactured the products has not developed or carried out an appropriate approval process, or in another way does not meet the requirements under § 9-19.
+(9) The Financial Supervisory Authority of Norway may order that trading in particular financial instruments shall be stopped temporarily or permanently if special reasons so indicate.
+(10) If the takeover supervisory authority has reason to believe that someone is acting in breach of provisions laid down in or under chapter 6, the takeover supervisory authority may issue an order for rectification. The takeover supervisory authority may also issue an order to fulfil the duty to provide information under § 19-4.
+(11) If it is necessary to protect the interests of other market participants or the integrity of the market, the Financial Supervisory Authority of Norway may, in the event of breach of the rules in chapter 4 and regulations issued to supplement these provisions, order that the voting rights attached to the shares from and including the threshold to which the missing or deficient notification of major shareholding relates shall not be exercised until the matter has been brought to an end or for a specified period.
+(12) The Ministry may in regulations lay down further provisions on orders.
+@@ 28 § 19-8
+# Prohibition against holding a management function
+(1) If board members, other elected officers, contractors or employees of an undertaking with authorisation to carry on activities covered by this Act or of a tied agent have breached or contributed to a breach of provisions laid down in or under this Act, the Financial Supervisory Authority of Norway may make a decision that the person concerned may not hold a management function if the breach or the contribution to it means that the person concerned must be considered unfit to hold a management function in an undertaking that must have authorisation to carry on activities under the Act.
+(2) If an undertaking has breached SFTR, cf. § 17A-1, Article 4 or 15 or regulations issued to supplement these provisions, the Financial Supervisory Authority of Norway may make a decision that a person with a management function in the undertaking may not hold such a function, if the breach means that the person must be considered unfit to hold a management function. The same applies to other employees of the undertaking who can be held responsible for the breach.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 29 § 19-9
+# Temporary prohibition against membership of a regulated market, etc.
+(1) In the event of breach of provisions laid down in or under this Act, the Financial Supervisory Authority of Norway may make a decision temporarily prohibiting an investment firm from being a member of or participant in a regulated market and multilateral trading facility or a client of an organised trading facility if there is reason to fear that the membership or participation may harm the market or trading venue in question, other clients or public interests.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 30 § 19-10
+# Coercive fine
+(1) In the case of orders under this Act, the Financial Supervisory Authority of Norway may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.
+(2) In the case of orders under § 19-4 and § 19-7 tenth paragraph, the takeover supervisory authority may set a coercive fine that runs for each day that passes after the expiry of the time limit set for compliance with the order, until the order has been complied with.
+(3) The Ministry may in regulations lay down further provisions on coercive fines, including on the size and duration of the fine, waiver of accrued coercive fines, whether the fine shall be a basis for enforcement by attachment, and other provisions on collection.
+@@ 31 § 19-11
+# Administrative confiscation
+(1) The Financial Supervisory Authority of Norway may wholly or partly confiscate gains obtained by breach of:
+1. the Market Abuse Regulation, cf. § 3-1, Article 14 on the prohibition of insider dealing and unlawful disclosure of inside information, Article 15 on the prohibition of market manipulation, Article 16 on the prevention and detection of market abuse, Article 17 on public disclosure of inside information, Article 18 on insider lists, Article 19 on transactions carried out by persons discharging managerial responsibilities and Article 20 on investment recommendations and statistics,
+2. the Short Selling Regulation, cf. § 3-5, Articles 12 to 15 on uncovered short selling,
+3. § 3-7, § 9-1, §§ 10-3 to 10-5, §§ 10-9 to 10-17,
+4. regulations issued to supplement these provisions.
+(2) The confiscation shall be made against the person to whom the gain has accrued, also when the person to whom the gain accrues is someone other than the offender.
+(3) When the size of the gain cannot be established, the amount shall be set on a discretionary basis.
+(4) If the gain has accrued to a company that is part of a group, the company's parent company and the parent company of the group of which the company is part are secondarily liable for the amount.
+(5) A decision on administrative confiscation under this provision is not considered an individual decision under the Public Administration Act. The Public Administration Act chapters IV and V apply.
+(6) A time limit of up to two months shall be given for acceptance of the decision on administrative confiscation.
+(7) If the decision on administrative confiscation is not accepted, the Financial Supervisory Authority of Norway may, within three months after the expiry of the time limit for acceptance, bring an action against the person concerned in the judicial district where that person may be sued. The case shall follow the Dispute Act. Mediation in the conciliation board is not necessary.
+(8) A deduction shall be made from the claim for administrative confiscation for amounts that the person liable is obliged under a judgment to repay to the injured party. The same applies if the person concerned has made such repayment in advance and establishes that repayment has taken place. If a judgment as mentioned in the first sentence is delivered after a gain has been confiscated, and the person liable does not have the means to cover the claim, the confiscated gain shall be returned to the injured party to the extent necessary to pay the amount set in the judgment.
+(9) The right of the Financial Supervisory Authority of Norway to make a decision on administrative confiscation becomes time-barred ten years after the breach has ceased. The time limit is interrupted when the Financial Supervisory Authority of Norway gives advance notice or makes a decision on administrative confiscation.
+(10) An accepted decision on administrative confiscation is a basis for enforcement by attachment.
+(11) The Ministry may in regulations lay down further provisions on administrative confiscation under this provision.
+@@ 32 § 20-1
+# Duty to provide information
+(1) The Financial Supervisory Authority of Norway may, for statistical purposes, order investment firms that provide investment services through a branch or tied agent in accordance with § 9-34 first paragraph no. 2 to submit reports on their activities.
+(2) The Financial Supervisory Authority of Norway may require from the investment firms as mentioned in the first paragraph the information that is considered necessary to check that the rules applying to the activities in Norway are complied with.
+@@ 33 § 20-2
+# Checks on undertakings with their head office in another state
+(1) After prior notification to the Financial Supervisory Authority of Norway, the competent authority in the investment firm's home state may, in cooperation with the Financial Supervisory Authority of Norway, carry out on-site checks at a branch or tied agent established in accordance with § 9-34 first paragraph no. 2. At the request of the competent authority in the home state, the Financial Supervisory Authority of Norway may carry out the said checks.
+(2) The first paragraph does not prevent the Financial Supervisory Authority of Norway from carrying out the on-site checks that are considered necessary to check that the rules applying to the activities of the branch or the tied agent in Norway are complied with.
+@@ 34 § 20-3
+# Orders for rectification, etc.
+(1) The Financial Supervisory Authority of Norway shall give investment firms that provide investment services in accordance with § 9-34 an order for rectification, including cessation of activities in Norway, if the activities are carried on in breach of an Act or regulations.
+(2) The Financial Supervisory Authority of Norway may take measures to prevent new breaches if an order under the first paragraph is not complied with.
+(3) Before the Financial Supervisory Authority of Norway gives an order under the first paragraph, the supervisory authorities in the investment firm's home state shall be notified, and given the opportunity to take measures to bring the unlawful situation to an end.
+(4) If it is necessary to protect the interests of investors and others who receive services from the investment firm, the Financial Supervisory Authority of Norway may take necessary measures without such notification as mentioned in the third paragraph.
+(5) If an undertaking with its head office in another EEA state has had its authorisation withdrawn, the Financial Supervisory Authority of Norway shall take measures to prevent the undertaking from continuing to provide investment services in Norway.
+@@ 35 § 20-4
+# Documentation from Norwegian branches and tied agents of undertakings with their head office in another EEA state
+The Financial Supervisory Authority of Norway shall have access to and supervise documentation, including recordings of telephone conversations and storage of electronic communications, under § 9-16 no. 8 and § 9-17, made by a branch or tied agent established in Norway under § 9-34 first paragraph no. 2.
+@@ 36 § 20-5
+# Supervision of undertakings outside the EEA
+The Financial Supervisory Authority of Norway shall supervise branches of undertakings with their head office outside the EEA that have authorisation to provide investment services or perform investment activities under § 9-36.
+@@ 37 § 21-1
+# Breach of the Market Abuse Regulation, etc.
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of the Market Abuse Regulation, cf. § 3-1, Article 14 letter c on the prohibition of unlawful disclosure of inside information, Article 15 on the prohibition of market manipulation, Article 16 on the prevention and detection of market abuse, Article 17 on public disclosure of inside information, Article 18 on insider lists, Article 19 on transactions carried out by persons discharging managerial responsibilities, Article 20 on investment recommendations and statistics, § 3-7 and regulations issued to supplement these provisions.
+(2) For natural persons, an administrative fine may be set of up to NOK 43 million for breach of the Market Abuse Regulation Article 14 letter c, Article 15 and § 3-7, NOK 9 million for breach of Article 16 and Article 17 and up to NOK 5 million for breach of Article 18, Article 19 and Article 20.
+(3) For legal persons, an administrative fine may be set of up to NOK 127 million, or up to 15 per cent of the total annual turnover according to the last approved annual accounts, for breach of the Market Abuse Regulation Article 14 letter c, Article 15 and § 3-7 and up to NOK 22 million, or up to 2 per cent of the total annual turnover according to the last approved annual accounts, for breach of Article 16 and Article 17. For breach of Article 18, Article 19 and Article 20, an administrative fine of up to NOK 9 million may be set.
+(4) The administrative fine may be set at up to three times the profit obtained or loss avoided as a result of the breach if this gives a higher fine than the calculation under the second and third paragraphs.
+(5) The Ministry may lay down supplementary regulations to this provision, including provisions on the size of the fine, limitation, to whom the fine shall accrue, whether it shall be a basis for enforcement by attachment and other rules on collection.
+@@ 38 § 21-2
+# Breach of the Short Selling Regulation
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of the Short Selling Regulation, cf. § 3-5, Articles 5 to 10 on reporting, Articles 12 to 15 on uncovered short selling and regulations issued to supplement these provisions.
+(2) The provisions of § 21-5 third to fifth paragraphs apply correspondingly.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 39 § 21-3
+# Breach of the rules on notification of major shareholdings and periodic reporting, etc.
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of the rules in chapter 4 and § 5-8 first and third paragraphs and regulations issued to supplement these provisions.
+(2) The Financial Supervisory Authority of Norway may impose an administrative fine on undertakings as mentioned in § 19-1 second paragraph if the undertaking's financial reporting or reporting on payments to governments is not in accordance with an Act or regulations. Appeals against such a decision follow the rules in § 19-12.
+(3) The second paragraph applies correspondingly if the undertaking breaches the Public Limited Liability Companies Act § 6-41, § 6-43 and § 7-2, the Audit Regulation, cf. the Auditors Act § 12-1, Articles 16 and 17, or corresponding rules that the undertaking has a duty to follow under the Securities Trading Act or regulations laid down under it.
+(4) For legal persons, an administrative fine may be set of up to NOK 82 million, or up to 5 per cent of the total annual turnover according to the last approved annual accounts.
+(5) For natural persons, an administrative fine of up to NOK 17 million may be set.
+(6) The administrative fine may be set at up to two times the profit obtained or loss avoided as a result of the breach if this gives a higher fine than the calculation under the third and fourth paragraphs.
+(7) The Ministry may lay down supplementary regulations to this provision.
+@@ 40 § 21-4
+# Breach of rules on prospectuses
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of chapter 7 section I on EEA prospectuses, section II on national prospectuses and regulations issued to supplement these provisions.
+(2) For legal persons, an administrative fine may be set of up to NOK 47 million, or up to 3 per cent of the total annual turnover according to the last approved annual accounts.
+(3) For natural persons, an administrative fine of up to NOK 7 million may be set.
+(4) The administrative fine may be set at up to two times the profit obtained or loss avoided as a result of the breach, if this gives a higher fine than the calculation under the second and third paragraphs.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 41 § 21-4a
+# Breach of rules on European green bonds
+@@ 42 § 21-5
+# Breach of rules on the securities market, etc.
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of chapters 8 to 15, duties following from individual decisions made pursuant to any of the said provisions and regulations issued to supplement these provisions.
+(2) The first paragraph does not apply to undertakings with their head office in another EEA state as mentioned in § 9-34. Such undertakings, and natural persons associated with the undertaking, the Norwegian branch or the tied agent, may have an administrative fine imposed on them for breach of the provisions mentioned in § 9-35.
+(3) For undertakings, an administrative fine may be set of up to NOK 43 million, or up to 10 per cent of the total annual turnover according to the last approved annual accounts.
+(4) For natural persons, an administrative fine of up to NOK 43 million may be set.
+(5) The administrative fine may be set at up to two times the profit obtained or loss avoided as a result of the breach, if this gives a higher fine than the calculation under the third and fourth paragraphs.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 43 § 21-5a
+# Breach of rules on the capital position and governance of investment firms
+@@ 44 § 21-6
+# Breach of EMIR on OTC derivatives, central counterparties, etc.
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breach of EMIR, cf. § 17-1, Articles 4 to 13 on clearing, reporting and risk mitigation, etc. for OTC derivatives, Articles 26 to 54 on organisational requirements for central counterparties and interoperability arrangements and regulations issued to supplement these provisions.
+(2) The provisions of § 21-5 third to fifth paragraphs apply correspondingly.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 45 § 21-6a
+# Breach of SFTR
+(1) The Financial Supervisory Authority of Norway may impose an administrative fine for breaches of SFTR, cf. § 17A-1, Article 4 or 15 or regulations issued to supplement these provisions.
+(2) For legal persons, for breach of Article 4 or supplementary regulations to this provision, an administrative fine may be set of up to NOK 50 million or up to 10 per cent of the total annual turnover according to the last approved annual accounts.
+(3) For legal persons, for breach of Article 15 or supplementary regulations to this provision, an administrative fine may be set of up to NOK 150 million or up to 10 per cent of the total annual turnover according to the last approved annual accounts.
+(4) For natural persons, an administrative fine of up to NOK 50 million may be set.
+(5) The administrative fine may be set at up to three times the profit obtained or loss avoided as a result of the breach if this gives a higher fine than the calculation under the second to fourth paragraphs.

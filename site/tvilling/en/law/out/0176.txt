@@ -1,0 +1,317 @@
+@@ 0 § 9-2
+# Requirements for offers of co-investment
+The co-investment offer, cf. § 9-1, shall satisfy the following conditions:
+a. The offer shall be open to all providers throughout the lifetime of the network.
+b. The offer shall facilitate the ability of the co-investors to compete effectively in the long term in underlying end-user markets where a provider with significant market power is present.
+c. The co-investors shall be given access to the entire capacity of the network to which the co-investment relates, on reasonable, fair and non-discriminatory terms.
+d. The co-investors shall have flexibility as to the time of co-investment and the share of the co-investment.
+e. The co-investors shall have a reciprocal right of access to the network on reasonable, fair and transparent terms after the network has been taken into use.
+f. It shall be possible to transfer rights and obligations under the co-investment agreement to other co-investors or third parties.
+g. Providers that do not participate in the co-investment shall be given access to networks with the same quality, speed and possibility of reaching end-users as before the roll-out. The offer shall over time give access to very high capacity networks adapted to developments in the end-user markets and on terms that maintain the incentives to co-invest. The Norwegian Communications Authority shall be notified of such subsequent adaptations of access to networks, and may set conditions for the adaptation.
+A provider with significant market power may include in the offer reasonable requirements as to the financial capacity of co-investors to participate.
+A provider with significant market power shall publish the offer in good time and at least six months before the roll-out of the new network starts. The Norwegian Communications Authority may decide that the notice period shall be extended in the event of national needs. For providers that only offer services in the wholesale market, cf. § 7-10, the time limit may be shorter.
+The Norwegian Communications Authority may make individual decisions on, and the Ministry may issue regulations on, co-investment in very high capacity networks, including on the publication of, the design of and the content of terms in the offer of co-investment and on requirements for the co-investors.
+@@ 1 § 9-3
+# Procedure for making offers of access or co-investment binding
+A provider with significant market power may offer to the Norwegian Communications Authority to assume commitments concerning
+a. the conclusion of cooperation agreements that make special obligations under § 6-4 superfluous
+b. the conclusion of a co-investment agreement on very high capacity networks, cf. §§ 9-1 and 9-2, or
+c. voluntary separation of access networks under § 7-14.
+The offer under the first paragraph shall be sufficiently detailed, and shall contain a timetable, a framework for implementation and the duration of the commitment.
+In assessing the offer under the first paragraph, the Norwegian Communications Authority shall carry out a market test that includes consultation under § 14-2 on the proposed commitments. The market test is not necessary if the commitments under the first paragraph are clearly insufficient. In assessing the offer, the Norwegian Communications Authority shall, in addition to the factors in § 6-4 fourth paragraph, attach particular weight to
+a. documentation that the commitments are reasonable and fair
+b. whether the offer is open to all market participants
+c. whether the offer facilitates timely access on fair, reasonable and non-discriminatory terms prior to the launch of associated end-user services
+d. whether the offer is suited to facilitating sustainable competition in end-user markets, and
+e. whether it is suited to promoting cooperation on the establishment of very high capacity networks, cf. §§ 9-1 and 9-2.
+The Norwegian Communications Authority shall inform the provider with significant market power of preliminary conclusions and of whether the offer under the first paragraph meets the objectives, criteria and procedures under this provision, and under §§ 6-4, 7-14, 9-1 and 9-2 where relevant. The Norwegian Communications Authority shall also provide information on the conditions on which the Norwegian Communications Authority may consider making the commitments binding.
+A provider under the first paragraph may amend its offer to take account of the preliminary conclusions of the Norwegian Communications Authority.
+The Norwegian Communications Authority may decide that the commitments shall be wholly or partly binding, and for how long the commitments shall be binding. The Norwegian Communications Authority may determine that commitments that have been made binding for a specific period shall be extended when the original period expires.
+@@ 2 § 10-1
+# Expropriation
+The Ministry may make a decision on, or give consent to, expropriation of ownership rights or rights of use to real property for the siting of electronic communications networks and equipment for electronic communications.
+To ensure appropriate use of resources that are used or may be used for electronic communications, the Ministry may make a decision on, or consent to, expropriation of a provider's or others' ownership rights or rights of use to electronic communications networks and equipment for electronic communications. In this connection the Ministry may also decide on, or give consent to, expropriation of ownership rights or rights of use to real property used in the operation of electronic communications networks and electronic communications equipment.
+Consideration shall be paid for the burden that the expropriation decision is presumed to impose on the owner or the holder of the right of use. This nevertheless does not apply if the purpose is to connect the property to an electronic communications network. The consideration shall be determined by judicial assessment, unless the parties reach agreement. The assessment shall be conducted by the land consolidation court. The Ministry may nevertheless decide in the individual case that the assessment shall be conducted by the district court. The assessment does not have suspensive effect on the implementation of the expropriation decision.
+An owner or holder of a right of use that is not a body of the state or a municipality may demand that electronic communications networks and equipment for electronic communications be moved or removed from the property if this is necessary for the sake of appropriate utilisation of the property or the right of use. In the absence of agreement, the demand shall be decided by judicial assessment. The same applies to any claims for repayment of consideration received under the third paragraph in connection with a demand for moving or removal.
+The provisions on suspension of implementation under the Expropriation Act § 5 second paragraph apply to expropriation under this Act. Otherwise, the provisions of the Expropriation Act apply as far as appropriate.
+A separate permit under the Roads Act is required in order to place electronic communications networks or equipment for electronic communications over, under, along or near a public road.
+The Ministry may issue regulations on when expropriation under this provision may take place, and on the extent of the interference.
+@@ 3 § 10-2
+# Obligation of co-location
+The Norwegian Communications Authority may impose on a provider of an electronic communications network or associated facility that is allowed to expropriate under § 10-1 or another corresponding statutory right, an obligation to give another provider without a corresponding right access to co-location or shared use of network elements and associated facilities, in order to protect the environment, public health or public security or to meet objectives for town and land-use planning.
+Co-location, or shared use of network elements, associated facilities or property, may only be ordered in specific areas where this is necessary to achieve the objectives under the first paragraph. Orders on co-location may include access to, among other things, property, buildings, cables and ducts in buildings, including wiring, antennas, towers and other supporting structures, poles, masts, cable conduits, pipes, manholes and distribution cabinets.
+Obligations under the first paragraph shall be objective, transparent, proportionate and non-discriminatory.
+Decisions shall follow the procedure in § 14-2.
+The Ministry may issue regulations on co-location for providers, including on designating an authority as a central information service, cf. § 1-4. The Ministry may issue regulations on the apportionment of costs in the case of shared use of resources or properties and in the case of coordination of public building and construction works.
+@@ 4 § 10-3
+# Access to networks and associated facilities in and outside buildings
+When duplication of infrastructure is not physically practicable or will be unprofitable, the Norwegian Communications Authority may impose on providers of electronic communications networks, owners of such networks or others who have a right of disposal over such networks, an obligation to meet a reasonable request to enter into or amend an agreement on access to cables and associated facilities in a building or up to the first connection point where this is located outside the building.
+The Norwegian Communications Authority may in special cases extend the access obligation under the first paragraph to a point that lies beyond the first connection point, and that ensures the access seeker a sufficient number of end-user connections for it to be able to be commercially profitable to offer the service. In assessing whether a special case exists, the Norwegian Communications Authority shall, among other things, consider whether
+a. the economic or physical barriers associated with duplicating infrastructure are extensive and persistent, and
+b. the barriers counteract sustainable competition and result in significantly poorer services or service offerings, or significantly higher prices, for the end-users.
+The Norwegian Communications Authority may set conditions for access under the first and second paragraphs, including on
+a. physical and virtual access to network elements and associated facilities
+b. publication and reference offers
+c. non-discrimination, and
+d. price and apportionment of costs, including a reasonable profit, which may take account of risk.
+The Norwegian Communications Authority shall not impose obligations on a provider under the second paragraph if at least one of the following conditions is met:
+a. The provider is active only in the wholesale market and offers other providers an equivalent alternative possibility of reaching end-users by giving access to very high capacity networks on fair, reasonable and non-discriminatory terms. This nevertheless does not apply if the network is financed by public grants.
+b. Extension of the access obligation may be detrimental to the roll-out of new networks, particularly where such roll-out takes place through small, local projects.
+The Norwegian Communications Authority may extend the exception under the fourth paragraph letter a to include providers that offer access to very high capacity networks on fair, reasonable and non-discriminatory terms.
+The Ministry may issue regulations on an access obligation for owners and providers of electronic communications networks, or others who have a right of disposal over such networks, including on the price of access.
+@@ 5 § 10-4
+# Establishment of small cell base stations
+State authorities, county authorities and municipalities shall meet a request from a provider of electronic communications networks for access to buildings, installations and other physical structures that are suitable for the establishment of small cell base stations or that are necessary to connect such small cell base stations to the transport network.
+The request shall be in writing and state the time frame for the establishment of small cell base stations or connection to transport networks in the parts that are relevant to the access. A reply to the request shall be given in writing within two months of receipt of a complete request. Refusal of the request shall be reasoned and be based on objective, transparent and proportionate criteria, such as
+a. national security
+b. public security
+c. network security and integrity
+d. risk of material disruption of other services delivered over the same physical infrastructure
+e. space limitations, or
+f. the need to safeguard conservation values in buildings, other cultural monuments and cultural environments, including the facades and roofs of churches and other important cultural buildings.
+Access under the first paragraph shall be given on non-discriminatory, transparent, fair and reasonable terms, including price terms.
+The Ministry may issue regulations on access to physical infrastructure for the establishment of small cell base stations and terms for such access, including price terms, and on exceptions from the access obligation. The Ministry may issue regulations on conditions for the use of small cell base stations, and on the physical and technical characteristics of such stations.
+@@ 6 § 10-5
+# Access to infrastructure for services that use frequencies
+When it is necessary to ensure the local provision of services that use frequencies, the Ministry may impose on a provider of electronic communications networks an obligation of shared utilisation of passive infrastructure or an obligation to enter into an agreement on local roaming services.
+An obligation under the first paragraph shall only be imposed if
+a. there are no sustainable alternative means of access available on fair and reasonable terms
+b. the permit to use frequencies stipulates that it may be relevant to impose such obligations, and
+c. there are insurmountable economic or physical barriers associated with market-based roll-out of infrastructure based on radio frequencies, and end-users' access to networks or services is therefore severely limited or absent.
+If an order under the first paragraph is not sufficient to remedy severe limitations in end-users' access to networks or services and the conditions under the second paragraph are met, the Ministry may impose an obligation of shared utilisation of active infrastructure.
+Orders shall follow the procedure in §§ 14-2 and 14-3 and be reviewed within five years.
+The Ministry may issue regulations on access to infrastructure for services that use frequencies.
+@@ 7 § 10-6
+# Mapping of broadband coverage
+The Ministry shall map the coverage of electronic communications networks that can deliver broadband. The mapping shall take place at least every third year and may include a forecast of future coverage.
+The Ministry may, on the basis of the mapping, cf. the first paragraph, identify geographical areas where the forecasts indicate that very high capacity networks will not be built, or that existing networks will not be upgraded to provide a download speed of at least 100 Mbit/s.
+In an area identified under the second paragraph, the Ministry may invite undertakings and public authorities to provide information on their intentions to roll out very high capacity networks. If an undertaking or a public authority intends to roll out very high capacity networks in such an area, the Ministry may require other operators to provide information on whether they intend to roll out or substantially upgrade their networks in the same area.
+The Ministry shall ensure that information obtained in the mapping of broadband coverage is made publicly available in so far as the data do not include commercially sensitive information, may harm national security or are to be exempted from public access pursuant to the Freedom of Information Act.
+The Ministry shall ensure that end-users have access to search tools that give an overview of end-users' access to broadband.
+The Ministry may issue regulations on the mapping of broadband coverage.
+@@ 8 § 11-1
+# National frequency plan
+The Ministry shall adopt a national plan for the use of the electromagnetic frequency spectrum. The national frequency plan shall promote efficient use of society's resources and the need to avoid harmful interference. The frequency plan shall be adopted within the framework of international agreements to which Norway has acceded.
+The national frequency plan shall be publicly available. The Ministry may decide that parts of the national frequency plan shall not be publicly available for reasons of national security.
+@@ 9 § 11-2
+# Permit to use frequencies
+Frequencies shall not be taken into use without a permit from the Ministry.
+Frequencies shall be allocated according to objective, transparent, non-discriminatory and proportionate criteria.
+In the allocation of frequencies, account shall be taken of efficient use of society's resources through sustainable competition, free movement of services, technology and service neutrality, harmonised use of frequencies and facilitation of shared use.
+The Ministry may permit use of frequencies other than that for which the frequencies are harmonised under the EEA Agreement, if in a public consultation under § 14-2 there is no demand for using the frequencies on harmonised terms and the other use does not interfere with use of the frequencies on harmonised terms in other EEA states.
+The Ministry may refuse an application for a permit to use frequencies in the following cases or on the following grounds:
+a. If it is necessary for reasons stated in the third paragraph.
+b. To safeguard national security interests.
+c. If it is probable that the applicant will not satisfy the conditions that will apply to the permit.
+d. In the event of non-payment of a fee or charge under §§ 17-1 and 17-2, and in the event of non-payment of an administrative fine under § 15-12 or a coercive fine under § 15-11.
+e. If a relevant licence under the Broadcasting Act is not issued.
+The Ministry may issue regulations on the allocation and use of frequencies.
+@@ 10 § 11-3
+# Allocation when the number of frequency permits is limited
+The Ministry may decide to limit the number of frequency permits to be allocated, if this is necessary out of consideration for the interests of users and to promote sustainable competition.
+To promote competition, coverage, efficient use of society's resources, innovation and business development or to ensure the necessary quality of service, allocation when the number of frequency permits is limited under the first paragraph shall take place by means of selection procedures according to the criteria in § 11-2 second paragraph.
+The Ministry shall publish and give reasons for the decision to limit the number of permits, the selection procedures, the selection criteria and the conditions to be attached to the permit, and submit it for public consultation under § 14-2.
+When the selection procedure has been determined, interested parties shall be given the opportunity to apply for a permit to use frequencies.
+The Ministry may issue regulations on the procedure for allocation when the number of permits is limited.
+@@ 11 § 11-4
+# Direct allocation of frequency permits for special purposes of general public benefit
+When it is necessary to safeguard special purposes of general public benefit, including emergency and preparedness services, defence and research purposes and public service broadcasting, the Ministry may allocate a frequency permit directly without the requirements in § 11-3 second to fourth paragraphs being applicable.
+The Ministry may issue regulations on the allocation of frequency permits for special purposes of general public benefit.
+@@ 12 § 11-5
+# Conditions for frequency permits
+When allocating frequency permits, the Ministry may set conditions concerning
+a. the service and technology for which the frequencies are to be used
+b. security and functionality to safeguard national security considerations
+c. actual and efficient use of the frequencies, including for shared use of frequencies and climate and environmental measures
+d. coverage and quality of service
+e. technical and operational matters to avoid harmful interference and limit the risk from electromagnetic radiation
+f. the duration of the permit
+g. the right to sell, lease out or otherwise transfer frequency resources covered by the permit
+h. consideration
+i. individual commitments in accordance with an offer
+j. obligations pursuant to international agreements, and
+k. obligations relating to trial operation, research and other experimental use of frequencies.
+Conditions under the first paragraph, particularly with a view to ensuring actual and efficient use of frequencies or to promoting coverage, may among other things concern
+a. shared use of passive or active infrastructure that is dependent on frequencies, or shared use of frequencies
+b. commercial agreements on access to roaming in networks, and
+c. joint roll-out of infrastructure for the delivery of networks or services that are dependent on the use of frequencies.
+@@ 13 § 11-6
+# Requirements as to technology and service
+The Ministry may set proportionate and non-discriminatory requirements as to the choice of technology for electronic communications services in order to avoid harmful interference, protect life and health, ensure quality of service, ensure efficient and shared use of frequencies or to meet general interests as mentioned in the third paragraph.
+The Ministry may set proportionate and non-discriminatory requirements as to what kind of electronic communications service may be offered on the basis of the frequency resources made available.
+The Ministry may, when it is proportionate, set non-discriminatory requirements that an electronic communications service be offered in specifically delimited frequency bands, among other things to ensure
+a. life and health
+b. broadcasting purposes of importance to society
+c. efficient use of frequencies, or
+d. social cohesion.
+The Ministry may prohibit use of anything other than one specific electronic communications service in a particular frequency band in order to protect emergency and safety services or when it is necessary to safeguard other general interests.
+The Ministry may amend technology-specific or service-specific restrictions.
+The Ministry may issue regulations on requirements as to technology and services.
+@@ 14 § 11-7
+# Duration of frequency permits
+When determining the duration of a frequency permit under § 11-5 first paragraph letter f, the Ministry shall take particular account of
+a. actual and efficient use
+b. innovation, business development and efficient investments
+c. improved coverage
+d. ensuring the necessary quality of service, and
+e. ensuring sustainable competition.
+In the assessment the Ministry may also take account of ensuring the same expiry date for permits in one or more frequency bands.
+The Ministry may issue regulations on the duration of frequency permits.
+@@ 15 § 11-8
+# Duration of permits for wireless broadband services
+Permits to use frequencies that are harmonised within the EEA for wireless broadband services shall have a duration of at least 15 years. If the duration is shorter than 20 years, the Ministry shall consider extension of the permit no later than two years before the permit expires, and may decide on an extension so that the permit has a duration of at least 20 years.
+In assessing whether the permit shall be extended, particular weight shall be attached to the criteria in § 11-7 and the need to meet objectives of general interest, including ensuring life and health, public order, public security or defence purposes. The Ministry may refuse to extend permits if the holder has not complied with requirements laid down in or pursuant to this Act, including conditions in the permit.
+The Ministry may make exceptions from the first paragraph when
+a. it is necessary to meet harmonisation obligations covering delimited geographical areas where access to high-speed networks is seriously deficient or absent
+b. a project is of particularly short duration
+c. the permit is for trial operation, research or other experimental use
+d. the permit is for use that can coexist with wireless broadband services, or
+e. the permit is for other use that does not fall within the harmonised use within the EEA.
+Irrespective of the first paragraph, the Ministry may set the same expiry date for permits in one or more bands in order to ensure the same expiry date of permits.
+@@ 16 § 11-9
+# Renewal of frequency permits
+The Ministry shall, within a reasonable time before the expiry of individual permits for frequencies that are harmonised within the EEA, consider whether a permit shall be renewed. This does not apply when the possibility of renewal is excluded in the permit.
+The assessment under the first paragraph shall be open, transparent and non-discriminatory, and the Ministry shall attach particular weight to the following factors
+a. fulfilment of the purpose of the Act
+b. achievement of adopted political objectives, both national and European
+c. harmonisation obligations at European level
+d. how conditions in the permit in question have been met
+e. the need to promote competition or prevent possible distortion of competition
+f. the need to make the use of frequencies more efficient owing to technological or market developments, and
+g. the need to avoid serious disruptions of operations.
+If the Ministry is considering renewing frequency permits allocated under § 11-3, this shall take place according to open, transparent and non-discriminatory procedures, and the assessment shall be submitted for public consultation under § 14-2.
+@@ 17 § 11-10
+# Sale, leasing out and other transfer of permits to use frequencies
+The holder of a frequency permit has the right to sell, lease out or otherwise transfer the permit. This right does not apply to permits allocated directly under § 11-4 or where the possibility of sale, leasing out or other transfer is restricted in the permit.
+The Ministry may in particular cases permit sale, leasing out or other transfer of a frequency permit allocated directly under § 11-4 if the conditions for direct allocation will still be met. The Ministry may also in particular cases, on application, permit sale, leasing out or other transfer of frequency permits where the right to sale, leasing out or other transfer is restricted in the permit.
+Before sale or other permanent transfer of a frequency permit takes place, the holder shall inform the Ministry of the planned transfer.
+The holder shall inform the Ministry before leasing out or other temporary transfer of a frequency permit takes place, if this may have an anti-competitive effect or consequences for national security.
+The holder shall inform the Ministry of changes in the composition of owners or ownership structure that may have an anti-competitive effect.
+The Ministry may order that sale, leasing out or other transfer of a frequency permit shall take place in accordance with established procedures and in a manner that contributes to ensuring competition and harmonised use of the frequencies in line with the national frequency plan. The Ministry may refuse sale, leasing out or other transfer of a frequency permit in order to prevent an anti-competitive effect and when it follows from considerations as stated in § 11-2 fifth paragraph.
+The Ministry shall publish information on sale and other permanent transfer of frequency permits.
+The Ministry may issue regulations on the possibility of and conditions for sale, leasing out and other transfer of frequency permits.
+@@ 18 § 11-11
+# Measures to promote competition
+The holder of a permit to use frequencies shall utilise allocated frequency resources efficiently and in such a way that it is not detrimental to competition.
+The Ministry may order the sale or leasing out of frequency permits when it is necessary to promote sustainable competition or prevent an anti-competitive effect.
+When it is necessary to promote sustainable competition or prevent an anti-competitive effect, the Ministry may, when allocating, amending or renewing frequency permits, among other things decide to
+a. limit the amount of frequencies that one or more undertakings may be allocated
+b. reserve frequencies for one or more operators, or
+c. impose obligations concerning access to electronic communications networks and services.
+Measures under the second and third paragraphs shall be subject to consultation under § 14-2.
+The Ministry may issue regulations on measures concerning the allocation, amendment or renewal of frequency permits, with a view to promoting competition.
+@@ 19 § 11-12
+# Revocation and amendment of frequency permits
+The Ministry may revoke or amend a frequency permit if it is necessary
+a. to ensure actual and efficient use of the frequencies
+b. to comply with harmonisation obligations that follow from the EEA Agreement or other obligations under international law
+c. to safeguard national security considerations and other important public interests
+d. to promote sustainable competition
+e. to prevent an anti-competitive effect resulting from sale, leasing out or other transfer of a permit or resulting from changes in the composition of owners or ownership structure, or
+f. owing to amended national legislation.
+Decisions under the first paragraph shall be subject to consultation under § 14-2, and shall be made by the Ministry.
+The Ministry may revoke a frequency permit if it is necessary to safeguard considerations under § 11-11 first paragraph or if the conditions for direct allocation under § 11-4 first paragraph cease to exist.
+@@ 20 § 11-13
+# Right to use frequencies allocated to others
+The police may, without a permit under § 11-2, take into use
+a. frequencies allocated to others, and
+b. radio equipment and other equipment that is intended to disrupt or prevent lawful electronic communications and that does not meet the requirements in regulations issued pursuant to § 13-1 fifth paragraph, if the conditions for identification of communications devices under the Criminal Procedure Act § 216 a third paragraph second sentence, identification or location of communications devices under the Criminal Procedure Act § 216 b second paragraph letter c or use of coercive measures to avert serious crime under the Criminal Procedure Act § 222 d are met, or the conditions for the use of coercive measures for preventive purposes under the Police Act § 17 d exist.
+The police and the Norwegian Armed Forces may, without a permit under § 11-2, take into use frequencies under the first paragraph letter a and equipment under the first paragraph letter b to neutralise drones and other objects if there is a danger to life, health or safety.
+The Intelligence Service may, in particular cases and for short periods, without a permit under § 11-2, take into use frequencies under the first paragraph letter a and equipment under the first paragraph letter b for identity capture when this is strictly necessary to obtain information about a person covered by the Intelligence Service Act § 4-2 first paragraph.
+The Norwegian National Security Authority may, in particular cases and for short periods, without a permit under § 11-2, take into use frequencies under the first paragraph letter a and equipment under the first paragraph letter b when this is a necessary measure for the proper securing of premises, buildings or other objects covered by the Security Act § 5-5, in order to prevent unauthorised persons from gaining access to security-classified information.
+The rescue service may, without a permit under § 11-2, take into use frequencies under the first paragraph letter a and equipment under the first paragraph letter b for identity capture when it is necessary for carrying out search and rescue missions.
+The frequencies shall be used in a manner that interferes as little as possible with rights that follow from frequency permits already allocated.
+The Norwegian Armed Forces, the Intelligence Service, the rescue service, the Norwegian National Security Authority and the police shall without undue delay notify the Ministry when frequencies allocated to others have been taken into use. The notification shall state the frequency range, period and place. The Ministry shall decide whether and, if so, when rights holders shall be informed. If it is necessary to safeguard other interests of importance to society, the Ministry may decide that the use of frequencies under the first to fifth paragraphs shall cease without advance notice under the Public Administration Act § 16.
+The Ministry may issue regulations on the use of frequencies that are allocated to others and that are used by the Norwegian Armed Forces, the Intelligence Service, the Norwegian Defence Research Establishment, the rescue service, the Norwegian National Security Authority and the police.
+@@ 21 § 11-14
+# Special permit to use frequencies for exercise purposes
+The Ministry may give the Norwegian Armed Forces, the Intelligence Service, the Norwegian Defence Research Establishment and the police a permit to use frequencies mentioned in § 11-13 first paragraph letter a or that are used for reception from satellites, and a permit to use equipment mentioned in § 11-13 first paragraph letter b. The permits may only be given for exercise purposes and in a suitable area.
+The Ministry may exceptionally give a permit to use frequencies mentioned in § 11-13 first paragraph letter a or that are used for reception from satellites, and a permit to use equipment under § 11-13 first paragraph letter b, to others than the Norwegian Armed Forces, the Intelligence Service, the Norwegian Defence Research Establishment and the police, in order to safeguard special purposes of general public benefit. The permits may only be given for exercise purposes and in a suitable area.
+The permit shall be limited geographically and in time. Permits to the Norwegian Defence Research Establishment and the Norwegian Armed Forces, with the exception of the Intelligence Service, to use frequencies allocated to public mobile communications shall as a main rule only be given for exercises within the permanent exercise areas of the Norwegian Armed Forces. The Ministry may in special cases give a permit to the Norwegian Defence Research Establishment and the Norwegian Armed Forces to use frequencies allocated to public mobile communications outside the permanent exercise areas of the Norwegian Armed Forces when this is necessary to carry out the exercise.
+The Ministry shall notify affected parties and rights holders in good time before the Norwegian Armed Forces, the Intelligence Service, the Norwegian Defence Research Establishment, the police or others who are given a permit to take frequencies into use under the first or second paragraph take the frequencies into use. If it is necessary to safeguard other interests of importance to society, the Ministry may decide that the use of frequencies under the first or second paragraph shall cease without advance notice.
+The frequencies shall be used in a manner that interferes as little as possible with rights that follow from frequency permits already allocated.
+The Ministry may issue regulations on special permits to use frequencies for exercise purposes.
+@@ 22 § 11-15
+# Special permit to use frequencies for the correctional service
+The Ministry may give the correctional service a permit to use frequencies mentioned in § 11-13 first paragraph letter a or that are used for reception from satellites, and a permit to use equipment mentioned in § 11-13 first paragraph letter b. A permit may only be given for use in or in connection with a prison with a high security level. The Ministry shall consult rights holders before a permit is given.
+The frequencies shall be used in a manner that interferes as little as possible with rights that follow from frequency permits already allocated.
+If it is necessary to safeguard other interests of importance to society, the Ministry may decide that the use of frequencies under the first paragraph shall cease without advance notice.
+The Ministry may issue regulations on special permits to use frequencies for the correctional service.
+@@ 23 § 11-16
+# Satellite systems
+The Ministry may, on application, carry out the filing of satellite systems with an international register.
+The Ministry may issue regulations on the filing of satellite systems, requirements for the applicant and for the application, payment of consideration, and charges to the International Telecommunication Union.
+@@ 24 § 12-1
+# Plans for numbers, names and addresses
+The Ministry shall adopt numbering plans and plans for names and addresses for electronic communications networks and services. The Ministry may amend the numbering plans when it is necessary to ensure efficient and sustainable resource management, among other things to reserve numbering resources for other purposes.
+National numbering plans shall be publicly available. The Ministry may decide that parts of national numbering plans shall not be publicly available for reasons of national security.
+The Ministry may designate other public bodies or private parties to administer number series, numbers, names and addresses for specifically delimited purposes, including addressing databases.
+The Ministry may issue regulations on the adoption, use and amendment of plans for numbers, names and addresses and on international calls, including on calls in border areas. The Ministry may also issue regulations on conditions for a designated public body or private parties administering numbers, names or addresses under the third paragraph.
+The powers under the first to fourth paragraphs also cover private number series and number, name and address resources.
+@@ 25 § 12-2
+# Permit to use numbers, names and addresses
+Numbers, number series, names and addresses shall not be taken into use without a permit from the Ministry. This does not apply to private resources.
+The Ministry may give a permit to use numbers, number series, names and addresses in accordance with the adopted numbering plans. This includes allocations both to providers of electronic communications networks and services and to other enterprises.
+Numbering resources shall be allocated through objective, transparent, non-discriminatory and proportionate procedures. The Ministry shall not limit the number of number allocations unless this is necessary for efficient number management. The Ministry may set conditions for the permit.
+The Ministry may issue regulations on permits to use numbers, names and addresses. The Ministry may issue regulations on tariff principles and maximum prices for calls to certain specific number series, at both end-user and wholesale level.
+The Ministry may, upon allocation or by regulations, impose obligations in connection with the use of numbers across national borders within the EEA, including for the use of numbers for machine-to-machine purposes and for use in the Internet of Things, in order to ensure compliance with rules on consumer protection and other number-related rules in the state where the numbering resources are used. The Ministry may issue regulations on international coordination of number allocations and enforcement of these, including on withdrawal of resources.
+@@ 26 § 12-3
+# Orders on the use of numbers, names and addresses
+The Ministry may issue orders to take into use and take over numbers, number series, names and addresses, and to take into use plans for numbers, names and addresses.
+The Ministry may issue further regulations on orders under the first paragraph.
+@@ 27 § 12-4
+# Conveyance obligation for numbers and prefixes
+A provider of a public electronic communications network and a provider of a public number-based interpersonal communications service shall ensure that end-users can be connected to all numbers in
+a. the national numbering plan
+b. the numbering plans of other EEA states
+c. the number series +800 (Universal International Freephone Number (UIFN) (international freephone numbers)), and
+d. foreign networks and services with a country code allocated by the ITU when using the international prefix 00.
+The conveyance obligation does not apply in cases where the called subscriber (B subscriber) has chosen to restrict access from calling subscribers (A subscribers) located in particular geographical areas.
+The conveyance obligation under the first paragraph letters b and c does not apply if it is not technically or economically possible for the provider to fulfil the conveyance obligation.
+The Ministry may order a provider of a public electronic communications network or a provider of a public number-based interpersonal communications service to block access to numbers or services in the event of fraud or misuse. The Ministry may also order such a provider to withhold relevant interconnection revenues or other relevant revenues.
+The Ministry may issue regulations on the conveyance of calls under the first paragraph and blocking and sanctions under the third paragraph, and on the conveyance of numbers to and from international geographical areas other than those mentioned in the second paragraph.
+@@ 28 § 12-5
+# Information for directory enquiry services
+A provider of a number-based interpersonal communications service shall, on reasonable request and notwithstanding the duty of confidentiality in § 3-10, report information on numbers, names and addresses and associated end-users to directory enquiry enterprises that offer publicly available directory enquiry services, in order to facilitate the conveyance of number-based interpersonal communications services. This does not apply to information on end-users who have an unlisted number, cf. § 4-18, or who have opted out of the information being disclosed for use in publicly available directory enquiry services.
+Information under the first paragraph shall be made available to directory enquiry enterprises that offer publicly available directory enquiry services in an objective and non-discriminatory manner and at a cost-oriented price, and shall be updated continuously. Directory enquiry activity does not include value-added activity for one's own or others' sales and marketing purposes for uses other than a public directory enquiry service.
+The Ministry may issue regulations on requirements for providers of number-based interpersonal communications services and directory enquiry enterprises, and on the obligations and rights of end-users with regard to directory enquiry services.
+@@ 29 § 12-6
+# Database
+The Ministry may issue orders on the use of databases that are used in connection with electronic communications and that contain information on or are linked to numbers, names or addresses.
+The Ministry may designate an organisation to administer such databases.
+The Ministry may issue regulations on the designation and use of databases under this provision.
+@@ 30 § 12-7
+# Domain names
+Norid AS is the registry for the Norwegian country code top-level domains, and shall among other things operate and administer the name service and the registration service for .no.
+A registry may, on the recommendation of the Ministry, be delegated responsibility for administering other top-level domains of national importance by the international domain administrator. Each Norwegian country code top-level domain or top-level domain of national importance may only be administered by one registry.
+The registry shall determine allocation criteria within the framework of Acts and regulations. The allocation rules for domain names under Norwegian country code top-level domains and top-level domains of national importance shall be publicly available. The Public Administration Act does not apply to the allocation of domain names.
+The registry for Norwegian country code top-level domains or top-level domains of national importance shall use domain registrars for parts of the registration process, and shall give the domain registrars access to the registration service on non-discriminatory terms.
+Registration of a domain name gives the domain subscriber a right of use to the domain name. The domain subscriber is personally responsible for the use of the domain name.
+Norid AS shall ensure that a complaints scheme is established for dealing with disputes on the registration of Norwegian domain names. If there come to be several registries for domain names, these will also be covered by the complaints scheme. The registries shall implement the decisions of the complaints body.
+The Ministry may issue regulations or make individual decisions on conditions for the administration of Norwegian country code top-level domains and other top-level domains of national importance, including on a registry's administration of such domains, and delivery of name services or infrastructure services as part of these. The Ministry may issue regulations on requirements for domain registrars and what shall be registered.
+The Ministry may make individual decisions and issue regulations on the complaints scheme, including whom the complaints scheme shall cover, which complaints the complaints body shall deal with, procedural rules and the financing of the complaints scheme.
+The Ministry may make individual decisions and issue regulations with requirements for security, including on unambiguous identification of domain subscribers.
+@@ 31 § 12-8
+# Regulations on the implementation of top-level domains
+The Ministry may issue regulations on top-level domains, including on the top-level domain .eu.
+@@ 32 § 13-1
+# Import, sale and use of equipment
+Radio equipment, terminal equipment and other equipment that is covered by an international agreement to which Norway has acceded, and that is to be placed on the market, made available on the market or put into service, must meet requirements laid down in or pursuant to this Act. Such requirements include, among other things, requirements for safety, electromagnetic compatibility, efficient use of the electromagnetic frequency spectrum, accessibility and requirements for procedures and marking.
+Radio equipment, terminal equipment and other equipment that is to be used for purposes and permits under § 11-13, § 11-14 first paragraph and § 11-15 and that does not satisfy specific requirements laid down in or pursuant to this Act may be imported and handed over. The party importing the equipment shall have a written agreement with the Norwegian Armed Forces, the Intelligence Service, the Norwegian Defence Research Establishment, the Correctional Service, the Norwegian National Security Authority, the police or the rescue service, to which the equipment is to be handed over.
+Import and handing over of radio equipment not covered by the first or second paragraph requires a permit from the Ministry. The Ministry may set conditions for the permit and make exceptions from the requirement for a permit.
+The Ministry may order a halt to the import, sale and use of equipment under the second paragraph when it entails threats to national security or danger to life and health, or if the equipment is not used in line with the purpose.
+The Ministry may issue regulations on requirements and conditions for placing radio equipment, terminal equipment and other equipment on the market, making it available on the market and putting it into service. The Ministry may issue regulations on the registration of dealers in radio equipment, terminal equipment and other equipment.
+@@ 33 § 13-2
+# Equipment intended to disrupt electronic communications
+Radio equipment and other equipment that is intended to disrupt or prevent lawful electronic communications is not permitted to be imported, possessed, placed on the market, made available on the market, put into service or used. The prohibition does not apply to import and handing over under § 13-1 second and third paragraphs, and use under §§ 11-13, 11-14 and 11-15.
+@@ 34 § 13-3
+# Regulations on technical inspection bodies
+The Ministry may issue regulations on requirements for technical inspection bodies.
+@@ 35 § 14-1
+# Relationship to the Public Administration Act
+Unless otherwise provided in or pursuant to an Act, the Public Administration Act applies to the processing of cases under this Act.
+@@ 36 § 14-2
+# Consultation on individual decisions
+All interested parties shall be given the opportunity to express their views within a reasonable time limit before individual decisions are made that may have a significant impact on the relevant market. The same applies before decisions are made under §§ 2-3, 9-3, 10-2, 10-5, 11-2, 11-3, 11-9, 11-11 and 11-12. The requirement for consultation does not apply to individual decisions made pursuant to § 12-7, § 14-3 fifth paragraph, §§ 16-2 and 16-3.
+Proposals for individual decisions and statements under the first paragraph shall be published on the website of the Norwegian Communications Authority, but nevertheless in such a way that information subject to a statutory duty of confidentiality is exempted from public access. The Freedom of Information Act § 12 applies correspondingly.
+The first and second paragraphs do not limit the duty to give notice under the Public Administration Act § 16.

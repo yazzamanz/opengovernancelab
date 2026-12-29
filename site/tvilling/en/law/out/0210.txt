@@ -1,0 +1,96 @@
+@@ 0 § 8-15
+# Referral to a specially appointed lawyer
+A person who has received a statement of reasons under § 8-13 first paragraph from which information as mentioned in § 8-13 second paragraph has been omitted, or who has had a request for access under § 8-14 second paragraph first sentence refused, has the right to assistance from a specially appointed lawyer.
+The lawyer shall have access to the factual information in the case and to those parts of the statement of reasons that are unknown to the person who has been assessed for clearance, but not to documents prepared for the internal preparation of the case by the clearance authority or the appeals body.
+The lawyer shall advise the person who has been assessed for clearance on whether he or she ought to appeal.
+The Ministry appoints lawyers, who shall be given security clearance for the highest level.
+The King may issue regulations on the right to assistance from a lawyer, the appointment of lawyers and what information the lawyers may be given access to.
+@@ 1 § 8-16
+# Clearance authorities and central register of clearance decisions
+The King designates one or more administrative bodies with clearance authority. The King may issue regulations on the tasks of the clearance authorities.
+The King may issue regulations on the establishment of a central register of clearance decisions.
+@@ 2 § 8-17
+# Appeal against a decision on clearance
+The decision on clearance, on clearance subject to conditions and on the setting of the earliest time at which the clearance case may be reopened may be appealed against by the person to whom the decision is directed. The same applies to refusal to give reasons and refusal of a request for access.
+The appeal shall be sent to the clearance authority. The security authority is the appeals body. The Ministry is the appeals body for clearance decisions made by the security authority at first instance.
+The time limit for appealing is three weeks from the day on which the notification of the decision reached the recipient. If an appeal is made against refusal to give reasons or refusal of a request for access, the time limit for appealing is interrupted. A new time limit for appealing against the decision on clearance runs from the day on which the decision of the appeals body has arrived, or the recipient has otherwise been made aware of it. In cases where a lawyer has reviewed the case under § 8-15, a new time limit for appealing runs from the day on which the advice from the lawyer has reached the recipient.
+Chapter VI of the Public Administration Act applies in clearance cases unless otherwise provided by or pursuant to this Act.
+@@ 3 § 9-1
+# Security-classified procurement
+A security-classified procurement is a procurement which entails that the supplier of the goods or service may gain access to or produces security-classified information, cf. § 5-3, or may gain access to an object or infrastructure requiring protection, cf. § 7-1.
+@@ 4 § 9-2
+# Security agreement with supplier
+Before a security-classified procurement is commenced, the enterprise shall enter into a security agreement with the supplier. If a foreign supplier or its personnel must be cleared or given access to security-classified information, the security authority shall approve the supplier before a security agreement is entered into.
+The security agreement shall clarify and specify the duties and responsibilities of the parties under the Act. The security agreement shall always state what security classification the procurement is to have, cf. §§ 5-3 and 7-2, specified for each part of the assignment, and how the supplier is to deal with those of the requirements of the Act that apply to the procurement.
+The supplier must itself cover expenses for fulfilling requirements that follow from the provisions of the Act, unless otherwise provided by the security agreement.
+The King may issue regulations on the content of a security agreement and on exceptions from the requirement for a security agreement.
+@@ 5 § 9-3
+# Supplier clearance
+Before a supplier may be given access to information classified KONFIDENSIELT (CONFIDENTIAL) or higher, the supplier shall have valid clearance for the specified security classification. The supplier shall also be cleared if this is necessary for other reasons.
+A supplier clearance shall be given only if there is no reasonable ground for doubting that the supplier is suitable in terms of security. In the assessment, weight shall be given only to circumstances that may affect the supplier's ability and willingness to carry out preventive security work under the Act. Vetting of persons on the supplier's board and in its management shall be part of the basis for the assessment.
+The supplier shall give the clearance authority all information that may be of significance for the supplier clearance.
+The supplier shall as soon as possible inform the clearance authority of changes in the board or the management, changes in the ownership structure, relocation of premises and equipment, the opening of debt settlement proceedings, a petition for bankruptcy and anything else that may affect the assessment of whether the supplier is suitable in terms of security. If a security risk arises that cannot be removed by preventive security measures, the clearance authority may withdraw the supplier clearance. Security-classified information or objects or infrastructure requiring protection may not be transferred to a new owner or be included in the administration of the estate in debt settlement proceedings or bankruptcy unless the clearance authority has consented to this.
+Otherwise, the rules in chapter 8 apply as far as appropriate.
+The King designates a clearance authority for supplier clearance. The King may issue regulations on requirements for supplier clearance and the duration of the clearance.
+@@ 6 § 9-4
+# Duty to notify and authority to make decisions in the case of procurements for information systems, objects and infrastructure requiring protection
+In the case of procurements for an information system, object or infrastructure requiring protection, the enterprise shall assess whether the procurement may entail a not insignificant risk that the information system, the object or the infrastructure may be affected by or used for activities that threaten security. The duty to make such an assessment does not apply if the procurement clearly does not entail any such risk.
+The enterprise shall notify the Ministry if the assessment shows that the procurement entails a risk as mentioned in the first paragraph. Enterprises that are not subordinate to any ministry shall notify the security authority. The duty to notify applies notwithstanding any duty of confidentiality. The duty does not apply if the enterprise itself implements measures that remove the risk or make it insignificant.
+The Ministry that receives a notification under the second paragraph may ask relevant bodies to give their opinion on the risk of the procurement and on the supplier's reliability in terms of security.
+If a procurement for an information system, object or infrastructure requiring protection may entail a not insignificant risk as mentioned in the first paragraph, the King in Council may make a decision that the procurement shall not be carried out, or that conditions shall be set for it. This also applies if an agreement on the procurement has been entered into. If no decision is made under the first sentence, the Ministry shall inform the enterprise of this. A decision under the first sentence is a special basis for enforcement under chapter 13 of the Enforcement Act.
+The King in Council may issue regulations on the duty to notify and on the authority to make decisions.
+@@ 7 § 10-1
+# Duty to give notice of the acquisition of an enterprise
+Anyone who wishes to acquire a qualifying holding in an enterprise that is subject to the Act, cf. § 1-3, shall send notice of this to the Ministry. In cases where the enterprise does not fall within the area of responsibility of any ministry, the notice shall be sent to the security authority.
+A qualifying holding means that the acquisition, directly or indirectly, will in total lead to the acquirer obtaining
+a. at least one third of the share capital, the ownership interests or the votes in the enterprise,
+b. a right to become the owner of at least one third of the share capital or the ownership interests, or
+c. significant influence over the management of the company in some other way.
+Shares owned or taken over by the shareholder's related parties, cf. § 2-5 of the Securities Trading Act, are regarded as equivalent to the shareholder's own shares. The same applies to ownership interests owned or taken over by the related parties of the holder of the ownership interests.
+The King may issue regulations on the duty to give notice.
+@@ 8 § 10-2
+# Processing of notice of the acquisition of an enterprise
+The Ministry or the security authority that receives a notice under § 10-1 shall take a position on the notice as quickly as possible.
+The body that receives a notice under § 10-1 may ask relevant bodies to give their opinion on the risk potential of the acquisition and the acquirer's reliability in terms of security.
+The Ministry or the security authority shall within 60 working days inform the person giving notice whether the acquisition has been approved, or that the case is to be dealt with by the King in Council under § 10-3. The time limit is calculated from the time when the Ministry or the security authority received the notice. If the Ministry or the security authority has within 50 working days made a written demand for further information, the time limit is interrupted until the reply from the acquirer has been received.
+The King may issue regulations on the processing of the notice by the ministries and the security authority.
+@@ 9 § 10-3
+# Decision to stop the acquisition of an enterprise
+If an acquisition under § 10-1 may entail a not insignificant risk that national security interests will be threatened, the King in Council may make a decision that the acquisition may not be carried out, or that conditions shall be set for carrying it out. This also applies if an agreement on the acquisition has already been entered into. If no decision is made under the first sentence, the Ministry shall inform the acquirer of this.
+A decision under the first sentence is a special basis for enforcement under chapter 13 of the Enforcement Act.
+The King may issue regulations on stopping the acquisition of an enterprise.
+@@ 10 § 10-4
+# Sharing of information in connection with an acquisition of an enterprise
+@@ 11 § 11-1
+# Special oversight and supervision arrangements
+Preventive security work pursuant to the Act is subject to oversight and supervision by the Storting's oversight committee for the intelligence, surveillance and security services in accordance with the provisions in and pursuant to the Act on Oversight of the Intelligence and Security Services.
+@@ 12 § 11-2
+# Coercive fine
+In the event of contravention of provisions laid down in or pursuant to §§ 3-4, 4-3, 4-4, 4-5, 5-2, 6-2, 6-3, 7-3, § 9-2 first paragraph, § 9-4 first paragraph first sentence or § 9-4 second paragraph first or second sentence, the supervisory authority may set a coercive fine that runs until the matter has been put right. The same applies to orders issued pursuant to § 3-6.
+A decision on a coercive fine may be appealed against to the Ministry.
+A decision under the first paragraph is a special basis for enforcement under chapter 13 of the Enforcement Act.
+The King may issue regulations on coercive fines.
+@@ 13 § 11-3
+# Administrative fine
+The supervisory authority may impose an administrative fine on an enterprise if the enterprise or anyone acting on its behalf, intentionally or negligently
+a. contravenes provisions laid down in or pursuant to §§ 3-4, 4-3, 4-4, 4-5, 5-2, 6-2, 6-3, 7-3, 9-2 first paragraph, 9-4 first paragraph first sentence or § 9-4 second paragraph first or second sentence
+b. contravenes an order issued under the authority of § 3-6
+c. gives incorrect or incomplete information to the supervisory authority under §§ 3-4 or 4-5
+d. aids and abets contraventions as mentioned in letters a to c.
+In setting the amount of the administrative fine, particular weight shall be given to the gravity of the contravention, the duration of the contravention, the fault shown and the turnover of the enterprise. A decision on an administrative fine is a special basis for enforcement under chapter 13 of the Enforcement Act.
+The right to impose an administrative fine becomes time-barred after five years. The time limit is interrupted when the supervisory authority notifies the enterprise that it is suspected of contravention of the Act or of decisions made under the authority of the Act.
+A decision on an administrative fine may be appealed against to the Ministry.
+The King may issue regulations on administrative fines.
+@@ 14 § 11-4
+# Penalties
+Anyone who intentionally or negligently contravenes provisions laid down in or pursuant to §§ 3-4, 4-3 or § 5-2, § 5-3 first paragraph, §§ 6-2, 6-3, 7-3, § 9-2 first paragraph, § 9-4 first paragraph first sentence or § 9-4 second paragraph first or second sentence, or contravenes an order issued by the supervisory authority pursuant to § 3-6, shall be punished by a fine or imprisonment for up to 6 months or both, unless the matter falls under a stricter penal provision.
+Anyone who intentionally or with gross negligence breaches the duty of confidentiality under § 5-4 second paragraph or § 6-6 fourth paragraph shall be punished by a fine or imprisonment for up to 1 year or both, unless the matter falls under a stricter penal provision.
+Anyone who contravenes a prohibition laid down under the authority of § 7-5 shall be punished by a fine or imprisonment for up to 1 year or both, unless the matter falls under a stricter penal provision.
+Anyone who intentionally or negligently contravenes a prohibition or mandatory order laid down under the authority of §§ 2-5 or 10-3 shall be punished by a fine or imprisonment for up to 1 year or both, unless the matter falls under a stricter penal provision.
+Attempts at contraventions as mentioned in the first to fourth paragraphs shall be punished in the same way.
+@@ 15 § 12-1
+# Commencement
+The Act enters into force from the time the King decides. The King may bring different provisions into force at different times.
+@@ 16 § 12-2
+# Repeal
+From the time the Act enters into force, the Act of 20 March 1998 no. 10 on preventive security services is repealed.

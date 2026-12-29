@@ -1,0 +1,405 @@
+@@ 0 heading
+Ownership control
+@@ 1 heading
+Special control and supervision arrangements. Coercive fine, administrative fine and penalties
+@@ 2 heading
+Responsibility and authority for preventive security work
+@@ 3 heading
+General requirements for preventive security work
+@@ 4 heading
+Information security
+@@ 5 heading
+Information system security
+@@ 6 heading
+Object and infrastructure security
+@@ 7 heading
+Personnel security
+@@ 8 heading
+Classified procurements, etc.
+@@ 9 § 1-1
+# Purpose
+The Act shall contribute to
+a. safeguarding Norway's sovereignty, territorial integrity and democratic form of government and other national security interests
+b. preventing, detecting and countering activities that threaten security
+c. ensuring that security measures are carried out in accordance with fundamental legal principles and values in a democratic society.
+@@ 10 § 1-2
+# To whom the Act applies
+The Act applies to state, county authority and municipal bodies.
+The Act applies to suppliers of goods or services in connection with classified procurements under chapter 9.
+For enterprises on Svalbard, on Jan Mayen and in the dependencies, the Act applies to the extent and with the local adaptations that the King decides.
+The King in Council may issue regulations on the scope of the Act and may wholly or partly exempt specific enterprises or certain types of information, information systems, objects and infrastructure.
+@@ 11 § 1-3
+# Decisions that the Act shall apply to other enterprises
+A ministry shall, within its area of responsibility, make decisions that the Act shall wholly or partly apply to enterprises that
+a. process classified information
+b. have control of information, information systems, objects or infrastructure of decisive importance to fundamental national functions, or of decisive importance to national security interests without it being possible to link them directly to a fundamental national function
+c. engage in activities of decisive importance to fundamental national functions, or of decisive importance to national security interests without it being possible to link them directly to a fundamental national function.
+A ministry may, within its area of responsibility, make decisions that chapter 10 shall apply to enterprises that are of substantial importance to fundamental national functions, or enterprises that are of substantial importance to national security interests without it being possible to link them directly to a fundamental national function.
+The enterprises shall be given advance notice of decisions under the first and second paragraphs.
+The security authority may on its own initiative submit proposals to a ministry to make decisions under the first and second paragraphs. If the ministry does not make a decision in accordance with the security authority's recommendation, the security authority may bring the matter for final determination before the ministry that has overall responsibility for preventive security work in the civil sector, or the ministry that has overall responsibility for preventive security work in the defence sector.
+The security authority shall make decisions under the first and second paragraphs in respect of enterprises that do not fall within the area of responsibility of any ministry. The Ministry is the appeals body.
+@@ 12 § 1-4
+# Application of the Act to the Storting, the bodies of the Storting, the Government and the courts
+The Act applies to the Storting and the bodies of the Storting to the extent that the Storting so decides.
+The provisions laid down in and pursuant to chapter 8 do not apply to members of the Storting, members of the Government and judges of the Supreme Court.
+The Act applies to the courts with the special rules that follow from the provisions on security clearance and authorisation in and pursuant to the Courts of Justice Act and the Criminal Procedure Act. The King may lay down further special rules.
+@@ 13 § 1-5
+# Definitions
+In this Act, the following terms mean
+1. national security interests: the country's sovereignty, territorial integrity and democratic form of government and overarching security policy interests relating to
+a. the activities, security and freedom of action of the highest state bodies
+b. defence, security and emergency preparedness
+c. relations with other states and international organisations
+d. economic stability and freedom of action
+e. the fundamental functionality of society and the basic security of the population
+2. fundamental national functions: services, production and other forms of activity of such importance that a complete or partial loss of the function would have consequences for the state's ability to safeguard national security interests
+3. preventive security work: planning, facilitation, implementation and control of preventive measures against activities that threaten security and the consequences of such activities
+4. activities that threaten security: intentional acts that may directly or indirectly harm national security interests
+5. closely related persons: persons who are close family or who have another close connection that may be of importance to whether a person is suitable from a security point of view.
+@@ 14 § 2-1
+# The ministries' responsibility and authority for preventive security work
+The ministries are responsible for preventive security work within their areas of responsibility and shall
+a. identify and maintain an overview of fundamental national functions
+b. identify and maintain an overview of enterprises that are of substantial importance to fundamental national functions or to national security interests
+c. make decisions under § 1-3 first and second paragraphs.
+d. report to the security authority the overviews under letters a and b and decisions under letter c.
+The King in Council may issue regulations on the ministries' responsibility and authority for preventive security work.
+@@ 15 § 2-2
+# The security authority's responsibility for preventive security work
+The security authority has the cross-sectoral responsibility for ensuring that preventive security work in the enterprises is carried out in accordance with the Act.
+The security authority has the overall responsibility for ensuring that the state of security in all sectors is checked, and shall see to it that the enterprises fulfil their duties under the Act. The security authority shall, among other things,
+a. see to it that supervision is conducted of enterprises' fulfilment of requirements for preventive security work
+b. prepare and maintain basic criteria for supervision
+c. obtain and assess information of importance to preventive security work
+d. provide information, advice and guidance on preventive security work and requirements for measures
+e. maintain an overview of the functions and enterprises that the ministries have identified under § 2-1
+f. maintain an overview of enterprises in respect of which decisions have been made under § 1-3
+g. facilitate the sharing of information under § 2-3
+h. contribute to developing security measures and lay down requirements for preventive security work.
+i. maintain an overview of properties of security significance of which notice has been sent under § 7-6 second paragraph.
+The security authority is the national specialist authority in relation to other countries and international organisations.
+To the extent necessary to carry out the tasks in or pursuant to the Act, the security authority shall be given unimpeded access to information, information systems, objects or infrastructure requiring protection.
+The King may issue regulations on the security authority's responsibility for preventive security work.
+@@ 16 § 2-3
+# Exchange of threat assessments and other security information
+The security authority shall facilitate access for enterprises to which the Act applies to information on threat assessments and other information of importance to the enterprises' preventive security work.
+The security authority shall, in consultation with sector authorities and other relevant authorities, ensure that necessary forums for the exchange of information and experience are established.
+The King may issue regulations on the exchange of threat assessments and other security information.
+@@ 17 § 2-4
+# Response function and warning system for digital infrastructure
+The King shall designate an authority that shall operate a national response function for serious digital attacks and a national warning system for digital infrastructure.
+When necessary to carry out tasks under the first paragraph, this authority may process personal data in the form of
+a. metadata on ICT traffic to and from enterprises connected to the national warning system for digital infrastructure
+b. information necessary to analyse alarms triggered in the warning system
+c. IP addresses received from national and international partners
+d. logs and infected hardware, when necessary to assist an enterprise in handling serious digital attacks and the enterprise consents to it.
+When strictly necessary to carry out tasks under the first paragraph, personal data other than those mentioned in the second paragraph may also be processed.
+The processing of personal data and the interference with privacy shall not be more extensive than is necessary to achieve the purpose.
+The King may issue regulations on the national response function and the national warning system for digital infrastructure.
+@@ 18 § 2-5
+# Decisions where there is a risk of harmful effects on national security interests
+The King in Council may make necessary decisions to prevent activities that threaten security or other planned or ongoing activity that may entail a not insignificant risk of national security interests being threatened. Such a decision may be made without regard to the limitations in § 35 of the Public Administration Act and irrespective of whether the activity is permitted under another Act or another decision.
+Before a decision is made, advisory opinions should be obtained from relevant bodies with expertise in the field in question.
+Decisions under the first paragraph are special grounds for enforcement under chapter 13 of the Enforcement Act.
+The King in Council may issue regulations on which decisions may be made under the first paragraph.
+@@ 19 § 3-1
+# Supervision of enterprises
+The security authority supervises enterprises that are covered by the Act.
+The Ministry may decide that authorities with sector responsibility that supervise the protection of information, information systems, objects or infrastructure shall supervise enterprises that are covered by the Act. The security authority shall nevertheless carry out supervision when this follows from international obligations or when it is imperative.
+The security authority shall supervise the ministries and authorities with supervisory responsibility under the second paragraph.
+The King may issue regulations on the assignment of supervisory responsibility and on the division of the responsibility between the security authority and relevant authorities with sector responsibility.
+@@ 20 § 3-2
+# Cooperation between the security authority and other authorities with supervisory responsibility
+The security authority and authorities with supervisory responsibility under § 3-1 second paragraph shall enter into an agreement on cooperation. The conduct of supervision shall as far as possible be coordinated with other supervisory authorities.
+The security authority shall prepare and develop basic criteria for supervision under the Act, and facilitate joint training of supervisory personnel.
+The security authority may, if necessary, assist in the preparation and conduct of supervision carried out by authorities with supervisory responsibility. Authorities with supervisory responsibility may ask the security authority for such assistance.
+Authorities with supervisory responsibility shall notify the security authority of planned supervision, give an account of supervision carried out and provide information on any non-conformities and orders.
+The King may issue regulations on cooperation and the exchange of information between the security authority and authorities with supervisory responsibility.
+@@ 21 § 3-3
+# General principles for supervision
+Supervision under § 3-1 shall not disrupt the daily operations of those supervised more than necessary.
+Information that the supervisory authority obtains may be used only in connection with the supervision and in the preventive security work.
+@@ 22 § 3-4
+# Right of access and duty to give notice for on-site supervision
+The supervisory authority may demand access to the enterprise's information, information systems, objects and infrastructure. The enterprise shall make relevant personnel available during the supervision to the extent necessary.
+Written notice shall be given of on-site supervision. Supervision may nevertheless be carried out without notice if security considerations make it necessary.
+The King may issue regulations on on-site supervision.
+@@ 23 § 3-5
+# The supervisory authority's processing of personal data
+The supervisory authority may process personal data if this is necessary to carry out its tasks.
+The processing of personal data must not constitute a disproportionate interference with privacy.
+Personal data shall if possible be processed by means of the enterprise's information system, without being copied or transferred to the supervisory authority. The supervisory authority may nevertheless demand a copy of personal data when this is necessary to document whether provisions of the Act have been breached.
+The King may issue regulations on the supervisory authority's processing of personal data.
+@@ 24 § 3-6
+# Orders
+The supervisory authority may issue orders to enterprises to implement measures that are necessary to fulfil the purpose of the Act. Orders for specific measures may be issued only if the costs imposed on the enterprise appear reasonable in relation to what can be achieved by the measure.
+If authorities with supervisory responsibility do not conduct supervision in accordance with requirements laid down in or pursuant to the Act, the security authority may issue an order to carry out such supervision.
+Orders under the first and second paragraphs may be appealed. The rules in chapter VI of the Public Administration Act apply to the right of appeal of independent legal entities.
+@@ 25 § 4-1
+# Security management
+The head of the enterprise is responsible for the preventive security work. Preventive security work shall be part of the enterprise's management system. The state of security in the enterprise shall be checked regularly.
+The enterprise shall ensure that employees, suppliers and contractors have a sufficient understanding of risk and security. Chapter 9 applies to suppliers for classified procurements.
+The King may issue regulations on security management.
+@@ 26 § 4-2
+# Assessment of risk
+The enterprise shall regularly carry out an assessment of risk. The assessment shall form the basis for the implementation of preventive security measures.
+As part of the assessment, the enterprise shall identify which enterprises it depends on in order to function as it should.
+The assessment shall be reviewed regularly and, if necessary, revised.
+The supervisory authority shall on request provide advice and guidance in connection with the assessment.
+The King may issue regulations on how an assessment of risk shall be carried out.
+@@ 27 § 4-3
+# Duty to carry out security measures and exercises
+The enterprise shall carry out the preventive security measures needed to provide an adequate level of security and reduce the risk associated with activities that threaten security. Such measures may be carried out in conjunction with other preventive security measures in the enterprise, as long as the requirements of this Act are met.
+The costs of a security measure shall be reasonably proportionate to what can be achieved by the measure.
+The enterprise shall regularly carry out exercises to assess the effect of security measures implemented.
+The King may issue regulations on duties for enterprises covered by the Act, and on exercises.
+@@ 28 § 4-4
+# Requirements for documentation
+The enterprise shall document the assessment of risk and the security measures carried out and planned.
+The King may issue regulations on requirements for documentation.
+@@ 29 § 4-5
+# Duty to notify
+The enterprise shall immediately notify the security authority and other authorities that are to carry out supervision pursuant to § 3-1 second paragraph if
+a. it has been affected by activities that threaten security
+b. there is reasoned suspicion that activities that threaten security have affected or may come to affect the enterprise or other enterprises
+c. serious breaches of requirements for security under chapter 5, 6 or 7 have occurred.
+The enterprise shall, notwithstanding any duty of confidentiality, notify the supervisory authority if it becomes aware of a planned or ongoing activity that may entail a not insignificant risk of national security interests being threatened. The supervisory authority shall without undue delay notify the security authority and forward the notification to the responsible ministry for consideration of a decision under § 2-5.
+The King may issue regulations on the duty to notify under the second paragraph.
+@@ 30 § 5-1
+# Information requiring protection
+Information requires protection if it may harm national security interests that the information becomes known to unauthorised persons, is lost, is altered or becomes unavailable.
+@@ 31 § 5-2
+# Protection of information requiring protection
+The enterprise shall ensure an adequate level of security for information requiring protection, so that the information
+a. does not become known to unauthorised persons
+b. is not lost or altered
+c. is available where there is an official need.
+The King may issue regulations on the identification and protection of information requiring protection. In special cases, exceptions may be made in such regulations from security requirements laid down in or pursuant to this Act.
+@@ 32 § 5-3
+# Classified information
+An enterprise that produces information shall assign a security classification to the information and mark it if it may harm national security interests for it to become known to unauthorised persons. The following security classifications shall be used:
+a. TOP SECRET (STRENGT HEMMELIG) if it may have absolutely decisive harmful consequences
+b. SECRET (HEMMELIG) if it may have serious harmful consequences
+c. CONFIDENTIAL (KONFIDENSIELT) if it may have harmful consequences
+d. RESTRICTED (BEGRENSET) if it may to some extent have harmful consequences.
+Security classification shall not be used to a greater extent or for a longer time than necessary. Unless otherwise decided, the security classification lapses after 30 years.
+The King may issue regulations on the security classification and protection of information received or provided within the framework of a mutual agreement with a foreign state or an international organisation.
+@@ 33 § 5-4
+# Access to and duty of confidentiality with regard to classified information
+Classified information shall be made available only to persons who have an official need and are authorised for access to such information.
+Everyone who gains access to classified information as part of work or service for an enterprise covered by the Act has a duty of confidentiality regarding the content. The duty of confidentiality also applies after the work or service has ended.
+@@ 34 § 5-5
+# Technical security inspections
+The security authority may inspect premises, buildings and other objects that an enterprise, alone or together with others, has control of, in order to establish whether unauthorised persons can gain access to classified information by listening in, by observation or by reading signals.
+Information to which the check gives access may be used only for what the purpose of the check requires. When there is no longer a need for the information, it shall be erased. Knowledge and experience that the security authority acquires through the inspection may be used for the further development of the security authority's general security work.
+The security authority shall give the enterprise a report on the result of the check. The report shall contain only information that can contribute to improving the enterprise's security.
+The King may issue regulations on technical security inspections, and that such inspections may be carried out by others than the security authority.
+@@ 35 § 5-6
+# Cryptographic security
+Cryptographic systems that are to be used to protect classified information must be approved by the security authority.
+The security authority is the national manager of cryptographic material and supplier of cryptographic security services to enterprises. The security authority may approve other suppliers of cryptographic security services.
+The security authority shall approve cryptographic algorithms used in equipment intended for export.
+The King may issue regulations on cryptographic security.
+@@ 36 § 6-1
+# Information systems requiring protection
+An information system requires protection if it processes information requiring protection, or if it is in itself of decisive importance to fundamental national functions or to national security interests.
+The King may issue regulations on the identification of information systems requiring protection.
+@@ 37 § 6-2
+# Protection of information systems requiring protection
+The enterprise shall ensure an adequate level of security for information systems requiring protection, so that
+a. the information systems function as they should
+b. unauthorised persons do not gain access to the information processed in the systems
+c. the information processed in the systems is not altered or lost
+d. the information processed in the systems is available where there is an official need for access.
+The King may issue regulations on the identification and protection of information systems requiring protection. In special cases, exceptions may be made in such regulations from security requirements laid down in or pursuant to this Act.
+@@ 38 § 6-3
+# Approval of information systems requiring protection
+Information systems requiring protection shall be approved by an approval authority. Information systems that are to process classified information shall be approved before they are taken into use.
+The King may issue regulations on the approval of information systems requiring protection, the designation of approval authorities and requirements for suppliers.
+@@ 39 § 6-4
+# Monitoring of information systems requiring protection
+The enterprise shall continuously monitor its information systems requiring protection in order to prevent, detect and counter incidents that may harm national security interests. Incidents that are relevant to the security work shall be recorded.
+To the extent that the purpose of the monitoring so requires, the transmission of information to, from and within information systems requiring protection shall be recorded, stored and analysed.
+Information systems that process personal data shall be monitored only by the methods and to the extent that the purpose of the monitoring requires.
+Information under the first and second paragraphs may be stored for up to five years. Stored personal data may be used only to the extent that the purpose of the monitoring so requires.
+Several enterprises that are connected to the same information system may agree that one of the enterprises shall take care of the monitoring under the first and second paragraphs for all the enterprises. The enterprise that carries out the monitoring shall ensure that the requirements for information security in § 5-2 are complied with.
+The enterprise shall see to it that authorised users of information systems that are monitored are told what the purpose of the processing of the personal data is and which monitoring measures have been implemented. They shall also be told whether the personal data will be disclosed and, if so, to whom.
+The King may issue regulations on the monitoring of information systems requiring protection, including on
+a. what kind of information may or shall be recorded, stored and analysed in connection with the monitoring
+b. who shall have access to information that has been recorded and stored in connection with the monitoring
+c. how access to recorded or stored information shall be given
+d. that the information under the first and second paragraphs shall have a storage period other than five years.
+@@ 40 § 6-5
+# Penetration testing of information systems requiring protection
+The enterprise may ask the security authority to attempt to penetrate the enterprise's information systems requiring protection. The purpose shall be to check whether the security measures are sufficient. The enterprise's employees shall be informed that such checks may occur.
+If the check involves the processing of personal data, it shall not be more extensive than the purpose requires.
+Information to which the check gives access may be used only for what the purpose of the check requires. When there is no longer a need for the information, it shall be erased. Knowledge and experience that the security authority acquires through the penetration testing may be used for the further development of the security authority's general security work.
+The security authority shall give the enterprise a report on the result of the check. The report shall contain only information that can contribute to improving the enterprise's security.
+The King may issue regulations on the penetration of information systems requiring protection, and that such checks may be carried out by others than the security authority.
+@@ 41 § 6-6
+# Communication and content checks of information systems
+The enterprise may ask the security authority to check whether the enterprise's information systems process classified information beyond what the system's security approval permits. The enterprise's employees shall be informed that such checks may occur.
+The security authority may carry out the check by intercepting and reading information that is processed in or sent between information systems.
+The check shall not cover private communication or communication with enterprises that are not covered by the Act. If the check nevertheless captures such communication, the check shall cease immediately, and information to which the check has given access shall be erased.
+Everyone who gains access to information as mentioned in the third paragraph in connection with work or service for the security authority has a duty of confidentiality regarding the content.
+The security authority shall inform the enterprise's management of the methods to be used in the check and of the security authority's assessment of the risk that the check may capture communication as mentioned in the third paragraph. If the enterprise's management finds that the interest of information system security cannot justify the methods and the risk, the check shall not be carried out.
+Information to which the check gives access may be used only for what the purpose of the check requires. When there is no longer a need for the information, it shall be erased. Knowledge and experience that the security authority acquires through the check may be used for the further development of the security authority's general security work.
+The security authority shall give the enterprise a report on the result of the check. The report shall contain only information that can contribute to improving the enterprise's security.
+The King may issue regulations on communication and content checks of information systems, and that such checks may be carried out by others than the security authority.
+@@ 42 § 7-1
+# Objects and infrastructure requiring protection
+Objects and infrastructure require protection if it may either harm fundamental national functions if they have their functionality reduced or are subjected to vandalism, destruction or unlawful takeover, or may harm national security interests in another way.
+A ministry shall, within its area of responsibility, designate, classify and maintain an overview of objects and infrastructure requiring protection. All designated and classified objects and infrastructure shall be reported to the security authority with a statement of the level of classification.
+The security authority shall designate, classify and maintain an overview of objects and infrastructure requiring protection that do not fall within the area of responsibility of any ministry.
+Enterprises that have control of objects or infrastructure designated under the second or third paragraph shall be notified of the designation.
+Decisions on designation and classification that affect independent legal entities may be appealed. The Ministry is the appeals body for decisions made by the security authority.
+The security authority may on its own initiative submit proposals to a ministry to make decisions under the second paragraph. If the ministry does not make a decision in accordance with the security authority's proposal, the security authority may bring the matter for final determination before the ministry that has overall responsibility for preventive security work in the civil sector or the ministry that has overall responsibility for preventive security work in the defence sector.
+The King may issue regulations on the designation of objects and infrastructure and on reporting to the security authority.
+@@ 43 § 7-2
+# Classification of objects and infrastructure requiring protection
+Objects and infrastructure requiring protection shall be classified when circumstances as mentioned in § 7-1 exist. The following levels of classification shall be used:
+a. VERY CRITICAL (MEGET KRITISK) if it may have absolutely decisive harmful consequences
+b. CRITICAL (KRITISK) if it may have serious harmful consequences
+c. IMPORTANT (VIKTIG) if it may have harmful consequences.
+The classification shall be based on an assessment of harm, and it shall be specified which fundamental national functions the object or infrastructure supports, or which national security interests may be harmed. It shall also be stated what the consequences of reduced functionality, vandalism, destruction or unlawful takeover would be. The grounds for the classification shall be included in the Ministry's and the security authority's overview of objects and infrastructure requiring protection.
+If a part of an object or an infrastructure has a higher classification than the rest of the object or infrastructure, this part shall be defined as an independent object or infrastructure.
+The King may issue regulations on the classification of objects and infrastructure requiring protection.
+@@ 44 § 7-3
+# Protection of objects and infrastructure
+The enterprise shall implement necessary security measures to maintain an adequate level of security. The security measures may be
+a. physical, electronic, human or organisational barriers,
+b. systems to detect and give warning of activity or incidents,
+c. systems and routines for clarification concerning activities and incidents and the background to them,
+d. follow-up of undesired activities and undesired incidents or
+e. a combination of the measures mentioned in letters a to d.
+The enterprise shall carry out an assessment of risk to determine which measures are necessary to protect the object or the infrastructure.
+Protection of objects and infrastructure may also include requirements for access clearance under § 8-3.
+The King may issue regulations on the protection of objects and infrastructure within each level of classification and on the use of security forces.
+@@ 45 § 7-4
+# Testing of security measures
+The enterprise may ask the security authority to attempt to breach established security measures in order to gain access to objects or infrastructure requiring protection. The purpose shall be to check whether the security measures are sufficient. The enterprise's employees shall be informed that such checks may occur.
+If the check involves the processing of personal data, the check shall not be more extensive than the purpose requires.
+Information to which the check gives access may be used only for what the purpose of the check requires. When there is no longer a need for the information, it shall be erased. Knowledge and experience that the security authority acquires through the check may be used for the further development of the security authority's general security work.
+The security authority shall give the enterprise a report on the result of the check. The report shall contain only information that can contribute to improving the enterprise's security.
+The King may issue regulations on the testing of security measures for objects and infrastructure requiring protection and that such testing may be carried out by others than the security authority.
+@@ 46 § 7-5
+# Prohibition of access to places and areas
+The King may, in the interests of defence, security and emergency preparedness, issue regulations on or make individual decisions that persons be denied
+a. access to or presence in the vicinity of military areas
+b. access to or presence in the vicinity of specifically indicated places or areas
+c. access to attend military exercises or trials, military operations or other military activity.
+@@ 47 § 7-6
+# Properties of security significance
+Properties that by virtue of their location may facilitate activities that threaten security directed against an object or infrastructure requiring protection shall be regarded as properties of security significance. The enterprise shall identify such properties in the assessment of risk under § 7-3 second paragraph.
+If a property of security significance constitutes a risk to an enterprise's object or infrastructure requiring protection, and it is not possible to maintain an adequate level of security through measures under § 7-3, the enterprise shall notify the security authority or the supervisory authority.
+The Ministry may issue regulations on the identification of properties and risk assessment under the first paragraph and the duty to notify under the second paragraph.
+@@ 48 § 8-1
+# Requirement for security clearance, access clearance and authorisation
+Persons who are to be given access to classified information shall be authorised in accordance with § 8-9. The same applies to persons who are to have access to objects and infrastructure requiring protection in respect of which a decision has been made under § 8-3.
+Persons who are to be authorised for access to information classified CONFIDENTIAL (KONFIDENSIELT) or higher must have a valid security clearance. Persons who are to be authorised for access to objects and infrastructure requiring protection in respect of which a decision has been made under § 8-3 must have a valid access clearance.
+The King may issue regulations on the processing of clearance cases and the period of validity of clearances.
+@@ 49 § 8-2
+# Security clearance
+Persons shall be security cleared if they are to have access to information classified CONFIDENTIAL (KONFIDENSIELT) or higher under § 5-3.
+The same applies to persons who through their work may be able to gain access to such information. Security clearance shall nevertheless not be carried out if the risk of access to such information can be removed through other and simpler security measures.
+The King may issue regulations on the relationship between national security classifications and security classifications in NATO, other nations or international organisations.
+@@ 50 § 8-3
+# Access clearance
+A ministry may, within its area of responsibility, make decisions on requirements for access clearance for access to all or parts of objects or infrastructure requiring protection. The security authority may make such decisions in respect of enterprises that do not fall within the area of responsibility of any ministry.
+A decision on a requirement for access clearance shall not be made if other suitable security measures can be implemented.
+A decision on a requirement for access clearance that affects independent legal entities may be appealed.
+Persons may be given access clearance if they are to have access to objects or infrastructure classified under § 7-2. The Ministry may decide that persons with security clearance for a specific level are also cleared for access to a specific object requiring protection or a specific infrastructure requiring protection.
+The King may issue regulations on requirements for access clearance and on the relationship between access clearance and security clearance.
+@@ 51 § 8-4
+# Decision on clearance
+A person may be cleared only if there are no reasonable grounds to doubt that the person is suitable from a security point of view. The clearance authority makes decisions on clearance.
+In the assessment, weight shall be given to circumstances that are relevant to the person's reliability, loyalty and judgement in connection with the handling of classified information and access to objects and infrastructure requiring protection. The assessment shall be made on the basis of a vetting.
+The clearance authority shall see to it that the clearance case is as well elucidated as possible. If there is doubt as to whether a person is suitable from a security point of view, the clearance authority shall hold a security interview with the person.
+Weight may be given to information on the following circumstances:
+a. espionage, planning or carrying out of terrorism, sabotage, assassination or the like, and attempts at such activities
+b. criminal acts or preparations for or incitement to criminal acts
+c. circumstances that may lead to the person himself or herself, or persons closely related to the person, being exposed to threats to life, health, freedom or honour, so that the person may be pressured into acting contrary to national security interests
+d. falsification of, or incorrect or omitted presentation of, facts that the person must have understood to be of importance to the security clearance
+e. misuse of alcohol or other intoxicants
+f. any illness that on medical grounds may cause temporary or permanent impairment of reliability, loyalty or judgement
+g. compromising of information requiring protection or breach of security provisions
+h. refusal or failure to provide personal data about oneself
+i. failure to inform the person responsible for authorisation of one's own circumstances of importance to security
+j. refusal to give a pledge of confidentiality, indication of not wishing to be bound by a pledge of confidentiality, or refusal or failure to take part in a security interview
+k. financial circumstances that may tempt him or her to act contrary to national security interests
+l. connection with organisations that have an unlawful purpose, and that may threaten the democratic social order, or that regard violence or acts of terrorism as acceptable means
+m. lack of possibility of carrying out a satisfactory vetting
+n. ties to other states
+o. other matters that may give reason to fear that a person may come to act contrary to national security interests.
+Political engagement and other lawful social engagement, such as membership of, sympathy with or activity for lawful political parties or organisations, shall not be given weight in the assessment of whether a person is suitable from a security point of view.
+Information on closely related persons shall be given weight only if it is relevant to security.
+The King may issue regulations on clearance and the conduct of security interviews.
+@@ 52 § 8-5
+# Conduct of vetting
+The security authority shall carry out a vetting of everyone who is to be cleared.
+The person who is to be cleared must have given consent to the vetting. The consent shall cover renewed vetting under the third paragraph. The vetting is carried out at the request of the clearance authority unless the security authority has decided otherwise.
+The clearance authority shall ask for a new vetting within the period of validity of a clearance if there is a need for it.
+A vetting shall include information given by the person who is to be cleared. The person has a duty to give complete information on circumstances that may be of importance to the assessment of whether the person is suitable from a security point of view. A clearance case may be closed without a decision on the merits if a person does not respond to enquiries from the clearance authority.
+If the person is to be security cleared for SECRET (HEMMELIG) or higher security classifications or given access clearance to objects or infrastructure classified VERY CRITICAL (MEGET KRITISK), and in other special cases, vetting of closely related persons may be carried out.
+The vetting shall also include other information held by the clearance authority, and information from relevant registers. It may also include information from other sources, such as public authorities, places of service, workplaces and other references.
+Information on political engagement as mentioned in § 8-4 fifth paragraph shall not be obtained, recorded or passed on.
+The controller of relevant registers has a duty to disclose register information notwithstanding any duty of confidentiality. Register information shall be communicated in writing. Payment may not be demanded for the register information.
+Controllers of relevant registers shall facilitate the digital transfer of register information to the security authority.
+Information that the clearance authority has received in connection with vetting shall not be used for purposes other than the assessment of whether the person is suitable from a security point of view. The clearance authority may nevertheless give information to the person responsible for authorisation if this is necessary for security follow-up of the person.
+The King may issue regulations on
+a. vetting of closely related persons
+b. renewed vetting
+c. which registers are relevant to vetting
+d. the procedure for register searches abroad
+e. disclosure of information in corresponding vetting carried out by the authorities of other countries
+f. archiving, storage, dispatch and digital transfer of vetting information.
+@@ 53 § 8-6
+# Use of conditions for clearance
+A clearance may in special cases be given on specified conditions, for example that it shall be limited to apply only to a specific position.
+The King may issue regulations on the use of conditions for clearance.
+@@ 54 § 8-7
+# Clearance of persons with foreign citizenship
+A person who has foreign citizenship may, after a specific overall assessment, be given clearance if there are no reasonable grounds to doubt that the person is suitable from a security point of view. In addition to the circumstances in § 8-4, weight shall be given in the assessment to the security significance of the home country, the person's ties to the home country and the ties to Norway.
+In the clearance of a person with foreign citizenship, it shall be considered specifically whether the use of conditions, such as position-specific clearance, may be a risk-reducing measure.
+The King may issue regulations on the clearance of persons with foreign citizenship.
+@@ 55 § 8-8
+# Revocation, downgrading or suspension of clearance
+If the clearance authority receives information that gives reason to doubt that a cleared person is suitable from a security point of view, the clearance authority shall consider revoking or downgrading the clearance, or suspending the clearance and initiating further inquiries. If it has been decided that a clearance is to be revoked, downgraded or suspended, the person responsible for authorisation shall be notified immediately. The clearance authority shall send the security authority a reasoned notification of the decision.
+@@ 56 § 8-9
+# Authorisation
+The head of the enterprise is the person responsible for authorisation and is responsible for the security management and control of authorised persons.
+An authorisation interview shall be held before authorisation is given. Authorisation may be given only if the person responsible for authorisation does not have information that gives reasonable grounds to doubt whether a person is suitable from a security point of view.
+The security authority may require the enterprise to keep the security authority informed of which persons are authorised.
+The King may issue regulations on authorisation, the duties of persons responsible for authorisation and the enterprise's duty to keep the security authority informed of which persons are authorised.
+@@ 57 § 8-10
+# Downgrading, suspension and revocation of authorisation
+If the person responsible for authorisation receives information that gives reasonable grounds to doubt that an authorised person is suitable from a security point of view, the person responsible for authorisation shall consider whether the authorisation shall be maintained, revoked, downgraded or suspended. The person responsible for authorisation shall report the decision to the clearance authority.
+An authorisation lapses if
+a. the person leaves the position to which the authorisation is linked
+b. the need for the authorisation no longer exists
+c. the person no longer has sufficient clearance.
+@@ 58 § 8-11
+# Duty to notify of circumstances that may affect suitability from a security point of view
+A cleared and authorised person shall immediately notify the person responsible for authorisation of circumstances that may be of importance to whether the person is suitable from a security point of view.
+@@ 59 § 8-12
+# Disclosure of information to the Norwegian Police Security Service
+In clearance cases where persons have ties to other states, the security authority shall, at the request of the Norwegian Police Security Service, provide information on persons' clearance status, ties to other states, place of service or which enterprise has requested clearance.
+Disclosure of information under the first paragraph may take place only when the Norwegian Police Security Service states that this is necessary to perform the service's tasks under § 17 b and § 17 c no. 1 of the Police Act.
+The King may issue regulations on the disclosure of information in clearance cases to the Norwegian Police Security Service.
+@@ 60 § 8-13
+# Grounds for and notification of decisions in clearance cases
+A person who has been considered for clearance has the right to be told the result of the assessment. If it is decided that the person will not be given the desired clearance, the clearance authority shall on its own initiative inform the person of the result and the grounds for it. At the same time, the clearance authority shall provide information on the right to appeal against the decision.
+The grounds shall not contain information that may reveal matters
+a. that are of importance to national security interests
+b. that are of importance to the protection of sources
+c. of which the person ought not to have knowledge for reasons of health
+d. that concern persons closely related to the person, and of which the person ought not to have knowledge
+e. that concern technical devices, production methods, business analyses and calculations and trade secrets otherwise, when they are of such a nature that others may exploit them in their own business activities.
+The clearance authority shall prepare internal grounds in which all relevant circumstances are included.
+Chapters IV and V of the Public Administration Act do not apply to decisions on clearance or authorisation.
+@@ 61 § 8-14
+# Access in clearance cases
+After a decision on clearance has been made, the person who has been considered for clearance has the right to acquaint himself or herself with the documents in the case.
+The person is not entitled to access to all or parts of documents that contain information as mentioned in § 8-13 second paragraph. Nor is the person entitled to access to documents prepared for the internal preparation of the case by the clearance authority or the appeals body. The exception in the second paragraph does not apply to factual information or summaries or other processing of the facts.
+A person who is entitled to access shall be given a copy of the documents if she or he asks for it.
+The King may issue regulations on access in clearance cases.

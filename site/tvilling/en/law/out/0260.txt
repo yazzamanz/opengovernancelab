@@ -1,0 +1,329 @@
+@@ 0 heading
+Scope of the Act and general principles for the execution of sentences
+@@ 1 heading
+Chapter 1 A. Processing of personal data in the correctional service
+@@ 2 heading
+Chapter 1 B. Special provisions on the processing of personal data in the Infoflyt system
+@@ 3 heading
+Administrative provisions, etc.
+@@ 4 heading
+Chapter 2 A. Supervisory council for the correctional service
+@@ 5 heading
+Sentences of imprisonment and preventive detention
+@@ 6 heading
+Chapter 3 A. Special provisions in the event of an outbreak of a communicable disease hazardous to public health
+@@ 7 heading
+Remand in custody and other sanctions when specifically provided by statute
+@@ 8 § 1
+# Scope
+This Act applies to the execution of sentences of imprisonment, preventive detention, community sentences and remand in custody, and to the execution of other sanctions when specifically provided by statute.
+The King may by regulations issue further rules on the activities and organisation of the correctional service and on the execution of sentences of imprisonment, preventive detention, remand in custody, community sentences and other sanctions when specifically provided by statute.
+@@ 9 § 2
+# Purpose
+The sentence shall be executed in a manner that takes into account the purpose of the sentence, that counteracts new criminal acts, that is reassuring to society and that, within these limits, ensures satisfactory conditions for the inmates.
+An offer of a restorative process shall be given during the execution of the sentence.
+In the case of remand in custody, the correctional service shall facilitate conditions to remedy the negative effects of isolation.
+@@ 10 § 3
+# Content
+The execution of the sanction shall be satisfactory in terms of security. The content shall be based on the measures that the correctional service has at its disposal to promote the convicted person's adjustment to society. The correctional service shall facilitate conditions so that the convicted person is able to make an effort of his or her own to counteract new criminal acts.
+Children's right to contact with their parents shall be given particular weight during the execution of the sanction.
+The convicted person has a duty of activity during the execution of a sentence. The duty of activity may consist of work, community service, education and training, programmes or other measures that are suited to counteracting new crime. During illness or incapacity the duty of activity may lapse.
+In the execution of a sentence of imprisonment and preventive detention there shall, as far as possible, be a gradual transition from prison to full freedom, and an offer of participation in leisure activities shall be given.
+@@ 11 § 4
+# Cooperation between administrative agencies
+The correctional service shall, through cooperation with other public agencies, arrange for convicted persons and inmates remanded in custody to receive the services to which they are entitled by legislation. The cooperation shall contribute to a coordinated effort to meet the needs of convicted persons and inmates and to promote their adjustment to society.
+@@ 12 § 4a
+# Relationship to other Acts
+The Personal Data Act applies, with supplementary rules laid down in this chapter.
+@@ 13 § 4b
+# Controller
+Controller means the person who by statute or regulations, alone or together with others, determines the purpose of the processing and the means that are to be used.
+@@ 14 § 4c
+# Purposes of the processing of personal data
+The correctional service may process personal data that are necessary in order to
+a. plan, administer and execute sanctions and coercive measures under § 1 of the Execution of Sentences Act,
+b. maintain peace and order and safeguard the security of employees, inmates, convicted persons and society otherwise,
+c. ensure satisfactory conditions for inmates and convicted persons during the execution and offer them a content that shall contribute to counteracting new crime, including facilitating conditions for services from other agencies with a view to promoting the adjustment of inmates and convicted persons to society,
+d. ensure children's right to contact with their parents under safe and secure conditions,
+e. notify the aggrieved person or his or her surviving relatives, cf. § 7 b,
+f. carry out social inquiries, cf. chapter 14 of the Criminal Procedure Act.
+@@ 15 § 4d
+# Persons about whom the correctional service may process personal data
+For purposes mentioned in § 4c the correctional service may process personal data about
+a. convicted persons and inmates,
+b. close relatives and others who have contact with, or try to obtain contact with, the convicted person or inmate,
+c. persons who have or seek to obtain access to prison areas,
+d. children of convicted persons or inmates and the child's close relatives or other care persons,
+e. persons charged or indicted who are made subject to a social inquiry.
+@@ 16 § 4e
+# Requirement that processing be governed by regulations
+The King shall issue regulations on, among other things
+a. the legal basis that authorises the processing,
+b. the purpose of the processing,
+c. who is the controller,
+d. which categories of data may be registered,
+e. who in the correctional service has access to the data,
+f. the right to disclose the data,
+g. the duty to provide information, access, rectification, blocking and erasure of data,
+h. information security and internal control.
+@@ 17 § 4f
+# Purpose of the processing of personal data in the Infoflyt system
+The correctional service may process personal data about convicted persons and inmates in the Infoflyt system if it is necessary in order to
+a. prevent and avert escape when there is a risk of escape
+b. prevent and avert attacks from outside to assist in escape
+c. prevent and avert hostage-taking
+d. prevent, avert and combat organised crime, terrorism, violent extremism or other serious crime during the execution of remand in custody, sentences and other criminal sanctions or
+e. safeguard the security of inmates or convicted persons or other persons with a special need for protection.
+In assessing whether it is necessary to process personal data in the Infoflyt system, the correctional service shall give particular weight to the nature of the criminal offence and how serious it is, the length of the sentence, criminal history, conduct during previous execution of sentences, other criminal offences that are under investigation or before the courts, connection to criminal networks, associates' knowledge of the inmate or convicted person and other circumstances that give reason to assume that the person concerned will commit or be complicit in acts as mentioned in the first paragraph letters a to d.
+If the inmate or convicted person is registered in the Infoflyt system, the correctional service may process personal data about the person's visitors, telephone or letter contacts, family members, friends, acquaintances and others who have or seek contact with the inmate or convicted person, or with whom the inmate or convicted person seeks contact, when the contact is assumed to have been established, or is wished to be established, in order to commit or be complicit in acts as mentioned in the first paragraph letters a to d.
+The correctional service may also process personal data about other persons, if it is necessary in order to safeguard the security of the persons themselves or of inmates or convicted persons in cases where there is a special need for protection under the first paragraph letter e.
+@@ 18 § 4g
+# The correctional service's duty to provide information
+The controller in the correctional service shall inform the data subject that personal data about him or her are being processed in the Infoflyt system and that the data may be disclosed to the police and the prosecuting authority under § 4i.
+The controller may omit to inform the data subject if
+a. it is necessary in order to safeguard the purposes in § 4f first paragraph letters a to e
+b. it is necessary for reasons of national or public security
+c. the data have been received from the Police Security Service or
+d. the data subject is not an inmate or convicted person, and no separate case is opened on the person concerned in the Infoflyt system.
+@@ 19 § 4h
+# The data subject's right of access
+A data subject who so requests shall be given access to the data that are registered about him or her in the Infoflyt system and the data that have been disclosed to the police and the prosecuting authority.
+Access may be refused in whole or in part if
+a. it is necessary in order to safeguard the purposes in § 4f first paragraph letters a to e
+b. it is necessary for reasons of national or public security or
+c. the data have been received from the Police Security Service.
+If the petition for access is not granted and there are grounds for the correctional service to omit to inform the data subject under § 4g second paragraph, a reply shall be given that does not reveal that there is a registration in the Infoflyt system.
+@@ 20 § 4i
+# Disclosure of personal data to the police and the prosecuting authority
+If it is necessary in order to safeguard the purposes in § 4f first paragraph letters a to e, or for the police to be able to carry out a risk assessment in connection with the registered inmate or convicted person, the correctional service may, notwithstanding the duty of confidentiality, disclose data to the police and the prosecuting authority.
+@@ 21 § 4j
+# Control by the Data Protection Authority and its powers
+The Data Protection Authority shall, on petition from the data subject or a person who assumes that he or she is registered, check that the data about the person concerned have been processed in accordance with the Act and that the rules on the duty to provide information and on access have been followed. This does not apply to data that the correctional service has received from the Police Security Service.
+If the correctional service or the police have decided on an exception from the duty to provide information under § 4 g second paragraph or § 48 of the Police Databases Act, the reply shall not reveal that there is a registration in the Infoflyt system.
+The Data Protection Authority may not issue an order for access to data that the correctional service or the police have excepted from the right of access under § 4h second paragraph or § 49 fourth paragraph of the Police Databases Act.
+@@ 22 § 4k
+# Regulations
+The King may issue regulations on
+a. responsibility as controller
+b. the type of data that may be processed
+c. data quality
+d. access
+e. cooperation with the police
+f. the procedure for opening and closing a case
+g. the duty to provide information
+h. the right of access
+i. rectification, blocking and erasure
+j. the duty to act in the event of errors or deficiencies
+k. the storage and use of blocked information
+l. the disclosure of information to the police
+m. rules of procedure
+n. appeals and the time limit for appeals
+o. supervision and
+p. information security and internal control.
+@@ 23 § 5
+# Organisational structure of the correctional service
+The correctional service is divided into the Directorate of the Correctional Service, the regional level and the local level.
+The Directorate of the Correctional Service is responsible for the professional and administrative management of the correctional service. The head is appointed by the King.
+The regional level is headed professionally and administratively by a regional director. It may be decided that regional directors are to be appointed for a fixed term.
+@@ 24 § 6
+# Authority to make decisions
+Decisions under this Act are made by the local level unless otherwise provided by the second paragraph.
+The regional level makes decisions in all cases under § 11, § 37 fourth paragraph and seventh paragraph third sentence, § 38 third and fourth paragraphs, § 44 second paragraph and § 58 second paragraph. When the convicted person has been sentenced to imprisonment for more than ten years, sentenced to preventive detention or is an inmate in a unit with a particularly high security level under § 10 second paragraph, the regional level also makes decisions under §§ 12 to 16 a, 20, 33, 35, 36 and 42 to 44.
+In cases where the convicted person is under 18 years of age, a copy of all decisions made by the local level shall be sent to the regional level.
+@@ 25 § 7
+# Rules of procedure
+The Public Administration Act applies with the following exceptions:
+a. Convicted persons, inmates or persons employed in the correctional service may not act as representative for a person who is serving a sentence or is an inmate under this Act.
+b. The proceedings may be oral when reasons of time make it necessary. This also applies to the decision and to the notification of the decision to the convicted person or inmate.
+c. A party is not entitled to access to a document containing information which, out of consideration for another person, it must be considered inadvisable for the party to learn of. Nor is the party entitled to acquaint himself or herself with information in a document if access is inadvisable for security reasons, or out of consideration for the investigation of criminal offences.
+d. An exception may be made from the duty to give grounds for decisions under § 24 of the Public Administration Act if the grounds would reveal information that is excepted from the right of access under letter c.
+e. The time limit for appeals in cases under this Act is 7 days. This does not apply to cases concerning sanctions for breaches under § 40 first to sixth paragraphs inclusive and § 58 first paragraph. In such cases the time limit for appeals is 48 hours.
+f. A decision to bring a case before the court under § 44 second paragraph, § 58 second paragraph or § 39 first and second paragraphs of the Penal Code may not be appealed. The same applies to a decision on committal to prison under § 11.
+g. The Directorate of the Correctional Service and the regional level may, even if the time limits in § 35 third paragraph of the Public Administration Act have been exceeded, on their own initiative reverse a decision made by a subordinate body to the detriment of the convicted person or inmate if special reasons so indicate.
+h. Any person who is employed in, or performs service or work for, the correctional service has a duty of confidentiality concerning what he or she learns in connection with the service about matters of significance for security in the prisons and in connection with the execution of sentences outside the prisons.
+i. The duty of confidentiality does not prevent the correctional service from giving information as mentioned in § 16 sixth paragraph, § 16 a third paragraph cf. § 16 sixth paragraph, § 20 second paragraph, § 36 third paragraph, § 40 last paragraph, § 42 sixth and seventh paragraphs and § 45 sixth paragraph of the Penal Code to the aggrieved person in the criminal case or his or her surviving relatives.
+@@ 26 § 7a
+# Duty to provide information to the correctional service
+Before information as mentioned in the second paragraph is given, an attempt shall be made to obtain the cooperation or consent of the person whom the information directly concerns.
+Notwithstanding the duty of confidentiality, the correctional service has the right to obtain from:
+a. The National Population Register authority; information that is necessary for the performance of the correctional service's tasks laid down in or pursuant to this Act, or other tasks laid down in or pursuant to statute, including information for use in studies, research and the production of statistics.
+b. Persons employed in the child welfare service and the social services; information on the inmate's child and family circumstances that is necessary in order to safeguard the interests of the child and the rest of the family during the execution of the sentence, on leave, on release and on transfer to forms of execution other than prison with a high security level.
+c. Health personnel in the health and care services; information as mentioned in letter b, and information that is strictly necessary to avert danger to the life and health of the inmate himself or herself, other inmates and employees.
+d. A provider of access to an electronic communications network or communications service; information on contractually unlisted telephone numbers and other subscription information.
+The information shall be given without undue delay. The regional director decides who has authority to obtain and receive information as mentioned above.
+@@ 27 § 7b
+# Notification of the aggrieved person or his or her surviving relatives
+For rules on notifying the aggrieved person or his or her surviving relatives of the correctional service's decisions, see § 16 sixth paragraph, § 16 a third paragraph cf. § 16 sixth paragraph, § 20 second paragraph, § 36 third paragraph, § 40 last paragraph, § 42 sixth and seventh paragraphs and § 45 sixth paragraph of the Penal Code.
+@@ 28 § 8
+# Requirements for employees, etc.
+Special educational requirements may be set for employment in the correctional service. There must be nothing objectionable in the conduct of persons employed in the correctional service or of employees who perform work there as part of the cooperation between administrative agencies. To check whether the conduct requirement is met, the correctional service shall require an exhaustive police certificate to be produced. An exhaustive police certificate may also be required from others who perform work for the correctional service. In assessing whether persons as mentioned in the preceding sentence may perform work for the correctional service, account shall be taken, among other things, of the person's connection to the correctional service, which tasks are performed and the extent and duration of these, and also of whom the person has contact with when performing the tasks.
+An employee may be temporarily or permanently transferred to another operational unit in the correctional service if the interests of the service so indicate.
+@@ 29 § 8a
+# Compensation for injuries during training and exercises in the use of physical force and the handling of critical situations in the correctional service
+Employees of the correctional service are entitled to compensation from the State for injuries that are due to mandatory organised training and exercises in the use of physical force and the handling of critical situations in the correctional service, and that are not covered under § 11 of the Occupational Injury Insurance Act. Disorders as mentioned in § 13-3 third paragraph of the National Insurance Act are not covered.
+The compensation shall be assessed as if the injury were an occupational injury under the Occupational Injury Insurance Act. §§ 14 and 15 of the Occupational Injury Insurance Act apply correspondingly.
+The rules on individual decisions in chapters IV, V and VI of the Public Administration Act do not apply to claims dealt with under this provision.
+Any person who performs work or holds an office in the service of the correctional service is regarded as an employee of the correctional service under the first paragraph. This also includes employees and trainees at the University College of the Norwegian Correctional Service KRUS.
+The Ministry may by regulations issue further rules on the right to compensation, including the conditions for compensation and rules of procedure.
+@@ 30 § 9
+# Tasks of the supervisory council
+The supervisory council for the correctional service shall regularly supervise that persons who are inmates in the institutions of the correctional service are treated in accordance with applicable law, and that their welfare is safeguarded. The supervisory council shall supervise that convicted persons who serve sentences outside an institution are treated in accordance with applicable law.
+The supervisory council shall be independent in its work and may not be instructed on the interpretation of law or the exercise of discretion.
+@@ 31 § 9a
+# Performance of the supervisory work
+The supervisory council itself plans and carries out its activities. The supervisory council may take up cases on its own initiative or following an approach from inmates and convicted persons, close relatives or employees. The supervisory council itself decides which cases it will examine further. An attempt is to be made to resolve the cases locally or through a superior authority.
+Supervision may be notified in advance or take place unannounced. The supervisory council may require the information, and access to the places, that are necessary for carrying out the supervision. The correctional service, or those who perform work or services for the correctional service, shall assist so that the supervisory council can perform the supervisory tasks. Convicted persons and inmates shall be able to communicate confidentially with the supervisory council.
+On visits to institutions at least two members of the supervisory council shall take part, as far as possible in such a way that the chair or members appointed under § 9 b first paragraph first sentence, and members appointed under § 9 b first paragraph second sentence, are represented. Persons who serve as defence counsel, or who in another way have a particular connection to inmates, convicted persons or employees of the correctional service, shall not take part in the supervision.
+The supervisory council shall report annually to the Ministry and the Directorate of the Correctional Service on the supervisory work, and may also take up particular topics in separate reports to them. Annual reports and special reports from the supervisory council shall be made public.
+@@ 32 § 9b
+# Appointment of members to the supervisory council
+The chair and deputy chair of the supervisory council and one further member are appointed by the King in Council. The Ministry appoints local members, at least one member from each county. The chair is appointed for a period of six years, with the possibility of reappointment for one period. The deputy chair and the other members are appointed for a period of two or four years, with the possibility of reappointment for up to four years.
+The chair of the supervisory council must meet the requirements for judges. The chair and members appointed under the first sentence should together have expertise in health and in children. All members must meet the requirements for lay judges in § 70 second paragraph nos. 1 to 3 and 5 of the Courts of Justice Act. Before the appointment the proposed chair and proposed members shall produce a police certificate as mentioned in § 39 first paragraph of the Police Databases Act. Persons who have been convicted of, or have accepted a penalty notice for, contravention of the Penal Code 1902 §§ 192 to 197, § 199, § 200 second paragraph, § 201 first paragraph letter c, §§ 201 a, 203, 204 a, 219, 224, § 229 second and third penalty alternatives, §§ 231, 233 or 268 cf. 267 or the Penal Code 2005 §§ 257, 258, 274, 275, 282, 283, 291, 293 to 296, 299, 301 to 306, 309 to 312, 314, 327 or 328, may not be appointed. The consequences of other entries shall be assessed specifically.
+A member who has not observed his or her duty of confidentiality, or who does not meet the requirements under the first and second paragraphs, or who so requests himself or herself, may be released from the office.
+If a member leaves his or her office, a new member is appointed under the rules in the first and second paragraphs.
+@@ 33 § 9c
+# Duty of confidentiality
+Any person who holds an office with or performs service for the supervisory council has a duty of confidentiality under the Public Administration Act, and concerning what he or she learns in the office or service about matters of significance for security in the institutions of the correctional service or for the execution of sentences outside prison.
+The duty of confidentiality under the Public Administration Act does not prevent information on personal matters from being shared with the supervisory council if it is necessary and will not constitute a disproportionate interference with regard to the person whom the information concerns.
+@@ 34 § 9d
+# Regulations
+The Ministry may issue further provisions on the supervisory council's reporting, the supervisory council's secretariat, archives, processing of personal data, remuneration of the members of the supervisory council and other administrative matters concerning the supervisory council, and on the tasks of the correctional service in connection with supervision.
+@@ 35 § 10
+# Forms of execution
+Sentences of imprisonment and preventive detention may be executed
+a. in a prison with a high security level (closed prison),
+b. in a prison with a lower security level (open prison),
+c. in a halfway house,
+d. outside prison on special conditions under § 16,
+e. outside prison with electronic monitoring under § 16 a, or
+f. as release on probation on conditions under § 43 second paragraph.
+A unit in a prison with a high security level may be adapted for inmates with special needs, including persons sentenced to preventive detention, or be arranged with a particularly high security level.
+A sentence may be executed by a round-the-clock stay in an institution or hospital under §§ 12 and 13.
+Alternative imprisonment in default of a fine, set under § 55 of the Penal Code, may be executed as service in lieu of a fine under § 16 b.
+For convicted persons under 18 years of age, a social inquiry that has been carried out under § 161 a of the Criminal Procedure Act shall form the basis for the choice of form of execution and other decisions on the execution of the sentence. A new social inquiry shall be carried out if more than one year has passed from when the social inquiry was carried out until the execution of the sentence is commenced, or if the child's personality, living conditions or future prospects have changed substantially.
+@@ 36 § 10a
+# Special rules for young inmates
+When a person under 18 years of age is committed to prison, the stay shall be adapted to his or her needs. Units established specifically for inmates under 18 years of age shall have an interagency team that shall attend to the needs of the young persons during the execution of the sentence and prepare for the time after release.
+The correctional service issues supplementary provisions on requirements for prisons used for inmates under 18 years of age, requirements for the education of employees, and on the composition, function and tasks of the interagency team.
+@@ 37 § 11
+# Committal to prison and halfway house
+The correctional service shall commit convicted persons directly to a prison with a high security level unless otherwise decided pursuant to this Act. The convicted person should, as far as is practically possible and expedient, be placed near his or her place of residence.
+If special security reasons make it necessary, a convicted person may be placed in a unit with a particularly high security level under § 10 second paragraph.
+Convicted persons with special needs, including persons sentenced to preventive detention, should be placed in a unit adapted for this under § 10 second paragraph.
+The correctional service shall consider whether a convicted person can be committed directly to a prison with a lower security level if a sentence of imprisonment of up to 2 years has been imposed. Such committal shall not be decided on if the purpose of the sentence or security reasons weigh against it, or there is reason to assume that the convicted person will evade the execution. In special cases a convicted person may be committed directly to a prison with a lower security level when a sentence of imprisonment of more than 2 years has been imposed.
+The correctional service shall consider whether a convicted person can be committed directly to a halfway house if a sentence of imprisonment of up to 1 year has been imposed. The fourth paragraph second sentence applies correspondingly.
+The correctional service shall always consider committing convicted persons under 18 years of age to a prison with a lower security level or to a halfway house.
+@@ 38 § 12
+# Execution of a sentence in an institution
+The sentence may in special cases be executed in whole or in part by a round-the-clock stay in an institution if the stay is necessary to improve the convicted person's ability to function socially and in a law-abiding manner, or other weighty reasons weigh in favour of it. It shall be possible to detain the convicted person against his or her will and to bring him or her back in the event of absconding, if necessary by force and with assistance from a public authority. The correctional service shall not decide on such execution if security reasons weigh against it or there is reason to assume that the convicted person will evade the execution.
+@@ 39 § 13
+# Execution of a sentence in hospital
+The correctional service may decide that the sentence may be executed by a round-the-clock stay in hospital if treatment of illness makes it necessary, and the treatment cannot be given during ordinary execution of the sentence.
+@@ 40 § 14
+# Transfer between forms of execution
+The correctional service may transfer inmates to another prison if
+a. it is probable that the inmate has committed or will commit a criminal act,
+b. there is reason to assume that the inmate will evade the execution,
+c. this is necessary to prevent the inmate, despite a behavioural talk having been held, from continuing to influence the environment in the prison in a particularly negative way,
+d. transfer is necessary to maintain peace, order and security in the prison,
+e. building or staffing conditions or lack of space make it necessary,
+f. when there are special circumstances that make transfer necessary out of consideration for an employee or his or her performance of duties, or the circumstances otherwise make it necessary, or
+g. it is necessary in order to avoid an unfortunate composition of inmates.
+The correctional service may also transfer inmates to another prison if the transfer meets the inmate's needs in an expedient manner.
+Inmates who are serving a sentence in a unit with a particularly high security level may be transferred to another prison to prevent breaches of peace, order and security in the unit even if the conditions under the first paragraph letters a to e are not met.
+A convicted person who so wishes may be transferred to another prison if this is expedient for the further execution of the sentence.
+Convicted persons who are serving preventive detention in prison may be transferred to a unit adapted for inmates with special needs, cf. § 10 second paragraph, even if the conditions in the first paragraph letters a to g or the second paragraph are not met. The transfer must be necessary to prevent breaches of peace, order and security or to attend to the convicted person's special needs.
+Convicted persons may be temporarily transferred to another prison in connection with a court hearing. A short-term transfer may also take place pending transport out of the country. Transfer may in both cases be made to a prison with a higher security level. In special exceptional cases transfer in connection with a court hearing may also be made from prison to police custody. The stay in police custody, or in a prison near the place of departure, shall be as short as possible.
+Convicted persons who are serving a sentence outside prison under §§ 16 or 16 a may be returned to prison if it is probable that the convicted person has committed or will commit a criminal act, will evade the execution or will breach requirements and conditions for the execution of a sentence outside prison.
+Convicted persons shall not be transferred to a more restrictive prison than is necessary.
+@@ 41 § 15
+# Transfer to a less restrictive prison
+Inmates in a unit with a particularly high security level, or one that is adapted for inmates with special needs, may be transferred to a prison with a high security level if security reasons do not weigh against it and there is no reason to assume that the inmate will evade the execution. The same applies to persons who under § 5-6 of the Mental Health Care Act it has been decided to transfer to an institution under the correctional service, provided that they consent. The correctional service shall consider inmates in a unit with a particularly high security level for transfer to a prison with a high security level at intervals of not more than 6 months.
+Inmates may, after having served part of the sentence, be transferred from a prison with a high security level to a prison with a lower security level. Inmates shall not be transferred if the purpose of the sentence or security reasons weigh against it, or there is reason to assume that the inmate will evade the execution. The correctional service shall consider transfer to a prison with a lower security level when one year remains until the inmate may be released on probation.
+Inmates may be transferred from a prison with a high or lower security level to a halfway house when part of the sentence has been served. Inmates shall not be transferred if the purpose of the sentence or security reasons weigh against it, or there is reason to assume that the inmate will evade the execution. The transfer must be expedient for promoting a positive development and for counteracting new crime.
+@@ 42 § 16
+# Execution of a sentence outside prison
+If it is expedient in order to ensure a continued particularly positive development and counteract new crime, the correctional service may transfer the convicted person to execution of the sentence outside prison on special conditions when half of the term of the sentence has been served. The correctional service shall always consider whether the conditions for transferring a convicted person under 18 years of age to execution of the sentence outside prison are met when half of the term of the sentence has been served. Transfer shall not be decided on if the purpose of the sentence or the interest of an execution that is satisfactory in terms of security weighs against it.
+It is a requirement for the execution of a sentence outside prison that the convicted person shall have a permanent residence and be occupied in the form of work, education and training or other measures. The convicted person shall moreover refrain from using intoxicants, anaesthetics, hormone preparations or other chemical substances that have not been lawfully prescribed.
+If it appears necessary for an execution of the sentence outside prison that is satisfactory in terms of security, the correctional service shall set special conditions. The correctional service may, among other things, decide that the convicted person shall
+a. undergo treatment,
+b. take part in programmes,
+c. take Antabuse or other prescribed medicines,
+d. comply with provisions on place of residence, or
+e. refrain from associating with specific persons.
+The correctional service may revoke conditions that have been set, or amend or set new conditions, if it appears necessary in the interest of an execution of the sentence that is satisfactory in terms of security.
+The correctional service shall check that the convicted person complies with requirements and conditions that have been set. As part of the control, measures under § 56 may be implemented. In the event of a breach of conditions or requirements, or if it is probable that the convicted person has committed or will commit a criminal act or evade the execution, the provisions on return to prison in § 14 seventh and eighth paragraphs apply.
+If it is of significance for the aggrieved person in the criminal case or his or her surviving relatives to know the time of the execution of the sentence outside prison, the correctional service shall notify the aggrieved person or surviving relatives in advance. The notification shall also include information on conditions set pursuant to § 16 third paragraph letters d and e, if these conditions directly concern the aggrieved person or his or her surviving relatives.
+The convicted person and the aggrieved person shall be offered a restorative process. If they by agreement agree to comply with provisions on place of residence, or to refrain from associating with specific persons, the correctional service shall take the agreement into account when setting conditions for the execution of the sentence outside prison. The correctional service need not take the agreement into account if it proves unreasonable for the aggrieved person or the convicted person.
+@@ 43 § 16a
+# Execution of a sentence outside prison with electronic monitoring
+If the unconditional sentence of imprisonment imposed, or the remaining time until expected release, is up to 6 months, and it is expedient in order to ensure a positive development and counteract new crime, the sentence may be executed outside prison when a condition is set that the convicted person shall be subject to electronic monitoring. Execution of a sentence with electronic monitoring shall not be decided on if the purpose of the sentence or the interest of an execution that is satisfactory in terms of security weighs against it.
+The correctional service shall in all cases consider whether a convicted person who is under 18 years of age or permanently unfit to serve a sentence in prison meets the conditions for serving the sentence outside prison with electronic monitoring. For convicted persons who are under 18 years of age or permanently unfit to serve a sentence in prison, the condition under the first paragraph that the sentence of imprisonment imposed or the remaining time until expected release is up to 6 months does not apply.
+The provisions in § 16 second to seventh paragraphs apply correspondingly.
+If it is necessary for an execution of a sentence with electronic monitoring that is satisfactory in terms of security, the correctional service may decide on the use of digital technology to check the convicted person's identity, geographical position, movement and any use of intoxicants. Personal data processed in connection with control under the first sentence shall be erased after the execution of the sentence has ended, unless they form part of a case concerning breach of requirements or conditions under § 16 second and third paragraphs.
+@@ 44 § 16b
+# Execution of alternative imprisonment in default of a fine by service in lieu of a fine
+If the person who is to serve alternative imprisonment in default of a fine, set in a judgment, a penalty notice or a simplified penalty notice, consents to it, the correctional service may decide that the alternative imprisonment shall be executed by service in lieu of a fine. Execution by service in lieu of a fine requires that the person fined is resident and staying in Norway during the period of execution. The correctional service shall ask the person fined about consent when summoning him or her to serve the alternative imprisonment.
+If the conditions for service in lieu of a fine are met, the correctional service sets a number of hours for the service from 2 to 240 hours, and a period of execution from 20 days to 8 months.
+The correctional service determines the further content of the service in lieu of a fine within the limits set in the judgment imposing a fine or in the penalty notice. § 53 first and third paragraphs, § 54 first paragraph letters a to c and e, second and third paragraphs, § 56 second and third paragraphs and § 57 apply correspondingly. The correctional service shall check that the person fined complies with requirements and conditions.
+If the person fined intentionally or negligently breaches provisions issued in or pursuant to the third paragraph, the correctional service shall point out the breach to the person fined, clarify the requirements in a suitable manner and make the person fined aware of the consequences of repeated breaches.
+In the event of repeated breaches of conditions or requirements, or if it is probable that the person fined has committed or will commit a criminal act or evade the execution, the provisions on return to prison in § 14 seventh and eighth paragraphs apply. The correctional service may interrupt the execution.
+The Ministry shall issue regulations with further rules on service in lieu of a fine, including, among other things, the setting of the number of hours, content and execution, and interruption.
+@@ 45 § 17
+# Company of other inmates
+As far as is practically possible, inmates shall have access to company during work, education and training, programmes or other measures, and in their leisure time. The correctional service may decide on complete or partial exclusion from company under the provisions in § 29 second paragraph and §§ 37, 38, 39 and 40 second paragraph letter d. Inmates shall be alone in a room at night unless health conditions or lack of space prevent it.
+Company for inmates who are serving a sentence in a unit as mentioned in § 10 second paragraph may be restricted in whole or in part in the interest of peace, order and security, or if consideration for the inmate himself or herself or other inmates so indicates, and it does not appear to be a disproportionate interference.
+@@ 46 § 18
+# Work, education and training, programmes or other measures
+The correctional service shall arrange for inmates to have an offer of activities in the daytime.
+@@ 47 § 19
+# Daily allowance
+Convicted persons who are serving a sentence in prison, or outside prison under §§ 12 and 13, may be granted a daily allowance. The rates are set by the Directorate of the Correctional Service.
+@@ 48 § 20
+# Day release
+The correctional service may give inmates permission to take part in work, education and training, programmes or other measures outside prison if security reasons do not weigh against it, and there is no reason to assume that the inmate will evade the execution of the sentence.
+After statutory deductions, the wages may be required to be transferred to the correctional service. The prison may then make deductions from the inmate's wages for the stay during day release. The rates are set by the Directorate of the Correctional Service. If the inmate himself or herself is responsible for the purchase and preparation of his or her own food, no deduction shall be made for this. The Ministry may issue regulations on the inmate's payment of the costs of the stay during day release, including which cost elements deductions may be made for and the calculation of the costs. The Ministry may also issue regulations on how the correctional service and the inmate may dispose of the rest of the wages after the costs of the stay have been deducted.
+If it is of significance for the aggrieved person in the criminal case or his or her surviving relatives to know the time of the day release, the correctional service shall notify the aggrieved person or his or her surviving relatives in advance.
+@@ 49 § 21
+# Leisure activities
+The correctional service shall facilitate conditions so that the inmates are offered participation in activities in their leisure time, including the opportunity for physical activity and cultural activities.
+@@ 50 § 22
+# Outdoor exercise
+Inmates shall as far as possible be allowed to spend time in the open air every day.
+@@ 51 § 23
+# Religion and belief
+The correctional service shall give inmates the opportunity to practise their religion and belief.
+@@ 52 § 24
+# Reporting and interviews
+The correctional service may give permission for media reporting from a prison. Conditions may be set for the permission in order to ensure peace, order and security in the prison.
+Inmates have the right to let themselves be interviewed and photographed. The correctional service shall facilitate conditions for a practical exercise of this right. The correctional service may decide the time and place of the interview in the interest of peace, order and security in the prison. The police shall consent to interviews of remand inmates on whom restrictions have been imposed under § 186 second paragraph of the Criminal Procedure Act.
+A person who is given permission for media reporting under the first paragraph, or who interviews inmates, may be made subject to a duty of confidentiality concerning information relating to security matters in the prison. Any person who intentionally or negligently breaches the duty of confidentiality is punishable by fines or by imprisonment for up to 6 months. An attempt is punishable in the same way. Complicity is not punishable.
+@@ 53 § 25
+# Cooperation bodies
+If the inmates so wish, the correctional service should establish cooperation bodies with representatives of inmates and employees. If sentences are executed in a unit as mentioned in § 10 second paragraph, such bodies may be established if security reasons do not weigh against it.
+The purpose of the cooperation bodies is to facilitate discussion of questions of significance for the daily life of the inmates. Questions concerning an individual inmate or employee, or questions on the organisation of security measures, may not be discussed.
+@@ 54 § 26
+# Private belongings
+The correctional service may, in the interest of peace, order and security, issue provisions on which objects it is permitted to bring into or take out of prison.
+Objects brought into or taken out of prison may be examined under §§ 27 and 28.
+The correctional service may temporarily withhold money or objects that someone has attempted to bring in or take out contrary to the first paragraph. If the money or objects are not seized under chapter 16 of the Criminal Procedure Act, confiscated under § 67 of the Penal Code, or withheld on another basis, they shall be returned at the latest on release or when a visitor leaves the prison. The correctional service may destroy alcohol, other intoxicants and medicines, etc.
+@@ 55 § 27
+# Examination of persons and objects
+The correctional service may, in the prison area, examine persons and objects using technical equipment or dogs to prevent objects that are not permitted from being brought along. In the event of a positive indication, or when the person does not cooperate in the examination, the prison may turn the person away. If objects that are not permitted are found, the rules in § 26 third paragraph apply.
+If the examination under the first paragraph gives a positive indication, or the correctional service otherwise so decides, a person may be searched if he or she consents. If the examination under the first paragraph gives a positive indication, or there is otherwise reason to assume that a person is attempting to bring objects that are not permitted into the prison, a person may be detained by employees until the police arrive even if the person does not consent to a search. If an object that is not permitted is found, the provision in the first paragraph second and third sentences applies correspondingly.
+Examination under the first paragraph using technical equipment or dogs of a lawyer and a representative of a public authority, including a diplomatic or consular representative, may only take place in a unit with a high or particularly high security level. These persons may be turned away under the first paragraph only if they do not cooperate in the examination. In the event of a positive indication, control measures as mentioned in § 31 third paragraph, cf. sixth paragraph, may be implemented.
+Any person may be required to produce valid identification to ensure correct identity.
+Before the correctional service gives permission for a visit to an inmate, information about the visitor may be required in advance from the police. Such information may be disclosed in order to avert and prevent crime and to safeguard security in the prison, cf. §§ 27 and 30 of the Police Databases Act.
+When a telephone is used, the identity of the other party to the call may be examined in advance.
+Inmates may be photographed to ensure correct identity.
+@@ 56 § 28
+# Examination of inmates, rooms and belongings
+The correctional service may examine inmates, their rooms and belongings to prevent disorder or a criminal act. The examination may take place using technical equipment or dogs, by search or by body search.
+@@ 57 § 29
+# Examinations to detect the use of intoxicants, etc.
+The correctional service may order convicted persons who are serving a sentence under § 10 first paragraph letters a to e to give a urine sample, breath sample or blood sample, or to cooperate in other examinations that can take place without danger or particular discomfort, in order to detect the use of intoxicants, anaesthetics, hormone preparations or other chemical substances that have not been lawfully prescribed. A blood sample may only be taken by health personnel.
+If it is probable that the convicted person is concealing in his or her body intoxicants, anaesthetics, hormone preparations or other chemical substances that have not been lawfully prescribed, the correctional service may decide that the convicted person shall be placed alone in a room with a special toilet. An opinion from a doctor shall be obtained and taken into account in assessing whether the measure shall be implemented. During the stay the convicted person shall be regularly attended to by health personnel. If it is probable that the convicted person is concealing in his or her body substances that have not been lawfully prescribed, the correctional service may also use a radiological examination to detect the substance. Referral for such an examination is decided by a doctor, who assesses whether the use of radiation is justified, cf. § 13 of the Radiation Protection Act.
+If it is highly probable that an inmate is concealing in his or her body intoxicants, anaesthetics, hormone preparations or other chemical substances that have not been lawfully prescribed, the correctional service may decide that a bodily examination or other measure shall be carried out to bring out the substance. An opinion from a doctor shall be obtained and taken into account in assessing whether the measure shall be implemented. The procedure may only be performed by health personnel. The consent of the regional level shall be obtained in advance if this is practically possible.
+@@ 58 § 29a
+# Warning of danger to life and health
+The correctional service may install technical equipment in inmates' rooms that gives a warning if breathing and movement deviate from the normal, in order to avert danger to life and health.

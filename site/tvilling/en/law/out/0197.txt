@@ -1,0 +1,351 @@
+@@ 0 heading
+Chapter 10 Enforcement and sanctions
+@@ 1 heading
+Chapter 11 Commencement, transitional provisions and amendments to other Acts
+@@ 2 heading
+Chapter 2 Wildlife management
+@@ 3 heading
+Chapter 3 Access to hunting and trapping, collection of eggs and down, etc.
+@@ 4 heading
+Chapter 4 Hunting proficiency test, registration in the Register of Hunters, payment of the hunter's fee, etc.
+@@ 5 heading
+Chapter 5 Conduct of hunting and trapping
+@@ 6 heading
+Chapter 6 The right to hunt and trap, etc.
+@@ 7 heading
+Chapter 7 Wild cervids and beaver
+@@ 8 heading
+Chapter 8 Culling under the Nature Diversity Act § 18, etc.
+@@ 9 heading
+Chapter 9 Miscellaneous provisions
+@@ 10 § 1
+# Purpose
+The purpose of the Act is to ensure that management of wildlife resources through hunting, trapping, culling and other handling of wildlife takes place in a sustainable and responsible manner, in accordance with the Nature Diversity Act and the Animal Welfare Act.
+@@ 11 § 2
+# Geographical scope
+The Act applies on Norwegian land territory, in Norwegian territorial waters off mainland Norway and in the Economic Zone of Norway established pursuant to the Act of 17 December 1976 no. 91 on the Economic Zone of Norway.
+The Act does not apply to Svalbard and Jan Mayen.
+@@ 12 § 3
+# Definitions
+In the Act, the following definitions apply:
+a. wildlife: naturally wild terrestrial mammals, birds, reptiles and amphibians, including hybrids with other species, regardless of whether the wildlife lives or can live in the wild in Norway
+b. hunting: harvesting of wildlife by the use of firearms that kill the wildlife, and the preceding locating of the wildlife and the tracking and killing of wounded wildlife
+c. trapping: harvesting of wildlife by the use of a trap that kills the wildlife or captures the wildlife for killing, and the killing of captured wildlife
+d. licensed culling: culling of a specific number of individuals of a wildlife species under the authority of the Nature Diversity Act § 18, where the quota is set by a public authority and the hunter is required to be registered as a licensed hunter in the Register of Hunters in order to take part
+e. damage-control culling: culling of one or more specific individuals of a wildlife species under the authority of the Nature Diversity Act § 18 first paragraph letter a, b, c or g and fourth paragraph.
+@@ 13 § 4
+# Sami interests
+When decisions are made pursuant to this Act that directly affect Sami interests, due weight shall be attached, within the framework that applies to the individual provision, to the consideration of the natural resource base for Sami culture.
+@@ 14 § 5
+# Relationship to international law
+The Act applies subject to the limitations that follow from international agreements and international law otherwise.
+@@ 15 § 6
+# State wildlife authorities
+The King, the Ministry, the Directorate and the county governor are state wildlife authorities and shall work to promote the purpose of the Act and give advice and guidance in matters concerning wildlife management.
+The King may issue regulations on the establishment of wild reindeer boards, regional large carnivore boards and other special cooperation bodies and their activities.
+@@ 16 § 7
+# Tasks of the county authority and the municipality under the Act, right of appeal and reversal
+The county authority and the municipality shall work to promote the purpose of the Act and give advice and guidance in matters concerning wildlife management.
+The county governor is the appeals body for individual decisions made by the municipality under this Act or regulations issued pursuant to this Act.
+When the conditions for reversal under the Public Administration Act § 35 are met, the municipality's decisions under §§ 42 and 52 may also be reversed by the King.
+The King may issue regulations providing that tasks under this Act shall be assigned to the county authority or the municipality.
+@@ 17 § 8
+# The Register of Hunters
+The King shall keep a central register of hunters containing the information necessary for hunting, trapping and culling to be conducted and wildlife to be managed in accordance with this Act.
+The King may issue regulations on the processing of personal data in the register, including on the purpose of the processing of the data, who is the controller, which data and categories of data may be registered, who has access to the data, the right to disclose the data, rectification, blocking and erasure of data and on information security and internal control.
+@@ 18 § 9
+# Hunter's fee, culling fee and wildlife fund
+The King shall issue regulations on the collection of a hunter's fee and of a culling fee for wild reindeer.
+The King shall manage a state wildlife fund whose purpose is to promote wildlife management. The revenue from the hunter's fee and from the culling fee for wild reindeer shall accrue to the state wildlife fund.
+County authorities that receive transfers from the state wildlife fund shall establish county wildlife funds.
+In municipalities where hunting of elk, red deer or roe deer is permitted, the municipality shall establish a municipal wildlife fund whose purpose is to promote wildlife management in the municipality. The municipality may issue regulations on the setting and collection of a culling fee for each elk and red deer killed, within limits set by the Storting. The revenue from the culling fees shall accrue to the municipal wildlife fund.
+The King may issue regulations on municipal and county wildlife funds, including on which revenue shall or may accrue to the wildlife funds, and how the funds may be used.
+@@ 19 § 10
+# Access to hunting and trapping
+Hunting and trapping are permitted if they have been opened for in or pursuant to statute.
+Within the limits of the Nature Diversity Act § 16, the King may issue regulations permitting hunting and trapping, including on which wildlife species it is permitted to hunt or trap, at which times and in which areas hunting and trapping are permitted, and on quotas for hunting and trapping. Different times for hunting and trapping may be set for the individual parts of the country. The time limits may apply to a particular time of the day or week, and they may be set differently depending on the sex and age of the wildlife.
+In regulations under the second paragraph, hunting and trapping should not be permitted during the nesting or breeding season of the species in question.
+The King may issue regulations on the assignment of tasks under the second paragraph to the county authority and the municipality.
+@@ 20 § 11
+# Collection of birds' eggs and down
+Collection of birds' eggs from wildlife species and collection of down from birds' nests are permitted if this has been opened for in or pursuant to statute.
+Within the limits of the Nature Diversity Act § 16, the King may issue regulations permitting collection of birds' eggs from wildlife species, including on which species eggs may be collected from, and at which times and in which areas collection may take place. The King may issue regulations on reporting for statistical or scientific purposes in connection with collection of birds' eggs from wildlife species.
+The King may issue regulations permitting collection of down from birds' nests, including on which bird species down may be collected from, and at which times and in which areas collection may take place.
+@@ 21 § 12
+# Lodden (hunting of ducks) out of consideration for Sami culture and custom
+Within the limits of the Nature Diversity Act § 16, the King may issue regulations permitting and regulating lodden (hunting of ducks) in Kautokeino municipality, including on which species it is permitted to hunt, in which areas and at which times hunting may take place, quotas for the hunting, conditions for taking part in the hunting and duties when taking part in the hunting.
+The municipality may be assigned tasks in regulations under the first paragraph.
+@@ 22 § 13
+# Days on which hunting and trapping are prohibited
+Hunting and trapping are not permitted from and including 24 December up to and including 31 December or on Good Friday, Easter Saturday and Easter Sunday.
+@@ 23 § 14
+# Hunting proficiency test
+Hunting and trapping may only be conducted by persons who have passed the hunting proficiency test.
+The King may issue regulations on the hunting proficiency test, including on requirements as to age, compulsory course and examination, course fee, examination fee, authorisation as an instructor for the hunting proficiency test and exceptions from the requirement to have passed the hunting proficiency test.
+@@ 24 § 15
+# Registration in the Register of Hunters
+Anyone who is to conduct hunting and trapping shall be registered in the Register of Hunters, cf. § 8.
+@@ 25 § 16
+# Payment of the hunter's fee
+Anyone who conducts hunting and trapping shall have paid the hunter's fee under § 9 for the hunting year in question. The hunting year runs from and including 1 April up to and including 31 March.
+Documentation of payment of the hunter's fee shall be carried during hunting and trapping and presented at the request of the landowner, someone acting on behalf of the landowner, or the hunting inspectors.
+The King may issue regulations on the hunter's fee, including on exemption from payment of the hunter's fee and requirements for valid documentation of payment of the hunter's fee.
+@@ 26 § 17
+# Age limits for conducting hunting and trapping
+The King may issue regulations on age limits for conducting hunting and trapping.
+@@ 27 § 18
+# Exceptions from the requirement of a hunting proficiency test, etc. for participants in hunting and trapping
+The requirements in §§ 14 to 17 for anyone who conducts hunting and trapping do not apply to participants in hunting and trapping who do not use hunting weapons, or who are not responsible for traps.
+@@ 28 § 19
+# Reporting and submission for statistical or scientific purposes
+The King may issue regulations on
+a. requirements for reporting of information for statistical or scientific purposes in connection with hunting and trapping and registration of the information
+b. requirements for submission of whole wildlife or parts of wildlife for purposes mentioned in letter a
+c. a surcharge on the hunter's fee for the following hunting year in the event of failure to report under letter a or failure to submit under letter b.
+The setting of a surcharge under regulations issued pursuant to the first paragraph letter c is not an individual decision.
+@@ 29 § 20
+# Competence requirements
+The King may issue regulations on competence requirements that shall be met before hunting, trapping or collection of birds' eggs and down is conducted, including requirements for a passed shooting test for hunting of big game and the organisation of such a test.
+@@ 30 § 21
+# Responsible conduct of hunting and trapping
+Hunting and trapping shall be conducted in a manner that is responsible in terms of animal welfare and that does not constitute a danger to people, livestock or property.
+@@ 31 § 22
+# Duty to examine and track
+Anyone who shoots at wildlife during hunting shall ascertain whether the wildlife has been hit. Wounded wildlife shall as soon as possible be killed with a lawful hunting weapon in a safe manner that is responsible in terms of animal welfare. The King may issue regulations on the killing of wounded small game that depart from the requirement of a lawful hunting weapon.
+If, on immediate examination of and around the place where the shot was fired, the hunter neither finds the animal nor can rule out that it has been hit, the hunter shall begin tracking. The hunter shall not hunt new animals while the tracking is in progress.
+When tracking wild cervids, wild boar and mouflon, the hunter shall notify the municipality if the animal is not found by the end of the day on which it was wounded. The hunter shall carry out the tracking without remuneration until the animal is killed or found dead, or the municipality decides that the tracking shall be ended. The municipality may decide to take charge of or provide assistance in such tracking and that the tracking shall be ended.
+When tracking lynx, the hunter shall notify the county governor and the nearest police authority without delay, and in addition notify the municipality if the animal is not found by the end of the day on which it was wounded. The county governor decides on the further conduct and the ending of tracking of lynx. The hunter shall assist the administrative authority or police authority in the further tracking without remuneration.
+The second to fourth paragraphs also apply to the hunting party when the hunter takes part in a hunting party.
+After the municipality has decided to end the tracking under the third paragraph, the municipality may decide to begin a search for the animal as public tracking, cf. § 55.
+The King may issue regulations on tracking, including on the duties of the hunter and the hunting party in tracking, how long the tracking shall last, and requirements for a tracking dog.
+@@ 32 § 23
+# Right to pursue wounded big game on another's land when tracking
+Anyone who wounds big game during hunting has the right to pursue and appropriate the wildlife also on land where others hold the right to hunt and trap. The hunter has the burden of proof that the pursuit is lawful. The right of pursuit ceases at the end of the day on which the wildlife entered the land where others hold the right to hunt and trap. In the case of tracking under § 22 third paragraph, the municipality may decide to extend the right to pursue the wildlife under this paragraph.
+The hunter shall as soon as possible notify the landowner and the municipality of pursuit as mentioned in the first paragraph and of the outcome.
+The landowner does not have the right to hunt or trap wildlife that is being pursued under the first paragraph, but may nevertheless kill the wildlife on behalf of the pursuer when animal welfare considerations so indicate.
+In pursuit under the first paragraph, it is not permitted to fire shots in another's garden or in another's farmyard. The hunter is obliged to pay compensation for damage that the pursuit causes to another's property.
+@@ 33 § 24
+# Hunting weapons and ammunition
+For hunting, only firearms, weapon parts and ammunition that are suitable for killing the wildlife in a safe manner that is responsible in terms of animal welfare shall be used.
+The use of spring guns for hunting is prohibited.
+The King may issue regulations on which firearms and weapon parts and what kind of ammunition it is permitted to use during hunting.
+@@ 34 § 25
+# Trapping
+The use of traps for trapping wildlife is prohibited, unless otherwise provided by or pursuant to statute.
+The King may issue regulations on the use of traps, which species it is permitted to trap by the use of traps, permitted traps, requirements for marking of traps with hunter number and telephone number for the wildlife authority, requirements for inspection, handling of captured wildlife, removal of unlawful traps, type approval of traps and organisation of an approval scheme, including the setting of a fee for approval.
+The King may issue regulations on firearms and ammunition or other methods that may be used when killing wildlife captured alive.
+@@ 35 § 26
+# Use of visible light and special sighting devices
+The use of light sources that emit visible light during hunting and trapping is prohibited, unless otherwise provided by or pursuant to statute. The same applies to the use of image-intensifying and thermal sighting devices and other sighting devices with technology whose purpose is to illuminate or improve the visibility of the surroundings or the wildlife for the hunter.
+The King issues regulations on exceptions from the prohibition under the first paragraph for, among other things, tracking of wildlife that has been shot at, hunting of specified species and when it is considered necessary in order to regulate the wildlife population in specified areas.
+@@ 36 § 27
+# Training of hunting dogs and use of dogs during hunting
+Training of hunting dogs and use of dogs during hunting are permitted, unless otherwise provided by or pursuant to statute.
+The dog handler shall ensure that training of hunting dogs and use of dogs during hunting take place in a careful manner and in accordance with the requirements of due care in the Dog Act §§ 3 and 9 and with the Animal Welfare Act.
+The King may issue regulations on
+a. at which times training of hunting dogs and use of dogs during hunting may take place
+b. restrictions and conditions for training of hunting dogs and use of dogs during hunting
+c. prohibition of the use of dogs with particular ways of working or special characteristics for training of hunting dogs and hunting
+d. requirements for tracking teams of dog and handler and on requirements for access to an approved tracking dog
+e. training of dogs for hunting dog trials and for hunting.
+@@ 37 § 28
+# Special prohibitions against firing shots
+During hunting it is prohibited to fire shots on or over a public road or railway or from an aircraft or motor vehicle. The King may issue regulations on exceptions from the prohibition against firing shots during hunting from a motor vehicle for persons with reduced mobility.
+@@ 38 § 29
+# Prohibition of the use of aircraft, motor vehicles and motor vessels
+During hunting it is prohibited to use
+a. aircraft or motor vehicles to pursue wildlife or to divert the attention of the wildlife from the hunter
+b. aircraft or motor vehicles off-road to locate wildlife
+c. vessels with an engine within a distance of two kilometres from land, including islets and skerries.
+The prohibition in the first paragraph letters a and b does not apply to the use of drones when tracking, under § 22, big game that has a hunting season. The hunter has the burden of proof that the use is lawful, and shall as soon as possible notify the landowner, the police and the municipality of the use of a drone during the tracking. When tracking lynx, the county governor shall also be notified before a drone is used.
+The prohibition in the first paragraph letter c does not apply when tracking, under § 22, birds at sea, provided that the speed of the vessel does not exceed 5 knots. The hunter has the burden of proof that the use is lawful, and shall as soon as possible notify the police and the municipality of the use of a vessel with an engine during the tracking.
+@@ 39 § 30
+# Use of bait for hunting and trapping, etc.
+The King may issue regulations on the right to put out bait or to feed wildlife in connection with hunting and trapping of wildlife or for other special purposes.
+@@ 40 § 31
+# Prohibition of the use of chemicals or poison
+The use of chemicals or poison in hunting and trapping is prohibited.
+The King may issue regulations on the use of chemicals and poison in the immobilisation of wildlife by means of drugs, including on rules on notification.
+@@ 41 § 32
+# Prohibition of particular hunting and trapping methods
+During hunting and trapping it is prohibited to use
+a. tape recorders or the like for playing decoy calls
+b. electrical devices designed to kill or stun
+c. mirrors or other dazzling devices
+d. gas or smoking out
+e. explosives
+f. nets
+g. hooks
+h. glue
+i. live animals as decoys.
+The King may issue regulations permitting and regulating the use of the methods specified in the first paragraph letters a and f.
+The King may issue regulations on the prohibition of non-selective methods of hunting and trapping or methods of hunting and trapping that may cause the local population of a wildlife species to disappear or be seriously disturbed.
+@@ 42 § 33
+# The landowner's exclusive right to hunt and trap
+The landowner has the exclusive right to hunt and trap on his or her land subject to the restrictions laid down in or pursuant to this Act.
+@@ 43 § 34
+# Extent of the landowner's exclusive right to hunt and trap
+In rivers and lakes, the landowner's right to hunt and trap extends as far as the right of ownership.
+Towards the sea and fjords, the landowner's right to hunt and trap extends as far as the land is dry at any given time. Outside the limit of the landowner's right to hunt and trap, the general public has the right to hunt and trap subject to the limitations that otherwise follow from or pursuant to statute. The second sentence also applies on shoals and skerries that are submerged at ordinary high water, unless the right to hunt and trap has from old times belonged to someone's property as a sealing ground.
+The owner of a road does not have the right to hunt and trap on the road, unless the owner also owns the adjoining property. A landowner who owns the land on both sides of a road has the right to hunt and trap on the road, even if the road is owned by others. If a road forms the boundary between land belonging to different landowners, and none of these owns the road, each of the landowners has the right to hunt and trap on the road.
+The third paragraph applies correspondingly to railways, pipeline corridors, power line corridors and similar installations.
+@@ 44 § 35
+# The landowner's right to transfer the right to hunt and trap
+If the landowner transfers his or her property to someone else for use, the user shall have the hunting right unless otherwise agreed. The first sentence does not apply to the lease of agricultural land without buildings (lease of bare land).
+The right to hunt and trap may not be separated from the property for a longer period than ten years at a time.
+The first and second paragraphs do not apply if the land consolidation court has decided otherwise in land consolidation under the Land Consolidation Act chapter 3.
+Subletting of the right to hunt and trap requires the consent of the landowner. The King may issue regulations on the prohibition of subletting of the right to hunt and trap.
+Anyone who makes hunting and trapping available to others is obliged to ascertain, and is personally responsible for ensuring, that the person concerned has paid the hunter's fee.
+If a landowner transfers the right to hunt and trap to someone other than the person who uses the land, the landowner is also responsible for covering costs of damage that hunting and trapping cause to the user.
+@@ 45 § 36
+# Hunting and trapping in co-ownership between properties
+In the case of co-ownership between properties, the landowner's exclusive right to hunt and trap in § 33 applies correspondingly.
+If it is unclear who the landowners are in a co-ownership, because the right of ownership or right of use to forest, grazing, haymaking or land belongs to several properties, all the properties that have such a right of use also have a right to hunt and trap.
+Hunting and trapping on properties as mentioned in the second paragraph may only be conducted by one person at a time for each property that has such a right.
+The second and third paragraphs do not apply where otherwise provided by agreement or another legal basis.
+@@ 46 § 37
+# Right to hunt and trap on state land not covered by the Mountain Act
+On those parts of state land that are not covered by the Mountain Act, small game hunting and trapping are permitted for Norwegian nationals and for everyone who for the past year has been and still is resident in Norway, on obtaining a hunting card and paying a consideration.
+The King may issue regulations on hunting and trapping on state land not covered by the Mountain Act, including on consideration under the first paragraph, on lower consideration and a preferential right to hunt and trap for permanent residents of the municipality, and on the access of foreign nationals to hunting and trapping.
+@@ 47 § 38
+# The right of reindeer-herding Sami to hunt and trap
+The right of reindeer-herding Sami to hunt and trap in connection with the lawful practice of reindeer husbandry follows from the Reindeer Husbandry Act § 26.
+@@ 48 § 39
+# Passage with firearms or traps on properties where the hunter does not have the right to hunt and trap
+Passage with firearms or traps is prohibited on properties where the hunter does not personally have the right to hunt and trap. The first sentence does not apply to necessary passage to or from a place where the hunter may lawfully use firearms or traps. During passage under the second sentence, weapons shall be unloaded.
+The King may issue regulations on passage with firearms or traps on properties where the hunter does not personally have the right to hunt and trap.
+@@ 49 § 40
+# Prohibition of driving wildlife away from others' hunting areas
+Intentionally driving wildlife away from others' hunting areas is prohibited.
+Landowners or users of a property may scare or drive wildlife away from others' hunting areas when it is necessary to avert injury or damage to persons, crops, livestock, domesticated reindeer, forest, fish, water or property.
+@@ 50 § 41
+# The landowner's exclusive right to collect birds' eggs and down
+The landowner has the exclusive right to collect birds' eggs from wildlife species and down from birds' nests, unless otherwise provided by or pursuant to statute.
+@@ 51 § 42
+# Opening of hunting of wild cervids and requirement of a culling permit
+Within the limits of § 10, hunting of elk, red deer and roe deer is permitted if the municipality has issued regulations that open for such hunting. Hunting of elk, red deer or roe deer requires a culling permit from the municipality. The municipality allocates culling permits based on a fixed minimum area.
+Within the limits of § 10, hunting of wild reindeer is permitted if the King has issued regulations that open for such hunting. Hunting of wild reindeer requires a culling permit from the wild reindeer board on the basis of a fixed culling quota.
+When minimum areas and culling quotas are set, account shall be taken of the size and composition of the population, the living conditions of the species in the individual district, and the damage that the wildlife species causes.
+The King may issue regulations on the management of wild cervids, including on which tasks the municipality or the wild reindeer board shall have, the setting of area requirements, organisation of hunting units, conditions for setting and allocating culling permits, requirements for population plans and reporting.
+The King may issue regulations providing that the municipality and the wild reindeer board may refuse to allocate culling permits in whole or in part or allocate additional culling permits in the current hunting period in order to achieve established management objectives.
+@@ 52 § 43
+# Swimming wild cervids
+It is prohibited to chase or kill swimming wild cervids, unless they are being pursued as wounded in connection with tracking pursuant to §§ 22 or 55, or in situations where animal welfare considerations so indicate.
+@@ 53 § 44
+# Hunting and trapping of beaver
+Within the limits of § 10, hunting and trapping of beaver are permitted if the municipality has issued regulations that open for such hunting and trapping in all or parts of the municipality. The municipality may set quotas for the number taken.
+The King may issue regulations on the management of beaver, including providing that tasks are assigned to the municipality.
+@@ 54 § 45
+# Licensed culling
+Anyone who conducts licensed culling of wildlife shall be registered as a licensed hunter in the Register of Hunters. The requirement also applies to participation as a dog handler.
+In licensed culling, the provisions in chapters 1, 2, 4 and 5, chapter 6 except §§ 38 and 41, and §§ 13, 51, 58 and 60 of this Act apply, as well as regulations issued pursuant to these provisions. In tracking in connection with licensed culling, § 22 first, second, fourth, fifth and seventh paragraphs of this Act apply correspondingly.
+The King may issue regulations on the conduct of licensed culling, including on refusing registration as a licensed hunter, and providing that culling may in special cases be carried out without regard to provisions as mentioned in the second paragraph.
+The King may by individual decision depart from provisions as mentioned in the second paragraph in special cases.
+@@ 55 § 46
+# Damage-control culling
+In damage-control culling of wildlife, the provisions in chapters 1, 2, 4, chapter 5 except §§ 26 and 29, chapter 6 except §§ 38 and 41 and §§ 51, 58 and 60 of this Act apply, as well as regulations issued pursuant to these provisions. In tracking in connection with damage-control culling of bear, wolverine, lynx, golden eagle and wolf, § 22 first, second, fourth, fifth and seventh paragraphs of this Act apply correspondingly.
+The King may issue regulations on the conduct of damage-control culling, including providing that culling may be carried out without regard to provisions as mentioned in the first paragraph, and on assigning tasks to the municipality.
+The King may by individual decision depart from provisions as mentioned in the first paragraph.
+@@ 56 § 47
+# Culling initiated by the authorities
+In culling of wildlife initiated by the authorities under the Nature Diversity Act § 18 third paragraph, the provisions in chapters 1, 2 and 4, chapter 5 except §§ 26 and 29, chapter 6 except §§ 38 and 41 and §§ 51 and 60 of this Act apply, as well as regulations issued pursuant to these provisions. In tracking in connection with culling under the Nature Diversity Act § 18 third paragraph of bear, wolverine, lynx, golden eagle and wolf, § 22 first, second, fourth, fifth and seventh paragraphs of this Act apply correspondingly.
+The King may issue regulations on the conduct of culling under the Nature Diversity Act § 18 third paragraph, including providing that culling may be carried out without regard to provisions as mentioned in the first paragraph, and on assigning tasks to the municipality.
+The King may decide to depart from provisions as mentioned in the first paragraph. Such a decision is not an individual decision.
+@@ 57 § 48
+# Remuneration for culling, etc.
+The King may issue regulations or make individual decisions on remuneration for culling of wildlife to avert damage under the Nature Diversity Act § 18 first paragraph letter b. Remuneration per individual killed of a wildlife species (bounty) may not be set for culling under the Nature Diversity Act § 18 first paragraph letter b.
+The King may issue regulations on remuneration for collection of wildlife material for scientific purposes in connection with culling under the Nature Diversity Act § 18.
+In regulations under the first and second paragraphs, the municipality may be assigned tasks connected with payment and other administration.
+@@ 58 § 49
+# Prohibition of keeping wildlife in captivity, etc.
+It is prohibited to keep wildlife in captivity, unless otherwise provided by or pursuant to statute.
+The King may issue regulations on the right to keep wildlife in captivity and on the farming of wildlife, including on requirements for a permit, a fee for processing applications to keep wildlife in captivity, supervision of keeping and farming, enforcement rules for stopping unlawful activity and rules on liability and duties in connection with escapes.
+The King may issue regulations on the release of wildlife that occurs naturally in the place, including on the right to kill unlawfully released wildlife and the covering of expenses. For the release of wildlife that does not occur naturally in the place, the rules in the Nature Diversity Act chapter IV apply.
+@@ 59 § 50
+# Storage, trade and other handling of wildlife and eggs from wildlife species
+Storage of and trade in protected wildlife or eggs from wildlife species are prohibited unless one can prove, for the individual specimen, that one has the necessary permit, unless otherwise provided by or pursuant to statute.
+The King may issue regulations on the right of taxidermists and others to store, trade in, transfer, acquire, stuff and otherwise handle wildlife and eggs from wildlife species.
+@@ 60 § 51
+# The state wildlife fund's right of ownership and confiscation of unlawfully killed wildlife, etc.
+The state wildlife fund has the right of ownership to wildlife that is unlawfully killed, unlawfully brought into Norway or unlawfully held captive, or to the value of such wildlife. The same applies to wildlife found dead, wildlife killed under the authority of the Nature Diversity Act §§ 17, 17 a and 18, abandoned eggs and eggs that have been stored, traded, acquired or transferred in contravention of § 50. If such wildlife is a wild cervid or wild boar, the municipality has the right of ownership to the wildlife. Wildlife found dead means wildlife that dies from causes other than hunting and trapping.
+The authority under the Act may confiscate wildlife and eggs, or the value thereof, when there is a clear probability that the state wildlife fund or the municipality has the right of ownership under the first paragraph. What is confiscated accrues to the party that has the right of ownership under the first paragraph.
+The municipality may, against a corresponding deduction from the culling quota of the person concerned, transfer to the holder of the hunting right
+a. wild cervids unlawfully killed in the hunting season by someone other than the holder of the hunting right
+b. wild cervids killed in the hunting season with a permit from the municipality under the Nature Diversity Act § 18
+c. the value of wild cervids as mentioned in letters a and b.
+Wild cervids unlawfully killed by the holder of the hunting right shall be charged against the culling quota of the person concerned, regardless of whether the wildlife or the value of the wildlife is confiscated by the municipality.
+The King may issue regulations on further regulation of the state wildlife fund's right of ownership, the municipality's duty to take care of wildlife and eggs mentioned in the first and second paragraphs, confiscation under the second and third paragraphs, and case processing and requirements for decisions under this section.
+@@ 61 § 52
+# Bounty schemes
+Bounty schemes may only be established for wildlife species that have a hunting season, and that cause damage. The establishment of bounty schemes shall be approved by the municipality. A copy of decisions on bounty schemes shall be sent to the King.
+Bounty schemes may not be established for lynx.
+@@ 62 § 53
+# Population regulation in special circumstances
+The King may issue regulations on regulation of the population of wildlife species that have a hunting season, if
+a. there are special circumstances, such as the size or composition of the population over time having adverse effects on animal health, natural interests or interests of society, and
+b. hunting and trapping have over time not been sufficient to achieve the desired population.
+Regulations under the first paragraph may depart from § 24 first paragraph, § 25 first paragraph, § 26 first paragraph, § 28 first sentence, § 29, § 32 first paragraph letters a and f, § 33, § 39 first paragraph, § 40 first paragraph, § 41, § 42 first and second paragraphs or regulations issued pursuant to § 24 third paragraph, § 25 second and third paragraphs, § 27 third paragraph, § 30 and § 42 fourth paragraph. Such regulations may be laid down for a period of up to three years at a time.
+@@ 63 § 54
+# Handling of wildlife for scientific or other special purposes
+The King may, for scientific or other special purposes, issue regulations on
+a. marking of live wildlife
+b. collection of parts of wildlife
+c. collection of eggs
+d. capture and culling of wildlife.
+Regulations under the first paragraph may depart from provisions laid down in or pursuant to this Act.
+@@ 64 § 55
+# Public tracking of sick or injured wildlife outside the conduct of hunting
+The municipality shall to a reasonable extent ensure tracking and if necessary killing of sick wildlife and wildlife that has been injured outside the conduct of hunting, and the subsequent handling of killed wildlife.
+When tracking bear, wolverine, lynx, golden eagle or wolf that is sick or injured outside the conduct of hunting and culling, the municipality shall without delay notify the county governor and the nearest police authority. The county governor decides on the further conduct and the ending of such tracking and may decide that the tracking shall be carried out with specially qualified personnel.
+Municipal wildlife funds may be used to cover the municipality's costs under the first paragraph.
+In public tracking under the first and second paragraphs, the provisions laid down in or pursuant to § 14, § 17, § 20, chapter 5, § 51 and chapter 10 of this Act apply. The wildlife authorities may decide to carry out tracking without regard to the provisions laid down in § 24 first paragraph, § 25 first paragraph, § 26 first paragraph, § 28 first sentence, § 29, § 32 first paragraph letters a and f, or provisions laid down in regulations pursuant to § 24 third paragraph, § 25 second and third paragraphs, § 27 third paragraph and § 30, if it is considered necessary in order to find and kill the injured animal.
+The King may issue regulations on notification, the tasks of the wildlife authorities in tracking and killing of sick or injured wildlife outside the conduct of hunting and reporting of public tracking and wildlife found dead for statistical or scientific purposes.
+@@ 65 § 56
+# Duty to mark and register
+The King may issue regulations on
+a. marking and registration of dead wildlife, preparations of wildlife and eggs and registration of live wildlife, including on the duty of taxidermists and others to carry out marking of preparations and eggs
+b. the duty of taxidermists and others to provide information to a central register on wildlife that is received, on the taxidermist, on whom the wildlife is received from, and on the wildlife preparation
+c. processing of necessary personal data in connection with registration by taxidermists and others of information in a central register under letter b, including on the purpose of the processing of the data, who is the controller, which data and categories of data may be registered, who has access to the data, the right to disclose the data, access, rectification, blocking and erasure of data and on information security and internal control
+d. the duty to pay a fee for the carrying out of marking and registration.
+@@ 66 § 57
+# Authorisation and supervision of taxidermists
+The King may issue regulations on
+a. authorisation of taxidermists
+b. supervision of authorised taxidermists and inspection of wildlife that is stored
+c. the case processing, to supplement the rules in the Services Act, for authorisation of taxidermists, including on the time limit for case processing and the legal effects of exceeding the time limit. Exceptions from the Services Act § 11 second paragraph may only be made when justified by overriding public interest considerations, including the consideration of the interests of private individuals that are worthy of protection.
+@@ 67 § 58
+# Administrative fine
+The King may impose an administrative fine on anyone who intentionally or negligently contravenes § 10 first paragraph, § 11 first paragraph, § 13, § 15, § 16 first and second paragraphs, § 22 second to fourth paragraphs, § 25 first paragraph, § 26 first paragraph, § 27 first paragraph, § 28 first sentence, § 29, § 32 first paragraph, § 35 fifth paragraph, § 39, § 40, § 41, § 42 first and second paragraphs, § 43, § 44 first paragraph, § 45 first and second paragraphs, § 46 first paragraph, § 49 first paragraph, § 50 first paragraph, § 51 first to third paragraphs and § 52.
+The King may impose an administrative fine on anyone who intentionally or negligently contravenes provisions in regulations issued under the authority of § 9 first and fourth paragraphs, § 10 second paragraph, § 11 second and third paragraphs, § 12 first paragraph, § 14 second paragraph, § 16 third paragraph, § 17, § 19 first paragraph letters a and b, § 20, § 22 first paragraph third sentence and seventh paragraph, § 25 second and third paragraphs, § 26 second paragraph, § 27 third paragraph, § 28 second sentence, § 30, § 32 second and third paragraphs, § 42 fourth paragraph, § 44 second paragraph, § 45 third paragraph, § 46 second paragraph, § 48, § 49 second and third paragraphs, § 50 second paragraph, § 51 fourth paragraph, § 54 first paragraph, § 56 and § 57.
+The King may impose an administrative fine on anyone who intentionally or negligently contravenes duties that follow from individual decisions made under the authority of § 45 fourth paragraph, § 46 third paragraph and § 48 first paragraph.
+Undertakings may be subject to an administrative fine for contraventions of the provisions mentioned in the first to third paragraphs when the contravention has been committed intentionally or negligently by someone who has acted on behalf of the undertaking.
+The King may issue regulations on the assessment of administrative fines.
+The right to impose an administrative fine becomes time-barred two years after the contravention has ceased. The time limit is interrupted when advance notice is given or a decision on an administrative fine is made.
+A decision on an administrative fine is a basis for enforcement by execution against property.
+@@ 68 § 59
+# Administrative loss of rights
+The King may withdraw or restrict a permit or authorisation if the offender intentionally or negligently contravenes provisions in regulations issued under the authority of § 14 second paragraph, § 50 second paragraph, § 54 first paragraph, § 56 and § 57.
+A decision on loss of rights shall apply for a specific period, and the loss of rights may last for a maximum of two years.
+The right to impose administrative loss of rights becomes time-barred two years after the contravention has ceased. The time limit is interrupted when advance notice is given or a decision on administrative loss of rights is made.
+The King may issue regulations on the determination and implementation of administrative loss of rights under the first paragraph.
+@@ 69 § 60
+# Penalties
+A penalty of fines or imprisonment for up to 1 year shall be imposed on anyone who intentionally or negligently contravenes § 10 first paragraph, § 11 first paragraph, § 13, § 14 first paragraph, § 15, § 16 first and second paragraphs, § 21, § 22 first paragraph first and second sentences and second to fourth paragraphs, § 23 second to fourth paragraphs, § 24 first and second paragraphs, § 25 first paragraph, § 26 first paragraph, § 27 first and second paragraphs, § 28 first sentence, § 29, § 31 first paragraph, § 32 first paragraph, § 35 fifth paragraph, § 37 first paragraph, § 39 first paragraph, § 40, § 42 first and second paragraphs, § 43, § 44 first paragraph, § 45 first and second paragraphs, § 46 first paragraph, § 47 first paragraph, § 49 first paragraph, § 50 first paragraph, § 51 first to third paragraphs, § 52 and § 55 first to fourth paragraphs.
+A penalty of fines or imprisonment for up to 1 year shall be imposed on anyone who intentionally or negligently contravenes provisions in regulations issued under the authority of § 9 first and fourth paragraphs, § 10 second paragraph, § 11 second and third paragraphs, § 12 first paragraph, § 14 second paragraph, § 16 third paragraph, § 17, § 19 first paragraph letters a and b, § 20, § 22 first paragraph third sentence and seventh paragraph, § 24 third paragraph, § 25 second and third paragraphs, § 26 second paragraph, § 27 third paragraph, § 28 second sentence, § 30, § 31 second paragraph, § 32 second and third paragraphs, § 35 fourth paragraph second sentence, § 37 second paragraph, § 39 second paragraph, § 42 fourth paragraph, § 44 second paragraph, § 45 third paragraph, § 46 second paragraph, § 47 second paragraph, § 48, § 49 second and third paragraphs, § 50 second paragraph, § 51 fourth paragraph, § 54 first paragraph, § 55 fifth paragraph, § 56 and § 57.
+A penalty of fines or imprisonment for up to 1 year shall be imposed on anyone who intentionally or negligently contravenes duties that follow from individual decisions made under the authority of § 45 fourth paragraph, § 46 third paragraph and § 48 first paragraph.
+In the case of serious contraventions under the first to third paragraphs, imprisonment for up to 2 years may be imposed.
+A penalty of fines shall be imposed on anyone who intentionally or negligently contravenes § 33 or § 41. Attempts are punishable.
+@@ 70 § 61
+# Commencement, repeal and transitional provisions
+The Act applies from the time decided by the King. The King may bring the individual provisions into force at different times.
+From the same time, the Act of 29 May 1981 no. 38 on hunting and trapping of wildlife is repealed. The King may repeal the individual provisions at different times.
+Regulations issued pursuant to the Wildlife Act also apply after this Act has entered into force.
+The Ministry may issue transitional provisions.
+@@ 71 § 62
+# Amendments to other Acts
+From the time this Act begins to apply, the following amendments are made to other Acts: – – –
+@@ 72 § 1
+When the Storting, with reference to this Act, adopts excise duties payable to the Treasury that are not dealt with in other Acts, the Ministry lays down further provisions on calculation and control. If the excise duty concerns ethanol for technical use, the Ministry lays down regulations on prohibition, production, import, export and trade.
+@@ 73 § 5
+The duty is payable according to the rules that apply at the time the liability to pay duty arises.
+If a contract for delivery has been entered into when the imposition of the duty enters into force, the recipient is obliged to pay a supplement corresponding to the duty unless it is proved that the duty was taken into account when the price was set.

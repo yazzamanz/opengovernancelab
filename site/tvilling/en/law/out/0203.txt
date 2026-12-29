@@ -1,0 +1,372 @@
+@@ 0 heading
+Chapter 1. Definitions, scope, etc.
+@@ 1 heading
+Chapter 9. Unlawful broadcasting from ships and aircraft in international areas, etc.
+@@ 2 heading
+Chapter 10. Penalties, commencement of the Act, etc.
+@@ 3 heading
+Chapter 2. General provisions.
+@@ 4 heading
+Chapter 3. Advertising, sponsorship, etc.
+@@ 5 heading
+Chapter 4. Retransmission in broadcasting networks, etc.
+@@ 6 heading
+Chapter 5. Rectification
+@@ 7 heading
+Chapter 5 A. Video-sharing platform services
+@@ 8 heading
+Chapter 6. Norsk rikskringkasting AS
+@@ 9 heading
+Chapter 7. The Broadcasting Council and the district programme councils.
+@@ 10 heading
+Chapter 8. Sale of equipment, fees, recovery, etc.
+@@ 11 § 1-1
+# Definitions
+In this Act the following terms mean:
+a. Broadcasting: the transmission of speech, music, images and the like via electronic communications networks, intended or suitable to be seen or heard directly and simultaneously by the general public.
+b. Local broadcasting: broadcasting within geographically limited areas.
+c. Television: a service offered by a service provider where the main purpose is to offer audiovisual programmes which are intended or suitable to be seen directly and simultaneously on the basis of a programme schedule and which are distributed to the general public via electronic communications networks.
+d. On-demand audiovisual services: a service offered by a service provider where the main purpose is to offer audiovisual programmes which can be seen at a time chosen by the viewer and at the viewer's request from a programme catalogue and which are distributed to the general public via electronic communications networks.
+e. Audiovisual programmes: a set of moving images with or without sound which constitutes a single item.
+f. Service provider/broadcaster: a natural or legal person who in the course of business exercises effective editorial control over the selection and organisation of the audio programmes or audiovisual programmes.
+g. Advertising: any form of marketing of a product, service, cause or idea in return for payment or another form of remuneration. Advertising also means items in television, on-demand audiovisual services or video-sharing platform services whose purpose is to promote the service provider's own activities.
+h. Sponsorship: any contribution made to the financing of radio, television, on-demand audiovisual services, video-sharing platform services, programmes or user-generated videos by a natural or legal person who does not itself offer or produce these services, programmes or user-generated videos, with a view to promoting the sponsor's name, trade mark, reputation, activities, product or service.
+i. Product placement: directly or indirectly promoting goods, services or the reputation of a natural or legal person by including a product, a service or a trade mark in a programme or a user-generated video in return for payment or similar consideration, or by referring, in return for such consideration, to a product, a service or a trade mark in a programme or a user-generated video. The supply free of charge of goods or services that are not of significant value is not regarded as product placement.
+j. Video-sharing platform service: a service or a separable part of a service where the main purpose or an essential function is to offer audiovisual programmes or user-generated videos which the provider organises but does not have editorial control over, and which are distributed to the general public via electronic communications networks.
+k. Video-sharing platform provider: a natural or legal person who in the course of business offers a video-sharing platform service.
+l. User-generated video: moving images with or without sound which constitute a single item, irrespective of length, and which are created by a user and uploaded to a video-sharing platform service by that user or another user.
+The King decides cases of doubt under this section. The King or the person authorised by the King may in special cases wholly or partly exempt a service from the Act.
+@@ 12 § 1-2
+# Scope
+The Act also applies to Svalbard, Jan Mayen and the Norwegian dependencies and to installations and devices on the Norwegian part of the continental shelf. The King may by regulations lay down such exceptions and special rules as local conditions warrant.
+Chapter 9 applies to broadcasting in international areas.
+The King may decide by regulations that the Act shall apply wholly or partly to Norwegian ships, aircraft, drilling platforms or other installations or devices in international areas beyond what follows from § 9-1.
+@@ 13 § 2-1
+# Licence requirement, licensing authority, duty to register, etc.
+Norsk rikskringkasting has the right to carry on broadcasting. Parties other than Norsk rikskringkasting must have a licence to carry on broadcasting or local broadcasting that is transmitted via transmitting installations which require a licence under § 2-2. Licences shall be limited in time.
+The Ministry grants licences to operate broadcasting and local broadcasting. Conditions may be set for a licence, including that consideration shall be paid for a licence to operate nationwide broadcasting financed by advertising. The King may issue regulations on the granting of licences and on licence conditions, including on the use and lapse of licences, on licence areas and ownership restrictions and on the setting and collection of consideration as mentioned in the second sentence. The King may by regulations lay down rules on when a broadcaster shall comply with Norwegian broadcasting rules. The King may also issue regulations to fulfil Norway's international obligations.
+For the operation of broadcasting or local broadcasting activities that do not require a licence under the first paragraph, the broadcaster is required to be registered with the Norwegian Media Authority. For the operation of on-demand audiovisual services, the service provider is required to be registered with the Norwegian Media Authority. The King may issue regulations on the duty to register.
+The Norwegian Media Authority is the administrative body for broadcasting and local broadcasting, etc. The Ministry lays down further rules on the tasks of the Norwegian Media Authority.
+The transmission of simple messages does not require a licence.
+@@ 14 § 2-2
+# Installations for broadcasting and retransmission of broadcasting
+The establishment or operation of wireless, terrestrial transmitting installations which will mainly be used for broadcasting or local broadcasting or for retransmission of broadcasting or local broadcasting requires a licence from the Ministry or the body designated by the Ministry. Licences are granted in connection with the allocation of frequency capacity pursuant to the Electronic Communications Act.
+Conditions may be set for the granting of a licence.
+@@ 15 § 2-3
+# Advance assessment of programmes
+A person who has not contributed to a programme or who does not have programme responsibility may not demand to see or hear it before transmission.
+The first paragraph does not restrict the right to issue orders or to decide on and implement coercive measures under the Dispute Act.
+@@ 16 § 2-4
+# Announcements from government authorities, etc.
+Broadcasters shall, under rules issued by the King, transmit announcements from government authorities when this is of material importance.
+The King may issue regulations on the activities of broadcasters during states of emergency preparedness and war.
+@@ 17 § 2-5
+# Recordings of programmes
+Broadcasters shall keep recordings of programmes for at least two months after transmission. If a complaint has been made about programme content, etc. under chapter 5, the programme shall be kept until the complaint has been decided. The programme shall also be kept if notice is given that legal action will be brought.
+Broadcasters have a duty to hand over recordings of programmes to the bodies whose task is to supervise compliance with provisions laid down in or pursuant to this Act.
+@@ 18 § 2-6
+# European programme material in television and on-demand audiovisual services
+The King issues further rules on the use of European programme material in television and on-demand audiovisual services, including on which programme categories the rules apply to, the definition of European programme material and the implementation of the rules.
+@@ 19 § 2-8
+# Important events
+A broadcaster that has acquired exclusive rights to televise events of major importance for society may not exploit the exclusive rights in such a way that a substantial proportion of viewers are deprived of the opportunity to follow the event on free television.
+If a broadcaster under Norwegian jurisdiction has acquired exclusive rights to televise events which a country that has acceded to the EEA Agreement has declared to be of major importance for society and which have been approved by the European Commission or the EFTA Surveillance Authority, the broadcaster may not exploit the exclusive rights in such a way that a substantial proportion of viewers in the country concerned are deprived of the opportunity to follow the events on free television.
+The first paragraph covers agreements on the exploitation of exclusive rights entered into after 30 July 1997 for events that take place after the commencement of this Act. The second paragraph covers agreements on the exploitation of exclusive rights entered into after 30 July 1997 for events that take place after the commencement of this Act and after a country that has acceded to the EEA Agreement has implemented provisions corresponding to the first paragraph of this section.
+The King may by regulations issue further rules on the implementation of the first, second and third paragraphs, including laying down a list of events that are of major importance for society, as well as rules on the resolution of price disputes.
+@@ 20 § 2-9
+# Compliance with the rules laid down in accordance with the television directive of the EEA Agreement
+Any directly affected natural or legal person who is a national of or established in a country that has acceded to the EEA Agreement may contact the competent Norwegian authority concerning the compliance of Norwegian broadcasters with provisions laid down to implement Council Directive 89/552/EEC and Directive 97/36/EC of the European Parliament and of the Council.
+The King may by regulations issue further rules on the implementation of the first paragraph.
+@@ 21 § 2-10
+# Electronic programme guides
+The King may issue further rules on the operation and design of electronic programme guides or corresponding navigation tools.
+@@ 22 § 2-11
+# Duty to provide information
+Everyone has a duty to provide the information that a supervisory body requires in order to be able to perform its tasks under the Act, or in order to be able to fulfil Norway's treaty obligations towards a foreign state or international organisation. The information may be required to be given in writing or orally within a set time limit.
+The duty to provide information under the first paragraph applies regardless of any duty of confidentiality. Nevertheless, this does not apply to a duty of confidentiality as mentioned in the Police Databases Act § 23 first paragraph number 1 and second paragraph and the Criminal Procedure Act §§ 117 to 120 and § 125, with the exception of § 118 first paragraph first sentence.
+The Ministry may issue regulations on the duty to provide information, for example on who is subject to the duty, and what information may be required.
+@@ 23 § 2-11a
+# Exchange of information between supervisory bodies
+A supervisory body that supervises compliance with provisions implementing Directive 2010/13/EU shall give supervisory bodies in other EEA States and the EFTA Surveillance Authority information that is necessary for the application of Directive 2010/13/EU.
+If the Norwegian Media Authority receives information from a provider of television or an on-demand audiovisual service under Norwegian jurisdiction that the provider will supply a service that is wholly or mainly directed at the public in another EEA State, the Norwegian Media Authority shall notify the supervisory body in the other EEA State of this.
+If a supervisory body in another EEA State sends a request to a supervisory body concerning the activities of a service provider under Norwegian jurisdiction that directs services at the state concerned, the supervisory body shall as a starting point decide on the request within two months.
+@@ 24 § 2-12
+# Powers of the Norwegian Media Authority in cross-border cases
+The Norwegian Media Authority may obtain written confirmation from a broadcaster or provider of an on-demand audiovisual service under Norwegian jurisdiction that an infringement of provisions as mentioned in § 44 third paragraph of the Marketing Control Act shall cease. The Norwegian Media Authority may further prohibit the broadcaster or the provider of the on-demand audiovisual service from transmitting items if there is such an infringement in those items.
+The Norwegian Media Authority or the Media Appeals Board may make a decision under the first paragraph second sentence with temporary effect if there are reasonable grounds to believe that there is a breach of provisions with which the Norwegian Media Authority supervises compliance under the Marketing Control Act § 47, and there is a risk of serious harm to the interests of consumers. The measure shall be proportionate and not go further than is necessary to achieve the aim of stopping the infringement. A decision with temporary effect shall apply for a specified period which may not exceed three weeks from the time it takes effect. The decision may be renewed if the conditions in this paragraph are met.
+If an infringement of provisions with which the Norwegian Media Authority supervises compliance under the Marketing Control Act § 47 first paragraph entails a risk of serious harm to the interests of consumers, and there are no other effective means of stopping the infringement, the court may, on a petition from the Norwegian Media Authority, order
+a. a hosting service provider or an owner of an online interface to remove content on the interface or insert a clear warning that consumers see when they access the online interface,
+b. an internet provider to restrict access to an online interface,
+c. a hosting service provider to remove, disable or restrict access to an online interface,
+d. a registry for top-level domains or a domain registrar to delete, suspend or re-register a fully qualified domain name to the Norwegian Media Authority.
+In the assessment of whether an order shall be issued, account shall be taken of, among other things, freedom of information and expression, the interests of consumers, the interests of the defendant and the possibilities for less intrusive measures.
+In the case of orders under the third paragraph, the Marketing Control Act §§ 43 a to 43 c apply correspondingly.
+The duty to provide information in § 2-11 takes precedence over a duty of confidentiality that follows from statute, order or agreement. Nevertheless, this does not apply to information, documents or other material covered by the duty of confidentiality as mentioned in the Criminal Procedure Act §§ 117 to 120, with the exception of § 118 first paragraph first sentence.
+The powers of the Norwegian Media Authority under this provision apply only to the provisions which the Norwegian Media Authority has been designated as the competent authority to enforce under the Marketing Control Act § 47 second paragraph.
+The Ministry may issue regulations on decisions on prohibitions and temporary measures.
+@@ 25 § 2-13
+# Public service broadcasting report
+The Norwegian Media Authority shall prepare an annual report on broadcasters' fulfilment of public service broadcasting obligations. The Norwegian Media Authority may not be instructed by the King or the Ministry in the preparation of such a public service broadcasting report.
+@@ 26 § 2-14
+# Appeals body
+Appeals against the individual decisions of the Norwegian Media Authority under the Act, or rules laid down pursuant to the Act, are dealt with by the Appeals Board for Media Cases (the Media Appeals Board), with the exceptions that follow from the fourth paragraph. The Appeals Board may not reverse the decisions of the Norwegian Media Authority on its own initiative.
+Any legal action shall be brought against the State represented by the Appeals Board for Media Cases (the Media Appeals Board).
+The King decides who shall be the chair and deputy chair of the Appeals Board, and may issue regulations on the size, composition and tasks of the Board.
+The individual decisions of the Norwegian Media Authority in cases concerning supervision of licence conditions for nationwide broadcasting, cf. § 2-1, or nationwide installations for broadcasting or retransmission of broadcasting, cf. § 2-2, are appealed to the Ministry.
+@@ 27 § 2-15
+# Limitations on the power to reverse decisions and to give instructions
+The Norwegian Media Authority and the Media Appeals Board may not be instructed in individual cases under this Act. Nor may the Norwegian Media Authority be ordered to take up a case that concerns provisions laid down by statute or regulations implementing Directive 2010/13/EU.
+The King and the Ministry may not make decisions in cases that come under the authority of the Norwegian Media Authority or the Media Appeals Board under this Act.
+The decisions of the Norwegian Media Authority and the Media Appeals Board under this Act may not be reversed. The decisions of the Norwegian Media Authority in cases as mentioned in § 2-14 fourth paragraph may nevertheless be reversed.
+In cases of principle or of major importance for society, the King in Council may reverse the decisions of the Norwegian Media Authority or the Media Appeals Board under the rules in the Public Administration Act § 35 second, third and fifth paragraphs. Nevertheless, this does not apply to decisions made on the basis of a statutory provision or regulations implementing Directive 2010/13/EU.
+@@ 28 § 2-16
+# Identification of providers of television and on-demand audiovisual services
+Providers of television and on-demand audiovisual services shall at all times ensure that viewers have access in a simple and direct manner to information on:
+a. name, street address, postal address, e-mail address and other information that makes it possible to come into direct contact with the service provider
+b. the fact that the service provider is subject to Norwegian jurisdiction, and the relevant regulatory authorities or supervisory bodies in the audiovisual field.
+The King may issue further regulations on the requirements for identification.
+@@ 29 § 2-17
+# Request to comply with national law in other EEA countries
+The Norwegian Media Authority shall request television companies that fall under Norwegian jurisdiction to comply with rules laid down pursuant to the EEA Agreement Annex XI no. 5p (Directive 2010/13/EU) on the coordination of certain provisions concerning the provision of audiovisual media services, laid down by statute or regulations in the Member States and which are stricter or more detailed than corresponding Norwegian rules if:
+a. a reasoned request for this has been received from relevant authorities in another EEA country,
+b. the rules have been laid down in accordance with the public interest,
+c. the transmission is wholly or mainly directed at the EEA country concerned, and
+d. other Norwegian rules laid down by statute or regulations do not prevent compliance with the rules in the EEA country concerned.
+In the assessment of whether the transmission is wholly or mainly directed at the EEA country concerned under the first paragraph letter c, weight shall be given to the language of the transmission, where advertising and subscription revenues mainly come from and whether there are programmes or advertising transmissions specifically directed at viewers in the EEA country concerned.
+The Norwegian Media Authority shall, within two months after a reasoned request under the first paragraph letter a has been received, notify the relevant authority in the EEA country concerned of the results of the request.
+The King may by regulations issue further rules on the implementation of the first paragraph.
+@@ 30 § 2-18
+# Police certificate
+Broadcasters and providers of on-demand audiovisual services shall require that personnel with work tasks that involve regular contact with minors must present a police certificate in accordance with the Police Databases Act § 39 when offered a position or contract.
+The same applies to personnel in production undertakings that produce programmes commissioned by a broadcaster or provider of on-demand audiovisual services.
+The Ministry may by regulations issue further rules on the presentation of police certificates.
+@@ 31 § 2-19
+# Universal design of audiovisual programmes
+Providers of television and on-demand audiovisual services shall by proportionate measures give audiovisual programmes in their services a universal design through subtitling, sign language interpretation, audio description, spoken subtitles or other techniques.
+Providers of television and on-demand audiovisual services shall prepare an action plan for increased universal design of audiovisual programmes in the services.
+The King may issue regulations on the universal design of audiovisual programmes in television and on-demand audiovisual services, including on how and to what extent the service providers shall give the audiovisual programmes a universal design by proportionate measures.
+@@ 32 § 2-20
+# Universal design of important information to the general public
+Whoever orders providers of television to transmit announcements as mentioned in § 2-4 shall immediately give the announcements a universal design through subtitling, sign language interpretation, audio description, spoken subtitles or other techniques. In cases where it is not possible to give the announcements a universal design at the same time as they are communicated to the general public, this shall be done as soon as possible.
+The first paragraph applies correspondingly to whoever orders providers of television or on-demand audiovisual services to transmit announcements pursuant to the Infection Control Act § 4-8.
+@@ 33 § 2-21
+# Media literacy
+The Norwegian Media Authority shall promote and take measures to develop media literacy in the population.
+The Norwegian Media Authority shall, at the latest within a specified time limit and thereafter every three years, report to the EFTA Surveillance Authority on measures that have been implemented to promote media literacy. The Ministry issues regulations on the time limit under the first sentence.
+@@ 34 § 2-22
+# Duty to invest in Norwegian-language audiovisual works (investment obligation)
+@@ 35 § 2-23
+# Requirements for direct investments and Norwegian audiovisual works
+@@ 36 § 3-1
+# Duration, content
+Advertisements may not be transmitted in connection with children's programmes, nor may advertisements that are particularly directed at children be transmitted, in broadcasting or on-demand audiovisual services.
+Broadcasters may not transmit advertising for beliefs or political messages on television. This also applies to teletext.
+The King may issue regulations on
+a. the transmission of, the content of, the extent of and the supervision of advertising transmissions
+b. the duration of announcements from broadcasters in connection with their own programmes and ancillary products directly derived from those programmes, announcements about public services and items for charitable purposes transmitted free of charge
+c. prohibition against interrupting programmes to transmit other announcements or extracts from other programmes.
+@@ 37 § 3-2
+# Special rules on advertising on television
+Advertisements on television shall mainly be transmitted in blocks between programmes, and shall be clearly separated from the ordinary programme activities by a distinct sound and picture signal. This provision does not prevent advertisements on television from being separated from the ordinary programme activities by means of a split screen.
+The King may by regulations issue further rules on the placing of advertisements.
+@@ 38 § 3-3
+# Prohibition against surreptitious advertising and other forms of surreptitious marketing
+No forms of surreptitious advertising or other forms of surreptitious marketing shall occur on television or in on-demand audiovisual services.
+Surreptitious marketing means the oral or visual presentation in programmes of the goods, services, name, trade mark or activities of a producer of goods or a provider of services if the presentation is made intentionally to serve advertising purposes and the public may be misled as to the nature of the presentation. Such presentation is regarded as intentional in particular if it is made in return for payment or similar remuneration.
+Marketing that uses methods which affect the subconscious shall not occur.
+The provision applies to radio as far as appropriate.
+@@ 39 § 3-4
+# Sponsorship in broadcasting and on-demand audiovisual services, etc.
+If radio, television, on-demand audiovisual services or a programme is sponsored, this shall be stated in a clear manner. Information about sponsors of a programme shall be given when the programme is introduced or concluded. In addition, information about sponsors of a programme may be given during the programme, including in sponsored individual items. Information about sponsors of a programme may be given in the form of the sponsors' name, trade mark, logo, product or service.
+The content and form of presentation of radio, television, on-demand audiovisual services or programmes that are sponsored shall be such that the editorial integrity of the service provider is fully maintained.
+Radio, television, on-demand audiovisual services or programmes that are sponsored shall not encourage the purchase or rental of the products or services of a sponsor or third party, for example by containing special promotional references to such products or services.
+It is not permitted to sponsor news and current affairs programmes.
+Radio, television, on-demand audiovisual services or programmes may not be sponsored by natural or legal persons whose main activity is to produce, sell or rent out products or services which it is prohibited to advertise under Norwegian law or rules issued pursuant to Norwegian law. Political party organisations may not sponsor programmes.
+The King may issue regulations on the sponsorship of radio, television, on-demand audiovisual services and programmes, also on sponsorship in Norsk rikskringkasting AS.
+@@ 40 § 3-6
+# Product placement in broadcasting and on-demand audiovisual services
+Product placement in broadcasting and on-demand audiovisual services is prohibited in news and current affairs programmes, consumer programmes, religious programmes and children's programmes.
+Product placement is prohibited in programmes produced or commissioned by NRK or associated undertakings.
+The King may issue regulations on product placement.
+@@ 41 § 3-7
+# Requirements for programmes containing product placement
+Programmes that contain product placement shall meet the following requirements:
+a. The content of the programme and its organisation in a programme schedule in the case of broadcasting or in a catalogue in the case of on-demand audiovisual services shall under no circumstances be influenced in such a way that it affects the responsibility and editorial independence of the broadcaster or the service provider.
+b. The product placement shall not directly encourage the purchase or rental of goods or services, including by containing special promotional references to such goods or services.
+c. Product placement shall not give the product or service concerned undue prominence.
+d. To avoid the public being misled, programmes that contain product placement shall be identified in a clear and neutral manner at the beginning and end of the programme, and when the programme resumes after an advertising break.
+e. Programmes produced or commissioned by service providers under Norwegian jurisdiction or associated undertakings may not contain product placement of products or services that are of particular interest to children or of weapons, models of weapons or toy versions of weapons.
+f. Programmes produced or commissioned by broadcasting undertakings under Norwegian jurisdiction or associated undertakings may not contain product placement financed by political party organisations.
+The requirement in letter d does not apply to programmes that are neither produced nor commissioned by the service provider or associated undertakings.
+@@ 42 § 4-1
+# Scope
+Cable networks that are limited to 25 buildings and/or 100 households are not covered by the provisions of this chapter.
+@@ 43 § 4-1a
+# Transmission of television and on-demand audiovisual services from other EEA States
+A service provider that is established in another EEA State has the right to transmit television or on-demand audiovisual services to Norway within the fields coordinated by Directive 2010/13/EU, unless otherwise provided by this Act or another Act.
+@@ 44 § 4-2
+# Right to transmit
+The transmission of lawful broadcasting in broadcasting networks may take place without a separate licence.
+Agreements on the retransmission of broadcasting from satellite shall contain a clause stating that Norwegian cable networks may join the agreement on equal terms.
+Whoever owns or has at their disposal a network that can transmit broadcasting may transmit information on the operation of the installation or the programmes offered.
+@@ 45 § 4-3
+# Must-carry obligation, etc.
+The King may by regulations lay down rules that certain broadcasts shall be transmitted in networks that can transmit broadcasting.
+Rules on the must-carry obligation shall be reasonable, proportionate, transparent and necessary to achieve clearly defined objectives in the public interest.
+The King may issue rules on the further conditions for the transmission. The Norwegian Media Authority may in special cases reduce the number of broadcasts subject to the must-carry obligation.
+The cable owner or whoever has the cable network at their disposal shall, under rules issued by the King, transmit announcements from a government authority when this is of material importance.
+@@ 46 § 4-4
+# Choice of broadcasts
+The subscribers may decide which broadcasts shall be retransmitted in the cable network in addition to broadcasts subject to the must-carry obligation on the basis of § 4-3.
+The cable owner or whoever has the cable network at their disposal shall inform the subscribers of available broadcasts and the conditions for reception and transmission.
+The King may by regulations issue rules on the procedure, etc. for the choice of broadcasts.
+@@ 47 § 4-5
+# Orders to temporarily prevent or impede access to harmful or unlawful content, etc.
+The Norwegian Media Authority may issue orders to temporarily prevent or impede access to foreign television channels that:
+a. transmit advertising in contravention of Norwegian law
+b. transmit content that may be harmful or seriously harmful to minors, unless it has been ensured by the choice of time of transmission or by suitable technical measures that minors are protected against such content
+c. transmit programmes that Norwegian courts have found to be contrary to the Penal Code § 185
+d. are established in another EEA State in order to circumvent provisions that would otherwise have applied if the television company had been established in Norway.
+The first paragraph letter a does not apply to television channels offered by service providers that are established in other EEA States or states that have ratified the Council of Europe Convention on Transfrontier Television. The provision nevertheless applies to television channels offered by service providers that are established outside the EEA and that have ratified the Council of Europe Convention on Transfrontier Television if the channel transmits advertising that is specifically and regularly directed at Norwegian viewers.
+Orders under the first paragraph may be issued to whoever owns or has at their disposal a network that transmits television channels as mentioned in the first paragraph. The decision shall state which television channels the order applies to, and where necessary which content is more specifically covered by the order.
+The Norwegian Media Authority may issue regulations or make individual decisions prohibiting the sale, rental or marketing of devices or services whose purpose is essentially to give access to television channels or content as mentioned in the first paragraph letter c or d.
+The King issues regulations on procedures, etc. in connection with orders under the first paragraph and prohibitions under the fourth paragraph.
+@@ 48 § 4-6
+# Right of appeal, appeals body
+Subscribers, the cable owner or whoever has the cable network at their disposal may appeal against decisions concerning the retransmission of broadcasting under the provisions of this chapter, including the choice of broadcasts, to the Norwegian Media Authority.
+The parties shall comply with orders and decisions from the Norwegian Media Authority.
+The King issues by regulations further rules on time limits for appeals, limitations on the right of appeal, the appeals body and the procedure for appeal cases.
+@@ 49 § 4-7
+# Orders to prevent or impede access to unlawful marketing of gambling, etc.
+The Norwegian Media Authority may issue orders to prevent or impede access to marketing on television or in on-demand audiovisual services that is in contravention of the Gambling Act § 6 second paragraph letter a. Orders may be issued to whoever owns or has at their disposal a network that transmits television or on-demand audiovisual services in which such marketing is included. The decision shall specify which marketing is covered by the order, and which television channels or on-demand audiovisual services the order applies to.
+Before an order is issued under the first paragraph, the Norwegian Media Authority shall assess whether the considerations in favour of issuing an order outweigh the disadvantages the order will entail. An order shall not be issued when the Norwegian Media Authority finds that it would be disproportionate.
+Before an order is issued, the Norwegian Media Authority shall obtain an advisory opinion from the Norwegian Gambling Authority, assessing whether specified marketing transmitted on television or in on-demand audiovisual services is in contravention of any of the provisions mentioned in the first paragraph first sentence.
+The King may issue regulations on orders under the first paragraph, including on the procedure in cases concerning orders.
+@@ 50 § 4-8
+# Requirement of consent for overlays for commercial purposes, etc.
+Television and on-demand audiovisual services may not be provided with overlays for commercial purposes or be modified without the consent of the service provider.
+The King may issue regulations on overlays for commercial purposes and modifications of television broadcasts and on-demand audiovisual services, for example exceptions from the requirement of consent under the first paragraph.
+@@ 51 § 5-1
+Any natural or legal person whose legitimate interests have been infringed by the assertion of incorrect factual information in a broadcast programme shall have the right to rectify the assertions. A claim for rectification must be submitted to the broadcaster concerned within three months from the day on which the programme was transmitted. A claim for rectification may be rejected if it would involve a criminal act or cause the broadcaster to incur liability.
+The right under the first paragraph applies in relation to broadcasters under Norwegian jurisdiction.
+@@ 52 § 5A-1
+# Jurisdiction
+The King may issue regulations on when a video-sharing platform provider is subject to Norwegian jurisdiction.
+@@ 53 § 5A-2
+# Duty to register
+Video-sharing platform providers under Norwegian jurisdiction have a duty to register with the Norwegian Media Authority. The King may issue regulations on the duty to register.
+@@ 54 § 5A-3
+# Protection of minors against harmful and seriously harmful content
+Video-sharing platform providers shall take appropriate measures to protect minors against harmful and seriously harmful content in audiovisual programmes, user-generated videos, advertising, sponsorship and product placement in the video-sharing platform service.
+The King may issue regulations on the protection of minors against harmful and seriously harmful content in video-sharing platform services, for example on the use of personal data concerning minors.
+@@ 55 § 5A-4
+# Protection of the general public against unlawful content
+Video-sharing platform providers shall take appropriate measures to protect the general public against audiovisual programmes, user-generated videos and advertising, product placement and sponsorship in the service that have content contrary to the Penal Code §§ 136 letter a, 183, 185, 263 and 311.
+@@ 56 § 5A-5
+# Advertising, sponsorship and product placement marketed, sold or arranged by video-sharing platform providers
+§ 3-1 first paragraph and §§ 3-3, 3-4, 3-6 and 3-7 apply correspondingly to advertising, sponsorship and product placement that are marketed, sold or arranged by video-sharing platform providers and that are included in or accompany audiovisual programmes or user-generated videos.
+The King may issue regulations on advertising, sponsorship and product placement that are marketed, sold or arranged by video-sharing platform providers.
+@@ 57 § 5A-6
+# Advertising, sponsorship and product placement marketed, sold or arranged by parties other than video-sharing platform providers
+Video-sharing platform providers shall take appropriate measures to ensure that advertising, sponsorship and product placement that are marketed, sold or arranged by parties other than the providers, and that are included in or accompany audiovisual programmes or user-generated videos, meet the requirements in:
+a. § 3-1 first paragraph and §§ 3-3, 3-4, 3-6 and 3-7 of this Act
+b. the Marketing Control Act § 2
+c. the Alcohol Act §§ 9-1 and 9-2 and regulations laid down pursuant to those sections
+d. the Tobacco Control Act §§ 22 and 23 and regulations laid down pursuant to those sections
+e. the Gambling Act § 6
+f. regulations laid down pursuant to the Medicines Act § 19 second paragraph.
+The King may issue regulations on advertising, sponsorship and product placement that are marketed, sold or arranged by parties other than video-sharing platform providers.
+@@ 58 § 5A-7
+# Appropriate measures
+Appropriate measures under §§ 5 A-3, 5 A-4 and 5 A-6 shall be practicable and proportionate and take into account the size and nature of the video-sharing platform service. The measures shall not lead to prior control or upload filtering of content in contravention of the E-Commerce Act § 19.
+The King may issue regulations on which appropriate measures video-sharing platform providers shall take under §§ 5 A-3, 5 A-4 and 5 A-6.
+@@ 59 § 5A-8
+# Out-of-court complaints board
+The Norwegian Media Authority may issue regulations on the establishment of a complaints board for the resolution of disputes between users and video-sharing platform providers concerning appropriate measures that the providers are obliged to take in or pursuant to this Act.
+The complaints board shall act independently when dealing with complaints and may not be instructed.
+The Norwegian Media Authority may issue regulations on the complaints board, including on the composition, competence and organisation of the board.
+@@ 60 § 5A-9
+# Supervision
+The King may issue regulations on supervision of compliance with the provisions of this chapter.
+@@ 61 § 6-1
+# Organisation, ownership, purpose
+Norsk rikskringkasting is a limited liability company. The Act on limited liability companies applies to Norsk rikskringkasting AS unless otherwise provided by this Act.
+The State shall own all shares in Norsk rikskringkasting AS.
+The purpose of Norsk rikskringkasting AS is to carry on public service broadcasting and activities connected with this. NRK may through subsidiaries participate in other activities. The King may by regulations issue further rules on accounting matters between Norsk rikskringkasting AS and subsidiaries.
+@@ 62 § 6-1a
+# Prior approval of new services in the public service broadcasting remit
+The Norwegian Media Authority decides whether permission shall be given to include new services in the public service broadcasting remit of Norsk rikskringkasting AS.
+Only services that meet democratic, social and cultural needs in society may be approved.
+The King may issue further rules on the scheme, including on the cases in which the requirement of permission applies.
+@@ 63 § 6-2
+# The board
+The board has no authority in day-to-day programme activities.
+@@ 64 § 6-3
+# The Director-General of Broadcasting
+The Director-General of Broadcasting is the chief executive officer of Norsk rikskringkasting AS and is responsible for the day-to-day programme activities.
+The Director-General of Broadcasting takes part in the discussions of the Broadcasting Council. The Director-General of Broadcasting may also take part in the discussions of the district programme councils.
+@@ 65 § 6-4
+# Financing, etc.
+The activities of Norsk rikskringkasting AS are financed by government grants, sales revenues, etc. The activities may not be financed by advertising on NRK's public service channels or teletext.
+@@ 66 § 7-1
+# Task of the Broadcasting Council
+The Broadcasting Council shall discuss and give its opinion on the main lines of the programme activities of Norsk rikskringkasting.
+The Broadcasting Council shall give its opinion on the programme matters that the Director-General of Broadcasting submits to it, among other things on the basis of communications received from the public about the programme activities, or that the Broadcasting Council finds reason to take up.
+The King may issue regulations on the Broadcasting Council.
+@@ 67 § 7-2
+# Composition of the Broadcasting Council
+The Broadcasting Council consists of 14 members with personal deputy members. The Storting appoints ten members, one of whom is the chair of the Sami Programme Council. The King appoints four members, including the chair and the deputy chair.
+The members' term of office is four years. A member may be reappointed for only one term.
+The members of the Broadcasting Council shall represent different age groups and all parts of the country. The Council shall have expertise and experience in the media field.
+@@ 68 § 7-3
+# The district programme councils
+The district programme councils shall give their opinion on the main lines of the programme activities at the district offices and on the programme matters that the Director-General of Broadcasting or the head of the district office submits or that the council finds reason to take up.
+The Director-General of Broadcasting and the head of the district office may obtain the council's opinion on administrative and financial matters.
+There shall be a district programme council for each district office.
+The district programme council shall have five members with personal deputy members appointed by the county council for four years. A member may be reappointed for only one term. The King issues rules on the appointment and composition of district programme councils where a district office covers several counties.
+The King may issue further rules on the tasks and working methods of the district programme councils.
+@@ 69 § 8-1
+# Right to a broadcasting receiver
+Everyone has the right to have a broadcasting receiver.
+Transfer of a receiver that took place before 1 December 2019 shall be reported to Norsk rikskringkasting.
+@@ 70 § 8-2
+# Import and sale, etc. of broadcasting receivers
+Import and domestic sale, rental or lending of broadcasting receivers, including aerials, that took place before 1 December 2019 shall be reported to Norsk rikskringkasting. The King issues regulations on the duty to report and exceptions from the duty to report for those who became liable to pay the fee before 1 January 2020.
+@@ 71 § 8-3
+# Broadcasting fees and additional fees
+The King issues regulations on the collection of the broadcasting fee, additional fee and interest for those who became liable to pay the fee before 1 January 2020.
+The King may by regulations or individual decision grant full or partial exemption from the broadcasting fee, additional fee and interest when special reasons so warrant.
+@@ 72 § 8-4
+# Charge for and recovery of fees, etc.
+Broadcasting fees and additional fees that are due are secured by a charge on the broadcasting receiver and accessories or parts for it. The charge takes priority over all other rights in the item even if it is transferred to a new owner, but such that the Act of 2 June 1978 no. 37 on the good faith acquisition of movable property applies. If the charge lapses pursuant to the Act on the good faith acquisition of movable property, the charge is transferred to a new receiver, etc. that the debtor acquires. This charge nevertheless ranks behind a valid vendor's charge.
+In addition to being a basis for enforcement by forced sale under the Enforcement Act chapter 8, a secured claim that is due is a basis for enforcement by delivery under the Enforcement Act chapter 13. The receiver, etc. may in that case be sold to cover the secured claim in the manner decided in regulations issued by the King.
+Broadcasting fees and additional fees are otherwise a basis for enforcement by attachment.
+Claims as mentioned in the third paragraph are collected by the Norwegian Collection Authority unless the Ministry decides otherwise.
+@@ 73 § 8-5
+# Information on customer relationships
+Whoever for consideration offers television broadcasts by broadcasting or transmission of broadcasting has a duty to give Norsk rikskringkasting AS information on the name, address and date of birth of their customers. The duty applies only to customer relationships entered into before 1 January 2020.
+Norsk rikskringkasting AS may use the information only for checking against its own register of those who pay the broadcasting fee. Norsk rikskringkasting shall ensure that access to the information is limited to employees with an official need for such access.
+The King may by regulations issue further rules on the duty to provide information under this section and on the use of the information by Norsk rikskringkasting AS.
+@@ 74 § 9-1
+# Prohibition against broadcasting, etc.
+It is prohibited to establish or operate broadcasting from ships, aircraft or the like and from installations of any kind on the high seas or in the airspace above, if the transmission is suitable for reception in Norway, Denmark, Finland or Sweden or in another country that is a party to the European Agreement of 22 January 1965 for the prevention of broadcasts transmitted from stations outside national territories, or if it interferes with radio reception there. Radio reception covers broadcasting activities as well as radio navigation, air navigation, etc.
+@@ 75 § 9-2
+# Prohibition against complicity, etc.
+It is prohibited to contribute to ships, aircraft or the like or installations and devices of any kind that are used or are intended to be used for broadcasting on the high seas or in the airspace above, passing through or staying in Norwegian territory – including the territorial sea and the territorial airspace –, even if the transmissions are not of the kind mentioned in § 9-1. The prohibition does not apply when in an emergency it is absolutely necessary to enter Norwegian territory in order to save human life, a vessel or cargo.
+@@ 76 § 9-3
+# Regulations prohibiting complicity
+The King may by regulations prohibit complicity in Norwegian territory – including the territorial sea and the territorial airspace – in broadcasting on the high seas or in the airspace above, thus prohibiting the establishment or operation of an office for such activities, the provision of financial or technical assistance, the conduct of advertising or the placing of advertisements and the supply or transport of equipment, materials, audio tapes or the like.
+Regulations mentioned in the first paragraph may also prohibit complicity outside Norwegian territory, in so far as it concerns activities that are prohibited under § 9-1.
+@@ 77 § 10-1
+# Penalties
+Any person who intentionally or negligently, grossly or repeatedly contravenes the provisions of § 2-1 first or third paragraph, § 2-4, § 3-1 second paragraph, § 4-5 first paragraph letters b and d, and chapter 9 or regulations or individual decisions issued on the basis of these provisions shall be punished by fines or imprisonment for up to 6 months.
+If the contravention was committed to promote the interests of the enterprise or the enterprise has benefited from the contravention, this should be regarded as an aggravating circumstance in sentencing under the first paragraph.
+Contravention of provisions laid down in or pursuant to chapter 9, cf. § 10-1 first paragraph, may be punished notwithstanding the limitations that follow from the Penal Code §§ 4-8 and the Criminal Procedure Act § 65 no. 5 But only a person who is a national of or resident in Norway, Denmark, Finland or Sweden may be punished for contravention of regulations issued on the basis of § 9-3.
+@@ 78 § 10-2
+# Warning
+When provisions or conditions laid down in or pursuant to this Act have been contravened, the supervisory authority may give the party responsible for the contravention a warning.
+@@ 79 § 10-3
+# Administrative fine.
+In the event of contravention of the provisions of §§ 2-1 to 2-11, §§ 2-13 to 2-19, chapter 3, §§ 5 A-2, 5 A-5, 6-4, 8-1 and 8-2 or regulations or individual decisions laid down pursuant to these provisions, the supervisory authority may impose on the party responsible for the contravention an administrative fine calculated under rules laid down by the King.
+The King may issue regulations on an increased fine for repeated contravention. The Norwegian Media Authority may waive an administrative fine that has been imposed if special reasons connected with its imposition so warrant.
+An administrative fine that has been imposed is a basis for enforcement by attachment. The King may issue further rules on the implementation of the provisions of this section, including on recovery and on the time limit for payment. It may be laid down that interest shall be paid on an administrative fine that has been imposed.

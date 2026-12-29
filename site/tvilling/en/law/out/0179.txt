@@ -1,0 +1,355 @@
+@@ 0 heading
+Chapter 1. General rules
+@@ 1 heading
+Chapter 2. Licences
+@@ 2 heading
+Chapter 3. Licensing authority
+@@ 3 heading
+Chapter 4. Transport that may be operated without a licence
+@@ 4 heading
+Chapter 5. Public remuneration for scheduled transport
+@@ 5 heading
+Chapter 6. Common provisions
+@@ 6 heading
+Chapter 7. Special powers
+@@ 7 heading
+Chapter 7A. Professional driving permit
+@@ 8 heading
+Chapter 8. Control, sanctions, etc.
+@@ 9 § 1
+# What the Act applies to (scope)
+(1) The Act applies to transport by motor vehicle or vessel in Norway, cf. nevertheless § 10.
+(2) Hovercraft are regarded as vessels under this Act.
+(3) Snowmobiles are not regarded as motor vehicles under this Act.
+@@ 10 § 2
+# Scheduled transport
+(1) Scheduled transport means regular transport of persons on a specific transport route, if the transport is open to all and passengers can board and alight at stopping places that are fixed in advance.
+(2) The following transport shall nevertheless not be regarded as scheduled transport:
+a. transport of persons from a place and back to that place, when the motor vehicle or vessel is not used for transport of others before the whole trip has ended,
+b. transport of persons, provided that at least one overnight stay is included in the overall price and the registered passengers take part in the whole trip from the point of departure to the final destination,
+c. transport including overnight stays which is arranged for regular transport of groups of persons from an area of departure to an area of destination, so that the group that took part in the outward trip does not return, together, to the area of departure until a later trip.
+@@ 11 § 3
+# Exceptions
+In cases of doubt the Ministry may, in regulations or an individual decision, determine what shall be regarded as scheduled transport.
+@@ 12 § 4
+# Licence for passenger transport by motor vehicle registered for more than 9 persons
+(1) Anyone who wishes to operate national or international passenger transport for payment by motor vehicle registered for more than 9 persons must have a licence. The same applies to anyone who carries out passenger transport for payment in a manner similar to a taxi when an offer of transport is directed to the general public in a public place or via digital platforms.
+(2) A licence shall be granted to a person who
+a. operates an actual and permanent enterprise in Norway,
+b. is of good repute,
+c. has satisfactory financial standing, and
+d. has sufficient professional competence.
+@@ 13 § 5
+# Licence for goods transport by motor vehicle
+(1) Anyone who wishes to operate national or international goods transport for payment by motor vehicle, or motor vehicle with a trailer, with a permitted gross weight above a weight limit further determined by the Ministry, must have a licence. The same applies to anyone who carries out goods transport for payment by motor vehicle that is otherwise exempt from the licence requirement pursuant to § 16, when the transport can be regarded as part of a business activity. § 4 second paragraph applies correspondingly.
+(2) Vans, lorries, combined vehicles and tractor units permitted for use on public roads are regarded as motor vehicles under the first paragraph.
+@@ 14 § 6
+# Needs-tested licence for scheduled passenger transport by motor vehicle
+(1) Anyone who wishes to operate scheduled passenger transport for payment by motor vehicle must, in addition to a licence under § 4 first paragraph, have a separate licence for scheduled transport.
+(2) A licence for scheduled passenger transport over a certain distance shall not be needs-tested. The Ministry shall determine in regulations the lower limit for scheduled passenger transport that shall not be needs-tested. The lower limit may not be set lower than 80 km. The Ministry may determine in regulations that particular forms of scheduled passenger transport shall not be needs-tested, regardless of the length of the route.
+(3) Administration companies as mentioned in § 23 do not need a licence.
+(4) Anyone who has a scheduled transport licence may at the same time and with the same motor vehicle carry out goods transport without a separate licence for transport of goods.
+@@ 15 § 7
+# Needs-tested licence for scheduled passenger transport by vessel
+(1) Anyone who wishes to operate scheduled passenger transport for payment by hovercraft, or by another vessel of more than 8 m in length corresponding to 4 gross tonnage, must have a scheduled transport licence. § 4 second paragraph letters b and c and § 6 third paragraph apply correspondingly.
+(2) A scheduled transport licence is nevertheless not needed for:
+a. Transport between Norway and other countries that carries persons between places in Norway.
+b. Transport of up to 12 persons, provided that a passenger certificate is not required under the Act on ship safety and security (Ship Safety and Security Act).
+@@ 16 § 8
+# Award of licences by competition
+(1) When remuneration or an exclusive right is given on the award of a licence, a competition shall be used to the extent that this follows from this Act, the Act of 4 December 1992 no. 121 on the free exchange of services in maritime transport § 1 third paragraph, the Act of 17 June 2016 no. 73 on public procurement and regulations issued on the basis of these Acts.
+(2) The rules in the Working Environment Act §§ 16-2 to 16-7 on the rights of employees on transfer of an undertaking apply correspondingly when the licence is awarded by competition, if the activity after the competition is operated with the same type of means of transport as before.
+(3) The licensing authority shall inform those who wish to take part in the competition of how many employees the enterprise that now holds the licence has connected with the scheduled service to which the competition applies, and of their age, seniority and pay and working conditions.
+(4) The licensing authority may require the information mentioned in the third paragraph from the holder of a licence under §§ 6 or 7.
+(5) Anyone who is awarded a licence through a competition must undertake to ensure that the employees who work directly on performing the contract have pay and working conditions that are not poorer than what follows from the applicable nationwide collective agreement, or what is otherwise normal for the place and occupation concerned. A corresponding duty also applies to subcontractors.
+(6) The second to fifth paragraphs also apply when a competition is carried out by an administration company on behalf of the licensing authority.
+(7) The Ministry may issue further regulations on competition.
+@@ 17 § 9
+# Licence for non-scheduled passenger transport by motor vehicle registered for up to 9 persons
+(1) Anyone who, for payment and with the aim of making a profit, wishes to operate non-scheduled passenger transport by motor vehicle registered for up to 9 persons must have a taxi licence. § 4 second paragraph letters a to d apply correspondingly. The licence requirement also applies to anyone who carries out passenger transport for payment in a manner similar to a taxi when an offer of transport is directed to the general public in a public place or via digital platforms. The licence requirement under the third sentence applies even if the person carrying out the transport does not aim to make a profit.
+(2) The holder of a licence under this provision shall be affiliated to a taxi dispatch centre. A licence holder may not be affiliated to more than one centre. The licence holder shall report to the centre the information that the centre needs in order to fulfil its duties under §§ 9 d to 9 e of this Act. The licence holder shall ensure that payment for all taxi transport requiring a licence is recorded in a taximeter at a taxi dispatch centre to which the licence holder is affiliated. The licensing authority may grant exemption from the requirements in this paragraph on conditions further determined by the Ministry in regulations.
+(3) The licensing authority may order that taxi driving within a municipality shall be operated with motor vehicles that have an upper limit for environmentally harmful emissions. A time limit of at least four years shall be set for meeting the requirements. The licensing authority shall issue regulations on the upper limit for environmentally harmful emissions.
+(4) The holder of a licence under this provision shall log every taxi trip with its start and end point by means of a module with a satellite-based communication system (GNSS) for continuous recording and logging of the geographical position of the taxi. The information shall be stored for 60 days. The Ministry may issue further rules on logging in regulations.
+(5) The Ministry may issue regulations on how a motor vehicle shall be equipped, including requirements for a taximeter or other control equipment, when it is used for transport requiring a licence under this section.
+(6) The Ministry may designate an enforcement body to supervise compliance with the rules on control equipment, etc.
+@@ 18 § 9a
+# Taxi services in the single-trip market
+(1) The county authority shall assess whether there is a satisfactory taxi service in the single-trip market in the county as part of a comprehensive transport service.
+(2) The county authority may implement measures to ensure the extent, quality and price of the taxi services in the single-trip market if this is necessary to ensure a satisfactory transport service.
+(3) When the county authority and other public purchasers enter into contracts for taxi services, they shall assess and take into account the effects that the contract will have on other parts of the taxi service and other parts of the transport service. Before a contract is put out to tender, other public purchasers in the areas to which the contract applies shall be consulted.
+@@ 19 § 9b
+# Exclusive rights for taxi transport
+(1) The county authority may award remuneration or an exclusive right for offering taxi services when this is necessary to ensure a satisfactory taxi service in the single-trip market in all or parts of the county. Remuneration and an exclusive right may be combined. The county authority shall lay down the decision on the use of an exclusive right in regulations.
+(2) The county authority shall limit the remuneration or the exclusive right to a precisely defined area.
+(3) The Ministry may, on the basis of population size and population density, determine in regulations areas where the county authority may award an exclusive right.
+(4) The award of an exclusive right or remuneration as compensation for a public service obligation shall take place through open and verifiable processes based on objective and transparent criteria.
+(5) The county authority may award an exclusive right for a period of up to five years.
+(6) The county authority may make an exclusive right applicable to taxi services in the single-trip market and the contract market.
+(7) Taxi licence holders who have an exclusive right may carry out assignments from the exclusive right area to any place within or outside the exclusive right area.
+(8) Taxi licence holders who do not have an exclusive right may not carry out taxi transport within areas where the county authority has awarded an exclusive right. A taxi licence holder who does not have an exclusive right may nevertheless transport passengers into the exclusive right area. The holder may also transport passengers from an exclusive right area to a place outside the exclusive right area if the transport has been booked in advance.
+(9) The county authority may, in an individual decision or regulations, give others than the holder of the exclusive right a right to drive in the exclusive right area.
+(10) The Ministry may lay down further rules on exclusive rights in regulations.
+@@ 20 § 9c
+# Licence to operate a taxi dispatch centre
+(1) Anyone who wishes to operate a taxi dispatch centre must have a licence. A licence shall be granted to applicants who meet the requirements in § 4 second paragraph letters a to c.
+(2) The taxi dispatch centre shall have a general manager.
+@@ 21 § 9d
+# Duties of the taxi dispatch centre to collect, store and submit information
+(1) The taxi dispatch centre shall have information on:
+a. licence holders who are affiliated to the centre,
+b. drivers who are employed by affiliated licence holders,
+c. taxis that are affiliated to the centre and the registration numbers of the taxis,
+d. taximeters that are installed in the taxi, including serial numbers,
+e. the number of taxis that are available to the centre at any time and which geographical areas the taxis cover,
+f. those taxis at the disposal of the affiliated licence holders that are adapted for persons with disabilities.
+(2) The taxi dispatch centre shall continuously and digitally collect and store information on position data for taxi trips that the taxi licence holder has logged under § 9 fourth paragraph. The centre shall store the information for 60 days.
+(3) The taxi dispatch centre shall continuously and digitally collect and store the information required on the basis of the Act of 19 November 2004 no. 73 on bookkeeping for the licence holders who are affiliated to the centre. The centre shall store the information for five years after the end of the financial year.
+(4) The taxi dispatch centre shall continuously and digitally collect and store the price of taxi transport in areas where a maximum price has been set on the basis of the Act of 11 June 1993 no. 66 on price measures for the licence holders who are affiliated to the centre.
+(5) The administrative systems of the taxi dispatch centre shall undergo a system audit every year to ensure data security and data quality. The system audit shall be documented by an independent auditor's statement or through an approved certification scheme.
+(6) The taxi dispatch centre shall, when the authorities so request, submit the information that follows from the first to fifth paragraphs.
+(7) Information mentioned in the first to fifth paragraphs shall be stored in the EEA and be available to the authorities in the format they require.
+@@ 22 § 9e
+# Complaints scheme and services for persons with disabilities, etc.
+(1) Every taxi dispatch centre shall have a complaints scheme. Customers and others with an interest in complaining may complain about the price and quality of the services of both the centre and the taxi licence holder. The taxi dispatch centre shall ensure that the customer is informed of the right to complain, and that the complaint may be sent to the Norwegian Consumer Authority if the customer's complaint is not upheld.
+(2) The taxi dispatch centre shall ensure that a sufficient proportion of the taxis that are affiliated to the centre are designed or equipped for transport of persons with disabilities in accordance with the applicable provisions on technical requirements for universal design of motor vehicles in transport requiring a licence.
+(3) If there are several centres in the same area, they may cooperate on fulfilling the duties in the second paragraph.
+(4) A taxi dispatch centre that wishes to operate in several counties shall send notification of this to the county authorities concerned.
+@@ 23 § 9f
+# Internal control and supervision
+(1) The taxi dispatch centre shall ensure that internal control is introduced and exercised in its own enterprise and in the enterprises of the licence holders who are affiliated to the centre. The internal control shall be carried out in cooperation with affiliated licence holders, employees and their representatives.
+(2) The internal control shall ensure that the activities of the licence holders and the centres are planned, organised, performed and maintained in accordance with requirements laid down in or pursuant to the rules in force for licence holders, centres and their employees.
+(3) The county authority shall carry out the necessary supervision of compliance with the provisions on internal control laid down in or pursuant to this Act. The county authority may make a decision ordering rectification where the centre does not meet requirements or comply with the duties that follow from this provision or regulations on internal control in taxi enterprises. A time limit shall be set for rectification. If the order is not complied with, the licence may be withdrawn.
+@@ 24 § 9g
+# Exemption from the duties of the centres
+The licensing authority may grant the centres exemption from the duties under §§ 9 d and 9 e.
+@@ 25 § 9h
+# Order for rectification
+The licensing authority may make a decision ordering rectification where the centre does not meet requirements and comply with duties that follow from §§ 9 c, 9 d and 9 e. A time limit shall be set for rectification. If the order is not complied with, the licence may be withdrawn.
+@@ 26 § 9i
+# Regulations on taxi dispatch centres
+The Ministry may issue further regulations on the requirements for taxi dispatch centres and the duties of the centres under this Act.
+@@ 27 § 10
+# Transport by motor vehicle to or from other countries, etc.
+(1) Anyone who has a place of business in Norway and who wishes to carry out transport of persons or goods for payment to or from other countries must have the right to carry out corresponding transport domestically and must also have special consent from the state concerned if this is required.
+(2) Anyone who has a place of business abroad and who wishes to carry out transport of persons or goods for payment to or from Norway must have special consent from Norway unless otherwise provided by an international agreement to which Norway is a party.
+(3) Anyone who does not have a place of business in Norway may not carry out transport of persons or goods for payment between places in Norway, unless otherwise provided by an international agreement to which Norway is a party. In an individual decision the Ministry may also give consent to such transport for enterprises from countries with which Norway does not have a corresponding agreement.
+(4) The Ministry may in regulations lay down further rules and conditions for transport for payment by motor vehicle to or from Norway, and for transport for payment between places in Norway carried out by anyone who has a place of business abroad.
+@@ 28 § 11
+# Conditions
+The licensing authority may set conditions for the individual licence.
+@@ 29 § 11a
+# Environmental requirements for the purchase of vehicles
+The Ministry may determine in regulations that anyone who has a licence for passenger transport under this Act, or an exemption from the licence requirement, and who receives remuneration or an exclusive right for performing a public service, shall set further specified energy and environmental requirements when purchasing vehicles. The requirement applies to vehicles that are used in the delivery of the public service.
+@@ 30 § 12
+# Licences
+(1) Licences under §§ 4 and 5 are granted by the Norwegian Public Roads Administration.
+(2) Licences under §§ 9 and 9 c are granted by the county authority.
+@@ 31 § 13
+# Needs-tested licence for scheduled passenger transport
+(1) The Ministry grants licences for national road ferries and for scheduled transport that passes through two or more counties.
+(2) With the limitation that follows from the first paragraph, the county authority grants licences for scheduled transport under §§ 6 and 7. The municipality nevertheless grants licences within the municipal boundary when responsibility for public transport has been transferred to the municipality in accordance with the Act on Transfer of Responsibility for Public Transport.
+@@ 32 § 14
+# International transport and cabotage outside the EEA
+(1) Permits under § 10 first paragraph are granted by the Norwegian Public Roads Administration.
+(2) Consent to transport under § 10 second and third paragraphs is given by the Ministry.
+@@ 33 § 15
+# Delegation
+The Ministry may delegate its tasks under this Act to the county authority.
+@@ 34 § 16
+# Own-account transport of goods
+(1) A licence under § 5 is not needed for transport of one's own goods (own-account transport) when the transport is part of another business activity.
+(2) Goods which the person concerned has or gains control over in connection with purchase, sale, loan, hire, manufacture, processing and repair are regarded as equivalent to own goods.
+(3) The first paragraph applies only to goods transport that is an ancillary function in relation to the overall activity of the enterprise, and that is carried out by the owner of the enterprise or an employee of it.
+(4) – – –.
+(5) The first paragraph applies only to motor vehicles that the enterprise owns or has a right to use under a leasing or hire contract, which shall be presented on inspection.
+@@ 35 § 17
+# Transport of mail
+Posten Norge AS does not need a licence for transport of postal items that lies within obligations imposed in the public interest and that follows from the company's licence under the Act of 29 November 1996 no. 73 on the conveyance of nationwide postal items (Postal Services Act). The exemption from the licence requirement applies only to transport that Posten Norge AS carries out with motor vehicles that the company owns or has the right to use under a leasing or hire contract, which shall be presented on inspection.
+@@ 36 § 18
+# Own-account transport of persons
+A licence is not needed when an enterprise transports its own employees to or from the workplace. Likewise, a licence is not needed when a hotel or similar enterprise carries out transport of its own overnight guests. § 16 fifth paragraph applies correspondingly.
+@@ 37 § 20
+# Transport by ambulance
+A licence is not needed for transport of sick or injured persons by an approved ambulance.
+@@ 38 § 21
+# Special transport
+(1) The Ministry may, in regulations or an individual decision, lay down exemptions from the licence requirement or from individual conditions for a licence, for special kinds of transport or motor vehicles, if this is not contrary to an international agreement to which Norway is a party.
+(2) For exemptions from the licence requirement under this section, § 11 applies correspondingly.
+@@ 39 § 22
+# Local scheduled transport
+(1) The county authority is responsible for providing remuneration for scheduled transport that the county authority wishes to establish or maintain within a county, cf. nevertheless § 24.
+(2) Decisions of the county authorities in cases concerning approval of timetables, fares and remuneration may not be appealed to the Ministry.
+(3) The State provides an annual block grant to cover part of the expenses of the county authorities. The grant is distributed through the revenue system for the municipalities and county authorities under rules issued by the King.
+(4) Within the time limits determined by the Ministry, the county authorities shall present budgets and accounts and otherwise provide the information needed for the Ministry's assessment of the future overall need for grants.
+(5) With the limitations that follow from § 8 first paragraph, the county authority determines the form of contract and guidelines that shall apply when entering into contracts on remuneration.
+(6) If responsibility for public transport has been transferred to the municipality under the Act on Transfer of Responsibility for Public Transport, the first to fifth paragraphs apply correspondingly to the municipality.
+@@ 40 § 23
+# Administration company
+(1) The county authority may decide that remuneration for scheduled transport shall go to a company that administers the scheduled services in the county. § 22 fifth paragraph applies correspondingly.
+(2) The first paragraph also applies to the municipality where responsibility for public transport has been transferred to the municipality under the Act on Transfer of Responsibility for Public Transport.
+@@ 41 § 24
+# National road ferries
+The Ministry is responsible for providing remuneration for ferries on national road connections. § 22 fifth paragraph applies correspondingly to the Ministry.
+@@ 42 § 25
+# Granting of licences
+Licences under this Act may be granted to those who meet the requirements set in the Act or in regulations issued on the basis of the Act. A company or other legal person may be granted a licence on conditions further determined by the Ministry.
+@@ 43 § 26
+# Police certificate
+An ordinary police certificate shall be required on application for a licence under this Act, and, after a licence has been granted, after a period of time further determined by the Ministry.
+@@ 44 § 26a
+# Declaration that transport managers are unfit to manage transport enterprises
+(1) The licensing authorities shall declare a transport manager unfit to manage transport enterprises if the transport manager no longer meets the requirement of good repute. The declaration shall state that it applies for the period during which the requirement of good repute is not met.
+(2) The Ministry may issue further regulations on the declaration of unfit transport managers.
+@@ 45 § 27
+# How long a licence is valid
+(1) Licences under §§ 4, 5 and 9 are valid for ten years.
+(2) Licences under § 9 c are valid without limitation in time.
+(3) Needs-tested licences under §§ 6 and 7 are valid for ten years. Where a competition is used for the award of a licence, or when this follows from regulations issued on the basis of this Act, the licence is valid for as long as the contract entered into on the provision of public services is valid. Licences that had been granted when this Act began to apply are valid for the time for which they were granted. The licensing authorities may withdraw a licence before the licence period has expired in connection with the introduction of competition for the route or route area concerned.
+(4) During the licence period the Ministry may make changes to the regulations for activities requiring a licence and to conditions set for a licence. If the licence holder does not wish to continue operations on the new conditions, the holder shall be given a reasonable time to close down the enterprise.
+@@ 46 § 28
+# Transfer of licences, etc.
+A licence holder may not transfer the licence to others without consent from the licensing authority.
+@@ 47 § 29
+# Revocation of licences
+(1) The licensing authority may revoke a licence when the licence holder does not meet the requirements set in regulations and conditions, or does not comply with regulations and conditions that apply to operating the enterprise.
+(2) If the licence holder dies, the person who has control of the holder's estate shall immediately send notification of the death to the authority that granted the licence. The same shall be done if the licence holder goes bankrupt. When a licence holder dies or goes bankrupt, the licence may be withdrawn without notice. The Ministry may issue further provisions on the winding up of a licence where the licence holder dies.
+(3) When the right to operate an enterprise requiring a licence under the Act has lapsed, the licence holder or the person who has control of the holder's estate shall immediately return the credentials and transport licence plates received from the licensing authority.
+(4) When it has been determined that a licence shall be withdrawn, it may at the same time be decided that the person concerned shall not be given a new licence until after a specified time, regardless of whether that person meets the requirements for being given a new licence.
+@@ 48 § 29a
+# Electronic register of those who hold and those who apply for a licence under this Act
+(1) The Ministry shall establish and operate an electronic register of those who have a place of business in Norway and who hold or apply for a licence under this Act. The register shall contain information connected with licences, including information on the name and legal form of the enterprise, the address of the enterprise, the number of employees, the names of transport managers and the type of licence granted to the enterprise. In addition, the register shall contain information on repute connected with persons and enterprises and information that is used to select vehicles for inspection, cf. regulations issued pursuant to the Road Traffic Act § 19 second paragraph.
+(2) The register shall be linked with the electronic registers in the other EEA countries for the exchange of information on conditions further determined by the Ministry.
+(3) The Ministry may issue further regulations on the register.
+@@ 49 § 29b
+# Processing of personal data
+Public authorities may process personal data, including personal data as mentioned in the General Data Protection Regulation Articles 9 and 10, when this is necessary to perform tasks assigned in or pursuant to this Act. The same applies to companies and other legal persons that perform tasks assigned in or pursuant to the Act, except for personal data as mentioned in the General Data Protection Regulation Article 10.
+Public authorities and companies or other legal persons that have been granted a licence for scheduled passenger transport by vessel pursuant to § 7 of the Act may process personal data when this is necessary to perform tasks in the ticketing of vehicles on ferries. The limitations in the first paragraph second sentence apply correspondingly.
+The Ministry may issue regulations on the processing of personal data, including on the purpose of the processing, which data may be processed, who may process data, conditions for any disclosure, requirements for erasure and further processing for research and statistical purposes.
+@@ 50 § 30
+# Marking of motor vehicles
+The Ministry may issue regulations providing that motor vehicles used for transport requiring a licence shall be marked with a transport licence plate.
+@@ 51 § 31
+# Fees
+(1) The Ministry may determine in regulations that a fee shall be paid for
+a. issue of licence documents, transport licence plates or other documentation under this Act
+b. holding of licence examinations and driver examinations and issue of certificates of competence
+c. carrying out supervision of control equipment, etc.
+(2) The Ministry may also determine in regulations that anyone who operates scheduled passenger transport for payment by motor vehicle and vessel shall pay a fee for connection to and use of electronic support systems for ticketing. The fee shall not exceed the costs of developing and operating electronic support systems for ticketing. In the regulations the Ministry may issue further provisions on the fee scheme, including on the setting and collection of fees.
+@@ 52 § 32
+# Duty to provide statistics, etc.
+(1) Anyone who, in connection with a business or enterprise that he operates, sends or receives goods, and those who operate or directly or indirectly arrange transport of persons or goods for payment, shall provide the information that the Ministry requires in the implementation of this Act.
+(2) The Ministry may issue regulations on statistics for transport requiring a licence and for transport that is exempt from the licence requirement under this Act.
+@@ 53 § 32a
+# Passenger rights
+(1) The Ministry may issue regulations on the implementation and supplementing of rules on bus passenger rights that have been incorporated into the EEA Agreement.
+(2) The Ministry may designate bus terminals that shall offer assistance to persons with disabilities or reduced mobility, and may issue further regulations on such schemes.
+(3) The Ministry may issue regulations on the establishment of a complaints body for resolving disputes between passengers and those who operate scheduled passenger transport by motor vehicle, or others who in connection with such transport have duties towards the passengers. The Ministry may issue regulations providing that the complaints body shall be wholly or partly financed through fees from those who operate scheduled passenger transport by motor vehicle for payment, others who are covered by the scheme, and the complainants. The Ministry may also issue regulations on the collection of fees and regulations as mentioned in the Aviation Act § 10-44 second paragraph first sentence and second sentence nos. 1 to 3 and nos. 5 and 6. The rules in the Aviation Act §§ 10-45 to 10-47 apply correspondingly. The decisions of the complaints body shall not be legally binding.
+(4) The Ministry may determine that anyone who operates scheduled passenger transport for payment by motor vehicle in, to or from Norway, or others who in connection with such transport have duties towards the passengers, shall be covered by the complaints scheme in the third paragraph.
+(5) The Ministry may designate an enforcement body to supervise compliance with rules issued in, or on the basis of, the first to fourth paragraphs. The enforcement body has corresponding powers to conduct examinations, require information from any person, carry out inspections on the service provider's property with assistance from the service provider, make test purchases and obtain confirmation from the service provider on conditions as mentioned in the Marketing Control Act § 34 and § 36 second paragraph.
+(6) The enforcement body may make a decision imposing an order or prohibition if this is necessary to ensure compliance with the rules in the first to fourth paragraphs. For temporary decisions, § 39 of the Marketing Control Act applies correspondingly. The enforcement body may, on conditions corresponding to those mentioned in the Marketing Control Act § 43, make a demand for the removal of digital online content, etc.
+(7) To ensure compliance with decisions made under the sixth paragraph first and second sentences, the enforcement body shall set a coercive fine. The enforcement body may also set a coercive fine for anyone who has a duty to provide information, or to give confirmation as mentioned in the fifth paragraph. Exceptions may be made from the duty to set a coercive fine in special cases. The Marketing Control Act § 41 otherwise applies correspondingly.
+(8) The enforcement body may impose an administrative fine on an enterprise if the enterprise or anyone acting on behalf of the enterprise has acted in breach of the rules in the first to fourth paragraphs. This also applies if the enterprise or anyone acting on behalf of the enterprise does not assist in the carrying out of an inspection on the service provider's property, cf. the fifth paragraph. The Ministry may issue rules in regulations on the assessment of the administrative fine.
+@@ 54 § 33
+# Conditions of carriage
+(1) The Ministry may, in regulations or an individual decision, issue rules on conditions of carriage and on a surcharge for lack of a valid ticket in scheduled transport.
+(2) Travellers on scheduled transport covered by this Act who on inspection cannot present a valid ticket, and who do not pay on the spot the surcharge approved by the Ministry on the basis of the first paragraph, may be detained by the transport company's inspectors for as long as the traveller does not give sufficient information on name, address and date of birth. The right to detain travellers also applies while the information given by the traveller is being confirmed.
+(3) The right to detain travellers under the second paragraph applies only when the right has been approved by the Ministry as part of the company's conditions of carriage.
+(4) A person may not be detained if, in the circumstances, this would be a disproportionate interference.
+(5) Persons under 15 years of age should not be detained.
+@@ 55 § 34
+# Time limit for legal action
+An administrative body that has made a decision under this Act may determine that the time limit for bringing legal action shall be two months from when notification of the decision reached the party concerned.
+@@ 56 § 35
+# Supplementary regulations
+The Ministry shall issue further regulations on each individual licensing scheme and supplementary regulations for the implementation of the Act. The Ministry may in regulations set requirements for activities that are exempt from the licence requirement under this Act.
+The Ministry may in regulations make exceptions from the rules in the Financial Contracts Act § 2-1 for the purchase of tickets for passenger transport.
+@@ 57 § 36
+# Extraordinary circumstances
+When transport considerations under extraordinary circumstances make it necessary, the Ministry may order a licence holder to carry out certain transport tasks. The same applies to others who own or use motor vehicles for goods and passenger transport and vessels subject to tonnage measurement.
+@@ 58 § 37
+# Civil transport preparedness
+The Ministry may issue provisions on civil transport preparedness in peacetime, during emergency preparedness, mobilisation and in war, and in extraordinary crisis situations. The Ministry may also in the provisions make exceptions from the rules in the Act. The Ministry may impose transport preparedness tasks on the county authorities.
+@@ 59 § 37a
+# Scope
+Drivers of taxis, touring coaches and scheduled vehicles must, during passenger transport requiring a licence under §§ 4, 6 and 9, have a professional driving permit in addition to a driving licence.
+The professional driving permit is valid for the whole country and is issued by the chief of police, or the person authorised by the chief of police, where the person concerned lives. A new professional driving permit is not necessary on change of residence.
+A professional driving permit is issued for 10 years. For a person who has reached the age of 60, the professional driving permit is issued for 5 years, but for no longer than until the holder reaches the age of 75. After the age of 70, a valid medical certificate that is not more than 1 year old must be carried for the professional driving permit to be valid. If particular health conditions so indicate, the period for which the professional driving permit is valid shall be set shorter.
+@@ 60 § 37b
+# Application for a professional driving permit, etc.
+An application for a professional driving permit shall be made on the prescribed form. A medical certificate and proof of sufficient professional competence shall be enclosed with an application for a professional driving permit and an application for renewal of a professional driving permit. Proof of sufficient professional competence under the first sentence does not apply on renewal of a professional driving permit issued before 1 July 2020. If renewal of a professional driving permit issued before 1 July 2020 does not take place within one year after the old professional driving permit expires, proof of professional competence for drivers must be enclosed with the application for a new professional driving permit.
+If the holder of a professional driving permit no longer meets the requirements set for sight, hearing and physical mobility, the person concerned has a duty to notify the police.
+The police shall endorse the professional driving permit with any restrictive conditions.
+@@ 61 § 37c
+# Conditions for granting a professional driving permit, etc.
+A person who is to be given a professional driving permit must have reached the age of 20, be of such repute that the police do not find the person concerned unfit to act as a driver, and meet the same health requirements as for a driving licence of classes D and DE. A driver of a taxi must in addition have sufficient professional competence and have held a class B driving licence without interruption for at least two years.
+For foreign nationals, 4 years' residence in Norway is required before a professional driving permit may be issued. The residence requirement nevertheless does not apply to
+a. EEA nationals who present a police certificate from their home state,
+b. foreign nationals from countries outside the EEA who reside in an EEA country and who can present a police certificate and proof of lawful residence from the EEA country,
+c. foreign nationals from countries outside the EEA with previous residence in Norway, where the absence is not of such an extent that a satisfactory check of repute cannot be carried out.
+For third-country nationals who have not been granted a residence permit before entry into Norway, the period of residence shall be calculated from the date on which the application for a residence permit is registered with the immigration authorities. For EEA nationals, and third-country nationals who have been granted a residence permit before entry into Norway, the period of residence is calculated from the time that follows from the Police Databases Regulations § 28-4 second paragraph.
+@@ 62 § 37d
+# Temporary refusal of a professional driving permit
+If a person who does not have a professional driving permit is suspected on reasonable grounds of a criminal offence which may be decisive for the right to be given a professional driving permit, the chief of police or the person authorised by the chief of police may decide that a professional driving permit shall not be issued until the case has been finally decided, but not for more than three months without an order from the district court.
+@@ 63 § 37e
+# Seizure of a professional driving permit
+If the police find that the holder of a professional driving permit is suspected on reasonable grounds of a criminal offence which may lead to loss of the right to drive a motor vehicle in passenger transport for payment, cf. § 37 f second paragraph, a police officer may take the professional driving permit from the holder. The question of maintaining the seizure shall as soon as possible be submitted to an officer belonging to the prosecuting authority. The decision shall be made in writing. If the suspect does not consent to the seizure, the question of continued seizure of the professional driving permit must be sent to the district court for decision within three weeks.
+@@ 64 § 37f
+# Revocation and loss of the right to drive a motor vehicle in passenger transport for payment
+The chief of police or the person authorised by the chief of police may make a decision to revoke the right to drive a motor vehicle in passenger transport for payment if the person concerned no longer meets the requirements under § 37 c.
+If a penalty is imposed on the holder of a professional driving permit, loss of the right to drive a motor vehicle in passenger transport for payment for a specified time or permanently may be determined in the same judgment or by a penalty notice, if general considerations otherwise so require.
+@@ 65 § 37g
+# Surrender of a professional driving permit
+On seizure of a professional driving permit, or revocation or loss of the right to drive a motor vehicle in passenger transport for payment, the holder has a duty to surrender the professional driving permit to the police immediately.
+@@ 66 § 37h
+# Appeals and exceptions
+For decisions made by the police, the National Police Directorate is the appeals body. In an appeal concerning requirements for health and physical mobility for a professional driving permit, the police shall rely on the final decision of the Norwegian Directorate of Health on health matters. If the appeal concerns requirements for physical mobility that have been decided by the Norwegian Public Roads Administration, the police shall rely on the final decision.
+The National Police Directorate may in special cases make exceptions from the rules in this chapter.
+@@ 67 § 37i
+# Shortening on account of subsequent circumstances, etc.
+Revocation of the right to drive a motor vehicle in passenger transport for payment does not prevent the chief of police or the person authorised by the chief of police from issuing a new professional driving permit if the grounds that led to the revocation are no longer present.
+If special grounds so indicate, the chief of police or the person authorised by the chief of police may shorten the period of loss of the right to drive a motor vehicle in passenger transport for payment that has been set by judgment or penalty notice, cf. § 37 f. If particularly strong grounds so indicate, the period may be shortened even if the minimum period under an Act or regulations has not expired.
+@@ 68 § 37j
+# Regulations on professional driving permits
+The Ministry may in regulations issue further rules on professional driving permits.
+@@ 69 § 37k
+# Temporary exception from the residence requirement for displaced persons from Ukraine
+For persons with temporary collective protection under the Immigration Act § 34 who present a police certificate from their home state that clearly appears authentic, the requirement in § 37 c second paragraph concerning period of residence for the issue of a professional driving permit does not apply.
+A professional driving permit for persons with temporary collective protection who have lived in Norway for less than four years applies only to passenger transport by vehicle for passenger transport with more than 8 seats in addition to the driver's seat and a permitted gross weight of more than 5000 kg. The police shall enter a note on the professional driving permit stating which vehicles it applies to.
+A party or other person with a legal interest in appealing may not appeal against a refusal that is based on circumstances concerning the authenticity of the police certificate.
+The police may require persons with temporary collective protection to attend an interview in order to assess whether the conditions under § 37 c first paragraph first sentence are met.
+A professional driving permit issued on the basis of this exception is valid until the holder has lived in Norway for four years, unless otherwise provided concerning conditions relating to age in § 37 a third paragraph. The police shall enter a note on the professional driving permit stating the period for which it is valid.
+@@ 70 § 38
+# Control
+(1) The Norwegian Public Roads Administration and the police have the right to carry out control of compliance with provisions issued in or on the basis of this Act. The Ministry may give employees of other public bodies the right to carry out control under this Act. Control is carried out along the road or at the transport enterprise's place of business.
+(2) During control the control bodies may conduct examinations, require information from any person when the information is necessary to carry out the control, and carry out control at the transport enterprise's place of business with assistance from the enterprise.
+(3) Control under this Act may be carried out by using electronic control tools. Electronic control tools may be used before, during and after control along the road or in control at the transport enterprise's place of business.
+(4) The Ministry may issue regulations on control under this Act.
+@@ 71 § 39
+# Control of own-account transport
+When the control authority so requests, the driver has a duty to give access to the goods compartment, container, tarpaulin cover and the like on a motor vehicle that is exempt from a licence pursuant to §§ 16 and 17.
+@@ 72 § 40
+# Prohibition on using vehicles, confiscation of registration plates and custody
+(1) A person who has authority to carry out control under this Act may, for as long as is found necessary, prohibit the use of a vehicle that is used for transport of persons or goods without the required licence or other approval under this Act. It may be required that goods transported without the required licence be reloaded on the spot.
+(2) A prohibition on using a vehicle may be put into effect on the spot.
+(3) A prohibition under the first paragraph may be secured by confiscating registration plates and the vehicle registration certificate or by using a mechanical or electronic device.
+(4) A vehicle which it is prohibited to use may be taken into custody by the control authority when it considers this necessary. If the vehicle is not collected within three months after the period of prohibition has expired, the vehicle may be sold under the rules in the Road Traffic Act § 37 fifth to eighth paragraphs.
+@@ 73 § 40a
+# Administrative fine
+(1) A person who has authority to carry out control under this Act may impose an administrative fine on anyone who intentionally or negligently breaches provisions laid down pursuant to this Act. When such a breach has been committed by someone who has acted on behalf of an undertaking, an administrative fine may be imposed on the undertaking. This applies even if an administrative fine cannot be imposed on any individual person. Undertaking here means a company, sole proprietorship, foundation, association or other organisation, estate or public enterprise.
+(2) The Ministry may issue regulations on which breaches of rules issued pursuant to this Act shall be capable of leading to an administrative fine. The Ministry may also issue regulations on the setting and implementation of orders to pay an administrative fine, rules on time limits for payment, the size of the fine, interest and an additional fee if an administrative fine is not paid when due, and providing that others than the person on whom the fine has been imposed are also liable for its payment.
+@@ 74 § 40b
+# Administrative fine connected with the award of service concession contracts
+(1) The Ministry may impose an administrative fine on a contracting authority if the contracting authority breaches rules intended to ensure transparency and non-discrimination in the process of awarding concession contracts for transport services under this Act. The administrative fine may be imposed if one of the following conditions is met:
+a. the breach has been established by a legally binding judgment of a Norwegian court,
+b. the breach has been established by a judgment of the EFTA Court, or
+c. Norwegian authorities have admitted the breach after the case has been dealt with by the EFTA Surveillance Authority. If the contracting authority has not had the opportunity to comment on the case before the admission took place, and there is reason to believe that this has affected the admission, the admission may not form the basis for an administrative fine.
+(2) The administrative fine shall not exceed 15% of the contract value.
+(3) In assessing the fine, particular weight shall be given to the contract value, how serious the breach is, whether the contracting authority has committed repeated breaches, the preventive effect of the administrative fine, how far back in time the breach took place, and whether the breach has led to compensation, termination or shortening of the contract.
+(4) The time limit for paying the administrative fine is eight weeks from when the decision was made.
+(5) A decision to impose an administrative fine under this provision shall follow the rules on individual decisions in the Public Administration Act as far as they are appropriate. If a decision on an administrative fine is brought before a court, the court may review all aspects of the case. The court may give judgment on the merits.
+(6) An administrative fine may not be imposed later than three years after the contract was entered into. The time limit is interrupted by the bringing of legal action before a Norwegian court or before the EFTA Court to obtain judgment in the case, or by the EFTA Surveillance Authority raising the case in writing with Norwegian authorities.
+(7) In cases where the Ministry itself or another state body subordinate to the Ministry commits a breach as mentioned in the first paragraph, the Ministry may delegate the power to impose the administrative fine to the Norwegian Public Procurement Complaints Board. A decision of the Norwegian Public Procurement Complaints Board to impose an administrative fine may not be appealed.
+(8) The Ministry may issue regulations on the setting of the administrative fine, including the assessment of the fine, interest and additional fees and the delimitation of which service concession contracts fall under this provision.
+@@ 75 § 41
+# Penalties
+If anyone intentionally or negligently breaches this Act, or regulations or conditions laid down on the basis of the Act, he shall be punished by a fine. An attempt to commit such breaches is also punishable.

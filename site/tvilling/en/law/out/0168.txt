@@ -1,0 +1,267 @@
+@@ 0 § 21-7
+# Contraventions in connection with takeover bids
+(1) The takeover supervisory authority may impose an administrative fine on any person who fails to comply with the takeover supervisory authority's order under § 19-4 cf. § 19-7 tenth paragraph second sentence.
+(2) The provisions of § 21-5 third to fifth paragraphs apply correspondingly, unless otherwise provided.
+(3) The Ministry may lay down supplementary regulations to this provision, including on the size of the fine, limitation, to whom the fine shall accrue, whether it shall constitute grounds for enforcement of attachment, and other rules on collection.
+@@ 1 § 21-8
+# Contravention of the duty to provide information and orders, etc.
+(1) Finanstilsynet may impose an administrative fine on any person who fails to comply with Finanstilsynet's order under § 19-7 fifth, sixth or ninth paragraph.
+(2) The provisions of § 21-5 third to fifth paragraphs apply correspondingly.
+(3) The Ministry may lay down supplementary regulations to this provision, including on the size of the fine, limitation, to whom the fine shall accrue, whether it shall constitute grounds for enforcement of attachment, and other rules on collection.
+@@ 2 § 21-9
+# Conditions for imposing an administrative fine
+(1) Natural persons may only have an administrative fine imposed on them under this chapter for intentional or negligent contraventions.
+(2) § 46 first paragraph of the Public Administration Act applies to undertakings.
+(3) The Ministry may by regulations lay down provisions on a stricter requirement of fault as a condition for imposing an administrative fine.
+@@ 3 § 21-10
+# Calculation of total annual turnover when imposing an administrative fine
+When provisions on administrative fines link the calculation of rates for the administrative fine to the total annual turnover according to the last approved annual accounts, the total turnover of a parent company, or of a subsidiary of a parent company, that is to prepare consolidated accounts under Directive 2013/34 EU, shall be the total annual turnover, or the corresponding income under relevant accounting directives, according to the last available consolidated annual accounts approved by the management of the ultimate parent undertaking.
+@@ 4 § 21-11
+# Limitation, etc.
+(1) The right of Finanstilsynet to impose an administrative fine under this chapter becomes time-barred five years after the contravention has ceased. The time limit is interrupted when Finanstilsynet gives advance notice of or makes a decision on an administrative fine.
+(2) The Ministry may lay down regulations on interest in the event of late payment of an administrative fine and more detailed provisions on limitation.
+@@ 5 § 21-12
+# Temporary prohibition on own-account trading in financial instruments
+(1) If employees of an investment firm intentionally or negligently contravene the provisions mentioned in § 21-1 first paragraph, Finanstilsynet may make a decision that the person concerned shall not, for a period of up to two years, be able to trade for own account in further specified financial instruments or on further specified markets.
+(2) Finanstilsynet may on application make exceptions from the prohibition for further specified trades.
+(3) The right to impose a prohibition under this provision becomes time-barred two years after the contravention has ceased. The time limit is interrupted when Finanstilsynet gives advance notice of or makes a decision on a prohibition on own-account trading.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 6 § 21-13
+# Complicity
+Complicity in contravention of the provisions mentioned in §§ 21-1 to 21-8 may be sanctioned in the same way.
+@@ 7 § 21-14
+# Factors in the imposition of administrative sanctions
+In deciding whether an administrative sanction shall be imposed, and in determining its extent, account may be taken of:
+1. the gravity and duration of the contravention,
+2. the degree of fault of the offender,
+3. the financial strength of the offender, in particular total turnover or annual income and assets,
+4. profit gained or loss avoided,
+5. loss caused to third parties as a result of the contravention,
+6. willingness to cooperate with the authorities,
+7. previous contraventions,
+8. circumstances as mentioned in § 46 second paragraph of the Public Administration Act,
+9. other relevant circumstances.
+@@ 8 § 21-15
+# Penalties
+(1) Any person who intentionally or negligently contravenes the Market Abuse Regulation, cf. § 3-1, Article 14 letter a or b on the prohibition of insider dealing or Article 15 on the prohibition of market manipulation, shall be punished by fines or imprisonment for up to 6 years.
+(2) Any person who intentionally or negligently contravenes the Market Abuse Regulation, cf. § 3-1, Article 14 letter c on the prohibition of unlawful disclosure of inside information, shall be punished by fines or imprisonment for up to 4 years.
+(3) Any person who intentionally or negligently contravenes § 9-1 or §§ 10-9 to 10-17 shall be punished by fines or imprisonment for up to 3 years.
+(4) Punishment by fines or imprisonment for up to 1 year shall be imposed on any person who intentionally or negligently contravenes:
+1. the Market Abuse Regulation, cf. § 3-1, Article 16 on the prevention and detection of market abuse, Article 17 on public disclosure of inside information, Article 18 on insider lists, Article 19 on transactions carried out by persons discharging managerial responsibilities, Article 20 on investment recommendations and statistics, or § 3-7,
+2. the Short Selling Regulation, cf. § 3-5, Articles 5 to 10 on reporting or Articles 12 to 15 on uncovered short selling,
+3. § 4-2,
+4. the Prospectus Regulation, cf. § 7-1, Article 3 on the obligation to publish a prospectus and exemptions, Article 6 on the prospectus, Article 23 on supplements to the prospectus, § 7-5, § 7-7 no. 1 or § 7-10,
+5. § 9-16 first paragraph no. 8, § 9-17, § 9-18 or § 9-23,
+6. §§ 10-3 to 10-5,
+7. § 15-1 eighth paragraph, § 15-3 or § 15-4,
+8. fails to comply with an order or demand under § 19-5 or § 19-7, including when the authority to issue orders has been delegated under § 19-1 fourth paragraph.
+(5) The first to fourth paragraphs apply correspondingly to supplementary regulations to the individual provisions.
+@@ 9 § 21-16
+# Application to acts or omissions abroad
+(1) The provisions of this chapter apply regardless of whether the omissions or acts have taken place abroad, and regardless of whether they have been committed by Norwegian or foreign nationals or undertakings, in the event of contravention of:
+1. the Market Abuse Regulation, cf. § 3-1, when the act or omission concerns:
+a. instruments or products mentioned in Article 2 nos. 1 and 2 of the Market Abuse Regulation that are admitted to trading or for which admission to trading has been applied for on a regulated market, are auctioned on an auction platform, are traded on a multilateral trading facility or an organised trading facility, or for which admission to trading has been applied for on a multilateral trading facility, that operates in Norway,
+b. instruments, products or contracts under Article 2 nos. 1 and 2 of the Market Abuse Regulation whose value depends on or has an effect on instruments as mentioned in letter a,
+c. a benchmark as mentioned in Article 2 no. 2 of the Market Abuse Regulation when the administrator of, or a contributor to, it operates in Norway,
+2. the Short Selling Regulation, cf. § 3-5, or orders issued pursuant to it, when the act or omission has a connection to Norway as mentioned in Article 2 no. 1 letter j of the Short Selling Regulation,
+3. § 3-7 on the prohibition of unreasonable business methods in cases as mentioned in the third paragraph of the provision,
+4. § 4-2 on the duty to disclose major shareholdings in cases as mentioned in § 4-1,
+5. the Prospectus Regulation, cf. § 7-1, when the act or omission has a connection to Norway as mentioned in Article 2 letter m,
+6. § 15-4 on position reporting in cases as mentioned in § 15-5 first paragraph,
+7. provisions under this Act that regulate further specified activities,
+8. other provisions when it is clear that the act or omission is covered by the territorial scope of the rule of conduct.
+(2) The first paragraph applies correspondingly when it otherwise follows from §§ 4 to 8 of the Penal Code or § 1-2 of this Act that the provisions apply to the matter.
+@@ 10 § 22-1
+# Commencement
+The Act enters into force from the time decided by the King. The King may bring the individual provisions into force at different times. The King may determine the time from which the provisions of §§ 5-5 and 5-6 of the Act shall have effect.
+@@ 11 § 22-2
+# Continuation of permits and regulations, etc.
+(1) Permits under the Act of 19 June 1997 no. 79 on securities trading, and under the Act of 29 June 2007 no. 74 on regulated markets and under repealed or amended provisions of this Act, are continued. The undertakings must adapt their activities to the provisions of this Act.
+(2) § 6-6 first paragraph does not apply to shareholders who on the commencement of this Act fell within the exception in § 4-6 second paragraph no. 2 of the Act of 19 June 1997 no. 79 on securities trading and who after stock exchange listing have without interruption owned shares representing more than 40 per cent of the votes.
+(3) § 6-6 second paragraph applies to shareholders who pass the mandatory bid thresholds after the commencement of the Act. § 6-6 second paragraph nevertheless applies to
+1. any person who owns shares representing between 1/3 and 40 per cent of the votes in the company on the commencement of the Act,
+2. any person who before the commencement of the Act has passed the mandatory bid threshold of 40 per cent in a manner that does not trigger a mandatory bid obligation and has therefore not made a mandatory bid,
+3. any person who as at 1 December 1997 owned shares representing between 40 and 45 per cent of the votes, and who has without interruption owned shares representing more than 40 per cent of the votes until the commencement of the Act without making a bid in accordance with the provisions on mandatory bids.
+(4) The Ministry may by regulations lay down further transitional rules.
+(5) Regulations issued pursuant to, respectively, the Act of 19 June 1997 no. 79 on securities trading, the Act of 29 June 2007 no. 74 on regulated markets and pursuant to repealed or amended provisions of this Act, are continued and apply until otherwise decided.
+@@ 12 heading
+Requirements for recreational craft and their equipment
+@@ 13 heading
+Chapter 3 A. Loss of the right to operate, etc.
+@@ 14 heading
+Requirements for owners and operators of small craft
+@@ 15 heading
+Pollution
+@@ 16 § 1
+# Definitions
+In this Act, the following terms mean:
+1. small craft, any floating device that is intended for and capable of moving on water, and that has a maximum length of up to 15 metres;
+2. recreational craft, any floating device that is intended for and capable of moving on water with a maximum length of up to 24 metres, and that is used outside commercial activity.
+@@ 17 § 20
+# Scope of the chapter
+This chapter applies to recreational craft.
+The King may issue regulations on the extent to which the Act and regulations issued pursuant to the Act shall apply to foreign recreational craft in Norway's territorial waters, including at Svalbard and Jan Mayen, in Norway's economic zone and on the Norwegian continental shelf, with the limitations that follow from international law.
+@@ 18 § 21
+# Requirements for the design, manufacture, import and sale of recreational craft
+In order to prevent the use of recreational craft from causing damage to health or environmental disturbance, the King may, pursuant to the Act of 11 June 1976 no. 79 on the control of products and consumer services (the Product Control Act), issue regulations on the design, manufacture, import and sale of recreational craft.
+@@ 19 § 22
+# Protection of the safety and health of persons on board
+On every recreational craft there shall be such equipment and such devices, and such precautions shall have been taken, as are necessary to protect the safety and health of persons on board. It shall in particular be ensured that the danger of fire and explosion is prevented, and that technical devices and equipment on board the vessel are designed, installed and provided with protective devices in such a way that persons on board are protected against injury to life and health.
+The King may issue more detailed regulations on the requirements laid down in the first paragraph.
+@@ 20 § 23
+# Equipment
+All recreational craft shall when under way be equipped with suitable life-saving and flotation equipment for everyone on board.
+The King may issue regulations on life-saving and flotation equipment and on requirements for other equipment, including on:
+1. communication equipment;
+2. fire-extinguishing equipment;
+3. other safety equipment.
+@@ 21 § 23a
+# Use of suitable flotation equipment on board
+In a recreational craft with a length of less than eight metres, everyone shall wear suitable flotation equipment when outdoors in the craft while the craft is under way. Responsibility under the first sentence, cf. § 27 and § 28, rests with the individual who has a duty to wear flotation equipment. For children under 15 years of age, the responsibility rests with the operator of the craft.
+The King may by regulations lay down exceptions from the requirement in the first paragraph, including in situations where safety is generally ensured in another way.
+@@ 22 § 24
+# Navigation
+A recreational craft shall be navigated in such a way that no danger arises to life and health, the environment or material assets.
+The King may issue regulations on:
+1. recreational craft having to be equipped with navigational aids and equipment for use in navigation,
+2. the requirements that shall be set for such equipment, and
+3. the requirements that shall be set for the placement and operation of the equipment.
+4. danger messages, distress messages and distress signals,
+5. rules of the road at sea
+@@ 23 § 25
+# Approval of equipment, etc. Prohibition on transfer of equipment, etc. that is not approved
+The King may by regulations decide that equipment as mentioned in §§ 22 to 24 must be approved in order to be used on board. In the regulations the King may issue more detailed rules on the approval of such equipment.
+The regulations may prohibit or set conditions for the transfer of such equipment if approval is lacking or the equipment can no longer be used on board. Offering the equipment for sale, or hiring it out or lending it for use on board a recreational craft or elsewhere, is regarded as equivalent to transfer.
+The first and second paragraphs apply correspondingly to such devices as are mentioned in § 22.
+@@ 24 § 26
+# Inspection, etc.
+The King designates a public authority that shall ensure that provisions laid down in or pursuant to this chapter are complied with.
+The authority concerned may go on board a recreational craft in order to inspect it. If necessary, craft under way may also be stopped and boarded for inspection.
+The owner or operator of the craft shall assist in the carrying out of the inspection.
+The King may issue more detailed rules on the inspection.
+@@ 25 § 26a
+# Measurement of recreational craft
+The King may issue regulations on the measurement of recreational craft, including on
+a. which recreational craft are subject to compulsory measurement,
+b. who shall carry out the measurement,
+c. documentation concerning measurement,
+d. the duty of the owner of the craft to assist in the measurement,
+e. fees.
+@@ 26 § 26b
+# Requirements for the operator of a recreational craft
+The King may issue regulations providing that the operator of a recreational craft must meet requirements as to minimum age, state of health, training and other qualification requirements, including a boating licence test. The regulations lay down provisions on control of compliance with the requirements, a register of boat operators and on fees.
+@@ 27 § 27
+# Responsibility of the owner and operator of the craft
+The owner of the craft and the operator of the craft are responsible for complying with provisions laid down in or pursuant to this Act, in so far as nothing else follows from the individual provision or the context.
+@@ 28 § 28
+# Penalties
+Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this chapter shall be punished by fines.
+@@ 29 § 28a
+# Loss of the right to operate a recreational craft requiring a boating licence, etc.
+If a penalty is imposed on a person who has the right to operate a recreational craft requiring a boating licence, it may be laid down in the judgment or the penalty notice that the person shall no longer have such a right to operate if the offence is serious and if considerations of safety at sea, the environment or the public interest otherwise so require. A decision as mentioned in the first sentence may provide that the boating licence is withdrawn, or that a person who has no duty to hold a boating licence is given an operating ban.
+Loss of the right to operate shall be set at a minimum of one year. Loss of the right to operate may nevertheless be decided for a shorter period if the loss would otherwise have unreasonable effects or there are other special circumstances.
+A person who loses the right to operate a recreational craft requiring a boating licence shall have passed the boating licence test before the person concerned may operate such a craft again.
+If the police find that the operator or owner of a recreational craft, or the person who on the owner's behalf has control of the recreational craft, is with just cause suspected of a criminal offence that may entail loss of the right to operate a recreational craft requiring a boating licence, a police officer may temporarily revoke the right to operate by seizing the boating licence or by imposing an operating ban on a person who has no duty to hold a boating licence. The question of upholding the temporary loss of the right to operate shall as soon as possible be submitted to an official belonging to the prosecuting authority. The decision shall be in writing. If the suspect does not consent to the temporary revocation of the right to operate, the question must within three weeks be sent to the district court for decision.
+When loss of the right to operate has been decided with final and binding effect, or a decision has been made on temporary revocation of the right to operate a recreational craft and temporary seizure of the boating licence, the holder of the right has a duty to hand in the boating licence to the police immediately.
+The King issues regulations with more detailed rules on the determination of loss or temporary revocation of the right to operate, including what shall be regarded as serious offences, which contraventions give grounds for loss of the right to operate beyond one year, and under what circumstances the right to operate may be lost for less than one year. The King may also issue regulations on the application of the chapter to Svalbard and Jan Mayen.
+@@ 30 § 28b
+# Revocation of the right to operate a recreational craft, etc. on account of special circumstances
+If the holder of the right to operate is not of sober habits or his conduct is otherwise such that he is not considered fit to operate a recreational craft, the chief of police, or the person whom he authorises, may revoke the right to operate a recreational craft requiring a boating licence for a specified time, if considerations of safety at sea, the environment or the public interest otherwise so require.
+@@ 31 § 28c
+# Disqualification period for the right to operate a recreational craft requiring a boating licence
+If a penalty is imposed on a person who does not have the right to operate for a contravention that would have led to loss of the right to operate a recreational craft pursuant to § 28 a, a disqualification period before the person may be given the right to operate shall be laid down in the judgment or the penalty notice. § 28 a second paragraph applies correspondingly to the length of the disqualification period.
+If the person is younger than the lawful minimum age for such a right to operate, the disqualification period runs until at least one year has passed from the day on which the person concerned reaches the minimum age.
+If a person who does not have the right to operate is with just cause suspected of a criminal offence that may be of significance for the opportunity to obtain a boating licence, the chief of police, or the person whom he authorises, may decide that the right to operate may not be acquired before the case has been finally decided, though not beyond three months without an order of the district court.
+The King issues regulations with more detailed rules on the determination of the disqualification period.
+@@ 32 § 29
+# Material scope of the chapter
+This chapter applies to owners and operators of small craft.
+@@ 33 § 30
+# Territorial scope of the chapter
+This chapter applies only to the operation or attempted operation of small craft within the borders of the realm.
+Regulations issued pursuant to § 31 apply on Svalbard and Jan Mayen only when this is expressly provided in the regulations.
+@@ 34 § 31
+# Qualification requirements, etc.
+The provision in § 26 b applies correspondingly to small craft.
+@@ 35 § 32
+# General fitness
+No one who on account of his or her condition must be considered unfit to do so may operate or attempt to operate a small craft. This applies regardless of whether the condition is due to the influence of alcohol or another intoxicating or narcotic substance, illness, fatigue or other circumstances.
+@@ 36 § 33
+# Influence of alcohol on the operator of a small craft
+No one may, under the influence of alcohol or another intoxicating or narcotic substance, operate or attempt to operate a small craft that has:
+1. an engine as its means of propulsion,
+2. sails as its means of propulsion and a maximum length of 4.5 metres or more, or
+3. is used for the commercial carriage of passengers.
+The operator of a small craft as mentioned in the first paragraph is always regarded as being under the influence when he or she:
+1. has an alcohol concentration in the blood that is greater than 0.8 per mille or a quantity of alcohol in the body that may lead to such a high alcohol concentration in the blood, or
+2. has a greater alcohol concentration in exhaled breath than 0.4 milligrams per litre of air.
+Mistake as to the level of the alcohol concentration does not exempt from punishment.
+An operator of a craft who understands or must understand that there may be a police investigation on account of the operation may not consume alcohol or take another intoxicating or narcotic substance in the first six hours after the operation has ended. This prohibition nevertheless does not apply after a blood sample or breath sample has been taken, or the police have decided that such a sample shall not be taken.
+On board small craft used for the commercial carriage of passengers, this provision also applies to others who perform or attempt to perform service that is of material importance for safety at sea. § 144 of the Maritime Code has rules on compulsory abstinence on board such craft.
+@@ 37 § 34
+# Necessity
+The provisions of §§ 31 to 33 do not apply to a person who operates or attempts to operate a small craft in order to save someone's person or property from serious danger, when the circumstances justified the operator of the craft in regarding this danger as particularly significant in relation to the danger that the operation of the craft would entail.
+@@ 38 § 35
+# Use of small craft
+The owner of a small craft has a duty to make sure that the person whom he or she allows to use the craft fulfils the conditions for operating it. The same applies to the person who has control of the craft on the owner's behalf.
+@@ 39 § 36
+# Alcohol test, breath sample, blood sample
+The police may carry out an alcohol test (preliminary breath test) on an operator of a craft when:
+1. there is reason to believe that the operator of the craft has contravened the provisions of § 33,
+2. the operator of the craft, with or without fault of his or her own, is involved in an accident, or
+3. the operator of the craft has been stopped as part of a control of boat traffic.
+If the result of the alcohol test or other circumstances give reason to believe that the operator of the craft has contravened the provisions of § 33, the police may present the operator of the craft for a breath sample, blood sample and clinical medical examination in order to seek to establish the influence. Such presentation shall as a rule take place when the operator refuses to cooperate in an alcohol test.
+Breath samples are taken by the police. Blood samples may be taken by a doctor, publicly authorised nurse or biomedical laboratory scientist. A clinical medical examination is carried out when there is suspicion of influence of substances other than alcohol or when other special reasons so indicate.
+The King issues more detailed provisions on examinations as mentioned in this section.
+@@ 40 § 37
+# Penalties
+Any person who intentionally or negligently contravenes provisions laid down in or pursuant to this chapter shall be punished by fines or imprisonment for up to one year.
+Complicity is not punishable.
+@@ 41 § 38
+# Prohibition of pollution, etc.
+Pollution of the external environment by discharge or dumping from a recreational craft or by incineration of harmful substances or in another way in connection with the recreational craft is prohibited, unless otherwise provided by statute or by regulations laid down pursuant to statute.
+The owner of the craft and the operator of the craft shall ensure that no pollution of the external environment occurs in contravention of the first paragraph, and shall take reasonable measures to limit the effects of pollution.
+The King may issue regulations with more detailed provisions on the prohibition of pollution and on the duties under the second paragraph, including on:
+a. what shall be regarded as harmful substances and as discharge, dumping and incineration,
+b. how recreational craft shall be handled in order to avoid pollution,
+c. which measures shall be put into effect if pollution occurs,
+d. delivery of harmful substances to reception facilities.
+@@ 42 § 39
+# Technical devices and equipment
+The King may issue regulations on how recreational craft shall be fitted out and equipped, so that no pollution occurs in contravention of § 38 first paragraph.
+@@ 43 § 40
+# Use of personal watercraft and similar smaller vessels
+This provision applies to personal watercraft and similar motorised smaller vessels that are designed to carry persons, and that in ordinary usage cannot be described as boats.
+The Norwegian Maritime Authority decides in cases of doubt whether vessels of a certain type are covered by the first paragraph.
+The Ministry may by regulations issue more detailed rules for the use of vessels as mentioned in the first paragraph, including deciding that the use of such vessels is, out of consideration for the environment or safety, not permitted within a certain distance from land, in protected areas and within a certain distance from protected areas. The Ministry may decide that, for delimited areas, organised use of personal watercraft in connection with training and competition is nevertheless permitted within prohibited areas laid down pursuant to the first sentence.
+In special cases where considerations of nature, commercial activity, safety or noise so indicate, the Ministry may by regulations prohibit or restrict the use of vessels as mentioned in the first paragraph in areas other than those mentioned in the third paragraph first sentence. The Ministry's authority under the third paragraph second sentence and the fourth paragraph may be delegated to the municipality.
+Notwithstanding provisions in regulations issued pursuant to the third and fourth paragraphs, the use of vessels as mentioned in the first paragraph is permitted in connection with:
+a. police, rescue and ambulance services, and warden and supervisory services established pursuant to statute,
+b. the exercises, movements and transports of the Armed Forces, and
+c. marine archaeological and other scientific investigations.
+The King may by regulations make exceptions from provisions in regulations issued pursuant to the third and fourth paragraphs for the use of vessels as mentioned in the first paragraph for other transport purposes.
+@@ 44 § 40a
+# Penalties
+Any person who intentionally or negligently contravenes the provisions of § 40 third or fourth paragraph or provisions in regulations laid down pursuant to § 40 third or fourth paragraph shall be punished by fines.
+@@ 45 § 41
+# Supplementary regulations
+The King may by regulations issue more detailed provisions on the supplementing and implementation of this Act.
+@@ 46 § 41a
+# Administrative measures
+If requirements laid down in or pursuant to chapters 3 and 5 have not been complied with, the owner or operator may be ordered to carry out necessary measures within a specified time limit.
+If an order under the first paragraph has not been complied with within the time limit, a decision may be made on a coercive fine to ensure that the order is complied with. The fine begins to run when a new time limit for complying with the order under the first paragraph has expired without it having been complied with.
+The coercive fine may be set as a single amount or as a running fine. In setting the size of the coercive fine, regard shall be had, among other things, to how important the safety and environmental considerations are that the order is to safeguard, and to the costs of complying with the order.
+Coercive fines accrue to the Treasury.
+Coercive fines are collected by the Norwegian Collection Authority.
+The King issues regulations with more detailed provisions on coercive fines, including on the size and duration of the coercive fine and who may make decisions on coercive fines.
+In special cases, a recreational craft may be prohibited from leaving port or other necessary measures may be laid down if the craft clearly constitutes a danger to life and health or the environment. The King issues more detailed regulations on such coercive measures, including on who may make decisions.
+@@ 47 § 42
+The King may issue regulations providing that the imposition of fines on the spot or subsequently for boat traffic offences of a further specified kind may take place by simplified penalty notice according to fixed rates of fines. In such penalty notices, the penal provision and the criminal offence may be described by keywords or in a similar way.
+A penalty notice issued on the spot lapses if it is not accepted immediately. For penalty notices issued subsequently, § 256 no. 5 of the Criminal Procedure Act applies correspondingly. Such a penalty notice lapses if it is not accepted within the time limit. The Ministry may issue more detailed rules on the procedure when the penalty notice is issued subsequently.
+The prosecuting authority may set aside accepted penalty notices in favour of the person charged.
+A police officer or customs officer who does not otherwise have authority to issue penalty notices may be given authority to issue simplified penalty notices.
+The Ministry issues more detailed rules on the use of simplified penalty notices and lays down rates of fines and alternative terms of imprisonment for the various offences that the scheme shall cover.
+@@ 48 § 43
+# Commencement. Transitional provisions
+The Act enters into force from the time decided by the King. The individual provisions may be brought into force at different times.
+The King may issue more detailed transitional provisions.

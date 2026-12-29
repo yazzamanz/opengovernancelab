@@ -1,0 +1,316 @@
+@@ 0 heading
+Commencement, etc.
+@@ 1 heading
+Organisation and tasks of the competition authorities
+@@ 2 heading
+Prohibited restrictions of competition
+@@ 3 heading
+Control of concentrations between undertakings, etc.
+@@ 4 heading
+Price information and public access
+@@ 5 heading
+Procedure for investigations and control
+@@ 6 heading
+Sanctions and coercive fines
+@@ 7 heading
+Appeals board for competition cases
+@@ 8 heading
+Chapter 9 Market investigation
+@@ 9 § 1
+# Purpose of the Act
+The purpose of the Act is to promote competition in order thereby to contribute to the efficient use of society's resources.
+In applying this Act, particular regard shall be had to the interests of consumers.
+@@ 10 § 2
+# Definition of undertaking
+In this Act, undertaking means any entity that carries on private or public commercial activity.
+@@ 11 § 3
+# General exceptions from the Act
+The Act does not apply to terms and conditions of work and employment.
+The King may issue regulations on exceptions from all or parts of this Act for particular markets or industries. The King in Council shall issue regulations on exceptions from §§ 10, 11, 41 and 42 that are necessary to implement the agricultural and fisheries policy.
+@@ 12 § 4
+# Relationship to other Acts
+If a matter that falls within the scope of the Act is also covered by regulatory and control provisions in other Acts, the King may lay down further rules on the delimitation between the areas of authority of the various authorities.
+@@ 13 § 5
+# Territorial scope of the Act
+The Act applies to terms, agreements and actions that are undertaken, have effect or are liable to have effect in the Realm.
+The King may by regulations decide that the Act shall apply to terms, agreements and actions that exclusively have or are liable to have effect outside the Realm.
+The King may by regulations decide to what extent the Act shall apply to Svalbard.
+@@ 14 § 6
+# Duration of individual decisions
+Individual decisions under this Act shall normally apply for a specified period. Individual decisions shall normally not apply for more than five years and never for more than ten years. The period of effect should be stated in the decision.
+The rule in the first paragraph does not prevent individual decisions from being renewed.
+@@ 15 § 7
+# Transfer of confidential information to the competition authorities of foreign states and to international organisations
+In order to fulfil Norway's agreements under international law with a foreign state or international organisation, the Competition Authority may, notwithstanding a statutory duty of confidentiality, give competition authorities in foreign states and international organisations information that is necessary to promote the competition rules of Norway or of the state or organisation concerned.
+When disclosing information under the first paragraph, the Competition Authority shall make it a condition that the information may only be passed on with the consent of the Competition Authority and only for the purpose covered by the consent.
+The second paragraph does not apply to disclosure of information that takes place on the basis of an agreement between the Nordic countries on cooperation in competition cases.
+The King may issue regulations on the transfer of information under the first to third paragraphs.
+@@ 16 § 8
+# Organisation of the competition authorities, etc.
+The competition authorities are the King, the Ministry, the Competition Appeals Board and the Competition Authority.
+The Competition Authority and the Competition Appeals Board are independent administrative bodies that are administratively subordinate to the King and the Ministry.
+The King or the Ministry may not instruct the Competition Authority or the Competition Appeals Board on the handling of individual cases. Nor may the King or the Ministry give the Competition Appeals Board general instructions on how authority under the Act shall be exercised. The King may order the Competition Authority to take up a case for consideration.
+The King or the Ministry may not on their own initiative reverse the decisions of the Competition Authority or the Competition Appeals Board. The Competition Appeals Board may not on its own initiative reverse the decisions of the Competition Authority. The Competition Appeals Board may reverse its own decisions that must be considered invalid.
+The King may lay down further provisions on the organisation and activities of the Competition Authority.
+@@ 17 § 9
+# Tasks of the Competition Authority
+The Competition Authority shall supervise competition in the various markets, among other things by
+a. checking that the prohibitions and requirements of the Act are complied with
+b. making necessary interventions against concentrations between undertakings
+c. implementing measures to increase the transparency of the markets
+d. enforcing Articles 53 and 54 of the EEA Agreement
+e. pointing out effects of public measures that regulate competition, where relevant by putting forward proposals aimed at strengthening competition and facilitating access for new competitors
+f. carrying out market investigations in accordance with chapter 9.
+If the Competition Authority so requires, the body responsible for the measure mentioned in the first sentence letter e shall reply to the Authority within a specified time limit. The reply shall, among other things, give an account of how competition considerations will be safeguarded.
+The Competition Authority has a duty to give undertakings guidance on the understanding of this Act, the scope of the Act and its application in individual cases.
+@@ 18 § 10
+# Agreements between undertakings that restrict competition
+Any agreement between undertakings, any decision made by associations of undertakings and any form of concerted practice that has as its object or effect the prevention, restriction or distortion of competition is prohibited, in particular those that consist in
+a. directly or indirectly fixing purchase or selling prices or other trading conditions,
+b. limiting or controlling production, markets, technical development or investment,
+c. sharing markets or sources of supply,
+d. applying dissimilar conditions to equivalent transactions with trading partners, thereby placing them at a competitive disadvantage,
+e. making the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to normal commercial practice, have no connection with the subject of the contract.
+Agreements or decisions that are prohibited pursuant to this provision shall have no legal effect.
+The provision in the first paragraph does not apply to agreements between undertakings, decisions made by associations of undertakings and concerted practices that contribute to improving the production or distribution of the goods or to promoting technical or economic development, while allowing consumers a fair share of the benefits achieved, and without
+a. imposing on the undertakings concerned restrictions that are not absolutely necessary to attain these objectives, or
+b. giving these undertakings the possibility of eliminating competition in respect of a substantial part of the goods in question.
+The King may by regulations lay down rules on what shall fall within the third paragraph (block exemptions). The Competition Authority may decide that a block exemption shall not be applicable to particular undertakings to the extent that agreements, decisions and concerted practices have effects that are not compatible with the third paragraph.
+@@ 19 § 11
+# Abuse of a dominant position
+Any abuse by one or more undertakings of their dominant position is prohibited.
+Such abuse may in particular consist in
+a. directly or indirectly imposing unfair purchase or selling prices or other unfair trading conditions,
+b. limiting production, markets or technical development to the prejudice of consumers,
+c. applying dissimilar conditions to equivalent transactions with trading partners, thereby placing them at a competitive disadvantage,
+d. making the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to normal commercial practice, have no connection with the subject of the contract.
+@@ 20 § 12
+# Order to bring unlawful conduct to an end, etc.
+The Competition Authority may order undertakings or associations of undertakings that infringe the prohibitions in § 10, § 11 or in regulations pursuant to § 14 to bring the infringement to an end. The order may include any measure that is necessary to bring the infringement to an end. Structural measures may only be ordered if there are no equally effective behavioural measures, or if a behavioural measure would be more burdensome for the undertaking.
+Orders under the first paragraph may be issued even if the Competition Authority imposes an administrative fine on the undertaking under § 29.
+If the undertaking offers remedial measures in a case that may end with a decision under § 12 first paragraph, the Competition Authority may close the case by a decision that makes the measures binding on the undertaking. A decision under the first sentence may be made before the Competition Authority has made a full assessment of whether the condition for intervention in the first paragraph is met. The Competition Authority shall in the decision give an assessment of the undertaking's conduct. Furthermore, it shall be assessed whether, and reasons shall be given why, the measures offered are suitable for and necessary to remedy the competition problems that the Competition Authority has found. The decision shall state that the Competition Authority will not proceed with the case under the first paragraph or § 29 if the measures are implemented. The Competition Authority may, on the proposal of the undertakings, appoint a trustee to assist in the implementation of decisions under the first sentence. The King may in regulations lay down further provisions on the position of the trustee. On appeal against decisions under this paragraph, the Competition Appeals Board may set aside or uphold the Competition Authority's decision.
+The Competition Authority may, on request or on its own initiative, reverse a decision under the third paragraph if
+a. factual circumstances that were material to the decision change,
+b. the undertakings act contrary to the decision, or
+c. the decision is based on incomplete, incorrect or misleading information from the undertakings.
+The Competition Authority may, if there is
+a. reasonable ground to assume that § 10, § 11 or regulations pursuant to § 14 have been infringed, and
+b. a risk that competition will suffer lasting and irreparable harm,
+make an interim decision on an order under the first paragraph. This nevertheless does not apply if the party at whom the decision is directed is caused harm or inconvenience that is clearly disproportionate to the considerations the decision is intended to safeguard. An interim decision shall be made for a limited period, but may be extended if the risk to competition persists.
+@@ 21 § 14
+# Measures to promote competition
+If it is necessary to promote competition in the markets, the King may by regulations intervene against terms, agreements and actions that restrict or are liable to restrict competition contrary to the purpose of the Act.
+@@ 22 § 15
+# Relationship to the EEA Agreement
+The rules in §§ 10 and 11 and in regulations under § 14 apply with the limitations that follow from § 7 of the EEA Competition Act.
+@@ 23 § 16
+# Intervention against concentrations between undertakings, etc.
+The Competition Authority shall prohibit concentrations between undertakings that will significantly impede effective competition, in particular as a result of the creation or strengthening of a dominant position. The prohibition may include supplementary provisions that are necessary for the purpose of the prohibition to be achieved.
+If the Competition Authority finds that remedial measures proposed by the notifying parties will offset the restrictive effects on competition to which the concentration may lead, the Authority shall make a decision on intervention in which the concentration is permitted on these conditions. The Competition Authority may attach obligations to the decision to ensure that the conditions are met.
+If a concentration has been implemented, a prohibition under the first paragraph may include an order to dispose of shares or interests acquired as part of the concentration, or other measures that are suitable for restoring the competitive situation that existed before the concentration was implemented.
+The Competition Authority may appoint a trustee to assist in the implementation of decisions under the first paragraph. On the proposal of the notifying parties, the Authority may appoint a trustee to assist in the implementation of decisions under the second paragraph. The trustee's remuneration is covered by those at whom the decision is directed, and the trustee may enter into agreements on their behalf. The King may in regulations lay down further provisions on the position of the trustee.
+To the extent that the creation of a joint venture that constitutes a concentration under § 17 has as its object or effect the coordination of the competitive conduct of undertakings that remain independent, this coordination shall be assessed under § 10 with a view to determining whether there shall be intervention against the concentration.
+@@ 24 § 16a
+# Intervention against minority acquisitions
+The Competition Authority shall prohibit the acquisition of interests in an undertaking even if the acquisition does not lead to control, if it will significantly impede effective competition, in particular as a result of the creation or strengthening of a dominant position. If the acquisition has been carried out by successive purchases, there may be intervention in respect of the transactions that have taken place within a period of two years calculated from the date of the last acquisition.
+In the case of intervention under the first paragraph, the provisions in § 16 second to fifth paragraphs apply correspondingly.
+@@ 25 § 17
+# Definition of concentration between undertakings
+A concentration exists when
+a. two or more previously independent undertakings or parts of undertakings merge, or
+b. - one or more persons who already control at least one undertaking, or
+- one or more undertakings
+directly or indirectly, wholly or partly, acquire control on a lasting basis over one or more other undertakings.
+When a joint venture is created that on a lasting basis performs all the functions of an independent economic entity, there is a concentration pursuant to the first paragraph letter b.
+Control is obtained through rights, agreements or other means which, individually or together, having regard to the factual or legal circumstances, make it possible to exercise decisive influence over the activities of an undertaking, in particular
+a. ownership of or the right to use all or parts of the assets of an undertaking,
+b. rights or agreements that confer decisive influence over the bodies of an undertaking with regard to their composition, voting or decisions.
+Control is obtained by persons or undertakings that
+a. are holders of such rights or have rights pursuant to such agreements, or
+b. without being holders of such rights or having rights pursuant to such agreements, are able to exercise rights that follow from them.
+The King may issue further regulations on what shall be covered by the first paragraph.
+@@ 26 § 18
+# Notification of concentrations between undertakings, etc.
+The parties to a merger under § 17 first paragraph letter a, or the party or parties that jointly or separately acquire control on a lasting basis under § 17 first paragraph letter b, shall inform the Competition Authority of the concentration by a notification.
+The duty to notify under the first paragraph does not apply
+a. if the undertakings involved have a combined annual turnover in Norway below NOK 1 billion, or
+b. if only one of the undertakings involved has an annual turnover in Norway above NOK 100 million.
+The Competition Authority may impose a duty to notify for concentrations that are exempt from the duty to notify under the second paragraph if the Authority finds reasonable ground to assume that competition is affected, or if special considerations indicate that the Authority should investigate the concentration further. Such an order may not be issued later than three months after a final agreement has been entered into or control has been acquired. The time limit runs from whichever occurs first.
+If a concentration consists in the acquisition of parts of one or more undertakings, whether or not they are separate legal persons, only the turnover of the parts included in the concentration shall, as regards the seller or sellers, be taken into account in calculating turnover under the second paragraph. If two or more transactions as mentioned in the first sentence are carried out within a period of two years between the same persons or undertakings, this shall nevertheless be regarded as one and the same concentration, with effect from the day on which the last transaction takes place.
+The Competition Authority may order notification of acquisitions of interests in undertakings as mentioned in § 16 a. Such an order may not be issued later than 3 months after a final agreement on the acquisition of interests.
+Concentrations that are exempt from the duty to notify under the second paragraph, and acquisitions of interests in undertakings as mentioned in § 16 a, may be notified voluntarily to the Competition Authority in order to clarify whether intervention is relevant.
+Notification pursuant to the first, third, fifth and sixth paragraphs is not regarded as received until the requirements in § 18 b are met. The same applies to simplified notification pursuant to regulations under § 18 a fourth paragraph.
+A concentration that is covered by the rules on control of concentrations in Article 57 of the EEA Agreement is exempt from the general duty to notify in the first paragraph.
+The King may issue regulations on the calculation of turnover under the second paragraph, on a duty to notify for concentrations that are exempt from the duty to notify under the second paragraph in industries where special considerations justify a duty to notify, and on publication of the notifications.
+@@ 27 § 18a
+# What the notification shall contain
+Notification under § 18 first paragraph shall contain
+a. contact information for the parties to the merger or the party or parties acquiring control,
+b. a description of the concentration,
+c. a description of the undertakings involved and undertakings in the same group,
+d. the names of the five most important competitors, customers and suppliers in markets in Norway, or of which Norway forms part, where the undertakings involved and undertakings in the same group have horizontally overlapping activities,
+e. an account of horizontally and vertically affected markets. A market is horizontally affected if at least two of the parties are active in the same product market and the combined market share of the parties exceeds 20 per cent. Vertically affected markets are those markets where one party operates at a level upstream or downstream of a market in which another party operates and their combined market share exceeds 30 per cent in each of the respective markets. The account shall include a description of the market structure in the affected markets, a description of the most important competitors, customers and suppliers of the undertakings involved in the affected markets, and a description of any barriers to entry in the affected markets,
+f. a brief description of vertically overlapping markets where a concentration is between a party that operates at a level upstream or downstream of a product market in which another party operates, and the parties' individual or combined market share exceeds 30 per cent in at least one of these markets. The description of these markets shall at least cover the three most important competitors, customers and suppliers of the parties,
+g. an account of any efficiency gains,
+h. information on whether the concentration is subject to review by other competition authorities,
+i. the latest version of the agreement on the concentration with annexes, and
+j. the most recent annual report and annual accounts of the undertakings involved.
+On the creation of a joint venture, the notification must also contain information on whether the parent companies are still active in the same market as the joint venture or at an earlier or later level of the supply chain or in a neighbouring market.
+The Competition Authority may in the individual case relax the requirements for notification under the first paragraph.
+The King may issue regulations on further requirements for the content of notifications under the first paragraph, including rules on simplified notifications that depart from the content requirement in the first paragraph.
+@@ 28 § 18b
+# Confidential information
+Any person who, in the handling of a concentration or a minority acquisition, gives information subject to a statutory duty of confidentiality to the competition authorities pursuant to § 18 and § 24 first paragraph, or in proposals for remedial measures under § 16 second paragraph, shall clearly indicate or mark such information and give reasons for their view. The provider shall at the same time submit a proposed public version. If the first sentence is not complied with, the competition authorities may assume that the sender does not object to access being given to the information.
+The King may issue regulations on public versions and the duty to give reasons as mentioned in the first paragraph.
+@@ 29 § 19
+# Prohibition on implementation
+Concentrations covered by the rules in § 18 first paragraph must not be implemented before the Competition Authority has concluded its handling of the case. The same applies if the Competition Authority has ordered notification under § 18 third or fifth paragraph, notification has been given under § 18 sixth paragraph or the duty to notify follows from regulations issued under § 18 ninth paragraph.
+The Competition Authority may, on application from the notifying parties, make exceptions from the prohibition on implementation under the first paragraph in individual cases. The Competition Authority may by regulations make exceptions from the prohibition on implementation for groups of undertakings.
+@@ 30 § 20
+# Decisions
+Decisions under § 16 and § 16 a are made by the Competition Authority on the basis of notification under § 18 first, third, fifth or sixth paragraph, or on the basis of notification under regulations issued under the ninth paragraph.
+The Competition Authority must within 25 working days from receipt of the notification give notice that a decision may be made. In the notice the Competition Authority must show that there is reasonable ground to assume that the concentration or the acquisition as mentioned in § 16 a will significantly impede effective competition, in particular as a result of the creation or strengthening of a dominant position. If such notice is not given, the Competition Authority may not intervene under § 16 or § 16 a.
+If the notifying parties put forward proposals for remedial measures within 20 working days from receipt of the notification, the Competition Authority's time limit under the second paragraph is extended by 10 working days. If proposals are put forward within the time limit, the Competition Authority may within 35 working days make a decision on intervention that permits the concentration on the proposed conditions. Such a decision may be made without the parties having been given advance notice.
+The Competition Authority must as soon as possible, and no later than 70 working days from receipt of the notification, make a decision confirming a proposal for remedial measures put forward by the notifying parties or present a reasoned draft prohibition decision. If the notifying parties put forward a new or revised proposal for remedial measures later than 55 working days from receipt of the notification, the Competition Authority's time limit under the first sentence is extended correspondingly, but in such a way that the time limit may not exceed 85 working days from receipt of the notification. The draft prohibition decision is submitted to the parties for comment with a time limit of 15 working days. The Competition Authority must make its decision within 15 working days from the Authority's receipt of the parties' comments. If a new or revised proposal for remedial measures has been put forward after the Competition Authority has presented a reasoned draft prohibition decision, the time limit for making a decision may be extended by 15 working days. At the request or with the consent of the notifying parties, the time limit in the fifth sentence may be extended further by up to 15 working days.
+Proposals for remedial measures are not regarded as put forward until a proposed public version of the proposal pursuant to § 18 b has been submitted. The time limits in the second, third and fourth paragraphs for the Competition Authority's handling of the case do not begin to run until the Competition Authority has received a proposed public version of the documents pursuant to § 18 b.
+Time limits in the second and fourth paragraphs for the Competition Authority's handling of the case cease to run if any of the undertakings involved, after having received a written demand to provide information within a specified time limit, does not comply with the demand. The demand is not regarded as complied with until the Competition Authority has received a proposed public version of the documents pursuant to § 18 b. The parties shall be informed that the time limit has ceased to run. The time limit begins to run again when the Competition Authority receives the requested information.
+If the Competition Authority finds that there are no grounds for intervention under § 16 or § 16 a, the notifying parties shall be notified in writing that the case is closed. In cases where the Competition Authority has given notice that intervention may be relevant under the second paragraph, the notification shall briefly state why there are no grounds for intervention. The Competition Authority shall conclude its handling of the case as soon as possible.
+The King may issue regulations on public versions of documents as mentioned in the fifth and sixth paragraphs.
+@@ 31 § 20a
+# Appeal and setting aside
+Decisions as mentioned in § 20 first paragraph may be appealed within 15 working days. The Competition Authority shall bring the appeal before the Competition Appeals Board no later than 15 working days after it has been received. The Competition Appeals Board must make a decision in the appeal case within 60 working days after the appeal has been received. The provisions on interruption of time limits in § 20 sixth paragraph apply correspondingly to the Competition Appeals Board's time limits for handling cases. On appeal against decisions under § 16 second paragraph, the Competition Appeals Board's decision may only be to set aside or uphold the Competition Authority's decision. Otherwise the rules on appeals in chapter VI of the Public Administration Act apply as far as appropriate.
+If the Competition Appeals Board sets aside a decision under § 16 second paragraph because the concentration will not significantly impede effective competition, in particular as a result of the creation or strengthening of a dominant position, the case is finally decided. If the decision is set aside on other grounds, the Competition Authority may make a new decision under § 20 first paragraph. The provisions in § 20 second and third paragraphs do not apply. The Authority must as soon as possible and no later than 45 working days from when the decision was set aside make a decision on intervention that permits the concentration on conditions proposed by the notifying parties or present a reasoned draft prohibition decision. If the notifying parties put forward proposals for remedial measures later than 35 working days from the setting aside of the decision, the Competition Authority's time limit is extended correspondingly. The provisions in § 20 fourth to seventh paragraphs otherwise apply as far as appropriate.
+@@ 32 § 21
+# Relationship to the EEA Competition Act
+The rules in this chapter apply with the limitations that follow from § 7a of the EEA Competition Act and regulations issued pursuant to the EEA Competition Act.
+@@ 33 § 22
+# Publication
+The Competition Authority, the Competition Appeals Board and the Ministry shall publish their decisions. On publication, the names of the parties and the main content of the decision shall be stated. Information subject to a duty of confidentiality under § 13 first paragraph no. 2 of the Public Administration Act may be published if it is necessary to inform about the main content of the decision.
+@@ 34 § 23
+# Price information, etc.
+The Competition Authority may, if it is necessary to promote competition, order undertakings to mark, display notices of or give other information on price, trading conditions and quality in the sale of goods and services. The King may issue regulations on the same.
+@@ 35 § 24
+# Duty to provide information and examination
+Everyone has a duty to give the competition authorities the information that these authorities require in order to be able to perform their tasks under the Act or in order to be able to fulfil Norway's agreements under international law with a foreign state or an international organisation. The information may be required to be given in writing or orally within a set time limit, both from individual undertakings and from groups of undertakings, and may be written down and stored as audio recordings.
+On the same conditions as mentioned in the first paragraph, the competition authorities may, for examination, require the surrender of all types of information and carriers of such information.
+Information required under the first and second paragraphs may be given notwithstanding the statutory duty of confidentiality that otherwise rests on tax authorities and authorities whose task is to monitor public regulation of commercial activity.
+The first and second paragraphs apply even if securing of evidence under § 25 has been decided.
+The King may by regulations lay down further rules on the duty to provide information and examination.
+@@ 36 § 25
+# Securing of evidence
+The Competition Authority may carry out securing of evidence under the second paragraph
+a. when there is reasonable ground to assume that the Act or decisions pursuant to the Act have been infringed, or
+b. in order to fulfil Norway's agreements under international law with a foreign state or an international organisation, where there is reasonable ground to assume that the competition rules of the state or organisation concerned have been infringed, and the matter being investigated is of such a nature that it could constitute an infringement of this Act if it had been applicable to the matter.
+When the conditions in the first paragraph are met, the Competition Authority may demand
+a. to be given access to premises, properties, means of transport and other places of storage where evidence of an infringement may be found,
+b. to be given access to homes if there is particular reason to assume that evidence is kept there,
+c. to take away items that may be of significance as evidence for closer examination and
+d. to seal business premises, books or business papers for as long as the investigation lasts and this is considered necessary.
+Original documents may be taken away when the original in itself is assumed to have a particular evidential value, when the evidential value will be reduced by copying or when the document is assumed to be particularly central evidence of an infringement of provisions in this Act. When the Competition Authority takes away original documents under this provision, the party inspected shall be given a copy of the documents, provided that this can be done without harm or risk to the investigation.
+A petition for access to securing of evidence is submitted by the Competition Authority to the district court at the place where this can most practically be done. The court makes its ruling by decision before the securing of evidence is put into effect. The court's decision shall state the purpose of the inspection, including what type of infringement and which market the Authority is investigating. The party at whom the petition is directed shall not be notified of the petition or the decision. An appeal against the decision does not have suspensive effect. § 200 and § 201 first paragraph, §§ 117 to 120, cf. §§ 204, 207, 208, 209, 213 and chapter 26 of the Criminal Procedure Act as well as § 15 second paragraph of the Public Administration Act apply as far as appropriate.
+The party inspected shall receive a copy of seized electronic material. When the Competition Authority begins the review of seized electronic material, the party inspected or that party's representative has the right to be present in order to clarify whether the material contains information that is covered by a duty of confidentiality as mentioned in §§ 117 to 120 of the Criminal Procedure Act. If the party inspected and the Competition Authority do not agree on whether information is covered by a duty of confidentiality as mentioned in §§ 117 to 120 of the Criminal Procedure Act, this shall be decided by the district court.
+The Competition Authority may demand the assistance of the police to implement the decision on securing of evidence.
+If there is not time to await the court's decision, the Competition Authority may demand that the police cordon off areas where the evidence may be until the court's decision is available.
+The King may by regulations lay down further rules on securing of evidence and the handling of surplus information.
+@@ 37 § 26
+# Access in infringement cases
+Before the case is closed, the Freedom of Information Act does not apply in cases concerning infringement of:
+a. § 10, § 11, § 18 first paragraph or § 19 first paragraph
+b. orders issued pursuant to § 18 third or fifth paragraph, § 24 first or second paragraph or § 25 second paragraph
+c. decisions made pursuant to §§ 12 or 42
+d. regulations issued pursuant to § 14
+Nor does the Freedom of Information Act apply to documents that have been received by the Competition Authority in connection with a leniency application or settlement negotiations under § 29 a, also after the case is closed. A case that is being handled by the prosecuting authority is not regarded as closed until the prosecuting authority has closed the case.
+Undertakings or persons that the Competition Authority is investigating for infringement of the Competition Act shall on demand be given the opportunity to acquaint themselves with the documents in the case, provided that this can be done without harm or risk to the investigation or to third parties. § 19 of the Public Administration Act applies correspondingly. If the demand is refused, the question may be required to be decided by the Competition Appeals Board. If the investigation covers several undertakings or persons, the right of access does not apply to documents that only concern other undertakings or persons.
+@@ 38 § 27
+# Duty of confidentiality regarding the identity of sources and statements of guilt in leniency applications and settlement submissions
+Any person who performs services or work for the competition authorities has a duty of confidentiality regarding the identity of an undertaking or person that gives a tip-off about an infringement of § 10 or § 11. The duty of confidentiality also applies towards the parties to the case and their representatives. A request for an order to cease under § 12 of the Competition Act is not covered by the duty of confidentiality.
+Any person who performs services or work for the competition authorities has a duty of confidentiality regarding information that originates in statements from an undertaking about its knowledge of an infringement of § 10 and the undertaking's own participation in the infringement, and that has been prepared specifically for the purpose of obtaining leniency, or as part of settlement negotiations under § 29 a.
+Otherwise the rules in §§ 13 to 13 e and 13 g of the Public Administration Act apply correspondingly as far as appropriate.
+@@ 39 § 27a
+# Access to information subject to a duty of confidentiality
+A party or party's representative who is made aware of information as mentioned in § 27 second paragraph has a duty of confidentiality regarding the information and may only use it as far as is necessary to safeguard the party's interests in the case.
+Any person with a legal interest in a closed case concerning infringement of § 10, § 11 or an order under § 12 shall also be given access to information that is subject to a statutory duty of confidentiality, unless access would be unreasonable towards the party the information concerns. The right of access does not apply to information subject to a duty of confidentiality under § 27. If access to confidential information is demanded under this paragraph, those who are entitled to confidentiality shall be notified and given a time limit to comment on the question. A refusal of a demand for access may be appealed to the Competition Appeals Board. The rules in chapter VI of the Public Administration Act apply correspondingly.
+@@ 40 § 28
+# Coercive fine
+To ensure that individual decisions pursuant to this Act and orders under § 24 are complied with, the Competition Authority may decide that the party at whom the decision is directed shall pay a continuous fine to the state until the matter has been rectified.
+The Competition Authority decides when the fine begins to run. The Competition Authority may wholly or partly waive the claim for an accrued fine.
+The King may by regulations lay down further rules on the imposition of coercive fines.
+@@ 41 § 29
+# Administrative fine
+An administrative fine may be imposed on an undertaking or an association of undertakings if the undertaking or the association of undertakings, or someone acting on their behalf, intentionally or negligently
+a. infringes §§ 10, 11, 18 first paragraph or 19 first paragraph,
+b. infringes decisions under §§ 12, 16, 16 a, 23 or 42,
+c. fails to comply with orders under §§ 18 third or fifth paragraph, 24 or 25,
+d. gives incorrect or incomplete information to the competition authorities,
+e. breaks a seal affixed pursuant to § 25,
+f. infringes regulations pursuant to 14, §§ 18 ninth paragraph or 23, or
+g. is complicit in infringements of letters a to f.
+The Competition Authority decides on administrative fines. In determining the size of the fine, particular weight shall be given to the undertaking's turnover, the gravity and duration of the infringement, and leniency under § 30 and § 31.
+Decisions on administrative fines may be appealed to the Competition Appeals Board. The administrative fine falls due for payment two months after the decision has been received. Decisions on administrative fines are a basis for enforcement by execution. If the undertaking appeals to the Competition Appeals Board or brings an action against the state to have the decision reviewed, its enforceability is suspended.
+The power to impose a fine is time-barred after 10 years in the case of infringement of § 10 or § 11 of this Act. Other infringements are time-barred after 5 years. The time limit is interrupted when the Competition Authority takes steps to secure evidence under § 25 of the Act or informs an undertaking that it is suspected of infringement of the Act or decisions made pursuant to the Act.
+Interest shall be calculated on administrative fines under the first paragraph in accordance with the Late Payment Interest Act from the time when the Competition Authority's decision is final or the case has been decided with final legal effect. Interest shall also be calculated on the administrative fine from the due date in the third paragraph and until the late payment interest begins to run. The interest rate under the second sentence shall correspond to the monetary policy key rate set by Norges Bank as at 1 January of the year in question plus one percentage point. The Competition Authority may waive interest under the second sentence wholly or partly if the decision is not final or the case has not been decided with final legal effect within three years from when the decision on an administrative fine was made and this is not due to circumstances on the part of the undertaking.
+The King may by regulations lay down further rules on the assessment of administrative fines and the calculation of interest under the fifth paragraph.
+@@ 42 § 29a
+# Reduced administrative fine on cartel settlement
+Entry into a cartel settlement under this section means that the administrative fine under § 29 for infringement of § 10 is reduced by 10 per cent.
+If the Competition Authority considers a case suitable for a cartel settlement, it may invite one or more undertakings to settlement negotiations. The Authority shall then present the case, the evidence in the Authority's possession and the Authority's preliminary assessment of the possible infringement, and inform of the administrative fine that is being considered.
+If the case is suitable for a cartel settlement, the Competition Authority gives the undertaking a time limit of at least 15 working days to draw up a settlement submission. The submission shall contain an unreserved admission of the infringement, the maximum level of the administrative fine that the undertaking can accept, a confirmation that the undertaking has been given access to the Authority's evidence and a confirmation that the undertaking wishes to enter into a cartel settlement with the limitations this entails for the requirements regarding the Competition Authority's duty to investigate and give reasons. A party or party's representative who is made aware of the settlement submission has a duty of confidentiality regarding the information and may only use it as far as is necessary to safeguard the party's interests in the case.
+When a settlement submission has been received by the Competition Authority, the undertaking is given an advance notice with a time limit for reply. After expiry of the time limit, a decision on a reduced administrative fine under this section may be made.
+If the undertaking, after having received the advance notice, does not wish to enter into a cartel settlement, the case will follow the ordinary procedure in infringement cases. The settlement submission may not be used as evidence in the case.
+Reduction of the administrative fine under this section comes in addition to any reduction under §§ 30 and 31.
+The Ministry may issue regulations on cartel settlements.
+@@ 43 § 30
+# Full leniency from administrative fines for infringement of § 10 of the Competition Act
+Full leniency from an administrative fine for infringement of § 10 shall be granted to the first undertaking that, in connection with a particular case, meets the following conditions:
+a. The undertaking on its own initiative submits all evidence that it possesses in accordance with the procedure in the second paragraph. This evidence must be sufficient to
+i. obtain a decision on securing of evidence under § 25 of the Competition Act in connection with a suspected infringement of § 10 of the Competition Act. The Competition Authority must not, at the time the information is submitted, possess sufficient evidence to be able to demand such a decision, or
+ii. prove an infringement of § 10 of the Competition Act. The Competition Authority must not, at the time the information is submitted, possess sufficient evidence of such an infringement.
+b. The undertaking on its own initiative cooperates fully throughout the Competition Authority's handling of the case.
+c. The undertaking on its own initiative ceases its participation in the infringement unless the Competition Authority requests otherwise.
+d. The undertaking has not sought to coerce other undertakings to participate in the infringement.
+Submission of evidence under the first paragraph letter a may take place
+a. by submission at the same time as the leniency application,
+b. by the undertaking giving a clear description of the nature and content of the evidence and submitting all evidence within a time limit set by the Competition Authority, or
+c. by the undertaking being given a priority right to leniency from the time when the claim for leniency was made while the undertaking gathers evidence. The priority right to leniency is only valid for a limited period set by the Competition Authority.
+@@ 44 § 31
+# Partial leniency from administrative fines for infringement of § 10 of the Competition Act
+Undertakings that do not meet the conditions for full leniency in § 30 shall be granted partial leniency from the administrative fine if the undertaking submits evidence that substantially strengthens the Competition Authority's possibilities of proving an infringement of § 10 of the Competition Act and meets the conditions in § 30 first paragraph letters b and c. The rules on submission of evidence in § 30 second paragraph apply correspondingly.
+The first undertaking that in a particular case meets the conditions in this provision is granted leniency of 30 to 50 per cent. The second undertaking that in the same case meets the conditions in this provision is granted leniency of 20 to 30 per cent. Other undertakings that in the same case meet the conditions in this provision are granted leniency of up to 20 per cent.
+In the further determination of leniency under the second paragraph, regard shall be had to how early the evidence was submitted, the strength of the evidence submitted and the extent to which the undertaking has cooperated with the Competition Authority.
+The King may issue regulations on full and partial leniency from administrative fines under § 30 and § 31.
+@@ 45 § 32
+# Penalties
+A penalty of fines or imprisonment for up to 3 years applies to any person who intentionally or with gross negligence
+a. infringes §§ 10, 18 first paragraph or 19 first paragraph,
+b. infringes decisions under §§ 12 first or fifth paragraph, 16 or 16 a,
+c. fails to comply with orders under § 24 or § 25,
+d. gives incorrect or incomplete information to the competition authorities,
+e. breaks a seal affixed pursuant to § 25, or
+f. infringes regulations pursuant to § 14.
+If an infringement of § 10 has been committed under especially aggravating circumstances, imprisonment for up to 6 years may be imposed. In deciding whether especially aggravating circumstances exist, weight shall be given to whether there has been an attempt to keep the infringement hidden, whether it has caused considerable economic harm, whether it has given considerable economic advantage and the gravity of the infringement otherwise.
+Undertakings are not punished under this section or under § 27 of the Penal Code for infringement of this Act.
+@@ 46 § 34
+# Limitation
+The Limitation Act, including § 9 and § 11, applies to claims resulting from breach of this Act and Articles 53 and 54 of the EEA Agreement.
+Even if the limitation period has expired, claims as mentioned in the first paragraph may in addition be brought by separate legal action. Such an action must be brought within 1 year after there is a final decision or a final and enforceable judgment in the case.
+@@ 47 § 35
+# Tasks of the Competition Appeals Board, etc.
+The Competition Appeals Board shall handle appeals against the Competition Authority's decisions and rulings, with the exception of decisions under the Price Measures Act.
+The Ministry handles appeals against decisions or rulings that the Competition Appeals Board makes at first instance.
+@@ 48 § 36
+# Organisation, rulings and decisions of the Competition Appeals Board
+The Competition Appeals Board shall have a chair and as many members as are necessary to perform the Board's tasks.
+The chair shall have qualifications corresponding to the requirements under § 54 first paragraph of the Courts of Justice Act. The chair is a senior civil servant (embetsmann) and is appointed for a fixed term of six years. The fixed term may be renewed for one period. The other members of the Competition Appeals Board are appointed by the King for four years, and may be reappointed. An appointed member of the Board may not be removed from office except in cases where the member is not able or willing to perform the office in a proper manner.
+The Competition Appeals Board makes rulings and decisions in a panel of three members. In special cases the chair may decide that rulings and decisions shall be made by an enlarged board of five members. The chair determines the composition of the Board for each individual case.
+The Competition Appeals Board makes decisions and rulings by simple majority. It shall be stated whether the decision is unanimous. In the event of dissent, it shall be stated who disagrees and which points the disagreement concerns.
+If it does not prevent proper handling of the case, the chair of the Board may decide that preparatory rulings on access under the Freedom of Information Act or the Public Administration Act may be made by the secretariat. The chair of the Board may also decide that appeals against the Competition Authority's refusal of demands for access and claims for coverage of case costs under the Public Administration Act shall be handled by one member of the Board.
+The secretariat of the Competition Appeals Board shall perform the tasks that the chair assigns, that are laid down in instructions or that follow from regulations under this Act.
+The King may in regulations lay down further rules on the organisation of and the procedure in the Competition Appeals Board.
+@@ 49 § 37
+# Written and oral procedure, etc.
+If the Competition Authority does not find in favour of the appellant, the appeal and the other documents in the case shall without undue delay be sent to the Competition Appeals Board. This nevertheless does not apply to internal documents under § 18 a of the Public Administration Act.
+The Competition Appeals Board shall on its own initiative and without undue delay send all documents it receives in the case to the parties and the Competition Authority.
+The Competition Appeals Board shall at all stages of the proceedings on its own initiative consider whether there is reason to hold a meeting with a party or the Competition Authority or to conduct oral hearings.
+@@ 50 § 38
+# Impartiality
+A member of the Board or the secretariat may not take part in the handling of a case that the person concerned has previously taken part in handling. The same applies to a member of the Board or the secretariat who has had the task of investigating the case or part of it. The Ministry may appoint a substitute chair when the chair is disqualified.

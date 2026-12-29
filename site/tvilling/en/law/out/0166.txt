@@ -1,0 +1,270 @@
+@@ 0 § 11-19
+# Robust systems and automatic trading halts on a regulated market
+(1) A regulated market shall have effective systems, procedures and arrangements for operational resilience in accordance with Regulation (EU) 2022/2554 chapter II, cf. Act on digital operational resilience in the financial sector § 1, which at all times ensure that the trading system:
+1. is robust and has sufficient capacity to be able to handle high volumes of orders and messages,
+2. ensures orderly trading in the event of severe market stress,
+3. is fully tested.
+(2) A regulated market shall have contingency plans and systems in accordance with Regulation (EU) 2022/2554 article 11, cf. Act on digital operational resilience in the financial sector § 1, which ensure continuous operation in the event of failure of the trading system.
+(3) A regulated market shall have effective systems and procedures and take necessary measures to reject orders that exceed specified volume and price thresholds, or that are clearly erroneous.
+(4) The regulated market may temporarily halt or restrict trading for a short period in the event of significant price movements in a financial instrument on the regulated market or another related market. The regulated market may in special cases cancel, amend or correct any transaction.
+(5) The regulated market's parameters for halting trading shall be appropriate and take account of the liquidity within different asset classes and sub-categories, the nature of the market model and the types of participants. The parameters shall be set so that significant disruptions to trading are avoided.
+(6) The regulated market shall notify Finanstilsynet of the parameters for halting trading and of material changes to them. A regulated market that is considered material on the basis of the liquidity in the financial instrument shall report a halt of trading in a financial instrument to Finanstilsynet. The regulated market shall have appropriate systems and routines for such reporting.
+(7) The Ministry may lay down supplementary regulations to this provision.
+@@ 1 § 11-20
+# Agreements with market makers
+(1) A regulated market shall have written agreements with all investment firms that act as market makers.
+(2) A regulated market shall have arrangements which ensure that a sufficient number of investment firms enter into an agreement with the regulated market to quote firm prices so that liquidity is provided to the market on a regular and predictable basis, if this is appropriate in view of the nature and scale of the trading on the regulated market.
+(3) The agreements referred to in the first paragraph shall specify which obligations the market maker has to provide liquidity and any other obligations imposed on the market maker through participation in the arrangement referred to in the second paragraph. The agreements shall also specify which incentives in the form of rebates or otherwise are offered to the investment firm for providing liquidity on a regular and predictable basis and any other rights offered through participation in the arrangement referred to in the second paragraph.
+(4) The regulated market shall monitor and enforce the market makers' compliance with the agreements. The regulated market shall notify Finanstilsynet of the content of the agreements and, on request, provide all necessary information.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 2 § 11-21
+# Algorithmic trading
+(1) A regulated market shall have effective systems and procedures and take necessary measures to prevent algorithmic trading systems from creating or contributing to disorderly market conditions, and to manage such market conditions if they nevertheless arise.
+(2) A regulated market shall have systems that make it possible to slow down the flow of orders if there is a risk of the capacity of the system being exceeded, including systems that limit the proportion of unexecuted orders in relation to the transactions that may be carried out in the system by a member.
+(3) A regulated market shall have systems to enforce requirements on the minimum tick size that may be applied on the market, cf. § 11-24.
+(4) A regulated market shall require members to carry out appropriate tests of their algorithms, and shall make test environments available for such testing in accordance with the requirements of Regulation (EU) 2022/2554 chapters II and IV, cf. Act on digital operational resilience in the financial sector § 1.
+(5) A regulated market shall, by means of notification from the members, be able to identify which orders have been generated through algorithmic trading, which algorithms have been used for different orders, and which persons have initiated them.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 3 § 11-22
+# Direct electronic access
+(1) For a regulated market that permits direct electronic access, the following applies:
+1. The regulated market shall have effective systems and procedures and take necessary measures to ensure that only members that are authorised as an investment firm under Directive 2014/65/EU or as a credit institution under Directive 2013/36/EU offer such access. The same applies correspondingly to ensuring that the members have laid down appropriate suitability criteria for users of the access, and that the members are responsible for orders and trades executed through use of the service in accordance with this Act, cf. § 9-24.
+2. The regulated market shall have appropriate rules on risk controls and thresholds for trading through direct electronic access, and shall be able to distinguish, and if necessary halt, orders and trades executed through such access without stopping other orders from the same member.
+3. The regulated market shall have arrangements for the suspension or termination of direct electronic access provided by a member if the requirements under this provision are not complied with.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 4 § 11-23
+# Co-location services and fee structure
+(1) A regulated market shall have clear, fair and non-discriminatory rules on co-location services.
+(2) A regulated market shall have a fee structure, including for the execution of orders and for rebates, that is clear, fair and non-discriminatory. The fee structure shall not create incentives to place, amend or cancel orders or execute transactions in a way that contributes to disorderly market conditions or market abuse.
+(3) A regulated market shall impose requirements on market making in individual shares or a basket of shares in exchange for any rebates granted.
+(4) Fees may be set for each financial instrument. The fee for cancelled orders may be set on the basis of how long the order remains in place before cancellation. Higher fees may be set for an order that is subsequently cancelled, and for members that cancel a high proportion of the orders they place, and for members that use high-frequency algorithms, to the extent that the higher fees reflect the additional burden such trading places on the capacity of the trading system.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 5 § 11-24
+# Minimum tick size
+(1) A regulated market shall have rules on the minimum tick size for shares, depositary receipts, exchange-traded funds, certificates and other similar financial instruments.
+(2) The rules under the first paragraph shall:
+1. reflect the liquidity profile of the financial instrument in question on different markets and average differences between bid price and ask price,
+2. take into consideration the need for stable prices without restricting further reduction of the difference between bid price and ask price more than necessary,
+3. adapt the minimum tick size for each financial instrument in an appropriate manner.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 6 § 11-25
+# Synchronisation
+(1) A regulated market and its members shall synchronise clocks used to record the date and time of events on a regulated market that are subject to a reporting obligation.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 7 § 11-26
+# Transaction reporting on behalf of investment firms
+(1) A regulated market that reports transactions under article 26 of the Markets in Financial Instruments Regulation on behalf of investment firms shall have reliable security systems that guarantee security and authentication in the transfer of information, reduce the risk of data corruption and unlawful access, and that prevent information leakage and ensure that the information is treated confidentially at all times. A regulated market shall maintain adequate resources and have back-up systems in place, so that these services can be offered and maintained at all times.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 8 § 12-1
+# Restrictions on activities
+(1) The market operator of a regulated market may, in addition to operating a regulated market, only carry on activities that have a natural connection with the operation of the regulated market and that do not weaken confidence in the integrity and independence of the regulated market. In cases of doubt, the Ministry decides whether the conditions in the first sentence are met.
+(2) If a market operator carries on settlement activities under chapter 17, the activities must be carried on in a separate undertaking. The Ministry may by regulations or individual decision make exceptions from the provision in the first sentence.
+(3) Finanstilsynet may order a market operator that carries on other activities to carry these on in a separate undertaking.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 9 § 12-2
+# Admission to trading of financial instruments etc.
+(1) The regulated market shall have clear and transparent rules on the admission of financial instruments to trading. The rules shall ensure that financial instruments can be traded in a fair, orderly and efficient manner, and that transferable securities, cf. § 2-4 first paragraph, are freely negotiable.
+(2) On the admission of derivatives to trading, the rules shall ensure that the derivative contracts are designed in such a way that they facilitate orderly pricing and effective settlement conditions.
+(3) The regulated market shall have effective arrangements to ensure that issuers of transferable securities admitted to trading fulfil their obligations under chapters 5 and 7.
+(4) The regulated market shall have arrangements that facilitate the members' access to information made public under chapters 5 and 7.
+(5) The regulated market shall have the necessary arrangements to assess regularly that the conditions for admission to trading of financial instruments are complied with.
+(6) Transferable securities that are already admitted to trading on another regulated market may be admitted to trading on a regulated market without the issuer's consent, provided that the rules in chapter 7 are complied with. The regulated market shall notify the issuer that admission to trading is taking place. The issuer shall not be made subject to information obligations as a result of the admission.
+(7) The market operator may require that an issuer of financial instruments that are, or for which application has been made to be, admitted to trading on the regulated market, and the issuer's officers and employees, notwithstanding any duty of confidentiality, provide the information that is necessary for the market operator to be able to fulfil its statutory duties. The first sentence applies correspondingly to others who regularly perform management functions for the issuer. The first sentence further applies correspondingly to any other person who has applied for admission to trading of financial instruments.
+(8) The Ministry may lay down supplementary regulations to this provision.
+@@ 10 § 12-3
+# Suspension and removal of financial instruments
+(1) The market operator may suspend or remove a financial instrument from trading on the regulated market if it no longer satisfies the conditions of the regulated market. The market operator may nevertheless not suspend or remove a financial instrument on the regulated market if this can be expected to cause material disadvantage to the owners of the instrument or to the tasks and functioning of the market.
+(2) On suspension or removal of a financial instrument, the market operator of the regulated market shall also suspend or remove any derivative instruments that have the financial instrument in question as their underlying, where this is necessary to promote the purpose of the suspension or removal of the underlying financial instrument.
+(3) Anyone who suspends or removes a financial instrument from trading on a regulated market shall immediately make the decision public and inform Finanstilsynet of it.
+(4) Finanstilsynet shall require that other trading venues and systematic internalisers that trade the financial instrument in question suspend or remove the instrument from trading if the decision on suspension or removal is based on a takeover bid, suspicion of market abuse or failure to make public inside information about the issuer or the financial instrument in breach of articles 7 and 17 of the Market Abuse Regulation, cf. § 3-1, unless this may cause material disadvantage to the owners of the instrument or the functioning of the market. Finanstilsynet shall immediately make the decision public and inform the European Securities and Markets Authority and relevant supervisory authorities in other EEA States of it.
+(5) Finanstilsynet may decide that the market operator shall suspend or remove a financial instrument on a regulated market pursuant to the first and second paragraphs if it no longer satisfies the conditions for admission to trading.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 11 § 12-4
+# Membership of a regulated market
+(1) A regulated market shall have transparent and non-discriminatory rules, based on objective criteria, on membership of and access to the market.
+(2) The rules referred to in the first paragraph shall describe a member's obligations arising from:
+1. the regulation and activities of the regulated market,
+2. the market's trading rules,
+3. professional standards for employees of investment firms or credit institutions that participate in the market,
+4. the conditions that apply to members that are not investment firms or credit institutions,
+5. rules and procedures for settlement and clearing of transactions that apply on the market.
+(3) A regulated market may admit investment firms and credit institutions as members. A regulated market may also admit other legal and natural persons as members, provided that they:
+1. are of sufficiently good repute,
+2. have sufficient ability, competence and experience relating to trading and transactions,
+3. have, where relevant, adequate organisational arrangements, and
+4. have the necessary financial resources, taking into account different arrangements for guaranteeing the proper settlement of transactions.
+(4) The requirements in §§ 10-9 to 10-21 do not apply to transactions concluded between members on a regulated market. The requirements in §§ 10-9 to 10-21 nevertheless apply in relation to members' clients when the members execute orders on a regulated market on behalf of the clients.
+(5) The market operator shall give undertakings that have their head office in another EEA State and are authorised to provide investment services or perform investment activities access to membership of a regulated market on the same conditions as other members.
+(6) The market operator shall notify Finanstilsynet if it intends to establish arrangements in another EEA State that may facilitate remote members' access to and ability to trade on the market. Finanstilsynet shall within one month pass the information on to the supervisory authority of the other EEA State.
+(7) The market operator shall regularly send a list of the regulated market's members to Finanstilsynet.
+(8) Members of a regulated market and officers and employees of members are, notwithstanding any duty of confidentiality, obliged to give the market operator of the regulated market the information that is necessary for the market operator to be able to fulfil its duties under this Act and other legislation.
+(9) The Ministry may lay down supplementary regulations to this provision.
+@@ 12 § 12-5
+# Market surveillance
+(1) A regulated market shall establish effective arrangements and procedures, including having the necessary resources, that ensure regular monitoring of members' compliance with the market's own rules. Regulated markets shall monitor orders submitted, cancellations of orders and transactions on the market with a view to detecting breaches of relevant laws and rules, including the rules on market abuse in chapter 3, the market's own rules and other unlawful trading conditions, as well as disruptions in the trading system relating to a financial instrument.
+(2) The market operator of the regulated market shall immediately notify Finanstilsynet on suspicion of material breaches of relevant laws and regulations, the market's own rules or other unlawful trading conditions, and in the event of disruptions in the trading system relating to a financial instrument.
+(3) The market operator may require that a central securities depository and a central counterparty, notwithstanding any duty of confidentiality, provide information that is necessary for the regulated market to be able to fulfil its duties under the first and second paragraphs. The information may not be used for other purposes.
+(4) The Ministry may lay down supplementary regulations to this provision.
+@@ 13 § 12-6
+# Choice of settlement system
+Members of a regulated market shall have the right to choose the settlement system for transactions in financial instruments concluded on the market, if the following conditions are met:
+1. there are links and agreements between the chosen settlement system and other systems or arrangements that are necessary to ensure the efficient and economic settlement of the transaction in question, and
+2. Finanstilsynet consents that the use of a settlement system other than the one designated by the regulated market provides technical conditions that are suited to ensuring that the financial markets function in a smooth and orderly manner.
+@@ 14 § 12-7
+# Admission to trading of financial instruments issued by a regulated market
+(1) A regulated market may not admit to trading transferable securities issued by the market operator of the regulated market, undertakings in the same group as the market operator, or financial instruments linked to such securities, without the consent of the Ministry.
+(2) The Ministry may consent to a regulated market admitting to trading transferable securities issued by an undertaking that is in a group relationship with the market operator of the regulated market concerned, or financial instruments linked to such securities. Conditions may be set for such consent, including that an undertaking shall be made subject to special supervision by Finanstilsynet, and that an undertaking shall have a duty to provide information to Finanstilsynet.
+(3) The Ministry may issue further rules on procedures, decisions and control concerning such admission, on ongoing trading and on supervision of the issuer and the regulated market.
+@@ 15 § 12-8
+# Regulations on case processing
+The Ministry may by regulations lay down provisions on case processing and case costs for decisions made by a market operator, and provisions on appeal against and reversal of such decisions.
+@@ 16 § 13-1
+# Authorisation to carry on activities as a stock exchange etc.
+(1) A stock exchange may only be operated by a market operator that is authorised to do so by the Ministry.
+(2) Undertakings that are not authorised as the market operator of a stock exchange under this Act may not use the designation stock exchange in or as an addition to their name, or when describing their activities, if the use is liable to give the impression that the undertaking is authorised under this Act.
+(3) The articles of association and amendments to them shall be submitted to the Ministry for approval. The Ministry may issue regulations on the content and approval of the market operator's articles of association.
+(4) Decisions on the disposal of a material part of the activities subject to licensing shall be made by the general meeting by the same majority as for amendment of the articles of association.
+(5) The Ministry may by regulations lay down which provisions under the Act shall apply to both the market operator and the stock exchange where these are two different legal entities.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 17 § 13-2
+# Admission to trading of financial instruments on a stock exchange
+(1) Financial instruments may be admitted to trading on a stock exchange under the rules in § 12-2, and regulations issued pursuant to § 12-2, and the stock exchange's own rules, if the stock exchange concerned finds that the financial instruments are suitable for this and can be expected to be traded regularly.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 18 § 13-3
+# Ownership control in a stock exchange
+(1) Acquisitions that result in the acquirer becoming the owner of a qualifying holding in a market operator of a stock exchange, or in the stock exchange itself, require authorisation from the Ministry. A qualifying holding means a direct or indirect holding that represents at least 10 per cent of the share capital or the votes, or that in some other way makes it possible to exercise significant influence over the management of the undertaking. Shares owned or acquired by shareholders as referred to in § 2-5 are regarded as equivalent to the acquirer's own shares. Acquisition of a right to become the owner of shares is regarded as equivalent to ownership of shares under the first to third sentences when this must be considered to be real share ownership.
+(2) Any acquisition that increases the holding so that it directly or indirectly exceeds 20, 30 or 50 per cent of the share capital or the votes in a stock exchange requires authorisation from the Ministry. The first paragraph third and fourth sentences apply correspondingly.
+(3) An application for authorisation under the first and second paragraphs is sent separately for each shareholder that through the acquisition directly or indirectly obtains a holding in a stock exchange that amounts to or exceeds 10, 20, 30 or 50 per cent.
+(4) Authorisation under the first and second paragraphs may only be granted when the acquirer is considered suitable to ensure good and prudent management of the undertaking. In this assessment, particular weight shall be given to:
+1. the acquirer's previous conduct,
+2. the acquirer's available financial resources and the need for sound activities,
+3. whether the ownership could lead to undesirable effects on the functioning of the financial markets, or the stock exchange's ability to serve the Norwegian capital market,
+4. the possibility of exercising effective supervision, including whether cooperation has been established with the supervisory authorities in the acquirer's home country,
+5. whether the ownership could affect rights and obligations of the participants on the stock exchange concerned,
+6. whether the underlying ownership structure of the acquirer is in accordance with the considerations safeguarded by this provision,
+7. whether there are grounds to assume that, in connection with the acquisition, money laundering or financing of terrorist activities is taking place or being attempted, or that the acquisition will increase the risk of this.
+(5) An application for authorisation under the first and second paragraphs shall be sent to Finanstilsynet with a copy to the Ministry. Anyone who acquires a qualifying holding shall present an ordinary police certificate under the Police Databases Act § 40 if Finanstilsynet so requests.
+(6) On disposal of shares such that the holding falls below the limits under the first and second paragraphs, Finanstilsynet shall be notified.
+(7) The Ministry may by regulations issue supplementary regulations to this provision, including further rules on the content of the application, rules on the processing of the application, and rules on a duty to give notification of owners of qualifying holdings in the undertaking, and on a duty for legal persons that have qualifying holdings in the undertaking to give notification of who is on the board and in the management.
+@@ 19 § 13-4
+# Acquisition without authorisation
+(1) If a shareholder has acquired shares without the necessary authorisation under § 13-3, the Ministry may set a time limit for reducing the holding or applying for the necessary authorisation. If this time limit is exceeded, the Ministry may sell the shares. The rules on enforced satisfaction of claims in financial instruments in the Enforcement Act apply as far as appropriate. The Enforcement Act § 10-6, cf. § 8-16, does not apply. The shareholder shall be notified, no later than two weeks before the sale is completed, that a forced sale will be carried out.
+(2) Until the sell-down or forced sale has taken place, the shareholder may not, for the part of the shares that exceeds the permitted level, exercise rights in the company other than the right to receive dividends and to exercise pre-emption rights in the event of a capital increase.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 20 § 13-5
+# Control committee
+The Ministry may by regulations lay down rules that a market operator of a stock exchange shall have a control committee, including rules on the control committee's composition, tasks, instructions and notification to Finanstilsynet.
+@@ 21 § 13-6
+# Halt of trading
+(1) The Ministry may in extraordinary situations decide that all listing and trading on a stock exchange shall be halted. As far as possible, the opinion of the stock exchange and of Finanstilsynet shall be obtained before a decision is made. If the Ministry's decision cannot be awaited, Finanstilsynet may make such a decision. If Finanstilsynet's decision cannot be awaited, the stock exchange may make such a decision.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 22 § 14-1
+# Definitions of data reporting services
+(1) Data reporting services means:
+1. operation of an approved publication arrangement,
+2. operation of a consolidated tape,
+3. operation of an approved reporting mechanism.
+(2) An approved publication arrangement means an undertaking authorised to publish trade reports on behalf of an investment firm under the Markets in Financial Instruments Regulation articles 20 and 21.
+(3) A consolidated tape means an undertaking authorised to collect trade reports on financial instruments under the Markets in Financial Instruments Regulation articles 6, 7, 10, 12, 13, 20 and 21 from regulated markets, multilateral trading facilities, organised trading facilities and approved publication arrangements, and to consolidate them into a continuous electronic live data stream with information on prices and volume for each individual financial instrument.
+(4) An approved reporting mechanism means an undertaking authorised to report information on transactions on behalf of investment firms to the supervisory authority or the European Securities and Markets Authority.
+(5) Data reporting undertaking means an undertaking that provides data reporting services on a commercial basis.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 23 § 14-2
+# Authorisation to provide data reporting services
+(1) Data reporting services provided on a commercial basis by undertakings with their registered office in Norway may only be provided under authorisation from Finanstilsynet. The authorisation shall state which data reporting services the undertaking may provide.
+(2) A market operator or an investment firm that is authorised to operate a trading venue may provide data reporting services without separate authorisation if it is documented that the undertaking meets the requirements in this chapter. Which data reporting services the undertaking may provide shall be stated in the undertaking's authorisation.
+(3) Authorisation may only be granted if Finanstilsynet considers that the conditions for providing data reporting services under this chapter are met.
+(4) Undertakings that provide data reporting services have a duty to organise their activities so that these are at all times in conformity with the rules in this chapter and the conditions set for the authorisation. The undertaking shall inform Finanstilsynet of material changes in the circumstances on which the authorisation was based.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 24 § 14-3
+# Application for authorisation
+(1) In an application for authorisation, all information necessary to show that the undertaking satisfies the requirements in this chapter shall be presented, including a programme of operations showing which services are planned and the organisation of the undertaking.
+(2) The applicant shall be notified of the decision on authorisation as soon as possible and no later than six months after a complete application has been submitted.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 25 § 14-4
+# Amendment and withdrawal of authorisations
+(1) Finanstilsynet may wholly or partly amend, including by setting new conditions, or withdraw the authorisation to provide data reporting services if the undertaking:
+1. does not make use of the authorisation within twelve months, expressly renounces it or has not provided any data reporting services in the preceding six months,
+2. has obtained the authorisation by means of incorrect information or other irregularities,
+3. no longer meets the conditions for the authorisation,
+4. commits serious or systematic breaches of provisions laid down in or pursuant to statute, such that there are grounds to fear that continuation of the activities may harm the undertaking's clients, the users of reported data, confidence in the securities market or the institutions operating in the market, or
+5. the undertaking does not comply with orders issued pursuant to § 19-7 or the Financial Supervision Act § 4-1.
+(2) The Ministry may lay down supplementary regulations to this provision.
+@@ 26 § 14-5
+# Requirements for the management of data reporting undertakings
+(1) Board members, the general manager and others who actually take part in the management of a data reporting undertaking shall have sufficient qualifications and experience, have led an honourable life and otherwise not have displayed improper conduct that gives grounds to assume that the position or office could not be discharged in a proper manner. Persons covered by the first sentence shall present an ordinary police certificate under the Police Databases Act § 40.
+(2) The provisions in § 9-10 second paragraph and fifth to ninth paragraphs apply correspondingly to data reporting undertakings.
+(3) The Ministry may lay down supplementary regulations to this provision.
+@@ 27 § 14-6
+# Tasks and responsibilities of the board
+The provisions in § 11-8 apply correspondingly to the board of a data reporting undertaking.
+@@ 28 § 14-7
+# Organisational requirements for approved publication arrangements
+(1) An approved publication arrangement shall have suitable policies and arrangements to make public the information required under articles 20 and 21 of the Markets in Financial Instruments Regulation as close to real time as possible, and on reasonable commercial terms.
+(2) The information under the first paragraph shall be made available free of charge 15 minutes after the approved publication arrangement has made it public.
+(3) Publication under the first paragraph shall take place efficiently and consistently and in a manner that ensures fast access to the information.
+(4) Publication shall be non-discriminatory and in a format that facilitates the consolidation of the information with corresponding information from other sources.
+(5) The information made public under the first paragraph shall as a minimum include the following:
+1. the identifier of the financial instrument,
+2. the price of the transaction carried out,
+3. the volume of the transaction,
+4. the time of the transaction,
+5. the time when the transaction was reported,
+6. the price notation of the transaction,
+7. the code for the trading venue where the transaction was carried out, or if the transaction was carried out through a systematic internaliser, the code «SI» or, where applicable, «OTC», and
+8. an indication that the transaction was subject to special conditions, if relevant.
+(6) An approved publication arrangement shall have effective administrative arrangements to prevent conflicts of interest with its clients. An approved publication arrangement that is also a market operator or an investment firm shall treat all information collected in a non-discriminatory manner and have suitable arrangements for separating different business functions.
+(7) An approved publication arrangement shall have reliable security systems designed to guarantee security in the transfer of information, reduce the risk of data corruption and unlawful access, and to prevent information leakage before publication. The approved publication arrangement shall have adequate resources and back-up systems in place, so that the services can be offered and maintained at all times.
+(8) An approved publication arrangement shall have systems that can effectively check whether the trade reports are complete, identify omissions and obvious errors and request that any erroneous reports be retransmitted.
+(9) The Ministry may lay down supplementary regulations to this provision.
+@@ 29 § 14-8
+# Organisational requirements for consolidated tapes
+(1) A consolidated tape shall have suitable policies and arrangements to collect the information made public under articles 6 and 20 of the Markets in Financial Instruments Regulation, consolidate it into a continuous electronic data stream and make the information available to the public as close to real time as technically possible and on reasonable commercial terms. The information shall be made available on a non-discriminatory basis and in formats that the market participants can easily access and use. The provisions in § 14-7 second and third paragraphs apply correspondingly to information under the first sentence.
+(2) The first paragraph applies correspondingly to the information made public under articles 10 and 21 of the Markets in Financial Instruments Regulation.
+(3) The provisions in § 14-7 fifth paragraph no. 1 to no. 8 apply correspondingly to the information made public under the first and second paragraphs. The information made public under the first paragraph shall also, if relevant, indicate that a computer algorithm within the investment firm was responsible for the investment decision and the execution of the transaction. The information made public under the first paragraph shall also indicate which of the exceptions the transaction was covered by, if an exception was made under article 4 no. 1 letter a or b of the Markets in Financial Instruments Regulation from the obligation to make public the information under article 3 no. 1 of the said Regulation.
+(4) The provisions in § 14-7 sixth and seventh paragraphs on the handling of conflicts of interest, security systems etc. apply correspondingly to a consolidated tape.
+(5) A consolidated tape shall ensure that the data supplied are consolidated from all regulated markets, multilateral trading facilities, organised trading facilities and approved publication arrangements, and cover specified financial instruments.
+(6) The Ministry may lay down supplementary regulations to this provision.
+@@ 30 § 14-9
+# Organisational requirements for approved reporting mechanisms
+(1) An approved reporting mechanism shall have suitable policies and arrangements to report the information required under article 26 of the Markets in Financial Instruments Regulation as soon as possible and no later than the end of the first working day after the day on which the transaction took place. Such information shall be reported in accordance with the requirements in the Markets in Financial Instruments Regulation article 26.
+(2) The provisions in § 14-7 sixth and seventh paragraphs on the handling of conflicts of interest, security systems etc. apply correspondingly to an approved reporting mechanism.
+(3) An approved reporting mechanism shall have systems that can effectively check whether the transaction reports are complete and identify omissions and obvious errors caused by the investment firm. If such errors or omissions occur, the reporting mechanism shall inform the investment firm of them and request that any erroneous reports be retransmitted.
+(4) An approved reporting mechanism shall have systems that enable the approved reporting mechanism to detect errors or omissions that it has itself caused, and to correct and transmit, or where applicable retransmit, correct and complete transaction reports to Finanstilsynet.
+(5) The Ministry may lay down supplementary regulations to this provision.
+@@ 31 § 14-10
+# Activities in Norway by undertakings with their registered office in another EEA State
+(1) Data reporting services may be provided in Norway by undertakings with their registered office in another EEA State.
+(2) Undertakings under the first paragraph must be authorised to provide such data reporting services and be subject to supervision in the home State.
+@@ 32 § 15-1
+# Setting of position limits
+(1) Finanstilsynet shall establish and apply clear quantitative limits on the size of the net position that a natural or legal person may hold at any time in commodity derivatives traded on Norwegian trading venues and economically equivalent OTC contracts (position limits) if these commodity derivatives are either agricultural commodity derivatives or are considered critical or significant. A commodity derivative shall be considered critical or significant if the open interest is a minimum of 300,000 lots on average over a period of one year. The open interest is the sum of all the net positions of the end position holders. The position limits shall be established and applied to counter market abuse and to maintain orderly pricing and settlement conditions. Finanstilsynet shall not establish position limits for commodity derivatives that are transferable securities as referred to in § 2-4 first paragraph number 3.
+(2) The position limits shall be established on the basis of all positions held by a natural or legal person or on that person's behalf, aggregated at group level.
+(3) A position limit shall be established for each individual agricultural commodity derivative and for each individual critical or significant commodity derivative traded on a trading venue and economically equivalent OTC contracts, based on a separate calculation method. The calculation method is used to set position limits for the spot month and for other months based on characteristics of the derivative and the market for the underlying commodity.
+(4) Finanstilsynet shall assess and, where appropriate, change position limits in the event of material changes in the available quantity of the underlying commodity or the number of open positions, or in the event of any other material change in the market.
+(5) Finanstilsynet may in special cases set stricter position limits than those that follow from the calculation method under the third paragraph with supplementary regulations, if this is objectively justified and proportionate. When setting stricter position limits, the supervisory authority shall take account of the liquidity of the specific market and how well it functions. The stricter position limit shall be made public on Finanstilsynet's website and applies for a maximum of six months from the day it was made public. The stricter position limit may be renewed for periods of up to six months at a time. If the stricter position limit is not renewed after the expiry of the six-month period, it expires automatically.
+(6) The supervisory authority for a trading venue in another EEA country sets position limits for commodity derivatives traded on a trading venue in the EEA country concerned and economically equivalent OTC contracts.
+(7) When commodity derivatives that are based on the same underlying and that share the same characteristics are traded on trading venues in several EEA countries, the supervisory authority for the trading venue with the largest trading volume in these commodity derivatives (central supervisory authority) shall set a common position limit to be applied to all trading in them if they are
+1. agricultural commodity derivatives traded in significant volumes on trading venues in several EEA countries, or
+2. critical or significant commodity derivatives.
+(8) No one shall hold positions in commodity derivative contracts that exceed position limits established by the supervisory authority under the first, sixth or seventh paragraph and in accordance with Directive 2014/65/EU article 57.
+(9) An application may be made for exemption from the requirement under the eighth paragraph in the following cases:
+1. Non-financial undertakings may apply for exemption for positions that in an objectively measurable way reduce the risks directly related to the undertaking's commercial activity.
+2. Financial undertakings that are part of a predominantly commercial group and that act on behalf of a non-financial undertaking that is part of the same group may apply for exemption for positions that in an objectively measurable way reduce the risks directly related to the non-financial undertaking's commercial activity. Predominantly commercial group means any group whose main activity is neither to provide investment services under Directive 2014/65/EU, to perform an activity listed in annex I to Directive 2013/36/EU nor to act as a market maker for commodity derivatives.
+3. Financial and non-financial counterparties may apply for exemption for positions that in an objectively measurable way result from transactions entered into to fulfil obligations to provide liquidity on a trading venue, provided that these obligations are set by authorities in accordance with EU law or with national law or by trading venues.
+(10) The Ministry may lay down supplementary regulations to this provision.
+@@ 33 § 15-2
+# Position management controls
+(1) An investment firm or a market operator that operates a trading venue where commodity derivatives are traded shall carry out position management controls. As part of these controls, the trading venue shall have the power to
+1. monitor persons' open positions,
+2. obtain information, including all relevant documentation, from persons about
+a. the size and purpose of a position or exposure entered into,
+b. beneficial or underlying owners,
+c. any agreed arrangements for acting in concert, and
+d. any related assets or liabilities in the underlying market,
+3. require a person to terminate or reduce a position temporarily or permanently and unilaterally take suitable measures to ensure that the position is terminated or reduced if the person does not comply with the requirement, and
+4. require a person temporarily to provide liquidity back into the market at an agreed price and to an agreed extent in order to reduce the effect of a large or dominant position.
+(2) The power to obtain information, including all relevant documentation, under the first paragraph no. 2 shall also cover positions in commodity derivatives that are based on the same underlying and that share the same characteristics on other trading venues and in economically equivalent OTC contracts, if they are held through members or participants.
+(3) The investment firm or the market operator shall carry out controls under the first paragraph in a transparent and non-discriminatory manner and give the market participants relevant information about the controls. The controls shall be adapted to the nature and composition of the market participants and their use of commodity derivative contracts admitted to trading on the trading venue.
+(4) The investment firm or the market operator shall give Finanstilsynet information about the position management controls for each trading venue it operates.
+(5) The Ministry may lay down supplementary regulations to this provision.

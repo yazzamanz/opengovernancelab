@@ -1,0 +1,350 @@
+@@ 0 § 33-8
+# Special rules on arrest of aircraft
+The Maritime Code § 95 second and third paragraphs apply correspondingly to arrest of aircraft. Nevertheless, this does not apply if the aircraft has been put into service on a regular route that is open to the public, or if the aircraft is otherwise used for the carriage of persons or goods for payment, when the aircraft is ready for departure and the claim for which arrest is sought is not a claim incurred for the purpose of carrying out the journey.
+@@ 1 § 33-9
+# Setting aside of arrest, etc.
+(1) The defendant may petition for the arrest to be set aside in whole or in part when new evidence is presented or there are changed circumstances which prove that the claim or the ground for security does not exist. The same applies if the holder of the arrest, after an action concerning the claim has been brought or enforcement has been petitioned for, unduly delays the case.
+(2) A petition for setting aside under the first paragraph shall be submitted to the court that ordered the arrest. If an action has been brought, the petition may always be submitted to the court that is hearing the action. The ruling shall be made by order. An order that sets aside an arrest has no effect until it is final and enforceable, unless the defendant provides security for the claim.
+(3) The defendant may petition for the implementation of an arrest to be set aside by providing security for the claim. The second paragraph applies correspondingly.
+@@ 2 § 33-10
+# Lapse of arrest and extension of time limits
+(1) The arrest lapses without being set aside:
+a. when an execution lien is established for the claimant's claim in the arrested asset,
+b. when the claimant has been given a time limit for providing security or for bringing an action concerning the claim or petitioning for its enforcement, and the time limit is exceeded,
+c. when no time limit has been set for an action or a petition for enforcement, and no action has been brought or enforcement petitioned for one year after the arrest order was made,
+d. when the defendant satisfies the monetary claim, or it lapses in another way, or the defendant has been found not liable for the claim by a final and enforceable ruling,
+e. when the claimant waives his or her right under the arrest, or
+f. when the claimant has obtained a judgment for enforcement of the claim and an execution lien is not petitioned for within one month after the judgment became final and enforceable.
+(2) The time limits in the first paragraph letters b, c and f may be extended upon petition. § 33-9 second paragraph applies correspondingly. An extension may only be granted if the petition is received before the expiry of the time limit. A further extension may be granted under the same rules.
+(3) If the arrest has lapsed, the claimant is obliged to waive his or her right under the arrest in writing. The defendant may require the court to make a ruling that the arrest has lapsed. § 33-9 second paragraph applies correspondingly.
+@@ 3 § 33-11
+# Ground for security for a prohibition on leaving the country
+(1) A prohibition on leaving the country may be ordered when the debtor is about to leave the realm under such circumstances that it is uncertain whether the debtor will return. Such a prohibition may only be ordered when it is necessary to secure enforcement, and arrest of assets does not provide sufficient security. A prohibition on leaving the country may not be ordered when, in view of the nature of the case and the circumstances otherwise, it would be a disproportionate interference.
+(2) A prohibition on leaving the country may not be ordered against a person without permanent residence in Norway for claims that cannot be brought before a Norwegian court.
+@@ 4 § 33-12
+# The ruling of the court, subsequent oral hearing
+(1) A ruling on a prohibition on leaving the country shall, instead of information on the object of the arrest under § 33-4, state that the debtor is subject to a prohibition on leaving the country and may not leave the realm. Seizure of the debtor's passport shall be ordered.
+(2) If necessary, it may under particularly aggravating circumstances be decided that the debtor shall be placed in custody or be subjected to other restrictions on his or her personal liberty. If no oral hearing has been held in these cases, the court shall of its own motion summon the parties to a subsequent oral hearing.
+@@ 5 § 33-13
+# Proceedings for implementation of a prohibition on leaving the country
+If, during the implementation of a ruling on a prohibition on leaving the country, it is discovered that the defendant has assets that can be arrested, the authority responsible for the implementation shall instead arrest the asset.
+@@ 6 § 33-14
+# Lapse of a prohibition on leaving the country
+In addition to lapsing on the grounds for lapse in § 33-10 first paragraph letters b, c, d, e and f, custody or other restrictions on liberty lapse after three months unless the court has decided that it shall lapse before that time.
+@@ 7 § 34-1
+# Ground for security
+(1) An interim measure may be ordered:
+a. when the conduct of the defendant makes it necessary to secure the claim temporarily because the pursuit or implementation of the claim would otherwise be made substantially more difficult, or
+b. when it is found necessary in order to obtain a temporary arrangement in a disputed legal relationship to avert substantial damage or inconvenience, or to prevent acts of violence which the conduct of the defendant gives reason to fear.
+(2) An interim measure may not be ordered if the damage or inconvenience caused to the defendant is clearly disproportionate to the interest the claimant has in the measure being ordered.
+@@ 8 § 34-2
+# Substantiation of the claim and the ground for security
+(1) An interim measure may only be ordered if the claim for which the measure is petitioned and the ground for security have been shown to be probable. The court may decide that the claimant, as a condition for the commencement and implementation of the measure, shall provide such security as the court determines for possible compensation to the defendant.
+(2) If delay entails a risk, an interim measure may be ordered even if the claim has not been shown to be probable.
+(3) In the case of interim measures to secure principal claims that are based on a breach of provisions that safeguard environmental considerations, the claimant may not be ordered to provide security as mentioned in the first paragraph if the interim measure has been ordered after an oral hearing and the claim has been shown to be probable.
+@@ 9 § 34-3
+# Ruling on an interim measure
+(1) An interim measure may provide that the defendant shall refrain from, carry out or tolerate an act, or that an asset shall be removed from the possession of the defendant and taken into custody or administration. An interim measure may not provide for custody of a person or other restrictions on personal liberty.
+(2) The court's ruling on an interim measure shall state the parties, the claimant's claim and the ground for security. If the court orders an interim measure, it shall determine the steps that it finds necessary. The court may at the same time determine how the measure shall be implemented. The court may lay down provisions on when the measure shall enter into force and how long it shall last. If the claimant is ordered to provide security as a condition for the commencement and implementation of the measure, the court shall set a time limit for providing the security. The court may decide that the defendant may avert the commencement and implementation of the measure by providing security for possible compensation to the claimant.
+(3) The court may in the ruling, or upon the petition of the defendant in a later ruling, set a time limit for the claimant to bring an action concerning the claim. An action abroad is regarded as equal to an action in Norway if the ruling of the foreign court is binding in this realm.
+(4) If an interim measure has been ordered without an oral hearing having been held, the parties shall be informed of their right to require a subsequent oral hearing.
+@@ 10 § 34-4
+# Implementation of an interim measure
+(1) An interim measure shall be implemented under the rules in the Enforcement Act chapter 13 II to VI. The measure shall be implemented immediately when the claimant petitions for this. The petition shall be submitted to the court. A petition for implementation steps that are to be carried out by the enforcement officer may be submitted directly to the enforcement officer under whose authority the execution falls. If the petition is submitted to the court, the court may leave it to the enforcement officer under whose authority the execution falls to carry out implementation steps that require proceedings to be held at a place other than the office of the court.
+(2) If the claimant has been ordered to provide security for an interim measure, the measure does not enter into force and cannot be implemented until the court has notified the defendant that security has been provided, unless the court has decided otherwise.
+(3) For implementation proceedings that are held at a place other than the office of the court, the Enforcement Act §§ 5-5 to 5-10, 5-13 to 5-16 and 5-19 to 5-22 apply correspondingly. If the order for the measure has not been served on the defendant in advance, it shall be served during the proceedings or, if that is not possible, immediately afterwards.
+(4) If an interim measure concerns a right in an asset registered in a register of real rights, or if it restricts the defendant's right to dispose of an asset registered in a register of real rights, the court may decide that the measure shall be registered as part of the implementation. The same applies to rights registered in a central securities depository or in a special register of intellectual property rights.
+(5) If an interim measure provides for an asset to be placed in custody and there is a dispute concerning the ownership of the object, the return on the asset shall be paid to the court, which shall place the funds on the best possible interest-bearing terms in a Norwegian bank until the case has been decided.
+@@ 11 § 34-5
+# Setting aside of an interim measure, etc.
+(1) The defendant may petition for the measure to be set aside or restricted when new evidence is presented or there are changed circumstances which prove that the claim or the ground for security does not exist. The same applies if the claimant, after an action concerning the claim has been brought, unduly delays the case.
+(2) Both parties may petition for new provisions to be made on how an interim measure shall be implemented, on when it shall enter into force and on the provision of security.
+(3) A petition under the first and second paragraphs shall be submitted to the court that ordered the measure. If an action has been brought, the petition may always be submitted to the court that is hearing the action. The ruling shall be made by order. An order that sets aside an interim measure has no effect until it is final and enforceable, unless the defendant provides security for the claim.
+@@ 12 § 34-6
+# Lapse of an interim measure and extension of time limits
+(1) An interim measure lapses without being set aside:
+a. when a period fixed for the measure has expired,
+b. when the claimant has been given a time limit for providing security or for bringing an action concerning the claim, and the time limit is exceeded,
+c. when the claim has been decided by a final and enforceable judgment,
+d. when the defendant satisfies the claim, or it lapses in another way, or
+e. when the claimant waives his or her right under the measure.
+(2) The time limits in the first paragraph letters a and b may be extended upon petition. § 34-5 third paragraph applies correspondingly. An extension may only be granted if a petition is received before the expiry of the time limit. A further extension may be granted under the same rules.
+(3) If an interim measure has lapsed, the claimant is obliged to waive his or her right under the measure in writing. The defendant may require the court to make a ruling that the measure has lapsed. § 34-5 third paragraph applies correspondingly.
+@@ 13 § 34-7
+# Special rules on interim measures to secure intellectual property rights
+(1) As an interim measure against the recipient or the recipient's representative, the court may order the customs authorities to withhold goods that are under their control, when import or export of the goods would constitute an infringement of an intellectual property right as mentioned in the Dispute Act § 28 A-1 third paragraph first sentence. The court may order this even if the recipient or the recipient's representative is unknown. In that case the measure shall be ordered without the parties being summoned to an oral hearing, and no time limit shall be set for the claimant to bring an action concerning the claim. From the time when the customs authorities withhold goods in accordance with the measure, the recipient or the recipient's representative acquires the status of defendant.
+(2) In addition to this Act, the rules in the Movement of Goods Act §§ 10-3 to 10-6 and §§ 10-9 and 10-10 apply to interim measures under this section. § 34-4 does not apply.
+(3) This section applies correspondingly to the import or export of goods that violate the Marketing Control Act § 30, and to the import or export of goods that violate the Marketing Control Act §§ 25 and 26, when the violation consists of imitation of another person's product, distinguishing marks, advertising materials or other creations.
+@@ 14 § 34-8
+# Special rules on interim measures to secure trade secrets
+(1) When the court orders an interim measure to secure a trade secret, a time limit shall be set for the claimant to bring an action concerning the claim, cf. § 34-3 third paragraph. The time limit shall not exceed the longer of the alternatives of 20 working days or 31 calendar days.
+(2) § 34-3 second paragraph sixth sentence does not apply to an interim measure that prohibits the disclosure of trade secrets.
+@@ 15 § 35-1
+# Scope. Definitions
+(1) This chapter lays down special rules on the procedure for class actions in the district court and appeals against rulings in class actions.
+(2) A class action is an action that is conducted by or against a class on the same or a substantially similar factual and legal basis, and that has been approved by the court as a class action.
+(3) Class procedure is the special procedural rules for class actions.
+(4) The class is the legal subjects that have claims or obligations that fall within the scope the court has set for the class action, and that are covered by the action under § 35-6 or § 35-7.
+(5) Class members are the individual legal subjects within the class.
+(6) The class register is the register that is kept of the class members under § 35-6.
+(7) The class representative is the person who acts on behalf of the class in the action under § 35-9 first to third paragraphs.
+@@ 16 § 35-2
+# Conditions for class actions
+(1) A class action may only be brought if
+a. several legal subjects have claims or obligations on the same or a substantially similar factual and legal basis,
+b. the claims could otherwise be heard by the court sitting with the same composition and mainly under the same rules of procedure,
+c. class procedure is the best method of hearing the claims, and
+d. there is a basis for designating a class representative under § 35-9.
+(2) Only those who could have brought or joined an ordinary action before the Norwegian courts may be class members.
+@@ 17 § 35-3
+# Bringing the action
+(1) A class action may be brought by
+a. any person who fulfils the conditions for being a class member if the action is allowed to proceed, or
+b. associations and foundations, as well as public bodies charged with promoting specific interests, when the action falls within their purpose and natural scope under § 1-4.
+(2) The case shall be initiated by a writ of summons to a district court where a person who may be a class member could have brought an ordinary action.
+(3) The writ of summons shall give the court the information that is necessary to assess whether the conditions for a class action are fulfilled and to make rulings under § 35-4 second paragraph. It shall be stated whether it is petitioned that the class action proceed under § 35-6 or § 35-7.
+@@ 18 § 35-4
+# Approval of class actions
+(1) The court shall decide as early as possible whether the class action shall be allowed to proceed or be dismissed.
+(2) If the class action is allowed to proceed, the court shall in its ruling on this
+a. describe the scope of the claims that may be covered by the class action,
+b. decide whether the class action shall proceed under § 35-6 or § 35-7,
+c. in class actions under § 35-6, set a time limit for registration in the class register,
+d. determine any maximum liability and any advance payment under § 35-6 third paragraph, and
+e. designate a class representative.
+(3) If the further hearing of the case shows that it is clearly inappropriate for the action to be conducted under the rules on class procedure, or that the scope of the claims covered by the class action ought to be defined differently, the court may of its own motion reverse or amend the ruling. Those who are no longer covered by the class action may, within one month after the ruling on reversal or amendment has become final and enforceable, require the court to continue the hearing of their claims as individual actions.
+(4) Rulings under the first to third paragraphs shall be made by order. On appeal, § 29-3 second paragraph does not apply.
+@@ 19 § 35-5
+# Notice of an approved class action
+(1) When a class action has been approved, the court shall by notice, public announcement or in another way ensure that the class action is made known to those who may join it, or who are class members under § 35-7.
+(2) The notice or announcement shall make clear what the class action and class procedure entail, including the consequences of registering or withdrawing as a class member, possible liability for costs that may be incurred, and the authority of the class representative to enter into a settlement. The time limit for registration in the class register shall be stated in the notice.
+(3) The content of the notice, the method of notification, etc. shall be decided by the court, including whether the class representative shall arrange the notice or announcement and cover the costs connected with this.
+@@ 20 § 35-6
+# Class actions that require registration of class members
+(1) The class action covers only those who are registered as class members, unless the action has been allowed to proceed under § 35-7. Those who have claims within the scope of the class action may be registered as class members.
+(2) A petition for registration must be submitted within the time limit for this. Until the main hearing the court may in special cases approve a late registration when consideration for the other parties does not weigh against it to a substantial degree.
+(3) Upon petition from the person bringing the class action, or the class representative, the court may decide that it shall be a condition for registration that the class members shall be liable for a fixed maximum amount for costs under § 35-14. The court may upon petition decide that all or part of the amount shall be paid to counsel for the class before registration.
+(4) The class register shall be kept by the court. The National Courts Administration may lay down further rules on the class register by regulations.
+@@ 21 § 35-7
+# Class actions that do not require registration of class members
+(1) The court may decide that those who have claims within the scope of the class action shall be class members without registration in the class register if the claims
+a. individually concern such small values or interests that a considerable majority of them cannot be expected to be pursued by individual actions, and
+b. are not assumed to raise questions that require individual consideration.
+(2) Those who do not wish to take part in the class action may withdraw under § 35-8. A register of withdrawals shall be kept. The rules in § 35-6 fourth paragraph apply correspondingly.
+@@ 22 § 35-8
+# Withdrawal as a class member
+(1) Any person may withdraw as a class member. This is done by deletion from the class register or by entry in the register of withdrawals. The withdrawal is effective from the time the court receives the notification. Withdrawal may not take place after the class member's claim has been decided with final and enforceable effect.
+(2) Withdrawal before a judgment has been delivered that binds the class members under § 35-11 may take place without the person concerned losing the substantive claim that was pursued.
+(3) In the event of withdrawal after a judgment has been delivered that binds the class member under § 35-11 second paragraph second sentence, any necessary further hearing at that instance shall continue under the rules for ordinary procedure or small claims procedure. If the class member's claim has been decided at that instance, the person who has withdrawn must submit an independent appeal for review. An appeal may be submitted within one month after the expiry of the time limit for appeal for the class. Even if this time limit has expired, the person concerned may nevertheless appeal where the class has appealed. The appeal must then be submitted at the same time as the withdrawal from the class action, and it must lie within the scope of appeal set out in the appeal from the class.
+(4) An appeal from the opposing party of the class covers all who were class members when the judgment that binds the class members under § 35-11 was delivered, unless otherwise stated in the notice of appeal.
+(5) A person who has pursued a claim by an individual action is regarded as having withdrawn from the class action. For actions under § 35-7 this effect ceases if the individual action is discontinued.
+@@ 23 § 35-9
+# Safeguarding of rights and obligations in the class action. Representation
+(1) The rights and obligations of the class in the class action shall be safeguarded by the class representative. The class representative has a duty to ensure that the class members are kept properly informed about the class action. This applies in particular to procedural steps and rulings that are of significance for the claims of the class members.
+(2) A person who may bring a class action under § 35-3 first paragraph, and who is willing to do so, may be class representative.
+(3) The class representative shall be designated by the court. The representative shall be able to safeguard the interests of the class in a good manner, and be able to answer for the possible liability of the class for costs towards the opposing party. The court may if necessary revoke an appointment as class representative and appoint a new one. § 35-4 fourth paragraph applies correspondingly to rulings on revocation and new appointment of a class representative.
+(4) The class shall have counsel who is an advocate. The court may in special cases make exceptions from this.
+@@ 24 § 35-10
+# Issues in dispute that concern only one or a few class members. Subclasses
+(1) The court may decide that the rules on class actions shall not be applied to the hearing of issues in dispute that concern only a small number of class members. In that case the class members themselves have control over these questions. The court decides the order in which the various questions shall be heard. Normally the court ought to hear the questions that concern the class as a whole before it hears special questions connected with one or a few parties.
+(2) Where the class consists of a large number of class members, and the same or substantially similar legal or factual questions arise for several of these which differ from the questions that are common to the class as a whole, the court may decide that subclasses shall be established. The rules in this chapter apply correspondingly to the establishment of subclasses and the hearing of the special questions for them.
+@@ 25 § 35-11
+# Ruling in the class action. Settlement
+(1) Rulings on claims in class actions bind those who are class members at the time of the ruling.
+(2) The court may divide the adjudication so that it first decides the claims of one or some class members when objections and contentions make it impractical to rule on the merits of the claims of all class members together. This first judgment shall be taken as a basis without review in later adjudications, in so far as it has not been contended that there are special grounds for a different ruling. This effect does not apply to the determination of factual and legal matters which the class members would be precluded from having reviewed on appeal.
+(3) A settlement in a class action under § 35-7 must be approved by the court. § 35-4 fourth paragraph applies correspondingly to the ruling on approval.
+@@ 26 § 35-12
+# Legal costs
+(1) The class representative has the right to and the liability for legal costs in the class action.
+(2) On a change of class representative, the court decides how the right to and liability for legal costs shall be divided between them.
+(3) The first and second paragraphs do not apply to legal costs for issues in dispute under § 35-10 first paragraph.
+@@ 27 § 35-13
+# Remuneration
+(1) The class representative is entitled to remuneration for his or her work and coverage of his or her expenses, including remuneration for counsel for the class and coverage of counsel's expenses. Remuneration and coverage of expenses for the class representative and counsel for the class shall be determined by the court. § 20-9 applies.
+(2) Coverage of the class representative's claim may be required from the opposing party of the class to the extent that the latter is held liable for legal costs, and otherwise from the class members within the limit that follows from § 35-14.
+@@ 28 § 35-14
+# Financial liability of class members, etc.
+(1) Class members in actions under § 35-6 are liable to the class representative for costs imposed on the latter under § 35-12, and for remuneration and coverage of expenses determined under § 35-13, to the extent that such liability has been set as a condition for registration. Amounts that have not previously been paid shall be paid to counsel for the class.
+(2) Former class members who have been excluded from the class under § 35-4 third paragraph are not liable for costs under the first paragraph. Amounts paid under § 35-6 third paragraph shall be repaid. Former class members who have left the class by withdrawal are liable under the first paragraph unless the court decides otherwise. In its ruling the court shall attach weight to the financial consequences that exemption from liability would have for the class representative, and to whether the liability would be unreasonably burdensome for the class member who has withdrawn, having regard among other things to the time of the withdrawal.
+(3) After coverage of his or her own outstanding claim, counsel is obliged to pass on amounts paid under the first paragraph to cover the costs awarded to the opposing party of the class, before any payment is made to cover the outstanding claim of the class representative.
+@@ 29 § 35-15
+# Class on the defendant side
+§§ 35-1 to 35-14, with the exception of § 35-7, apply correspondingly as far as appropriate when the class is made up of parties on the defendant side.
+@@ 30 § 36-1
+# Scope
+(1) The rules in this chapter apply to actions which under a specific statutory provision may be brought for judicial review of administrative decisions on coercion against persons. Other claims may not be included in the case.
+(2) An action under these rules may not be brought after the decision has lapsed. If the decision lapses after judicial review has been requested, the case shall be discontinued.
+(3) A new judicial review may only take place after the case has been considered administratively anew.
+@@ 31 § 36-2
+# How and where actions are brought. The effects of actions
+(1) An action is brought by submitting a request for judicial review to the authority that has made the decision. The authority concerned shall immediately send the request for judicial review and the documents in the case to the court.
+(2) The case shall be heard by the district court in the judicial district where the private party is staying in accordance with the decision, or where the private party has his or her general venue or had his or her general venue before the decision was put into effect.
+(3) An action does not prevent the decision from being put into effect or upheld unless the court by order decides otherwise. The granting of suspensive effect does not cause the decision to lapse.
+@@ 32 § 36-3
+# Parties and capacity to act in proceedings
+(1) An action shall be brought by the person against whom the decision is directed, or by the person who under a specific statutory provision has been given the right to bring a case.
+(2) The person against whom the decision is directed may bring an action on his or her own if he or she is able to understand what the case concerns. Nevertheless, minors under 15 years of age may only bring a case if this follows from a specific statutory provision.
+(3) The action shall be directed against the State represented by the Ministry. In cases concerning decisions made by the Child Welfare and Health Board, the action shall be directed against the municipality. If it is the municipality that brings the action, it must be directed against the private party or parties to the decision that is being challenged.
+@@ 33 § 36-4
+# Composition of the district court. Expert panels
+(1) The district court shall sit with two lay judges, one of whom shall be an ordinary lay judge and one an expert. In special cases the court may sit with two professional judges and three lay judges, one or two of whom shall be experts. When the court is to sit with only one ordinary lay judge, it shall be decided by drawing lots which sex he or she shall be.
+(2) The King may establish one or more panels of persons with expertise in cases that are to be heard under this chapter.
+@@ 34 § 36-5
+# The court's hearing and review
+(1) The main hearing shall be scheduled immediately.
+(2) The case shall be given priority and heard as quickly as consideration for proper proceedings makes possible.
+(3) Within the limits of the Act concerned, the court shall review all aspects of the case.
+@@ 35 § 36-6
+# Party rights, etc. of the private party
+(1) The court may omit to receive an affirmation from the private party.
+(2) Personal examination of the private party may be omitted if the court finds this unobjectionable.
+(3) The court may decide that the private party shall not be given access to documents or shall be excluded from the hearing, to the extent that the party's state of health or young age makes this necessary. In that case the presiding judge or the private party's counsel or representative shall make the party acquainted with the main content of the documents or the hearing in so far as the information is of interest to the case.
+(4) The private party shall be made acquainted with the rulings of the court and the rules on appeal in the manner the court decides.
+@@ 36 § 36-7
+# Public access and access to documents
+(1) The documents in the case are exempt from public access.
+(2) Court hearings shall be held behind closed doors. Court hearings may nevertheless be held wholly or partly in open court if the private party petitions for this, and the court finds this unobjectionable having regard to the clarification of the case, to the private party himself or herself and to others.
+@@ 37 § 36-8
+# The costs of the case
+The State bears all the costs of the case unless otherwise follows from a specific statutory provision.
+@@ 38 § 36-9
+# Advance effect, etc.
+(1) If the judgment provides that the coercive decision shall cease, this takes effect immediately.
+(2) If there are weighty reasons, the court may nevertheless decide in the judgment that it shall not have advance effect. The ruling may only be appealed with the limitations that follow from § 29-3 third paragraph.
+@@ 39 § 36-10
+# Appeal
+(1) In the case of an appeal by the private party, § 29-9 third and fourth paragraphs do not apply.
+(2) In the case of an appeal against a judgment, § 36-2 third paragraph on suspensive effect applies correspondingly. In the case of an appeal against a judgment which provides that the coercive decision shall cease, the court dealing with the appeal may by order decide that the coercive decision shall nevertheless remain in force until there is a final and enforceable ruling. A ruling under § 36-9 second paragraph may be reversed by order by the court dealing with the appeal.
+(3) An appeal against the judgment of the district court in a case concerning a decision of the Child Welfare and Health Board under the Child Welfare Act may not be brought without the consent of the court of appeal. Consent may only be given when
+a. the appeal concerns questions that are of significance beyond the present case,
+b. there is reason to hear the case again because new information has emerged,
+c. there are substantial weaknesses in the ruling or procedure of the district court, or
+d. the judgment provides for coercion that has not been decided by the Board.
+(4) During the oral appeal hearing in the court of appeal, the court shall sit with two lay judges, one of whom shall be an ordinary lay judge and one an expert. The rules in this chapter otherwise apply to the hearing of the appeal as far as appropriate.
+@@ 40 § 37-1
+# Commencement
+This Act enters into force from the time the King decides. The King may decide that different provisions shall enter into force at different times.
+From the time this Act enters into force, the Act of 13 August 1915 no. 6 on judicial procedure in civil disputes (the Civil Procedure Act) is repealed.
+@@ 41 § 37-2
+# Transitional provisions
+The King may issue regulations on transitional provisions.
+@@ 42 § lk-a1
+1. This Convention applies in civil and commercial matters whatever the nature of the court before which the case is brought. Thus it does not cover, among other things, revenue cases, customs cases or administrative law cases.
+2. The Convention does not apply to:
+a. the legal status, legal capacity and capacity to act of natural persons, rights in property arising out of marriage, wills and succession;
+b. bankruptcy, winding-up of insolvent companies, associations and foundations, public debt negotiations (compositions) and similar arrangements;
+c. social security cases;
+d. arbitration.
+3. In this Convention the expression «State bound by the Convention» means any State that is a party to this Convention, or that is a member State of the European Community. It may also mean the European Community.
+@@ 43 § lk-a2
+1. Subject to what may otherwise follow from the rules in this Convention, persons domiciled in a State bound by the Convention shall, whatever their nationality, be sued in the courts of the State of domicile.
+2. Persons who are not nationals of the State bound by the Convention in which they are domiciled shall be subject to the same rules of jurisdiction as that State's own nationals.
+@@ 44 § lk-a3
+1. Persons domiciled in a State bound by the Convention may only be sued in the courts of another State bound by the Convention when this follows from the rules in sections 2 to 7 of this chapter.
+2. In particular, it shall not be possible to invoke against them the national rules of jurisdiction listed in Annex I.
+@@ 45 § lk-a4
+1. If the defendant is not domiciled in a State bound by the Convention, the jurisdiction of the courts in each State bound by the Convention shall be determined by the rules of law of that State, nevertheless such that the provisions of Articles 22 and 23 shall apply here too.
+2. Against such a defendant, any person domiciled in a State bound by the Convention may, whatever his or her nationality, avail himself or herself of the rules of jurisdiction that this State has, including those mentioned in Annex I, in the same way as the State's own nationals.
+@@ 46 § lk-a5
+A person domiciled in a State bound by the Convention may, in another State bound by the Convention, be sued:
+1. a. in matters relating to a contract, in the court for the place where the obligation to which the dispute relates is to be performed;
+b. in the application of this provision, unless otherwise agreed, the place of performance of the obligation to which the dispute relates shall be:
+- in the case of the sale of goods, the place in a State bound by the Convention where the goods were delivered, or should have been delivered, under the contract,
+- in the case of the provision of services, the place in a State bound by the Convention where the services were provided, or should have been provided, under the contract;
+c. if letter b) does not apply, letter a) shall apply;
+2. in matters relating to maintenance obligations,
+a. in the court for the place where the maintenance creditor is domiciled or habitually resident, or
+b. in the court which, according to its own rules of law, has jurisdiction in a case concerning the legal status of a person, if the question of the maintenance obligation is decided in such a case, except when the jurisdiction is based solely on the nationality of one of the parties, or
+c. in the court which, according to its own rules of law, has jurisdiction in a case concerning parental responsibility, if the question of the maintenance obligation is decided in such a case, except when the jurisdiction is based solely on the nationality of one of the parties;
+3. in matters relating to compensation outside contract, in the court for the place where the damage was caused or occurred, or where this may come to happen;
+4. as regards civil claims arising from a criminal act, in the court that decides the criminal case, provided that that court, according to its own rules of law, has jurisdiction to hear civil claims;
+5. in matters relating to a dispute concerning the activities of a branch, agency or similar business office, in the court for the place where the branch, agency or business office is situated;
+6. in the capacity of settlor, trustee («trustee») or beneficiary of a «trust» created pursuant to statute or in writing, or orally with written confirmation, in the courts of the State bound by the Convention in which the trust is domiciled;
+7. in matters relating to salvage remuneration for the salvage of a ship's cargo or freight, in the court which:
+a. has ordered arrest of the cargo or freight concerned as security for the claim, or
+b. could have ordered such an arrest if bail or other security had not been provided,
+but only when it is claimed that the defendant has an interest in the cargo or freight or had such an interest at the time of salvage.
+@@ 47 § lk-a6
+A person domiciled in a State bound by the Convention may also be sued:
+1. if he or she is one of several defendants, in the courts for the place where one of the defendants is domiciled, provided that the claims are so closely connected that it is desirable to join them for a joint hearing and a joint ruling in order to avoid the risk of irreconcilable rulings as a result of separate hearing;
+2. when he or she, because of an obligation of recourse or on other grounds, is summoned as a third party in a case by any of the original parties, in the court hearing the original action – provided that this was not brought solely in order to remove the case from the court that would otherwise have had jurisdiction in his or her case;
+3. as regards a counterclaim concerning the same contractual relationship or facts on which the original claim was based, in the court hearing the original claim;
+4. in matters relating to a contract, when the action may be joined with an action concerning rights in rem in immovable property and is directed against the same defendant, in the court of the State bound by the Convention in which the immovable property is situated.
+@@ 48 § lk-a7
+When a court in a State bound by the Convention has jurisdiction under this Convention in matters relating to liability arising from the use or operation of a ship, that court, or any other court that under the internal law of the State takes the place of that court, shall also have jurisdiction to hear claims for limitation of that liability.
+@@ 49 § lk-a8
+In matters relating to insurance, jurisdiction shall be determined by the rules in this section, but nevertheless such that Article 4 and Article 5 no. 5 apply.
+@@ 50 § lk-a9
+1. An insurer domiciled in a State bound by the Convention may be sued:
+a. in the courts of the State of domicile, or
+b. in another State bound by the Convention, in cases where the action is brought by the policyholder, the insured or a beneficiary, in the courts where the claimant is domiciled, or
+c. if the insurer is a co-insurer, in the courts of a State bound by the Convention in which an action is brought against the leading insurer.
+2. An insurer that is not domiciled in any State bound by the Convention, but that has a branch, agency or similar business office in a State bound by the Convention, shall be regarded as domiciled in the latter State as regards disputes arising from the operation of the branch, agency or business office.
+@@ 51 § lk-a10
+If the case concerns liability insurance or insurance of immovable property, the insurer may in addition be sued in the courts for the place where the damage occurred. The same applies if the insurance covers both immovable and movable property, and both parts are affected by the same event of damage.
+@@ 52 § lk-a11
+1. In the case of liability insurance, the insurer may also be summoned in a case that the injured party has brought against the person causing the damage, if the rules of law that apply to the court concerned permit it.
+2. Articles 8, 9 and 10 apply to actions that the injured party brings directly against the insurer, when such direct actions are permitted.
+3. If the rules of law that govern such direct actions permit the policyholder or the insured to be summoned as a party to the case, the same court shall have jurisdiction in relation to them too.
+@@ 53 § lk-a12
+1. With the exception of what follows from Article 11 no. 3, an insurer may only bring an action in the courts of the State bound by the Convention in which the defendant is domiciled, irrespective of whether the latter is the policyholder, the insured or a beneficiary.
+2. The rules in this section do not prevent a counterclaim from being brought in the court that, in accordance with this section, is hearing the original claim.
+@@ 54 § lk-a13
+The rules in this section may only be departed from in an agreement:
+1. that was entered into after the dispute arose, or
+2. that permits the policyholder, the insured or a beneficiary to bring an action in courts other than those mentioned in this section, or
+3. that was entered into between a policyholder and an insurer who are both, at the time of the agreement, domiciled or habitually resident in the same State bound by the Convention, when the agreement provides that the courts of that State shall have jurisdiction even if the damage should occur abroad, provided that such an agreement is not contrary to the rules of law of that State, or
+4. that was entered into with a policyholder who is not domiciled in any State bound by the Convention, except when the insurance is compulsory or concerns immovable property in a State bound by the Convention, or
+5. that concerns an insurance contract that covers one or more of the risks mentioned in Article 14.
+@@ 55 § lk-a14
+Article 13 no. 5 refers to the following risks:
+1. any loss of or damage to:
+a. seagoing ships, installations offshore or on the high seas, or aircraft, when the loss or damage is connected with perils in their use for commercial purposes;
+b. goods in transit, except passengers' baggage, when the transit takes place wholly or partly by such ship or aircraft;
+2. any liability, except for personal injury to passengers or loss of or damage to passengers' baggage:
+a. that arises from the use or operation of ships, installations or aircraft as mentioned in no. 1 letter a), provided that, as regards the latter, the rules of law of the State bound by the Convention in which the aircraft is registered do not prohibit jurisdiction agreements in connection with insurance against such risks of damage;
+b. for loss or damage caused by goods in transit as mentioned in no. 1 letter b);
+3. any financial loss in connection with the use or operation of ships, installations or aircraft as mentioned in no. 1 letter a), including in particular loss of freight or charter income;
+4. any risk or interest in connection with those mentioned in nos. 1 to 3;
+5. notwithstanding nos. 1 to 4, all large risks.
+@@ 56 § lk-a15
+1. In matters relating to a contract concluded by a person, the consumer, for purposes that must be regarded as being outside his or her trade or profession, jurisdiction shall be determined by the rules in this section, subject to Article 4 and Article 5 no. 5, if:
+a. it concerns a contract for the sale of goods where the purchase price is to be paid in instalments, or
+b. it concerns a contract for a loan that is to be repaid in instalments, or for any other form of credit, granted to finance the sale of goods, or
+c. in all other cases, when the contract has been entered into with a person who pursues commercial or professional activities in the State bound by the Convention in which the consumer is domiciled, or who in any other way directs such activities to that State or to several States including that State, and the contract falls within the scope of those activities.
+2. If the consumer's co-contractor is not domiciled in any State bound by the Convention, but has a branch, an agency or similar business office in a State bound by the Convention, the co-contractor shall be regarded as domiciled in the latter State in relation to disputes arising out of the operation of the branch, agency or business office.
+3. This section does not apply to contracts of transport, apart from contracts that have provisions on a combination of travel and accommodation for an inclusive price.
+@@ 57 § lk-a16
+1. A consumer may bring an action against the other party to the contract either in the courts of the State bound by the Convention in which that party is domiciled or in the courts of the State bound by the Convention in which the consumer is domiciled.
+2. The other party to the contract may bring an action against the consumer only in the courts of the State bound by the Convention in which the consumer is domiciled.
+3. This Article does not prevent a counterclaim from being brought in the court where the original claim has been brought in accordance with this section.
+@@ 58 § lk-a17
+The rules in this section may only be departed from in an agreement:
+1. that was entered into after the dispute arose, or
+2. that permits the consumer to bring an action in courts other than those mentioned in this section, or
+3. that was entered into between a consumer and another party to the contract who are both, at the time of the agreement, domiciled or habitually resident in the same State bound by the Convention, when the agreement provides that the courts of that State shall have jurisdiction, provided that such an agreement is not contrary to the rules of law of that State.
+@@ 59 § lk-a18
+1. In matters relating to individual employment contracts, jurisdiction shall be determined by the rules in this section, subject to Article 4 and Article 5 no. 5.
+2. When an employee enters into an individual employment contract with an employer who is not domiciled in any State bound by the Convention, but who has a branch, an agency or similar business office in a State bound by the Convention, the employer shall, in disputes arising out of the operation of that establishment, be regarded as domiciled in the latter State.
+@@ 60 § lk-a19
+An employer domiciled in a State bound by the Convention may be sued:
+1. in the courts of the State of domicile, or
+2. in another State bound by the Convention:
+a. in the courts for the place where the employee habitually carries out his or her work, or in the courts for the last place where he or she did so, or
+b. if the employee does not or did not habitually carry out his or her work in any one country, in the courts for the place where the business that engaged the employee is or was situated.
+@@ 61 § lk-a20
+1. An employer may only bring an action in the courts of the State bound by the Convention in which the employee is domiciled.
+2. The rules in this section do not prevent a counterclaim from being brought in the court where the original claim has been brought in accordance with this section.
+@@ 62 § lk-a21
+The rules in this section may only be departed from in an agreement on jurisdiction:
+1. that was entered into after the dispute arose, or
+2. that permits the employee to bring an action in courts other than those mentioned in this section.
+@@ 63 § lk-a22
+The following courts shall have exclusive jurisdiction, regardless of domicile:
+1. in matters relating to rights in rem in immovable property or to tenancies of immovable property, the courts of the State bound by the Convention in which the property is situated.
+However, in matters relating to temporary tenancies of immovable property for private use for a maximum of six consecutive months, the courts of the State bound by the Convention in which the defendant is domiciled shall also have jurisdiction, provided that the tenant is a natural person and that the landlord and the tenant are domiciled in the same State bound by the Convention;
+2. in matters relating to the validity, the nullity or the dissolution of companies or other legal persons or associations of natural or legal persons, or to the validity of decisions of their governing bodies, the courts of the State bound by the Convention in which the company, the association or the legal person or combination has its seat. In order to determine where the seat is, the court shall apply its own private international law;
+3. in matters relating to the validity of an entry in a public register, the courts of the State bound by the Convention in which the register is kept;
+4. in matters relating to the registration or validity of patents, trade marks, designs or similar rights that require deposit or registration, irrespective of whether the question is raised by way of an action or as a defence, the courts of the State bound by the Convention in which deposit or registration is applied for, or in which deposit or registration has taken place or, under a Community legal act or an international convention, is to be regarded as having taken place.
+Subject to the jurisdiction conferred on the European Patent Office by the Convention on the Grant of European Patents signed at Munich on 5 October 1973, the courts of each State bound by the Convention shall have exclusive jurisdiction, regardless of domicile, in matters relating to the registration or validity of a European patent granted in that State, and irrespective of whether the question is raised by way of an action or as a defence.
+5. in matters relating to the enforcement of judgments, the courts of the State bound by the Convention in which the judgment is to be enforced or has been enforced.

@@ -1,0 +1,330 @@
+@@ 0 § 8-5
+# Group contributions
+(1) The company may distribute group contributions to another group company, cf. the Taxation Act §§ 10-2 to 10-4. Undertakings that form part of a group under the Cooperatives Act § 5 are also regarded as group companies.
+(2) The provisions of §§ 8-1 to 8-4 apply correspondingly to the distribution of group contributions. The sum of dividends and group contributions in any one year may not exceed the limit under § 8-1.
+@@ 1 § 8-6
+# Gifts
+(1) The general meeting may decide to give gifts on special occasions, and also gifts for purposes of public benefit or similar purposes which must be considered reasonable in view of the purpose of the gift, the position of the company and the circumstances otherwise.
+(2) The board may, for the same purposes, give gifts which are of little significance in relation to the position of the company.
+(3) Other gifts may only be given with the approval of all the shareholders and only if the gift lies within the limits of the funds that may be used for the distribution of dividends.
+@@ 2 § 8-7
+# Credit to shareholders, etc.
+(1) The company may only grant credit to or provide security for the benefit of a shareholder or any of the shareholder's related parties within the limits of the funds that the company may use for the distribution of dividends under § 8-1. Adequate security shall be provided for the claim for repayment or recovery.
+(2) The calculation of the company's free equity under the first paragraph first sentence may be made on the basis of an interim balance sheet. In that case, § 8-2 a first and fourth paragraphs apply correspondingly. If the calculation has been made on the basis of an interim balance sheet, the credit may be granted or the security provided by the company only when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+(3) The prohibition in the first paragraph applies correspondingly to credit to or the provision of security for the benefit of a shareholder or holder of ownership interests in another company in the same group or any of that person's related parties.
+(4) The prohibition in the first and third paragraphs does not apply to
+1. credit with a customary term in connection with commercial agreements,
+2. credit or security for the benefit of the parent company or another company in the same group,
+3. credit or security for the benefit of a legal person that has such controlling influence as mentioned in § 1-3 over the company, or for the benefit of a subsidiary of such a legal person, provided that the credit or the provision of security is to serve the economic interests of the group of undertakings.
+The first sentence no. 3 does not apply when the legal person is a state, municipality or county authority.
+@@ 3 § 8-8
+# Credit to employees who are shareholders, etc.
+(1) The provisions of § 8-7 do not prevent the company from granting credit to or providing security for the benefit of a shareholder or holder of ownership interests or any of that person's related parties when
+1. the debtor is employed in his or her main position in the company or in another company in the same group, and
+2. the credit is granted in accordance with what is customary for financial assistance to employees.
+(2) The first paragraph does not apply if the shareholder owns more than one per cent of the share capital of the company or of another company in the same group. Shares owned by the shareholder's personal related parties are here counted as equal to the shareholder's own shares.
+@@ 4 § 8-9
+# Credit to officers of the company, etc.
+(1) The provisions of § 8-7 apply correspondingly to the company's right to grant credit to or provide security for the benefit of a board member, the general manager or a member of the corporate assembly of the company or of another company in the same group, or any of their related parties.
+(2) The first paragraph does not prevent the company from granting credit to or providing security for the benefit of an employee or any of the employee's related parties when
+1. the employee has been elected as the employees' representative on the board or the corporate assembly under rules in this Act or in provisions of the articles of association, and
+2. the debtor is employed in his or her main position in the company or in another company in the same group, and
+3. the credit is granted in accordance with what is customary for financial assistance to employees.
+@@ 5 § 8-10
+# Credit and other financial assistance for the acquisition of shares in the company, etc.
+(1) The company may make funds available or grant credit or provide security in connection with a third person's acquisition of shares or of a right to acquire shares in the company or the company's parent company within the limits of the funds that the company may use for the distribution of dividends under § 8-1.
+(2) The calculation of the amount that may be provided under the first paragraph may be based on an interim balance sheet. In that case, § 8-2 a first and fourth paragraphs apply correspondingly. The assistance may be provided by the company only when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+(3) Financial assistance shall be provided on ordinary commercial terms and principles. Assistance may only be provided for the acquisition of shares that are fully paid up.
+(4) The board's decision on financial assistance shall be approved by the general meeting by the majority required for amendment of the articles of association before the assistance is provided.
+(5) The board shall ensure that a credit assessment is made of the party or parties receiving financial assistance and that a statement on the assistance is prepared. The statement shall contain at least:
+1. the background to the proposal for financial assistance,
+2. conditions attached to the carrying out of the transaction,
+3. the price that the third person is to pay for the shares or the right to the shares,
+4. an assessment of the company's interest in carrying out such a transaction, and
+5. an assessment of the consequences of the transaction for the company's equity and liquidity, cf. § 3-4.
+The board shall make a declaration that it is in the company's interest to provide the assistance, and that the requirement for adequate equity and liquidity in § 3-4 will be met.
+(6) The statement and the declaration shall be dated and signed by all the board members, with the exception of board members who were disqualified under § 6-27 when the board considered the matter. If a person who is to sign has objections to the statement or the declaration, that person shall sign with a noted reservation and give an account of the objections in the statement. The statement and the declaration shall be enclosed with the notice of the general meeting.
+(7) When the board has made a decision on financial assistance under this provision, the statement and the declaration under the fifth paragraph shall be sent to the Register of Business Enterprises without delay and before the assistance is provided. Inside information under the Market Abuse Regulation Article 7, cf. the Securities Trading Act § 3-1, shall not be sent to the Register of Business Enterprises.
+(8) The provisions of this section do not apply to:
+1. distribution of dividends and group contributions under the rules in chapter 8,
+2. gifts under the rules in § 8-6,
+3. reduction of capital under the rules in chapter 12, and
+4. demerger under the rules in chapter 14.
+(9) The Ministry may by regulations or individual decision make exceptions from the rules in the first to seventh paragraphs for the acquisition of shares by or for employees of the company. The same applies to the acquisition of shares by or for employees of companies in the same group or group of undertakings as mentioned in § 8-7 fourth paragraph no. 3.
+(10) The Ministry may in regulations lay down further rules on the submission of the statement and declaration under the fifth paragraph to the Register of Business Enterprises, publication of information in the statement and the declaration, fees for registering the statement and the declaration, and fees for access.
+@@ 6 § 8-11
+# Unlawful credit and provision of security, etc.
+(1) If the company has granted credit or otherwise acted contrary to the rules in §§ 8-7 to 8-10, the transaction is invalid. If security has been provided, invalidity may nevertheless not be asserted against a contracting party who was in good faith and had exercised due care when the security was provided.
+(2) Funds that have been transferred from the company, or an amount corresponding to the value of the funds, shall be returned to the company immediately. A person who on behalf of the company has carried out or approved an unlawful transaction is liable under the rules in § 3-7 second paragraph.
+@@ 7 § 9-1
+# Prohibition against the company subscribing for its own shares
+(1) A public limited liability company may not subscribe for its own shares. Nor may a subsidiary subscribe for shares in the parent company. If a share in the company has been subscribed for by someone other than the company, but for the company's account, the share is deemed to have been subscribed for by the person who acted as the subscriber.
+(2) If shares are subscribed for in connection with the formation contrary to the rules in the first paragraph first sentence, the founders are deemed to have subscribed for the share for their own account. If shares are subscribed for in connection with an increase of capital contrary to the rules in the first paragraph first and second sentences, the board is deemed to have subscribed for the shares for its own account. The founders or the board members are jointly and severally liable for the amount to be paid for the share. Founders and board members who have voted against the subscription for shares, or who can prove that at the time of the decision they neither knew nor ought to have known of the unlawful subscription for shares, are nevertheless not liable under the rules in the first, second and third sentences.
+@@ 8 § 9-2
+# The company's right to acquire its own shares
+(1) A public limited liability company may acquire its own shares if the total nominal value of the holding of its own shares after the acquisition does not exceed ten per cent of the share capital. The acquisition must not result in the share capital less the total nominal value of the holding of its own shares becoming less than the minimum permitted share capital under § 3-1 first paragraph.
+(2) The holding of its own shares comprises shares that the company owns or holds a charge by agreement on. Shares acquired in ownership or as a charge by someone other than the company, but for the company's account, are regarded as acquired by the company. A parent company's holding of its own shares also comprises the shares that a subsidiary owns or holds a charge by agreement on.
+(3) The company may only acquire shares that are fully paid up.
+@@ 9 § 9-3
+# Requirement for free equity, etc.
+(1) A public limited liability company may only acquire its own shares if the consideration to be given for the shares lies within the limits of the funds that the company may use for the distribution of dividends under § 8-1.
+(2) The calculation of the company's free equity under the first paragraph may be made on the basis of an interim balance sheet. In that case, § 8-2 a first and fourth paragraphs apply correspondingly. If the calculation has been made on the basis of an interim balance sheet, the shares may be acquired by the company only when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+@@ 10 § 9-4
+# Authorisation from the general meeting
+(1) The company may only acquire its own shares if the general meeting, by the majority required for amendment of the articles of association, has given the board authorisation to make such acquisitions.
+(2) The authorisation shall apply for a specific period, which may not be longer than two years. The authorisation shall state the highest nominal value of the shares that the company may acquire in total, and the lowest and highest amounts that may be paid for the shares.
+(3) The general meeting shall also state the ways in which the acquisition and disposal of the company's own shares may take place.
+(4) The decision of the general meeting shall be notified to the Register of Business Enterprises and must be registered before shares may be acquired pursuant to the authorisation.
+@@ 11 § 9-5
+# Charge by agreement on the company's own shares
+The provisions of §§ 9-2 to 9-4 apply correspondingly to the company's acquisition of a charge by agreement on its own shares. When §§ 9-3 and 9-4 are applied, the claim that the charge by agreement is to secure is regarded as consideration from the company.
+@@ 12 § 9-6
+# Exceptions from §§ 9-2 to 9-5
+(1) The provisions of §§ 9-2 to 9-5 do not prevent the company's own shares from being acquired as a gift, by enforced recovery to cover the company's claim, on the takeover of another enterprise through merger, demerger or in another way, or by redemption under § 16-19.
+(2) If the total nominal value of the holding of the company's own shares (cf. § 9-2 second paragraph and the first paragraph of this section) exceeds ten per cent of the share capital, a share acquired under the first paragraph shall as soon as possible and no later than within two years after the acquisition be disposed of or be cancelled by reduction of the share capital.
+@@ 13 § 9-7
+# Effect of unlawful acquisition of the company's own shares
+(1) If the company has entered into an agreement on the acquisition of a share or a charge by agreement contrary to the rules in §§ 9-2 to 9-5, the agreement is invalid if the other party to the agreement realised or ought to have realised that the company was acting contrary to the rules. If invalidity is established after the company has performed its part of the agreement, the company may retain the share until the consideration is repaid.
+(2) If a share has been acquired contrary to the rules in §§ 9-2 to 9-5 and the agreement is binding on the company under the first paragraph, the shares to which the acquisition relates shall as soon as possible and no later than within three months after the acquisition be disposed of or be cancelled by reduction of the share capital. If the share cannot be disposed of before the expiry of the time limit without loss to the company, those who acquired the share on behalf of the company shall take over the share on the same terms as the company. Board members who have voted against the acquisition, or who can prove that at the time of the decision they neither knew nor ought to have known of the unlawful acquisition of shares, are nevertheless not liable under the rules in the second sentence.
+(3) If the company, contrary to the provisions of § 9-5, has acquired a charge on its own shares, and the agreement is not deemed invalid under the first paragraph, the charge shall be brought to an end before the expiry of the time limit in the second paragraph.
+@@ 14 § 9-8
+# Acquisition by a subsidiary of shares in the parent company
+The rules in §§ 9-2 to 9-7 apply correspondingly to a subsidiary's acquisition of or charge by agreement on shares in the parent company.
+@@ 15 § 10-1
+# Decision by the general meeting
+(1) A decision to increase the share capital by subscription for new shares is made by the general meeting unless otherwise provided in this Act. Such a decision may not be made before the company has been registered.
+(2) A decision to increase the share capital shall state at least:
+1. the amount by which the share capital is to be increased. An upper and a lower limit for the increase may be set instead;
+2. the nominal value of the shares (nominal amount);
+3. the amount to be paid for each share, or an authorisation for the board to set the subscription price later within an upper and lower limit which shall be stated in the decision;
+4. who may subscribe for the new shares;
+5. the time limit for subscribing for the shares. The time limit for subscription for shares on the basis of the preferential right under § 10-4 must not be shorter than two weeks from the giving of the notification under the third paragraph;
+6. the time and place for settlement of share contributions;
+7. the rules that are to apply in the event of oversubscription to the allocation of shares that have not been subscribed for on the basis of a preferential right, unless the allocation has been left to the board;
+8. the time from which the new shares give a right to dividends;
+9. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong;
+10. estimated expenses of the increase of capital, including how much, if anything, is to be paid in commission for a guarantee of subscription for shares. An account shall be given of the content of the guarantee.
+(3) Shareholders or others who under the decision are to have a right to subscribe for the new shares shall be given written notification, unless the address is unknown. The notification shall state what must be done by a person who wishes to use the preferential right, and the time limit that applies for exercising it.
+@@ 16 § 10-2
+# Share contributions other than money and other special subscription terms
+(1) The decision of the general meeting on an increase of capital shall contain every agreement or provision
+1. that it is to be possible to subscribe for shares with a right or duty to make contributions in assets other than money (cf. § 10-12 first paragraph), that it is to be possible to settle the obligation to make a share contribution by set-off (cf. § 10-12, cf. § 2-12 second paragraph second sentence), or that it is to be possible to subscribe for shares on other special terms. It shall be stated which assets are concerned, the name and address of the contributor, how many shares the company is to give for the contribution, and which terms are to apply;
+2. that the company is to take over assets other than money for consideration other than shares. It shall be stated which assets are concerned, the name and address of the transferor, the consideration that the company is to give, and which terms are to apply;
+3. that the company is to become a party to an agreement, or that someone is to have special rights against or benefits from the company. In that case, it shall be stated which terms are to apply, and the name and address of the person who benefits.
+(2) Instead of reproducing the agreement or the provision in the decision of the general meeting, reference may be made to a written agreement under the rules in § 2-4 second paragraph.
+(3) The board shall ensure that a statement is prepared under the rules in § 2-6 first and second paragraphs. The time of the valuation of assets that the company is to take over may be no earlier than four weeks before the decision of the general meeting. § 2-6 fourth paragraph applies correspondingly.
+(4) The statement and a written agreement as mentioned in the second paragraph shall be included in or enclosed with the notice of the general meeting.
+(5) An agreement or provision that has not been included in or stated in the decision of the general meeting as required by this section may not be asserted against the company.
+@@ 17 § 10-3
+# The board's proposal
+(1) The board shall prepare a proposal for the decision of the general meeting on an increase of capital, cf. §§ 10-1 and 10-2, and a proposal for the amendments of the articles of association that are required.
+(2) Reasons shall be given for the proposal. A brief account shall be given of matters that must be given weight with regard to subscribing for new shares. If the general meeting is not to consider the annual accounts at the same time, the account shall also cover events that have occurred after the last balance sheet date and that are of material significance to the company.
+(3) If it is proposed that the general meeting is to make a decision under § 10-5 to depart from the shareholders' right to subscribe for the new shares, this shall be specifically stated and reasons shall be given for it.
+(4) The board's proposal shall be included in or enclosed with the notice of the general meeting.
+(5) A copy of the most recent annual accounts, annual report and auditor's report shall be made available at the company's office at the same time as the notice is given, unless the general meeting is to consider the annual accounts at the same time. The notice shall provide information about this.
+@@ 18 § 10-4
+# The shareholders' preferential right
+(1) On an increase of the share capital by subscription for shares against contributions in money, the shareholders have a preferential right to the new shares in the same proportion as they already own shares in the company.
+(2) The shareholders' preferential right may not be set aside in the articles of association. If the company has several share classes, and the difference concerns voting rights, the right to dividends or rights on the distribution of the company's assets on dissolution of the company, the articles of association may nevertheless provide that, on a proportional increase of capital within each share class, the shareholders are to have a preferential right only to shares within the share class in which they already hold shares.
+(3) If the preferential right is not used in full, the shareholders who have used their preferential right and who wish to take over a larger proportion of the shares have a right to subscribe for the proportion of the increase of capital that has not been subscribed for. The shares concerned shall in that case be allocated between these shareholders as far as possible in proportion to the number of subscription rights each of them has used. The board may nevertheless decide that unused subscription rights are to be sold so that the value benefits the shareholders who have not used their subscription right. If the company has a provision in its articles of association as mentioned in the second paragraph second sentence, the provision in the first and second sentences of this paragraph applies to each share class, but in such a way that shares that have not been subscribed for by the shareholders in one share class may also be subscribed for by the shareholders in other share classes.
+(4) A preferential right on an increase of capital which is attached to a share may not be separated from the share by the shareholder before the increase of capital has been decided.
+@@ 19 § 10-5
+# Setting aside the shareholders' preferential right
+The general meeting may, by the majority required for amendment of the articles of association, decide to depart from what is provided on the shareholders' preferential right in § 10-4 or in the articles of association. The general meeting may nevertheless not decide on greater departures from the shareholders' preferential right than what is stated in the board's proposal, unless the shareholders whose right would be impaired consent to this.
+@@ 20 § 10-6
+# Entry of the preferential right in the register of subscription rights
+A preferential right to subscribe for new shares shall be entered in the register of subscription rights in the central securities depository under the rules in § 4-11.
+@@ 21 § 10-7
+# Subscription, etc.
+(1) Subscription for new shares shall take place on a separate subscription form that is included in or enclosed with an invitation to subscribe or a prospectus drawn up in accordance with the requirements that follow from an Act or regulations. The first sentence does not prevent shares from being subscribed for on an electronic document, provided that subscription on a physical document is also offered if a subscriber so requires. New shares may also be subscribed for in the minutes of the general meeting that decides on the increase of capital.
+(2) The subscription form shall state where a person who subscribes for new shares may consult the decision on the increase of capital, the notice of the general meeting with enclosures as mentioned in §§ 10-2 and 10-3, the company's articles of association, the annual accounts and the annual report for the last two years and other subscription material. The subscription form shall also state how the subscription price is to be set if it is to be set by the board under § 10-1 second paragraph no. 3.
+(3) Subscription for a share in a way other than that laid down in this section, or with reservations that do not accord with the decision of the general meeting, is not binding on the company or the subscriber. The provisions of § 2-10 apply correspondingly.
+(4) Provisions of this Act do not prevent the company from becoming liable under an indemnity issued in connection with the increase of capital to someone who on a commercial basis carries out or arranges the increase of capital. The liability under the first sentence is limited to the total amount of share contributions calculated net after deduction of expenses of the increase of capital.
+@@ 22 § 10-8
+# Insufficient subscription
+If the minimum amount set by the general meeting is not subscribed for before the expiry of the subscription period, the increase of capital lapses.
+@@ 23 § 10-9
+# Notification to the Register of Business Enterprises
+(1) If the minimum amount set by the general meeting has been subscribed for, the increase of capital shall be notified to the Register of Business Enterprises within three months after the expiry of the subscription period. The notification shall state the amount of the increase of capital.
+(2) Before the increase of capital is notified to the Register of Business Enterprises, share contributions shall have been made in full, including that the result of technical assistance, research and development work, etc. shall have been made available to the company. The notification to the Register of Business Enterprises shall state that the company has received the share contributions. This shall be confirmed by an auditor. If the share contributions are to be settled exclusively in money, the confirmation may also be given by a financial undertaking in Norway or in an EEA state, a lawyer or a state-authorised accountant. § 2-19 applies correspondingly.
+(3) If the increase of capital has not been notified to the Register of Business Enterprises before the expiry of the time limit, registration may not take place. The subscriptions for shares are then no longer binding. The same applies if registration is refused because of errors that cannot be corrected.
+@@ 24 § 10-10
+# Registration of the increase of capital
+(1) The share capital is deemed to have been increased by the amount stated in the notification under § 10-9 when the increase of capital has been registered in the Register of Business Enterprises.
+(2) The increase of capital may not be registered if the total amount of shares that have been bindingly subscribed for and allotted, after deduction of shares that have been cancelled under the rules in § 10-12 fourth paragraph, cf. § 2-13 fifth paragraph, is less than the increase of capital that has been set or the minimum amount that must be subscribed for under the decision of the general meeting.
+@@ 25 § 10-11
+# Rights under the new shares
+The new shares give rights in the company from the registration of the increase of capital, unless otherwise laid down in the decision of the general meeting. The right to attend the general meeting and other rights that every shareholder has take effect in all cases no later than on the registration.
+@@ 26 § 10-12
+# Share contributions, due date and settlement, etc.
+(1) Assets that may not be entered in the balance sheet under the Accounting Act may not be used as a share contribution. A duty to carry out work or a service for the company may not in any case be used as a share contribution. Assets that the company receives as a share contribution shall be valued at fair value, unless it follows from the Accounting Act that the contribution shall be carried forward at book values.
+(2) The company may cover expenses of the increase of capital to the extent that the expenses do not exceed the share contribution. If the expenses exceed the share contribution, the expenses may nevertheless be covered to the extent that they lie within the limits of the funds that the company may use for the distribution of dividends under § 8-1.
+(3) The company's claim for contributions arises on the subscription for shares and falls due at the time laid down in the decision of the general meeting. This time may not be later than the time when the increase of capital is notified to the Register of Business Enterprises, cf. § 10-9.
+(4) §§ 2-12 to 2-17 apply correspondingly to the settlement of the share contribution. If an offer to subscribe for shares in the increase of capital is addressed to 100 persons or more and concerns an amount of at least 100,000 euros, a person other than the subscriber may settle a share contribution that has fallen due on behalf of the subscriber under the following rules:
+1. Such shares shall be provisionally registered in a separate account in the central securities depository. The shares do not give rights in the company before the subscriber has settled the share contribution or a person other than the subscriber has taken over the rights under the rules in nos. 2 and 3, cf. § 4-2.
+2. If the subscriber has not settled the share contribution within seven days after being called upon to do so, the person who has settled on behalf of the subscriber may, after the registration of the increase of capital, take over the share himself or herself by notifying the company of this within two days after the time limit in the call has expired, or sell it for the subscriber's account and risk. § 2-13 third paragraph applies correspondingly to the call mentioned. The sale shall be made at the stock exchange price or a price that is reasonable according to the state of the market.
+3. If such a right is stated in the basis for subscription, the share may be taken over or sold under the rules in no. 2 after three days from the due date and without a separate call for payment. If the share is to be taken over, this must be notified to the company within two days after the earliest time at which the shares could have been taken over.
+@@ 27 § 10-13
+# Separate payment account for share contributions
+Share contributions in money shall be paid into a separate account in a credit institution in Norway or in an EEA state. The account may not be drawn on by the company before the increase of capital has been registered. Nor may it be transferred, provided as security or subjected to attachment for debt. If the increase of capital lapses, the amount that has been paid on the shares shall be repaid to the subscribers without delay. The same applies if a subscription for shares is not accepted or is not binding.
+@@ 28 § 10-14
+# Decision of the general meeting on granting authorisation to the board
+(1) The general meeting may, by the majority required for amendment of the articles of association, give the board authorisation to increase the share capital by subscription for new shares.
+(2) The decision of the general meeting on authorisation of the board shall state:
+1. the total amount by which it is to be possible to increase the share capital;
+2. how long the authorisation is to apply for;
+3. whether it is to be possible to depart from the shareholders' preferential right under § 10-4;
+4. whether the authorisation covers an increase of capital against contributions in assets other than money or a right to incur special obligations on the company, cf. § 10-2;
+5. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong. If the new shares are to form a separate class, the main features of the rights that are to apply to the new share class shall also be stated;
+6. whether the authorisation covers a decision on merger under § 13-5.
+(3) The authorisation of the board may not apply to a larger amount than that the total nominal value of shares that may be issued under the authorisation lies within half of the share capital at the time when the authorisation was registered. The authorisation may not be given for more than two years at a time.
+@@ 29 § 10-15
+# The board's proposal for the decision of the general meeting
+The board shall prepare a proposal for the decision of the general meeting on granting authorisation to the board, cf. § 10-14. The provisions of § 10-3 apply correspondingly.
+@@ 30 § 10-16
+# Notification to the Register of Business Enterprises
+The decision of the general meeting on authorisation of the board shall be notified to the Register of Business Enterprises without delay. The board may not make use of the authorisation before it has been registered.
+@@ 31 § 10-17
+# The board's decision on an increase of capital
+(1) § 10-1 applies correspondingly to the board's decision to increase the share capital.
+(2) If it is to be possible to subscribe for new shares against contributions in assets other than money, or if other special subscription terms are otherwise to apply, the terms shall be laid down by the board. § 10-2 applies correspondingly.
+(3) Shareholders or others who under the decision are to have a preferential right to subscribe for the new shares shall be given notification under the rules in § 10-1 third paragraph.
+@@ 32 § 10-18
+# The subscription
+On subscription for new shares, the rules in § 10-7 apply correspondingly, but in such a way that new shares may be subscribed for in the minutes of the board meeting.
+@@ 33 § 10-19
+# Carrying out the increase of capital
+(1) The provisions of §§ 10-8 to 10-13 apply correspondingly to an increase of capital pursuant to a decision of the board.
+(2) The board may make the amendments of the articles of association that the increase of capital makes necessary.
+@@ 34 § 10-20
+# Decision of the general meeting on a bonus issue
+(1) An increase of the share capital by a bonus issue may take place by transfer to the share capital from funds that the company may use for the distribution of dividends under § 8-1.
+(2) The calculation of the company's free equity under the first paragraph may be made on the basis of an interim balance sheet. In that case, § 8-2 a first and fourth paragraphs apply correspondingly.
+(3) A decision on a bonus issue is made by the general meeting. The decision may not be made before the company has been registered in the Register of Business Enterprises.
+(4) The decision of the general meeting shall state
+1. the amount by which the share capital is increased;
+2. whether the increase of capital is to be carried out by increasing the nominal value of the shares or by issuing new shares;
+3. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong.
+@@ 35 § 10-21
+# Proposal for a bonus issue
+The board shall prepare a proposal for a decision on a bonus issue and a proposal for the amendments of the articles of association that are required. Reasons shall be given for the proposal. § 10-3 applies correspondingly.
+@@ 36 § 10-22
+# Notification to the Register of Business Enterprises
+(1) The decision of the general meeting on the increase of capital shall be notified to the Register of Business Enterprises. The notification shall contain information on whether the decision is based on the most recently approved annual accounts or an interim balance sheet and the date of adoption of the annual accounts or the interim balance sheet.
+(2) The share capital is deemed to have been increased by the notified amount when the increase of capital has been registered in the Register of Business Enterprises. If the decision on the increase of capital is based on an interim balance sheet, the increase of capital may be registered in the Register of Business Enterprises at the earliest when the interim balance sheet has been registered in and announced by the Register of Company Accounts.
+@@ 37 § 10-23
+# Allotment of the shares
+(1) If the increase of capital is to take place by the issue of new shares, the new shares shall be allotted to the company's shareholders in the same proportion as they already own shares in the company.
+(2) If there are several share classes in the company, the shareholders shall only be allotted shares within the share class in which they already hold shares, unless otherwise laid down in the articles of association. Otherwise, the first paragraph may not be departed from in the articles of association.
+(3) § 10-11 applies correspondingly.
+@@ 38 § 11-1
+# The right to raise loans where the claim gives a right to require shares to be issued
+A public limited liability company may, by a loan agreement, give the creditor a right to require shares to be issued against a contribution in money or against the claim being used for set-off.
+@@ 39 § 11-2
+# Decision by the general meeting
+(1) The raising of loans as mentioned in § 11-1 is decided by the general meeting by the majority required for amendment of the articles of association. When the right to require shares to be issued under such a loan agreement is used, the share capital may be increased without a further decision by the general meeting.
+(2) The general meeting shall lay down the loan terms for each individual loan. The decision shall state:
+1. the total loan amount. An upper and a lower limit for the amount may be set;
+2. who may subscribe for the loan;
+3. the time limit for subscription for the loan. The time limit for subscription on the basis of § 11-4 must not be shorter than two weeks from the giving of the notification under the third paragraph;
+4. the nominal value of the claim (nominal amount) and interest;
+5. the price on subscription for the loan. The general meeting may leave it to the board to set the subscription price within an upper and a lower limit set by the general meeting;
+6. the time and place for when loans are to have been paid in to the company;
+7. the rules that are to apply in the event of oversubscription to the allocation of loans that have not been subscribed for on the basis of a preferential right, unless the allocation has been left to the board;
+8. the conditions for being able to require shares to be issued, including what is to be given as consideration for the new shares;
+9. the time limit for using the right to require shares to be issued. The time limit must not be longer than five years from when the decision of the general meeting was made;
+10. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong;
+11. the position the holders of the rights are to have on the company's decision to increase or reduce the share capital, on a new decision to issue subscription rights as dealt with in this chapter, or on dissolution, merger, demerger or conversion. It may be decided that the holders of the rights are to have the same rights as a shareholder on such decisions;
+12. the time from which the new shares give a right to dividends;
+13. whether it is to be possible for the creditor to separate the subscription right from the claim and use it independently of the claim.
+(3) Shareholders or others who under the decision are to have a right to subscribe for the loans shall be made aware of the decision under the rules in § 10-1 third paragraph.
+@@ 40 § 11-3
+# The board's proposal
+The board shall prepare a proposal for the decision of the general meeting on the raising of loans as mentioned in § 11-1, cf. § 11-2 second paragraph. § 10-3 applies correspondingly.
+@@ 41 § 11-4
+# The shareholders' preferential right
+The shareholders have a preferential right to subscribe for loans as mentioned in § 11-1. The provisions of §§ 10-4 and 10-5 apply correspondingly. § 10-4 nevertheless does not apply to shares issued on the basis of the subscription right.
+@@ 42 § 11-5
+# Subscription for loans, entry in a register of subscription rights
+(1) § 10-7 applies correspondingly to subscription for loans as mentioned in § 11-1.
+(2) The rights to require shares to be issued shall be entered in a register of subscription rights, cf. § 4-11.
+@@ 43 § 11-6
+# Notification to the Register of Business Enterprises of the decision on the raising of the loan, etc.
+(1) If the minimum amount set by the general meeting is not subscribed for before the expiry of the subscription period, the decision on the raising of the loan lapses. Amounts that have been paid in shall in that case be repaid without delay.
+(2) If the amount set by the general meeting has been subscribed for, the decision shall be notified to the Register of Business Enterprises without delay. The notification shall contain information on the amount by which the share capital may be increased, and on the time limit for using the right to require shares in the company to be issued.
+(3) § 10-13 applies correspondingly to payment of loans.
+@@ 44 § 11-7
+# Carrying out the increase of capital by the issue of new shares
+(1) When the time limit for using the right to require shares in the company to be issued has expired, the increase of capital shall be notified to the Register of Business Enterprises immediately. If the time limit lasts longer than 12 months, the board shall no later than one month after the end of each financial year notify the amount by which the share capital has been increased during the year. When registration has taken place, the share capital is deemed to have been increased and shares issued by the amount notified.
+(2) Amendments of the company's articles of association that the increase of capital makes necessary may be notified without a further decision by the general meeting.
+(3) The new shares give rights in the company under the rules in § 10-11. If the shares are issued against contributions, the rules on payment of share contributions in §§ 2-12 to 2-17 and §§ 10-12 and 10-13 apply correspondingly. The company's claim for contributions arises on the subscription for shares and falls due at the time laid down in the decision of the general meeting.
+@@ 45 § 11-8
+# Decision of the general meeting on granting authorisation to the board
+(1) The general meeting may, by the majority required for amendment of the articles of association, give the board authorisation to make a decision on the raising of loans as mentioned in § 11-1.
+(2) The decision of the general meeting shall state:
+1. the total amount of loans that may be raised;
+2. the total amount by which it is to be possible to increase the share capital;
+3. how long the authorisation is to apply for;
+4. whether it is to be possible to depart from the shareholders' preferential right on subscription for the loans under § 11-4, cf. §§ 10-4 and 10-5;
+5. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong. If the new shares are to form a separate class, the main features of the rights that are to apply to the new share class shall also be stated.
+(3) The authorisation of the board may not apply to a larger amount than that the total nominal value of the shares that may be issued pursuant to a loan agreement on the basis of the authorisation lies within half of the share capital at the time when the authorisation was registered. The authorisation may not be given for more than two years at a time.
+(4) The board shall prepare a proposal for the decision of the general meeting on authorisation of the board. Reasons shall be given for the proposal. The provisions of § 10-3 apply correspondingly.
+(5) § 10-16 applies correspondingly.
+@@ 46 § 11-9
+# The board's decision on the raising of loans pursuant to authorisation, etc.
+(1) § 11-2 applies correspondingly to the board's decision on the raising of loans as mentioned in § 11-1.
+(2) Shareholders or others who under the decision are to have a right to subscribe for the loans shall be made aware of the decision under the rules in § 10-1 third paragraph.
+(3) § 10-18 applies correspondingly to subscription for the loans. § 11-7 applies correspondingly.
+@@ 47 § 11-10
+# Decision by the general meeting on the issue of shares with subscription rights
+(1) In a decision on an increase of capital by subscription for new shares under § 10-1, the general meeting may, by the majority required for amendment of the articles of association, decide that the shares subscribed for in connection with the increase of capital are to give the subscriber a right to require later that one or more new shares be issued against contributions. When the right to require shares to be issued under such a decision is used, the share capital may be increased without a further decision by the general meeting.
+(2) The decision of the general meeting shall, in addition to what follows from § 10-1, state:
+1. the conditions for being able to require shares to be issued, including what is to be given as consideration for the new shares;
+2. the time limit for using the right to require shares to be issued. The time limit must not be longer than five years from when the decision of the general meeting was made;
+3. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong;
+4. the position the holders of the rights are to have on the company's decision to increase or reduce the share capital, on a new decision to issue subscription rights as dealt with in this chapter, or on dissolution, merger, demerger or conversion. It may be decided that the holders of the rights are to have the same rights as a shareholder on such decisions;
+5. the time from which the new shares give a right to dividends;
+6. whether it is to be possible for the shareholder to separate the subscription right from the share and use it independently of the share.
+@@ 48 § 11-11
+# Preferential right, register of subscription rights, notification to the Register of Business Enterprises
+(1) The rules in § 10-4 on the shareholders' preferential right do not apply to shares issued on the basis of rights as mentioned in § 11-10.
+(2) The rights to require shares to be issued shall be entered in a register of subscription rights, cf. § 4-11.
+(3) The decision to issue shares under § 11-10 shall be notified to the Register of Business Enterprises, cf. § 10-9. The notification shall state that the shares to which the increase of capital relates give a right to require new shares in the company to be issued, the amount by which the share capital may be increased when the subscription rights are used and the time limit for using the right to require shares to be issued. § 11-7 applies correspondingly.
+@@ 49 § 11-12
+# Decision by the general meeting on the issue of independent subscription rights
+(1) The general meeting may, by the majority required for amendment of the articles of association, decide that subscription rights are to be issued that give the holder of the right a right to require later that one or more new shares in the company be issued. When the right to require shares to be issued under such a decision is used, the share capital may be increased without a further decision by the general meeting.
+(2) The decision of the general meeting shall state:
+1. the number of subscription rights to be issued. An upper and a lower limit for the number may be set;
+2. who is to subscribe for the subscription rights;
+3. the time limit for subscription for the subscription rights. The time limit for subscription on the basis of a preferential right must not be shorter than two weeks from the giving of the notification under the third paragraph;
+4. the consideration to be given for the subscription rights. The general meeting may leave it to the board to set the consideration within an upper and a lower limit set by the general meeting;
+5. the rules that are to apply in the event of oversubscription to the allocation of subscription rights that have not been subscribed for on the basis of a preferential right, unless the allocation has been left to the board;
+6. the conditions for being able to require shares to be issued, including what is to be given as consideration for the new shares;
+7. the time limit for using the right to require shares to be issued. The time limit must not be longer than five years from when the decision of the general meeting was made;
+8. if there are or are to be shares of different classes in the company, the share class to which the new shares are to belong;
+9. the position the holders of the rights are to have on the company's decision to increase or reduce the share capital, on a new decision to issue subscription rights as dealt with in this chapter, or on dissolution, merger, demerger or conversion. It may be decided that the holders of the rights are to have the same rights as a shareholder on such decisions;
+10. the time from which the new shares give a right to dividends.
+(3) Shareholders or others who under the decision are to have a preferential right to subscribe shall be made aware of the decision under the rules in § 10-1 third paragraph.
+(4) The board shall prepare a proposal for the decision of the general meeting on the issue of subscription rights as mentioned in the first and second paragraphs. § 10-3 applies correspondingly.
+@@ 50 § 11-13
+# Preferential right, register of subscription rights, notification to the Register of Business Enterprises, etc.
+(1) The shareholders have a preferential right to subscribe for the subscription rights. The provisions of §§ 10-4 and 10-5 apply correspondingly. § 10-4 nevertheless does not apply to shares issued on the basis of subscription rights as mentioned in § 11-12.
+(2) The rights to require shares to be issued shall be entered in a register of subscription rights, cf. § 4-11.
+(3) § 10-7 on subscription, § 11-6 on notification to the Register of Business Enterprises and § 11-7 on carrying out the increase of capital by the issue of new shares apply correspondingly.
+@@ 51 § 11-14
+# Loans on special terms
+The raising of loans with interest that depends wholly or partly on the dividends distributed to the shareholders or on the company's profit or loss must be decided by the general meeting or by the board under authorisation from the general meeting. The decision of the general meeting on the raising of a loan or on authorisation to raise a loan requires the majority required for amendment of the articles of association.
+@@ 52 § 12-1
+# Decision by the general meeting
+(1) A decision to reduce the share capital is made by the general meeting. The amount to which the reduction relates (the reduction amount) may only be used for:
+1. covering losses that cannot be covered in another way;
+2. distribution to the shareholders or cancellation of the company's own shares under chapter 9;
+3. allocation to a fund to be used as decided by the general meeting.
+(2) The decision shall state the reduction amount and what it is to be used for. It shall also be stated whether the reduction of capital is to be carried out by redemption of shares or by reduction of the nominal value of the shares. A decision as mentioned in the first paragraph no. 2 or 3 may only be made on the proposal of the board or with the consent of the board.
+(3) If, in connection with the reduction, distributions are to be made to the shareholders of a larger amount than the reduction amount, the decision of the general meeting shall state this higher amount and how it is to be covered.
+(4) The provisions of §§ 12-1 to 12-7 do not apply to reduction of the share capital under § 2-10 third paragraph, § 2-13 fifth paragraph, § 2-15, § 10-7, cf. § 2-10 third paragraph, § 10-12 fourth paragraph, cf. § 2-13 fifth paragraph and § 2-15.
+@@ 53 § 12-2
+# Calculation of losses. Requirements for equity, etc.
+(1) When the company's losses are calculated under § 12-1 first paragraph no. 1, the balance sheet in the company's most recently approved annual accounts shall be used as the basis.
+(2) A decision as mentioned in § 12-1 first paragraph nos. 2 and 3 may not apply to a larger amount than that the company after the reduction has remaining net assets that provide cover for the company's share capital and other restricted equity under §§ 3-2 and 3-3. The calculation shall be made on the basis of the balance sheet in the company's most recently approved annual accounts, but in such a way that it is the registered share capital at the time of the decision that shall be used as the basis. § 8-1 second to fourth paragraphs apply correspondingly. An auditor shall confirm that after the reduction there will be full cover for the company's restricted equity.
+(3) The calculation of the company's losses under the first paragraph and the requirement for free equity under the second paragraph may be made on the basis of an interim balance sheet. In that case, § 8-2 a first and fourth paragraphs apply correspondingly.

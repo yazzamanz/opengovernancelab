@@ -1,0 +1,284 @@
+@@ 0 § 5-15
+# Reversal
+The enforcement officer may on his or her own initiative reverse a decision to proceed with the enforcement, the choice of method of implementation and other decisions to the extent that the enforcement has not been concluded or a third party's right is an obstacle to the reversal. The Dispute Act § 19-8 first paragraph applies correspondingly to the correction of the enforcement officer's decisions.
+@@ 1 § 5-16
+# Complaint
+The enforcement officer's decisions and conduct during the enforcement may be appealed to the district court by anyone affected, to the extent that the enforcement has not been concluded. The complaint shall be submitted to the enforcement officer. The complaint may be submitted either orally or in writing. A written complaint shall be signed. An oral complaint shall be written down by the enforcement officer and signed by the complainant. The complaint does not have suspensive effect unless the enforcement officer or the court so decides. A complaint against the enforcement officer's decision on eviction under § 13-2 third paragraph letters a and b has suspensive effect. The enforcement officer or the court may decide that the complaint shall nevertheless not have suspensive effect if it is manifestly unfounded.
+If the enforcement officer finds the complaint justified, the enforcement officer shall reverse his or her decision if there is authority to do so. If the enforcement officer does not reverse the decision, the complainant shall be informed of this with a statement of reasons and a time limit for maintaining the complaint, unless the complainant has asked for the complaint to be sent to the court immediately. If the complaint is maintained, it shall be sent, together with the associated documents and information, without delay to the district court in the judicial district where the defendant lives. If the enforcement officer's territorial competence is based on grounds other than the defendant's place of residence, the complaint shall be sent to the district court in the judicial district with which the case has such a connection. The procedural rules in chapter 6 apply to the court's hearing of the complaint.
+After the case has been concluded, the claimant may appeal a decision to refuse to grant a petition for enforcement or to discontinue a case, provided that the complaint is submitted within one month after the claimant was notified of the decision. The enforcement officer's decision on a claim for costs of the case may be appealed within one month after the notification of the conclusion of the case. The same applies if the enforcement officer has failed to decide on the claim for costs.
+@@ 2 § 5-17
+# Discontinuance of a case
+A case that is being dealt with by the enforcement officer shall be discontinued:
+a. when the defendant satisfies the claimant's claim, or the claim lapses in some other way,
+b. when the claimant petitions for it, and
+c. when the basis for enforcement is set aside, lapses or is declared invalid.
+A case concerning forced sale may nevertheless not be discontinued after a binding sale agreement has been entered into, unless the buyer consents. After the buyer has paid the purchase price, the case may not be discontinued.
+A case concerning enforced satisfaction or concerning the surrender of movable property or securities that has been brought before a competent enforcement officer shall be discontinued if implementation is impossible because the charged asset or the object cannot be found, unless the case is transferred to another enforcement authority under § 5-5.
+When a case is discontinued, notice shall be given to the parties and others who have been notified of the enforcement.
+@@ 3 § 5-18
+# Transfer of the claim during the case
+If the claimant's claim passes to another person during the case, the acquirer has the right to enter into the case as it stands. If the acquirer needs time to consider the matter, a postponement shall be granted. If the acquirer does not wish to enter into the case, it shall be discontinued.
+@@ 4 § 5-19
+# Enforcement record etc.
+For proceedings and meetings in a case, a record called the enforcement record shall be kept, with information on the place, the time, the parties, who was present and what in essence took place. It shall be stated whether satisfaction was rendered or offered by or for the defendant.
+The King may issue provisions on the keeping, archiving, storage and destruction of enforcement records and other documents.
+@@ 5 § 5-20
+# Access
+Anyone who has a right that is affected may, notwithstanding any duty of confidentiality, demand a copy of the enforcement record and documents concerning the case. The same applies to others when both parties consent. The limitations mentioned in the Public Administration Act §§ 18 to 19 apply correspondingly. The King may in regulations issue provisions on the claimant's access to information on current attachments of earnings.
+@@ 6 § 5-21
+# Compilation and automated decisions
+The enforcement officer may compile personal data that have been obtained when this is necessary for the enforcement officer's work, including for control, guidance, analysis and statistical purposes.
+The enforcement officer may make decisions that are based solely on automated processing. The processing must safeguard the parties' right to proper case processing and be compatible with the right to protection of personal data. The decision may not be based on discretionary conditions in Acts or regulations, unless the decision is beyond doubt. The parties have the right to manual review of the decision.
+The King may in regulations issue more detailed rules on compilation and automated decisions, including on the purpose of the processing, which personal data may be processed, and about whom data may be processed.
+@@ 7 § 5-22
+# Use of personal data in the development and testing of IT systems
+Personal data that have been obtained may be processed in order to develop and test IT systems if it would be impossible or disproportionately difficult to achieve the purpose by using anonymous or fictitious data.
+The King may in regulations issue more detailed rules on processing under the first paragraph.
+@@ 8 § 6-1
+# Relationship to other rules
+Parts One, Four and Five of the Dispute Act, with the exception of chapters 4, 16 III and IV and 20, as well as chapter 8, apply to the district court.
+Chapter 5 of this Act applies correspondingly to the district court. This nevertheless does not apply to § 5-1, § 5-7, § 5-8 second paragraph, § 5-13 second paragraph, § 5-15, § 5-16 and § 5-17 first paragraph second and third sentences. § 5-14 applies correspondingly also when this Act prescribes service. In cases concerning enforced satisfaction against real property, a share in a housing cooperative or a document of title to a tenancy right or right of residence in a dwelling, the court may in special cases decide on postponement under § 5-12 even if the defendant does not pay one fifth of the claimant's total claim, if the enforced satisfaction will result in the defendant losing the right to a necessary dwelling for himself or herself and his or her family.
+The Dispute Act chapters 13 II and 14 apply to court records for the district court's court hearings. The same rules as during the main hearing apply to entry in the court record and the recording of testimony.
+@@ 9 § 6-2
+# Counsel
+The holder of a debt collection licence with a debt collector that carries on debt collection activities pursuant to a debt collection licence under the Debt Collection Act may act as counsel under the same rules as advocates during enforcement in debt collection assignments that the debt collector has for the party. Furthermore, a person with a law degree may act as counsel during enforcement. The Dispute Act § 12-1 applies to counsel under the second sentence in the same way as to advocates. The rules in the first to third sentences do not apply when disputes are heard under the general procedure.
+@@ 10 § 6-3
+# Decisions of the district court
+The decisions of the district court shall be made by order when permission to proceed with the enforcement is refused, or the enforcement is discontinued or postponed, when a dispute is decided, or when it is otherwise provided in the Dispute Act or this Act. If permission to proceed with the enforcement is refused before the petition has been put to the defendant, the decision shall be made by a simple decision. When there is no dispute, an order may be communicated in the manner that the court finds appropriate in the individual case.
+Before the court makes an order, it shall as far as possible give the parties an opportunity to express their views. This may be omitted before the court makes an order on discontinuance on the petition of the claimant or because of circumstances relating to the claimant.
+@@ 11 § 6-4
+# Reversal
+The court may on its own initiative reverse a decision to proceed with the enforcement, the choice of method of implementation and other decisions to the extent that the enforcement has not been concluded or a third party's right is not an obstacle to the reversal. The first sentence does not apply to decisions made during proceedings under the general procedure.
+When an execution lien is invoked as a basis for enforcement in a case concerning enforced satisfaction before the court, the court may on petition set aside the execution lien to the same extent as in the case of a complaint. The same applies when an execution lien is invoked as a basis for enforcement in a case concerning enforced satisfaction before the enforcement officer, and a complaint to the court is submitted in this case.
+@@ 12 § 6-5
+# Postponement and provision of security in the event of objections to the enforcement
+Until the court can decide on an objection, it may decide that the enforcement shall be wholly or partly postponed with or without the defendant providing security, or that the enforcement may only be implemented if the claimant provides security. The court may also, with or without security, set aside enforcement measures that have been carried out. The court's decisions under this section may not be challenged.
+As long as a decision to proceed with the enforcement is not final, the court may decide that the enforcement shall not be implemented or may only be implemented against security.
+@@ 13 § 6-6
+# Hearing of disputes under the general procedure.
+If the defendant raises an objection to the enforcement being implemented, the court may decide that the dispute shall be heard under the general procedure if this is appropriate because of the factual and legal questions that the dispute raises. If the defendant raises the objection before it has been decided that the enforcement shall be implemented, the court shall decide which of the parties shall bring the action. If the objection is raised after it has been decided that the enforcement shall be implemented, the defendant shall be ordered to bring the action. The first to third sentences apply correspondingly when a third party raises an objection to the enforcement being implemented.
+The parties to the dispute shall be given the opportunity to express their views before the court decides that a dispute shall be heard under the general procedure. In the decision the court shall fix the time limit within which the action must be brought. The decision may not be challenged.
+In proceedings under the general procedure, the claim on which the objection is based may be brought in for decision if the claim may be brought before a Norwegian court. Mediation in the conciliation board shall not take place.
+If the defendant or a third party has been ordered to bring the action, the court may decide that the enforcement shall be implemented without regard to the objection if the person concerned exceeds the time limit for bringing an action or unduly delays the case. If the claimant has been ordered to bring the action, and the claimant exceeds the time limit for bringing an action or unduly delays the case, the court may, without deciding on the dispute, decide that the enforcement shall not be implemented.
+@@ 14 § 7-1
+# Introduction
+A person who has a monetary claim against another may petition for execution for the claim when there is an enforceable basis for enforcement.
+Execution may be levied on any asset that belongs to the defendant and that may be seized under the Creditors' Recovery Act chapter 2. Execution is levied by creating a charge for the claim (execution lien). Execution on wage claims and other monetary claims as mentioned in the Creditors' Recovery Act § 2-7 is levied in the form of attachment of earnings.
+@@ 15 § 7-2
+# Basis for enforcement
+The bases for enforcement for execution are, in addition to the general bases for enforcement:
+a. An instrument of debt that is for a specific sum of money and that contains an agreement that the debt may be recovered without legal action. The instrument of debt is a basis for enforcement against the issuer when the signature of the person concerned is confirmed by two witnesses of full age and legal capacity or in accordance with regulations issued by the King. The instrument of debt is also a basis for enforcement against anyone who by endorsement on the instrument of debt has assumed primary liability on a transfer or has stood as guarantor with primary liability or as guarantor on due-date terms as mentioned in the Financial Contracts Act § 6-10, provided that the endorsement contains an agreement to recovery without legal action, and that the signature of the person concerned is confirmed as mentioned above.
+b. Bills of exchange for claims as mentioned in the Bills of Exchange Act §§ 47 to 49 cf. § 77.
+c. Cheques for claims as mentioned in the Cheques Act §§ 44 to 46.
+d. A decision on a coercive fine, an administrative sanction or a disciplinary penalty made by a public authority on the basis of an Act.
+e. Claims that under a special statutory provision are a basis for enforcement for execution.
+f. A written communication that the creditor has personally sent to the debtor and that shows the basis and extent of the claim.
+g. An electronic acknowledgement of debt that is for a specific sum of money, when the acknowledgement has been given to an undertaking with the right to carry on financing activities under the Financial Institutions Act § 2-1 or to an institution as mentioned in the Financial Institutions Act § 1-6 first paragraph, and the acknowledgement contains an agreement that the debt may be recovered without legal action, as well as an electronic declaration of liability as guarantor with primary liability or on due-date terms as mentioned in the Financial Contracts Act § 6-10 for such an obligation when the declaration of guarantee has been given to an undertaking or institution as mentioned and contains an agreement to recovery without legal action.
+A basis for enforcement as mentioned in the first paragraph letters a to g is also a basis for enforcement for out-of-court recovery costs and interest unless otherwise provided by an Act or the basis for enforcement.
+@@ 16 § 7-3
+# Competent enforcement authority
+A petition for execution shall be submitted to the enforcement officer in the district where the defendant has his or her general venue.
+With the exception of a petition for execution under § 7-2 letter f, a petition for execution may also be submitted to the enforcement officer in another district where the defendant has assets when:
+a. it is probable that there will not be sufficient or suitable assets for execution in the district where the defendant has his or her general venue,
+b. execution is sought on an asset in which the claimant has a charge or right of retention for his or her claim, and this asset is located in the district,
+c. the defendant is a trader and has a place of business or place of operation in the district,
+d. the defendant has no known general venue in the realm,
+e. the defendant has consented after the claim was defaulted on, or
+f. the enforcement will otherwise be made materially more difficult.
+For a defendant who has no known place of residence in the realm, and for a defendant whose address is blocked in the National Population Register, a petition for execution may be submitted to an enforcement officer designated by the King.
+For a defendant who has a known place of residence in the realm, a decision to establish an attachment of earnings may only be made by the enforcement officer in the district where the defendant has his or her place of residence. For a defendant with a known place of residence abroad and for a defendant whose address is blocked in the National Population Register, a decision to establish an attachment of earnings may only be made by the enforcement officer designated under the third paragraph.
+If execution is petitioned for on the basis of a foreign basis for enforcement as mentioned in § 4-1 second paragraph letters f to h, the petition shall be submitted to the district court instead of the enforcement officer. The court shall put the petition to the defendant under § 7-6. After the expiry of the time limit, the court shall decide whether the petition shall be granted and shall in that event send the case to the enforcement officer for implementation.
+The King may in regulations lay down that a claimant may submit petitions electronically without stating which enforcement officer is the addressee of the petition, and issue provisions on which enforcement officer shall receive the petition in such cases.
+@@ 17 § 7-4
+# Joinder
+The claimant may in the same petition demand execution for several monetary claims against the same defendant. Execution against several defendants may be demanded in the same petition when they are jointly liable and execution may be petitioned for against all of them in the same district.
+Execution may not be demanded in the same petition under a basis for enforcement as mentioned in § 7-2 letter f and under a general basis for enforcement.
+@@ 18 § 7-5
+# Content of the petition
+The claimant or the claimant's counsel may in the petition express views on the choice of object for the execution.
+In addition to meeting the requirements in § 5-2, a petition for execution under § 7-2 letter f shall also meet the requirements for conciliation complaints in the Dispute Act § 6-3. The petition shall state whether the claimant wishes to have the case dealt with by the conciliation board if the defendant raises objections to the claim.
+@@ 19 § 7-6
+# Putting the petition to the defendant
+If the enforcement officer finds that the petition may be granted, the petition shall be communicated to the defendant with an invitation to express views on circumstances of significance for whether execution shall be levied, and on the choice of object for the execution. The defendant's time limit for expressing views shall be fixed at a specific date that is at least three weeks from when the petition was sent to the defendant. In the invitation, the defendant shall be made aware of which costs have been incurred, of the fact that further costs will be incurred if execution is levied, of the fact that execution may be avoided by paying the claim with interest and costs within the time limit under the second sentence, and of the provisions in the Creditors' Recovery Act chapter 2 on what may be exempted from execution. The communication shall contain what is necessary for the defendant to be able to safeguard his or her interests. The King may in regulations issue rules on the more detailed content of the communication.
+In the case of a petition for execution under § 7-2 letter f, the defendant shall in addition be invited to state his or her position on the claimant's claim. The defendant shall be informed that the case will be dealt with by the conciliation board or discontinued if objections are raised to the claim.
+If the enforcement will otherwise be made materially more difficult, notice to the defendant may be omitted. This nevertheless does not apply in the case of a petition for execution under § 7-2 letter f.
+@@ 20 § 7-7
+# Proceedings before the conciliation board
+In the case of a petition for execution under § 7-2 letter f, the case shall be dealt with by the conciliation board if the defendant has raised objections to the claimant's claim within the time limit under § 7-6 and the claimant has stated in the petition that proceedings before the conciliation board are desired in that event. If the defendant has raised objections to the claim, and the claimant has not wished for proceedings before the conciliation board, the enforcement officer shall discontinue the case. The defendant's objections shall be enclosed with the notification to the claimant. The claimant may change his or her mind with regard to proceedings before the conciliation board if notice of this reaches the enforcement officer before a summons to the conciliation board or notice of discontinuance has been sent.
+The first paragraph applies correspondingly if the defendant, after the expiry of the time limit but before execution has been levied, raises objections to the claim. The enforcement officer may decide that execution shall nevertheless be levied if the objection is manifestly unfounded.
+If a case that has been dealt with by the conciliation board under the first or second paragraph is concluded with an order or judgment of the conciliation board that imposes on the respondent a duty to pay the complainant, the complainant may, within one month after the expiry of the respondent's time limit for challenging the decision without reinstatement, demand that the execution case shall continue. If the case is concluded with an in-court settlement in the conciliation board, such a demand may be made within one month after the settlement was entered into.
+@@ 21 § 7-8
+# Several petitions against the same defendant
+If the enforcement officer has received several petitions for execution against the same defendant, the petitions shall be dealt with in the order in which they were received. The order may be departed from if the processing of one petition would otherwise be delayed for reasons that concern only another petition.
+@@ 22 § 7-9
+# Introduction
+When the defendant's time limit under § 7-6 for expressing views has expired, the enforcement officer shall take the case up for further processing. The enforcement officer may take the case up for further processing earlier if the defendant asks for it. In cases as mentioned in § 7-6 third paragraph, the case may immediately be taken up for further processing.
+If one of the parties has asked for it, or if the enforcement officer finds reason to do so, the enforcement officer may summon the defendant and, if appropriate, also the claimant to a meeting. The meeting may be held at the enforcement officer's office, at the defendant's place of residence, place of business or place of operation, at a place where it is assumed that there may be assets for execution, or as a remote meeting.
+The enforcement officer shall accept payment or part payment on behalf of the claimant when it is offered. If the basis for enforcement is a security that has not been submitted earlier, the enforcement officer shall notify the claimant of the payment and order the claimant to produce the document. The payment shall be noted on the document before the amount is paid to the claimant.
+Before execution is levied on an asset, the enforcement officer shall to a reasonable extent investigate whether others have rights in the asset.
+Satisfaction by attachment of earnings may not be decided on under a general basis for enforcement before the basis is final.
+The King may in regulations issue provisions on the choice of object of execution.
+An entry shall be made in the enforcement record when an execution lien or satisfaction by attachment of earnings is decided on, or the case is concluded with nothing available for execution, or changes to such decisions are determined.
+@@ 23 § 7-10
+# Putting the petition to the defendant again
+If the case has not been concluded within two months after the defendant last expressed views, and more than two months have in addition passed since the last time limit given to the defendant for expressing views expired, the petition must be put to the defendant again under § 7-6 before execution is levied or the case is concluded with nothing available for execution.
+Putting the petition to the defendant again may be omitted in cases as mentioned in § 7-6 third paragraph.
+@@ 24 § 7-11
+# Assets held by the defendant
+Execution may be levied on movable property not registered in a title register and securities that are in the defendant's possession, if it is not shown to be probable that another person is the owner. The same applies to assets registered in a title register, financial instruments registered in a central securities depository, shares, and documents of title to a tenancy right or right of residence in premises, of which the defendant is registered or notified as the owner.
+If movable property not registered in a title register or securities are in the joint possession of the defendant and one or more others, execution may be levied on the whole asset if it is not shown to be probable that another person is wholly or partly the owner.
+@@ 25 § 7-12
+# Assets held by a third party
+Execution may be levied on movable property not registered in a title register and securities that are in the possession of a third party, if it is probable that the defendant is the owner. The same applies to assets registered in a title register, financial instruments registered in a central securities depository, shares, and documents of title to a tenancy right or right of residence in premises, of which a third party is registered or notified as the owner.
+@@ 26 § 7-13
+# Execution on a shared dwelling
+If the defendant is married or lives in a relationship resembling marriage that has lasted for at least two years, or where the cohabitant has, has had or is expecting a child with the defendant, execution may be levied on an undivided half of a shared dwelling acquired during their life together, unless another ownership situation is shown to be probable. The fact that only one party is registered or notified as the owner is not in itself sufficient to show that the party's sole ownership is probable.
+@@ 27 § 7-14
+# Execution on uncertain claims and on parts of assets etc.
+If there are other assets on which satisfactory execution may be levied, execution shall not be levied on disputed or uncertain claims or rights, on physical parts or undivided shares of an asset, or on assets against which it will be difficult to seek enforced satisfaction.
+An execution lien shall not be levied on individual objects in a charged aggregate of things, cf. the Mortgages and Pledges Act §§ 3-4 to 3-13. Nor shall an execution lien be levied on an individual receivable that is included in a charge under the Mortgages and Pledges Act § 4-10.
+@@ 28 § 7-15
+# Execution on assets in which the claimant has a charge or right of retention
+If the claimant's claim is secured by a charge or right of retention in an asset, the claimant may demand execution on this asset unless otherwise provided in or pursuant to an Act.
+@@ 29 § 7-16
+# Execution lien immediately in connection with payment of wages etc.
+An execution lien shall not be levied on the defendant's wages or other benefits as mentioned in the Creditors' Recovery Act § 2-7 immediately in connection with the payment.
+@@ 30 § 7-17
+# Decision on an execution lien
+An execution lien is created by the enforcement officer entering in the enforcement record that, for the claimant's claim under the basis for enforcement with costs of the case, execution has been levied on one or more specific assets.
+The enforcement officer shall estimate what amount the assets on which execution is levied are assumed to bring in on enforced satisfaction. The amount shall be included in the enforcement record. Where execution has been levied on one asset and it is obvious that enforced satisfaction will give the claimant full satisfaction, it is sufficient that this is stated.
+Limited rights in the asset of which the enforcement officer is aware shall be noted in the enforcement record. For rights that are registered in a public register, it is sufficient that the enforcement record mentions in which register the rights are registered.
+When execution is levied on a principal object with accessories, the accessories need not be listed individually. The estimate of value shall be made jointly for the principal object and accessories. The same applies correspondingly to execution on aggregates of things or on simple claims under the Mortgages and Pledges Act § 4-10.
+@@ 31 § 7-18
+# Notification of an execution lien
+When an execution lien has been levied, the enforcement officer shall make the defendant aware of the execution and of the fact that it is prohibited to dispose of the asset subject to execution in conflict with the claimant's charge, and of the fact that the claimant has the right to petition for enforced satisfaction two weeks after the execution was levied. If the execution is to be registered in the Register of Mortgaged Movable Property, this shall be stated in the enforcement record. The parties shall be given a copy of the enforcement record. In cases as mentioned in § 7-12 the enforcement officer shall also give notification as mentioned in the first sentence to the third party concerned.
+If the defendant is married or lives in a relationship resembling marriage, and execution is levied on a shared dwelling, the spouse or cohabitant shall be given notification of the execution lien. The same applies to execution on a formerly shared dwelling where the defendant's spouse, former spouse or former cohabitant still lives.
+@@ 32 § 7-19
+# Securing legal protection for an execution lien
+In the case of execution on an asset that is registered in a title register, on a registered special right in such an asset or on an undivided share in such an asset or such a right, the enforcement officer shall immediately send notification of the execution lien for registration in the title register. The same applies correspondingly to execution on an unregistered right in real property. For accessories to real property, the second paragraph applies correspondingly.
+In the case of execution on movable property that is not registered in a title register, the enforcement officer may take the movable property into custody or in some other way deprive the defendant of control over it as stated in the Mortgages and Pledges Act § 3-2 second and third paragraphs, if there is reason to fear that the defendant will dispose of it in conflict with the claimant's charge. Measures under the first sentence shall be entered in the enforcement record. If the claimant has not petitioned for enforced satisfaction within one month after having received notification of the execution, the enforcement officer may on his or her own initiative revoke measures under the first sentence. If the claimant has not petitioned for enforced satisfaction within the time limit under the third sentence, the measure shall be revoked if the defendant petitions for it and there is no longer reason to believe that the defendant will dispose of the movable property in conflict with the claimant's charge.
+In the case of execution on securities, the enforcement officer shall take the securities into custody or in some other way deprive the defendant of control over them as stated in the Mortgages and Pledges Act § 3-2 second and third paragraphs if this is feasible. In the case of execution on money, the enforcement officer shall take the money into custody. Norwegian money that has been taken into custody shall be placed at the best possible interest in a Norwegian bank. Foreign money shall only be exchanged for Norwegian money if the defendant consents.
+In the case of execution on financial instruments that are registered in a central securities depository, the enforcement officer shall immediately register that only the enforcement officer may operate the account.
+In the case of execution on shares that are not registered in a central securities depository, the enforcement officer shall, if this is feasible, notify the company as soon as possible and prohibit the company from making payment or rendering performance to the defendant.
+In the case of execution on a redemption paper that is not a security, the enforcement officer shall notify the obligor as soon as possible and prohibit the obligor from making payment or rendering performance to the defendant. The enforcement officer shall in addition take the redemption paper into custody or in some other way deprive the defendant of control over the paper as stated in the Mortgages and Pledges Act § 3-2 second and third paragraphs if this is feasible.
+In the case of execution on documents of title to a tenancy right or right of residence in premises, the enforcement officer shall notify the landlord or company concerned, cf. the Mortgages and Pledges Act § 5-8. The enforcement officer shall in addition take the document into custody or in some other way deprive the defendant of control as stated in the Mortgages and Pledges Act § 3-2 second and third paragraphs if this is feasible.
+In the case of execution on simple claims, the enforcement officer shall, if this is feasible, notify the obligor as soon as possible and prohibit the obligor from making payment or rendering performance to the defendant.
+In the case of execution on intellectual property rights for which there is a separate register, the enforcement officer shall immediately send notification of the execution lien for registration in the register.
+In the case of execution on electricity certificates, the enforcement officer shall immediately register in the electricity certificate register that only the enforcement officer may dispose of electricity certificates on which execution has been levied.
+In the case of execution on assets other than those mentioned in the first paragraph, the enforcement officer shall immediately ensure that the execution is registered in the Register of Mortgaged Movable Property.
+If an asset is held by a third party, the enforcement officer may order the person concerned to surrender the asset unless the third party has a right to retain the asset that has better priority than the claimant's charge.
+@@ 33 § 7-20
+# Decision on and notification of attachment of earnings
+A decision that a claim shall be satisfied by attachment of earnings is made by establishing an attachment of earnings for the claim, or, if there is already an attachment of earnings against the defendant, by entering the claim in the attachment, cf. the Creditors' Recovery Act § 2-8.
+A decision on attachment of earnings shall be entered in the enforcement record. The enforcement officer shall in the enforcement record give an exact calculation of the claimant's claim with costs of the case and interest up to the day of execution and exact information on the calculation of interest from the day of execution. The priority of the claim under the Creditors' Recovery Act § 2-8 shall be determined and stated in the enforcement record. The size of claims that rank ahead of or equally with the claimant's claim in the order of priority shall also be stated. The claimant shall be made aware of the duty to keep the Collection Authority informed of changes in the claim.
+If there is not already a current attachment of earnings against the defendant, the enforcement officer shall in addition determine the size of the deduction in the enforcement record and state who is obliged to make the deduction. The defendant shall be made aware that it will be registered in the Register of Mortgaged Movable Property that an attachment of earnings has been established.
+The parties shall be given a copy of the enforcement record. The Collection Authority shall be notified of the decision on the deduction.
+@@ 34 § 7-21
+# Alteration of an attachment of earnings
+If changes occur in the defendant's financial circumstances or there is changed information etc., the enforcement authority may adjust the deduction. The enforcement authority may also adjust the deduction if there is clearly an error in the determination of the size of the deduction. The defendant may petition for adjustment. Creditors who have claims in the attachment may petition for adjustment when the change in the defendant's financial circumstances is material or the new information is of material significance. A new calculation of the deduction shall be put to the defendant with an invitation to express views within a time limit of at least three weeks from dispatch before a decision to increase the deduction may be made.
+If the Collection Authority has a claim in the attachment, decisions as mentioned in the first paragraph shall be made by the Collection Authority. If the Collection Authority does not have a claim in the attachment, the decision shall be made by the enforcement officer who has competence under § 7-3 fourth paragraph to establish an attachment of earnings. The King may issue regulations on which enforcement authority shall make such decisions in cases not covered by the first and second sentences.
+If an enforcement authority that enters new claims in the attachment considers that the deduction should be adjusted, but is not itself competent under the second paragraph to do so, it may request the competent enforcement authority to consider adjusting the deduction. An enforcement officer shall include a request as mentioned in the enforcement record.
+@@ 35 § 7-22
+# Change of person obliged to make deductions
+If a defendant who has been made subject to attachment of earnings on wages changes employer, the duty to make deductions shall be imposed on the new employer. The same applies correspondingly to other benefits as mentioned in the Creditors' Recovery Act § 2-7. The enforcement authority shall consider whether the deduction should be adjusted.
+§ 7-21 first paragraph fifth sentence and second paragraph apply correspondingly.
+@@ 36 § 7-23
+# Conclusion of a case with nothing available for execution
+When execution is not levied because the defendant does not have assets or wages or other monetary claims as mentioned in the Creditors' Recovery Act § 2-7 on which execution may be levied, the case shall be concluded by the enforcement officer giving both parties a copy of the enforcement record showing the outcome and what has been done. It shall be stated in the enforcement record that the outcome will be registered in the Register of Mortgaged Movable Property. The enforcement officer shall immediately ensure the registration.
+Where the defendant is a natural person who is not already subject to attachment of earnings, the outcome shall only be registered in the Register of Mortgaged Movable Property if the enforcement officer is competent to establish an attachment of earnings.
+@@ 37 § 7-24
+# Complaint
+When an execution lien has been levied, a complaint to the district court under § 5-16 may be submitted as long as enforced satisfaction has not been petitioned for. When satisfaction by attachment of earnings has been decided on, a complaint may be submitted as long as the attachment is running. The parties may nevertheless not complain about the choice of object of execution later than one month after they were notified of the execution.
+A complaint about the size of an attachment of earnings shall be dealt with by the enforcement authority stated in § 7-21 second paragraph. A complaint about the distribution of deductions paid in shall be dealt with by the Collection Authority. The decision on the complaint is binding on all creditors with claims in the attachment.
+@@ 38 § 7-25
+# Declaration of lapse of an execution lien
+If a claim that is secured by an execution lien has been satisfied or has ceased in some other way, the basis for enforcement has been set aside, has lapsed or has been declared invalid, or the execution has lapsed in some other way, the claimant has a duty to waive in writing his or her right under the execution.
+@@ 39 § 7-26
+# Decision to set aside an execution
+In cases as mentioned in § 7-25 the enforcement officer shall on petition make a decision to set aside the execution.
+If it turns out that execution has been levied to a greater extent than necessary because the defendant has made part payments or the basis for enforcement has been limited, the enforcement officer shall on petition make a decision to set it aside in part.
+Before the enforcement officer makes a decision under the first paragraph, the claimant shall be given an opportunity to express views. The parties shall be given notice of the decision. The decision may be appealed within one month after the notice was sent. It may not be implemented before the time limit for complaints has expired. A complaint has suspensive effect.
+@@ 40 § 7-27
+# Decision on cessation of registration of "nothing available for execution"
+If the claim that was sought to be recovered in a case that was concluded with nothing available for execution has been satisfied or has lapsed in some other way, or if the basis for enforcement has been set aside, has lapsed or has been declared invalid, the enforcement officer shall on petition make a decision that the registration in the Register of Mortgaged Movable Property of the decision that there was nothing available for execution shall be deleted. § 7-26 third paragraph applies correspondingly.
+@@ 41 § 7-28
+# Cessation of an attachment of earnings
+An attachment of earnings ceases when all the claims in the attachment have been satisfied or have lapsed in some other way, or the basis for enforcement for the claim has been set aside, has lapsed or has been declared invalid.
+An attachment of earnings also ceases when two years have passed since the Collection Authority last received a payment under the attachment.
+@@ 42 § 8-1
+# Introduction.
+A person who has a charge on movable property that is not registered in a title register, or on an undivided share of such movable property, may petition for forced sale of the charged asset under this chapter when there is an enforceable basis for enforcement. For movable property encumbered with a vendor's charge, enforced satisfaction may also take place by return under chapter 9. Enforced satisfaction on the basis of a vendor's charge in a consumer purchase may only take place under chapter 9.
+A person who has a charge on stored spare parts that are covered by rights in aircraft may petition for separate forced sale of the spare parts or parts of them under this chapter. Sale may only be petitioned for when the claimant has an enforceable basis for his or her claim and has in addition, at least two weeks before the petition, notified all known holders of rights in the spare parts that sale will be demanded unless the claim is satisfied or redemption takes place. § 4-18 second to fourth paragraphs apply correspondingly.
+@@ 43 § 8-2
+# Basis for enforcement
+The bases for forced sale under this chapter are, in addition to the general bases for enforcement:
+a. an agreement on a charge that has legal protection under the Mortgages and Pledges Act chapter 3, but in the case of an indemnity charge only when the extent of the claim has been determined by a judgment or another basis for enforcement,
+b. an execution that has legal protection under the Mortgages and Pledges Act chapter 5, and
+c. a statutory charge.
+The bases for separate forced sale of stored spare parts that are covered by rights in aircraft are the bases mentioned in § 11-2.
+For an execution under the first paragraph letter b that has been created by the enforcement authorities, sale may be petitioned for without prior notice under § 4-18, but not until two weeks after notification of the execution was sent to the defendant. If the basis for enforcement for the execution is a general basis for enforcement, this basis must in addition have become final. Even if the conditions are not met, sale may be petitioned for if the enforcement would otherwise be made materially more difficult.
+@@ 44 § 8-3
+# Competent enforcement authority
+A petition for forced sale shall be submitted to the enforcement officer in the district where the movable property is or is expected to come in the near future. If the movable property is located in several districts, the petition may be submitted in any one of the districts.
+If sale is petitioned for on the basis of a foreign basis for enforcement as mentioned in § 4-1 second paragraph letters f and g, § 7-3 fifth paragraph applies correspondingly.
+@@ 45 § 8-4
+# Against whom the petition shall be directed
+The petition for forced sale shall be directed against the person who owns the movable property. If the movable property is in the possession of a third party, the petition shall also be directed against that party. If the claimant is in doubt as to who is the owner, the petition may be directed against several persons.
+If the movable property is owned by a person other than the principal debtor for the claim, the petition shall also be directed against the principal debtor.
+@@ 46 § 8-5
+# Joinder
+The claimant may in the same petition demand satisfaction for several secured claims in the same item of movable property.
+Satisfaction may be demanded in the same petition from several items of movable property that are liable for the same secured claim if satisfaction may be petitioned for from all the items in the same district. On the same conditions, satisfaction under chapters 9 and 10 from other assets may also be demanded in the same petition.
+On the basis of a basis for enforcement as mentioned in § 8-2 first paragraph letters a and c, satisfaction may be demanded in the same petition from several items of movable property that are liable for different secured claims, if satisfaction may be petitioned for from all the items in the same district, and the factual and legal bases for the secured claims are the same or essentially similar.
+@@ 47 § 8-6
+# Content of the petition
+In addition to meeting the requirements in § 5-2, the petition for sale shall give information on rights in the movable property of which the claimant is aware. As far as possible, information shall be given on the actual debt and interest accruing for all the holders of rights who have better priority than the claimant in the movable property.
+A transcript from the Register of Mortgaged Movable Property shall be enclosed with the petition. The transcript shall have been taken after the basis became enforceable and not more than three months before the petition is submitted. If the basis for enforcement is an execution registered in the Register of Mortgaged Movable Property, a transcript need not be enclosed if the encumbrances have been noted on the registered document.
+In the case of separate forced sale of stored spare parts that are covered by rights in aircraft, a certificate from the title register on the ownership and registered encumbrances shall be enclosed instead. § 11-6 second paragraph second and third sentences apply correspondingly.
+@@ 48 § 8-7
+# Putting the petition to the defendant
+If the enforcement officer finds that the petition may be granted, the petition shall be communicated to the defendant with an invitation to express views within two weeks on circumstances of significance for the implementation of the forced sale. The defendant shall at the same time be invited to state whether there are rights in the movable property that do not appear from the Register of Mortgaged Movable Property or the petition, or whether there are accessories that are owned by others or that are separately encumbered. The defendant shall at the same time be made aware of which costs have been incurred, that further costs will be incurred if the sale is implemented, and that forced sale may be avoided by paying the claim with interest and costs within the time limit under the first sentence. If the enforcement officer finds reason to do so, information may at the same time be given on the time and place for collection of what is to be sold.
+After the petition has been put to the defendant, the movable property may not be moved from the realm or an installation on the Norwegian continental shelf without the consent of the enforcement officer. This shall be stated in the notice.
+If it is necessary in order to prevent a reduction in value, the notice period under the first paragraph may be shortened or putting the petition to the defendant may be omitted entirely.
+@@ 49 § 8-8
+# Putting the petition to others
+The enforcement officer may give notice as mentioned in § 8-7 to a person who may be assumed wholly or partly to own the movable property without being a defendant.
+@@ 50 § 8-9
+# Decision on forced sale
+When the defendant and those who have been notified under § 8-8 have expressed their views, or the time limit for expressing views has expired, the enforcement officer shall decide whether forced sale shall be implemented.
+If the basis for enforcement is a negotiable instrument of debt that has not previously been submitted, the enforcement officer shall order the claimant to produce the document. If this is not done, the case shall be discontinued.
+@@ 51 § 8-10
+# Extent of the forced sale in the case of a charge on undivided shares
+Even if the claimant only has a charge on an undivided share of the movable property, the enforcement officer may decide that the sale shall include the whole object if consent is given by the defendant or another co-owner who has the right to demand that the co-ownership be dissolved by forced sale.
+@@ 52 § 8-11
+# Several objects
+If the sale of several items of movable property has been demanded in one petition under § 8-5 second paragraph, the objects may be sold together if this gives the greatest proceeds. If there is a possibility that a joint sale will lead to the sale of objects beyond what is necessary for all the holders of rights in the objects to obtain satisfaction, the objects shall be sold individually unless the defendant consents to a joint sale.
+If the objects are to be sold individually and it is possible that the claimant will obtain satisfaction without everything being sold, the enforcement officer shall decide the order of the sale.
+@@ 53 § 8-12
+# Method of sale
+The forced sale shall be implemented in the manner that is assumed to give the greatest proceeds. The enforcement officer may leave it to an assistant to be in charge of the sale.
+It may be decided that the sale shall take place by an auction held by the enforcement officer, cf. division III.
+@@ 54 § 8-13
+# Particular provisions on sale by an assistant
+The enforcement officer shall decide whether the assistant shall have authority to enter into a binding sale agreement. If the assistant does not have authority to enter into a binding agreement, the assistant shall obtain bids and submit them to the enforcement officer for approval. The assistant may also do the same in other cases.
+The enforcement officer shall decide whether the assistant shall receive the purchase price and may in that event order the assistant to keep the purchase price separate from the assistant's own funds. The enforcement officer may decide that the assistant shall pay out the purchase price to parties and holders of rights when this is found to be unobjectionable. If the assistant is not to do this, the purchase price shall be paid to the enforcement officer with a deduction for the assistant's remuneration.
+If the assistant assumes that a procedure other than sale through the assistant will probably give greater proceeds, the enforcement officer shall be notified. The assistant's claim for remuneration shall be covered under § 8-19 second paragraph, even if the forced sale is implemented in another way.
+@@ 55 § 8-14
+# Collection of the movable property
+If the defendant is in possession of the movable property, the enforcement officer shall if necessary collect it or in some other way secure it against unlawful disposal on the part of the defendant, unless special circumstances indicate that it should remain in the defendant's possession until the sale has been implemented. If the enforcement will otherwise be made materially more difficult, the movable property may be collected also before forced sale has been decided on.
+Collection may only take place after advance notice to the defendant. Advance notice is not necessary if the enforcement officer finds the defendant or a person of full age and legal capacity in the defendant's household at the place, or if the enforcement will otherwise be made materially more difficult.
+If the claimant or a third party on behalf of the claimant has the movable property in his or her possession, the enforcement officer may order the claimant to bring it to a specified place. If the order is not complied with, the case shall be discontinued.
+@@ 56 § 8-15
+# Conditions of sale
+It shall be pointed out that the sale is a forced sale and that the buyer has limited opportunity to invoke defects. If the purchase price is to be paid to the enforcement officer, the buyer shall be made aware of this. Attention shall otherwise be drawn to encumbrances that the buyer is to take over in addition to the purchase price under § 8-16 first paragraph third sentence. More detailed conditions of sale may be laid down.
+@@ 57 § 8-16
+# Relationship to holders of rights with better priority
+The sale may only be implemented if the price obtained covers all encumbrances with better priority than the claimant's claim. § 8-19 second and third paragraphs apply correspondingly to the calculation of prior monetary encumbrances. Prior encumbrances that are not monetary encumbrances shall be taken over by the buyer in addition to the purchase price unless the holder of the right consents to the encumbrance being converted into money. If it turns out that the necessary price cannot be obtained, the enforcement officer shall discontinue the case.
+Regardless of the price, a sale may be implemented if prior holders of rights have consented to the sale, or the claimant has provided security for their claims.
+If the movable property is in the possession of a chargee with better priority, forced sale may only be implemented if the object is placed at the disposal of the person in charge of the sale. If security has been provided for the chargee's claim, the chargee has a duty to surrender the object to the person in charge of the sale.
+@@ 58 § 8-17
+# Effect of the sale
+On entry into the sale agreement, the buyer becomes the owner of the object unless otherwise provided by the agreement. The risk for the object of sale nevertheless passes only on delivery. If the object of sale is not collected or received at the right time, and this is due to circumstances on the buyer's side, the risk passes to the buyer when the object has been placed at the buyer's disposal.
+On payment of the purchase price, the buyer may demand that the object of sale be handed over. On payment, all limited rights in the object of sale lapse. This nevertheless does not apply to prior encumbrances that are not monetary encumbrances when they are to be taken over by the buyer in addition to the purchase price or are protected under § 8-21 third paragraph.
+When the purchase price has been paid, the enforcement officer shall, on the petition of the buyer or the defendant, give a written declaration of the sale.
+If the movable property sold is in the possession of any of the parties, or of a person who has been notified under § 8-8, and it turns out that the person concerned is not willing to give up possession after the sale, the buyer may on the basis of the sale and without a fee demand enforcement under chapter 13.

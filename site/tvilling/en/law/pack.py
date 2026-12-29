@@ -34,3 +34,5 @@ for f in glob.glob(dest+'/t-*.json'):
 print(f'{done} parts, {hit} of {tot} sections, {full} of {laws} laws whole, {len(bad)} pieces left out',bad[:10])
 
 json.dump(DATA,open(dest+'/e-data.json','w'),ensure_ascii=False,separators=(',',':')); print(len(DATA),'texts beside the laws')
+
+json.dump({"generated_by":"Claude Opus 5.6","generated_on":"2026-12-29","review_status":"unreviewed","about":"The laws of Norway and the texts beside them in English. A draft by AI: nobody has checked it.","law":EN,"beside":DATA},open(B+'law/english.json','w'),ensure_ascii=False,separators=(',',':'))

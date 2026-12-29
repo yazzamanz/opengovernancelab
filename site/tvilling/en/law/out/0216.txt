@@ -1,0 +1,401 @@
+@@ 0 heading
+Service on board
+@@ 1 heading
+Duties of the employer and the shipping company, etc.
+@@ 2 heading
+Pay, etc.
+@@ 3 heading
+Chapter 5 A. Rights of employees on the transfer of an undertaking
+@@ 4 heading
+Duties of care of the shipping company and the master
+@@ 5 § 1-1
+# Purpose of the Act
+The purpose of the Act is:
+a. to ensure secure conditions of employment and equal treatment in working life at sea,
+b. together with the Ship Safety and Security Act, to ensure a working environment that provides a basis for a health-promoting and meaningful working situation and full safety against harmful physical and mental effects, and with a standard of welfare that is at all times in keeping with technological and social developments in society,
+c. to facilitate adaptations in the employment relationship connected with the abilities and life situation of the individual employee,
+d. to provide a basis on which the employer and the employees themselves can safeguard and develop the working environment in the enterprise in cooperation with the social partners and with the necessary guidance and control by public authorities,
+e. to contribute to an inclusive working life.
+@@ 6 § 1-2
+# Scope of the Act
+(1) The Act applies to employees who work on board a Norwegian ship. Chapters 8 to 10 also apply to others who work on board a Norwegian ship.
+(2) The Act does not apply to employees who:
+a. work on board only while the ship is in port,
+b. serve on the ships of the Norwegian Armed Forces, with the exception of civilian personnel on ships chartered by the Armed Forces.
+(3) The Ministry may issue regulations supplementing the first and second paragraphs, including on:
+a. the extent to which the Act does not apply to employees who perform work that by its nature does not form part of the ordinary operation of the ship,
+b. the extent to which the Act shall apply to employees who are covered by the State Employees Act,
+c. what is to be regarded as a ship under the Act,
+d. whether and to what extent the Act shall apply to employees who work on board installations at sea other than ships, and on foreign ships in so far as international law permits and the ship is in Norwegian territorial waters, including the territorial waters of Svalbard or Jan Mayen.
+@@ 7 § 1-3
+# Mandatory nature of the Act
+(1) The Act may not be departed from by agreement to the detriment of an employee, unless this is specifically provided for in the Act or in regulations issued under the Act.
+(2) For employees who work on board ships registered in the Norwegian International Ship Register (NIS), § 8 first paragraph of the NIS Act determines whether and to what extent the Act may be departed from.
+@@ 8 § 2-1
+# The employer
+In this Act, the employer means the person who has engaged an employee for work on board a ship.
+@@ 9 § 2-2
+# General duties and liability of the employer
+(1) The employer shall ensure that provisions laid down in or under the Act and the employment contract are complied with, except in cases where the shipping company is required by the Act to ensure this.
+(2) The employer is liable to its own employees for the fulfilment of the financial claims and rights they have under the employment contract and under provisions laid down in or under the Act.
+(3) If the employer is a person other than the shipping company, the employer has a duty to contribute to compliance with the duties of the shipping company under § 2-4 first and third paragraphs. The employer also has a duty to inform the employee in writing of who is the shipping company at any given time and of the duties the shipping company has under § 2-4.
+@@ 10 § 2-3
+# The shipping company
+(1) In this Act, the shipping company means the person who is to be regarded as the shipping company pursuant to § 4 of the Ship Safety and Security Act.
+(2) The Ministry may issue regulations on who shall be regarded as the shipping company under the first paragraph.
+@@ 11 § 2-4
+# General duties and liability of the shipping company, etc.
+(1) If the employer is a person other than the shipping company, the shipping company has a duty to see to it that provisions laid down in or under the Act or in the employment contract are complied with in respect of employees who work on the ship.
+(2) The shipping company shall ensure that provisions laid down in or under the Act are complied with where this is specifically provided for.
+(3) The shipping company is jointly and severally liable with the employer for the payment of pay, holiday pay and the financial claims that employees who work on the ship have under the provisions of chapter 4 of the Act or in regulations issued under that chapter.
+(4) Any person who on behalf of the shipping company receives information about the circumstances of an employer under this provision has a duty of confidentiality. The information may be used only to ensure or to examine whether provisions laid down in or under the Act or in the employment contract are complied with in respect of employees who work on the ship.
+(5) The Ministry may issue regulations supplementing this provision.
+@@ 12 § 2-5
+# The employee's claim against the shipping company
+(1) The employee must submit a written claim to the shipping company pursuant to § 2-4 third paragraph no later than six months after the due date of the claim. The shipping company shall pay the claim within three weeks after the claim has been received.
+(2) The shipping company may refuse to cover the claim if the employee knew that the work assignment was based on the premise that pay, etc. was not to be covered by the employer.
+(3) The joint and several liability does not apply to claims covered by the Wage Guarantee Act and regulations issued under that Act when bankruptcy proceedings have been opened against the employer.
+(4) The Ministry may issue regulations supplementing this provision.
+@@ 13 § 2-6
+# Reporting of censurable conditions
+(1) An employee has a right to report censurable conditions at the shipping company or at the employer. Complaints about the service on board and the working conditions otherwise shall be made under § 9-7.
+(2) The employee shall proceed responsibly when making the report. The employee has in any event a right to report in accordance with a duty to report or established routines for reporting. The same applies to reporting to supervisory authorities or other public authorities.
+(3) The employer and the shipping company have the burden of proving that a report has been made in breach of this provision.
+@@ 14 § 2-7
+# Protection against retaliation for reporting
+(1) Retaliation against employees who report in accordance with § 2-6 is prohibited. If the employee presents information that gives reason to believe that retaliation in breach of the first sentence has taken place, it shall be assumed that such retaliation has taken place unless the employer or the shipping company substantiates otherwise.
+(2) The first paragraph applies correspondingly to retaliation against an employee who makes it known that the right to report under § 2-6 will be used, for example by obtaining information.
+(3) A person who has been subjected to retaliation in breach of the first or second paragraph may claim redress irrespective of fault on the part of the employer or the shipping company. Redress shall be set at the amount the court finds reasonable in view of the circumstances of the parties and the circumstances otherwise. Compensation for financial loss may be claimed under the general rules.
+@@ 15 § 3-1
+# Requirement for a written employment contract
+(1) A written employment contract shall be entered into between the employer and the employee. The contract shall contain information on matters of material significance in the employment relationship. If it is not stated in the employment contract that the employment is temporary, cf. § 3-4 first paragraph, it shall be assumed that the employee has permanent employment, unless otherwise shown to be highly probable. If the percentage of full-time employment is not stated in the employment contract, the employee's assertion as to that percentage shall be accepted unless otherwise shown to be highly probable.
+(2) A written employment contract shall be in place as soon as possible, and at the latest when the employee takes up service on board.
+(3) The employee has a right to be assisted by an employee representative or another representative both when the employment contract is drawn up and when it is amended.
+(4) The Ministry may issue regulations on:
+a. minimum requirements for the content of the written contract,
+b. a contract form,
+c. exceptions from the second paragraph when this is necessary owing to special circumstances beyond the control of the parties,
+d. requirements for amending the employment contract or for written information to the employee in the event of changes in the employment relationship.
+@@ 16 § 3-2
+# Employment with a trial period
+(1) A trial period of up to six months may be agreed in writing. In the case of temporary employment, the trial period may not exceed half the duration of the employment.
+(2) If the employee has been absent from work during the trial period and this is not due to the employer, the trial period under the first paragraph may be extended by a period corresponding to the length of the absence. An extension may be made only if the employer has informed the employee in writing both of the possibility of extension at the time of engagement and of the extension before the end of the trial period.
+(3) A new trial period may not be agreed if the employee is to continue in the same position or in a position that is essentially similar to the position the employee has held in the same enterprise. In the case of permanent employment, a new trial period may nevertheless be agreed if the employee's previous period of employment and the new trial period together do not exceed six months.
+@@ 17 § 3-3
+# Information on vacant positions in the enterprise
+The employer shall inform the employees of vacant positions in the enterprise.
+@@ 18 § 3-4
+# Temporary employment
+(1) An employee shall be employed permanently. A contract of temporary employment may nevertheless be entered into:
+a. for a specified period, for a specified voyage or for work of a transient duration, when the nature of the work so warrants,
+b. for work performed in place of another person or persons (temporary replacement),
+c. for work as a trainee.
+(2) An employee who has been temporarily employed for more than one year is entitled to written notice of the date of leaving no later than one month before that date. The notice shall be regarded as given when it has reached the employee. If the time limit is not observed, the employer may not require the employee to leave until one month after notice has been given.
+(3) Temporary employment contracts end on the expiry of the agreed period or when the specified work or the work of a transient duration is completed, unless otherwise agreed in writing or laid down in a collective agreement. An employee who has been continuously temporarily employed for more than four years under the first paragraph letters a and b shall be regarded as permanently employed, so that the rules on termination of employment apply. When calculating the period of employment under the second sentence, no deduction shall be made for the employee's absence.
+(4) The employer shall at least once a year discuss the use of temporary employment under this provision with the employee representatives.
+@@ 19 § 3-5
+# Effects of unlawful temporary employment
+(1) If there is a breach of the provisions of § 3-4, the court shall, at the claim of the employee, give judgment that a permanent employment relationship exists or that the employment relationship continues. In special cases the court may nevertheless, at the claim of the employer, decide that the employment relationship shall end if, after weighing the interests of the parties, it finds that it would be manifestly unreasonable for the employment relationship to continue.
+(2) In the event of a breach of the provisions of § 3-4, the employee may claim compensation. The compensation shall be determined in accordance with § 5-11 second paragraph.
+@@ 20 § 3-6
+# Preferential right to new employment
+(1) An employee who has been given notice of dismissal owing to the circumstances of the enterprise has a preferential right to new employment in the enterprise, unless it concerns a position for which the person concerned is not qualified.
+(2) The preferential right also applies to:
+a. an employee who is temporarily employed and who, owing to the circumstances of the enterprise, is not given continued employment. This provision nevertheless does not apply to an employee who is a temporary replacement,
+b. an employee who has accepted an offer of a reduced position instead of notice of dismissal.
+(3) The preferential right does not apply if the employer is dependent on making an appointment immediately, and the employee cannot be notified or take up the position in time.
+(4) The preferential right applies only to an employee who has been employed in the enterprise for a total of 12 months in the last two years.
+(5) The preferential right applies for one year from the expiry of the period of notice or from the end of temporary employment.
+(6) The preferential right lapses if the employee has not accepted an offer of employment in a suitable position within 14 days after the offer was received.
+(7) If several persons have a preferential right to a position, the employer shall follow the rules for selection that apply to dismissal owing to cutbacks in operations or rationing measures.
+@@ 21 § 3-7
+# Preferential right for part-time employees
+(1) Part-time employees have a preferential right to an extended position rather than the employer making a new appointment in the enterprise.
+(2) The preferential right is conditional on the employee being qualified for the position and on the exercise of the preferential right not involving significant inconvenience for the enterprise.
+(3) A preferential right under § 3-6, with the exception of the second paragraph letter a, takes precedence over the preferential right for part-time employees.
+@@ 22 § 3-8
+# Effects of breach of the rules on preferential rights
+(1) If the court finds that an employee with a preferential right should have been appointed to a specific position, the court shall, at the claim of the person concerned, give judgment for appointment to the position, unless this is found to be unreasonable.
+(2) In the event of a breach of the rules on preferential rights, the employee may claim compensation. The compensation shall be determined in accordance with § 5-11 second paragraph.
+@@ 23 § 3-9
+# Use of employment agencies
+(1) An employer who makes use of an employment agency shall document that the agency meets the requirements laid down in or under the Labour Market Act.
+(2) The Ministry may issue regulations with further provisions on the employer's documentation.
+@@ 24 § 4-1
+# Calculation of pay
+(1) Pay runs from and including the day laid down in the employment contract, but at the latest from and including the day the employee takes up the service.
+(2) If pay is to be calculated per day when it has been agreed at a specific amount per month, one day's pay is 1/30 of the monthly pay.
+(3) If the pay is set at a specific amount for a voyage, and the voyage is shorter than assumed, the employee is entitled to the whole amount, unless otherwise agreed. If the voyage is longer than assumed, the employee is entitled to a proportionate supplement, unless otherwise agreed.
+(4) This provision does not apply to the calculation and payment of shares of the catch for employees on fishing, whaling and sealing vessels.
+@@ 25 § 4-2
+# Payment of pay and holiday pay
+(1) Pay shall be paid at least once a month. Holiday pay is paid pursuant to the Holidays Act.
+(2) The employee has a right to a monthly written statement of amounts due and paid, specifying pay, additional payments and any deductions.
+(3) The employee may require a fixed monthly transfer by bank of all or part of the amount due to him or her to members of the household or others.
+(4) The Ministry may issue regulations with further requirements for the implementation of the requirements of this provision, including laying down special rules for fishing, whaling and sealing.
+@@ 26 § 4-3
+# Deductions from pay and holiday pay
+(1) Deductions from pay or holiday pay may not be made unless:
+a. they are authorised by statute,
+b. they are laid down in a collective agreement,
+c. they are agreed in writing in advance, or
+d. they concern compensation for damage or loss which the employee, in connection with the work, has caused the enterprise intentionally or through gross negligence, and the employee has acknowledged liability in writing, or this has been established by judgment, or the employee unlawfully leaves his or her position.
+(2) Deductions from pay or holiday pay under the first paragraph letters c and d shall be limited to the part of the claim that exceeds what the employee reasonably needs to support himself or herself and his or her household.
+(3) Before a deduction from pay or holiday pay is made under the first paragraph letter d, the employer shall discuss the basis for the deduction and the size of the amount with the employee and with the employee's representatives or two representatives chosen by the employee, unless the employee himself or herself does not want this.
+@@ 27 § 4-4
+# Pay during sickness and injury
+(1) An employee who is incapacitated for work as a result of sickness or injury has a right to pay for as long as the employment relationship lasts.
+(2) The right to pay lapses to the extent that the employee has a right to sickness benefit under chapter 8 of the National Insurance Act or a corresponding benefit under a foreign social security scheme. The right to pay lapses in any event 12 months after the incapacity arose. For an employee who is not covered by the rules on the right to sickness benefit under chapter 8 of the National Insurance Act and who does not receive a corresponding benefit from a social security scheme in his or her home country either, the right to pay lapses 16 weeks after the incapacity for work arose.
+(3) The right to pay lapses if the injury or sickness was fraudulently concealed at the time of engagement, or was incurred intentionally after the engagement.
+(4) This provision does not apply to employees on fishing, whaling and sealing vessels unless continuous time-based pay has been agreed.
+@@ 28 § 4-5
+# Pay in the event of shipwreck
+(1) If an employee has been given notice of dismissal because the ship has been lost in a marine accident or has become impossible to repair, the employee is entitled to pay for as long as he or she is unemployed, but not beyond one month after the expiry of the period of notice.
+(2) This provision does not apply to employees on fishing, whaling and sealing vessels unless continuous time-based pay has been agreed.
+@@ 29 § 4-5a
+# Validity of the employment contract during captivity as a result of piracy or armed robbery
+The employment contract shall continue to apply if the employee is held in captivity on or off the ship as a result of piracy or armed robbery against the ship. The employee is entitled to pay and other rights in the employment relationship for as long as the employment relationship lasts, cf. § 5-9 a.
+@@ 30 § 4-6
+# Right to free passage home
+(1) When the employment relationship is ended by the employer, the employer shall arrange for the employee's journey home to his or her place of residence and cover the expenses of this and of necessary subsistence. The same applies when:
+a. an employee has been employed for six months' continuous service in foreign trade with the same employer or on the same ship,
+b. temporary employment under § 3-4 ends,
+c. a pregnant employee has been granted leave under §§ 7-2 or 7-4,
+d. an employee has a right to leave the service on board under § 9-5,
+e. the ship has been lost in a marine accident or has become impossible to repair,
+f. an employee is no longer able to perform his or her work duties owing to sickness, injury or other medical reasons,
+g. the employer is insolvent or for other reasons unable to fulfil its obligations to the employee,
+h. an employee has been suspended.
+(2) If an employee has been summarily dismissed under the rules in § 5-14, the employer may require the employee himself or herself to cover the employer's expenses under the first paragraph.
+(3) The Ministry may issue further regulations on the right to free passage home, including on:
+a. a journey home to a place other than the place of residence,
+b. a shorter qualifying period than six months under the first paragraph letter c where special circumstances exist,
+c. special rules for employees who were under 18 years of age at the time of engagement,
+d. the content of the employee's rights in connection with the journey home,
+e. the duty of the state to arrange for the journey home and cover the expenses where the employer fails to do so, and the right of the state to reimbursement from the employer for expenses incurred,
+f. exceptions for employees on fishing, whaling and sealing vessels.
+@@ 31 § 4-7
+# Duty of the shipping company to provide a guarantee
+(1) The shipping company shall ensure that a guarantee is provided for specific benefits to employees who are not covered by Norwegian social security schemes or by the social security regulation of the EEA Agreement, and who:
+a. work on board a ship registered in the Norwegian International Ship Register, or
+b. are employed in the service of a foreign employer that carries on business activity on board a ship in foreign trade, registered in the Norwegian Ordinary Ship Register (NOR).
+(2) The shipping company shall also ensure that a guarantee is provided for specific benefits to employees who are employed in the hotel and restaurant activities on board a tourist ship, registered in the Norwegian International Ship Register (NIS), and who are covered by the social security regulation of the EEA Agreement.
+(3) The shipping company shall also ensure that, for employees who are covered by Norwegian social security schemes or by the social security regulation of the EEA Agreement, and who work on board ships registered in NOR or NIS, a guarantee is provided for specific benefits that are not covered by the wage guarantee scheme.
+(4) The shipping company shall also ensure that documentation of compulsory insurance under the Occupational Injury Insurance Act is available on board.
+(5) This provision does not apply to employees on fishing, whaling and sealing vessels.
+(6) The Ministry may issue further regulations on:
+a. who may provide guarantees,
+b. documentation that the necessary guarantee is in place,
+c. the scope and content of the guarantees,
+d. the effect of guarantees not having been provided or having ended,
+e. the recourse claims of the guarantor and the state against the employer's bankruptcy estate,
+f. the noting of a guarantee in the ship register.
+@@ 32 § 4-8
+# Subrogation of the shipping company to the rights of the employee
+If the shipping company has covered the employee's claim for pay, etc. in connection with the employee's work on the ship, the shipping company is subrogated to the employee's rights connected with such claims, including the employee's maritime lien under § 51 of the Maritime Code.
+@@ 33 § 5-1
+# Discussion before a decision on dismissal
+(1) Before the employer makes a decision on dismissal, the matter shall, as far as is practicable, be discussed with the employee and with the employee's representatives, unless the employee himself or herself does not want this. Both the basis for the dismissal and any selection between several employees of who is to be dismissed shall be discussed.
+(2) If the employer is considering giving notice of dismissal to at least ten employees within a period of 30 days, without the dismissals being based on the circumstances of the individual employees, discussions shall be initiated with the employees' representatives. The discussions shall deal with the possibility of avoiding dismissals or reducing the number, and measures to reduce the harmful effects of the dismissals for the employees. The employer shall as early as possible give the employee representatives relevant information in writing.
+(3) In the case of dismissals under the second paragraph, the employer shall give the employee representatives all relevant information. This includes written notification of:
+a. the reasons for any dismissals
+b. the number of employees who may be dismissed
+c. the categories of work to which the employees who may be dismissed belong
+d. the number of employees normally employed
+e. the groups of employees normally employed
+f. the period over which the dismissals may be carried out
+g. proposed criteria for the selection of those who may be dismissed
+h. proposed criteria for the calculation of any extraordinary severance pay.
+The notification shall be given as early as possible and at the latest at the same time as the employer calls a meeting for discussions. A corresponding notification shall also be given to the Labour and Welfare Administration, cf. § 8 of the Labour Market Act.
+(4) The employees' representatives may comment on the notification directly to the Labour and Welfare Administration.
+(5) Planned collective redundancies take effect at the earliest 30 days after the Labour and Welfare Administration has been notified. The Labour and Welfare Administration may extend the time limit pursuant to § 8 third paragraph of the Labour Market Act.
+@@ 34 § 5-2
+# Periods of notice
+(1) The mutual period of notice is one month. For a master, the mutual period is nevertheless three months. The period of notice is counted from date to date.
+(2) If the employee has been employed in the enterprise for at least five consecutive years when notice is given, the mutual period of notice is at least two months. If the employment relationship has lasted for at least ten consecutive years, the mutual period of notice is at least three months.
+(3) If the employee is employed in writing with a specific trial period, the mutual period of notice is 14 days.
+(4) An employee who is laid off without pay in connection with cutbacks in operations or a stoppage of operations may terminate the employment contract at 14 days' notice counted from the day the notice is received by the employer.
+(5) If the ship has been lost in a marine accident or has become impossible to repair and this makes it necessary to end the employment relationship, the employer's period of notice is one month. For the dismissal of a master, the period of notice is nevertheless three months.
+(6) The periods of notice in the first, second and third paragraphs may be departed from by written agreement. Shorter periods may nevertheless be agreed only in a collective agreement or after notice has been given. An agreed period of notice may in any event not be shorter for the employer than for the employee.
+@@ 35 § 5-3
+# Formal requirements for notice of termination
+(1) Notice of termination shall be given in writing.
+(2) Notice of dismissal by the employer shall be delivered to the employee in person or sent by registered letter to the address given by the employee. If the employee is working on board, the notice shall if possible be delivered to the employee in person. The notice shall be regarded as having been given when it has reached the employee.
+(3) The notice shall contain information on:
+a. the employee's right to demand negotiations and bring legal proceedings under §§ 6-1 and 6-2,
+b. the employee's right to continue in the position under § 5-10,
+c. the time limits that apply to demanding negotiations, bringing legal proceedings and claiming to continue in the position,
+d. the preferential right under § 3-6, if the dismissal is based on the circumstances of the enterprise,
+e. who is the employer and the correct defendant in any dispute.
+(4) If the employee so requires, the employer shall state in writing the circumstances relied on as grounds for the dismissal.
+@@ 36 § 5-4
+# Effects of formal defects in a notice of dismissal
+(1) If the employer's notice of dismissal is not given in writing or does not contain information as mentioned in § 5-3 third paragraph and the employee brings legal proceedings within four months after the notice was given, the dismissal shall be ruled invalid, unless this is manifestly unreasonable.
+(2) If the notice of dismissal is defective, the employee may claim compensation. This applies even if the employee does not claim a judgment of invalidity or such a judgment is not given, cf. the first paragraph. The compensation shall be determined in accordance with § 5-11 second paragraph.
+@@ 37 § 5-5
+# Protection against dismissal in employment contracts with a specific trial period
+(1) If an employee who is employed for a specific trial period is given notice of dismissal, the dismissal must be based on the employee's adaptation to the work, professional competence or reliability. Notice must be given before the end of the trial period.
+(2) The provision in the first paragraph does not restrict the employer's right to dismiss an employee under § 5-6.
+@@ 38 § 5-6
+# Protection against unfair dismissal
+(1) An employee may not be dismissed unless this is objectively justified by the circumstances of the enterprise, the employer or the employee.
+(2) If the dismissal is due to cutbacks in operations or rationalisation measures, it is not objectively justified if the employer has other suitable work to offer the employee. When deciding whether a dismissal is objectively justified by cutbacks in operations or rationing measures, the needs of the enterprise shall be weighed against the disadvantages the dismissal causes the individual employee.
+(3) The registration of a ship in the Norwegian International Ship Register (NIS) always constitutes objective grounds for dismissal if the employer does not have other suitable work to offer the employee.
+@@ 39 § 5-7
+# Protection against dismissal in the event of sickness or injury
+(1) An employee who is wholly or partly absent from work owing to sickness or injury may not be dismissed for that reason during the first 12 months after the incapacity for work arose.
+(2) Notice of dismissal given within the period in which the employee is protected against dismissal under this section shall be regarded as being due to the incapacity for work, unless otherwise shown to be highly probable.
+(3) An employee who wishes to invoke protection against dismissal under this section must give notice of the reason for the absence within a reasonable time. If the employer so requires, the total absence must be confirmed by a medical certificate.
+@@ 40 § 5-8
+# Protection against dismissal during pregnancy and after birth or adoption
+(1) An employee who is pregnant may not be dismissed for that reason. Notice of dismissal given while the employee is pregnant shall be regarded as being due to that circumstance unless otherwise shown to be highly probable. The pregnancy must be documented by a medical certificate if the employer so requires.
+(2) An employee who has leave under §§ 7-2 to 7-6 may not be dismissed for those reasons. If the employee has been lawfully given notice to leave during the period of leave, the notice is valid, but the period of notice shall be added to the period of leave.
+@@ 41 § 5-9
+# Protection against dismissal during military service, etc.
+(1) An employee may not be dismissed owing to leave under § 7-11.
+(2) Notice of dismissal given immediately before or within the period in which the employee is protected against dismissal under this section shall be regarded as being due to that circumstance, unless otherwise shown to be highly probable.
+@@ 42 § 5-9a
+# Protection against the ending of the employment relationship during captivity as a result of piracy or armed robbery
+The employment relationship shall continue if the employee is held in captivity on or off the ship as a result of piracy or armed robbery against the ship. It may not be brought to an end until the employee has been released and has been given free passage home. This also applies if the period of validity of the employment contract has expired or notice of termination of the employment contract has been given before or during the captivity.
+@@ 43 § 5-10
+# Right to continue in the position
+(1) In the event of a dispute as to whether an employment relationship has been lawfully brought to an end under the rules in § 5-6, the employee may continue in the position for as long as negotiations are in progress under § 6-1.
+(2) If the employee has brought legal proceedings within the time limits that follow from § 6-2, the court may, at the claim of the employee, decide that he or she shall continue in the position while the case is being heard if it finds it clearly unreasonable that the employment relationship is not maintained during this period.
+@@ 44 § 5-11
+# Effects of unfair dismissal
+(1) If the court finds that the dismissal is in breach of §§ 5-5 to 5-9, the dismissal shall be ruled invalid if the employee so claims. In special cases the court may nevertheless, at the claim of the employer, decide that the employment relationship shall end if, after weighing the interests of the parties, it finds that it would be manifestly unreasonable for the employment relationship to continue.
+(2) The employee may claim compensation if the dismissal is in breach of §§ 5-5 to 5-9. The compensation shall be set at the amount the court finds reasonable in view of the financial loss, the circumstances of the employer and the employee and the circumstances otherwise.
+@@ 45 § 5-12
+# Ending of the employment relationship owing to age
+(1) The employment relationship may be brought to an end when the employee reaches the age of 70. A lower age limit may follow from another basis when the limit is objectively justified and not disproportionately intrusive, cf. § 10-3 second paragraph.
+(2) The employee is entitled to written notice of the date of leaving. The employee may be required to leave at the earliest six months after the first day of the month after the notice has reached the employee.
+(3) Before notice is given, the employer shall as far as possible call the employee to a meeting, unless the employee himself or herself does not want this.
+(4) An employee who wishes to leave has a corresponding period of notice of one month, but the requirement of writing does not apply.
+(5) The Ministry may issue regulations supplementing this provision.
+@@ 46 § 5-13
+# Suspension
+(1) If there is reason to assume that the employee has been guilty of conduct that may lead to summary dismissal under § 5-14 and the needs of the enterprise so warrant, the employer may order the employee to withdraw from the employment while the matter is being investigated.
+(2) The suspension shall be lifted immediately if the conditions under the first paragraph are no longer met. Suspension beyond three months must be justified by the special nature of the matter.
+(3) Until the suspension ends, the employee retains his or her pay.
+(4) The provisions of §§ 5-1 first paragraph, 5-3 and 5-11 apply correspondingly as far as appropriate.
+@@ 47 § 5-14
+# Summary dismissal
+(1) An employee may be summarily dismissed with an order to leave immediately if he or she has been guilty of a gross breach of duty or other material breach of the employment contract.
+(2) In the case of summary dismissal, §§ 5-1 first paragraph and 5-3 apply correspondingly.
+(3) If the summary dismissal is wrongful, the court shall rule it invalid if the employee so claims. In special cases the court may nevertheless, at the claim of the employer, decide that the employment relationship shall end if, after weighing the interests of the parties, it finds that it would be manifestly unreasonable for the employment relationship to continue. The court may also decide that the employment relationship shall end when it finds that the conditions for objectively justified dismissal with notice are met.
+(4) The employee may claim compensation if the summary dismissal is wrongful. The compensation shall be determined in accordance with § 5-11 second paragraph.
+@@ 48 § 5-15
+# Port of leaving on the ending of the employment relationship
+(1) If the period of notice expires or temporary employment ends while the ship is at sea, the employment relationship applies until the ship arrives in port.
+(2) The employment relationship does not end in ports that are called at only to take on bunkers or to land the sick and injured, nor in the case of other unforeseen, brief calls for the sake of the safety of those on board, the ship or the cargo.
+@@ 49 § 5-16
+# Reference
+(1) An employee who leaves after lawful notice is entitled to a written reference from the employer. The reference shall contain information on the employee's name, date of birth, what the work has consisted of and the duration of the employment relationship.
+(2) The provision in the first paragraph does not limit the employee's right to demand a more detailed reference in employment relationships where this is customary and not otherwise laid down in a collective agreement.
+(3) An employee who has been summarily dismissed is also entitled to a reference, but the employer may, without further stating the reason, state in the reference that the employee has been summarily dismissed.
+@@ 50 § 5A-1
+# Scope of the chapter
+(1) This chapter applies to the transfer of an undertaking or part of an undertaking, including transfers of seagoing ships. Transfer means the transfer of an independent economic entity that retains its identity after the transfer. The chapter nevertheless does not apply if the transfer concerns ships exclusively.
+(2) §§ 5 A-3 to 5 A-5 apply only when
+a. the undertaking or the part of the undertaking to be transferred is situated within the EEA, and
+b. the transferee is situated within the EEA, or the undertaking or the part of it that is transferred remains within the EEA.
+(3) §§ 5 A-2 and 5 A-3 do not apply to a transfer from a bankruptcy estate.
+@@ 51 § 5A-2
+# Protection against dismissal
+(1) The transfer of an undertaking or part of an undertaking as mentioned in § 5 A-1 does not in itself constitute grounds for dismissal with notice or summary dismissal by the former or new employer.
+(2) If an employment contract or an employment relationship ends because the change of employer entails material changes in the working conditions to the detriment of the employee, the ending is regarded as a consequence of the circumstances of the employer.
+(3) In the event of disputes under this section, §§ 5-10 and 5-11 apply.
+@@ 52 § 5A-3
+# Pay and working conditions
+(1) The rights and duties of the former employer that follow from an employment contract or an employment relationship existing at the time when the transfer takes place are transferred to the new employer.
+(2) The new employer shall maintain the individual working conditions that follow from a collective agreement by which the former employer was bound, until the collective agreement expires, or another collective agreement enters into force or becomes applicable.
+(3) The employees' right to continued accrual of retirement, survivors' and disability pension pursuant to a collective occupational pension is not transferred under the first and second paragraphs.
+@@ 53 § 5A-4
+# Representation
+(1) If the undertaking preserves its autonomy, employee representatives who represent employees affected by a transfer as mentioned in § 5 A-1 shall retain their legal position and function.
+(2) If the undertaking does not preserve its autonomy, the transferred employees who were represented before the transfer shall continue to be represented in a suitable manner until a new election can take place.
+(3) The first paragraph does not apply if the transfer means that the basis for the employees' representation ceases to exist. In such cases the employee representatives shall continue to be ensured protection in accordance with the agreements that protect employee representatives in this area.
+@@ 54 § 5A-5
+# Information and discussion
+(1) The former and new employers shall as early as possible inform the representatives of the employees affected of the transfer. Specific information shall be given on
+a. the reason for the transfer
+b. the date set or proposed for the transfer
+c. the legal, economic and social consequences of the transfer for the employees
+d. measures planned in relation to the employees.
+(2) In undertakings where there are no employee representatives, the employees affected shall as early as possible receive the information mentioned in the first paragraph.
+(3) If the former or new employer is planning measures in relation to the employees, they shall as early as possible discuss the measures with the employee representatives with a view to reaching an agreement.
+@@ 55 § 6-1
+# Right to demand negotiations
+(1) An employee may demand negotiations with the employer if it is claimed that:
+a. a dismissal with notice or summary dismissal is unlawful,
+b. the rules of the Act on preferential rights have been breached,
+c. a temporary employment or suspension is unlawful,
+d. circumstances mentioned in letters a to c give a right to claim compensation,
+e. a refusal of leave is unlawful.
+(2) A demand for negotiations must be submitted in writing to the employer within two weeks from:
+a. when the notice of dismissal or summary dismissal was given,
+b. when the employer rejected a claim from the employee for a preferential right to a new position or for leave,
+c. when the employee left, in the case of a dispute as to whether there has been unlawful temporary employment,
+d. the time when the suspension ended.
+(3) The employer shall ensure that a negotiation meeting is held as soon as possible and no later than two weeks after the demand has been received.
+(4) The employer may demand negotiations with the employee if the employee brings legal proceedings or notifies the employer that legal proceedings will be brought without negotiations having been held. A demand for negotiations must be submitted in writing as soon as possible and no later than two weeks after the employer has been notified that legal proceedings have been or will be brought. The employer shall ensure that a negotiation meeting is held. If legal proceedings have been brought, the employer shall notify the court in writing that negotiations will be held. The employee has a duty to attend the negotiations.
+(5) The employee and the employer have a right to be assisted by an adviser during the negotiations. They shall be concluded no later than two weeks after the date of the first negotiation meeting, unless there is agreement to continue. Minutes shall be drawn up, which shall be signed by the parties and their advisers.
+(6) The Ministry may issue regulations on negotiations, including on:
+a. the place of negotiation,
+b. coverage of the employee's expenses for travel and accommodation,
+c. negotiations at a Norwegian diplomatic or consular mission,
+d. a form for minutes.
+@@ 56 § 6-2
+# Time limits for bringing legal proceedings
+(1) Unless the parties in the individual case agree on a longer time limit, the time limit for bringing legal proceedings is eight weeks in the case of:
+a. a dispute concerning dismissal with notice and summary dismissal,
+b. a breach of the rules of the Act on preferential rights,
+c. a dispute as to whether there has been unlawful temporary employment or suspension.
+(2) If the employee claims only compensation, the time limit for bringing legal proceedings is six months.
+(3) The time limit for bringing legal proceedings is counted from the conclusion of the negotiations. If negotiations have not been held, the time limit is counted from the times stated in § 6-1 second paragraph.
+(4) There is no time limit for bringing legal proceedings in the case of dismissal with notice or summary dismissal if the formal requirements in § 5-3 first, second and third paragraphs have not been met.
+(5) The court may decide that the employment relationship shall continue under § 5-10 if legal proceedings with a claim for this are brought within eight weeks from the time when the employee left or from the conclusion of the negotiations.
+@@ 57 § 6-3
+# Extension of time limits and reinstatement
+(1) In the event of a dispute concerning the lawfulness of a dismissal during absence as referred to in § 5-7, the time limits for demanding negotiations or bringing legal proceedings run from the time when the prohibition against dismissal under § 5-7 first paragraph ends.
+(2) In the event of dismissal during absence owing to the sickness of a child or childminder under § 7-8 or absence owing to the care of close relatives under § 7-9, the time limit for demanding negotiations or bringing legal proceedings is extended by the number of days the employee was absent after the notice of dismissal was given.
+(3) Reinstatement in respect of the time limits for bringing legal proceedings may be claimed under the provisions of §§ 16-12 to 16-14 of the Dispute Act.
+@@ 58 § 6-4
+# Disputes in Norway concerning employment relationships
+(1) In connection with legal proceedings concerning rights and duties under this Act, the court may also hear claims for settlement of pay and holiday pay. The same applies to other claims that are connected with or take the place of the claim to which the proceedings relate, if this will not be of significant inconvenience to the hearing of the case. The court's decision under the preceding sentence may not be challenged.
+(2) Mediation before a conciliation board shall not take place for claims that are the subject of negotiations under § 6-1 or claims as mentioned in the first paragraph of this section.
+(3) In legal proceedings covered by § 6-2 first and second paragraphs, the court shall expedite the case as much as possible and if necessary schedule it out of turn.
+(4) During the main hearing and during the appeal hearing in the court of appeal, the court shall sit with two lay judges appointed on the proposal of the parties. If no proposal is received within the time limit set by the judge, or if several claimants or defendants do not agree on a joint proposal, the judge may appoint lay judges under § 94 of the Courts of Justice Act.
+(5) The court may nevertheless sit without lay judges if the parties and the court agree that lay judges are unnecessary.
+@@ 59 § 6-5
+# Disputes abroad concerning employment relationships
+(1) A dispute concerning the employment relationship between an employee and the employer or between an employee and the shipping company while the ship is abroad may not be brought before a foreign authority.
+(2) A dispute under the first paragraph may be submitted to a Norwegian foreign service employee, who shall decide the matter after having obtained the statements of the parties. The decision may be brought before the court in Norway within six months. In a dispute concerning summary dismissal or dismissal with notice, foreign service employees may not decide the matter, but they may prepare and lead negotiations under § 6-1.
+(3) The Ministry may issue regulations on the handling of disputes under the second paragraph.
+@@ 60 § 7-1
+# Antenatal examinations
+An employee who is pregnant has a right to time off work with pay in connection with antenatal examinations, if such examinations cannot reasonably take place outside working hours. The absence shall be arranged in such a way that it is not of significant inconvenience to the operation of the ship.
+@@ 61 § 7-2
+# Pregnancy leave
+An employee who is pregnant has a right to leave when the pregnancy has lasted for six months.
+@@ 62 § 7-3
+# Care leave
+(1) The father has a right to two weeks' leave in connection with the birth in order to assist the mother. If the parents do not live together, the right to leave may be exercised by another person who assists the mother.
+(2) Adoptive parents and foster parents have a right to two weeks' leave in connection with taking over the care of the child. This does not apply to the adoption of a stepchild or if the child is over 15 years of age.
+@@ 63 § 7-4
+# Maternity leave
+After the birth, the mother shall have leave for the first six weeks, unless she presents a medical certificate stating that it is better for her to return to work.
+@@ 64 § 7-5
+# Parental leave
+(1) Parents have a right to leave after the child is born for a total of 12 months, including leave under the rules in §§ 7-2 and 7-4. The parents have in any event a right to leave during the period in which parental benefit is paid from the National Insurance scheme.
+(2) In addition to leave under the first paragraph, each of the parents has a right to 12 months' leave, which must be taken immediately after the parents' leave under the first paragraph. An employee who has partial leave under § 7-6 nevertheless does not have a right to leave under this paragraph.
+(3) The right to leave under the first paragraph may be exercised by another person who has care of the child, if the parents do not both have care of the child. An employee who has sole care of the child has a right to two years' leave under the second paragraph.
+(4) Adoptive parents and foster parents have a right to leave under the rules in this section when the care of the child is taken over. The same applies to an employee who has or is given parental responsibility when the other parent dies, and who has had less than ordinary contact with the child. The right to leave does not apply to the adoption of a stepchild or if the child is over 15 years of age.
+@@ 65 § 7-6
+# Partial leave
+(1) Leave under §§ 7-2, 7-4 and 7-5 first paragraph may be taken as partial leave.
+(2) Partial leave is based on a written agreement between the employer and the employee. The employee's wishes as to how the leave is to be taken shall be met unless this entails significant inconvenience for the employer. The employee has a right to be assisted by an employee representative or another representative. An agreement on partial leave may be amended or ended when special reasons make this necessary.
+(3) Partial leave must be taken within a time frame of three years.
+@@ 66 § 7-7
+# Duty to give notice
+The employer shall be notified of leave under §§ 7-2 to 7-6 as soon as possible and no later than one week in advance in the case of absence exceeding two weeks, no later than four weeks in advance in the case of absence exceeding 12 weeks and no later than 12 weeks in advance in the case of absence exceeding one year. Failure to meet the time limits does not mean that the employee must postpone the leave, if the leave is necessary owing to circumstances of which the employee was not aware when the time limit expired.

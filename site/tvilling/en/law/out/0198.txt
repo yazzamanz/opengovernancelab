@@ -1,0 +1,416 @@
+@@ 0 heading
+Part One. Introduction
+@@ 1 heading
+Scope, definitions, etc.
+@@ 2 heading
+The enforcement authorities
+@@ 3 heading
+I. The ordinary enforcement authorities
+@@ 4 heading
+II. The enforcement powers of the municipalities
+@@ 5 heading
+Legal costs, compensation and provision of security
+@@ 6 heading
+Part Two. Enforcement
+@@ 7 heading
+The bases for enforcement and their enforceability
+@@ 8 heading
+I. The bases for enforcement
+@@ 9 heading
+II. Objections to the basis for enforcement, etc.
+@@ 10 heading
+III. Substantive conditions for enforceability
+@@ 11 heading
+IV. Personal conditions for enforceability
+@@ 12 heading
+V. Formal conditions for enforceability
+@@ 13 heading
+Enforcement of claims for something other than money
+@@ 14 heading
+I. Petition for enforcement
+@@ 15 heading
+II. Surrender of movable property and securities
+@@ 16 heading
+III. Eviction from real property
+@@ 17 heading
+IV. Provision of security
+@@ 18 heading
+V. Other duties to act
+@@ 19 heading
+VI. Duties to refrain and to tolerate
+@@ 20 heading
+General rules on procedure in cases before the enforcement officer
+@@ 21 heading
+Procedure in cases before the district court
+@@ 22 heading
+Attachment
+@@ 23 heading
+I. Petition for attachment
+@@ 24 heading
+II. Conduct of attachment cases
+@@ 25 heading
+III. Complaints, lapse and setting aside of attachments, etc.
+@@ 26 heading
+Enforced satisfaction from movable property
+@@ 27 heading
+I. Petition for forced sale
+@@ 28 heading
+II. Carrying out the forced sale
+@@ 29 heading
+III. Special rules for auctions held by the enforcement officer
+@@ 30 heading
+Enforced satisfaction from movable property by return to the holder of a vendor's charge
+@@ 31 heading
+I. Petition for return
+@@ 32 heading
+II. Carrying out the return
+@@ 33 heading
+Enforced satisfaction from financial instruments, monetary claims, etc.
+@@ 34 heading
+I. Petition for enforced satisfaction
+@@ 35 heading
+II. Enforced satisfaction from financial instruments
+@@ 36 heading
+III. Enforced satisfaction from monetary claims
+@@ 37 heading
+IV. Enforced satisfaction from money
+@@ 38 heading
+V. Enforced satisfaction from intellectual property rights
+@@ 39 heading
+VI. Enforced satisfaction from other assets
+@@ 40 heading
+Enforced satisfaction from assets registered in a register of real rights
+@@ 41 heading
+II. Carrying out a forced sale
+@@ 42 heading
+III. Sale by auction
+@@ 43 heading
+IV. Carrying out forced use
+@@ 44 heading
+Enforced satisfaction from a document of title to a lease or right of residence in premises
+@@ 45 § 1-1
+# Substantive scope
+The Act applies to the enforcement of claims under both private law and public law.
+@@ 46 § 1-2
+# Claims against the state, county authorities, municipalities, joint municipalities, inter-municipal companies, regional health authorities, health trusts and Norges Bank
+Claims against the state may not be enforced.
+Monetary claims against a municipality, a county authority, an inter-municipal company, a regional health authority or a health trust may not be enforced under chapter 7, cf. the Local Government Act § 29-1, the Act on inter-municipal companies § 23 and the Health Authorities and Health Trusts Act § 5.
+Claims against Norges Bank may not be enforced.
+@@ 47 § 1-3
+# Mandatory nature of the Act
+An agreement that enforcement shall take place through the enforcement authority in a manner other than under this Act is invalid.
+Before a claim is in default, it may not be validly agreed that enforced satisfaction shall take place in a manner other than through the enforcement authorities. For charged simple claims, the Mortgages and Pledges Act § 4-6 applies. For securities that are listed on a regulated market and for securities registered with a central securities depository, an advance agreement may be entered into on sale through an independent broker. For financial collateral, a written agreement on realisation may be entered into, cf. the Financial Collateral Act § 7. The same applies to charges as mentioned in the Mortgages and Pledges Act §§ 4-11 and 4-13, cf. the Mortgages and Pledges Act § 4-17.
+When an undertaking with the right to carry on financing activities under the Financial Institutions Act § 2-1 lends money against a possessory pledge of movable property by the pledged property being handed over to the undertaking, an advance agreement may be entered into that the pledgee may itself sell the movable property to satisfy the pledge claim if the pledgor has not discharged the pledge claim within a time limit of at least one month which the pledgee has set in a written notice sent to the debtor after the due date. The sale shall take place in a proper manner. This paragraph does not apply to movable property that can be registered in a register of real rights or to motor vehicles that are required to be registered under the Road Traffic Act § 15 cf. § 16.
+@@ 48 § 1-4
+# Relationship to international law
+The Act applies subject to the limitations that are recognised in international law or follow from an agreement with a foreign state.
+@@ 49 § 1-5
+# Foreign ships
+Enforcement may not be carried out against a foreign ship that is in Norwegian territorial waters in innocent passage, except when the claim arose during the passage or for the purpose of making the passage.
+Enforcement may only be carried out against a foreign ship that is engaged in activity on the Norwegian continental shelf if the claim arose in connection with the activity in areas that are subject to Norwegian jurisdiction.
+Enforcement may only be carried out against a foreign ship that is in the Norwegian economic zone if the claim arose in connection with activity in areas subject to Norwegian jurisdiction.
+The first to third paragraphs apply correspondingly to cargo carried on the ship.
+@@ 50 § 1-6
+# Foreign state ships in particular
+Enforcement may not proceed in respect of warships and other ships that a foreign state owns, uses or has chartered in their entirety, when the ship is used exclusively for state purposes of a public law nature. Nor may enforcement proceed in respect of cargo that belongs to a foreign state and is carried on ships as mentioned in the first sentence or on merchant ships for state purposes of a public law nature.
+The King may by agreement with a foreign state decide that the same shall apply to other ships that a foreign state owns or uses and other cargo belonging to it, when the foreign state so demands in time of war or when war threatens.
+By agreement with a foreign state it may be decided that a certification from the foreign state's diplomatic representative shall serve as proof that a ship and cargo come within the provisions of the first paragraph when a demand is made for a decision on enforcement to be set aside.
+@@ 51 § 1-7
+# Foreign state aircraft
+Enforcement may not proceed in respect of military aircraft and other aircraft that a foreign state owns or uses, when the aircraft is used exclusively for state purposes of a public law nature. Nor may enforcement be carried out against cargo that belongs to a foreign state and is carried on aircraft as mentioned in the first sentence.
+@@ 52 § 1-8
+# Definitions
+Register of real rights means the Norwegian land register, ship register (including the Norwegian International Ship Register), aircraft register and similar Norwegian register of rights arranged according to the assets to which the rights relate. Securities registers and the motor vehicle register of the Register of Mortgaged Movable Property are not regarded as registers of real rights. Register of real rights also means corresponding foreign registers.
+In this Act, ship means, in addition to ships, also movable installations that are not ships but that can be registered in a Norwegian ship register or in corresponding foreign registers.
+Security means negotiable debt instruments and documents equated with them, as well as negotiable instruments that represent an ownership interest in a company.
+Document of title to a lease or right of residence in premises means a document that represents a lease or right of residence in premises linked to a transferable claim against the lessor or an ownership interest in a company, except a share in a housing cooperative that is registered in the land register.
+In this Act, a person's general venue means the judicial district or the enforcement officer's district where the person concerned is resident or has such a connection as mentioned in the Dispute Act § 4-4 third to fifth paragraphs. A person who is resident in several judicial districts or enforcement officers' districts has general venue in all of these. A person who has no known residence has venue in the judicial district or in the enforcement officer's district where the person concerned is staying when a petition under this Act is notified. If the person has no known place of stay in Norway either, the person concerned has venue in the judicial district or in the enforcement officer's district where he or she last had a known residence or place of stay, if the case concerns an obligation incurred in Norway or an obligation that is to be performed in Norway.
+@@ 53 § 1-9
+# Where certain assets shall be deemed to be located
+When the rules in this Act make it decisive where an asset is located, the following rules apply to rights other than ownership of tangible objects:
+a. A claim that concerns a right of use or an easement over real property is deemed to be located where the property is situated. If the right is attached to another real property, it is deemed to be located where the other property is situated.
+b. A claim that concerns a right of use or an easement over movable property is deemed to be located both where the movable object is and where the holder of the right has general venue. If the holder of the right does not have general venue in Norway, the claim is in addition deemed to be located where the owner of the movable property has general venue.
+c. A claim that is linked to a security is deemed to be located where the security is.
+d. A claim of another kind is deemed to be located where the holder of the claim has general venue. If the holder of the claim does not have general venue in Norway, a claim that a specific person is obliged to perform is deemed to be located where the person obliged has general venue. If the holder of the right does not have general venue in Norway, an intellectual property right that is registered in a special register is deemed to be located where the registered agent has general venue. If there is no registered agent with general venue in Norway, the intellectual property right is deemed to be located where the register is kept.
+@@ 54 § 1-10
+# Electronic communication
+For electronic communication with the enforcement authorities, the Courts of Justice Act § 197 a applies correspondingly.
+Requirements in or pursuant to this Act that notices and notifications between the claimant and the defendant shall be given in writing do not prevent electronic communication if the notification is sent in a secure manner. The King may by regulations issue further provisions on what may be regarded as a secure manner.
+The second paragraph applies correspondingly to notice under § 1-3 third paragraph first sentence and notification under § 11-58 first paragraph second sentence.
+@@ 55 § 2-1
+# The enforcement authorities
+The enforcement authorities are the enforcement officer and the district court.
+The enforcement authorities decide all petitions and objections that are put forward during an enforcement case and that concern whether the case is to proceed or the procedure while it is being carried out.
+@@ 56 § 2-2
+# The enforcement officer
+The enforcement officer is the person who is designated as enforcement officer under the Police Act § 17.
+The enforcement officer is responsible for the cases that the Act assigns to the enforcement officer, and in addition the cases concerning implementation that the district court orders the enforcement officer to deal with under the Act.
+The enforcement officer has a duty, on request, to assist the district court in matters concerning enforcement.
+@@ 57 § 2-3
+# The territorial competence of the enforcement officer
+When a petition for enforcement has been lawfully submitted to the competent enforcement officer under the Act, the enforcement officer continues to have territorial competence even if such changes later occur that the enforcement officer could not have dealt with the case from the outset. The same applies when a court has left it to the enforcement officer to carry out the court's decision on enforcement.
+An enforcement officer may not hold proceedings or in any other way act outside his or her district. Exceptions may be made in urgent cases, or if the enforcement officer of the district consents and the circumstances make it expedient for the enforcement officer to act outside his or her district. An enforcement officer may always hold a forced sale outside the district.
+In special cases an enforcement officer may ask the enforcement officer in another district to be responsible for steps that the first enforcement officer cannot take himself or herself.
+@@ 58 § 2-4
+# Court witness in cases before the enforcement officer
+The enforcement officer may summon a court witness to the enforcement officer's proceedings and meetings if this is found desirable for special reasons. The Courts of Justice Act § 90 first paragraph first sentence and second paragraph and §§ 101-105 a apply correspondingly.
+@@ 59 § 2-5
+# The impartiality of the enforcement officer
+With regard to the impartiality of the enforcement officer, the Courts of Justice Act §§ 106, 108, 109, 111 to 113 and 121 apply correspondingly.
+If it is assumed that both the enforcement officer and the enforcement officer's deputies are disqualified, the enforcement officer shall submit the question to the district court. The enforcement officer may also otherwise submit questions concerning his or her own or a deputy's impartiality to the court. The court appoints a substitute if necessary. The Courts of Justice Act § 118 and § 120 second paragraph apply correspondingly.
+Enforcement officers and deputy enforcement officers are not disqualified on the ground that they have themselves petitioned for the enforcement of claims that it is part of their official duty to collect.
+@@ 60 § 2-6
+# Duty of confidentiality in cases before the enforcement officer
+With regard to the duty of confidentiality of the enforcement officer and others who perform service or work for the enforcement officer, the Courts of Justice Act § 63 a applies correspondingly.
+@@ 61 § 2-7
+# Time limits in cases before the enforcement officer
+With regard to the calculation and interruption of time limits in cases before the enforcement officer, the Courts of Justice Act §§ 146 second paragraph, 148 and 149 apply correspondingly. With regard to reinstatement after failure to meet the time limit for complaint to the district court under § 5-16, the Dispute Act §§ 16-12 to 16-14 apply correspondingly.
+@@ 62 § 2-8
+# The district court
+The district court deals with enforcement cases in its judicial district.
+The court is responsible for the cases that the Act assigns to the court, complaints against the enforcement officer's decisions and conduct under § 5-16, and in addition cases that the court for special reasons decides to take over from the enforcement officer.
+@@ 63 § 2-9
+# Authorisation of staff
+The district courts may leave the performance of their tasks under this Act to their staff. The district court may nevertheless not leave it to staff to deliver judgments and orders or to make a decision on forced sale under § 11-9. The King issues further rules on the authorisation of staff.
+With regard to the enforcement officers' right to leave tasks to their subordinates, the Police Act § 29 second paragraph applies.
+@@ 64 § 2-10
+# Assistant in forced sales
+An assistant in a forced sale shall meet the requirements that are laid down in or pursuant to statute for the commercial sale of the asset in question. The King may by regulations order assistants to provide security. The King issues further rules on the coverage and amount of the security, etc. The assistant's remuneration for work and expenses is determined by the enforcement authority under regulations issued by the King.
+With regard to the impartiality of an assistant, § 2-5 first paragraph applies correspondingly. An assistant may nevertheless be appointed irrespective of the first sentence if this is found to be unobjectionable and the person concerned has special qualifications for conducting the sale.
+In forced sales of assets registered in a register of real rights and documents of title to a lease or right of residence in premises, the enforcement officer may be appointed as assistant in accordance with provisions issued by the King. An enforcement officer who is appointed as assistant is not entitled to remuneration as assistant and has no duty to provide security. The King may issue further provisions on the enforcement officer's tasks and authority as assistant.
+@@ 65 § 2-11
+# Exclusion from buying at a forced sale
+The following are excluded from buying themselves or acting as agent for a buyer:
+a. in a forced sale through the district court; the employees of the district court,
+b. in a forced sale through the enforcement officer; the employees of the enforcement officer and of the district court,
+c. an assistant in a forced sale and the assistant's employees, and
+d. a court witness at a sale by auction.
+@@ 66 § 2-12
+# Higher courts, etc.
+With regard to legal remedies against the court's decisions, the Dispute Act Part Six and chapter 17 apply. Reopening may only be petitioned for when the decision finally and conclusively determines a claim, or discontinues or dismisses a case, or when it is otherwise provided in this Act.
+@@ 67 § 2-14
+# The enforcement powers of the municipality
+A municipality has enforcement authority under the provisions of this section for claims it has for
+a. property tax under the Property Tax Act
+b. water and sewerage fees under the Water and Sewerage Systems Act
+c. fees and charges under the Fire and Explosion Prevention Act
+d. waste fees under the Pollution Control Act
+e. fees under the Road Traffic Act.
+f. visitor levy and coercive fines under the Visitor Levy Act.
+@@ 68 § 2-15
+# The municipality's decisions on attachment
+If the municipality has a basis for enforcement for a claim as mentioned in § 2-14, the municipality may collect the claim with interest, fees and legal costs by deciding on attachment for the claim. Attachment is made by creating a charge for the claim (execution lien). In wage claims and other monetary claims as mentioned in the Creditors' Recovery Act § 2-7, attachment is made in the form of attachment of earnings.
+Before the municipality makes a decision as mentioned in the first paragraph, the debtor shall be notified in accordance with the provisions of § 7-6. If a decision on attachment has not been made within the time limit in § 7-10 first paragraph, the debtor must be notified again before attachment is decided on. If the municipality ends the collection without deciding on attachment, the debtor is informed.
+For the municipality's exercise of enforcement authority, chapter 1, § 2-7, chapter 3, chapter 4 with the exception of §§ 4-18 and 4-19, chapter 5 with the exception of §§ 5-1 to 5-5, 5-13 and 5-18, and chapter 7 with the exception of § 7-2 letter f, §§ 7-3 to 7-8, § 7-9 first and third paragraphs, § 7-20, § 7-21 third paragraph and §§ 7-23 and 7-27 apply
+The King may by regulations set fees that the municipality may charge the debtor when it sends notice of attachment or makes a decision on attachment. Fees under the regulations are a basis for enforcement by attachment.
+@@ 69 § 2-16
+# Implementation of decisions to create an execution lien
+If the municipality decides on an execution lien for the claim, the attachment is implemented as laid down in §§ 7-17 to 7-19.
+@@ 70 § 2-17
+# Implementation of a decision on attachment of earnings
+If the municipality decides on attachment of earnings, the decision is submitted to the enforcement officer who is competent to establish attachment of earnings against the debtor. The King may determine how the decision shall be submitted.
+The decision shall contain the debtor's name, address and national identity number or D number, an exact calculation of the claim with legal costs and interest up to the date of the decision, exact information on the calculation of interest from the date of the decision, and a statement of the priority of the claim under the Creditors' Recovery Act § 2-8.
+If an attachment of earnings against the debtor is already running, the claim is immediately registered in the attachment.
+If an attachment of earnings against the debtor is not already running, the enforcement officer shall attempt to establish an attachment of earnings against the person concerned. The enforcement officer shall on his or her own initiative ensure that he or she is competent to establish an attachment of earnings, and that the debtor has the capacity to be a party and has procedural capacity.
+The enforcement officer submits the municipality's decision to the debtor with an invitation to comment on matters of significance for whether an attachment of earnings can be established and for the size of the deduction. The debtor's time limit for commenting is set at a specific date that is at least three weeks from when the submission was sent. The King may by regulations issue rules on the more detailed content of the submission.
+When the debtor's time limit for commenting has expired, the enforcement officer decides whether an attachment of earnings shall be established. An attachment of earnings is established and implemented as laid down in § 7-20. If there is no room for a deduction, the enforcement officer informs the municipality and the debtor of this.
+Both the municipality and the debtor may lodge a complaint against the enforcement officer's decisions in accordance with §§ 5-16 and 7-24.
+@@ 71 § 3-1
+# The defendant's general liability for costs in enforcement
+If the claimant so demands, the defendant shall compensate the claimant's legal costs in an enforcement case in so far as the case and the costs have been necessary. If attachment is made or enforced satisfaction is carried out, the legal costs shall be determined and collected together with the claim. In other cases, liability for costs is determined before the enforcement is concluded. A decision on liability for costs is enforceable. The decision is made by order if it is made by the district court. The claimant may not put forward a claim for compensation for legal costs in any other way than under this section. The King may by regulations set maximum rates for the defendant's liability for costs.
+The defendant has no duty to compensate the claimant's legal costs:
+a. if the case is refused leave to proceed because of circumstances that the claimant knew or ought to have known of before it was commenced,
+b. if the case is discontinued because the basis for enforcement is set aside or declared invalid,
+c. if the case is discontinued because a decision on advance enforceability is set aside,
+d. if a case concerning enforced satisfaction is discontinued because the costs will exceed what will be brought in by the satisfaction, provided that the claimant, when the petition was submitted, ought to have understood that the enforcement could not be carried out, or
+e. if a case concerning enforced satisfaction is discontinued because of the relationship to holders of rights with better priority, provided that the claimant, when the petition was submitted, ought to have understood that the enforcement could not be carried out.
+When a case is refused leave to proceed in cases other than those mentioned in the second paragraph, the defendant may be wholly or partly exempted from compensating the claimant's legal costs.
+@@ 72 § 3-2
+# The claimant's liability for legal costs in special cases
+The claimant may be ordered wholly or partly to compensate the defendant's legal costs in cases where the defendant under § 3-1 second or third paragraph is exempted from compensating the claimant's legal costs, if the case has not been necessary or if the claimant has needlessly protracted the case. In cases as mentioned in § 3-1 second paragraph letter c, the claimant shall be ordered to compensate the defendant's legal costs.
+The claimant's liability for costs is determined by the court by order on the petition of the defendant. If the claimant is ordered wholly or partly to compensate the defendant's legal costs in the enforcement of monetary claims, the costs are deducted from the claim.
+Claims for legal costs under this section must be put forward within three months after the decision concluding the case was notified to the defendant. If this is not done, the claim is lost. The Dispute Act §§ 16-12 to 16-14 apply correspondingly.
+@@ 73 § 3-3
+# Legal costs in complaints, etc.
+The Dispute Act chapter 20 applies to the parties' liability for legal costs in the court's hearing of disputes and complaints under § 5-16 and in legal remedies against the court's decisions. In cases concerning the enforcement of monetary claims, legal costs that the defendant is ordered to compensate are covered together with the claim. If the claimant is ordered to compensate the opposing party's costs in the enforcement of monetary claims, the costs are deducted from the claim.
+@@ 74 § 3-4
+# Provision of security
+In enforcement cases, the following are accepted as security:
+a. A deposit in a Norwegian bank. A declaration from the bank must be produced concerning the deposit and stating that it cannot be drawn on without the consent of the enforcement authority concerned.
+b. An absolute guarantee from a Norwegian bank or another undertaking with the right to carry on financing activities under the Financial Institutions Act § 2-1. The guarantee must be an unconditional absolute guarantee without limitation in time and provided to the enforcement authority concerned.
+Security may be exchanged for other security.
+If the amount of the security has not been determined by a court decision or by agreement between the parties, the enforcement authority concerned decides on it.
+@@ 75 § 3-5
+# Lapse of security provided
+If the claimant, in an enforcement case where the basis for enforcement has been given advance enforceability, has provided security for possible compensation to the defendant, release of the security may be demanded when the basis for enforcement has become final and enforceable, or when more than three months have passed after the defendant was informed that the basis for enforcement has been amended or set aside without an action for compensation having been brought.
+If a defendant has provided security to avert enforcement, return of the security may be demanded when the claim for which the security was provided has lapsed or when it has been established that the claim does not exist.
+@@ 76 § 4-1
+# General and special bases for enforcement
+Enforcement of a claim may only be petitioned for when there is a general or a special basis for enforcement for the claim, and this basis for enforcement is enforceable.
+The general bases for enforcement are:
+a. a judgment or order of a Norwegian court, and other decisions of a Norwegian court that have the effect of a judgment or order, or that determine claims for compensation for legal costs,
+b. a decision of another Norwegian authority that has the effect of a judgment,
+c. an accepted penalty notice under the Criminal Procedure Act chapter 20,
+d. an arbitral award under the Arbitration Act and decisions that are otherwise enforceable under the Arbitration Act § 39,
+e. an in-court settlement before a Norwegian court and a confirmed settlement under the Arbitration Act § 35,
+f. a decision of a foreign court or other foreign authority, a foreign public settlement and an arbitral award which, under statute or an agreement with a foreign state, will be binding and shall be capable of enforcement in Norway,
+g. a decision of a foreign court that will be binding in Norway under the Dispute Act § 19-16 second and third paragraphs,
+h. a decision of an international court or of another international authority, and settlements entered into before such courts and authorities, which under an agreement with a foreign state shall be capable of enforcement in Norway.
+When a claim for compensation for legal costs in court proceedings has been determined in a general basis for enforcement under the second paragraph letters a, b, d and e, the basis also covers late payment interest on the claim under the Late Payment Interest Act.
+A general or special basis for enforcement for a claim for late payment interest under the Late Payment Interest Act gives the creditor, for the part of the claim that has arisen after the basis, a right to satisfaction at the rate of interest that applies under §§ 3 and 4 of that Act. If it has not been shown to be probable whether the basis gives a right to ordinary late payment interest or late payment interest in consumer relationships, the claim is calculated at the lowest rate.
+Special bases for enforcement are the bases for enforcement mentioned in §§ 7-2, 8-2, 9-2, 10-2, 11-2, 12-2 and 13-2.
+@@ 77 § 4-2
+# Objections to the basis for enforcement
+No objections may be put forward against a general basis for enforcement during the enforcement other than that
+a. the basis does not originate from a court or another body that can make a decision of the kind in question,
+b. the basis is ambiguous or self-contradictory, or that it otherwise cannot be enforced because of its content.
+Against a claim that has been established in a general basis for enforcement, only objections may be raised that are based on circumstances that arose so late that they could not have been invoked before the decision.
+Against a special basis for enforcement or a claim that has been determined in a special basis for enforcement, any objection may be put forward that could have been put forward in an action.
+For objections to a claim that has been established in an arbitral award, the Arbitration Act chapter 10 applies.
+@@ 78 § 4-3
+# Set-off
+After enforcement has been petitioned for, set-off may only be declared if the counterclaim has been acknowledged or there is a basis for enforcement for the counterclaim against the claimant, and the conditions for set-off are met. These limitations on the right of set-off do not apply in the case of eviction under § 13-2 third paragraph letter a.
+@@ 79 § 4-4
+# Due date, etc.
+Enforcement of a claim may not be petitioned for before the claim has fallen due and default has occurred.
+If the claim is conditional on simultaneous counter-performance by the claimant, it is sufficient that the claimant offers the counter-performance before the enforcement is carried out.
+@@ 80 § 4-5
+# Provision of security
+If the claimant may not demand enforcement without providing security, or if the defendant may avert enforcement by providing security, it is sufficient that the security is provided before the enforcement is carried out.
+@@ 81 § 4-6
+# Who may petition for enforcement
+Enforcement may only be petitioned for by the person who is named in the basis for enforcement as entitled, including a class member who is covered by a decision in a class action, or who has lawfully acquired the claim.
+When the basis for enforcement is a decision in a class action under the Dispute Act § 35-7, and the operative part states the procedure for direct performance to the class members, enforcement may also be petitioned for by the person who was the class representative in the case.
+@@ 82 § 4-7
+# Against whom a petition for enforcement may be directed – the main rule
+A basis for enforcement is only a basis for enforcement against the person who is named in the basis for enforcement as obliged, unless otherwise follows from §§ 4-8 to 4-11.
+@@ 83 § 4-8
+# Enforcement against an heir and a surviving spouse
+A basis for enforcement against a person who has later died is also a basis for enforcement against the deceased's heir who has assumed liability for the deceased's obligations, and against a surviving spouse or cohabitant in possession of an undivided estate. A basis for enforcement directed against a deceased person in the capacity of owner of an asset is a basis for enforcement also against a testamentary heir.
+A basis for enforcement against a deceased person is also a basis for enforcement against the deceased's estate that is under public administration, to the extent that enforcement against such estates is permitted.
+@@ 84 § 4-9
+# Enforcement during bankruptcy
+A basis for enforcement against a person whose estate has later been taken under bankruptcy proceedings is also a basis for enforcement against the bankruptcy estate, provided that the claim has legal protection against third parties.
+@@ 85 § 4-10
+# Enforcement in partnership and company relationships and condominiums
+A basis for enforcement against a partnership or company is also a basis for enforcement against a participant who is liable for its obligations under the Partnerships Act § 2-4 or another provision on direct liability in partnership or company relationships.
+A general basis for enforcement against the unit owners in cases as mentioned in the Condominium Act § 60 second paragraph is a basis for enforcement against the individual unit owner for liability under the Condominium Act § 30.
+@@ 86 § 4-11
+# Enforcement of claims in rem against an acquirer
+A basis for enforcement for the enforced satisfaction of a charge on an asset is also a basis for enforcement against a person who later acquires the charged asset, unless the charge has lapsed under the rules on acquisition in good faith.
+Other bases for enforcement that are directed against a person in the capacity of owner of real property are also bases for enforcement against a person who later acquires the property, unless the claim has lapsed under the rules on acquisition in good faith.
+@@ 87 § 4-12
+# Judgment
+A petition for enforcement of a judgment may be made when it is final and enforceable and any time limit for performance has been exceeded.
+If a judgment is for the payment of money, attachment may be petitioned for when the time limit for performance has been exceeded, even if the judgment is not final and enforceable. If the defendant provides security, attachment may nevertheless not be petitioned for before the judgment is final and enforceable.
+@@ 88 § 4-13
+# Order
+A petition for enforcement of an order may be made when it has been served and any time limit for performance has been exceeded.
+If an order is for the payment of money, attachment may nevertheless not be petitioned for before the order is final and enforceable, if the defendant provides security.
+@@ 89 § 4-14
+# Penalty notice in a criminal case
+A petition for enforcement of a penalty notice may be made as soon as it has been accepted.
+If the acceptance is appealed against before the expiry of the time limit for appeal, enforcement may nevertheless not take place before the case has been decided.
+@@ 90 § 4-15
+# Arbitral award
+A petition for enforcement of an arbitral award may be made when it is final and enforceable and any time limit for performance has been exceeded.
+@@ 91 § 4-16
+# In-court settlement, etc.
+A petition for enforcement of an in-court settlement or a settlement in arbitration may be made when the time limit for performance has been exceeded.
+@@ 92 § 4-17
+# Foreign basis for enforcement
+A petition for enforcement of a foreign basis for enforcement as mentioned in § 4-1 second paragraph letters f and g may be made when it is enforceable in the state of origin.
+A petition for enforcement of a foreign basis for enforcement as mentioned in § 4-1 second paragraph letter h may be made when the conditions that follow from the agreement are met. § 5-12 and § 6-5 apply only to the extent that the agreement permits. The same applies to § 8-2 third paragraph second sentence, § 10-2 second paragraph second sentence, § 11-2 second paragraph second sentence and § 12-2 second paragraph second sentence if attachment has been made on the basis of such a basis for enforcement.
+@@ 93 § 4-18
+# Special bases for enforcement
+A petition for enforcement of a special basis for enforcement may be made when two weeks have passed after the claimant sent written notice to the defendant. In the notice, which may be sent at the earliest on the due date, attention shall be drawn to the fact that enforcement will be petitioned for if the claim is not performed.
+Notice may be omitted if
+a. the defendant has no known place of stay,
+b. the defendant has no known agent with a known place of stay who can receive notice on the defendant's behalf, and
+c. nor do the defendant and agent have known contact information for electronic notification as mentioned in § 1-10 second paragraph.
+The enforcement authority may exempt the claimant from the duty to give notice if there is reason to fear that the enforcement would otherwise be made difficult. If it is unreasonable to require the claimant to give notice electronically, known contact information as mentioned in the first sentence letter c is of no significance.
+If notice is omitted under the second paragraph, enforcement may be petitioned for when two weeks have passed from the due date.
+Notice may not be waived in advance.
+If a decision on an administrative sanction is for the payment of money, attachment may be petitioned for when the time limit for performance has been exceeded. Attachment of earnings may nevertheless not be decided on before the decision is final. Enforced satisfaction under the rules in chapters 8 to 12 of the Act may not be petitioned for before the decision is final.
+@@ 94 § 4-19
+# Duty to give notice in special cases
+If enforcement has not been petitioned for within one year after it became permissible, a petition may not be submitted until two weeks after the claimant has sent notice to the defendant. Attention shall be drawn in the notice to the fact that enforcement will be petitioned for if the claim is not performed. § 4-18 second and fourth paragraphs apply correspondingly.
+The first paragraph applies correspondingly if a petition is made for a case that has been postponed to be continued later than one year after the postponement.
+@@ 95 § 5-1
+# Procedural capacity and counsel
+With regard to capacity to be a party, procedural capacity and representatives, the Dispute Act chapter 2 applies correspondingly.
+With regard to counsel, the Dispute Act chapter 3 applies correspondingly. In addition, a holder of a debt collection licence with a debt collector that carries on debt collection activities pursuant to a debt collection licence under the Debt Collection Act may be counsel under the same rules as advocates during enforcement in debt collection assignments that the debt collector has for the party. Furthermore, a law graduate may be counsel during enforcement. For counsel under the third sentence, the Dispute Act § 12-1 applies in the same way as for advocates.
+@@ 96 § 5-2
+# Petition for enforcement
+A petition for enforcement shall contain
+a. information on what kind of enforcement is petitioned for,
+b. the claimant's name, address and national identity number, D number or organisation number,
+c. the defendant's name, address and national identity number, D number or organisation number,
+d. if the claimant uses counsel, counsel's name, address and national identity number, D number or organisation number,
+e. a specific designation of the claim, and for monetary claims a separate statement of the principal claim and substantiated additional claims,
+f. a specific designation of the basis for enforcement, and in addition the information that the enforcement officer otherwise needs to decide whether the petition may be granted.
+Private persons may in the petition omit to state the defendant's national identity number or D number and state only the defendant's date of birth.
+If the defendant's date of birth cannot be obtained or the defendant, the claimant or the claimant's counsel has not been assigned a national identity number, D number or organisation number, the information may be omitted.
+Written bases for enforcement shall be enclosed as a copy or original unless otherwise provided. The claimant does not need to produce proof that the basis has not been challenged. If the basis for enforcement is a foreign decision as mentioned in § 4-1 second paragraph letter f, documentation shall be enclosed that the decision can be enforced in the foreign state concerned, together with the other documents that the agreement with the foreign state prescribes. If the basis is a decision as mentioned in § 4-1 second paragraph letter g, documentation shall be enclosed that the decision is enforceable. If the basis for enforcement is a foreign basis for enforcement as mentioned in § 4-1 second paragraph letter h, the documents that the agreement prescribes are enclosed. With regard to the translation of documents, the Courts of Justice Act § 136 applies correspondingly.
+A petition may be submitted orally as well as in writing. A written petition shall be signed. An oral petition is written down by the enforcement officer and signed by the claimant. The King may by regulations decide that petitions shall be submitted in a further specified manner. Persons other than private persons may be ordered to send petitions electronically. It may be laid down what format the information in electronic petitions shall have.
+The King lays down by regulations to what extent requirements for the content of and enclosures to petitions may be met by the petition referring to documents that are already electronically available to the enforcement officer. Persons other than private persons may by regulations be ordered in such cases to refer to the document instead of enclosing it. Documents that are available to the enforcement officer as secretariat for the conciliation board and documents that are available to other enforcement officers are also regarded as available to the enforcement officer.
+@@ 97 § 5-3
+# The responsibility of the enforcement officer and the parties for clarification of the case
+The enforcement officer shall on his or her own initiative ensure that he or she is competent to deal with the case, that the parties have the capacity to be a party and have procedural capacity, and in addition that there is an enforceable basis for enforcement for the claim. It is otherwise incumbent on the parties to give an account of the facts and evidence that may be of significance for the enforcement officer's decisions during the enforcement.
+The enforcement officer shall give the parties and other interested persons the guidance that is necessary to prevent or correct errors and omissions.
+The enforcement officer may on his or her own initiative obtain statements from the parties and others, and may call on them to procure evidence. The enforcement officer decides whether such information shall be submitted to the parties and interested persons before a decision is made.
+In attachment cases the enforcement officer shall on his or her own initiative, to a reasonable extent, investigate whether the defendant has assets or wage income, etc. in which attachment can be made.
+@@ 98 § 5-4
+# Preliminary examination of the petition
+When a petition for enforcement is received by the enforcement officer, he or she shall as soon as possible make a preliminary examination of the petition. If the enforcement officer is on his or her own initiative to refuse to let the enforcement proceed, the enforcement officer makes a decision on this immediately.
+If the error can be corrected, the claimant shall be given a time limit to correct the error. If the error is not corrected, the enforcement shall be refused leave to proceed without the petition being submitted to the defendant.
+@@ 99 § 5-5
+# Transfer of a case
+If a petition for enforcement has been submitted to an enforcement officer who is not competent, the enforcement officer may, instead of refusing to let the enforcement proceed, transfer the case to the enforcement authority that has territorial and subject-matter competence. The same applies if it later proves that the enforcement cannot be carried out in the enforcement officer's district. On transfer, the enforcement officer shall give the necessary information about the case and in addition inform the claimant of the transfer.
+An enforcement officer who receives a case by transfer takes over the case in the position it was in before the previous enforcement officer. An enforcement officer who receives the case may nevertheless repeat steps that the previous enforcement officer has taken, and is not bound by the latter's decisions to a greater extent than the latter is.
+@@ 100 § 5-6
+# Objections and petitions
+Objections and petitions during the case may be put forward both orally and in writing. If they are put forward orally, the enforcement officer shall write them down. Objections and petitions that are put forward during proceedings or a meeting should be decided at once.
+Objections may be disregarded if they are not put forward as soon as there is an opportunity to do so. Objections to the existence of the claimant's claim or to the amount of the claim may nevertheless not be disregarded. The same applies to objections to the existence of a basis for enforcement or to the substantive and personal conditions for enforceability being met.
+@@ 101 § 5-7
+# The enforcement officer's right to impose a duty to provide information on the parties and others
+The enforcement officer may order the parties to give information or produce evidence that may be of significance for the enforcement. When it has been decided that an asset is to be sold by forced sale, the defendant has a duty to give such information also at the request of an assistant.
+The enforcement officer may order any third party to give information that may be of significance for the enforcement. To the extent that the information does not relate to their business activity, natural persons only have a duty to give information on
+a. claims that the defendant has or has had against them, and on how the claim has lapsed
+b. assets that the defendant owns, and that they have or have had in their possession, and how the possession ceased.
+The duty to provide information on matters as mentioned in the second paragraph letters a and b applies notwithstanding a duty of confidentiality. The Dispute Act chapter 22 applies correspondingly.
+The Ministry may issue regulations providing that public authorities, public institutions, etc. and their employees shall give information that may be of significance for the enforcement, notwithstanding a duty of confidentiality.
+The enforcement officer may require the population registry authority, notwithstanding a duty of confidentiality, to give information that may be of significance for the enforcement officer's work under this Act.
+A complaint to the district court against an order under the second paragraph has suspensive effect. The enforcement officer or the district court may decide that the complaint shall nevertheless not have suspensive effect if it is manifestly unfounded.
+Information and evidence received by an enforcement officer may be shared with other enforcement officers if they may be of significance for the case.
+The King may by regulations issue further rules on how information shall be given, signature, time limit for delivery and place of delivery.
+@@ 102 § 5-8
+# The parties' duty to attend, right to be present
+The parties have a duty to be present at proceedings or a meeting only when the enforcement officer orders them to be. If a party who has a duty to be present fails to attend, the enforcement officer decides whether the proceedings or the meeting shall be held or postponed. If the claimant fails to attend without it having been stated or being probable that the person concerned has a valid reason for absence, the case may be discontinued.
+Everyone who has a right that is affected by what is to be done has the right to be present at the enforcement officer's proceedings and meetings. Others have no right to be present unless the enforcement officer permits it. A person who behaves in a disruptive manner may be sent away.
+@@ 103 § 5-9
+# The enforcement officer's access to dwellings, business premises, etc.
+To the extent necessary for the enforcement, the enforcement officer may demand access to a dwelling, business premises or other property that the defendant wholly or partly owns or possesses.
+When it has been decided that an asset is to be sold by forced sale, the defendant and the possessor have a duty to give the assistant and others, as decided by the enforcement officer or the assistant, access to the object of sale. The enforcement officer may decide that the defendant shall not be permitted to be present when those who are interested in buying are given access to inspect the object of sale.
+@@ 104 § 5-10
+# Use of force and duty of care during the enforcement
+If enforcement meets with resistance, or a person who has been notified of enforcement proceedings fails to be present to open up, the enforcement officer may use necessary force. The enforcement officer may if necessary demand assistance from the police.
+During the enforcement, the consideration and care that the circumstances permit shall be shown. Regard shall be had to the defendant's interests and wishes to the extent that the circumstances permit. Enforcement shall not be carried out to a greater extent than necessary. A case concerning enforced satisfaction shall be discontinued if continued implementation will entail costs that will exceed what will be brought in by the satisfaction.
+Only if it is urgently necessary may enforcement proceedings be held at night or on public holidays. The claimant may in urgent cases demand that the enforcement be carried out outside office hours.
+@@ 105 § 5-11
+# Postponement
+The enforcement officer may decide to postpone the enforcement if the claimant petitions for it and consideration for the defendant does not weigh against it. In enforcement pursuant to a special basis for enforcement, postponement may in addition be granted on the petition of the defendant if an action has been brought concerning the claim. If the special basis for enforcement is an administrative decision, the same applies also if an administrative appeal against the decision has been lodged with a superior administrative body. Postponement may be made conditional on security being provided. The steps that are necessary to prevent the enforcement from being frustrated may always be taken.
+Postponement is as far as possible granted for a fixed period. If the enforcement has been postponed indefinitely, it is not continued without a petition from the claimant. If more than two years pass from when the enforcement was postponed, a petition for enforcement must be submitted again.
+If the enforcement is postponed, the parties and others who have been notified of the enforcement shall be informed.
+@@ 106 § 5-12
+# Postponement in the event of payment difficulties
+If the defendant in a case concerning enforced satisfaction has come into temporary payment difficulties because of illness, unemployment or other special circumstances, the enforcement officer may on the petition of the defendant decide to postpone the case when the defendant pays one fifth of the claimant's total claim and undertakes to pay the remainder in monthly instalments as decided by the enforcement officer. Before the enforcement officer decides on postponement, the claimant shall be given the opportunity to comment. If an instalment is not paid on time, the postponement lapses. A new postponement may only be granted if there are special reasons.
+If the enforcement is postponed, the parties and others who have been notified of the enforcement shall be informed.
+@@ 107 § 5-13
+# When reasons shall be given for decisions and decisions shall be notified
+If the enforcement officer refuses to grant a petition for enforcement, the claimant shall be given written notification. A brief account of the reason shall be given. The same notification is given to the defendant if the enforcement is refused leave to proceed after the defendant has been informed, and to a third party who has made objections to the enforcement.
+If the enforcement officer grants a petition for enforced satisfaction after the defendant or a third party has put forward objections, the person concerned shall be notified of this before the satisfaction is carried out.
+@@ 108 § 5-14
+# Right to omit to give notification, enforcement against an unknown owner
+Even if the enforcement officer is required under the Act to give someone a notification, the enforcement may nevertheless be carried out without notification if the person concerned has no known address or known agent with a known address.
+If there is a basis for enforcement for enforcement against a person in the capacity of owner of an asset or another object, the implementation is not prevented by the owner being unknown.

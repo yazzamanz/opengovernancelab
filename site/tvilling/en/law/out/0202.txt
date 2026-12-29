@@ -1,0 +1,82 @@
+@@ 0 § 13-2
+# Basis for enforcement
+The bases for enforcement under this chapter are the general bases for enforcement and circumstances that are a basis for enforcement under a special statutory provision.
+The following are also special bases for enforcement for the surrender of movable property:
+a. A written agreement on hire which contains an acceptance that surrender may be demanded when the hire charge is not paid. It shall be stated in the notice under § 4-18 that surrender may be avoided if the hire charge, out-of-court recovery costs, legal costs and hire charges fallen due up to the time of payment, with interest, are paid before the enforcement is carried out.
+b. A written agreement on hire for a fixed period which contains an acceptance that surrender may be demanded when the period of hire has expired.
+The following are also special bases for enforcement for eviction from real property:
+a. A written agreement on lease which contains an acceptance that eviction may be demanded when the rent is not paid. It shall be stated in the notice under § 4-18 that enforcement may be avoided if the rent, out-of-court recovery costs, legal costs and rent fallen due up to the time of payment, with interest, are paid before the enforcement is carried out.
+b. A written agreement on lease for a fixed period which contains an acceptance that eviction may be demanded when the period of the lease has expired.
+c. Notice of termination in a tenancy under the Tenancy Act, when the notice of termination satisfies the conditions in § 9-7 of the Tenancy Act and the tenant has not protested in writing to the landlord against the termination in a manner that satisfies the conditions in § 9-8 of the Tenancy Act within the time limit of one month, or when the landlord has brought an action against the tenant and the court has not set the termination aside.
+d. Termination for breach of a tenancy under the Tenancy Act, when there are circumstances that make it obvious that the landlord was entitled to terminate the tenancy agreement for breach.
+e. In tenancies and other relationships of possession other than those under the Tenancy Act: circumstances that make it obvious that the respondent does not have a right to possess the property.
+Letters a to d do not apply to ground leases.
+A written agreement as mentioned in the second paragraph and the third paragraph may be entered into electronically.
+@@ 1 § 13-3
+# Competent enforcement authority
+A petition for the surrender of movable property or securities shall be submitted to the enforcement officer in the district where the asset is located. If surrender is petitioned for on the basis of a foreign basis for enforcement as mentioned in § 4-1 second paragraph letters f to h, § 7-3 fifth paragraph applies correspondingly.
+A petition for eviction from real property shall be submitted to the enforcement officer in the district where the property is located. When enforcement is petitioned for under a basis for enforcement as mentioned in the first paragraph second sentence and in § 13-2 third paragraph letters d and e, the petition shall be submitted to the district court. In that case, the applicant may also invoke before the district court other bases for enforcement for the eviction.
+A petition for enforcement of other claims shall be submitted to the district court in the district where the respondent has his or her general legal venue. The petition may also be submitted to the district court in the district where the asset or the object to which the enforcement relates is located.
+@@ 2 § 13-4
+# Against whom the petition shall be directed
+The petition for enforcement shall be directed against the person who is subject to the duty to act, the duty to tolerate or the duty to refrain.
+@@ 3 § 13-5
+# Joinder
+The applicant may in the same petition demand enforcement of several claims against the same respondent if the method of enforcement is the same and the claims may be enforced by the same enforcement authority. Enforcement of one claim against several respondents may be demanded in the same petition when they are jointly liable and enforcement against all of them may be petitioned for before the same enforcement authority.
+@@ 4 § 13-6
+# Presentation of the petition
+If the enforcement authority finds that the petition may be granted, the petition shall be communicated to the respondent with an invitation to comment within two weeks on matters of significance for the carrying out of the enforcement. The respondent shall at the same time be made aware of which costs have been incurred, and that further costs will be incurred if the enforcement is carried out. It shall be stated that the enforcement may be avoided by the claim being satisfied within the time limit under the first sentence, or, when the enforcement has been petitioned for under § 13-2 second paragraph letter a or third paragraph letter a, by the rent or hire charge, out-of-court recovery costs, legal costs and rent or hire charges fallen due up to the time of payment, with interest, being paid within the time limit. If the enforcement authority finds reason to do so, information may in cases concerning surrender be given at the same time on the time and place of the surrender proceedings.
+In the case of a petition for eviction from real property that serves as a home for the respondent's spouse, the spouse shall also be notified of the time limit under the first paragraph. The same applies to any other person of legal age in the respondent's household of whom the enforcement authority is aware.
+In the case of a petition for eviction from real property, the enforcement authority should notify the social services office when there is reason to do so.
+If the enforcement will otherwise be made significantly more difficult, communication as mentioned in the first and second paragraphs may be omitted.
+@@ 5 § 13-7
+# Decision on enforcement
+When the person or persons notified under § 13-6 have commented or the time limit has expired, the enforcement authority shall decide whether the enforcement shall be carried out. If the decision is made by the court, this shall be done by order.
+If the court has decided on enforcement, the case shall be sent to the enforcement officer if the latter is to carry out the enforcement. The carrying out may be left to the enforcement officer in any district.
+@@ 6 § 13-8
+# Method of enforcement
+Surrender of a specific item of movable property or a security, or of a certain quantity of items of movable property or securities of a specific kind, takes place by the enforcement officer taking what is to be delivered from the respondent and delivering it to the applicant. If several petitions are received for the surrender of movable property or securities determined by their kind, § 7-8 applies correspondingly.
+If a specific item of movable property or a security is not found in the respondent's possession, and the respondent does not show it to be probable that performance is impossible, the enforcement officer shall notify the applicant that the latter may, within a time limit set by the enforcement officer, petition for the respondent to be ordered to pay a running coercive fine in order to compel surrender. If the applicant petitions for this within the time limit, the enforcement officer shall send the case to the district court, which may by order impose on the respondent a running coercive fine for each day or week that passes without the item being surrendered. If the applicant fails to observe the time limit or the applicant notifies the enforcement officer that a running coercive fine will not be petitioned for, the enforcement officer shall discontinue the case.
+The fine accrues to the Treasury and shall be paid to the enforcement officer. The coercive fine shall be recovered under the rules in this Act on the recovery of monetary claims on the petition of the applicant. It may not be recovered for more than eight weeks at a time. If the applicant allows a longer time to pass before recovery, no further fine shall accrue until the accrued fine has been paid or an attachment has been levied for it.
+When the respondent proves that the claim for surrender has been satisfied, or shows it to be probable that it is impossible to satisfy the claim, the court shall on the petition of the respondent stop the recovery of the fine and set aside any attachment that may have been granted. This applies only to fines that have accrued after the performance or after the impediment arose.
+The King may in special cases remit an accrued fine.
+@@ 7 § 13-9
+# Third party's right of ownership
+Items of movable property and securities that are in the hands of the respondent and that are specifically designated in the basis for enforcement shall be surrendered even if a third party is the owner.
+If the object of the surrender is determined by its kind, it shall not be surrendered if a third party's assertion of being the owner is proved immediately, or if it is then shown to be probable and the proof is made complete after a short postponement.
+@@ 8 § 13-10
+# Notice of the proceedings
+The enforcement officer shall give the respondent notification of the time and place of the proceedings. Notification may be omitted if the enforcement will otherwise be made significantly more difficult. The applicant shall be given notification if he or she is ordered to be present or has asked to be notified.
+@@ 9 § 13-11
+# Method of enforcement
+Eviction from real property takes place by the enforcement officer removing the persons or the movable property that are to be removed from the property. For movable property that is not of a personal nature or ordinary household contents, § 13-14 applies correspondingly.
+If it is not possible to hand over the movable property to the respondent or to someone on the respondent's behalf, the enforcement officer shall arrange for transport and storage. If moving the movable property will entail disproportionate difficulties or costs, the enforcement officer may decide that it shall for the time being be stored on the property. Pure scrap may be thrown away immediately.
+The enforcement officer shall as far as possible give the respondent and those whom the enforcement officer knows to have an interest in the movable property notification of where the movable property is and an invitation to collect it against payment of the costs of the transport and storage. If the movable property is exempt from attachment or may be demanded to be exempted, the respondent has a right to collect it without paying anything for transport and storage if the collection takes place within two weeks after the notification.
+If the movable property, despite repeated invitations, is not collected within the time limit set by the enforcement officer, the enforcement officer may sell the movable property to cover the costs. The movable property may be thrown away if a sale will entail costs that will exceed what is brought in by the sale. Personal documents and the like shall nevertheless be stored to a reasonable extent.
+@@ 10 § 13-12
+# Notice of proceedings
+The enforcement officer shall give the parties notification of the time and place of the proceedings. Notification to the respondent may be omitted if the enforcement will otherwise be made significantly more difficult.
+@@ 11 § 13-13
+# Method of enforcement
+Enforcement of a claim for the provision of security takes place by the respondent being ordered, by court order, to provide security for the claim. If security is not provided within the time limit for performance, the applicant may demand attachment for the amount.
+@@ 12 § 13-14
+# Method of enforcement
+Enforcement of duties to act other than those mentioned in §§ 13-8, 13-11 and 13-13 takes place by the district court, by order, either giving the applicant the right to perform the act, or deciding that the enforcement authority itself shall perform it, or imposing on the respondent a running coercive fine for each day or week that passes without the duty to act being fulfilled.
+If performance is carried out by the applicant or the enforcement authority itself performing the act that the respondent has a duty to perform, the respondent is liable for the expenses. The court may by order require the respondent to pay the probable costs in advance. After the act has been performed, the court may in the same way, where relevant, decide what the applicant shall pay back. If the applicant is given the right to perform the act and the respondent or someone else offers resistance, the applicant may demand assistance from the enforcement officer.
+If it is sought to compel performance by means of a fine, § 13-8 third to fifth paragraphs applies correspondingly.
+A running coercive fine may not be used to compel service in an employment relationship or to force anyone to receive a person who is employed in such service.
+@@ 13 § 13-15
+# Notice of proceedings
+The enforcement authority shall give the respondent notification of the time and place of proceedings for carrying out the enforcement. Notification may be omitted if the enforcement will otherwise be made significantly more difficult. The applicant shall be given notification if he or she is ordered to be present or has asked to be notified.
+@@ 14 § 13-16
+# Method of enforcement
+Enforcement of duties to refrain and duties to tolerate takes place by the respondent being ordered, by court order, to provide security for the damage that will be caused if the respondent also in the future acts contrary to his or her duty. The court shall determine in the order how long the requirement to provide security shall apply.
+If the respondent has caused a change that is contrary to the applicant's right, restoration of the previous state may be sought under the provisions in § 13-14.
+@@ 15 § 14-2
+# Transitional provisions
+The Act applies to cases concerning enforcement where the petition for enforcement is submitted after the Act has entered into force. The King may issue further transitional provisions.
+The King shall issue transitional provisions for the amendments in § 16-3 second paragraph.
+@@ 16 § 14-3
+# Amendments to other legislation
+From the time the Act enters into force, the Act of 13 August 1915 no. 7 on enforcement is repealed.
+From the same time, the following amendments are made to other Acts: – – –
