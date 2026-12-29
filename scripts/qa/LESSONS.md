@@ -622,3 +622,8 @@ The /tvilling/ export copied AI-written figure claims into compact arrays and le
 - A tester who runs netlify_build.sh needs a venv of their own: its install step runs `pip install -e`, which points a shared venv at the tester's worktree.
 - /tvilling/ is exported only once `site/tvilling/src/page.html` is on main. A tvilling-pack release alone is not enough, and the route answers 404 until then.
 - A gate build of the pages takes the data with OGL_TAKE_DATA=1 under CONTEXT=production. `--no-newer-law` takes it when the data's start time is after Lovdata's newest pack.
+
+## 29 Dec: a PR that turns on a check must be run over the newest live data
+- #1213 puts site/tvilling/src/page.html on main, and that turns on check_export's marks check for /tvilling/.
+- The builder's runs passed on the older release e3e0d05c. Over the live build b91180969, two AI-marked fields added since then had no place in tvilling/marks.py: ministry facts[].retold (#1103) and form_links repeal (#1014). Merged as it was, #1213 would have stopped every publish at check_export.
+- **Check:** when a PR first adds a page or step that turns on a check, run check_export over the newest live portal-data release, not over the data the builder used.
