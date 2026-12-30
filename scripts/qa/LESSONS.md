@@ -715,3 +715,14 @@ portal-data on c897f17 was cancelled at 03:48, after seven minutes, when #1369 m
 - Say when main is open again.
 
 **Also:** the tvilling pack must be made from a main that already holds every PR whose view reads a new pack part. Tonight's pack was made before #1353, so its occupations part is missing. The page says so openly, and #1353's view stays hidden until the next pack run.
+
+## 2026-12-30: a gated data round sat frozen for 40 minutes, with no page-side PR to publish it
+
+**What happened:** the gate on frozen main ca74513 passed at 07:45. Every open PR was data-side, and the docs-only PR that was asked for never came. Main stayed frozen until a small test-only fix (#1385) turned up at 08:05.
+
+**Check:**
+- When main is frozen, ask at the same time for the carrier: one small, real, page-side change, cut from the frozen SHA.
+- Never an empty change.
+- A test-only fix of a real flaky test counts, if `scripts/qa/page_side.sh` calls it page-side.
+- Before merging the carrier, check that main has not moved.
+- After merging, poll `/data/build.json` until the gated build id is live (this time: 6 minutes).
