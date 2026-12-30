@@ -696,3 +696,11 @@ once the diff is read, and have the queue name the PR it is waiting on.
 - finish the gate against the published tree.
 
 Tell the owner, through the operator, that a merge without `[skip netlify]` publishes at once.
+
+## 2026-12-29: a "page-side" PR that adds a new exported page broke every build after it
+
+#1352 (/tvilling/en.html) was page-side by the release key, so it went out in the fast lane with tests only and no full build. The new page copies the Norwegian page's contact window, with the owner's address. The export's privacy check allows that address only in `tvilling/index.html`, so `netlify_build.sh` stopped. From 23:25 UTC, no publish went live: #1352, #1355 and #1357. Netlify posts no status on GitHub, so nothing showed it, and the live site kept serving 22:37's build.
+
+**Check:**
+- A PR that adds a new exported file (a new path under `site/`, or a new `files.put(...)`) is not fast-lane, even when page-side. Run `netlify_build.sh` on the tree, or at least the export and its privacy check, before merging.
+- After every publishing merge, wait for a string unique to that merge to show live. If it is not live within 25 minutes, run the build on main at once; don't merge more on top.
