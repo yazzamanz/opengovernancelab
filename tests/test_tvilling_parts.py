@@ -223,3 +223,20 @@ def test_the_steps_of_a_bill_have_one_list_of_names():
 def test_what_the_model_works_out_is_not_called_a_fact():
     assert 'a.model ? "Modellens framskriving" : "Fakta"' in PARTS["forslag.js"]
     assert re.search(r'id: "omsorg",\s+idea: 1,\s+model: 1,', _code("strommer.js"))
+
+
+def test_a_law_says_that_an_adopted_one_repeals_it():
+    """Issue #1303: særavgiftsloven of 1933 is repealed three days later by the new one, and its window said that nothing was coming."""
+    act = {"short_title": "Særavgiftsloven", "title": "Lov om særavgifter (særavgiftsloven)", "in_force_next": None, "in_force_decree": None}
+    rows = [{**act, "id": "law:2026-06-19-41", "in_force_next": "2027-01-01", "in_force_decree": {"date": "2027-01-01", "in_part": False, "state": "ahead"}},
+            {**act, "id": "forskrift:2026-12-04-2872", "short_title": None}, {**act, "id": "law:2026-1-2", "in_force_decree": {"date": "2027-07-01", "in_part": True, "state": "ahead"}},
+            {**act, "id": "law:2025-1-3", "in_force_next": "2026-01-01", "in_force_decree": {"date": "2026-01-01", "in_part": False, "state": "set"}}]
+    got = _run("const dn = (d) => 'dag ' + d;\n" + _from("vindu.js", "const repealers =", "/* One section of a law: its words") + f"console.log(JSON.stringify([repealers({{ rp: {json.dumps(rows)} }}), repealers({{ rp: null }})]));")
+    first, second, third, fourth = got[0]
+    assert first == ["l2026-06-19-41", "Særavgiftsloven", True, "Loven begynner å gjelde dag 2027-01-01.", "Særavgiftsloven av 2026, som begynner å gjelde dag 2027-01-01"] and got[1] == []
+    assert second == ["f2026-12-04-2872", "Lov om særavgifter (særavgiftsloven)", False, "Dagen den begynner å gjelde, er ikke fastsatt.", "Lov om særavgifter (særavgiftsloven) av 2026, dagen er ikke fastsatt"], "a day that is not known is not guessed"
+    assert third[3:] == ["Deler av den begynner å gjelde dag 2027-07-01, etter en egen forskrift.", "Særavgiftsloven av 2026"]
+    assert fourth[3:] == ["Loven er helt eller delvis satt i kraft, ved en egen forskrift fra dag 2026-01-01.", "Særavgiftsloven av 2025"], "it is not said to be ahead when it is in force"
+    window = _squeezed(PARTS["vindu-innhold.js"])
+    assert "L.k.length + rep.length + (nl ? 1 : 0), com.length || nl || rep.length ?" in window, "the tab counts it, and does not say that nothing was found"
+    assert '...rep.map((x) => ["Oppheves av",' in window

@@ -151,7 +151,9 @@ const WT2 = {
         o ? storting(o, L.p[a[1]]) : null,
       );
     });
-    const nl = nextLaw(i);
+    const rep = repealers(L),
+      nl0 = nextLaw(i),
+      nl = nl0 && rep.some((x) => docOf(x[0]) === nl0[0]) ? null : nl0; // said once, and with what the new one says itself
     const first = L.o[(isLaw ? "lov/" : "forskrift/") + x.k.slice(1)],
       orig = first
         ? el(
@@ -210,6 +212,7 @@ const WT2 = {
             .map((s) => dn(s.trim()))
             .join(", ") || "Ikke oppgitt",
         ],
+        ...rep.map((x) => ["Oppheves av", x[4]]),
         ["Ansvarlig", L.m.join(", ") || "Ikke oppgitt"],
         ["Sist endret", r.changed == null ? "Ikke oppgitt" : say(r.changed)],
         ["Paragrafer", nf(L.s.length)],
@@ -244,9 +247,22 @@ const WT2 = {
         [
           "kommer",
           "Det som kommer",
-          L.k.length + (nl ? 1 : 0),
-          com.length || nl
+          L.k.length + rep.length + (nl ? 1 : 0),
+          com.length || nl || rep.length
             ? [
+                ...rep.map(([k, name, law, day]) =>
+                  el(
+                    "article",
+                    { class: "ev now" },
+                    el("h3", {}, law ? "En ny lov opphever denne" : "En ny forskrift opphever denne"),
+                    el("p", {}, "Den er vedtatt, og teksten i den sier at denne oppheves. " + day),
+                    el(
+                      "p",
+                      {},
+                      docOf(k) == null ? out("https://lovdata.no/" + (law ? "lov/" : "forskrift/") + k.slice(1), name) : rowLink(docRow(docOf(k))),
+                    ),
+                  ),
+                ),
                 nl
                   ? el(
                       "article",

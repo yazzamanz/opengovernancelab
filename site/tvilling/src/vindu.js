@@ -71,6 +71,29 @@ const linesOf = (t) => (t || "").split("\n").filter(Boolean),
       i = s ? t.toLowerCase().indexOf(s.toLowerCase()) : -1;
     return i < 0 ? [t] : [t.slice(0, i), el("mark", {}, t.slice(i, i + s.length)), ...marked(t.slice(i + s.length), q)];
   };
+/* The adopted rules that by their own text repeal this one (issue #1303): [key, name, law or not, the day in words, name, year and day in short]. Nothing is called repealed before it is. */
+const repealers = (L) =>
+  (L.rp || []).map((x) => {
+    const law = x.id.startsWith("law:"),
+      act = x.in_force_decree,
+      it = law ? "Loven" : "Forskriften";
+    return [
+      x.id.replace(/^law:/, "l").replace(/^forskrift:/, "f"),
+      x.short_title || x.title,
+      law,
+      act?.state === "set"
+        ? it + " er helt eller delvis satt i kraft, ved en egen forskrift fra " + dn(act.date) + "."
+        : x.in_force_next
+          ? it + " begynner å gjelde " + dn(x.in_force_next) + "."
+          : act
+            ? (act.in_part ? "Deler av den" : "Hele eller deler av den") + " begynner å gjelde " + dn(act.date) + ", etter en egen forskrift."
+            : "Dagen den begynner å gjelde, er ikke fastsatt.",
+      (x.short_title || x.title) +
+        " av " +
+        /:(\d{4})/.exec(x.id)?.[1] +
+        (act?.state === "set" ? "" : x.in_force_next ? ", som begynner å gjelde " + dn(x.in_force_next) : act ? "" : ", dagen er ikke fastsatt"),
+    ];
+  });
 /* One section of a law: its words, its own link, and how it came to be. */
 function parBox(L, s, q, h = "h4") {
   return el(
