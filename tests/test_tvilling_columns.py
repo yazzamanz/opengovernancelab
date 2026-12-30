@@ -15,7 +15,7 @@ SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
 # file: the headings whose column AI filled ("ki") or a program found ("pr"), as they stand in the code, and how many times.
 AI = {
     "krav.js": {'"Hvor fast er kravet?"': 1, '"Hva som er annerledes"': 1},
-    "borger.js": {'"Valgt av"': 1, '"Byrde for én"': 1, '"Byrde i året"': 1, '"Livsfase"': 1, '"Lite fornøyd med livet"': 1},
+    "borger.js": {'"Lite fornøyd med livet"': 1, '"Feil funnet av KI"': 1},
     "flater.js": {'bY("Kroner i {Y}")': 1, '"Tjenester"': 1},
     "temaer.js": {'"Mulige plikter for kommuner"': 2, '"Største brukergruppe"': 2, '"Brukere til 2040"': 2, '"Området koster"': 1, '"Regnskapsområde"': 1, '"Tjenester på nettsiden"': 1, "s": 1},
     "samme-tid.js": {'"Tema"': 1, '"Tjenester bak"': 1, '"Mulige plikter"': 1, '"KI spør"': 1},
@@ -27,6 +27,9 @@ AI = {
 }
 # AI's own words and scores on a surface that is AI's: under the table they have the model and the day of that surface, not those of the whole page.
 OWN = {
+    # Issue #1399: the counts the burden is made of, the hours and the proposal stood without a mark beside sums that had one.
+    "borger.js": {f'"{h}"': 1 for h in ("Livsfase", "Valgt av", "Byrde for én", "Forslaget", "Skjemaer", "Organer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde i året", "Timer i året", "Koordineringer",
+                                        "Skjemaer i året", "Overleveringer i året", "Dobbeltsjekk i året", "Tjenester", "Lover og forskrifter")},
     "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
     "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
     "strommer.js": {'"Hva saken er"': 1},
@@ -837,3 +840,12 @@ def test_the_choices_in_sim_norge_say_when_they_change_and_can_be_put_back():
 def test_a_problem_is_marked_as_here_only_in_a_year_that_has_it():
     code = _code("flere-bilder.js")
     assert "j >= yi && v > least" in code and 'o.from <= yi ? ["Nå"' in code
+
+
+def test_no_column_on_borgerreisen_shows_what_ai_counted_or_wrote_without_its_mark():
+    """Issue #1399: a new column made of AI's count is caught here also when nobody writes it in the lists above."""
+    made = re.compile(r"\b(?:one|all|yr|burden|handOvers|fixAt)\(|\bev\(r\)")
+    cols = _code("borger.js")
+    cols = cols[cols.index(" cols: ["): cols.index(" sort: 6")]
+    found = [(name, said) for name, said in _columns(cols) if made.search(said)]
+    assert len(found) >= 14 and [name for name, said in found if not re.search(r"\bki: [12]\b", said)] == []
