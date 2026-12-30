@@ -624,7 +624,7 @@ const servicesOf = (r) => {
     return r.e.s.map((s) => bySlug.get(s));
   },
   wordsIn = (r) => {
-    const L = [r.name, r.area, r.who, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.e?.k, ...servicesOf(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
   // Every word has to be there, in any order

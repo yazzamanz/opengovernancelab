@@ -1505,6 +1505,25 @@ dialog::backdrop {
   vertical-align: -3px;
   margin-right: 6px;
 }
+#rows .nm .nbt {
+  display: block;
+  margin: 3px 0 0 19px;
+  font-size: var(--t2);
+  line-height: 1.35;
+  color: var(--ink);
+}
+#rows .nm .nbt .kim {
+  display: inline-block;
+  vertical-align: -3px;
+  width: 21px;
+  height: 14px;
+  margin-right: 6px;
+}
+#rows .nm .nbt span {
+  display: block;
+  color: var(--mute);
+  font-size: var(--t1);
+}
 #rows tr:hover .nm .lnk {
   color: var(--accent);
 }

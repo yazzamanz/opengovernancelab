@@ -636,6 +636,7 @@ function table() {
               r.name,
             ),
           ),
+          r.nb && !EN ? el("small", { class: "nbt" }, kim(), r.nb, el("span", {}, r.nbm)) : null,
         ),
         I.map((i) => cell(A.cols[i], r, i === S.sort ? top : 0)),
         el("td", { class: "fil" }),

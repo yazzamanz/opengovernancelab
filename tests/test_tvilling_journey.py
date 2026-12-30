@@ -194,7 +194,8 @@ console.log(JSON.stringify([at({}), at({other: 15}), at({other: 31}), at({other:
     assert plain["pleie"] == ["ja", "100 % pleiepenger"] and part["pleie"] == ["ja", "60 % pleiepenger"]
     assert much["pleie"][0] == "nei", "less than 20 per cent is not paid"
     assert night["pleie"] == ["ja", "100 % pleiepenger"], "the night makes an exception from the hours"
-    assert grown["pleie"][0] == grown["forh"][0] == "nei" and grown["omsorg"][0] == "vurder"
+    assert grown["pleie"][0] == "vurder", "section 9-10, third paragraph: a person must see whether the age limit holds"
+    assert grown["forh"][0] == "nei" and grown["omsorg"][0] == "vurder"
     assert plain["koord"] == ["ja", "Én barnekoordinator og én plan"]
     assert grown["koord"] == ["ja", "Én koordinator og én plan. Barnekoordinatoren gjelder til 18 år"], "only the child's own coordinator ends at 18"
     assert plain["omsorg"][1].startswith("20 dager") and alone["omsorg"][1].startswith("50 dager") and unsure["omsorg"][1].startswith("10 dager")
@@ -202,6 +203,23 @@ console.log(JSON.stringify([at({}), at({other: 15}), at({other: 31}), at({other:
     assert unsent["pleie"][0] == "vurder" and teen["omsorg"][0] == "nei" and alone_wish["koord"][0] == "nei"
     assert plain["hjelp"][0] == "vurder", "what must be judged is never said to be met"
     assert "Barnet er tenkt, og ingenting blir sendt eller lagret." in code and "localStorage" not in code
+
+
+def test_pleiepenger_at_18_quotes_the_paragraph_that_lifts_the_age_limit():
+    """Issue #1396. The words are folketrygdloven § 9-10, third paragraph, in Lovdata's pack gjeldende-lover, read on 30 December 2026."""
+    third = ("Til et medlem som har omsorg for en person med utviklingshemming som har behov for kontinuerlig tilsyn og pleie på grunn av "
+             "en livstruende eller annen svært alvorlig sykdom eller skade, ytes det pleiepenger uten hensyn til aldersgrensen på 18 år.")
+    code = (SRC / "liv-sykt.js").read_text("utf-8")
+    program = _part("liv-full.js", "const ruleOf", "const FULL") + code[code.index("const FTRL"): code.index("FULL.syktbarn =")] + """
+const at = (o) => sykRules({...SYK0, sent: true, last: true, two: false, ...o})[0];
+console.log(JSON.stringify([at({age: 17}), at({age: 18}), at({age: 18, care: false})]));"""
+    child, grown, no_care = _run(program)
+    assert [child["fit"], grown["fit"], no_care["fit"]] == ["ja", "vurder", "nei"]
+    assert child["cond"][0] == {"ok": True, "w": "Barnet er under 18 år", "l": "l1997-02-28-19", "p": "9-10"}
+    age = grown["cond"][0]
+    assert (age["ok"], age["l"], age["p"]) == (None, "l1997-02-28-19", "9-10") and "(tredje ledd)" in age["w"]
+    quoted = re.findall(r"«([^»]+)»", age["w"])
+    assert len(quoted) == 2 and all(q in third for q in quoted)
 
 
 def test_borgerreisen_is_one_table_with_what_two_boards_had():

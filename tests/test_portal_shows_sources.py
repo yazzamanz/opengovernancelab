@@ -43,6 +43,7 @@ NOT_NAMED = {
     **{(table, name): "waits for Borgerreisen on the new front page, the next pull request of the life events" for table, name in (
         ("life_event", "priority_list"), ("life_event", "short_label"), ("life_event", "typical_age"), ("life_event_link", "by_section"), ("life_event_service", "instead_of_group"))},
     **{(table, "life_event_id"): _ID for table in ("life_event_count", "life_event_link", "life_event_service", "simplification_proposal")}, ("life_event_count", "count_id"): _ID,
+    ("eu_title_no", "english"): "the EU's own English words, which the page shows already as the official title; the build only checks the translation against them (issue #1366)",
     ("service_cost", "users_that_year"): "the cost for one is the sum divided by these, and the page shows the cost for one with its year",
     **dict.fromkeys((("work_hours", "hours_a_week"), ("work_hours", "million_hours")), "waits for a view of the freed hours in SIM Norge (issue #933)"),
     ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,

@@ -66,8 +66,23 @@ def changes(source: Source, texts: Documents) -> list[list[Any]]:
 
 
 def coming(source: Source) -> list[list[Any]]:
-    return [[day(row["date"]) if row["date"] else None, source.number[row["document_id"]], row["act_id"] or "", sorted({part["change"] for part in row["parts"]}), row["date"]]
+    """``[day, document, act, kinds of change, date, title of the act, parts]``. The title of the amending act is its own title in Lovdata's packs, "" when
+    the act is not in this build's packs or no act is named (``act_title`` is null then, ``steps/comingchanges.py``; issue #1365). ``parts`` is ``[part, title of the section]`` for each part the act changes, in the document's order and once each, as Lovdata names
+    them ("§ 7-5 a", a chapter's heading, "Tittelen"); the title is null when the part is no section or the section has no title of its own. A header that
+    only says when the document begins or ends names no part, and the list is then empty: no part is guessed."""
+    return [[day(row["date"]) if row["date"] else None, source.number[row["document_id"]], row["act_id"] or "", sorted({part["change"] for part in row["parts"]}), row["date"],
+             row.get("act_title") or "", _parts(row["parts"])]
             for row in source.read("coming_changes.json")["rows"] if row["document_id"] in source.number]
+
+
+def _parts(parts: list[dict[str, Any]]) -> list[list[str | None]]:
+    out: dict[str, str | None] = {}
+    for part in parts:
+        name = (part.get("part") or "").strip()
+        if name and name not in out:
+            title = part.get("section_title") if part.get("stands_under") == "section" else None
+            out[name] = title if title and title.strip() != name else None
+    return [[name, title] for name, title in out.items()]
 
 
 def services(source: Source) -> list[list[Any]]:
@@ -106,10 +121,11 @@ def stack(source: Source) -> list[list[Any]]:
 
 def eu_waiting(source: Source) -> dict[str, Any]:
     """The new EU acts no Norwegian rule names, but for those that only correct the words of one or more languages (issue #1307).
-    The last field is 1 when a decision of the EEA Joint Committee names the act, and 0 when none we have found does."""
+    The sixth field is 1 when a decision of the EEA Joint Committee names the act, and 0 when none we have found does. A seventh, ``[words, mark]``, is there when the act has a
+    Norwegian working title an AI model translated (issue #1366): the page shows it beside the official title, with the mark, and finds the act by it."""
     acts = [act for act in (source.read("eu_changes.json")["acts"] if source.has("eu_changes.json") else []) if not LANGUAGE_ONLY.search(act["subject"] or "")]
     return {"eu": [[act["designation"], act["subject"], day(act["adopted"]), act["url"], [source.number[i] for i in act["documents"] if i in source.number], int(bool(act["decisions"]))]
-                   for act in acts],
+                   + ([[no["text"], no["mark"]]] if (no := act.get("norwegian_title")) else []) for act in acts],
             "euj": sum(1 for act in acts if act["decisions"])}
 
 

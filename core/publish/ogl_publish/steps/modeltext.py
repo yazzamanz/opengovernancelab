@@ -91,7 +91,7 @@ OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommun
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_source": "service_type_source", "service_type_field": "service_type", "kommune_service": "service_type_kommune", "state_service": "service_type_state", "state_service_more": "state_service_more", "state_service_basis": "state_service_more", "appeal_rule": "service_type_appeal", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
-               "budget_tie": "budget_tie", LAW_KIND: LAW_KIND, "lab_case": "lab_case", "lab_case_section": "lab_case_section", "simplification_sign": "simplification_sign", "simplification_rule_proposal": "simplification_rule_proposal", "scenario_law": "scenario_law",
+               "budget_tie": "budget_tie", LAW_KIND: LAW_KIND, "eu_title_no": "eu_title_no", "lab_case": "lab_case", "lab_case_section": "lab_case_section", "simplification_sign": "simplification_sign", "simplification_rule_proposal": "simplification_rule_proposal", "scenario_law": "scenario_law",
                circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", **{kind: kind for kind in ("life_event", "life_event_service", "simplification_proposal")}, "rule_fault": "rule_fault", "state_demand": "state_demand", "coming_demand": "coming_demand", "coming_alternative": "coming_alternative", "simulator_assumption": "simulator_assumption", "simulator_plan": "simulator_plan", "simulator_event": "simulator_event", "simulator_floor": "simulator_floor"}
 
 MODEL_TEXT = Table(
@@ -182,6 +182,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
     LAW_KIND: "the laws in English (issue #1344): a translation of the law's own words and no claim about them, so there is nothing to cite but the section itself, which a mark of its words names. "
               "steps/lawsinenglish.py holds every row unreviewed, with model, version and the AI mark.",
+    "eu_title_no": "a Norwegian working title for a new EU act (issue #1366): a translation of the EU's own English title and no claim about the law, so there is no section to cite. "
+                   "steps/eutitles.py holds every row unreviewed, with model, version and the AI mark, and uses a line only while its English words are the act's own.",
     "budget_tie": "which posts of the state budget pay for what a law is about: the budget's own titles, looked up in the build, and a line on how the two belong together. The gate, which asks for a "
                   "section behind every claim, cannot read a pair for a whole law. steps/budgetties.py holds every row unreviewed, with model, version and day.",
     "lab_case": "one goal in Lovlab and what an AI model proposes to change in the rules to reach it: it rests on published reports as well as on law, and proposes law that is not there, which the gate cannot read. "
@@ -228,6 +230,7 @@ DAY_COLUMNS = ("written_on", "drafted", "read_on")
 NO_DAY_COLUMN = frozenset({*(t.name for t in accuracy.TABLES), "regelide_service", "regelide_kommune_service"})
 MARKS_HELD_BY: dict[str, str] = {
     LAW_KIND: "laws in English: every row carries generated_by, review_status unreviewed and the AI mark",
+    "eu_title_no": "EU titles in Norwegian: every row carries generated_by, review_status unreviewed and the AI mark",
     "budget_tie": "budget ties: every pair names the model that made it, is unreviewed and says why",
     "lab_case": "lab cases: every text names the model that made it, is unreviewed and says so",
     "lab_case_section": "lab cases: every text names the model that made it, is unreviewed and says so",

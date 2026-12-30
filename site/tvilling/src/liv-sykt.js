@@ -42,7 +42,8 @@ function sykRules(s) {
       "stat-pleiepenger-for-sykt-barn",
       "Nav",
       [
-        [kid, "Barnet er under 18 år", FTRL, "9-10"],
+        // Section 9-10, third paragraph, lifts the age limit for some, and whether the child is one of them is not asked
+        [kid || null, kid ? "Barnet er under 18 år" : "Barnet har fylt 18. Pleiepenger gis likevel «uten hensyn til aldersgrensen på 18 år» til den som har omsorg for «en person med utviklingshemming som har behov for kontinuerlig tilsyn og pleie på grunn av en livstruende eller annen svært alvorlig sykdom eller skade» (tredje ledd)", FTRL, "9-10"],
         [s.care, "Barnet trenger tilsyn og pleie hele tiden", FTRL, "9-10"],
         [work, "Dere har vært i arbeid i minst fire uker", FTRL, "9-2"],
         [pct >= 20, "Andre passer barnet mindre enn 80 prosent av en arbeidsuke", FTRL, "9-11"],

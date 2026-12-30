@@ -4,6 +4,9 @@
 "generated_on": "2026-12-29",
 "review_status": "unreviewed",
 "text": {
+"Tittel på endringen": "Title of the amending act",
+"Ikke i dataene våre: endringen er ikke i Lovdatas åpne filer vi leser": "Not in our data: the amending act is not in the Lovdata open files we read",
+"Ingen paragraf er nevnt": "No section is named",
 "\n\n## Alle lenker\n\n": "\n\n## All links\n\n",
 "\n\n## Folk og tjenester i bildet: ": "\n\n## People and services in the picture: ",
 "\n\n## Kilder og forbehold\n": "\n\n## Sources and reservations\n",
@@ -969,6 +972,7 @@
 "Barnet blir alvorlig sykt": "The child becomes seriously ill",
 "Barnet er 12 år eller yngre, eller 18 når sykdommen er langvarig": "The child is 12 or younger, or 18 when the illness is long-term",
 "Barnet er under 18 år": "The child is under 18",
+"Barnet har fylt 18. Pleiepenger gis likevel «uten hensyn til aldersgrensen på 18 år» til den som har omsorg for «en person med utviklingshemming som har behov for kontinuerlig tilsyn og pleie på grunn av en livstruende eller annen svært alvorlig sykdom eller skade» (tredje ledd)": "The child has turned 18. Attendance allowance is still paid “regardless of the age limit of 18” to the one who cares for “a person with an intellectual disability who needs continuous supervision and care because of a life-threatening or other very serious illness or injury” (third paragraph)",
 "Barnet har søsken under 18 år": "The child has siblings under 18",
 "Barnet har vansker med å forflytte seg": "The child has difficulty moving around",
 "Barnet har varige vansker med å forflytte seg": "The child has lasting difficulty moving around",
@@ -1386,7 +1390,7 @@
 "EU-regler en norsk lov eller forskrift viser til, etter året de er fra. Når du spiller av, flyr de inn fra ringen det året, til regelen som viser til dem. Dagen i året er ikke kjent. At en regel er nevnt, beviser ikke at den er gjennomført.": "EU rules a Norwegian Act or regulation refers to, by the year they are from. When you press play, they fly in from the ring that year, to the rule that refers to them. The day of the year is not known. That a rule is mentioned does not prove that it has been implemented.",
 "EU-regler fra ": "EU rules from ",
 "EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge.": "EU rules from {EU} until now that no Norwegian rule refers to yet. Some may not matter for Norway.",
-"EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge. Titlene er på engelsk, så søk med engelske ord eller nummeret.": "EU rules from {EU} until now that no Norwegian rule refers to yet. Some may not matter for Norway.",
+"EU-regler fra {EU} til nå som ingen norsk regel viser til ennå. Noen kan være uten betydning for Norge. Titlene er EUs egne, på engelsk. Noen har også en norsk arbeidstittel som KI har oversatt, og som ikke er validert. Søk med norske eller engelske ord, eller nummeret.": "EU rules from {EU} until now that no Norwegian rule refers to yet. Some may not matter for Norway.",
 "EU-regler som venter": "EU rules waiting",
 "EU-regler som venter er bare sjekket fra {EU}": "EU rules that are waiting have only been checked from {EU}",
 "EU-regler som venter, og de som er i bruk": "EU rules waiting, and those in use",
@@ -3281,6 +3285,7 @@
 "Paragrafen har ingen tekst i dataene våre.": "The section has no text in our data.",
 "Paragrafen hos Lovdata": "The section at Lovdata",
 "Paragrafer": "Sections",
+"Tittel på endringen": "Title of the amending act",
 "Paragrafer bak": "Sections behind it",
 "Paragrafer der et program eller KI har funnet at en kommune skal gjøre noe. Ikke kontrollert.": "Sections where a program or AI has found that a municipality must do something. Not checked.",
 "Paragrafer der et program eller KI har funnet en mulig plikt for kommunen. Ikke validert.": "Sections where a program or AI has found a possible duty for the municipality. Not validated.",
@@ -4934,6 +4939,8 @@
 "Lovdata har lovene og forskriftene. Regjeringen har lovforslagene og rundskrivene. Oppgaveregisteret har rapporteringene, og Kommunal- og distriktsdepartementet har tabellen over rammetilskuddet. KI har lest lovene, rundskrivene og høringene.": "Lovdata has the acts and regulations. The Government has the bills and circulars. The Register of Reporting Obligations has the reports, and the Ministry of Local Government and Regional Development has the table of the general grant. AI has read the acts, circulars and consultations."
 },
 "shown": {
+"Paragrafer": "Sections",
+"Tittel på endringen": "Title of the amending act",
 "18-årsbrevet": "The 18th birthday letter",
 "60 dager": "60 days",
 "80+ i 2026": "80+ in 2026",

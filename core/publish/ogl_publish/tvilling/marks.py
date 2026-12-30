@@ -29,6 +29,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("coming_changes.json", "/rows[]/text"): NOT_COPIED,
     ("doc/", "/section_comments/*[]"): WITH_ITS_MARK,
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
+    ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
     ("form_links.json", "[]/repeal"): NOT_COPIED,
     ("kommune/", "/brief"): NOT_COPIED,
     ("kommune/", "/outlook[]/ties[]"): ("km.json o",),

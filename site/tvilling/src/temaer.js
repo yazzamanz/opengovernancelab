@@ -34,6 +34,7 @@ const ASP = ["Tjenester", "Lover", "Økonomi", "Demografi", "Forenkling", "Annet
       "Bygger på regelen",
       "Nummer",
       "Endret av",
+      "Paragrafer",
       "Vedtatt i EU",
       "Hva skjer",
       "Endringen kom fra",

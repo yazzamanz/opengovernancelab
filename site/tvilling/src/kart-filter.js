@@ -903,7 +903,7 @@ const ALTN = { Lovverk: "alt-lov", Tjenester: "alt-tj", Forvaltningen: "alt-dep"
     5: ["Type løsning", "Status", "Hvem står bak", "Hva den er til", "Departement", "Timer i året"],
     6: ["Kroner i {Y}", "Kroner i {Y-1}", "Endring fra {Y-1}", "Departement"],
     7: ["Slags feil", "Hva er galt", "Bygger på regelen", "Departement", "Tema"],
-    8: ["Hva skjer", "Dag", "Neste dato", "Endringen kom fra", "Endret av", "Departement", "Tema"],
+    8: ["Hva skjer", "Dag", "Neste dato", "Endringen kom fra", "Endret av", "Paragrafer", "Departement", "Tema"],
   },
   ASRT = {
     "": ["Endres neste gang", 0],
