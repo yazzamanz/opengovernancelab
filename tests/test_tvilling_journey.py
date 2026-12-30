@@ -136,6 +136,24 @@ console.log(JSON.stringify([E.map((e) => evN(e)), E.map((e) => evN(e, 2027)), ev
     assert stay == 9 and beat == "én hvert 9. minutt"
 
 
+def test_the_deaths_of_a_later_year_are_ssbs_own_and_without_them_the_page_says_it_is_kis_count():
+    """Issue #1393: SSB 14742, the whole population, main alternative: 45 546 deaths in 2026 and 63 468 in 2056, +39 %. The page said 67 100 and +49 %."""
+    program = """
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), nf = String, FOLK = {s: []}, useN = () => 90, WD = {}, ORG = {};
+const year = (old) => Array.from({length: 106}, (_, a) => a < 60 ? 100 : a === 60 ? old : 0);
+const LIFE = {y: 2026, pop: Array.from({length: 35}, (_, i) => year(1000 + 50 * i)), n: {dod: 45040}, birth: [], dead: [], move: [],
+  dodf: Array.from({length: 35}, (_, i) => i === 30 ? 63468 : 45546 + i * 597), src: {dodf: ["SSB, tabell 14742", "https://www.ssb.no/statbank/table/14742", "2026–2060"]}};
+""" + _part("liv.js", "/* ---- How many ---- */", "/* ---- Who one meets ---- */").replace("handsGrow = ", "handsGrow0 = ") + """
+const dod = {by: "dead", n: "dod"}, was = [evN(dod), evN(dod, 2056), evGrow(dod, 2056), deadFrom()];
+delete LIFE.dodf;
+console.log(JSON.stringify([was, [evN(dod), evN(dod, 2056), deadFrom()]]));"""
+    (today, later, grow, said), (today0, later0, said0) = _run(program)
+    assert today == 45040, "this year's is the count"
+    assert abs(later / 63468 - 1) < 0.01 and round(grow) == 39 and said == "SSBs framskriving av dødsfall, tabell 14742, 2026–2060", "the tip says which years"
+    assert today0 == 45040 and later0 != 63468 and said0 == "KIs utregning fra SSBs folketall"
+    assert 'Dødsfall: " + deadFrom()' in (SRC / "borger.js").read_text("utf-8")
+
+
 def test_a_life_is_marked_as_thought_up_and_a_later_year_never_borrows_todays_count():
     code = (SRC / "liv.js").read_text("utf-8")
     assert "KI har diktet opp personen." in code and "Et tenkt menneske: " in (SRC / "liv-elv.js").read_text("utf-8")
@@ -169,6 +187,32 @@ def test_every_service_of_a_life_says_what_it_asks_and_every_event_has_a_way_out
         assert name and what.endswith(".") and 1 <= len(questions) <= 3
         for question, answers in questions:
             assert question.endswith("?") and len(answers) > 1 and {s for _, starts in answers for s in starts} <= set(e["s"]), e["id"]
+
+
+def test_what_most_must_send_in_is_of_each_event_and_not_of_every_event():
+    """Issue #1392: AAP was usual for long illness, and so it was counted for every adult in psychiatric care as well. The yearly count now takes only the event's own marks."""
+    program = _events() + "const WD = { tj: {} }, RG = { slug: new Map() }, bodiesOf = () => [];\n" + _part("liv-byrde.js", "const /* The middle time", "  /* The time so many forms").rstrip().rstrip(",") + """;
+const at = (id) => LIV.findIndex((e) => e.at === id);
+console.log(JSON.stringify([...["psykisk-helse-og-rus", "langvarig-sykdom"].map((id) => [LIV[at(id)].us, burden(at(id), 1).forms]), [...MOST],
+  Object.fromEntries(LIV.map((e) => [e.at, e.u ?? null])), Object.fromEntries(Object.entries(EVD).map(([at, [, more]]) => [at, more?.u ?? null]))]));"""
+    (psyk, psyk_forms), (ill, _), most, words, own = _run(program)
+    aap = "stat-arbeidsavklaringspenger-aap"
+    assert aap in ill and aap in most and aap not in psyk, "usual for long illness, and not for every adult in psychiatric care"
+    assert 0 < psyk_forms <= len(psyk)
+    # QA on #1415: the words after an event's figure (u, from EVD) stay as they were, and are never the list of services
+    assert words == {at: own[at] for at in words}, "every event keeps the words the page gives it"
+    assert len([w for w in words.values() if w]) >= 14 and all(w is None or isinstance(w, str) for w in words.values())
+    assert words["psykisk-helse-og-rus"] == "pasienter i psykisk helsevern"
+
+
+def test_a_yearly_count_of_what_most_do_is_never_called_the_most():
+    """Issue #1392: the counts from burden(i, 1) are what KI thinks most people do. «opptil» and «på det meste» are for the most one person can meet."""
+    for name in ("forbedring.js", "forbedring-sak.js"):
+        for line in (SRC / name).read_text("utf-8").splitlines():
+            if re.search(r"\b(r\.year|hrs|r\.hours|r\.over)\b", line) and '"' in line:
+                assert "opptil" not in line and "på det meste" not in line, (name, line.strip())
+    assert "hvis de fleste gjør det KI mener er vanlig" in (SRC / "forbedring.js").read_text("utf-8")
+    assert '" hendelsene med tall, slik KI teller: det KI mener de fleste må gjøre, ganget med SSBs tall"' in (SRC / "borger.js").read_text("utf-8")
 
 
 def test_the_burden_counts_what_is_instead_of_each_other_once():
@@ -242,7 +286,7 @@ def test_the_journey_comes_when_it_is_opened_and_not_before():
     assert "function lifeSurface()" in code and "function lifeSurface()" not in front and "#reise {" not in front + style
     own = set(re.findall(r"^(?:async )?function (\w+)", code, re.M)) - {"step", "load", "reach"}   # names the front has inside functions of its own
     used = {name for name in own if re.search(rf"(?<![\w.$]){name}\(", front)}
-    assert used == {"readLife", "lifeSurface", "lifeGo", "protoOpen", "reiseDraw", "lifeTick", "lkvDraw", "lkSide", "lkWin", "nodeN", "evFlow", "nodeId"}, "what the front uses of it is used only when it is here"
+    assert used == {"readLife", "lifeSurface", "lifeGo", "protoOpen", "protoShut", "reiseDraw", "lifeTick", "lkvDraw", "lkSide", "lkWin", "nodeN", "evFlow", "nodeId"}, "what the front uses of it is used only when it is here"
     wait = (SRC / "senere.js").read_text("utf-8")
     assert "jAsked = null;" in wait and '"Bildet kom ikke fram. Last siden på nytt."' in wait
 
@@ -274,7 +318,56 @@ def test_every_screen_of_a_prototype_says_that_the_case_is_thought_up():
     for name in ("liv-proto.js", "liv-full.js"):
         code = (SRC / name).read_text("utf-8")
         head = code[code.index('"header",', code.index("B.replaceChildren(")):]
-        assert "notReal()," in head[: head.index('"button"')], f"{name}: in the head, which stands on every screen"
+        assert "protoTop(" in head[:200] and "notReal()" in head[:200], f"{name}: in the head, which stands on every screen"
+
+
+def test_on_a_small_window_the_words_and_the_way_out_stay_while_the_prototype_rolls(tmp_path):
+    """Issue #1395: after a press far down, neither «Et tenkt eksempel» nor «Lukk» was in the window. The page's own head and style, in a browser."""
+    if not shutil.which("node") or run_node("require('playwright')", cwd=tmp_path).returncode:
+        pytest.skip("Playwright is not here")
+    style = next(text for name, text in served(SRC.parent)[1].items() if name.startswith("parts/reise") and name.endswith(".css"))
+    page = next(text for name, text in served(SRC.parent)[1].items() if name.startswith("parts/page-"))
+    html = tmp_path / "look.html"
+    html.write_text(f"<!doctype html><meta name=viewport content='width=device-width'><style>{page}</style><style>{style}</style><body><div id=app><div style='height:300px'></div>"
+                    "<div id=stage style='height:500px'><div id=views></div><section id=rpro></section></div><div style='height:900px'></div></div>", "utf-8")
+    head = _part("liv-proto.js", "  notReal = ", "\nconst PRO = ").strip().rstrip(";")
+    draw = """const el = (t, a, ...k) => { const n = document.createElement(t); for (const x in a) x.startsWith("on") ? (n[x] = a[x]) : n.setAttribute(x, a[x]); n.append(...k); return n; };
+const protoShut = () => {}, """ + head + """;
+const far = el("button", { id: "far", style: "margin-top:1800px" }, "Innvilg");
+document.getElementById("rpro").append(el("header", {}, protoTop("Én melding når noen dør"), notReal()), el("div", { class: "ppb" }, far));"""
+    said = _run("""const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch(), said = {};
+  for (const [name, width, height] of [["phone", 390, 664], ["wide", 1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(""" + json.dumps(html.as_uri()) + """);
+    await page.evaluate(() => { document.body.style.visibility = "visible"; });
+    await page.evaluate(""" + json.dumps(draw) + """);
+    const seen = () => page.evaluate(() => Object.fromEntries([".shut", ".nrs", ".notreal", "h2"].map((q) => {
+      const e = document.querySelector("#rpro " + q), r = e.getBoundingClientRect(), at = r.height && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return [q, !!at && e.contains(at)]; })));
+    const first = await seen();
+    await page.click("#far");
+    said[name] = [first, await seen(), await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)];
+  }
+  console.log(JSON.stringify(said));
+  await browser.close();
+})();""")
+    first, rolled, fits = said["phone"]
+    assert first == {".shut": True, ".nrs": True, ".notreal": True, "h2": True} and fits
+    assert rolled == {".shut": True, ".nrs": True, ".notreal": False, "h2": True}, "the row stays, with the words in short"
+    assert said["wide"][0] == {".shut": True, ".nrs": False, ".notreal": True, "h2": True}, "on a wide screen the whole sentence is there, once"
+
+
+def test_a_person_is_called_thought_up_and_each_sum_says_which_ages_it_is_for():
+    """Issue #1395: «Thomas, 51 år» stood as a person of flesh and blood, and SSB's income for 35 to 66 years as that of everyone of 51."""
+    assert 'per: ["Tenkt person", "Tenkte personer", 4]' in (SRC / "reise.js").read_text("utf-8")
+    code = (SRC / "liv.js").read_text("utf-8")
+    ages = code[code.index("  okAge = "): code.index("  okN = ")].strip().rstrip(",")
+    who = re.search(r"okWho = (.+?),\n", code)[1]
+    assert _run(f"const {ages}; console.log(JSON.stringify([17, 34, 35, 51, 66, 67, 90].map((a) => {who})));") == ["17–34 år", "17–34 år", "35–66 år", "35–66 år", "35–66 år", "67 år og eldre", "67 år og eldre"]
+    assert '["median inntekt, " + okWho, ' in code and '["gjeld i snitt, " + okWho, ' in code
+    assert 'FP.advice ? el("p", { class: "tip" }, FP.advice)' in (SRC / "liv-full.js").read_text("utf-8") and 'advice: "Snakk med tingretten før dere velger på ordentlig."' in (SRC / "liv-dod.js").read_text("utf-8")
 
 
 def test_what_takes_time_is_unknown_without_the_register():
@@ -337,7 +430,33 @@ console.log(JSON.stringify([at({}), at({way: "selv", debt: false}), at({way: "us
     assert child["uskifte"] == child["omstill"] == "nei" and child["skatt"] == "vurder" and alone["skatt"] == "ja", "a spouse may look for 60 days without a paper (section 92)"
     assert late["attest"] == "vurder" and alone["bolig"] == "vurder" and given["bolig"] == "ja", "the home waits for the court's paper"
     assert young["omstill"] == young["barn"] == "ja" and unsure["omstill"] == "vurder" and first["omstill"] == "nei"
-    assert early == ["10", "117"] and later == ["117", "102"]
+    assert early == ["12", "12", "22-13", "117"] and later == ["12", "22-13", "117", "102"]
+
+
+def test_a_death_names_every_time_limit_and_that_uskifte_takes_over_the_debts():
+    """Issue 1390: gravplassloven § 12, folketrygdloven § 22-13 and arveloven §§ 18, 20 and 35, read in Lovdata's open pack."""
+    code = (SRC / "liv-dod.js").read_text("utf-8")
+    program = _part("liv-full.js", "const ruleOf", "const FULL") + 'const FTRL = "f";' + code[code.index("const ARV"): code.index("FULL.dod =")] + """
+const by = (o) => Object.fromEntries(dodRules({...DOD0, ...o}).map((r) => [r.id, r]));
+console.log(JSON.stringify([dodDays({...DOD0, day: 2}), dodDays({...DOD0, day: 14, way: "uskifte", debt: false}), dodDays({...DOD0, day: 200}),
+  by({way: "uskifte", debt: false}), by({who: "samboer", way: "uskifte", debt: false}), by({way: "uskifte", debt: true}), by({way: "retten", debt: false})]));"""
+    early, fortnight, half, kept, cohab, known, court = _run(program)
+    burial, urn, aid = early[0], early[1], early[2]
+    assert burial[0] == "Begravelse eller kremasjon" and (burial[3], burial[4], burial[6]) == ("l1996-06-07-32", "12", "10") and "10 virkedager" in burial[2]
+    assert urn[4] == "12" and "6 måneder" in urn[2] and (aid[3], aid[4]) == ("f", "22-13") and "gravferdsstønad" in aid[0]
+    assert fortnight[0][2] == "Fristen er i disse dager", "ten working days have run out or nearly so at day 14"
+    assert [d[4] for d in fortnight][-1] == "102", "the creditors' six weeks hold for uskifte too"
+    assert [d[4] for d in half] == ["117"], "the six months are over"
+    assert kept["proklama"]["fit"] == "ja" and kept["proklama"]["cond"][0]["p"] == "20" and cohab["proklama"]["cond"][0]["p"] == "35"
+    assert known["proklama"]["fit"] == "nei" and court["proklama"]["fit"] == "nei"
+    debt = [c for c in kept["uskifte"]["cond"] if "gjelden" in c["w"]]
+    assert debt and debt[0]["p"] == "20" and debt[0]["ok"] is True
+    assert [c["p"] for c in cohab["uskifte"]["cond"] if "gjelden" in c["w"]] == ["35"]
+    assert any(c["p"] == "18" and c["ok"] is None for c in kept["uskifte"]["cond"]), "one's own debts can take the right away; a person must judge it"
+    assert kept["uskifte"]["gives"] == "Du beholder felleseiet, og deler senere"
+    page = code[code.index("FULL.dod ="):]
+    assert "Vi passer på dagene" not in page and "Begravelsen har en frist. Resten kan vente litt." in page
+    assert 's.way === "selv" || s.way === "uskifte"\n        ? pick(\n            "Vet dere hvor stor gjelden er?"' in page, "the debt is asked about for uskifte too"
 
 
 def test_aids_follow_the_ages_the_law_sets():
@@ -433,3 +552,32 @@ const WD = {tj: [{law: [], ro: {u: ['Nav'], kn: ['Statsforvalteren']}}, {law: []
 """ + _part("liv.js", "const EVB", "  /* From one body to the next").rstrip().rstrip(",") + ";\nconst f = evFlow(0);\nconsole.log(JSON.stringify([[...orgsOf(f)].map(([o, K]) => [o, [...K]]), klSay(f), appealOf(1)]));"
     assert _run(code) == [[[0, [0]], [1, [1]]], "Statsforvalteren. Vi har ikke funnet hvem det er for 1 av 2 tjenester.", []]
     assert 'appealOf(RG.slug.get(s)).join(", ") || "Vet ikke"' in (SRC / "liv-proto.js").read_text("utf-8")
+
+
+def test_a_paragraph_opens_over_the_prototype_and_no_answer_is_lost():
+    """Issue #1398: a press on a section shut the prototype, and all that was answered was gone."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    full, steps, short = ((SRC / name).read_text("utf-8") for name in ("liv-full.js", "liv-byrde.js", "liv-proto.js"))
+    to_law = full[full.index("async function toLaw("): full.index("const parB = ")]
+    chain = steps[steps.index("const chainB = "): steps.index("const burdenFacts = ")]
+    done = run_node("""const said = [], PRO = { i: 2, step: 3, ans: [1] }, LIV = [{}, {}, { w: "Hendelsen" }, { w: "En annen" }];
+const el = (t, a, ...k) => ({ t, a, k: k.flat() }), fixAt = () => ["Forslag"], docOf = (l) => (l === "lov/ukjent" ? null : 7), readLaw = async () => ({ s: [["9-9", "", "", "a"], ["9-10", "", "", "b"]] }),
+  secAt = (i, p) => ["9-9", "9-10"].indexOf(p), bigWin = (x) => said.push(["window", x]), ride = (id) => said.push(["ride", id]), protoOpen = (i) => said.push(["open", i]), protoShut = () => { said.push(["shut"]); PRO.i = null; };
+""" + to_law + chain + """
+(async () => {
+  await toLaw("lov/1997-02-28-19", "9-10"); await toLaw("lov/1997-02-28-19", "99"); await toLaw("lov/ukjent", "1");
+  const press = (i, n) => { const s = said.length; chainB(i, "w").k[n].a.onclick(); return said.slice(s); };
+  const law = said.slice(), own = press(2, 2), other = press(3, 2), out = press(2, 0), again = press(2, 0);
+  console.log(JSON.stringify([law, own, other, out, again]));
+})();""", timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    law, own, other, out, again = json.loads(done.stdout)
+    assert law == [["window", {"t": "law", "k": "lov/1997-02-28-19", "at": "b"}], ["window", {"t": "law", "k": "lov/1997-02-28-19"}]], "over the prototype, at the section, and nothing is shut"
+    assert own == [] and other == [["open", 3]], "the stone one stands on does not start the prototype again"
+    assert out == [["shut"], ["ride", "h2"]] and again == [["ride", "h2"]]
+    assert "bigWin({ t: \"svc\", k: RG.slug.get(s) })" in short and "protoShut(), ride(" not in short, "a service opens in the window too"
+    frame = (SRC / "vindu-ramme.js").read_text("utf-8")
+    assert 'if ($("rpro")?.hidden === false) protoShut();' in frame[frame.index("function toSurf("):], "whoever goes on to another surface leaves the prototype"
+    law = (SRC / "vindu-innhold.js").read_text("utf-8")
+    assert law.index("e.style.scrollMarginTop = ") < law.index("e.scrollIntoView({ block"), "the heading is not left behind the search"

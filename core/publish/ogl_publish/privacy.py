@@ -241,7 +241,10 @@ ADDRESSES: dict[str, str] = {
 # One file and the one address that may stand in it. The project's owner chose to give their own, for the contact window of /tvilling/, on
 # 28 December 2026: "her er også kontakt info med min mail". Rule 3 of AGENTS.md lets a person choose to be named. Any other address in that
 # file, and this one in any other file, still stops the publication. A new row needs the word of the person it belongs to.
-OWN_ADDRESS = {"tvilling/index.html": "DanielsenDigital@gmail.com"}
+# The page in English got the same row on 30 December 2026, the owner's words as QA relayed them from its chat: "add my contact info in the
+# English version as well. I want us to go global."
+_OWNER = "DanielsenDigital@gmail.com"
+OWN_ADDRESS = {"tvilling/index.html": _OWNER, "tvilling/en.html": _OWNER}
 
 SIX_PURPOSE = 7  # the place of the purpose in a row of ``skjema`` in tvilling/six.json
 

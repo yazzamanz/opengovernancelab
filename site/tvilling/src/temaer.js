@@ -104,9 +104,10 @@ function addAspects() {
         const x = v(r);
         return x == null ? "–" : f ? f(x, r) : nf(x);
       },
+      ...(f?.u ? { u: f.u } : {}),
       ...o,
     }),
-    pc = (x) => sg(x, 1) + " %";
+    pc = Object.assign((x) => sg(x, 1) + " %", { u: "%" }); // a formatter carries its unit, for the spreadsheet (issue #1321)
   const users = new Map(),
     n0 = KOM.law.length;
   KOM.law.forEach((L) => L.forEach(([k]) => users.set(k, (users.get(k) || 0) + 1)));
@@ -118,6 +119,7 @@ function addAspects() {
       (r) => (r.i == null ? null : (use(r.i)?.[1] ?? null)),
       (x, r) => nf(x) + " " + use(r.i)[3],
       {
+        uw: ["Brukergruppe", (r) => use(r.i)?.[3]],
         wd: 150,
         tip: "Den største gruppen som bruker en tjeneste loven regulerer, i 2026. SSBs brukertall, og bare for noen store tjenester. Samme person kan være talt flere ganger på sykehus. KI har koblet lovene til tjenestene.",
         star: 1,
@@ -152,14 +154,14 @@ function addAspects() {
       "Demografi",
       (r) => (r.i == null ? null : users.get(r.i) || null),
       (x) => nf(x) + " av " + n0,
-      { wd: 150, tip: "Kommuner med minst én lokal forskrift som bygger på loven eller forskriften.", star: 1 },
+      { u: () => "av " + n0, wd: 150, tip: "Kommuner med minst én lokal forskrift som bygger på loven eller forskriften.", star: 1 },
     ),
     num1(
       "Departementets budsjett",
       "Økonomi",
       (r) => (r.i != null && r.dep >= 0 && DATA.grant[r.dep]) || null,
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
-      { wd: 150, tip: bY("Budsjettet for {Y} til departementet som har ansvaret.") },
+      { u: "mrd. kr", wd: 150, tip: bY("Budsjettet for {Y} til departementet som har ansvaret.") },
     ),
   ];
   for (const id of ["tvillingen", "lover"]) {
@@ -205,6 +207,17 @@ function addAspects() {
               const d = R(r);
               return d ? c.v(d) : null;
             },
+            ...(c.uw
+              ? {
+                  uw: [
+                    c.uw[0],
+                    (r) => {
+                      const d = R(r);
+                      return d ? c.uw[1](d) : null;
+                    },
+                  ],
+                }
+              : {}),
             f: (r) => {
               const d = R(r);
               return d ? (c.f ? c.f(d) : c.v(d) == null ? "–" : nf(c.v(d))) : "–";
@@ -241,6 +254,7 @@ function addAspects() {
       (r) => KOM.cost[slug.get(r)]?.[1] ?? null,
       (x) => nf(x, x < 10 ? 1 : 0) + " mrd.",
       {
+        u: "mrd. kr",
         star: 1,
         ki: 1,
         wd: 140,
@@ -254,6 +268,7 @@ function addAspects() {
       (r) => forms.get(slug.get(r)) || null,
       (x) => nf(x) + " av " + KOM.form.filter((f) => f.length).length,
       {
+        u: () => "av " + KOM.form.filter((f) => f.length).length,
         star: 1,
         wd: 150,
         tip:
@@ -295,7 +310,7 @@ function addAspects() {
       return b;
     }),
     gr = (r, k) => r.m.g.find((x) => x[0] === k)?.[2] / 1e9 || null,
-    mrd = (x) => nf(x, x < 10 ? 1 : 0) + " mrd.";
+    mrd = Object.assign((x) => nf(x, x < 10 ? 1 : 0) + " mrd.", { u: "mrd. kr" });
   Dp.cols.find((c) => c.h === "Tjenester").off = 0;
   Dp.cols.push(
     num1(
@@ -342,7 +357,7 @@ function addAspects() {
       "Demografi",
       (r) => top(r)?.[1] ?? null,
       (x, r) => nf(x) + " " + top(r)[3],
-      { star: 1, ki: 1, off: 0, wd: 170, tip: docCols[0].tip },
+      { uw: ["Brukergruppe", (r) => top(r)?.[3]], star: 1, ki: 1, off: 0, wd: 170, tip: docCols[0].tip },
     ),
     num1("Brukere til 2040", "Demografi", (r) => (top(r) ? (top(r)[2] / top(r)[1] - 1) * 100 : null), pc, {
       star: 1,
@@ -365,7 +380,7 @@ function addAspects() {
       const a = DATA.kom.age["k" + r.code]?.[y];
       return a ? (a[k] / add(a)) * 100 : null;
     },
-    p1 = (x) => nf(x, 1) + " %",
+    p1 = Object.assign((x) => nf(x, 1) + " %", { u: "%" }),
     old = Object.fromEntries(Q.cols.map((c) => [c.h, c])),
     N = [],
     put3 = (c) => {
@@ -423,6 +438,7 @@ function addAspects() {
         (r, i) => KOM.v[k][i],
         (x) => nf(x, dec) + (u ? " " + u : ""),
         {
+          u,
           off: on.has(id) ? 0 : 1,
           star: star.has(id),
           wd: 128,
@@ -450,7 +466,7 @@ function addAspects() {
           f || ["rt", "rtsum", "grant", "adm"].includes(m.id) ? "Økonomi" : m.id.startsWith("fh-") ? "Demografi" : "Annet",
           L,
           (x) => (m.unit === "år" ? String(x) : nf(x, m.dec) + (m.unit ? " " + m.unit : "")),
-          { star: m.id === "rt", wd: 140, tip: m.name + ". " + m.years.at(-1) + ". " + (m.note || "") + " Kilde: " + m.src[0] },
+          { u: m.unit === "år" ? "" : m.unit, star: m.id === "rt", wd: 140, tip: m.name + ". " + m.years.at(-1) + ". " + (m.note || "") + " Kilde: " + m.src[0] },
         ),
       );
     });
@@ -541,7 +557,7 @@ function addAspects() {
   put3({ ...old["Fylke eller by"], off: 0, wd: 150 });
   put3({ ...old[bY("{ROBEK}")], wd: 190, tip: ROBEKIS + " " + rbFrom() });
   put3(old["Første året"]);
-  put3(old.Kilde);
+  put3(old["Kilde for tallet på kartet"]);
   Q.cols.splice(0, Q.cols.length, ...N);
   Q.sort = 0;
   Q.aspNote = {

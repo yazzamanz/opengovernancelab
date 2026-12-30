@@ -135,19 +135,32 @@ const folkNow = () => {
     const p = (b / a - 1) * 100;
     return Math.abs(p) > 1e-12 ? (p > 0 ? "opp " : "ned ") + nf(Math.abs(p)) + " %" : "som";
   };
+/* The services of the model that the kommune does not give: the state's and the fylkeskommune's. A service the data says nothing of is not counted among them. */
+const isKom = (code) => /^\d{4}$/.test(code || ""),
+  notOwn = () => FOLK.s.filter((v) => v.who && v.who !== "kommune"),
+  /* "Staten og fylket betaler sykehus, …": who pays them, in words, from the data (issue #1320) */
+  notOwnSay = () => {
+    const L = notOwn(),
+      who = [L.some((v) => v.who === "stat") && "staten", L.some((v) => v.who === "fylkeskommune") && "fylket"].filter(Boolean).join(" og ");
+    if (!L.length) return "";
+    const n = L.map((v) => asShown(v.n).toLowerCase());
+    return who[0].toUpperCase() + who.slice(1) + " betaler " + (n.length > 1 ? n.slice(0, -1).join(", ") + " og " + n.at(-1) : n[0]) + ".";
+  };
 function folkKpis() {
   if (!FOLK || FOLK.wait) return [];
-  const { P, first, now } = folkNow(),
+  const { P, first, now, code } = folkNow(),
+    kom = isKom(code),
     k = now.y - first.y,
     w = (a, b) => (k ? ", " + pct(a, b) + (pct(a, b) === "som" ? " i " : " siden ") + first.y : "");
   return [
     [
       money(now.kr),
-      "koster " +
+      (kom ? "er beregnet kostnad for " : "koster ") +
         nf(FOLK.s.length) +
         " tjenester i " +
         now.y +
-        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " " : " siden ") + first.y : ""),
+        (k ? ", " + pct(first.kr, now.kr).replace("som", "likt med") + (pct(first.kr, now.kr) === "som" ? " " : " siden ") + first.y : "") +
+        (kom && notOwn().length ? ". Kommunen betaler ikke alle" : ""),
       P.map((p) => p.kr),
       "law",
       k,

@@ -174,11 +174,12 @@ function oilSurface() {
         ];
       },
       cols: [
-        { h: "Tallet på kartet", n: 1, v: (r) => val(r), f: (r) => fmt(val(r)) },
+        { h: "Tallet på kartet", n: 1, u: () => m().unit, v: (r) => val(r), f: (r) => fmt(val(r)) },
         { h: "Igjen " + left + ", mill. Sm³", n: 1, v: (r) => r.left, f: (r) => nf(r.left, 1) },
         {
           h: "Andel igjen",
           n: 1,
+          u: "%",
           v: (r) => (r.res[left]?.[0] ? (r.res[left][1] / r.res[left][0]) * 100 : null),
           f: (r) => (r.res[left]?.[0] ? nf((r.res[left][1] / r.res[left][0]) * 100) + " %" : "–"),
         },
@@ -443,11 +444,21 @@ function kommuneSurface() {
       cols: [
         { h: "Fylke eller by", v: (r) => r.fylke },
         { h: "Innbyggere 2026", n: 1, v: (r) => r.people },
-        { h: "Tallet på kartet", n: 1, v: (r) => val(r), f: (r) => fmt(val(r)) },
-        { h: "Første året", n: 1, off: 1, v: (r) => val(r, A0.m, m().years[0]), f: (r) => fmt(val(r, A0.m, m().years[0])) },
+        // In a file the column says which figure it is, and for which year (issue #1322)
+        { h: "Tallet på kartet", n: 1, u: () => m().unit, v: (r) => val(r), f: (r) => fmt(val(r)), ft: () => m().name + ", " + yr(S.t) + ". Kilde: " + m().src[0] },
+        {
+          h: "Første året",
+          n: 1,
+          off: 1,
+          u: () => m().unit,
+          v: (r) => val(r, A0.m, m().years[0]),
+          f: (r) => fmt(val(r, A0.m, m().years[0])),
+          ft: () => m().name + ", " + m().years[0] + ". Kilde: " + m().src[0],
+        },
         {
           h: "80 år og eldre i 2040",
           n: 1,
+          u: "%",
           off: 1,
           v: (r) => (r.level === "k" ? K.m.old[r.code]["2040"] : null),
           f: (r) => (r.level === "k" ? nf(K.m.old[r.code]["2040"], 1) + " %" : "–"),
@@ -455,6 +466,7 @@ function kommuneSurface() {
         {
           h: "Disposisjonsfond " + fund,
           n: 1,
+          u: "%",
           off: 1,
           v: (r) => K.m.free_reserve[r.code]?.[fund] ?? null,
           f: (r) => {
@@ -463,7 +475,7 @@ function kommuneSurface() {
           },
         },
         { h: bY("{ROBEK}"), off: 1, v: (r) => (r.level === "b" || r.robek == null ? "–" : r.robek ? "Ja" : "Nei") },
-        { h: "Kilde", off: 1, v: () => m().src[0], l: () => m().src[1] },
+        { h: "Kilde for tallet på kartet", off: 1, v: () => m().src[0], l: () => m().src[1] },
       ],
       sort: 2,
       views: [

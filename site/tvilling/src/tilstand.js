@@ -616,7 +616,7 @@ function apply() {
   base = A.rows.filter((r) => through(r));
   narrow();
 }
-/* What a search looks in: the name of a row, its field and whom it is for, and the services a solution or a life event belongs to */
+/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, and the services a solution or a life event belongs to */
 let bySlug = null;
 const servicesOf = (r) => {
     if (r.liv == null) return (r.base2 || []).map((i) => DATA.services[i][0]);
@@ -624,7 +624,7 @@ const servicesOf = (r) => {
     return r.e.s.map((s) => bySlug.get(s));
   },
   wordsIn = (r) => {
-    const L = [r.name, r.nb, r.area, r.who, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, ...servicesOf(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
   // Every word has to be there, in any order

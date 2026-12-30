@@ -247,6 +247,7 @@ function addSolutions() {
     },
     {
       h: "Året før",
+      u: "mrd. kr",
       hw: () => (A.riverAt(S.t) ? "Milliarder kroner i " + DATA.money.years[A.riverAt(S.t) - 1] : "Året før"),
       n: 1,
       off: 1,

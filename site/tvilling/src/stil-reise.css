@@ -1300,6 +1300,16 @@
   border: 1px solid #5a7bab;
   background: rgb(255 255 255 / 0.07);
 }
+/* The name and the way out: apart on a wide screen, one row that stays on a small one */
+.pst {
+  display: contents;
+}
+.pst .shut {
+  order: 1;
+}
+.nrs {
+  display: none;
+}
 .notreal {
   margin: 0;
   padding: 6px 12px;
@@ -1623,6 +1633,7 @@
 }
 .sca > .hd {
   display: block;
+  height: auto; /* the heading of a table's column has the same class and a height of its own */
   padding-top: 9px;
 }
 .sca li {
@@ -1834,8 +1845,19 @@
   .ppb {
     display: block;
   }
+  /* A prototype has the whole of a small window to itself: in a part of it, the page rolls away with the words that it is made up and the way out */
+  #stage:has(#rpro:not([hidden])) {
+    z-index: 60;
+  }
+  #stage:has(#rpro:not([hidden])) #views {
+    visibility: hidden;
+  }
   #rpro {
-    padding: 52px 12px 14px;
+    position: fixed;
+    inset: 0;
+    padding: 0 12px 14px;
+    border-radius: 0;
+    overscroll-behavior: contain;
   }
   .ppf {
     min-height: 420px;
@@ -1854,12 +1876,45 @@
   .rba > div {
     grid-template-columns: 108px 1fr 1fr;
   }
+  /* The row is held by the whole prototype and not by the header, or it would leave with the header */
   #rpro > header {
-    flex-wrap: wrap;
-    gap: 8px;
+    display: contents;
   }
-  #rpro > header .shut {
-    order: -1;
+  .pst {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 -12px;
+    padding: 7px 12px;
+    background: #0d1f3f;
+    border-bottom: 1px solid #2f4a75;
+  }
+  .pst > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .pst small {
+    display: none;
+  }
+  #rpro .pst h2 {
+    font-size: var(--t4);
+    line-height: 1.2;
+  }
+  .nrs {
+    display: block;
+    flex: none;
+    padding: 2px 8px;
+    border: 1px solid #ffd24a;
+    border-radius: 9px;
+    color: #ffe9a8;
+    font-size: var(--t1);
+    white-space: nowrap;
+  }
+  .pst .shut {
+    flex: none;
   }
   #rpro > header .seg2 button {
     padding: 4px 9px;
@@ -2133,4 +2188,39 @@
 #rpro > header .seg2 {
   flex: none;
   max-width: 100%;
+}
+/* The numbers to call, in sight where an event may be the reader's own (issue #1389). Its own colours, the same on the light page and the dark picture: the id is
+   there so that no card, window or screen colours them otherwise. */
+:is(#app, body) .helpnow {
+  flex: none;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 2px solid #b3261e;
+  border-radius: 13px;
+  background: #fff4f2;
+  font-size: var(--t3);
+  line-height: 1.4;
+}
+:is(#app, body) .helpnow ul {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+:is(#app, body) .helpnow li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 0;
+  border: 0;
+}
+:is(#app #rpro, #app, body) .helpnow :is(b, li, span) {
+  color: #3b0f0b;
+}
+:is(#app #rpro, #app, body) .helpnow a {
+  color: #8c1d18;
+  text-decoration: underline;
+}
+:is(#app, body) .helpnow a[href^="tel:"] {
+  font-weight: 750;
 }

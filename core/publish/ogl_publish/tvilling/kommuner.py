@@ -208,7 +208,7 @@ def folk(source: Source, pack: dict[str, Any]) -> dict[str, Any] | None:
             *(edge for rows in money.values() for a, b, _ in rows["ages"] for edge in (a, None if b is None else b + 1) if edge is not None)}
     cuts = sorted(c for c in cuts if c < 105)
     out = {"cuts": cuts, "y": ages["from"], "k": {code: [joined(year, cuts) for year in years] for code, years in ages["kommuner"].items()},
-           "s": [{"id": s["service"], "n": s["title"], "one": s["kroner_for_one"], "many": s["many"], "what": s["what"], "links": [[link["words"], link["url"]] for link in s["links"]],
+           "s": [{"id": s["service"], "who": s.get("provider"), "n": s["title"], "one": s["kroner_for_one"], "many": s["many"], "what": s["what"], "links": [[link["words"], link["url"]] for link in s["links"]],
                   "ages": [[a["age_from"], a["age_to"], a["users"]] for a in s["ages"]]} for s in services]}
     for name in ("tax", "pen"):
         if name in money:

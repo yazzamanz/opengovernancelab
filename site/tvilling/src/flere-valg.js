@@ -205,9 +205,9 @@ function drawLines() {
       Y = (v) => y2 - ((v - lo) / (hi - lo || 1)) * (y2 - y1),
       v = toward("l" + k, f(path[yi])),
       gap = k === "gap",
-      say2 = (x) => (gap ? nf(Math.abs(x), d) + " % av økonomien " + gapWord(x) : nf(x, d)),
+      say2 = (x) => (gap ? nf(Math.abs(x), d) + " % av fastlandsøkonomien " + gapWord(x) : nf(x, d)),
       big = nf(gap ? Math.abs(v) : v, d),
-      unit = gap ? (sm ? "% " : "% av økonomien ") + (v > 0 ? "over" : "under") : u; // over or under must be read whole
+      unit = gap ? (sm ? "% " : "% av fastlandsøkonomien ") + gapWord(v) : u; // "mangler" or "er til overs" must be read whole
     g.fillStyle = C.panel;
     g.globalAlpha = 0.75;
     g.beginPath();
@@ -619,8 +619,8 @@ const MK = ["Tall", "Tjeneste", "Egen forskrift", "Lov og forskrift", "Utsikt", 
     "Bydeler og grunnkretser",
   ],
   MSET = {
-    "": ["Slags", "Tema", "Hos kommunen", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
-    0: ["Tema", "Hos kommunen", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
+    "": ["Slags", "Tema", "Hos kommunen", "År", "Midten", "Skiller seg ut", "Endres neste gang", "KI spør"],
+    0: ["Tema", "Hos kommunen", "År", "Midten", "Landet", "Avvik fra midten", "Skiller seg ut", "Endring over tid", "KI spør"],
     1: ["Tema", "Hos kommunen", "Regler", "Viktigste lov", "Endres neste gang", "Klage til", "Tilsyn", "Hvem er den for"],
     2: ["Tema", "Kunngjort", "Bygger på"],
     3: ["Tema", "Hos kommunen", "Egne forskrifter", "Tjenester bak", "Mulige plikter", "Endres neste gang", "Sist endret", "Departement"],

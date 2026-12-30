@@ -2,7 +2,16 @@
    of the burden is gone. It is made from the same list for every event (FIX), sends nothing and asks for nothing about anyone. ---- */
 /* On every screen of every prototype, in sight: nobody may take it for a case of somebody's, or for a service one can use */
 const MADEUP = "Saken er tenkt, og tallene i den også. Lovene det lenkes til, er ekte.",
-  notReal = () => el("p", { class: "notreal" }, "Et tenkt eksempel, ikke en ekte sak eller tjeneste. Ingenting blir sendt.");
+  notReal = () => el("p", { class: "notreal" }, "Et tenkt eksempel, ikke en ekte sak eller tjeneste. Ingenting blir sendt."),
+  /* The name, and the way out. On a small window this row stays at the top while the page rolls, and then has the words in short (issue #1395) */
+  protoTop = (name) =>
+    el(
+      "div",
+      { class: "pst" },
+      el("div", {}, el("small", {}, "Prototype"), el("h2", { tabindex: "-1" }, name)),
+      el("b", { class: "nrs", "aria-hidden": "true" }, "Tenkt eksempel"),
+      el("button", { type: "button", class: "shut", onclick: protoShut }, "Lukk"),
+    );
 const PRO = { i: null, step: 0, ans: [], back: null, room: false };
 function protoOpen(i) {
   PRO.back = document.activeElement;
@@ -12,6 +21,7 @@ function protoOpen(i) {
   roomy();
   PRO.room = !was && $("app").matches(".full");
   protoDraw();
+  $("rpro").scrollTop = 0;
   $("rpro").querySelector("h2")?.focus();
 }
 function protoShut() {
@@ -125,13 +135,16 @@ function protoDraw() {
           el("button", { type: "button", class: "ppg", onclick: go(last) }, "Ja, sett i gang"),
         ];
       return [
-        el("div", { class: "ppi ok" }, "✓"),
-        el("h3", { tabindex: "-1" }, "Ferdig"),
-        el("p", {}, "Du er ferdig. " + times(on.length, "tjeneste", "tjenester") + " er i gang, og du får beskjed ett sted."),
-        el("p", { class: "soft" }, "Er du uenig i et svar, kan du klage. Knappen står ved svaret."),
+        el("h3", { tabindex: "-1" }, "Slik kunne det blitt"),
+        el("p", {}, "Ingenting er sendt eller satt i gang."),
+        on.length
+          ? el("p", {}, "I en ekte løsning ville du nå fått " + times(on.length, "tjeneste", "tjenester") + ", og beskjed ett sted.")
+          : null,
         el("button", { type: "button", class: "ppg", onclick: go(0) }, "Prøv en gang til"),
       ];
     },
+    /* First on the first screen, and right under the heading of every other, where the page rolls to: whoever answers in earnest that they are not safe, has the numbers in sight before and after */
+    withHelp = (L) => (st ? L : [helpNow(e.id), ...L]).flatMap((x) => (st && x?.localName === "h3" ? [x, helpNow(e.id)] : [x])),
     who = new Map();
   for (const s of on) who.has(hostOf(s)) ? who.get(hostOf(s)).push(s) : who.set(hostOf(s), [s]);
   const done = st >= last,
@@ -143,13 +156,7 @@ function protoDraw() {
     ],
     f = evFlow(i);
   B.replaceChildren(
-    el(
-      "header",
-      {},
-      el("div", {}, el("small", {}, "Prototype"), el("h2", { tabindex: "-1" }, name)),
-      notReal(),
-      el("button", { type: "button", onclick: protoShut }, "Lukk"),
-    ),
+    el("header", {}, protoTop(name), notReal()),
     el(
       "div",
       { class: "ppb" },
@@ -161,7 +168,7 @@ function protoDraw() {
           { class: "ppt", "aria-hidden": "true" },
           Array.from({ length: last + 1 }, (_, k) => el("i", { class: k <= st ? "on" : "" })),
         ),
-        el("div", { class: "pph", "aria-live": "polite" }, page()),
+        el("div", { class: "pph", "aria-live": "polite" }, withHelp(page())),
         st ? el("button", { type: "button", class: "ppr", onclick: go(st - 1) }, "Tilbake") : null,
       ),
       el(
@@ -187,7 +194,7 @@ function protoDraw() {
             el("span", { class: st >= (fresh ? 2 : 1) ? "on" : "" }, el("b", {}, KNOWN[c][0]), fresh ? null : el("small", {}, KNOWN[c][1])),
           ),
         ),
-        el("h4", {}, done ? "Organene er i gang" : "Organene som står klare"),
+        el("h4", {}, done ? "Organene som ville startet" : "Organene som står klare"),
         el(
           "ol",
           { class: "ppl" },
@@ -199,7 +206,7 @@ function protoDraw() {
               el(
                 "span",
                 {},
-                L.map((s) => el("button", { type: "button", onclick: () => (protoShut(), ride("s" + RG.slug.get(s))) }, name2(s))),
+                L.map((s) => el("button", { type: "button", onclick: () => bigWin({ t: "svc", k: RG.slug.get(s) }) }, name2(s))),
               ),
             ),
           ),

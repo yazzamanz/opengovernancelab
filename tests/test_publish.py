@@ -408,7 +408,7 @@ def law_case(number: int, session: str, title: str, decisions: list[str], in_ref
     """A record as ``python -m stortinget law-cases`` writes it."""
     return {"id": f"storting:case:{number}", "source_id": number, "type": "storting_law_case", "title": title, "case_type": "lovsak", "session": session,
             "reference": "Prop. 96 L (2019-2020), Innst. 302 L (2019-2020), Lovvedtak 132 (2019-2020)", "procedure": {"code": "KPRPLOV", "name": "KLovforslag fra Regjeringen"},
-            "finished": True, "short_decision": "Stortinget har vedtatt endringer i lov om prøving.\r\n",
+            "finished": True, "short_decision": "Stortinget har vedtatt endringer i lov om prøving.\r\n", "committee": None,
             "law_decision_ids": [f"storting:publication:{d}" for d in decisions], "law_decision_ids_in_reference": [f"storting:publication:{d}" for d in in_reference],
             "publications": [{"type_name": "regjering", "text": "Prop. 96 L (2019-2020)", "url": "http://www.regjeringen.no/id/PRP201920200096000DDDEPIS"},
                              {"type_name": "referat", "text": "Stortingsreferat 4.6.2020", "url": "https://www.stortinget.no/referat"},
@@ -428,7 +428,7 @@ LAW_CASES = [
     # a case carried over is in two sessions' lists: one case, and the newer answer is the one kept
     law_case(900, "2020-2021", "Endringer i lov om prøving", [DECISION], [DECISION], [COUNTED, NOT_COUNTED], finished=True),
     # on its way: one that goes on, with a day Stortinget has planned, and one that is only in the older session's list
-    law_case(902, "2020-2021", "Endringer i prøveloven (kommunenes ansvar)", [], [], [], finished=False, short_decision="",
+    law_case(902, "2020-2021", "Endringer i prøveloven (kommunenes ansvar)", [], [], [], finished=False, short_decision="", committee={"id": "PRØV", "name": "Prøvingskomiteen"},
              events=[{"code": "FREMMET", "date": "2020-12-04", "step_name": "Lovforslag"}, {"code": "SENDT", "date": "2020-12-08", "step_name": "Komitebehandling"},
                      {"code": "PLBEHS", "date": "2021-02-16", "step_name": "Første behandling"}]),
     law_case(903, "2019-2020", "Endringer i en annen lov", [], [], [], finished=False, short_decision=""),
@@ -2793,7 +2793,23 @@ def test_a_bill_on_its_way_is_one_the_newest_session_has_and_has_not_finished(ap
     assert bill["kommune_words"] == ["kommunenes"] and bill["may_concern_kommuner"] is True and bill["review_status"] == "unreviewed"
     assert [(e["step"], e["date"]) for e in bill["events"]][-1] == ("Første behandling", "2021-02-16")   # a planned day is kept: the page's clock says that it has not come
     assert [d["kind"] for d in bill["documents"]] == ["regjering", "innstilling"] and bill["url"].endswith("?p=902")
+    assert bill["committee"] == "Prøvingskomiteen" and body["data"]["committee_read"] is True   # issue #1364: the committee, never its rapporteur
     assert body["statements"]["review_status"] == "unreviewed" and [p["input"] for p in body["provenance"]]
+
+
+def test_a_case_keeps_its_committee_and_records_without_the_field_do_not_say_there_is_none(tmp_path: Path):
+    """Issue #1364. Records from a connector before it kept the committee leave it empty and say that it was not read."""
+    build = make_build(tmp_path)
+    assert build.notes["law_cases"]["committee_read"] is True
+    assert {r["id"]: r["committee"] for r in build.rows("storting_case")}["storting:case:902"] == "Prøvingskomiteen"
+    assert build.notes["law_cases"]["cases_without_a_committee"] == len(build.rows("storting_case")) - 1
+    for name in ("storting_case", "storting_case_decision", "storting_vote"):
+        build.tables.pop(name)
+    old = {k: v for k, v in LAW_CASES[-2].items() if k != "committee"}
+    (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in (*LAW_CASES[:-2], old)), "utf-8")
+    lawcases.run(build, {})
+    assert build.notes["law_cases"]["committee_read"] is False
+    assert {r["id"]: r["committee"] for r in build.rows("storting_case")}["storting:case:902"] is None
 
 
 def test_a_decision_no_act_names_is_not_announced_and_nothing_more_is_said(tmp_path: Path):

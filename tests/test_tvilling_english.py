@@ -178,8 +178,8 @@ def test_every_place_that_shows_a_law_says_which_language_it_is_in():
 
 
 def test_both_pages_pass_the_privacy_check_of_the_export(tmp_path):
-    """The owner has let their address stand on the Norwegian page only. It stood on the English one too, and no build could be published (29 December 2026)."""
-    folder, [own] = tmp_path / "tvilling", privacy.OWN_ADDRESS.values()
+    """The owner's address stands on both pages since 30 December 2026, and the privacy check lets it through on each."""
+    folder, [own] = tmp_path / "tvilling", set(privacy.OWN_ADDRESS.values())
     for name, change in (("index.html", None), ("en.html", english.change(SITE))):
         page, later = portal.split(SITE / "src", change)
         for file, text in {name: page, **later}.items():
@@ -188,4 +188,6 @@ def test_both_pages_pass_the_privacy_check_of_the_export(tmp_path):
     assert privacy.folder_faults(tmp_path) == []
     assert own in (folder / "index.html").read_text("utf-8")
     english_page = (folder / "en.html").read_text("utf-8")
-    assert own not in english_page and "The address is on the Norwegian page, under Om and Kontakt" in english_page
+    # Compared before the assert, so that a failure does not print the address in the log.
+    shown = own in english_page and '"mailto:" + OMAIL' in english_page and "The address is on the Norwegian page" not in english_page
+    assert shown, "the English page has the owner's address in its contact window"

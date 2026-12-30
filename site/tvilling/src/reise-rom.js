@@ -1597,9 +1597,28 @@ function reiseDraw() {
     if (/^(vb|pic)$/.test(document.activeElement?.id || "")) setTimeout(() => B.focus({ preventScroll: true }));
     graph().then(() => {
       newClock();
-      const id = sel && nodeId(sel);
+      const id = evTake() || (sel && nodeId(sel));
       id && id !== RV.id ? ride(id) : load();
     });
-  }
+  } else if (RV.want)
+    graph().then(() => {
+      const id = evTake();
+      if (id && id !== RV.id) ride(id);
+    });
   rwake();
 }
+/* ---- The life event chosen in the picture goes with a shared view, by its name in the build, so that the receiver has it open too (issue #1391). The surface of
+   Borgerreisen and this part come together. The front of the page names nothing of this part, so it asks through viewNow.ev. ---- */
+const evNow = () => (isReise() && /^h\d+$/.test(RV.id || "") ? LIV[+RV.id.slice(1)]?.at : undefined),
+  evName = (at) => LIV.find((e) => e.at === at)?.w,
+  /* The picture rides to it when it is drawn; an event that is not in this build is left out */
+  evWant = (at) => {
+    const i = LIV.findIndex((e) => e.at === at);
+    RV.want = i < 0 ? null : "h" + i;
+  },
+  evTake = () => {
+    const id = A.id === "borgerreisen" ? RV.want : null;
+    if (id) RV.want = null;
+    return id;
+  };
+viewNow.ev = { now: evNow, name: evName, want: evWant };

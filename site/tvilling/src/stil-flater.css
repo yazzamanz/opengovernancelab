@@ -2873,6 +2873,14 @@ td .kiw,
   padding: 3px 14px 4px;
   border-top: 1px solid var(--line);
 }
+/* The bills a ministry filter leaves out for want of a ministry (issue #1313) */
+#nodep {
+  flex: none;
+  margin: 0;
+  padding: 6px 14px 4px;
+  font-size: var(--t1);
+  line-height: 1.35;
+}
 #kin .kim {
   display: inline-block;
   width: 22px;

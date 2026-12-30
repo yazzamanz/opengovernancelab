@@ -36,10 +36,10 @@ def record(count: int | None) -> dict:
             "provenance": {"source_url": "https://data.ssb.no/x", "table_updated": "2026-01-01", "retrieved_at": "2026-12-29T00:00:00Z"}}
 
 
-def built(tmp_path: Path, *lines: dict, count: int | None = 1200):
+def built(tmp_path: Path, *lines: dict, count: int | None = 1200, more: tuple[dict, ...] = ()):
     build = make_build(tmp_path, drafts=[*TIES, *lines])
     path = tmp_path / "function_totals.jsonl"
-    path.write_text(json.dumps(record(count)) + "\n", "utf-8")
+    path.write_text("".join(json.dumps(r) + "\n" for r in (record(count), *more)), "utf-8")
     build.inputs.append(Input(name=lifeevents.SSB, path=str(path), source="ssb", licence="CC BY 4.0", licence_verified=False, attribution="SSB"))
     build.input_sha256[lifeevents.SSB] = hashlib.sha256(path.read_bytes()).hexdigest()
     prototypes.run(build, {})
@@ -82,6 +82,23 @@ def test_a_figure_nobody_has_is_left_out_and_told_of(tmp_path: Path):
 ])
 def test_a_line_that_is_not_as_it_must_be_fails_a_check(tmp_path: Path, lines: list[dict], check: str):
     assert any(check in name for name in failed(built(tmp_path, *lines)))
+
+
+@pytest.mark.parametrize("recipients, usual, passes", [(1000, True, False), (1000, False, True), (1200, True, True), (None, True, True)])
+def test_a_service_is_not_usual_in_an_event_with_more_people_than_ssb_counts_as_its_new_recipients(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recipients, usual, passes):
+    """Issue #1392: 199 161 in psychiatric care were all taken to apply for AAP each year, when SSB counts 65 303 new recipients of it. A figure SSB lacks stops nothing."""
+    monkeypatch.setattr(lifeevents, "RECIPIENTS", {"mottakere": TYPE})
+    theirs = {**record(recipients), "id": "ssb:life-event-count:mottakere"}
+    build = built(tmp_path, EVENT, {**SERVICE, "usual": usual}, more=(theirs,))
+    assert (lifeevents.FEWER not in failed(build)) is passes and [c for c in build.checks if c["check"] == lifeevents.FEWER]
+
+
+def test_every_count_of_recipients_is_read_and_its_service_is_on_the_list():
+    from ssb_pxweb.life_events import COUNTS
+    services = {x["service_type"] for x in COMMITTED if x["kind"] == "life_event_service"}
+    assert set(lifeevents.RECIPIENTS) <= set(COUNTS) and set(lifeevents.RECIPIENTS.values()) <= services
+    usual = [(x["life_event"], x["service_type"]) for x in COMMITTED if x["kind"] == "life_event_service" and x["usual"]]
+    assert ("life_event:psykisk-helse-og-rus", "service_type:stat-arbeidsavklaringspenger-aap") not in usual
 
 
 def test_the_route_the_file_and_the_reader_give_the_same(tmp_path: Path):

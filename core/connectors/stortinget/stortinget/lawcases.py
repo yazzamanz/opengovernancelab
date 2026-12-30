@@ -6,6 +6,8 @@
   minutes, each with the id Stortinget gives it (``inns-202526-372l``, ``vedtak-202526-072``). The proposition
   has no id at Stortinget; its address is the government's resolver, ``…/id/PRP202520260042000DDDEPIS``.
 * ``saksgang``: steps with events, each event a code and a date.
+* ``komite``: the committee that handles the case, its id and name. The case also names the committee's rapporteur
+  (``saksordfoerer_liste``), a person; that is not read.
 
 Stortinget does not document the event codes. They are kept as they are, with the name Stortinget gives the
 step they belong to, and no meaning is added here.
@@ -101,12 +103,15 @@ def build_case(case: dict[str, Any], votes: list[dict[str, Any]], session: str, 
     events.sort(key=lambda e: (e["order"] if e["order"] is not None else 0, e["date"] or ""))
     ids = [p["publication_id"] for p in publications if p["publication_id"]]
     named = in_reference(case.get("henvisning"))
+    committee = case.get("komite") or {}
     return {
         "type": "storting_law_case", "id": f"storting:case:{case['id']}", "source_id": case["id"], "session": session,
         "case_type_code": case.get("type"), "case_type": api.CASE_TYPES.get(case.get("type")),
         "case_session": (case.get("sak_sesjon") or None), "case_number": case.get("sak_nummer"),
         "title": case.get("tittel"), "reference": case.get("henvisning"), "finished": case.get("ferdigbehandlet"),
         "short_decision": case.get("kortvedtak"),
+        # None when Stortinget names no committee for the case
+        "committee": {"id": committee.get("id"), "name": committee.get("navn")} if committee.get("navn") else None,
         "procedure": {"code": handling.get("id"), "name": handling.get("navn")},
         "publications": publications,
         "proposition_ids": sorted({p["proposition_id"] for p in publications if p["proposition_id"]}),

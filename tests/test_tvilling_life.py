@@ -82,6 +82,22 @@ def test_the_figures_stand_where_the_page_reads_them():
     assert said["n"]["ledig"] == [10_000] * 4 and said["n"]["bolig"] == 10 and said["n"]["adopt"] == 20 and said["n"]["fodt"] == 10 and said["n"]["dod"] == 1060
 
 
+def test_the_deaths_of_later_years_are_ssbs_own_projection():
+    """Issue #1393: the page worked deaths out from the people missing a year later, and said 67 100 in 2056 where SSB's own projection (14742) says 63 468."""
+    asked = []
+    def figure(table: str, cell: dict[str, str]):
+        if table == "14742":
+            asked.append(cell)
+            return 45546 + (int(cell["Tid"]) - 2026) * 597
+        return 10
+    said = life.journey(Ssb(figure))["life.json"]
+    assert said["dodf"][0] == 45546 and said["dodf"][30] == 45546 + 30 * 597 and len(said["dodf"]) == life.YEARS
+    assert {(c["InnvandrLandbakgr"], c["Framskriv"], c["ContentsCode"]) for c in asked} == {("00", "MMM", "Dode")} and [c["Tid"] for c in asked][:2] == ["2026", "2027"]
+    assert said["src"]["dodf"][:2] == ["SSB, tabell 14742: framskrevne dødsfall, hovedalternativet", "https://www.ssb.no/statbank/table/14742"]
+    with pytest.raises(SourceError, match="14742"):
+        life.journey(Ssb(lambda table, cell: None if table == "14742" and cell["Tid"] == "2050" else 10))
+
+
 def test_a_year_ssb_has_only_opened_is_not_the_newest():
     """SSB puts a new year in a table before the figures are there."""
     def figure(table: str, cell: dict[str, str]) -> Any:

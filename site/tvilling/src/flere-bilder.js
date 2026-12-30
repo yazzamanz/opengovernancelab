@@ -65,7 +65,18 @@ function newClock() {
 }
 /* What the pictures of people and services rest on, in words where they stand. In SIM Norge the surface itself says it. */
 const sayMark = (what, how) => el("span", { class: "saym" }, kib(what), how ? el("small", { class: "kiw how" }, how) : null),
-  HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag.",
+  HOW = "KI har valgt regnemåten: hver alder bruker det samme som i hele landet i dag, og én koster det samme som i snitt i hele landet.",
+  /* For one kommune the sum is a national model, never the kommune's accounts, and some of the services are not the kommune's (issue #1320) */
+  ROUGH = ", regnet ut fra tall for hele landet",
+  notAcc = (code) => (isKom(code) ? ["Dette er ikke kommunens regnskap. " + notOwnSay() + " "] : []),
+  /* On a phone the words above the picture are hidden (stil-flater.css), so the picture says it itself */
+  roughSm = (kom, x, y) => {
+    if (!kom || W >= 1101) return;
+    write("Regnet ut fra tall for hele landet.", x, y, { z: 12, b: 1, halo: C.stage });
+    write("Ikke kommunens regnskap.", x, y + 15, { z: 12, b: 1, halo: C.stage });
+  },
+  WHO = { stat: "staten", fylkeskommune: "fylket" },
+  snWho = (v) => sn(v) + (WHO[v.who] ? " (" + WHO[v.who] + ")" : ""),
   folkMark = () => (A.sim ? "" : sayMark("KI har valgt regnemåten. Tallene er SSBs.", HOW));
 /* Which laws hold for each of the eleven services. Matched by a model; the laws themselves are Lovdata's. */
 const HOLDS = {
@@ -123,6 +134,7 @@ const factOf = (q, p, name) => ({
     ["Hvor mange", nf(q.n) + " " + q.v.many],
     ["Én koster i året", krn(q.v.one)],
     ["Til sammen", money(q.n * q.v.one)],
+    ...(q.v.who ? [["Gis av", { kommune: "kommunen", fylkeskommune: "fylkeskommunen", stat: "staten" }[q.v.who]]] : []),
     ...LAGS.map((l, k) => [l[0], nf(q.by[k])]),
   ],
   src: q.v.links,
@@ -130,12 +142,13 @@ const factOf = (q, p, name) => ({
 /* How many, times what one costs, is what it costs together */
 function drawCalc() {
   if (folkWait()) return;
-  const { first, now, name } = folkNow(),
+  const { first, now, name, code } = folkNow(),
     L = folkRows(now),
     F = folkRows(first),
+    kom = isKom(code),
     sm = W < 640,
     x = sm ? [10, W * 0.52, W * 0.8] : [190, W * 0.52, W * 0.74],
-    top = sm ? 94 : 104,
+    top = (sm ? 94 : 104) + (kom ? (W < 1101 ? 40 : 30) : 0), // the words on what the model is take room
     rh = (H - top - 12) / L.length,
     bh = Math.min(26, rh * (sm ? 0.34 : 0.52)),
     wa = x[1] - x[0] - (sm ? 60 : 110),
@@ -145,10 +158,12 @@ function drawCalc() {
     dear = Math.max(...FOLK.s.map((v) => v.one)),
     mk = Math.max(...L.map((q) => q.n * q.v.one), ...F.map((q) => q.n * q.v.one));
   $("say").replaceChildren(
-    el("b", {}, name + ", " + now.y + ": " + money(add(L, (q) => q.n * q.v.one))),
+    el("b", {}, name + ", " + now.y + ": " + (kom ? "om lag " : "") + money(add(L, (q) => q.n * q.v.one)) + (kom ? ROUGH : "")),
+    ...notAcc(code),
     "Hvor mange, ganger hva én koster. Stiplet er " + first.y + ". Fargen er alder.",
     folkMark(),
   );
+  roughSm(kom, x[0], top - 48);
   [
     ["Hvor mange", x[0]],
     ["× én koster", x[1]],
@@ -160,8 +175,10 @@ function drawCalc() {
       grow = Math.max(q.n, f.n) * 1.06,
       full = wa * Math.min(1, (0.62 * q.n) / f.n),
       w0 = wa * 0.62;
-    if (sm) write(sn(q.v), x[0], y - 5, { b: 1, z: 12, halo: C.stage });
-    else write(sn(q.v), x[0] - 12, y + bh * 0.68, { b: 1, z: 13, al: "right", halo: C.stage });
+    const lab = kom ? snWho(q.v) : sn(q.v),
+      soft = kom && !!WHO[q.v.who];
+    if (sm) write(lab, x[0], y - 5, { b: !soft, soft, z: 12, halo: C.stage });
+    else write(lab, x[0] - 12, y + bh * 0.68, { b: !soft, soft, z: soft ? 12 : 13, al: "right", halo: C.stage });
     let a = x[0];
     const W1 = toward("cw" + q.v.id, full);
     q.by.forEach((n, k) => {
@@ -205,23 +222,26 @@ function drawCalc() {
 /* What one person of working age stands for, layer by layer */
 function drawCross() {
   if (folkWait()) return;
-  const { first, now, P, name } = folkNow(),
+  const { first, now, P, name, code } = folkNow(),
+    kom = isKom(code),
     L = [...folkRows(now)].sort(
       (a, b) => LAGS.findIndex((_, k) => a.by[k] === Math.max(...a.by)) - LAGS.findIndex((_, k) => b.by[k] === Math.max(...b.by)),
     ),
     sum = (p, f = folkRows(p)) => add(f, (q) => q.n * q.v.one) / p.layers[2],
     mx = Math.max(...P.map((p) => sum(p))),
     sm = W < 640,
-    x0 = sm ? 128 : Math.max(210, W * 0.24),
+    x0 = sm ? (kom ? 158 : 128) : Math.max(210, W * 0.24), // a service that is not the kommune's has its payer after the name
     w = Math.min(W - x0 - (sm ? 14 : 190), 760),
     foot = H - 66,
-    top = sm ? 86 : 92,
+    top = (sm ? 86 : 92) + (kom && W < 1101 ? 36 : 0),
     k = (foot - top) / mx,
     tot = toward("cx", sum(now)),
     scale = tot / sum(now);
   let y = foot;
+  roughSm(kom, sm ? 10 : x0, top - 28);
   $("say").replaceChildren(
-    el("b", {}, name + ", " + now.y + ": " + krn(sum(now)) + " for hver person mellom 20 og 66 år"),
+    el("b", {}, name + ", " + now.y + ": " + (kom ? "om lag " : "") + krn(sum(now)) + " for hver person mellom 20 og 66 år" + (kom ? ROUGH : "")),
+    ...notAcc(code),
     "Høyden er hva tjenesten koster delt på dem i arbeidsfør alder. Fargen er alderen til dem som bruker den.",
     folkMark(),
   );
@@ -236,7 +256,7 @@ function drawCross() {
       a += ww;
     });
     if (h > 13) {
-      write(sn(q.v), x0 - 12, y + h / 2 + 4.5, { al: "right", b: 1, z: sm ? 12 : 13, halo: C.stage });
+      write(kom ? snWho(q.v) : sn(q.v), x0 - 12, y + h / 2 + 4.5, { al: "right", b: !(kom && WHO[q.v.who]), soft: kom && !!WHO[q.v.who], z: sm ? 12 : 13, halo: C.stage });
       if (!sm) write(krn((q.n * q.v.one) / now.layers[2]), x0 + w + 12, y + h / 2 + 4.5, { z: 13, soft: 1, halo: C.stage });
     }
     hitsX.push([

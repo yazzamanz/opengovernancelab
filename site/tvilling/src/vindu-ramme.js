@@ -135,6 +135,7 @@ async function drawWin(s, push, back) {
       save,
       st,
     ),
+    ...[helpNow(v.r?.e?.id)].filter(Boolean),
     el(
       "div",
       { class: "wb" },
@@ -181,6 +182,7 @@ async function drawWin(s, push, back) {
 /* To another work surface, with the same thing chosen there */
 function toSurf(id, r, map) {
   $("dlg").close();
+  if ($("rpro")?.hidden === false) protoShut(); // the window was opened from a prototype, and the reader goes on to another surface
   const go = () => {
     if (!r) return;
     const o = A.rows.find((q) => q.id === r.id) || A.rows.find((q) => q.name === r.name);

@@ -86,6 +86,7 @@ function body2(r, whole, A, A1) {
           )
         : el("h2", {}, r.name),
     ];
+  if (!whole && HELPAT[r.e?.id]) H.push(helpNow(r.e.id));
   if (money) {
     const k = A.riverAt(S.t);
     H.push(

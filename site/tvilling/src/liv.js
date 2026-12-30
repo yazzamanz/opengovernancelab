@@ -68,17 +68,27 @@ const popA = (y) => {
             : e.by
               ? LIFE[e.by].filter(([c]) => c !== "999A" && c !== "18-67").map(([c, n]) => [...ageSpan(c), n])
               : null,
-  /* Those who are born and those who die are in SSB's own projection: the children of the first year of age, and those of an age who are not there a year older the
-     year after. From 60 nearly nobody moves in or out. As a share of the first year. */
+  /* Those who are born are the children of the first year of age in SSB's projection of people. Those who die are SSB's own projection of deaths (14742, dodf), when
+     the pack has it. Without it they are worked out from those of an age from 60 who are not there a year older the year after, which is KI's count and some 6 % too
+     high in 2056 (#1393). As a share of the first year. */
   projOf = (by, y) => {
     const at = (i) =>
-        by === "birth" ? LIFE.pop[i + 1][0] : LIFE.pop[i].slice(60, 105).reduce((n, v, k) => n + v - LIFE.pop[i + 1][61 + k], 0),
+        by === "birth"
+          ? LIFE.pop[i + 1][0]
+          : LIFE.dodf
+            ? LIFE.dodf[i]
+            : LIFE.pop[i].slice(60, 105).reduce((n, v, k) => n + v - LIFE.pop[i + 1][61 + k], 0),
       i = clamp(Math.round(y - LIFE.y), 0, LIFE.pop.length - 2);
     return at(i) / at(0);
   },
+  /* Where the deaths of a later year come from, in words */
+  deadFrom = () =>
+    LIFE.dodf ? "SSBs framskriving av dødsfall, tabell 14742" + (LIFE.src?.dodf?.[2] ? ", " + LIFE.src.dodf[2] : "") : "KIs utregning fra SSBs folketall",
   /* How many it happens to in a year. In a later year: as often at each age as today, with SSB's people of that year. Null when nobody has counted it. */
   evN = (e, y = LIFE.y) => {
     const D = distOf(e);
+    // A later year's deaths are SSB's own figure; this year's is the count
+    if (e.by === "dead" && LIFE.dodf && y !== LIFE.y) return LIFE.dodf[clamp(Math.round(y - LIFE.y), 0, LIFE.dodf.length - 1)];
     if (e.by === "birth" || e.by === "dead") return LIFE.n[e.n] * projOf(e.by, y);
     if (D) {
       const p0 = LIFE.pop[0],
@@ -113,6 +123,7 @@ const popA = (y) => {
     evIn(e) && evN(e) && ["kindergarten", "school", "upper_secondary", "university"].includes(e.use) ? evIn(e) / evN(e) : null,
   inTime = () => LIFE.y + 30,
   evGrow = (e, y = inTime()) => {
+    if (e.by === "dead" && LIFE.dodf) return (projOf("dead", y) - 1) * 100; // SSB's own growth, from this year's projection to that one's
     const f = distOf(e) ? evN : useV(e) ? evIn : null;
     return f ? (f(e, y) / f(e, LIFE.y) - 1) * 100 : null;
   },
@@ -198,7 +209,8 @@ const PERS = [
       t = L.reduce((x, v) => x + v, 0);
     return [(L[0] / t) * 100, k === "067+" ? "67 år og eldre" : k.replace(/^0+(?=\d-)/, "").replace("-", "–") + " år"];
   },
-  okN = (a) => (a < 17 ? null : LIFE.okon[a < 35 ? "17-34" : a < 67 ? "35-66" : "67+"]),
+  okAge = (a) => (a < 35 ? "17-34" : a < 67 ? "35-66" : "67+"),
+  okN = (a) => (a < 17 ? null : LIFE.okon[okAge(a)]),
   eierN = (a) => {
     const k = LIFE.eier.find(([c]) => {
       const [x, y] = ageSpan(c === "067+" ? "67+" : c);
@@ -219,7 +231,7 @@ const PERS = [
   penAt = (a) => atAge(FOLK.pen.rate, a),
   svcAt = (a) => FOLK.s.reduce((n, v) => n + atAge(v.rate, a) * v.one, 0),
   HOWL = "KI har valgt regnemåten: et helt liv slik det er i dag, alder for alder. Skatten er den direkte. Tallene er SSBs.",
-  HOWP = "KI har diktet opp personen. Tallene er SSBs for alle på samme alder.",
+  HOWP = "KI har diktet opp personen. Tallene er SSBs for alle på samme alder eller i samme aldersgruppe.",
   HOWE = "KI har valgt hendelsen, skrevet hva man trenger, og koblet den til tjenestene. Tallene er SSBs.";
 /* What one gives and gets, year by year, with a mark at an age */
 function lifeCurve(mark) {
@@ -384,9 +396,11 @@ function tellLiv(id, lev) {
         { class: "rne" },
         e.b.map((w) => el("li", {}, w)),
       );
-    if (lev === 1) return [el("small", {}, "Det jeg trenger"), need, chainB(n, "h"), burdenFacts(n), chosenBy(e), kib(HOWB, LDAY)];
+    if (lev === 1)
+      return [helpNow(e.id), el("small", {}, "Det jeg trenger"), need, chainB(n, "h"), burdenFacts(n), chosenBy(e), kib(HOWB, LDAY)];
     if (lev === 2)
       return [
+        helpNow(e.id),
         chosenBy(e),
         el("small", {}, "Det jeg trenger"),
         need,
@@ -408,6 +422,7 @@ function tellLiv(id, lev) {
         kib(HOWE, LDAY),
       ];
     return [
+      helpNow(e.id),
       el("h4", {}, "Det det krever"),
       burdenFacts(n),
       ...f.who.map(([w, K]) =>
@@ -445,14 +460,16 @@ function tellLiv(id, lev) {
   const [name, a, txt] = PERS[n],
     b2 = borN(a),
     ok = okN(a),
+    // SSB gives income and debt for three wide groups of ages, and not for one age
+    okWho = okAge(a) === "67+" ? "67 år og eldre" : okAge(a).replace("-", "–") + " år",
     left = LIFE.left[a],
     facts = fact([
       ["år", nf(a)],
       ["år igjen i snitt", nf(left, 1)],
       [b2[1] + " bor alene", b2[0] > 0.5 ? nf(b2[0]) + " %" : null],
       ["bor i egen eid bolig", eierN(a) ? nf(eierN(a)) + " %" : null],
-      ["median inntekt", ok ? krn(ok.inntekt) : null],
-      ["gjeld i snitt", ok ? krn(ok.gjeld_snitt) : null],
+      ["median inntekt, " + okWho, ok ? krn(ok.inntekt) : null],
+      ["gjeld i snitt, " + okWho, ok ? krn(ok.gjeld_snitt) : null],
     ]),
     walkB = el(
       "div",

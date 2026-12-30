@@ -21,7 +21,7 @@ SERVICE_USE = Table(
              Column("reckoned", "boolean", nullable=False, description="true for a group that is the difference between two of SSB's"), Column("links", "json", nullable=False, description="words, url and data_url: SSB's table and the extract that was read")))
 SERVICE_COST = Table(
     name=serviceuse.COST, sources=(SSB,), description="What a public service cost in all, and for one user: SSB's sum divided by SSB's number of users in the same year. An average, at the prices of that year.", key=("service",),
-    columns=(Column("service", nullable=False), Column("ordinal", "integer", nullable=False), Column("title", nullable=False), Column("one", nullable=False, description="what one user is called"), Column("many", nullable=False), Column("what", nullable=False, description="what is counted"),
+    columns=(Column("service", nullable=False), Column("ordinal", "integer", nullable=False), Column("provider", nullable=False, description="who gives the service by law: kommune, fylkeskommune or stat"), Column("title", nullable=False), Column("one", nullable=False, description="what one user is called"), Column("many", nullable=False), Column("what", nullable=False, description="what is counted"),
              Column("note", description="what a reader must know about the number"), Column("kroner", "integer", nullable=False), Column("year", "integer", nullable=False), Column("users_that_year", "integer", nullable=False), Column("kroner_for_one", "integer", nullable=False), Column("links", "json", nullable=False)))
 WORK_HOURS = Table(
     name=serviceuse.HOURS, sources=(SSB,), description="Hours worked in Norway by what the work is for, since 1970. SSB's industries, put together by this project.", key=("group", "year"),
@@ -46,5 +46,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("service use: no service has fewer than one user, or a cost of nothing", [c["service"] for c in cost if c["users_that_year"] < 1 or c["kroner"] <= 0] + [f"{u['service']} {u['age_from']}" for u in users if u["users"] < 0])
     build.check_none("service use: the age groups of a service follow each other and never overlap", [
         f"{a['service']} {a['age_from']}" for a, b in zip(users, users[1:]) if a["service"] == b["service"] and (a["age_to"] is None or a["age_to"] >= b["age_from"])])
+    build.check_none("service use: every service says who gives it: the kommune, the fylkeskommune or the state", [c["service"] for c in cost if c["provider"] not in serviceuse.PROVIDERS])
     build.check_none("service use: no group of industries has less than no hours", [f"{h['group']} {h['year']}" for h in hours if h["million_hours"] < 0])
     build.notes["service_use"] = {"made": True, "services": len(cost), "use_years": sorted({u["year"] for u in users}), "cost_years": sorted({c["year"] for c in cost}), "hours": [min(h["year"] for h in hours), max(h["year"] for h in hours)]}

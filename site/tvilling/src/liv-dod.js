@@ -20,12 +20,30 @@ const ARV = "l2019-06-14-21",
     ["Etter to uker", { day: 14 }],
     ["Etter to måneder", { day: 62 }],
   ],
-  /* The days that count: [what, days or null, words for the time, the law, the section, whether it concerns this family] */
+  /* The days that count: [what, days or null, words for the time, the law, the section, whether it concerns this family, another section].
+     Ten working days after the death fall on day 12 to 14, or later when there are public holidays (gravplassloven § 10). */
   dodDays = (s) =>
     [
-      ["Kremasjon, hvis dere velger det", 10, "10 virkedager", GRV, "10", s.day < 15],
+      [
+        "Begravelse eller kremasjon",
+        10,
+        s.day < 12 ? "Senest 10 virkedager etter dødsfallet" : "Fristen er i disse dager",
+        GRV,
+        "12",
+        s.day < 15,
+        "10",
+      ],
+      ["Urnen i jorden, hvis dere velger kremasjon", null, "Senest 6 måneder etter dødsfallet", GRV, "12", s.day < 183],
+      ["Søke om gravferdsstønad og båretransport", null, "Innen 6 måneder", FTRL, "22-13", s.day < 183],
       ["Velge hvordan arven gjøres opp", 60, "60 dager", ARV, s.way === "uskifte" ? "96" : "117", true],
-      ["De som har penger til gode, må si fra", null, "6 uker etter kunngjøringen", ARV, "102", s.way === "selv" && s.debt === false],
+      [
+        "De som har penger til gode, må si fra",
+        null,
+        "6 uker etter kunngjøringen",
+        ARV,
+        "102",
+        (s.way === "selv" || s.way === "uskifte") && s.debt === false,
+      ],
     ].filter((d) => d[5]);
 function dodRules(s) {
   const pair = s.who !== "barn",
@@ -81,7 +99,9 @@ function dodRules(s) {
       "stat-proklama-i-doedsbo",
       "Tingretten",
       [
-        [s.way == null ? null : s.way === "selv", "Dere gjør opp arven selv", ARV, "121"],
+        s.way === "uskifte"
+          ? [true, "Du overtar boet uskiftet", ARV, s.who === "samboer" ? "35" : "20"]
+          : [s.way == null ? null : s.way === "selv", "Dere gjør opp arven selv", ARV, "121"],
         [s.debt == null ? null : !s.debt, "Dere vet ikke hvor stor gjelden er", ARV, "121"],
       ],
       "Krav må meldes innen seks uker",
@@ -95,8 +115,10 @@ function dodRules(s) {
         [s.way == null ? null : s.way === "uskifte", "Du vil vente med å dele arven", ARV, "96"],
         ...(s.step ? [[s.okay, "Den dødes barn med andre sier ja", ARV, "15"]] : []),
         [s.day <= 60 || null, "Du sier fra innen 60 dager, eller retten gir mer tid", ARV, "96"],
+        [s.way === "uskifte" || null, "Du får ansvar for gjelden til den døde", ARV, s.who === "samboer" ? "35" : "20"],
+        [null, "Din egen gjeld gjør det ikke vanskeligere for dem den døde skyldte penger", ARV, "18"],
       ],
-      s.who === "samboer" ? "Du beholder bolig, innbo og bil" : "Du beholder det dere eide sammen",
+      s.who === "samboer" ? "Du beholder bolig, innbo og bil" : "Du beholder felleseiet, og deler senere",
     ),
     ruleOf(
       "retten",
@@ -195,7 +217,7 @@ FULL.dod = {
       ? "Legen melder dødsfallet. Dere trenger ikke gjøre noe."
       : un === 5
         ? "Vi kondolerer. Alle som må vite det, kan få beskjed nå. Dere bestemmer hvem."
-        : "Alt under er satt i gang av den ene meldingen. Det haster ikke. Vi passer på dagene.",
+        : "Alt under er satt i gang av den ene meldingen. Begravelsen har en frist. Resten kan vente litt.",
   first: (s) =>
     s.sent
       ? [
@@ -203,13 +225,13 @@ FULL.dod = {
           el(
             "ul",
             { class: "sdy" },
-            dodDays(s).map(([w, d, t, l, p]) =>
+            dodDays(s).map(([w, d, t, l, p, , q]) =>
               el(
                 "li",
                 {},
                 el("span", {}, w),
                 el("b", {}, d === 60 ? (s.day <= 60 ? nf(60 - s.day) + " dager igjen" : "Fristen er ute. Retten kan gi mer tid") : t),
-                parB({ l, p }),
+                q ? el("div", {}, parB({ l, p }), " ", parB({ l, p: q })) : parB({ l, p }),
               ),
             ),
           ),
@@ -237,7 +259,7 @@ FULL.dod = {
         ],
         (v, t) => fullSet({ way: v }, "Familien valgte: " + t.toLowerCase() + "."),
       ),
-      s.way === "selv"
+      s.way === "selv" || s.way === "uskifte"
         ? pick(
             "Vet dere hvor stor gjelden er?",
             s.debt,
@@ -327,5 +349,6 @@ FULL.dod = {
     "En løsning der bank, tingrett, Nav, Skatteetaten og Kartverket er med.",
     "Barnepensjon og gravferdsstønad som starter uten søknad.",
   ],
-  how: "KI har laget prototypen og gjort vilkårene i loven om til spørsmål. Den dekker ikke alle unntak. Familien er tenkt, og ingenting blir sendt eller lagret. Snakk med tingretten før dere velger på ordentlig.",
+  how: "KI har laget prototypen og gjort vilkårene i loven om til spørsmål. Den dekker ikke alle unntak. Familien er tenkt, og ingenting blir sendt eller lagret.",
+  advice: "Snakk med tingretten før dere velger på ordentlig.",
 };

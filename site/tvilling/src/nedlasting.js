@@ -293,6 +293,9 @@ const under1 = () => {
     if (typeof o.doc === "number") L.push(o.doc);
     else if (o.doc?.i != null) L.push(o.doc.i);
     for (const k of o.base2 || []) L.push(...(surf("tjenester").rows[k]?.base || []));
+    // In Min kommune a law or a regulation keeps its document as di, and a service the row of the service as svc (issue #1322)
+    if (typeof o.di === "number") L.push(o.di);
+    L.push(...(o.svc?.base || []));
     const i = o.i ?? (o.owner ? formAt(o) : null);
     if (i != null) isRule(i) ? L.push(i) : L.push(...(under1().up.get(i) || []));
     return [...new Set(L)].filter(isRule);
@@ -408,7 +411,8 @@ async function pack() {
       return T.length && T.join() !== lawN2(a) ? [[a, T]] : [];
     }),
     st = el("p", { role: "status", class: "soft" }),
-    name = slug(surfN(A.id) + " " + autoName()).slice(0, 60),
+    // Rows ticked by hand are named as such: the search now may not be the one they were found by (issue #1323)
+    name = checked.size ? slug(surfN(A.id)).slice(0, 48) + "-" + n + (n === 1 ? "-valgt" : "-valgte") : slug(surfN(A.id) + " " + autoName()).slice(0, 60),
     on = { text: direct.size > 0, under: under.size > 0, notes: direct.size > 0 },
     out1 = new Set(),
     bad = new Set(),
@@ -675,7 +679,11 @@ async function pack() {
         el("h2", {}, nf(n) + (n === 1 ? " rad" : " rader") + " fra " + surfN(A.id)),
         el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk"),
       ),
-      filterW().length ? el("p", { class: "soft" }, filterW().join(" · ")) : null,
+      checked.size
+        ? el("p", { class: "soft" }, nf(n) + " valgt for hånd")
+        : filterW().length
+          ? el("p", { class: "soft" }, filterW().join(" · "))
+          : null,
       body,
       meter,
       list,
@@ -685,7 +693,7 @@ async function pack() {
         "div",
         { class: "g3" },
         ...dl,
-        b("sheet", "Last ned til regneark", "Bare tabellen. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
+        b("sheet", "Last ned til regneark", "Kolonnene du ser, i samme rekkefølge. CSV som åpnes i Excel", () => saveFile(name + ".csv", sheet(), st)),
       ),
       st,
       el("details", {}, el("summary", {}, "Se begynnelsen av filen"), pre),

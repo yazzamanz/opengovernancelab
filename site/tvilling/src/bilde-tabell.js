@@ -1,7 +1,10 @@
 /* ---- The picture and the table under it move together. What is pressed in the picture is found again in the table: a thing that is a row is marked and brought into view,
    and a thing that is not a row (a ministry, a square, a service on the journey) leaves the rows that belong to it. The rest of the picture keeps what it shows, so this is
-   not a filter: it holds for the picture it was made in, stands in words over the table and is taken away there. ---- */
-let PK = null;
+   not a filter: it holds for the picture it was made in, stands in words over the table and is taken away there.
+   `how` says what was pressed, for a ministry or a service, so that a shared or saved view can find the same rows again (issue #1323). PKW is such a choice that waits
+   for the table of its surface. ---- */
+let PK = null,
+  PKW = null;
 const pkNow = () => (PK && PK.a === A.id && PK.v === S.view ? PK : null),
   /* The rows the table shows now */
   tabRows = () => {
@@ -15,6 +18,7 @@ function drawRows() {
   table();
 }
 function pkOff() {
+  PKW = null;
   if (!PK) return;
   PK = null;
   shown = 60;
@@ -22,11 +26,11 @@ function pkOff() {
   drawRows();
 }
 /* `rows`: what belongs to the thing that was pressed. With none of them in the table, the table stays as it is. */
-function pkSet(w, rows) {
+function pkSet(w, rows, how) {
   const has = new Set(vis),
     L = rows.filter((r) => has.has(r));
   if (!L.length || L.length === vis.length) return pkOff();
-  PK = { a: A.id, v: S.view, w, ids: new Set(L.map((r) => r.id)) };
+  PK = { a: A.id, v: S.view, w, ids: new Set(L.map((r) => r.id)), how };
   shown = 60;
   pills();
   drawRows();
@@ -81,16 +85,33 @@ function rowsOfUse(v) {
 function pkFrom(r) {
   if (!r) return;
   if (r.dep != null && r.ghost && String(r.id).startsWith("st"))
-    return pkSet(
-      depName(r.dep).replace(/departementet$/, "dep."),
-      A.rows.filter((x) => x.dep === r.dep),
-    );
+    return pkPut({ d: r.dep < 0 ? "-" : DEP[r.dep] });
   const v = r.lag?.k === "folk" && FOLK?.s.find((q) => q.n === r.lag.name);
-  if (v) return pkSet(v.n, rowsOfUse(v));
+  if (v) return pkPut({ u: v.n });
   const x = rowOf(r.win || (r.ghost ? null : r));
   if (x) seeRow(x, 1);
   else if (pkNow()?.ids) pkOff(); // it has no row here, and the rows of what was pressed before are not its own
 }
+/* The rows of a ministry or a service pressed in the picture, from what a view carries. False while the service figures are still on their way. */
+function pkPut(p) {
+  let w, rows;
+  // A name this build does not have (a ministry renamed or split) chooses nothing; it is not the rows without a ministry (QA, #1429)
+  const i = typeof p?.d !== "string" ? -2 : p.d === "-" ? -1 : DEP.includes(p.d) ? DEP.indexOf(p.d) : -2;
+  if (i > -2) {
+    w = depName(i).replace(/departementet$/, "dep.");
+    rows = A.rows.filter((x) => x.dep === i);
+  } else if (typeof p?.u === "string") {
+    if (!FOLK || FOLK.wait) return false;
+    const v = FOLK.s.find((q) => q.n === p.u);
+    if (v) [w, rows] = [v.n, rowsOfUse(v)];
+  }
+  PKW = null;
+  if (!rows) return false;
+  pkSet(w, rows, p);
+  return !!pkNow()?.ids;
+}
+/* The words of the choice, for the files, the download window and a shared link */
+const pkW = () => (pkNow()?.ids ? "Fra bildet: " + PK.w : null);
 /* The journey: where one stands is found in the table */
 let PKN = null;
 function pkNode(id) {

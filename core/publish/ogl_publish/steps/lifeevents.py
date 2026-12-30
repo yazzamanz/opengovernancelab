@@ -37,6 +37,9 @@ INFORMATION = ("person_and_family", "income_and_wealth", "employment", "home_and
 STAGES = ("outline", "full")
 MARKED = {k: f"life events: every row of {k} is unreviewed and says which model wrote it and when" for k in KINDS}
 WELL_MADE = "life events: every line has the fields of the contract"
+FEWER = "life events: no service is usual in an event with more people than SSB counts as its new recipients"
+# SSB's counts of the new recipients of one service in a year: no event with more people than that can have most of them send it in
+RECIPIENTS = {"nye-aap": "service_type:stat-arbeidsavklaringspenger-aap", "nye-ufoere": "service_type:stat-ufoeretrygd"}
 _MARKS = (
     Column("written_on", nullable=False, description="the day the model wrote the row (YYYY-MM-DD)"), Column("generated_by", "json", nullable=False, description="model and version"),
     Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
@@ -154,11 +157,25 @@ def _marks(line: Mapping[str, Any]) -> dict[str, Any]:
     return {k: line[k] for k in ("written_on", "generated_by", "review_status")}
 
 
+def _records(build: Build) -> dict[str, dict[str, Any]]:
+    """SSB's counts this build has read, by the name of the count."""
+    if SSB not in {i.name for i in build.inputs}:
+        return {}
+    return {r["id"].rsplit(":", 1)[1]: r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if line.strip() and (r := json.loads(line)).get("type") == COUNT}
+
+
+def _too_many(services: Iterable[Mapping[str, Any]], counts: Iterable[Mapping[str, Any]], records: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """The services marked usual in an event with more people in a year than SSB counts as the service's new recipients in all (issue #1392).
+    Most of the 199 161 adults in psychiatric care cannot apply for AAP each year when SSB counts 65 303 new recipients of it."""
+    most = {service: record["count"] for name, service in RECIPIENTS.items() if (record := records.get(name)) and record["count"]}
+    people = {row["life_event_id"]: row["count"] for row in counts}
+    return sorted(s["id"] for s in services if s["usual"] and s["service_type_id"] in most and people.get(s["life_event_id"], 0) > most[s["service_type_id"]])
+
+
 def _counts(build: Build, events: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
     """SSB's counts that an event names. One SSB gives no figure for, or that this build has not read, is left out and named in the note."""
-    if SSB not in {i.name for i in build.inputs}:
+    if not (records := _records(build)):
         return [], []
-    records = {r["id"].rsplit(":", 1)[1]: r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if line.strip() and (r := json.loads(line)).get("type") == COUNT}
     rows, without = [], []
     for line in events:
         if not line["count"]:
@@ -243,6 +260,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(replace(LIFE_EVENT_SERVICE, sources=sources_of(build, LIFE_EVENT_SERVICE, SERVICE)), services)
     build.add(replace(SIMPLIFICATION_PROPOSAL, sources=sources_of(build, SIMPLIFICATION_PROPOSAL, PROPOSAL)), proposals)
     counts, without = _counts(build, lines[EVENT])
+    build.check_none(FEWER, _too_many(services, counts, _records(build)))
     if counts:
         build.add(replace(LIFE_EVENT_COUNT, sources=sources_of(build, LIFE_EVENT_COUNT, EVENT)), counts)
     links = _links(build, services, proposals)

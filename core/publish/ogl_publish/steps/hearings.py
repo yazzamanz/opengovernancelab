@@ -31,7 +31,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.ids.citation import citation_names, other_spellings
+from ogl_ontology.ids.citation import cite_names, other_spellings
 
 from ..build import Build
 from ..tables import Column, Table
@@ -136,7 +136,9 @@ class Reader:
         for d in documents:
             if d["kind"] != "law":
                 continue
-            for rank, names in enumerate(citation_names("law", d["lov_id"], d["title"], d["short_title"])):
+            # A title read by the name in round brackets also past a second name in square ones: Lovdata titles Nav-loven "Lov om
+            # arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven) [Nav-loven]", and Prop. 32 L names the first (issue #1313).
+            for rank, names in enumerate(cite_names("law", d["lov_id"], d["title"], d["short_title"])[:2]):
                 for name in names:
                     if re.search(r"lov(?:en|a)?\b", name) and len(name) > 6:
                         for spelling in (name, *other_spellings(name)):

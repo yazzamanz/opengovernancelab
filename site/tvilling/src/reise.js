@@ -17,7 +17,7 @@ const RT = {
     fix: ["Forenklingsforslag", "Forslag", 2],
     pro: ["Prototype", "Prototyper", 3],
     evt: ["Livshendelse", "Hendelser", 4],
-    per: ["Person", "Personer", 4],
+    per: ["Tenkt person", "Tenkte personer", 4],
     seg: ["Mennesker", "Mennesker", 4],
     kom: ["Kommune", "Kommuner", 4],
     org: ["Organ", "Organer", 4],

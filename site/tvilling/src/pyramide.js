@@ -926,6 +926,14 @@ function refText() {
 const BYAI = " (laget av KI, ikke validert)",
   prOn = (c, rows) => c.pr && (!c.prIf || rows.some(c.prIf)),
   headW = (c, rows) => c.h + (c.ki ? BYAI : prOn(c, rows) ? " (funnet av et program, ikke validert)" : "");
+/* A spreadsheet takes the number raw, so that Excel can count with it, and its heading says the unit the table writes beside it (issue #1321).
+   u: the unit of the value the sheet writes, or a function that gives it. us: what the raw value is multiplied by to be in that unit (a share into per cent).
+   uw: [heading, (row) => word] for a word the table writes beside the number, such as «inn» or a group of users; it gets a column of its own after the number. */
+const colUnit = (c) => (typeof c.u === "function" ? c.u() : c.u) || "",
+  headU = (c, rows) => {
+    const u = colUnit(c);
+    return headW(u && !c.h.toLowerCase().includes(u.toLowerCase()) ? { ...c, h: c.h + ", " + u } : c, rows);
+  };
 /* The address of a row that a program can read: our own page for a law or a regulation needs a script, and the one under les/ does not. */
 const openLink = (r) => {
   const u = r.links?.find(Boolean) || "",
@@ -943,26 +951,8 @@ function context() {
       String(x ?? "")
         .replace(/\|/g, "/")
         .replace(/\s+/g, " "),
-    f = [
-      ["Periode", say(S.from) + " til " + say(S.t)],
-      ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
-      ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
-      ["Søk", S.q || "ingen"],
-      ...A.cols
-        .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
-        .map((c) => [c, fOf(c)])
-        .filter((x) => x[1])
-        .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
-      ...(A.measures
-        ? [["Tallet på kartet", A.measure().name + ", " + iso(S.t).slice(0, 4) + ". " + A.measure().note + " Kilde: " + A.measure().src[0]]]
-        : []),
-      ...focus().map((a) => [
-        "Forslag fra KI som er fulgt opp (ikke validert)",
-        a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
-      ]),
-      ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
-      ["Rader", nf(L.length) + (checked.size ? ", valgt for hånd" : ", hele utvalget")],
-    ];
+    f = chosen(L),
+    T = V.filter(tipOf);
   return [
     A.id,
     "# " +
@@ -977,8 +967,9 @@ function context() {
       A.src +
       "\n- Det KI har foreslått eller sortert, er laget av språkmodeller (" +
       MIXED +
-      ") og ikke validert av et menneske.\n- Tomme felt betyr at kilden ikke sier det, ikke at det er null." +
+      ") og ikke validert av et menneske.\n- Tomme felt og «–» betyr at kilden ikke sier det eller at det ikke gjelder raden, ikke at det er null. 0 i en telling betyr at vi ikke har funnet noen i dataene våre, ikke at det ikke finnes noen." +
       refText() +
+      (T.length ? "\n\n## Kolonnene\n" + T.map((c) => "- " + headW(c, L) + ": " + cell(tipOf(c))).join("\n") : "") +
       "\n\n## Rader\n| Navn | " +
       V.map((c) => headW(c, L))
         .concat("Lenke")
@@ -989,13 +980,49 @@ function context() {
       L.map(
         (r) =>
           "| " +
-          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.f ? c.f(r) : c.v(r))), openLink(r)].map(cell).join(" | ") +
+          [r.name + (r.ai && !A.mark ? BYAI : ""), ...V.map((c) => (c.zero && c.v(r) === 0 ? 0 : c.f ? c.f(r) : c.v(r))), openLink(r)].map(cell).join(" | ") +
           " |",
       ).join("\n") +
       "\n",
     L.length,
   ];
 }
+/* What the reader has chosen, and when, for both files (issue #1322): the period where the surface has one, the filters, the figure on the map and the rows. */
+function chosen(L) {
+  // Rows ticked by hand are what they are, whatever the filters are now. A choice in the picture is named, and the count says it (issue #1323).
+  const hand = checked.size > 0,
+    pk = !hand && pkNow()?.ids;
+  return [
+    ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
+    // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
+    // A surface that goes by the year says the years.
+    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
+    ...(hand
+      ? []
+      : [
+          ["Departement", S.dep === "" ? "alle" : depName(+S.dep)],
+          ["Typer", [...S.kinds].map((i) => A.kinds[i][0]).join(", ")],
+          ["Søk", S.q || "ingen"],
+          ...A.cols
+            .filter((c) => !c.role || (c.role === "dep" && S.dep === "") || c.role === "area")
+            .map((c) => [c, fOf(c)])
+            .filter((x) => x[1])
+            .map(([c, f]) => ["Filter på " + c.h.toLowerCase(), f.in ? f.in.join(", ") : fWords(c, f)]),
+        ]),
+    ...(pk ? [["Fra bildet", PK.w]] : []),
+    ...(A.measures
+      ? [["Tallet på kartet", A.measure().name + ", " + iso(S.t).slice(0, 4) + ". " + A.measure().note + " Kilde: " + A.measure().src[0]]]
+      : []),
+    ...(hand ? [] : focus()).map((a) => [
+      "Forslag fra KI som er fulgt opp (ikke validert)",
+      a.name(actOf(a)) + ". " + a.fact(actOf(a)) + " KI foreslår: " + a.ask,
+    ]),
+    ...(A.mark ? [["Hele flaten", A.mark[1] + " " + kiWords(A.mark[2] || undefined, A.mark[3])]] : []),
+    ["Rader", nf(L.length) + (hand ? ", valgt for hånd" : pk ? ", utvalget fra bildet" : ", hele utvalget")],
+  ];
+}
+/* What a column says of itself in its heading's tip: what it is, the year and the table. A column whose figure changes with the choice says it from that. */
+const tipOf = (c) => (c.ft ? c.ft() : typeof c.tip === "string" && c.tip ? c.tip : null);
 /* ---- Views with a name, and views to share. A view is what the reader has chosen: filters, columns, order, picture and period. It is kept in this browser, and it can be sent as a link. ---- */
 const HOMEURL = location.href.split("#")[0],
   FKEYS = ["kinds", "dep", "area", "q", "only", "place", "city", "cf", "focus"],
@@ -1015,8 +1042,16 @@ const pack64 = async (o) => {
       s = await new Response(z).text();
     if (s.length > 2e5) throw 0;
     const o = JSON.parse(s);
-    if (o?.i === EASY) await readyEasy();
-    if (!o || typeof o !== "object" || typeof o.s !== "object" || !(kOk(o) || surf(o.i))) throw 0;
+    if (!o || typeof o !== "object" || typeof o.i !== "string" || !o.s || typeof o.s !== "object") throw 0;
+    return o;
+  },
+  /* The surfaces that are loaded late (the journey, the workbench, the simplifications) are made first, then the view is checked against them.
+     A fresh browser has none of them yet (issue #1391). */
+  viewGate = async (o) => {
+    if (o.i === EASY) await readyEasy();
+    if (o.i === "borgerreisen") await lifeGate();
+    if (isImp(o.i)) await impGate(o.i);
+    if (!(kOk(o) || surf(o.i))) throw 0;
     return o;
   },
   /* A view of Min kommune names its kommune or kommuner by number, so that it is the same for whoever opens it (issue #1301) */
@@ -1061,9 +1096,18 @@ function viewNow(only) {
     o.s.money = s.money;
   } else o.f = 1;
   if (A.id === "min" && minAt) o.k = minAt.split(",");
+  /* The life event chosen in the picture of Borgerreisen (issue #1391). The part of the journey gives viewNow.ev when it comes (reise-rom.js). */
+  const e = !only && A.id === "borgerreisen" && viewNow.ev?.now();
+  if (e) o.e = e;
+  /* What was pressed in the picture, when it is a ministry or a service (issue #1323). Other choices in a picture do not follow the link, and the share menu says so. */
+  const pk = pkNow();
+  if (pk?.ids && pk.how) o.p = pk.how;
   return o;
 }
-const filterW = () =>
+/* A choice in the picture that a link or a saved view cannot carry */
+const pkGone = () => !!(pkNow()?.ids && !PK.how);
+/* noPk: leave out the choice in the picture, for a link it does not follow */
+const filterW = (noPk) =>
     [
       ...fltOn().map(([k, v]) => FN[k] + ": " + v.map((x) => fW(k, x)).join(", ")),
       ...A.cols
@@ -1073,6 +1117,7 @@ const filterW = () =>
       S.q ? "Søk: " + S.q : null,
       S.place ? "Kommune: " + (DATA.kom.rows.find((r) => r[0] === S.place)?.[1] || S.place) : null,
       S.only === "lit" ? "Endret i perioden" : null,
+      noPk ? null : pkW(),
       ...focus().map((a) => "KI-hypotese: " + a.name(actOf(a))),
     ].filter(Boolean),
   autoName = () => {
@@ -1114,7 +1159,7 @@ async function share(o0, name, words, n) {
   const [o, say] = forLink(o0),
     code = await pack64(o),
     url = HOMEURL + "#" + code,
-    where = surfN(o.i) + (kOk(o) ? ": " + nameOf(o.k) : "");
+    where = surfN(o.i) + (kOk(o) ? ": " + nameOf(o.k) : o.e && viewNow.ev?.name(o.e) ? ": " + viewNow.ev.name(o.e) : "");
   await copy(
     [
       name ? name + " (" + where + ")" : where,
@@ -1172,6 +1217,9 @@ function putView(o, name, mine) {
       if (!Object.keys(ok).length) delete store.flt[n];
     }
   }
+  if (id === "borgerreisen" && typeof o.e === "string") viewNow.ev?.want(o.e);
+  // The choice in the picture is made when the table of the surface is drawn (issue #1323)
+  PKW = o.p && typeof o.p === "object" && !Array.isArray(o.p) ? { a: id, p: o.p } : null;
   putView.hold = 1;
   open.shared = 1;
   (async () => {
@@ -1234,9 +1282,7 @@ async function route() {
   const h = location.hash.slice(1);
   if (h.startsWith("v-")) {
     try {
-      const o = await unpack64(h);
-      if (o.i === "borgerreisen") await lifeGate();
-      if (isImp(o.i || "")) await impGate(o.i);
+      const o = await viewGate(await unpack64(h));
       if (!A) open(o.i);
       putView(o);
     } catch {
@@ -1263,7 +1309,7 @@ function viewsMenu() {
     save = () => {
       const n = nm.value.trim();
       if (!n) return nm.focus();
-      const o = { n, ...viewNow(), w: filterW().slice(0, 6) },
+      const o = { n, ...viewNow(), w: filterW(pkGone()).slice(0, 6) },
         i = L.findIndex((x) => x.n === n && x.i === A.id);
       i < 0 ? L.unshift(o) : (L[i] = o);
       keep();
@@ -1276,7 +1322,7 @@ function viewsMenu() {
       placeholder: "Lim inn lenken her",
       oninput: async (e) => {
         try {
-          const o = await unpack64(e.target.value);
+          const o = await viewGate(await unpack64(e.target.value));
           p.hidePopover();
           putView(o);
         } catch {
@@ -1393,9 +1439,19 @@ function shareMenu() {
         ico(ic, 20),
         el("span", {}, el("b", {}, t), el("small", {}, s)),
       );
+  /* The count and the words are those the receiver will see: with the choice in the picture when the link carries it, without it when not (issue #1323) */
+  const gone = pkGone(),
+    n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
-    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(), vis.length)),
-    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(), S.only === "checked" ? null : vis.length)),
+    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
+    b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
+    gone
+      ? el(
+          "p",
+          { class: "soft pad" },
+          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+        )
+      : null,
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }
@@ -1437,9 +1493,11 @@ function folkTable() {
       .join("\n")
   );
 }
+/* The columns the reader has chosen, in their order, as in the file for AI (issue #1321). A row of a kommune or a bydel also has its number, as text. */
 function sheet() {
-  const V = A.cols.filter((c, i, L) => !c.mo && L.findIndex((q) => q.h === c.h) === i),
+  const V = shownCols().map((i) => A.cols[i]),
     L = checked.size ? A.rows.filter((r) => checked.has(r.id)) : tabRows(),
+    place = L.some((r) => r.code && (r.level === "k" || r.level === "b")),
     q = (x) => {
       let s = String(x ?? "");
       if (/^[=+\-@\t]/.test(s) && !/^-?[\d.,]+$/.test(s)) s = "'" + s;
@@ -1447,21 +1505,34 @@ function sheet() {
     },
     val2 = (c, r) => {
       const v = c.v(r);
+      /* Where the table shows no figure but a word, the sheet writes that word, and nothing for «–»: the value behind it may be a stand-in for sorting */
+      const w = c.f && typeof v === "number" && c.t !== "day" && !(c.zero && v === 0) ? String(c.f(r)) : ""; // a count of nought is a count (#1322)
+      if (w && !/\d/.test(w)) return w === "–" ? "" : w;
       return c.t === "day" && typeof v === "number"
         ? iso(v)
         : typeof v === "number"
-          ? String(v).replace(".", ",")
+          ? String(c.us ? +(v * c.us).toPrecision(12) : v).replace(".", ",")
           : c.f && v == null
             ? ""
             : v;
+    },
+    word = (c, r) => {
+      const v = c.v(r);
+      return v == null || v === "–" ? "" : c.uw[1](r) || "";
     };
   return (
     "\ufeff" +
     [
-      ["Navn", ...V.map((c) => headW(c, L)), "Lenke"],
+      [
+        "Navn",
+        ...(place ? [L.some((r) => r.level === "b") ? "Kommune- eller bydelsnummer" : "Kommunenummer"] : []),
+        ...V.flatMap((c) => [headU(c, L), ...(c.uw ? [headW({ ...c, h: c.uw[0] }, L)] : [])]),
+        "Lenke",
+      ],
       ...L.map((r) => [
         r.name + (r.ai && !A.mark ? BYAI : ""),
-        ...V.map((c) => (c === SOURCE ? srcName(r.links?.[1] || r.links?.[0] || "") : val2(c, r))),
+        ...(place ? [r.level === "k" || r.level === "b" ? String(r.code ?? "") : ""] : []),
+        ...V.flatMap((c) => [c === SOURCE ? srcName(r.links?.[1] || r.links?.[0] || "") : val2(c, r), ...(c.uw ? [word(c, r)] : [])]),
         r.links?.find(Boolean) || "",
       ]),
       ...(A.mark
@@ -1469,6 +1540,15 @@ function sheet() {
         : V.some((c) => c.ki) || L.some((r) => r.ai)
           ? [["Det som er merket KI: " + kiWords(WHEN, MIXED)]]
           : []),
+      // Under the rows, after an empty line, so that a spreadsheet still reads the first line as the headings (issue #1322)
+      [],
+      ["Om filen"],
+      ["Flate", surfN(A.id) + ": " + A.title],
+      ["Adresse", HOMEURL + "#" + A.id],
+      ["Hentet", readOn(A.src) || "Vi mangler dato for når opplysningene ble hentet."],
+      ...chosen(L),
+      ["Kilder", A.src],
+      ...(V.some(tipOf) ? [[], ["Kolonnene"], ...V.filter(tipOf).map((c) => [headU(c, L), tipOf(c)])] : []),
     ]
       .map((l) => l.map(q).join(";"))
       .join("\r\n")

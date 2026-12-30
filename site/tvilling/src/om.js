@@ -149,26 +149,25 @@ function omBody(t) {
         [
           "send",
           "E-post",
-          // The owner has given their address for the Norwegian page only, and the build takes it out of the English one (english.py)
-          OMAIL ? el("a", { href: "mailto:" + OMAIL }, OMAIL) : out("./", "The address is on the Norwegian page, under Om and Kontakt"),
-          !!OMAIL &&
-            el(
-              "button",
-              {
-                type: "button",
-                class: "btn",
-                onclick: async (e) => {
-                  const k = e.currentTarget;
-                  try {
-                    await navigator.clipboard.writeText(OMAIL);
-                    k.textContent = "Kopiert";
-                  } catch {
-                    k.textContent = "Marker og kopier";
-                  }
-                },
+          // The owner has given their address for both pages, in Norwegian and in English (privacy.OWN_ADDRESS)
+          el("a", { href: "mailto:" + OMAIL }, OMAIL),
+          el(
+            "button",
+            {
+              type: "button",
+              class: "btn",
+              onclick: async (e) => {
+                const k = e.currentTarget;
+                try {
+                  await navigator.clipboard.writeText(OMAIL);
+                  k.textContent = "Kopiert";
+                } catch {
+                  k.textContent = "Marker og kopier";
+                }
               },
-              "Kopier",
-            ),
+            },
+            "Kopier",
+          ),
         ],
         ["aud", "LinkedIn", out(LINKIN, "Jan Eivind Raa Danielsen")],
         ["insta", "Instagram", out("https://www.instagram.com/yazzamanz/", "@yazzamanz")],

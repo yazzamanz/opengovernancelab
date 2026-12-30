@@ -25,6 +25,9 @@ index or count is made per person.
 documented, so such a count is empty here and the page says that Stortinget gives no count. It is never read as
 "nobody" and never as "everybody".
 
+**The committee is the committee.** The case names the committee Stortinget gives it to (issue #1364). Its rapporteur, a member of
+Stortinget, is not read: no field is made per person.
+
 **The consultation is not here.** No source says which of the ministries' consultations led to which proposal. The
 committees' own hearings are in ``steps/hearings.py``.
 """
@@ -64,6 +67,7 @@ STORTING_CASE = Table(
         Column("session", nullable=False, description="the newest session read whose list has the case; a case carried over is in two lists and is one case"),
         Column("reference", description="Stortinget's reference text for the case, naming its documents"),
         Column("procedure", description="the procedure, as Stortinget names it"),
+        Column("committee", description="the committee's name, as Stortinget writes it; empty when it names none or was not read (note law_cases.committee_read)"),
         Column("finished", "boolean", description="whether Stortinget marks the case as finished"),
         Column("summary", description="Stortinget's short text on what was decided, as written"),
         Column("url", nullable=False, description="the case's page at stortinget.no, for a person to open"),
@@ -159,7 +163,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                           "alternative_to": vote.get("alternative_to")})
         cases.append({
             "id": case["id"], "title": case["title"], "case_type": case.get("case_type"), "session": case["session"], "reference": case.get("reference"),
-            "procedure": (case.get("procedure") or {}).get("name"), "finished": case.get("finished"),
+            "procedure": (case.get("procedure") or {}).get("name"), "committee": (case.get("committee") or {}).get("name") or None, "finished": case.get("finished"),
             "summary": (case.get("short_decision") or "").replace("\r\n", "\n").strip() or None, "url": CASE_URL.format(case["source_id"]),
             "documents": [{"kind": p.get("type_name"), "text": p.get("text"), "url": p.get("url")} for p in case.get("publications") or [] if p.get("type_name") != "referat"],
             "events": [{"step": e.get("step_name"), "code": e.get("code"), "date": e["date"]} for e in case["events"] if e.get("date")],
@@ -192,7 +196,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     else:
         in_sessions, with_case = set(), set()
     build.notes["law_cases"] = {
-        "sessions_read": sessions, "cases": len(cases), "cases_that_name_a_law_decision": sum(1 for c in cases if c["law_decisions"]),
+        "sessions_read": sessions, "cases": len(cases),
+        # Records from a connector older than issue #1364 have no committee field: then an empty committee says nothing.
+        "committee_read": all("committee" in c for c in newest.values()), "cases_without_a_committee": sum(1 for c in cases if not c["committee"]), "cases_that_name_a_law_decision": sum(1 for c in cases if c["law_decisions"]),
         "law_decisions_named": len({d["law_decision_id"] for d in unique}), "of_those_named_by_an_act_in_lovtidend": len({d["law_decision_id"] for d in unique if d["act_id"]}),
         "law_decisions_named_by_more_than_one_act": more_than_one_act,
         "acts_whose_law_decision_is_of_a_session_read": len(in_sessions), "of_those_with_a_case": len(with_case),

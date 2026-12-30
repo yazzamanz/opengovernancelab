@@ -28,6 +28,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("coming_changes.json", "/patterns[]"): NOT_COPIED,
     ("coming_changes.json", "/rows[]/text"): NOT_COPIED,
     ("doc/", "/section_comments/*[]"): WITH_ITS_MARK,
+    # the first list of possible duties: a program's candidates, read by fixed word rules and not reviewed (steps/duties.py); krav.json p has them (issue #1359)
+    ("duties.json", "[]"): ("krav.json p",),
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
     ("form_links.json", "[]/repeal"): NOT_COPIED,

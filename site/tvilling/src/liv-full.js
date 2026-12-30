@@ -49,13 +49,13 @@ const fullSet = (o, t) => {
     nei: "Passer ikke nå",
   },
   fullWord = (st) => (st === "lege" ? FP.wait : FP.words?.[st] || SWORD[st]);
+/* The paragraph opens in the window over the prototype, which stays as it was: the answers are still there when the window is shut (issue #1398) */
 async function toLaw(l, p) {
   const i = docOf(l);
   if (i == null) return;
   const F = await readLaw(i),
     j = F ? secAt(i, p) : -1;
-  protoShut();
-  ride(j >= 0 ? "p" + i + "." + j : "d" + i);
+  return bigWin({ t: "law", k: l, at: j >= 0 ? F.s[j][3] : undefined });
 }
 const parB = (c) =>
     !c.l
@@ -131,6 +131,7 @@ function fullMe(R) {
   return [
     el("h3", { tabindex: "-1" }, FP.me),
     el("p", {}, FP.intro(FS, un.length)),
+    FP.advice ? el("p", { class: "tip" }, FP.advice) : null, // in sight, and not only behind AI's mark
     FS.sent && un.length
       ? el(
           "button",
@@ -337,7 +338,7 @@ function fullDraw(B) {
     el(
       "header",
       {},
-      el("div", {}, el("small", {}, "Prototype"), el("h2", { tabindex: "-1" }, fixAt(PRO.i)[0])),
+      protoTop(fixAt(PRO.i)[0]),
       notReal(),
       el(
         "span",
@@ -359,7 +360,6 @@ function fullDraw(B) {
           ),
         ),
       ),
-      el("button", { type: "button", class: "shut", onclick: protoShut }, "Lukk"),
     ),
     el(
       "div",

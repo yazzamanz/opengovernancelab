@@ -958,10 +958,12 @@ def eu_changes(request: Request) -> Answer:
 def pending_bills_of(db: sqlite3.Connection) -> dict[str, Any]:
     """The bills on their way through Stortinget, each with its documents and dated events, planned ones too. Which step a bill is at is for the reader's own clock."""
     rows = []
-    for r in db.execute('SELECT b.*, c.title, c.reference, c.url, c.session, c.documents, c.events FROM "pending_bill" AS b JOIN "storting_case" AS c ON c.id = b.case_id ORDER BY b.case_id'):
-        rows.append({"case_id": r["case_id"], "state": r["state"], **{k: r[k] for k in ("title", "reference", "url", "session")}, **{k: json.loads(r[k]) for k in ("documents", "events", *HEARING_SIGNS)},
+    for r in db.execute('SELECT b.*, c.title, c.reference, c.url, c.session, c.committee, c.documents, c.events FROM "pending_bill" AS b JOIN "storting_case" AS c ON c.id = b.case_id ORDER BY b.case_id'):
+        rows.append({"case_id": r["case_id"], "state": r["state"], **{k: r[k] for k in ("title", "reference", "url", "session", "committee")}, **{k: json.loads(r[k]) for k in ("documents", "events", *HEARING_SIGNS)},
                      "may_concern_kommuner": bool(r["may_concern_kommuner"]), "review_status": r["review_status"]})
-    return {"sessions_read": _sessions_read(db), "bills": rows}
+    # Without it, an empty committee is not known to be one Stortinget left out (issue #1364).
+    committee_read = bool(manifest_of(db)["notes"].get("law_cases", {}).get("committee_read"))
+    return {"sessions_read": _sessions_read(db), "committee_read": committee_read, "bills": rows}
 
 
 def pending_bills(request: Request) -> Answer:

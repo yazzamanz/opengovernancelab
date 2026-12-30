@@ -21,7 +21,7 @@ ASKED = {"Blitt arbeidsledig": "ledig", "Samlivsbrudd": "brudd", "Økonomiske pr
          "Barn m/funksjonshemning": "syktbarn", "Pleietrengende nær fam.": "parorende", "Vold eller trusler": "vold"}  # SSB's words, and the page's life event: a tie AI made
 ASKED_OF = ["I alt", "18-24 år", "25-44 år", "45-66 år", "67+ år"]
 # Every table read here, for the list of sources
-TABLES = ("14740", "06913", "07902", "10325", "06990", "09203", "05540", "03781", "08145", "11828", "13086", "11742", "11730", "14787", "14070", "13826", "06071", "05854", "10914", "11628", "14821", "05742", "13702", "06726",
+TABLES = ("14740", "14742", "06913", "07902", "10325", "06990", "09203", "05540", "03781", "08145", "11828", "13086", "11742", "11730", "14787", "14070", "13826", "06071", "05854", "10914", "11628", "14821", "05742", "13702", "06726",
           "14454", "09659", "09660", "05703", "06683", "13586", "13762", "13790", "14597", "13765", "13793", "14616", "13768", "13796", "14619", "13767", "13795", "14618", "13766", "13794", "14617")
 FEW = 0.9  # a year with fewer figures than this share of the year before is one SSB has not finished
 
@@ -85,6 +85,17 @@ def residents(web: Web) -> dict[str, Any]:
             "src": ["SSB, tabell 14740: framskrevet folkemengde, hovedalternativet", STATBANK + "14740"], "updated": about.get("updated")}
 
 
+def dying(web: Web, people: dict[str, Any]) -> list[int]:
+    """SSB's own projection of deaths in a year (14742, the whole population, main alternative), for the years of the projection of people. Issue #1393: worked out here
+    from those missing a year later, it came out 5.8 % too high in 2056."""
+    years = [str(people["y"] + i) for i in range(len(people["m"]))]
+    cells = web.ssb("14742", InnvandrLandbakgr=["00"], Framskriv=["MMM"], ContentsCode=["Dode"], Tid=years)
+    deaths = [cells.get(("00", "MMM", "Dode", year)) for year in years]
+    if None in deaths:
+        raise SourceError("SSB table 14742 has no projected deaths for every year of 14740")
+    return deaths
+
+
 def happened(web: Web) -> dict[str, list[int | None]]:
     """How many per cent of grown-ups say that it happened to them in the last twelve months: all, and four groups of age. SSB asked in 2020 and 2021, and has it in a table to an article alone."""
     page = web.text(ARTICLE_TABLE)
@@ -137,6 +148,8 @@ def life(web: Web, people: dict[str, Any]) -> dict[str, Any]:
     read.src["enk"] = read.src["foretak"]
     looking = newest("ledig", "14454", **both, Alder=["15-74"], ArbSokNAV=["_T", "01", "02", "03"], ContentsCode=["Arbeidsledige"])
     said = happened(web)
+    deaths = dying(web, people)
+    read.src["dodf"] = ["SSB, tabell 14742: framskrevne dødsfall, hovedalternativet", STATBANK + "14742", f"{people['y']}–{people['y'] + len(deaths) - 1}"]
     read.src["neg"] = ["SSB, «Negative livshendelser: hvem rammes mest?», tabell 1", ARTICLE, "2020 og 2021"]
     numbers = {
         "fodt": one("fodt", "06913", Region=["0"], ContentsCode=["Levende"]),  # not the sum by the mother's age, which leaves out some
@@ -155,7 +168,7 @@ def life(web: Web, people: dict[str, Any]) -> dict[str, Any]:
         "bor": {age: [home["1", age, kind] + home["2", age, kind] for kind in order] for age in dict.fromkeys(age for _, age, _ in home)}, "born": [kinds[kind] for kind in order],
         "okon": {age: {"inntekt": purse[age, "MedianBtoInnt"], "gjeld_snitt": purse[age, "Gjeld"], "innskudd": purse[age, "MedianBankInns"]} for age in dict.fromkeys(age for age, _ in purse)},
         "skade": _list(hurt, "Ialt"), "vold": [[code.replace("80-151", "80+"), n] for code, n in _list(victim, "0-991", "0-151", "160-991")], "psyk": _list(patient, "Ialt"),
-        "giftalder": [wed[sex, kind] for sex in ("2", "1") for kind in ("01", "02", "03")], "n": numbers, "neg": said, "negy": read.src["neg"][2], "src": read.src}
+        "giftalder": [wed[sex, kind] for sex in ("2", "1") for kind in ("01", "02", "03")], "n": numbers, "dodf": deaths, "neg": said, "negy": read.src["neg"][2], "src": read.src}
 
 
 # The groups SSB asks: the variable, its codes with the page's name for each, the tables (content with life, meaning, loneliness), and what stands still.

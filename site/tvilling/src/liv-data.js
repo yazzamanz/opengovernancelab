@@ -57,7 +57,8 @@ const EVD = {
     F: ["Foretaket og hvem som styrer det", "Brønnøysundregistrene", "enterprise"],
   },
   HOW1 = { application: "s", automatic: "a", offer: "t", dispute: "k" },
-  /* The events in the order of a life; what each service asks: how, instead of which others, and what one must tell; what most people in the event must send in; the proposals */
+  /* The events in the order of a life; what each service asks: how, instead of which others, and what one must tell; what most people in some event must send in; the proposals.
+     What most must send in is also kept for each event (us; u is the words after its figure), since a service usual in one event is not usual in every other (#1392). */
   LIV = [],
   LORD = [],
   ASKS = {},
@@ -70,7 +71,7 @@ function readEvents(F) {
     if (!EVD[e.id]) continue; // an event the page does not know how to draw
     const [id, more] = EVD[e.id],
       p = e.p[0];
-    LIV.push({ ...e, w: asShown(e.w), k: asShown(e.k), ...more, n: more?.n, at: e.id, id, s: e.s.map((s) => s[0]) });
+    LIV.push({ ...e, w: asShown(e.w), k: asShown(e.k), ...more, n: more?.n, at: e.id, id, s: e.s.map((s) => s[0]), us: e.s.filter((s) => s[4]).map((s) => s[0]) });
     for (const [s, how, alt, L, most] of e.s) {
       ASKS[s] = { how: HOW1[how], alt: alt ? String(alt) : "", know: L.map((c) => know[c]) };
       if (most) MOST.add(s);

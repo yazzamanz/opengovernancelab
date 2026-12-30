@@ -14,6 +14,8 @@ const HOWS =
   },
   /* Every tenfold counts as much as the one before: a million hours is not a thousand times as important as a thousand */
   tens = (x, top) => clamp(Math.log10(1 + Math.max(0, x)) / top, 0, 1);
+/* What a year's count of a life event rests on: only what KI thinks most people in it must do, so it is never the most (#1392) */
+const usualOf = (r) => (r.liv0 != null ? ", hvis de fleste gjør det KI mener er vanlig" : "");
 function impWeigh(r) {
   const b = r.liv0 != null ? burden(r.liv0, 1) : null,
     hours =
@@ -165,7 +167,7 @@ function caseSurface(r) {
       [
         ["Nr. " + nf(r.place), "av " + nf(all.length) + " når KI veier dem", null, "sol"],
         r.n ? [about(r.n), "mennesker i året", null, "guide"] : null,
-        r.hours ? [about(r.hours), "timer med skjemaer i året, på det meste", null, "form"] : null,
+        r.hours ? [about(r.hours), "timer med skjemaer i året" + usualOf(r), null, "form"] : null,
         r.err.length ? [nf(r.err.length), r.err.length === 1 ? "mulig feil i reglene" : "mulige feil i reglene", null, "law"] : null,
       ].filter(Boolean),
     cols: [
@@ -489,9 +491,9 @@ async function caseText(r) {
     "Tallene",
     r.n ? "- Mennesker i året: " + about(r.n) + " (SSB" + (caseSsb(r) ? ", " + caseSsb(r)[1] : "") + ")" : null,
     r.hours
-      ? "- Timer med skjemaer i året, på det meste: " + about(r.hours) + ". Tiden er medianen i Oppgaveregisteret, som gjelder bedrifter."
+      ? "- Timer med skjemaer i året" + usualOf(r) + ": " + about(r.hours) + ". Tiden er medianen i Oppgaveregisteret, som gjelder bedrifter."
       : null,
-    r.over ? "- Koordinering, gjentakelser og dobbeltsjekk i året, på det meste: " + about(r.over) : null,
+    r.over ? "- Koordinering, gjentakelser og dobbeltsjekk i året, hvis de fleste gjør det KI mener er vanlig: " + about(r.over) : null,
     "- KIs vekting: " +
       nf(r.w) +
       " av 100, nr. " +

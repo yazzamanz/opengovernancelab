@@ -21,7 +21,7 @@ const rows = { scrollTop: 0, clientHeight: 200,
 const $ = () => rows, S = { view: 0 }, FOLK = { s: [{ id: "school", n: "Grunnskole" }] }, HOLDS = { school: ["7", "9"] },
   RV = { direct: [] }, LIV = [], USESVC = {}, RG = { slug: new Map() }, graph = () => ({ then: (f) => f() }), docOf = (k) => k.slice(1), nodeId = (r) => r.id, nodeN = (id) => "Navn " + id,
   A = { id: "lover", rows: Array.from({ length: 200 }, (_, i) => ({ id: "d" + i, name: "Lov " + i, dep: i %% 4 })) },
-  depName = (d) => "Departement " + d, specOf = (r) => (r.t ? r : { t: "law", k: "l" + r.id.slice(1) });
+  DEP = Array.from({ length: 10 }, (_, i) => "Dep" + i), depName = (d) => "Departement " + d, specOf = (r) => (r.t ? r : { t: "law", k: "l" + r.id.slice(1) });
 let vis = [...A.rows];
 const table = () => {
   if (playing && table.id === A.id) return; // the pointer is over the table

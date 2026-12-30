@@ -76,37 +76,28 @@ const WT2 = {
       to = setTimeout(draw, 160);
     };
     draw();
-    const what = {
-        amended: "Endres",
-        change: "Endres",
-        new: "Ny",
-        added: "Ny",
-        repealed: "Oppheves",
-        ends: "Slutter å gjelde",
-        starts: "Begynner å gjelde",
-      },
-      com = L.k.map((c) =>
+    const com = L.k.map((c) =>
+      el(
+        "article",
+        { class: "ev" },
         el(
-          "article",
-          { class: "ev" },
-          el(
-            "h3",
-            {},
-            (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ",
-            c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten",
-          ),
-          el("p", {}, (what[c[1]] || "Endres") + ". ", el("span", { class: "soft", lang: langOf(c[3]) }, c[3] || "")),
-          c[4].map(([sy, wo]) =>
-            el(
-              "div",
-              { class: "new" },
-              el("p", { class: "soft", lang: langOf(sy) }, sy),
-              wo.map((p) => el("p", { lang: langOf(p) }, p)),
-            ),
-          ),
-          c[5] && ltUrl(c[5]) ? out(ltUrl(c[5]), c[6] || act2(c[5])) : null,
+          "h3",
+          {},
+          (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ",
+          c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten",
         ),
-      );
+        el("p", {}, (COMES[c[1]] || "Endres") + ". ", el("span", { class: "soft", lang: langOf(c[3]) }, c[3] || "")),
+        c[4].map(([sy, wo]) =>
+          el(
+            "div",
+            { class: "new" },
+            el("p", { class: "soft", lang: langOf(sy) }, sy),
+            wo.map((p) => el("p", { lang: langOf(p) }, p)),
+          ),
+        ),
+        c[5] && ltUrl(c[5]) ? out(ltUrl(c[5]), c[6] || act2(c[5])) : null,
+      ),
+    );
     const hist = L.h.map((a) => {
       const o = L.o[a[1]],
         own = x.act && x.act.replace(":", "/") === a[1];
@@ -171,6 +162,8 @@ const WT2 = {
       requestAnimationFrame(() => {
         const e = box.querySelector('[data-t="' + t + '"]');
         if (e) {
+          // The search stays at the top, and on a phone it takes three lines: the heading of the section comes to rest under it
+          e.style.scrollMarginTop = (e.closest("section[data-w]")?.querySelector(".tools")?.offsetHeight || 44) + 8 + "px";
           e.scrollIntoView({ block: "start" });
           e.classList.add("hit");
           setTimeout(() => e.classList.remove("hit"), 2600);
@@ -721,13 +714,13 @@ const WT2 = {
       name: r.name,
       src: [r.links[1], "Åpne saken i Stortinget"],
       facts: Z.facts(r)
-        .slice(0, 2)
+        .slice(0, 3)
         .concat([
           ["Hvor det er", r.st],
           ["Det neste", r.next ? Z.cols[2].v(r) + ", " + say(r.next[1]) : "Ikke fastsatt"],
         ]),
       go: [["Se det blant forslagene", "stortinget", r]],
-      raw: { forslag: { navn: r.name, nummer: r.ref, steg: r.ev, dokumenter: b[0], lover: b[1] } },
+      raw: { forslag: { navn: r.name, nummer: r.ref, komite: r.komite, steg: r.ev, dokumenter: b[0], lover: b[1] } },
       tabs: [
         [
           "gang",

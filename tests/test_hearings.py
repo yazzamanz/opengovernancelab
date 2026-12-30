@@ -97,6 +97,20 @@ SERVICES = [{"id": service, "label": service, **WROTE} for service in {s for _, 
 READER = Reader(LAWS, SERVICES, {"law:2005-06-17-64": DUTY_SECTIONS, "law:2005-05-20-28": DUTY_SECTIONS - 1})
 
 
+
+def test_a_bill_is_tied_to_a_law_by_the_name_in_round_brackets_also_when_the_title_ends_in_a_square_one():
+    """Issue #1313: Prop. 32 L names arbeids- og velferdsforvaltningsloven, and Lovdata's pack titles that law with a second name in square
+    brackets after it. Both titles are as the sources write them; the second bill is Prop. 34 L, which was tied already."""
+    laws = [{"id": "law:2006-06-16-20", "kind": "law", "lov_id": "2006-06-16-20", "short_title": "Nav-loven",
+             "title": "Lov om arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven) [Nav-loven]"},
+            {"id": "law:1995-02-24-12", "kind": "law", "lov_id": "1995-02-24-12", "title": "Lov om helligdager og helligdagsfred", "short_title": "Helligdagsfredloven"}]
+    reader = Reader(laws, [], None)
+    nav = reader.read("Endringer i arbeids- og velferdsforvaltningsloven (behandlingsansvar i arbeids- og velferdsforvaltningen)")["laws"]
+    holy = reader.read("Endringer i lov om helligdager og helligdagsfred  (unntak for kinoforestillinger)")["laws"]
+    assert [(law["document_id"], law["as_written"]) for law in nav] == [("law:2006-06-16-20", "arbeids- og velferdsforvaltningsloven")]
+    assert [law["document_id"] for law in holy] == ["law:1995-02-24-12"]
+    assert [law["document_id"] for law in reader.read("Lov om arbeids- og velferdsforvaltningen")["laws"]] == ["law:2006-06-16-20"]
+
 @pytest.mark.parametrize(("text", "concerns", "words", "services", "laws"), [
     ("La kommunene selv regulere konsum", True, ["kommunene"], [], []),
     ("Kommunal- og distriktsdepartementet sender på høring", False, [], [], []),                 # the name of a ministry is no sign

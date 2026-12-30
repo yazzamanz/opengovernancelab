@@ -73,7 +73,12 @@ function lifeSurface() {
         T
           ? [
               about(yr("sum")(T)),
-              "steg i året har alle til sammen " + (T.e.id === "dod" ? "ved " : "når de ") + low(T.name) + ". Det er flest, slik KI teller",
+              "steg i året har alle til sammen " +
+                (T.e.id === "dod" ? "ved " : "når de ") +
+                low(T.name) +
+                ". Det er flest av de " +
+                nf(L.length) +
+                " hendelsene med tall, slik KI teller: det KI mener de fleste må gjøre, ganget med SSBs tall",
               null,
               "form",
             ]
@@ -140,14 +145,16 @@ function lifeSurface() {
       }),
       {
         ...num("Om 30 år", "Demografi", (r) => evGrow(r.e)),
+        u: "%",
         f: (r) => (evGrow(r.e) == null ? "–" : sg(evGrow(r.e)) + " %"),
-        tip: "SSBs framskriving av folketallet, med samme bruk på hver alder som i dag.",
+        tip: "SSBs framskriving av folketallet, med samme bruk på hver alder som i dag. Dødsfall: " + deadFrom() + ".",
         wd: 112,
       },
       {
         h: "Lite fornøyd med livet",
         g: "Demografi",
         n: 1,
+        u: "%",
         v: (r) => (QOL ? lkNow(LKE[r.e.id], "liv") : null),
         f: (r) => (QOL && lkNow(LKE[r.e.id], "liv") != null ? nf(lkNow(LKE[r.e.id], "liv")) + " %" : "–"),
         off: 1,

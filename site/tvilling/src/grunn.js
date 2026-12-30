@@ -153,3 +153,38 @@ const hrefs = (d) =>
         "https://lovdata.no/dokument/" + (d[5] || (d[1] ? "SF" : "NL")) + (d[1] ? "/forskrift/" : "/lov/") + d[4].replace(/-0$/, ""),
       ]
     : [null, d[5] || null];
+/* ---- Help for the reader themselves (issue #1389). Someone who opens the event about violence, about mental distress or about a child who needs protection may be in it now, and
+   must meet the numbers to call wherever the event is shown, and never only a made-up service. Each number is as its own site gives it, read on 30 December 2026. ---- */
+const HELPNO = {
+    police: ["112", "Politiet, når det er fare", "https://www.politiet.no/kontakt-politiet/", "politiet.no"],
+    ambulance: ["113", "Ambulanse, når det står om liv", "https://www.helsenorge.no/hjelpetilbud-i-kommunene/legevakt/", "helsenorge.no"],
+    doctor: ["116 117", "Legevakten, hele døgnet", "https://www.helsenorge.no/hjelpetilbud-i-kommunene/legevakt/", "helsenorge.no"],
+    abuse: ["116 006", "Vold- og overgrepslinjen", "https://www.volinjen.no/", "volinjen.no"],
+    talk: ["116 123", "Hjelpetelefonen, hele døgnet", "https://mentalhelse.no/fa-hjelp/hjelpetelefonen/", "mentalhelse.no"],
+    child: ["116 111", "Alarmtelefonen for barn og unge, hele døgnet", "https://www.116111.no/", "116111.no"],
+  },
+  /* By the page's own name for the event (EVD), the first to call first */
+  HELPAT = {
+    vold: ["police", "abuse", "ambulance", "doctor"],
+    psyk: ["ambulance", "doctor", "talk"],
+    vern: ["police", "child", "ambulance"],
+  },
+  helpNow = (id) =>
+    HELPAT[id]
+      ? el(
+          "div",
+          { class: "helpnow", role: "note", "aria-label": "Hjelp nå" },
+          el("b", {}, "Gjelder det deg nå? Ring:"),
+          el(
+            "ul",
+            {},
+            HELPAT[id]
+              .map((k) => HELPNO[k])
+              .map(([no, who, url, site]) =>
+                el("li", {}, el("a", { href: "tel:" + no.replace(" ", "") }, no), el("span", {}, who + ". ", out(url, site))),
+              ),
+          ),
+        )
+      : null,
+  /* A search for one's own despair finds no row, and gives the numbers */
+  helpFor = (q) => (/selvmord|selvskad|ta livet|vil dø|suicid|self-harm/i.test(q || "") ? helpNow("psyk") : null);

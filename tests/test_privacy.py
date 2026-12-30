@@ -218,10 +218,36 @@ def test_each_kind_of_file_is_read(tmp_path: Path, file: str, text: str | None, 
     assert any(fault in f for f in privacy.folder_faults(tmp_path)), privacy.folder_faults(tmp_path)
 
 
-def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path):
-    """The owner chose to give it (28 December 2026). The door is open for that address in that file, and for nothing beside it."""
-    [(file, own)] = privacy.OWN_ADDRESS.items()
-    assert file == "tvilling/index.html"
+def _own_address_faults(own_address: dict[str, str], root: Path) -> list[str]:
+    """What the privacy check finds, with ``own_address`` as its rows, in the two pages and in places the address may not stand."""
+    own = own_address["tvilling/index.html"]
+    page = f'<a href="mailto:{own}">{own}</a>'
+    found = []
+    for where in ("tvilling/index.html", "tvilling/en.html", "index.html", "en.html", "tvilling/en/index.html", "les/index.html"):
+        path = root / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page, "utf-8")
+        found += [(where, f) for f in privacy.folder_faults(root)]
+        path.unlink()
+    return found
+
+
+def test_the_owners_address_stands_on_both_pages_of_tvilling_and_nowhere_else(tmp_path: Path, monkeypatch):
+    """The owner gave it for the Norwegian page (28 December 2026) and for the English one (30 December 2026)."""
+    assert sorted(privacy.OWN_ADDRESS) == ["tvilling/en.html", "tvilling/index.html"]
+    assert len(set(privacy.OWN_ADDRESS.values())) == 1, "both pages have the same address"
+    found = {where for where, _ in _own_address_faults(privacy.OWN_ADDRESS, tmp_path)}
+    assert found == {"index.html", "en.html", "tvilling/en/index.html", "les/index.html"}, sorted(found)
+    # A mutant without the English row: the check then refuses the English page, so the row is what lets it through.
+    mutant = {"tvilling/index.html": privacy.OWN_ADDRESS["tvilling/index.html"]}
+    monkeypatch.setattr(privacy, "OWN_ADDRESS", mutant)
+    assert "tvilling/en.html" in {where for where, _ in _own_address_faults(mutant, tmp_path)}
+
+
+@pytest.mark.parametrize("file", ["tvilling/index.html", "tvilling/en.html"])
+def test_the_owners_own_address_stands_in_the_contact_window_and_nowhere_else(tmp_path: Path, file: str):
+    """The owner chose to give it. The door is open for that address in those files, and for nothing beside it."""
+    own = privacy.OWN_ADDRESS[file]
 
     def faults(where: str, text: str) -> list[str]:
         path = tmp_path / where

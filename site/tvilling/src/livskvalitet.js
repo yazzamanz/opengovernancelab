@@ -291,6 +291,7 @@ function lkWin({ g, s }) {
               "section",
               { class: "card" },
               el("h3", {}, LIV[i].w),
+              helpNow(LIV[i].id),
               el("p", {}, el("span", { class: "soft" }, "Det jeg trenger: "), LIV[i].b.join(". ") + "."),
               el("p", {}, el("span", { class: "soft" }, "Forslaget: "), fixAt(i)[0] + ". " + fixAt(i)[1]),
               el(

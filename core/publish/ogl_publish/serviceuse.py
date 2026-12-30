@@ -15,23 +15,26 @@ USERS, COST, HOURS = "service_use", "service_cost", "work_hours"
 WEEKS = 52
 TOTAL = "nr23_6"
 
-# In the order a life meets them: what a reader calls the service, one user and several, what one user is, and what a reader must know about the number.
+# Who has the duty to give the service by law: the kommune, the fylkeskommune or the state (the state's health trusts and its universities and university colleges).
+# A national model's cost of a service the kommune does not give is never the kommune's cost (issue #1320).
+PROVIDERS = ("kommune", "fylkeskommune", "stat")
+# In the order a life meets them: who gives it, what a reader calls the service, one user and several, what one user is, and what a reader must know about the number.
 SERVICES: dict[str, dict[str, Any]] = {
-    "kindergarten": {"title": "Barnehage", "one": "barn", "many": "barn", "what": "Et barn med plass i barnehage. Kostnaden er kommunenes, med bygg og tilskudd til private barnehager.",
+    "kindergarten": {"provider": "kommune", "title": "Barnehage", "one": "barn", "many": "barn", "what": "Et barn med plass i barnehage. Kostnaden er kommunenes, med bygg og tilskudd til private barnehager.",
                      "note": "Det foreldrene betaler i kommunale barnehager, er med. For private barnehager er bare kommunens tilskudd med, ikke det foreldrene betaler. Omtrent halvparten av barna går i private."},
-    "school": {"title": "Grunnskole", "one": "elev", "many": "elever", "what": "En elev i kommunal grunnskole, med bygg og skoleskyss.", "note": "SSB har elevene etter trinn. Elevene på 1. trinn er regnet som 6 år, og så videre."},
-    "after_school": {"title": "SFO", "one": "barn", "many": "barn", "what": "Et barn på 6 til 9 år i kommunal skolefritidsordning.", "note": "Kostnaden gjelder alle barn i kommunal SFO, også de få som er eldre."},
-    "upper_secondary": {"title": "Videregående skole", "one": "elev", "many": "elever", "what": "En elev i videregående skole, med bygg og særskilt tilrettelegging.", "note": "Lærlinger og landslinjer er ikke med i kostnaden. Elevene går i alle slags skoler, og kostnaden er fylkeskommunenes."},
-    "university": {"title": "Universitet og høgskole", "one": "student", "many": "studenter", "what": "En student ved et universitet eller en høgskole i Norge. Alt det offentlige bruker på høyere utdanning, er delt på studentene.", "note": None},
-    "child_welfare": {"title": "Barnevern", "one": "barn eller ungdom", "many": "barn og unge", "what": "Et barn eller en ung person som fikk tiltak fra barnevernet i løpet av året. Kostnaden er kommunenes.",
+    "school": {"provider": "kommune", "title": "Grunnskole", "one": "elev", "many": "elever", "what": "En elev i kommunal grunnskole, med bygg og skoleskyss.", "note": "SSB har elevene etter trinn. Elevene på 1. trinn er regnet som 6 år, og så videre."},
+    "after_school": {"provider": "kommune", "title": "SFO", "one": "barn", "many": "barn", "what": "Et barn på 6 til 9 år i kommunal skolefritidsordning.", "note": "Kostnaden gjelder alle barn i kommunal SFO, også de få som er eldre."},
+    "upper_secondary": {"provider": "fylkeskommune", "title": "Videregående skole", "one": "elev", "many": "elever", "what": "En elev i videregående skole, med bygg og særskilt tilrettelegging.", "note": "Lærlinger og landslinjer er ikke med i kostnaden. Elevene går i alle slags skoler, og kostnaden er fylkeskommunenes."},
+    "university": {"provider": "stat", "title": "Universitet og høgskole", "one": "student", "many": "studenter", "what": "En student ved et universitet eller en høgskole i Norge. Alt det offentlige bruker på høyere utdanning, er delt på studentene.", "note": None},
+    "child_welfare": {"provider": "kommune", "title": "Barnevern", "one": "barn eller ungdom", "many": "barn og unge", "what": "Et barn eller en ung person som fikk tiltak fra barnevernet i løpet av året. Kostnaden er kommunenes.",
                       "note": "Det staten selv bruker på barnevern, er ikke med. Arbeidet med undersøkelser er med, også når det ikke blir tiltak."},
-    "gp_visit": {"title": "Besøk hos fastlegen", "one": "konsultasjon", "many": "konsultasjoner", "what": "Én konsultasjon hos fastlegen.", "note": "Kostnaden er for alle allmennlegetjenester, også legevakt, og det pasientene betaler, er med."},
-    "hospital": {"title": "Sykehus", "one": "pasient", "many": "pasienter", "what": "En person som ble behandlet for sykdom i kroppen i et offentlig helseforetak eller en privat institusjon i løpet av året, ikke ett besøk.",
+    "gp_visit": {"provider": "kommune", "title": "Besøk hos fastlegen", "one": "konsultasjon", "many": "konsultasjoner", "what": "Én konsultasjon hos fastlegen.", "note": "Kostnaden er for alle allmennlegetjenester, også legevakt, og det pasientene betaler, er med."},
+    "hospital": {"provider": "stat", "title": "Sykehus", "one": "pasient", "many": "pasienter", "what": "En person som ble behandlet for sykdom i kroppen i et offentlig helseforetak eller en privat institusjon i løpet av året, ikke ett besøk.",
                  "note": "Pasienter som bare var hos avtalespesialister, er ikke med. Kostnaden er helseforetakenes, også det de kjøper av andre. SSB sier ikke om tilskudd til avtalespesialister er med i den."},
-    "mental_health": {"title": "Psykisk helsevern for voksne", "one": "pasient", "many": "pasienter", "what": "En voksen som ble behandlet i psykisk helsevern i et offentlig helseforetak eller en privat institusjon i løpet av året.",
+    "mental_health": {"provider": "stat", "title": "Psykisk helsevern for voksne", "one": "pasient", "many": "pasienter", "what": "En voksen som ble behandlet i psykisk helsevern i et offentlig helseforetak eller en privat institusjon i løpet av året.",
                       "note": "Pasienter som bare var hos avtalespesialister, er ikke med. SSB sier ikke om tilskudd til avtalespesialister er med i kostnaden."},
-    "home_care": {"title": "Hjemmetjeneste", "one": "bruker", "many": "brukere", "what": "En person som får helse- og omsorgstjenester hjemme.", "note": "Boliger med personale hele døgnet er med, og de er en stor del av kostnaden. SSB teller alle under 67 år samlet."},
-    "nursing_home": {"title": "Sykehjem", "one": "beboer", "many": "beboere", "what": "En person på sykehjem eller en annen institusjon, med bygget.", "note": "SSB teller alle under 67 år samlet."},
+    "home_care": {"provider": "kommune", "title": "Hjemmetjeneste", "one": "bruker", "many": "brukere", "what": "En person som får helse- og omsorgstjenester hjemme.", "note": "Boliger med personale hele døgnet er med, og de er en stor del av kostnaden. SSB teller alle under 67 år samlet."},
+    "nursing_home": {"provider": "kommune", "title": "Sykehjem", "one": "beboer", "many": "beboere", "what": "En person på sykehjem eller en annen institusjon, med bygget.", "note": "SSB teller alle under 67 år samlet."},
 }
 # Which of SSB's industries stand together, and those taken out again. The rest is what is left of the total.
 GROUPS: dict[str, dict[str, Any]] = {

@@ -68,6 +68,7 @@ async function buildMin(c) {
         k,
         fid: id,
         val: v,
+        yr: f[7] ?? null, // the year the figure is for, as the build has it from SSB (issue #1322)
         mid: s ? s[2] : null,
         land: KMD.f[id].c,
         dev: v != null && s && s[2] ? ((v - s[2]) / Math.abs(s[2])) * 100 : null,
@@ -81,6 +82,23 @@ async function buildMin(c) {
       });
     }),
   );
+  /* The state's grant and its change: on the desk, and here as rows that can be found (issue #1320) */
+  if (M.g?.[0] != null) {
+    const gy = DATA.money.years.at(-1),
+      gl2 = [null, M.g[3] || null];
+    row("a-g-ramme", 0, "Rammetilskudd: penger fra staten i " + gy, {
+      temas: [ECON],
+      here: grantKr(M.g),
+      links: gl2,
+      spec: { t: "ramme", c },
+    });
+    row("a-g-endring", 0, "Rammetilskudd " + gy + ": endret fra regjeringens forslag i oktober", {
+      temas: [ECON],
+      here: grantChange(M.g),
+      links: gl2,
+      spec: { t: "ramme", c },
+    });
+  }
   const at = new Map(KOM.stid.map((s, j) => [s, j])),
     pg = new Set(KOM.page[i0]),
     fm = new Set(KOM.form[i0]),
@@ -264,6 +282,15 @@ async function buildMin(c) {
         wd: 170,
         tip: "Tallet kommunen har, eller hva vi har funnet hos den.",
         v: (r) => r.here,
+      },
+      {
+        h: "År",
+        g: G,
+        t: "text",
+        sv: 1,
+        wd: 100,
+        tip: "Året tallet gjelder for.",
+        v: (r) => (r.yr == null ? null : String(r.yr)),
       },
       n2("Verdi", (r) => r.val ?? null, fv, { ...off, tip: "Tallet, så du kan sortere og filtrere på det." }),
       n2("Midten", (r) => r.mid ?? null, fv, { wd: 120, tip: "Den kommunen som ligger i midten av kommuner på samme størrelse." }),
@@ -470,7 +497,22 @@ async function buildMin(c) {
         id: "jan",
         name: (L2) => nf(L2.length) + " regler endres før " + say(NY + 31),
         rows: (r) => r.kind === 3 && r.next != null && r.next <= NY + 30,
-        fact: (L2) => nf(L2.length) + " lover og forskrifter bak kommunens tjenester har vedtatte endringer.",
+        fact: (L2) => {
+          const [a, b] = janSplit(
+            c,
+            L2.map((r) => r.di),
+          );
+          return (
+            nf(a.length) +
+            " lover og forskrifter bak kommunale tjenester har vedtatte endringer" +
+            (b.length
+              ? ". " +
+                nf(b.length) +
+                " til står ikke bak en kommunal tjeneste" +
+                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(b.filter((d) => KOM.duty[d]).length)
+              : ".")
+          );
+        },
         read: "Nettsider, skjemaer og vedtaksmaler kan bli utdaterte.",
         ask: "Fordel dem på dem som har ansvaret, og sjekk egne forskrifter først.",
       },
@@ -722,7 +764,7 @@ function card(r, M, c, mode, kc, pick) {
   if (r.kind === 0) {
     out2.push(el("p", { class: "big" }, r.here));
     if (mode === "kort") {
-      const s = strip(M, r.fid);
+      const s = r.fid ? strip(M, r.fid) : null;
       if (s)
         out2.push(
           s,
@@ -736,7 +778,7 @@ function card(r, M, c, mode, kc, pick) {
         out2.push(
           el("div", { class: "kq" }, kibT("Forslag fra KI til spørsmål. Ikke kontrollert.", KMD.t[r.k].mark), el("span", {}, r.ask)),
         );
-    } else if (mode === "tid") out2.push(lineBig(M, r.fid));
+    } else if (mode === "tid") out2.push(r.fid ? lineBig(M, r.fid) : null);
     else out2.push(others(r, c, kc));
   } else if (r.kind === 1)
     out2.push(
@@ -1078,6 +1120,36 @@ Object.assign(WT2, {
       ],
     };
   },
+  async ramme(x) {
+    const M = await getKm(x.c),
+      g = M.g || [],
+      gy = DATA.money.years.at(-1),
+      r = KS.rows.find((r) => r.code === x.c && r.level === "k");
+    return {
+      r: null,
+      A,
+      type: "Penger fra staten",
+      name: "Rammetilskudd til " + komName(x.c) + " i " + gy,
+      src: g[3] ? [g[3], "Rundskrivet fra departementet"] : null,
+      facts: [],
+      raw: { kommune: komName(x.c), aar: gy, rammetilskudd_1000_kr: g[0] ?? null, endret_fra_forslaget_1000_kr: g[1] ?? null },
+      tabs: [
+        [
+          "om",
+          "Tallet",
+          0,
+          [
+            factList([
+              ["Rammetilskudd", grantKr(g) || "Ikke i dataene"],
+              ["Delt på innbyggerne", g[0] != null && r?.people ? nf((g[0] * 1000) / r.people) + " kr" : null],
+              ["Endret fra regjeringens forslag i oktober", grantChange(g)],
+            ]),
+            el("p", { class: "soft" }, "Skatt er ikke med, og heller ikke det staten deler ut i løpet av året."),
+          ],
+        ],
+      ],
+    };
+  },
   async lok(x) {
     const l = x.l;
     return {
@@ -1165,7 +1237,7 @@ QS.min = [
     n: "Alt",
     t: "Hva må kommunen vite og avgjøre nå?",
     who: "Kommunalledelse og folkevalgte",
-    a: "Tabellen har alt vi vet om kommunen. Filtrer og sorter, kryss av det bildet skal vise, og trykk for detaljer til høyre.",
+    a: "Tabellen har tallene, tjenestene, reglene og stedene vi har om kommunen, og pengene fra staten. Filtrer og sorter, kryss av det bildet skal vise, og trykk for detaljer til høyre.",
     view: "Kart",
     over: ["kold", "skole"],
     sort: "Skiller seg ut",

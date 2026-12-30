@@ -24,6 +24,8 @@ def _case(case_id=200251, decision="vedtak-202526-072", proposition="PRP20252026
         "id": case_id, "type": 3, "status": 1, "sak_sesjon": SESSION, "sak_nummer": 42,
         "tittel": "Endringer i privatskolelova", "henvisning": "Prop. 42 L (2025-2026), Innst. 372 L (2025-2026), Lovvedtak 72 (2025-2026)",
         "ferdigbehandlet": True, "kortvedtak": "Stortinget har vedtatt en endring.",
+        "komite": {"id": "KUF", "navn": "Utdannings- og forskningskomiteen", "respons_dato_tid": STAMP, "versjon": "1.6"},
+        "saksordfoerer_liste": [{"id": "XY", "fornavn": "En", "etternavn": "Ordfører", "parti": {"id": "A"}}],
         "publikasjon_referanse_liste": [
             {"eksport_id": None, "lenke_tekst": "Prop. 42 L (2025-2026)", "type": 1, "undertype": "proposisjon",
              "lenke_url": f"http://www.regjeringen.no/id/{proposition}"},
@@ -106,6 +108,15 @@ def test_the_documents_of_a_case_keep_stortingets_ids_and_the_proposition_keeps_
     assert case["publications"][2]["url"].startswith("https://www.stortinget.no/")
     assert case["provenance"]["source_url"].endswith("sak?sakid=200251&format=json")
     assert case["provenance"]["votes_source_url"].endswith("voteringer?sakid=200251&format=json")
+
+
+def test_the_committee_is_kept_by_id_and_name_and_its_rapporteur_is_not(tmp_path):
+    other = _case(200252)
+    del other["komite"]
+    _, cases, _, _ = _run(tmp_path, Source(cases={200251: _case(), 200252: other}, votes={}))
+    assert [c["committee"] for c in cases] == [{"id": "KUF", "name": "Utdannings- og forskningskomiteen"}, None]
+    said = json.dumps(cases, ensure_ascii=False)
+    assert "Ordfører" not in said and "saksordfoerer" not in said and '"XY"' not in said
 
 
 def test_events_keep_their_codes_in_stortingets_order_and_an_event_without_a_date_has_none(tmp_path):

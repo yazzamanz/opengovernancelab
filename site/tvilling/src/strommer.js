@@ -75,6 +75,8 @@ function sixSurfaces() {
     },
     actions: T.actions.filter((a) => ["bredt", "gamle", "nyttar"].includes(a.id)).map((a) => ({ ...a, found: null })),
   };
+  // The committee's name; "" when Stortinget names none; null when the build did not read it (issue #1364)
+  const komiteSaid = (c) => (c ? c : c === "" ? "Ingen komité oppgitt" : "Ikke lest inn");
   const step = { Lovforslag: ["Lagt fram", "law"], Komitebehandling: ["I komité", "reg"], Stortinget: ["Til debatt", "svc"] },
     bills = SIX.bills.map((b, k) => {
       const E2 = b[2].map((e) => [e[0], num(e[1]), e[2]]).sort((a, c) => a[1] - c[1]),
@@ -94,6 +96,7 @@ function sixSurfaces() {
         next,
         ev: E2,
         kom: b[3],
+        komite: b[6] ?? null,
         dep: -1,
         hits: E2.map((e) => e[1]),
         changed: next ? next[1] : null,
@@ -129,6 +132,7 @@ function sixSurfaces() {
       { h: "Hvor det er", v: (r) => r.st },
       { h: "Det neste som skjer", v: (r) => (r.next ? EV[r.next[0]] || r.next[2] : "Ikke fastsatt") },
       { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
+      { h: "Komité", v: (r) => komiteSaid(r.komite) },
       { h: "Kan angå kommuner", pr: 1, v: (r) => (r.kom ? "Ja" : "–") },
       { h: "Nummer", off: 1, v: (r) => r.ref },
       SOURCE,
@@ -142,6 +146,7 @@ function sixSurfaces() {
     facts: (r) => [
       ["Fra", r.kind ? "Stortingsrepresentanter" : "Regjeringen"],
       ["Nummer", r.ref],
+      ["Komité", komiteSaid(r.komite)],
       ...r.ev.map((e) => [EV[e[0]] || e[2], say(e[1])]),
     ],
     lists: () => [],
@@ -570,10 +575,11 @@ function sixSurfaces() {
       [nf(rows.reduce((n, r) => n + r.laws + r.regs, 0)), "lover og forskrifter", null, "reg"],
     ],
     cols: [
-      { h: bY("Budsjett {Y}"), n: 1, v: (r) => r.m.w, f: (r) => bn2(r.m.w) },
+      { h: bY("Budsjett {Y}"), n: 1, u: "kr", v: (r) => r.m.w, f: (r) => bn2(r.m.w) },
       {
         h: bY("Endring fra {Y-1}"),
         n: 1,
+        u: "%",
         v: (r) => (r.m.b ? growth(r.m.b, r.m.w) : null),
         f: (r) => (r.m.b ? grewBy(r.m.b, r.m.w, 1) : "Nytt"),
       },
@@ -694,10 +700,11 @@ function sixSurfaces() {
       group: (r) => (r.chap ? "Budsjettkapittel" : KIND[r.kind][0]),
       cols: [
         { h: "Type", v: (r) => (r.chap ? "Budsjettkapittel" : KIND[r.kind][0]) },
-        { h: bY("Kroner i {Y}"), n: 1, v: (r) => (r.chap ? r.w : null), f: (r) => (r.chap ? bn2(r.w) : "–") },
+        { h: bY("Kroner i {Y}"), n: 1, u: "kr", v: (r) => (r.chap ? r.w : null), f: (r) => (r.chap ? bn2(r.w) : "–") },
         {
           h: bY("Endring fra {Y-1}"),
           n: 1,
+          u: "%",
           v: (r) => (r.chap ? growth(r.b, r.w) : null),
           f: (r) => (r.chap ? (r.b ? sg(growth(r.b, r.w), 1) + " %" : "Nytt") : "–"),
         },
@@ -823,7 +830,7 @@ const LEV2 = {
   ],
   MEA = [
     ["share", "Arbeid i helse og omsorg", "% av alt arbeid", (a) => a.share, 1],
-    ["gap", "Statsbudsjettet mot handlingsregelen", "", (a) => a.gap, 1],
+    ["gap", "Mangler i statsbudsjettet (under null er penger til overs)", "", (a) => a.gap, 1],
     ["fundpp", "Oljefondet per innbygger", "mill. kr", (a) => a.fundpp, 1],
     ["room", "Igjen etter skatt per innbygger", "tusen kr", (a) => a.room, 0],
     ["bal", "Kraft til overs", "TWh i et vanlig år", (a) => a.bal, 0],
@@ -846,8 +853,19 @@ const LEV2 = {
     ["trade_war", "Handelskrig"],
     ["warmer", "Varmere verden"],
   ];
-/* Above nought the state uses more than the rule for the oil fund allows, below it less. The words say which, so no minus sign is needed. */
-const gapWord = (v) => (v > 0 ? "over" : "under") + " det handlingsregelen tillater";
+/* Above nought money is missing in the state budget once the rule's share of the oil fund is spent, below it money is left over (as on #simnorge,
+   sim_view.js). The words say which, so no minus sign is needed. The sign is read as the figure is shown, so 0,0 is never "til overs". */
+const gapSign = (v) => Math.sign(Math.round(v * 10)),
+  gapWord = (v) => (gapSign(v) < 0 ? "er til overs i statsbudsjettet" : "mangler i statsbudsjettet"),
+  gapRule = () => {
+    const r = SIX.sim.assumptions.flatMap((a) => a.values || []).find((x) => x.key === "fund_return")?.value;
+    return Number.isFinite(r) ? ", når " + nf(r, r % 1 ? 1 : 0) + " prosent av oljefondet er brukt" : "";
+  },
+  /* The key figure: "4,3 %" and what it means in that year */
+  gapSay = (v, y) =>
+    gapSign(v)
+      ? "av fastlandsøkonomien " + gapWord(v) + " i " + y + gapRule()
+      : "av fastlandsøkonomien: statsbudsjettet går opp i " + y + gapRule();
 const simSt = () => (store.sim ||= { plan: "base", world: "", event: "", mine: null });
 let simHeld = {};
 function simRun() {
@@ -915,13 +933,18 @@ const AS1 = {
   " ganger SSBs hovedbane": "Som SSBs hovedbane",
   " ganger i dag": "Som i dag",
 };
-const levWord = (k, v) => (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2];
+// Milliards of kroner a year. Under half a milliard it is said in millions, so that a small amount never reads as 0 (issue #1351).
+// Nothing chosen is "ingenting", and with no amount there are no words, so the line is left out.
+const MRD = " mrd. kr i året",
+  mrdYear = (v) =>
+    !Number.isFinite(v) ? "" : v <= 0 ? "ingenting" : (v < 0.5 ? nf(v * 1000, v < 0.01 ? 1 : 0) + " mill. kr" : nf(v, 1) + " mrd. kr") + " i året";
+const levWord = (k, v) => (LEV2[k][2] === MRD ? mrdYear(v) : (v === 1 && AS1[LEV2[k][2]]) || nf(v, LEV2[k][1]) + LEV2[k][2]);
 /* What is chosen, and from which year it ends up as something else */
 const planWord = (k) => {
   const L = simRun().plan.map((t) => t[k]),
     z = L.at(-1),
     i = L.findLastIndex((v) => v !== z) + 1;
-  return levWord(k, L[0]) + (L[0] === z ? "" : ", " + nf(z, LEV2[k][1]) + " fra " + simModel.TERMS[i]);
+  return levWord(k, L[0]) + (L[0] === z ? "" : ", " + (LEV2[k][2] === MRD ? mrdYear(z) : nf(z, LEV2[k][1])) + " fra " + simModel.TERMS[i]);
 };
 function simSurface() {
   const { START, END, YEARS } = simModel, // the first and the last year of the model
@@ -984,11 +1007,8 @@ function simSurface() {
         one("share", "av alt arbeid går til helse og omsorg", "svc"),
         [
           pc(v),
-          "av økonomien " +
-            gapWord(v) +
-            " i " +
-            (START + i) +
-            (Math.abs(v - b) > 1e-9 ? ". Dagens kurs: " + pc(b) + (b > 0 ? " over" : " under") : ""),
+          gapSay(v, START + i) +
+            (Math.abs(v - b) > 1e-9 ? ". Dagens kurs: " + pc(b) + (gapSign(b) ? " " + gapWord(b) : "") : ""),
           path.map((a) => a.gap),
           "in",
           i,
@@ -998,8 +1018,8 @@ function simSurface() {
     },
     cols: [
       { h: "Område", v: (r) => r.g },
-      { h: "Valgt nå", n: 1, wd: 230, v: (r) => simRun().plan.at(-1)[r.k], f: (r) => planWord(r.k) },
-      { h: "I dag", n: 1, wd: 230, v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
+      { h: "Valgt nå", n: 1, wd: 230, uw: ["Valgt nå i ord", (r) => planWord(r.k)], v: (r) => simRun().plan.at(-1)[r.k], f: (r) => planWord(r.k) },
+      { h: "I dag", n: 1, wd: 230, uw: ["I dag i ord", (r) => levWord(r.k, SM.today[r.k])], v: (r) => SM.today[r.k], f: (r) => levWord(r.k, SM.today[r.k]) },
       { h: "Kan velges fra", n: 1, off: 1, v: (r) => SM.LEVERS[r.k].min, f: (r) => nf(SM.LEVERS[r.k].min, 1) },
       { h: "Kan velges til", n: 1, v: (r) => SM.LEVERS[r.k].max, f: (r) => nf(SM.LEVERS[r.k].max, 1) },
     ],
@@ -1015,12 +1035,13 @@ function simSurface() {
     group: (r) => r.g,
     geo: ["old", "people", "rt"],
     over: ["oil", "hydro", "grid"],
-    facts: (r) => [
-      ["Område", r.g],
-      ["Valgt nå", planWord(r.k)],
-      ["I dag", levWord(r.k, SM.today[r.k])],
-      ["Endre", slider(r.k, "d")],
-    ],
+    facts: (r) =>
+      [
+        ["Område", r.g],
+        ["Valgt nå", planWord(r.k)],
+        ["I dag", levWord(r.k, SM.today[r.k])],
+        ["Endre", slider(r.k, "d")],
+      ].filter(([, v]) => v !== ""),
     lists: () => [],
     mark: [
       "Bygger på antakelser fra KI",

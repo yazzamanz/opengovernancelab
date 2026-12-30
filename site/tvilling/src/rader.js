@@ -169,6 +169,7 @@ function addAlts() {
         t: "num",
         star: 1,
         wd: 140,
+        u: "kr",
         v: (r) => (r.kind === 6 ? r.o.w : null),
         f: (r) => (r.kind === 6 ? bn2(r.o.w) : "–"),
       },
@@ -179,6 +180,7 @@ function addAlts() {
         sv: 1,
         t: "num",
         wd: 140,
+        u: "kr",
         v: (r) => (r.kind === 6 ? r.o.b || null : null),
         f: (r) => (r.kind === 6 && r.o.b ? bn2(r.o.b) : "–"),
       },
@@ -190,6 +192,7 @@ function addAlts() {
         t: "num",
         star: 1,
         wd: 130,
+        u: "%",
         v: (r) => (r.kind === 6 && r.o.b ? growth(r.o.b, r.o.w) : null),
         f: (r) => (r.kind === 6 ? (r.o.b ? sg(growth(r.o.b, r.o.w), 1) + " %" : "Nytt") : "–"),
       },
@@ -607,6 +610,7 @@ function addBills() {
     r.what = "Lovforslag: " + (BSTEP[o.st] || o.st).toLowerCase();
     r.links = o.links;
     r.ref = o.ref;
+    r.komite = o.komite; // searched too (tilstand.js)
     r.due = o.next ? o.next[1] : null;
     r.hits = r.due != null ? [r.due] : [];
   }
@@ -666,6 +670,7 @@ function addBills() {
       wd: 170,
       v: (r) => (r.bill ? (r.bill.kind ? "Stortingsrepresentanter" : "Regjeringen") : "–"),
     },
+    { h: "Komité", g: G, off: 1, sv: 1, t: "cat", wd: 200, v: (r) => (r.bill ? Z.cols.find((c) => c.h === "Komité").v(r.bill) : "–") },
     { h: "Nummer i Stortinget", g: G, off: 1, sv: 1, t: "text", wd: 190, v: (r) => (r.bill ? r.bill.ref : "–") },
   );
   const kp = E.kpis,
@@ -690,7 +695,7 @@ function addBills() {
     },
     sort: "Neste dato",
     asc: 1,
-    cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Fremmet av", "Departement"],
+    cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Komité", "Fremmet av", "Departement"],
     act: ["b-horing", "b-snart", "b-kom"],
   });
   QI.lovendringer.forslag = ["Forslag", "org"];

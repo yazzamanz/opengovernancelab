@@ -191,3 +191,11 @@ def test_the_page_keeps_a_proposal_apart_from_a_demand_in_force():
     assert block("KRE") == set(comingdemands.EFFECTS) and block("KRT") == {*comingdemands.STAGES, "over", "now"}
     assert "D = R.filter((r) => r.kind === 0)" in code, "what is coming is never counted with what is adopted since 2024"
     assert "Mulige endringer er ikke talt her." in code and "Bare områdene i bildet er gått gjennom." in code
+
+
+def test_a_duty_a_program_found_says_so_where_it_stands():
+    """Rule 4: rows of data/duties.json in krav.json p have no generated_by, and the page says a program found them and nobody has reviewed them."""
+    code = _krav()
+    assert "prog: !ai," in code[code.index("...KRAV.p.map("): code.index("...KRAV.c.map(")]
+    assert '["Funnet av", r.prog ? "et program. Ikke validert" : null]' in code
+    assert "Paragrafer der et program eller KI har funnet en mulig plikt for kommunen. Ikke validert." in code

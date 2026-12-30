@@ -342,7 +342,7 @@ function impSurface() {
         ["Hva KI mener er galt", r.wrong],
         ["Forslaget", r.fix && el("span", { lang: fixLang(r) }, r.fix)],
         r.n ? ["Gjelder", about(r.n) + " mennesker i året"] : [],
-        r.year ? ["I dag", "opptil " + about(r.year) + " steg i året"] : [],
+        r.year ? ["I dag", "om lag " + about(r.year) + " steg i året, hvis de fleste gjør det KI mener er vanlig"] : [],
         ["Digdir", r.sign],
         ["Neste steg", r.next],
       ].filter((f) => f[1]),
@@ -667,8 +667,8 @@ WT2.forb = async (x) => {
           el("h3", {}, "Hva er det verdt"),
           li(
             [
-              r.year ? "I dag tar det opptil " + about(r.year) + " steg i året. Målet er ett skjema for hver." : null,
-              hrs ? "Skjemaene tar opptil " + about(hrs) + " timer i året." : null,
+              r.year ? "I dag tar det om lag " + about(r.year) + " steg i året, hvis de fleste gjør det KI mener er vanlig. Målet er ett skjema for hver." : null,
+              hrs ? "Skjemaene tar om lag " + about(hrs) + " timer i året, hvis de fleste gjør det KI mener er vanlig." : null,
               r.err.length ? "Gjør " + nf(r.err.length) + " mulige feil i reglene rette." : null,
               r.svc.length
                 ? "Berører " +

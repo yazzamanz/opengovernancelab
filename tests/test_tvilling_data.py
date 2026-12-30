@@ -498,3 +498,40 @@ def test_the_answers_of_the_links_are_read_from_all_their_parts(tmp_path: Path):
     assert bodies._form_links(Source(tmp_path), forms) == {"https://a.example/skjema": "d", "https://b.example/skjema": "h"}
     (tmp_path / outsidelinks.STATUS_FILE).unlink()
     assert bodies._form_links(Source(tmp_path), forms) == {}
+
+
+def test_a_bill_names_its_committee_says_when_there_is_none_and_when_it_was_not_read(tmp_path: Path):
+    """Issue #1364: the last place of a bill's row in six.json."""
+    from ogl_publish.tvilling import lists
+
+    source = Source(tmp_path)
+    assert lists._committee_read(source) is False   # no bills at all
+    put(tmp_path / "data", "pending_bills.json", {"committee_read": True, "bills": []})
+    read = lists._committee_read(source)
+    assert read is True
+    assert [lists._committee(b, read) for b in ({"committee": "Finanskomiteen"}, {"committee": None})] == ["Finanskomiteen", ""]
+    put(tmp_path / "data", "pending_bills.json", {"bills": []})   # an older build: the committee was not read, so nothing is said of it
+    assert lists._committee({"committee": None}, lists._committee_read(source)) is None
+
+
+@pytest.mark.parametrize("read, committees, shown", [(True, ["Finanskomiteen", None], ["Finanskomiteen", ""]), (False, ["Finanskomiteen", None], [None, None])])
+def test_the_bill_rows_six_json_gets_end_with_the_committee(tmp_path: Path, read: bool, committees: list, shown: list):
+    """Issue #1364: the row write_six writes, place 6: the name, "" when Stortinget names none, null when the build did not read it."""
+    from ogl_publish.tvilling import lists
+
+    bill = {"title": "Lov", "reference": "Prop. 1 L", "events": [{"code": "FREMMET", "date": "2026-12-01", "step": "Lovforslag"}], "may_concern_kommuner": False, "url": "https://www.stortinget.no/x", "state": "in_storting"}
+    put(tmp_path / "data", "pending_bills.json", {"committee_read": read, "bills": [{**bill, "committee": c} for c in committees]})
+    rows = lists._bill_rows(Source(tmp_path))
+    assert [r[6] for r in rows] == shown and all(len(r) == 7 for r in rows)
+    assert rows[0][:6] == ["Lov", "Prop. 1 L", [["FREMMET", "2026-12-01", "Lovforslag"]], False, "https://www.stortinget.no/x", "in_storting"]
+    assert "bills = _bill_rows(source)" in Path(lists.__file__).read_text("utf-8")   # the rows write_six writes are these
+
+
+def test_the_first_list_of_duties_has_its_place(tmp_path: Path):
+    """QA's gate on 3133e98: krav.json p began to read data/duties.json (#1359), whose rows a program found and nobody has reviewed."""
+    put(tmp_path / "data", "duties.json", [{"id": "d1", "method": "rules", "review_status": "unreviewed"}])
+    source = Source(tmp_path)
+    source.read("duties.json")
+    said = {"ai": marks.of(source), "read": sorted(source.seen)}
+    assert marks.faults(tmp_path / "data", said) == []
+    assert [(r["file"], r["part"], r["generated_by"]) for r in said["ai"] if r["from"] == "data/duties.json[]"] == [("krav.json", "p", [marks.PROGRAM])]
