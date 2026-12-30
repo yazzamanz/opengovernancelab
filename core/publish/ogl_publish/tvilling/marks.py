@@ -32,7 +32,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("duties.json", "[]"): ("krav.json p",),
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
-    ("form_links.json", "[]/repeal"): NOT_COPIED,
+    ("form_links.json", "[]/repeal"): ("win.json forms.law",),  # the page writes "Funnet av et program, ikke validert" beside the words (issue #1306)
     ("kommune/", "/brief"): NOT_COPIED,
     ("kommune/", "/outlook[]/ties[]"): ("km.json o",),
     ("kommune/", "/own_sources[]"): NOT_COPIED,

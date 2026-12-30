@@ -65,6 +65,12 @@ const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(
       ? "https://lovdata.no/dokument/LTI/" + h
       : null,
   dn = (s) => (/^\d{4}-\d\d-\d\d$/.test(s || "") ? say(num(s)) : s || "");
+/* A deadline as the register writes it, month and day: "03-01" is 1 March, and a Norwegian reads it as 3 January (issue #1306) */
+const dayMonth = (d) => {
+    const m = /^(\d\d)-(\d\d)$/.exec(d);
+    return m && M[m[1] - 1] ? +m[2] + (EN ? " " : ". ") + M[m[1] - 1] : d;
+  },
+  oftenW = (t) => (t === 1 ? "Én gang i året" : t > 1 ? nf(t) + " ganger i året" : "Omtrent én gang på " + Math.round(1 / t) + " år");
 const linesOf = (t) => (t || "").split("\n").filter(Boolean),
   marked = (t, q) => {
     const s = (q || "").trim(),
@@ -107,7 +113,7 @@ function parBox(L, s, q, h = "h4") {
 /* A reference to a section: open it, and the words are there. */
 const LATE = new WeakMap();
 function refBox(ref, note, start, q) {
-  const [k, n, ti, tl, nm, url] = ref,
+  const [k, n, ti, tl, nm, url, gone] = ref,
     b = el("div", {}, el("p", { class: "soft" }, "Henter teksten …")),
     d = el(
       "details",
@@ -135,7 +141,27 @@ function refBox(ref, note, start, q) {
         const L = await lawFile(k),
           s = L && (L.s.find((x) => x[3] === tl && tl) || L.s.find((x) => String(x[0]) === String(n)));
         if (!L) {
-          b.replaceChildren(el("p", { class: "soft" }, "Teksten er ikke i dataene våre."));
+          b.replaceChildren(
+            ...[
+              el("p", { class: "soft" }, "Teksten er ikke i dataene våre. Navnet er slik registeret skriver det."),
+              // The words of the act that repeals it, found by a program. Without them nothing is said of a repeal (AGENTS.md, rule 5).
+              gone
+                ? el(
+                    "div",
+                    {},
+                    el("p", {}, "Funnet av et program, ikke validert: " + gone[0] + " (" + act2(gone[1]) + ") sier:"),
+                    el("blockquote", { lang: langOf(gone[2]) }, gone[2]),
+                    el(
+                      "p",
+                      {},
+                      gone[3] ? (num(gone[3]) > TODAY ? "Den begynner å gjelde " : "Den begynte å gjelde ") + dn(gone[3]) + ". " : "Vi vet ikke når opphevingen gjelder fra. ",
+                      out(gone[4] || ltUrl(gone[1]) || "https://lovdata.no/" + gone[1], "Les ordene hos Lovdata"),
+                    ),
+                  )
+                : null,
+              url ? out(url, "Åpne adressen hos Lovdata") : null,
+            ].filter(Boolean),
+          );
           return;
         }
         b.replaceChildren(

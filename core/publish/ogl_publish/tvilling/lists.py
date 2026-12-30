@@ -169,12 +169,18 @@ def _named(values: list[Any], *names: str) -> list[str]:
     return [v if isinstance(v, str) else next((v[name] for name in names if v.get(name)), "") for v in values]
 
 
+def _repeal(repeal: dict[str, Any] | None) -> list[Any] | None:
+    """``[the act that repeals, its number, the words, the day it is in force from or null, their address or null]``. A program found it, and nobody has checked it."""
+    return repeal and [repeal["act_short_title"] or re.sub(r"([^\W\d_]{5})\.$", r"\1", repeal["act_title"]), repeal["act_id"].replace("law:", "lov/").replace("forskrift:", "forskrift/"), repeal["words"], repeal["act_in_force_on"], repeal["lovdata_url"]]
+
+
 def _forms(source: Source, drawn_of: dict[str, int]) -> list[dict[str, Any]]:
     links = defaultdict(list)
-    for link in source.read("form_links.json"):
-        if link["to_document_id"]:
-            links[link["form_id"]].append([key(link["to_document_id"]), link["section_number"], None, tail(link["to_id"]) if link["to_kind"] == "section" else None,
-                                           link["to_document_short_title"] or link["to_document_title"], None])
+    for link in source.read("form_links.json"):  # a basis that is not in the data has the name the register writes, its address at Lovdata and the repeal a program found (issue #1306)
+        ours = link["to_document_short_title"] or link["to_document_title"]
+        links[link["form_id"]].append([link["to_document_id"] and key(link["to_document_id"]), link["section_number"], None,
+                                       tail(link["to_id"]) if link["to_kind"] == "section" else None, ours or link.get("title_as_written") or link.get("reference_as_written") or link["to_document_id"],
+                                       None if ours else link.get("target_url"), *([] if ours else [_repeal(link.get("repeal"))])])
     return [{"id": f["id"].split(":")[-1], "no": f["number"], "ask": f["asks_for"], "askw": f["asks_for_as_written"], "att": f["attachments"], "attw": f["attachments_as_written"],
              "who": f["audience_note"], "org": f["organisation_forms"], "ind": _named(f["industries"], "title"), "lang": f["languages"], "mp": f["minutes_paper"],
              "occ": [[o["kind"], o["application"] or o["event"], o["note"], o["gives"], o["times_per_year"], _named(o["deadlines"], "text", "name")] for o in f["occasions"]],

@@ -548,6 +548,8 @@ One line per table, route or export, so that pull requests that add one touch di
     the picture «Arbeidet» turns hours into årsverk with them, and where either is missing neither is written and the picture is not offered (issue #1316).
     `org.json` has the public bodies and their part in each rule and service, and with a pack SSB's group for each kommune (`kg`), the groups' names (`kn`) and which version of the groups it is (`kv`, null without a pack).
     `budsjett.json` has the budget lines behind each group. In `win.json` each source of a service (`tj[].src`) is `[title, address, kind]`, the kind being `service_type_source.source`.
+    Each legal basis of a form (`forms[].law`) is `[document or null, section number, null, place, name, address]`. One that is not in the data has the name the register writes (`title_as_written`), its address at Lovdata,
+    and a seventh field: null, or the repeal a program found, `[act, its number, the words, in force from or null, their address or null]`, which the page shows as not validated (issue #1306).
     The window of a service calls only a page of kind `own_page` or `tilskudd_no` the service's own page;
     a list of many services, such as Regel-IDE's, gets no button of its own, and the button then opens the service in the portal (issue #1324).
     `tj[].bb` is 1 when `has_basis` in `data/build_basis.json` is true for the service, and 0 otherwise (issue #1421).

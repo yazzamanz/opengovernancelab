@@ -580,8 +580,8 @@ const WT2 = {
             ulist(f.occ, (o) => [
               el("b", {}, [o[0], o[1]].filter(Boolean).join(": ")),
               o[2] ? " " + o[2] : "",
-              o[4] ? " " + nf(o[4]) + " ganger i året." : "",
-              o[5].length ? " Frist: " + o[5].join(", ") : "",
+              o[4] ? " " + oftenW(o[4]) + "." : "",
+              o[5].length ? " Frist: " + o[5].map(dayMonth).join(", ") + "." : "",
             ]),
             f.org.length ? [el("h3", {}, "Hvem det gjelder"), el("p", {}, f.org.join(", "))] : null,
             f.ind.length ? el("p", {}, "Næringer: " + f.ind.join(", ")) : null,
