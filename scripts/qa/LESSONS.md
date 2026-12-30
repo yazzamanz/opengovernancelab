@@ -750,3 +750,12 @@ Check:
 QA had called `bash scripts/qa/page_side.sh origin/main <PR>` all day. The script reads only its first argument, so it compared origin/main with itself and printed «page-side» for every PR. A review agent caught it. A re-check from each merge commit (`git diff --name-only M^1 M`) showed that the page PRs really were page-side. #1278 and #1234 were not: they change core/publish and core/connectors. They were merged with skip into a round that is gated in full anyway, so nothing went out unchecked.
 
 **Check:** page_side.sh now refuses anything but one argument (exit 2). Call it as `bash scripts/qa/page_side.sh <PR ref>`. Before naming a PR the carrier of a fast-lane publish, also list its files by hand (`git diff --name-only origin/main...<ref>`) and read the list.
+
+## 30 Dec 2026: the workbench script was not part of the gate
+
+#1467 changed `workbench_tasks.mjs` (the WB-J1 selector), and its own tests passed. It also made the lawyer's workbench always load every section of the law. QA read the selector change closely, but ran the script only at the round-seven gate. There WB-J1 and WB-J2 failed W-06. The copied text cites source [4], and KILDER has 3 rows. The live site passed both cases, so it was a new regression, caught after the freeze. That held publish 12 for a fix PR.
+
+**Check:**
+- Every gate runs `node scripts/workbench_tasks.mjs http://127.0.0.1:8974` against the served dist.
+- Compare the failures with the same cases on the live site: `--only <ids>` against https://forvaltningstvilling.no. A failure that is also live is older; note it, it does not hold the round.
+- Any PR that touches `site/portal/src/workbench*.js` or `scripts/workbench_tasks.mjs` gets the script run on a build before it is merged, not only at the gate.
