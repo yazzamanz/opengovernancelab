@@ -3,20 +3,20 @@
 Four inputs meet here: the drafts of kind ``ministry_issues`` (``--model-drafts``), which name the issues, why each matters and ways to solve it; what
 Stortinget has asked the government for; what each ministry's own budget proposal says; and the figures and quotes an
 issue may show besides (``ogl_publish.issuefacts``). The last three are kept in ``core/publish/sources``. They say where the words stand and hold none of them:
-``scripts/fact_words.py`` reads the pages before the build, and what it found stands beside each tie (issue #1103). A tie with neither proof nor a reason stops the build. An issue that rests on something the build does not hold is left out, and the notes say why.
+``scripts/fact_words.py`` reads the pages before the build, and what it found stands beside each tie (issue #1103); a fragment that has never fitted a source that was read stops the build, and one that fitted before is listed in the notes (issue #1287). A tie with neither proof nor a reason stops the build. An issue that rests on something the build does not hold is left out, and the notes say why.
 """
 
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from ..build import Build
 from .. import factwords
-from ..issuefacts import Facts, row_faults
+from ..issuefacts import WHY_TYPED_IN, Facts, row_faults
 from ..kommunebrief import marking_faults
 from ..ministry import MINISTRIES, TABLES as MINISTRY_TABLES
 from ..ministryissue import FEWEST, KIND, MOST, SIGNS, TABLE, Evidence, order, proof_faults, proofs, rows_of
@@ -67,6 +67,14 @@ def _letters(text: str) -> str:
 
 
 MARKING = "ministry issues: every row carries generated_by, review_status unreviewed and the AI mark"
+UNMATCHED = "ministry issues: every fragment a source row looks for has fitted one place in its source at least once"
+
+
+def unmatched(found: factwords.Words, rows: Iterable[Mapping[str, Any]], new: bool = True) -> list[str]:
+    """Each fragment of a row in ``core/publish/sources`` that a page or file that was read has no place for, with the row's id and the address (issue #1287).
+    With ``new`` those that have never fitted: a typo would else stand on the page as «not found», so they stop the build. Without, those whose
+    source has changed since they fitted: the page says «not found» and the notes list them to be mended, since someone else's edit must not hold the build."""
+    return [f"{r['id']}: {line}" for r in rows if r.get("find") and not factwords.faults(r) for line in found.unmatched(r, factwords.asked_at(r), new)]
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -85,6 +93,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [r["id"] for r in requests if not r["url"].startswith(STORTINGET)] + [r["id"] for r in proposals if not (r["url"].startswith(KUDOS) and r["page"] > 0)])
     facts = publishedguidance.rows_of(build.input(FACTS).path)
     build.check_none("ministry issues: every figure or quote beside an issue has its source and address, and says where it stands", [f"{r['id']}: {fault}" for r in facts for fault in row_faults(r)] + [i for i, n in Counter(r["id"] for r in facts).items() if n > 1])
+    build.check_none(UNMATCHED, unmatched(found, (*requests, *proposals, *facts)))
+    gone = unmatched(found, (*requests, *proposals, *facts), new=False)
     evidence = Evidence(build.rows, build.rows("document"), requests, proposals, Facts(facts, found))
     drafts_held = [d for d in drafts if not marking_faults(d) and d.get("ministry") in MINISTRIES]
     build.check_none("ministry issues: every tie to a source has the source's own words, an exact address at SSB or a reason why not", [(d["ministry"], faults) for d in drafts_held if (faults := proof_faults(d, evidence))])
@@ -99,6 +109,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     shown = [(f"{r['ministry']} {r['issue']}", *p) for r in rows for p in proofs(r)]
     build.check_none("ministry issues: everything a source is said to say has its proof beside it, or says why there is none", [(whose, name) for whose, name, proof, why in shown if proof not in factwords.PROOFS and why not in factwords.REASONS])
     build.notes[TABLE] = {"drafts": len(drafts), "shown": sum(r["listed"] for r in rows),
-                          "proof": {"ties": len(shown), **{kind: sum(proof == kind for _, _, proof, _ in shown) for kind in factwords.PROOFS}, "without": [f"{whose}: {name}: {why}" for whose, name, proof, why in shown if not proof], "typed_in": sorted({f"{r['ministry']} {r['issue']}: {f['id']}" for r in rows for f in (*r["sources"], *(f for t in r["topics"] for p in t["points"] for f in p["facts"])) if f["typed_in"]}), "laws_without_a_source": sum(len(r["laws"]) for r in rows)},
-                          "also_looked_at": sum(not r["listed"] for r in rows), "refused": refused, "reviewed": 0,
+                          "proof": {"ties": len(shown), **{kind: sum(proof == kind for _, _, proof, _ in shown) for kind in factwords.PROOFS}, "without": [f"{whose}: {name}: {why}" for whose, name, proof, why in shown if not proof], "typed_in": sorted({f"{r['ministry']} {r['issue']}: {f['id']}" for r in rows for f in (*r["sources"], *(f for t in r["topics"] for p in t["points"] for f in p["facts"])) if f["typed_in"]}), "typed_in_why": WHY_TYPED_IN, "laws_without_a_source": sum(len(r["laws"]) for r in rows)},
+                          "words_gone_from_source": gone, "also_looked_at": sum(not r["listed"] for r in rows), "refused": refused, "reviewed": 0,
                           "what_the_gate_does_not_see": "whether the issues are the right ones, whether a source is about the issue it is tied to, and whether a proposal is wise"}

@@ -74,11 +74,10 @@ def monthly_fees(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str
 
 
 def period(applied: str, year_starts: str) -> dict[str, str]:
-    """R11: the days a decision covers. On 1 August itself the regulation says nothing (V3). With no whole month left, it is the next year."""
+    """R11: the days a decision covers. On 1 August itself, in any year, the regulation says nothing (V3). It lasts to the first 31 July after that, so with no whole month left it is the next year, and an application long after the chosen year is for the year it came in."""
     start, asked = date.fromisoformat(year_starts), date.fromisoformat(applied)
-    first = start if asked <= start else _month(asked, 1)
-    year = start.year + (first > date(start.year + 1, 7, 31))
-    return {"from": first.isoformat(), "to": date(year + 1, 7, 31).isoformat()}
+    first = start if asked < start else asked if (asked.month, asked.day) == (8, 1) else _month(asked, 1)
+    return {"from": first.isoformat(), "to": date(first.year + (first.month > 7), 7, 31).isoformat()}
 
 
 def in_household(given: Mapping[str, Any]) -> bool:

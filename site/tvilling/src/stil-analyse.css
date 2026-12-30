@@ -1,0 +1,380 @@
+/* Analyser (analyse.js): the two axes in the left bar, and the report over the picture */
+#ana {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 16px 18px 26px;
+  background: var(--stage);
+  color: var(--ink);
+  scrollbar-width: thin;
+  z-index: 1;
+}
+#ana[hidden],
+#anap[hidden] {
+  display: none;
+}
+#stage.ana #views {
+  z-index: 2;
+}
+#stage.ana #say,
+#stage.ana #glyph,
+#stage.ana #zoom,
+#stage.ana #mapq,
+#stage.ana #lagb {
+  display: none !important;
+}
+.anh {
+  padding-right: 190px;
+}
+.anh h2 {
+  font-size: var(--t5);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+.anh p {
+  font-size: var(--t2);
+  margin: 3px 0 0;
+}
+.anf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  margin: 12px 0 10px;
+}
+.anf .chips {
+  margin: 0;
+}
+.ana2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ana2 .btn {
+  min-height: 34px;
+  padding: 3px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t2);
+}
+.anb.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+.anb figure {
+  margin: 0;
+  position: relative;
+  min-width: 0;
+}
+.anw {
+  font-size: var(--t1);
+  margin: 0 0 8px;
+}
+.anv {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  font-family: inherit;
+  touch-action: pan-y;
+}
+.anv text {
+  font-size: var(--t1);
+  fill: var(--soft);
+}
+.anv .an {
+  font-weight: 500;
+  fill: var(--ink);
+}
+.anv .nn {
+  fill: var(--soft);
+}
+.anv .nh {
+  font-size: var(--t2);
+  font-weight: 600;
+  fill: var(--ink);
+}
+.anv .tk {
+  font-variant-numeric: tabular-nums;
+}
+.anv .ha {
+  paint-order: stroke;
+  stroke: var(--stage);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.anv .gr {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.anv .ax0 {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+.anv .hit {
+  fill: transparent;
+}
+.anv .pt {
+  fill: var(--law);
+  fill-opacity: 0.5;
+  stroke: var(--stage);
+  stroke-width: 1;
+  transition: transform 0.35s linear;
+}
+.anv .pt.dim {
+  fill: var(--mute);
+  fill-opacity: 0.25;
+}
+.anv .pt.hot {
+  fill-opacity: 1;
+  stroke-width: 2;
+}
+.anv .pt.far {
+  fill-opacity: 0;
+  stroke: var(--law);
+  stroke-width: 2;
+}
+.anv .bn {
+  fill: var(--ink);
+  fill-opacity: 0.1;
+}
+.anv .fl,
+.anv .mdl {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.anv .ln {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.anv .ds {
+  stroke-dasharray: 2 6;
+}
+.anv .bd {
+  fill-opacity: 0.13;
+}
+.anv .bd.un {
+  fill-opacity: 0.24;
+}
+.anv .ed {
+  stroke: var(--stage);
+  stroke-width: 2;
+}
+.anv .nowl {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.anv .br {
+  fill: var(--law);
+}
+.anv .br.pale {
+  fill-opacity: 0.45;
+}
+.anv .wh {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.anv .mk {
+  stroke-width: 2;
+}
+.anv .sl {
+  stroke: var(--stage);
+  stroke-width: 2;
+}
+#anak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: var(--t1);
+  line-height: 1.4;
+}
+.lk {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.lk i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--c);
+  align-self: center;
+}
+.lk i.dot {
+  border-radius: 50%;
+}
+.lk i.bnd {
+  opacity: 0.45;
+}
+.lk i.ring {
+  background: none;
+  border: 2px solid var(--law);
+}
+.lk[hidden] {
+  display: none;
+}
+.lk i.lin {
+  height: 2px;
+  width: 16px;
+  border-radius: 0;
+}
+.lk i.wis {
+  width: 16px;
+  height: 9px;
+  border-radius: 0;
+  background: linear-gradient(var(--c), var(--c)) center / 100% 1.5px no-repeat;
+  border: solid var(--c);
+  border-width: 0 1.5px;
+}
+#anap {
+  position: absolute;
+  z-index: 3;
+  max-width: 280px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--t2);
+  line-height: 1.45;
+  box-shadow: 0 8px 24px #0005;
+  pointer-events: none;
+}
+#anap span {
+  display: block;
+}
+.ant h3 {
+  font-size: var(--t3);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.ant ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.ant li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--t2);
+  line-height: 1.45;
+}
+.ant p {
+  font-size: var(--t1);
+  margin: 0 0 14px;
+}
+.axis {
+  margin-bottom: 10px;
+}
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin: -4px 0 6px;
+  font-size: var(--t2);
+}
+.tries {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 6px;
+}
+.tries button {
+  font: inherit;
+  font-size: var(--t2);
+  line-height: 1.3;
+  text-align: left;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: none;
+  cursor: pointer;
+}
+.tries button:hover,
+.tries button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.tries .th {
+  flex: none;
+  width: 42px;
+  height: 28px;
+}
+@media (max-width: 760px) {
+  #ana {
+    position: relative;
+    inset: auto;
+    padding: 14px;
+  }
+  .anh {
+    padding: 46px 0 0;
+  }
+  #stage.ana {
+    height: auto !important;
+    overflow: visible;
+  }
+  #stage.ana #pic {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .ana2 .btn,
+  .anf .chip,
+  .swap {
+    min-height: 44px;
+  }
+  .ant {
+    margin-top: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anv .pt {
+    transition: none;
+  }
+}
+/* On paper there is only the report */
+@media print {
+  body:has(#stage.ana) {
+    background: #fff;
+  }
+  body:has(#stage.ana) :is(#top, #rail, #time, #tab, #det, #views, #toast, .grip, .ana2, .anf, #anst) {
+    display: none !important;
+  }
+  body:has(#stage.ana) :is(#app, #stage, #ana) {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  body:has(#stage.ana) #ana {
+    color-scheme: light;
+  }
+  .anb.wide {
+    display: block;
+  }
+  .anb figure {
+    break-inside: avoid;
+    margin-bottom: 18px;
+  }
+}

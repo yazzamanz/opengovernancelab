@@ -162,13 +162,15 @@ def test_ssb_is_never_asked_more_than_thirty_questions_a_minute(monkeypatch: pyt
     """QA on PR 1291: the job asked about 80 a minute. The clock is a false one, and every answer comes at once."""
     now, asked, answers = [0.0], [], Ssb()
 
-    def fetch(address: str, **_: Any) -> bytes:
+    def once(address: str, *_: Any) -> bytes:
         asked.append((urlsplit(address).netloc, now[0]))
         return answers.bytes(address)
     monkeypatch.setattr(web_module.time, "sleep", lambda seconds: now.__setitem__(0, now[0] + seconds))
-    monkeypatch.setattr(web_module.asked, "fetch", fetch)
+    monkeypatch.setattr(web_module.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(web_module, "SSB", web_module.Pacer(web_module.SSB_PAUSE))
+    monkeypatch.setattr(web_module, "_once", once)
     life.journey(Web())
-    times = [at for host, at in asked if host == "data.ssb.no"]
+    times = [at for host, at in asked if host in web_module.SSB_HOSTS]
     assert len(times) >= len(life.TABLES) and max(sum(start <= at < start + 60 for at in times) for start in times) <= 30
 
 

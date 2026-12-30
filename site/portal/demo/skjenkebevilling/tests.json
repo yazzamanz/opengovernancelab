@@ -126,6 +126,13 @@
   {"id": "T122", "title": "Klokka stilles tilbake, tid til 03", "kind": "event", "given": {"what": "clocks_change", "clocks_go": "back", "serving_ends": "03:00"}, "expect": {"stop_at": "03:00"}},
   {"id": "T123", "title": "Prikker uten varsel", "kind": "event", "given": {"what": "wants_to_give_points", "warned": false, "place_could_answer": true}, "expect": {"allowed": false}},
   {"id": "T124", "title": "Prikker etter varsel uten tid til å svare", "kind": "event", "given": {"what": "wants_to_give_points", "warned": true, "place_could_answer": false}, "expect": {"allowed": false}},
-  {"id": "T125", "title": "Prikker etter varsel og svar", "kind": "event", "given": {"what": "wants_to_give_points", "warned": true, "place_could_answer": true}, "expect": {"allowed": true}}
+  {"id": "T125", "title": "Prikker etter varsel og svar", "kind": "event", "given": {"what": "wants_to_give_points", "warned": true, "place_could_answer": true}, "expect": {"allowed": true}},
+  {"id": "T126", "title": "Brennevin lenger enn øl", "kind": "hours", "given": {"group": "3", "local": {"1": ["08:00", "24:00"], "2": ["08:00", "02:00"], "3": ["13:00", "01:00"]}}, "expect": {"within_the_law": false, "drink_up_by": null}},
+  {"id": "T127", "title": "Bruddet hører til uforsvarlig drift, men det er ikke gitt prikker for uforsvarlig drift", "kind": "points", "given": {"licence": "ordinary", "controls": [{"on": "2026-05-02", "breaches": ["served_intoxicated"], "part_of_unsound_operation": ["served_intoxicated"]}]}, "expect": {"points": [4], "in_two_years": 4, "withdrawn_days": 0}},
+  {"id": "T128", "title": "Siste kontroll fant ingen brudd", "kind": "points", "given": {"licence": "ordinary", "controls": [{"on": "2024-05-02", "breaches": ["served_under_18"]}, {"on": "2026-03-10", "breaches": ["served_intoxicated"]}, {"on": "2026-06-01", "breaches": []}]}, "expect": {"points": [8, 4, 0], "in_two_years": 12, "withdrawn_days": 7}},
+  {"id": "T129", "title": "Alle bevillingene løper videre, uten skrevne kriterier", "kind": "event", "given": {"what": "goes_on_without_application", "council_reviewed_policy": true, "only_some_places": false, "written_criteria": false, "decided_before_end": true}, "expect": {"allowed": true}},
+  {"id": "T130", "title": "Ambulerende, og søkeren ber om lavere gebyr", "kind": "fee", "given": {"licence": "ambulatory", "day": "2026-06-01", "local_fee": 300, "asks_for_lower": true}, "expect": {"fee": 300, "handled_by": "person"}},
+  {"id": "T131", "title": "Ambulerende, og kommunen har ikke satt en pris", "kind": "fee", "given": {"licence": "ambulatory", "day": "2026-06-01", "local_fee": null}, "expect": {"fee": null, "handled_by": "person"}},
+  {"id": "T132", "title": "Ett litertall mangler i oppgjøret", "kind": "settlement", "given": {"day": "2026-12-31", "expected": {"1": 5000, "2": 3000, "3": 800}, "sold": {"1": 7000, "2": null, "3": 900}, "kommune_settles": true}, "expect": {"to_pay": null}}
  ]
 }

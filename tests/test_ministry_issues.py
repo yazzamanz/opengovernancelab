@@ -8,16 +8,17 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 from ogl_publish import plainpages
 from ogl_publish.api import Api
-from ogl_publish.build import Input, sha256_of
+from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish import factwords
 from ogl_publish.export import export
-from ogl_publish.issuefacts import Facts, row_faults
+from ogl_publish.issuefacts import WHY_TYPED_IN, Facts, row_faults
 from ogl_publish.kommunebrief import loose_digits, marking_faults
 from ogl_publish.ministry import LINES, MINISTRIES
 from ogl_publish.ministrybrief import grade_faults
@@ -398,9 +399,40 @@ def test_a_line_without_its_mark_stops_the_build(tmp_path: Path):
 def test_a_tie_without_proof_stops_the_build_and_the_note_counts_the_rest(tmp_path: Path, monkeypatch):
     said = "ministry issues: every tie to a source has the source's own words, an exact address at SSB or a reason why not"
     build = with_issues(tmp_path / "held", draft(LISTED))
-    assert failed(build) == [] and build.notes["ministry_issue"]["proof"] == {"ties": 10, "words": 8, "ssb": 0, "worked_out": 2, "without": [], "typed_in": [], "laws_without_a_source": 0}
+    assert failed(build) == [] and build.notes["ministry_issue"]["proof"] == {"ties": 10, "words": 8, "ssb": 0, "worked_out": 2, "without": [], "typed_in": [], "typed_in_why": WHY_TYPED_IN, "laws_without_a_source": 0}
     monkeypatch.setitem(REQUESTS[0], "find", [])
     assert said in failed(with_issues(tmp_path / "none", draft(LISTED)))
+
+
+def test_a_fragment_that_has_never_fitted_stops_the_build_and_one_whose_source_changed_is_listed(tmp_path: Path, monkeypatch):
+    """Issue #1287: a typo in ``find`` stood on the page as «not found». Now it stops the build with the row, the fragment and the address. A page
+    that someone else has edited since the fragment fitted must not hold the build: it stays «not found» and the notes list it. Nor does a source that did not answer."""
+    typo = {**FACTS[2], "find": [{"words": ["Det gjelder 45 stridsvogner."]}]}
+    wanted, said = factwords.key(factwords.asked_at(typo), typo["find"][0]), "antall: «Det gjelder 45 stridsvogner.» fits no place, or more than one, in https://example.org/r"
+    original = words_read
+    def build_with(name: str, **line) -> Build:
+        monkeypatch.setitem(READ, wanted, None)
+        lines = [{**r, "missing": ["Det gjelder 45 stridsvogner."], **line} if r["key"] == wanted else r for r in original()]
+        monkeypatch.setattr(sys.modules[__name__], "words_read", lambda: lines)
+        return with_issues(tmp_path / name, draft(LISTED), [*FACTS[:2], typo, *FACTS[3:]])
+    stop = next(c for c in build_with("typo", why=factwords.NOT_FOUND, new=True).checks if c["check"] == step.UNMATCHED)
+    assert not stop["passed"] and said in stop["detail"]
+    for name, line in (("changed", {"why": factwords.NOT_FOUND, "new": False}), ("unknown", {"why": factwords.NOT_FOUND}), ("silent", {"why": factwords.NOT_READ})):
+        build = build_with(name, **line)
+        assert step.UNMATCHED not in failed(build), name
+        assert build.notes["ministry_issue"]["words_gone_from_source"] == ([] if name == "silent" else [said]), name
+
+
+def test_the_words_found_say_which_fragments_fit_no_place_and_only_for_a_source_that_was_read():
+    place = {"words": ["vedtar"]}
+    lines = [{"key": factwords.key("https://example.org/a", place), "url": "https://example.org/a", "words": None, "read_on": None, "why": factwords.NOT_FOUND, "missing": ["vedtar"]},
+             {"key": factwords.key("https://example.org/b", place), "url": "https://example.org/b", "words": None, "read_on": None, "why": factwords.NOT_READ}]
+    found, a = factwords.Words(lines), ["«vedtar» fits no place, or more than one, in https://example.org/a"]
+    assert found.unmatched({"find": [place]}, "https://example.org/a") == [] and found.unmatched({"find": [place]}, "https://example.org/a", new=False) == a, "nobody can tell whether it fitted before"
+    lines[0]["new"] = True
+    assert found.unmatched({"find": [place]}, "https://example.org/a") == a and found.unmatched({"find": [place]}, "https://example.org/a", new=False) == []
+    assert all(found.unmatched({"find": [place]}, f"https://example.org/{u}", new) == [] for u in "bc" for new in (True, False))
+    assert step.unmatched(found, [{"id": "a", "url": "https://example.org/a", "find": [place]}, {"id": "q", "url": "https://example.org/a", "quote": "vedtar"}]) == [f"a: {a[0]}"]
 
 
 def test_a_row_shown_with_neither_proof_nor_reason_stops_the_build_whatever_let_it_in(tmp_path: Path, monkeypatch):

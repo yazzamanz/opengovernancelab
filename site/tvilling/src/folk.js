@@ -727,7 +727,7 @@ function layout(jump) {
     LM = 0;
     LN2 = null;
   }
-  if (isX() || /^(draft|desk|easy)$/.test(A.views[S.view][1])) {
+  if (isX() || /^(draft|desk|easy|ana)$/.test(A.views[S.view][1])) {
     for (const p of pos.values()) {
       p.fx = p.tx = p.x;
       p.fy = p.ty = p.y;

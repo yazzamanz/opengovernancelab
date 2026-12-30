@@ -68,7 +68,7 @@ SOURCES: dict[str, list[dict[str, Any]]] = {
     "places": [_source("Utdanningsdirektoratet", "Grunnskoler, videregående skoler og barnehager", GEONORGE + "Befolkning/"), _source("Brønnøysundregistrene", "Enhetsregisteret", places.REGISTER), _source("DSB", "Brannstasjoner og offentlige tilfluktsrom", GEONORGE + "Samfunnssikkerhet/")],
     "nve": [_source("NVE", "Vannkraft, vindkraft og nettanlegg", nature.NVE, "NLOD")],
     "series": [*_ssb("08307", "14489", "07326"), _source("Sokkeldirektoratet", "Produksjon på norsk sokkel", "https://factpages.sodir.no/", "NLOD")],
-    "areas": [*_ssb("14092", "14093"), _source("NVE", "Nettområder", f"{nature.NVE}/Nettomraader/MapServer", "NLOD")],
+    "areas": [*_ssb("14091", "14092", "14093"), _source("NVE", "Nettområder", f"{nature.NVE}/Nettomraader/MapServer", "NLOD")],
     "fish": [_source("Fiskeridirektoratet", "Akvakultur og kystnære fiskeridata", "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil", "NLOD")],
     "gear": [_source("Fiskeridirektoratet og BarentsWatch", "Faststående redskap", "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil", "NLOD")],
     "rights": [_source("Direktoratet for mineralforvaltning", "Bergrettigheter", GEONORGE + "Geologi/Bergrettigheter/", "NLOD")],

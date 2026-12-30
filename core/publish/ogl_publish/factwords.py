@@ -17,7 +17,9 @@ A fact with neither has an address of exactly its figures at SSB (``ssb``), or s
   the day the law comes into force.
 
 A fragment is a key to search with and is never shown. It must fit one place in the source and no more. When a source does not answer,
-or no longer has the words, the fact is shown without proof and the page says so in words (``REASONS``).
+or no longer has the words, the fact is shown without proof and the page says so in words (``REASONS``). For the rows in ``core/publish/sources``
+a fragment that has never fitted its page or file stops the build instead (``Words.unmatched``, issue #1287): a typo would
+else stand as «not found» until a reader saw it. One that fitted before stays «not found», since a page someone else edits must not hold the build.
 
 Each source keeps its own words (``places``, issue #1097): the text of a law never stands as the words of a ministry, nor a consultation as the law's.
 """
@@ -147,6 +149,13 @@ def words_at(place: Mapping[str, Any], text: Iterable[str], rows: Iterable[str] 
     return None if None in said else list(dict.fromkeys(s for found in said for s in found))
 
 
+def missing_at(place: Mapping[str, Any], text: Iterable[str], rows: Iterable[str] | None = None) -> list[str]:
+    """The fragments of a place that fit no sentence or line of the source, or more than one: why ``words_at`` gave None (issue #1287)."""
+    text = list(text)
+    lines = text if rows is None else list(rows)
+    return [k for k in place.get("words", []) if not sentence_with(text, k)] + [k for k in place.get("rows", []) if not rows_with(lines, k, bool(place.get("every")), place.get("until"))]
+
+
 class Words:
     """Every place a summary may look in, for one build."""
 
@@ -174,6 +183,18 @@ class Words:
         section = next((s for s in sections if s["id"] == place["section_id"]), None)
         words = words_at(place, [section["text"]]) if section else None
         return (words, None, None) if words else (None, None, NOT_FOUND if sections else NOT_READ)
+
+    def unmatched(self, fact: Mapping[str, Any], url: str, new: bool = True) -> list[str]:
+        """A line for each page or file outside that was read and has no place for a fragment of the fact: the fragment and the address (issue #1287).
+        With ``new`` only the places that have never fitted (a typo, or a row just written); without, those that fitted before and not now, or
+        where no earlier run tells. A source that did not answer is in neither."""
+        out = []
+        for place in filter(outside, fact.get("find", [])):
+            row = self.read.get(key(url, place))
+            if row and not row["words"] and row["why"] == NOT_FOUND and (row.get("new") is True) == new:
+                missing = row.get("missing") or [*place.get("words", []), *place.get("rows", [])]
+                out += [f"«{k}» fits no place, or more than one, in {row['url'] or place.get('url', url)}" for k in missing]
+        return out
 
     def moved_law(self, fact: Mapping[str, Any]) -> bool:
         """True when a law the fact rests on is gone or no longer in the state the fact says: then the sentence itself may be wrong."""

@@ -396,6 +396,13 @@ const KAP = () => LAG.kabel?.links || [],
       .toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
       .replace(" kl. ", " kl. ");
   },
+  // Beside each figure on the map: the hour it was measured, and the day too when that was not today
+  kAt = () => {
+    const d = new Date(LAG.kabel.t),
+      of = (x, o) => x.toLocaleString(LOC, { timeZone: "Europe/Oslo", ...o }),
+      day = { day: "numeric", month: "short" };
+    return (of(d, day) === of(new Date(), day) ? "" : of(d, day) + " ") + "kl. " + of(d, { hour: "2-digit", minute: "2-digit" });
+  },
   kDir = (v) => (Math.abs(v) < 1 ? "står stille" : v > 0 ? "ut av Norge" : "inn til Norge"),
   kCol = (v) => (Math.abs(v) < 1 ? C.mute : v > 0 ? C.accent : C.svc),
   kY0 = () => +LAG.kabel.m0.slice(0, 4), // the year the months begin with
@@ -550,6 +557,7 @@ function drawKabel(c, rect, now, taken) {
       g.fill();
     }
   }
+  const put = [];
   for (const l of KAP()) {
     const z = kVal(l),
       many2 = l.pts.length > 1,
@@ -567,15 +575,19 @@ function drawKabel(c, rect, now, taken) {
           ? clamp(x, rect[0] + tw, rect[0] + rect[2])
           : clamp(x, rect[0] + tw / 2, rect[0] + rect[2] - tw / 2);
     y = clamp(y, rect[1] + 96, rect[1] + rect[3] - 70);
-    taken.push([x + sd * 46, y + 6, 56, 20]);
+    // Two cables that both end below the picture would have their figures in the same place
+    for (const [a, b, s] of put) if (s === sd && Math.abs(a - x) < 84 && Math.abs(b - y) < 46) x = a + (sd < 0 ? -84 : 84);
+    put.push([x, y, sd]);
+    taken.push([x + sd * 46, y + 12, 56, 28]);
     write(l.land, x, y, { al, z: 13, b: 1, halo: C.stage });
-    write(z ? z.w : "Ikke i drift", x, y + 16, {
+    write(z ? z.w : "Ingen tall", x, y + 16, {
       al,
       z: 12,
       b: 1,
       halo: C.stage,
       c: z && Math.abs(v) >= 1 ? (v > 0 ? "accent" : "svc") : undefined,
     });
+    if (z && kNow()) write(kAt(), x, y + 31, { al, z: 12, halo: C.stage });
   }
   g.restore();
   kabMoves = !calm;
@@ -629,7 +641,7 @@ function kBody(l) {
     pc = Math.round((Math.abs(l.now) / l.cap[l.now > 0 ? 0 : 1]) * 100),
     leg = () => el("p", { class: "klg" }, el("i", { class: "ut" }), "Ut av Norge", el("i", { class: "inn" }), "Inn til Norge");
   return [
-    el("p", { class: "soft" }, "Strøm til og fra " + l.land),
+    el("p", { class: "soft" }, "Strøm til og fra " + asShown(l.land)),
     el("h2", {}, l.name),
     el(
       "p",
@@ -828,7 +840,7 @@ const kLeg = () => {
       ? ""
       : kNow()
         ? d.toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
-        : ((m) => M[m % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
+        : ((m) => M[(m + 1200) % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
   return [
     [C.accent, "Strøm ut, " + w],
     [C.svc, "Strøm inn"],
@@ -908,6 +920,7 @@ function setDay() {
       b2 = await getF("bydel2.json");
     } catch {}
     moreMeas(b2);
+    anaMeas();
     await addKrav();
     addBills();
     addWho();

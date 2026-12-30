@@ -148,8 +148,7 @@ def serving_hours(given: Mapping[str, Any]) -> dict[str, Any]:
     start, end = _minutes(opens), _minutes(closes)
     legal = EARLIEST[group] <= start < end <= LAST
     if group == "3":
-        weaker = local.get("2") or NORMAL["2"]
-        legal = legal and end <= _minutes(weaker[1])
+        legal = legal and end <= min(_minutes((local.get(g) or NORMAL[g])[1]) for g in ("1", "2"))
     return {"within_the_law": legal, "drink_up_by": _clock(end + 30) if legal else None}
 
 
@@ -171,18 +170,28 @@ def yearly_fee(basis: Mapping[str, Any], day: str, litres: Mapping[str, float]) 
     return max(floor(fee), int(rate(basis, "fee_minimum", day)))   # V6
 
 
+def _unknown(litres: Mapping[str, Any] | None) -> bool:
+    """V7: a report that is missing, or has a figure missing."""
+    return litres is None or None in litres.values()
+
+
 def fee(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
+    handled_by = "person" if given.get("asks_for_lower") else "system"   # R19
     if given["licence"] == "ambulatory":
-        return {"fee": min(given["local_fee"], int(rate(basis, "fee_ambulatory", given["day"]))), "handled_by": "system"}
-    if given["litres"] is None or None in given["litres"].values():
+        if given["local_fee"] is None:
+            return {"fee": None, "handled_by": "person"}
+        return {"fee": min(given["local_fee"], int(rate(basis, "fee_ambulatory", given["day"]))), "handled_by": handled_by}
+    if _unknown(given["litres"]):
         return {"fee": None, "handled_by": "person"}   # R20, V7
-    return {"fee": yearly_fee(basis, given["day"], given["litres"]), "handled_by": "person" if given.get("asks_for_lower") else "system"}
+    return {"fee": yearly_fee(basis, given["day"], given["litres"]), "handled_by": handled_by}
 
 
 def settlement(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R20: what is left to pay (or to pay back, below zero) once the year's real turnover is known."""
     if not given["kommune_settles"]:
         return {"to_pay": 0}
+    if _unknown(given["sold"]) or _unknown(given["expected"]):
+        return {"to_pay": None}
     return {"to_pay": yearly_fee(basis, given["day"], given["sold"]) - yearly_fee(basis, given["day"], given["expected"])}
 
 
@@ -203,15 +212,21 @@ def withdrawal_days(points: int) -> int:
     return 7 * weeks + (rest // 2 + 1 if rest else 0)
 
 
+def _counted_already(control: Mapping[str, Any]) -> set[str]:
+    """R27: the breaches unsound operation rests on, when points are given for unsound operation."""
+    return set(control.get("part_of_unsound_operation", [])) if "unsound_operation" in control["breaches"] else set()
+
+
 def penalty_points(given: Mapping[str, Any]) -> dict[str, Any]:
     """R27, R28: the points of each control, those of the last two years, and how long the licence is withdrawn."""
     if given["licence"] in ONE_TIME:
         return {"points": [0] * len(given["controls"]), "in_two_years": 0, "withdrawn_days": 0}   # R33
     seen = sorted(given["controls"], key=lambda control: control["on"])
-    points = [sum(POINTS[breach] for breach in set(control["breaches"]) - set(control.get("part_of_unsound_operation", []))) for control in seen]
-    if not seen:
-        return {"points": [], "in_two_years": 0, "withdrawn_days": 0}
-    after = _months(date.fromisoformat(seen[-1]["on"]), -24)   # V8: a breach exactly two years earlier is out
+    points = [sum(POINTS[breach] for breach in set(control["breaches"]) - _counted_already(control)) for control in seen]
+    with_breach = [control for control in seen if control["breaches"]]
+    if not with_breach:
+        return {"points": points, "in_two_years": 0, "withdrawn_days": 0}
+    after = _months(date.fromisoformat(with_breach[-1]["on"]), -24)   # V8: a breach exactly two years earlier is out
     total = sum(p for p, control in zip(points, seen, strict=True)
                 if date.fromisoformat(control["on"]) > after
                 and control["on"] >= (given.get("transferred_on") or "")
@@ -253,7 +268,7 @@ def event(given: Mapping[str, Any]) -> dict[str, Any]:
     if what == "licence_decided":   # R24
         return {"in_the_register": given["licence"] not in ONE_TIME}
     if what == "goes_on_without_application":   # R38
-        return {"allowed": given["council_reviewed_policy"] and given["written_criteria"] and given["decided_before_end"]}
+        return {"allowed": given["council_reviewed_policy"] and (given["written_criteria"] or not given.get("only_some_places", True)) and given["decided_before_end"]}
     if what == "asks_to_make_or_import":   # R39
         return {"goes_to": "nobody" if given["licence"] != "ordinary" or given["groups"] == [2] else "person"}
     if what in ("unused_for_a_year", "owner_breaks_conduct_rules", "many_applicants_few_places"):   # R31, R12

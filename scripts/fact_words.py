@@ -13,7 +13,11 @@ as long as its robots.txt asks for. When the site resets the connection, the add
 
 **A source that does not answer stops nothing.** With ``OGL_KEPT_DIR`` (the build's cache) what was read is kept. It is used for
 ``KEPT_DAYS`` days without asking again, and for ``MOST_DAYS`` when the source does not answer, always with the day it was read. After that the fact stands
-without proof, and the page says so. The same goes for a source that no longer has the words.
+without proof, and the page says so. A source that was read and does not have the words is told apart: its line has ``why``
+``not_found`` and the fragments in ``missing``. The cache also keeps every place that has ever given its words (``fitted``), so the line says
+whether the place is ``new``: true when it has never fitted, as a typo or a row that was just written, and false when the source has changed since.
+For a row of ``core/publish/sources`` only a new one stops the build; the other stays «not found» and is listed in the build's notes (issue #1287).
+Without a kept earlier run nobody can tell, and the line has no ``new``.
 
 Exit codes: 0 every place gave its words; 1 at least one did not (the file is written, and the log names them).
 """
@@ -131,13 +135,23 @@ def _kept(folder: str | None, today: date) -> dict[str, dict[str, Any]]:
         return {}
 
 
+def _fitted(folder: str | None) -> set[str] | None:
+    """The places that have ever given their words, whatever code read them and however long ago (issue #1287). None when no earlier run was kept:
+    then a fragment that fits nothing cannot be told from one that did before."""
+    try:
+        held = json.loads((Path(folder) / KEPT).read_text("utf-8")) if folder else None
+        return None if held is None else {*held.get("fitted", []), *(r["key"] for r in held.get("rows", []) if r.get("words"))}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def reader() -> str:
     """The code that reads, as one hash: words found by other code are looked for again."""
     return hashlib.sha256(b"".join(Path(f).read_bytes() for f in (__file__, factwords.__file__, framsikt.__file__))).hexdigest()
 
 
 def run(wanted: Mapping[str, tuple[str, Mapping[str, Any]]], today: date, folder: str | None = None, get: Callable[[str], bytes] = asking.get, pause: float = PAUSE) -> list[dict[str, Any]]:
-    held = _kept(folder, today)
+    held, fitted = _kept(folder, today), _fitted(folder)
     young = {k for k, r in held.items() if today - date.fromisoformat(r["read_on"]) < timedelta(days=KEPT_DAYS)}
     sites: dict[str, dict[str, list[str]]] = {}
     for k in (k for k in wanted if k not in young):
@@ -161,7 +175,8 @@ def run(wanted: Mapping[str, tuple[str, Mapping[str, Any]]], today: date, folder
                 words = factwords.words_at(wanted[k][1], *text) if text else None
                 if text and not words:
                     print(f"[words] {url} does not have all of {wanted[k][1].get('words', [])} {wanted[k][1].get('rows', [])}")
-                found[k] = {"key": k, "url": url, "words": words, "read_on": today.isoformat() if words else None, "why": None if words else why} if words or text or k not in held else held[k]
+                found[k] = {"key": k, "url": url, "words": words, "read_on": today.isoformat() if words else None, "why": None if words else why,
+                            **({"missing": factwords.missing_at(wanted[k][1], *text), **({} if fitted is None else {"new": k not in fitted})} if text and not words else {})} if words or text or k not in held else held[k]
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(ask, sites.values()))
@@ -169,7 +184,7 @@ def run(wanted: Mapping[str, tuple[str, Mapping[str, Any]]], today: date, folder
     if folder:
         try:
             Path(folder).mkdir(parents=True, exist_ok=True)
-            (Path(folder) / KEPT).write_text(json.dumps({"reader": reader(), "rows": [r for r in rows if r["words"]]}, ensure_ascii=False), "utf-8")
+            (Path(folder) / KEPT).write_text(json.dumps({"reader": reader(), "rows": [r for r in rows if r["words"]], "fitted": sorted((fitted or set()) | {r["key"] for r in rows if r["words"]})}, ensure_ascii=False), "utf-8")
         except OSError as error:   # what was read is there; only the next build goes without
             print(f"[words] what was read was not kept: {error}")
     return rows

@@ -691,7 +691,7 @@ async function staticApi(path, params) {
       more_duties: second ? second[r[0]] || { found: 0, found_by_words: 0, found_by_a_model: 0 } : null }));
     theirs.sort((x, y) => (x.kind !== "law") - (y.kind !== "law") || (y.duty_candidates || 0) - (x.duty_candidates || 0) || (x.id < y.id ? -1 : 1));
     const own = ((all.files || []).find(f => f.ministry === row.ministry) || {}).file;   // budget, staff, services, audits and the AI summary; a build from before them has none
-    const page = own ? await file(own) : { budget: null, staff: null, lines: null, audits: null, brief: null, issues: null, work: null, services: null };
+    const page = own ? await file(own) : { budget: null, staff: null, lines: null, audits: null, brief: null, issues: null, work: null, services: null, quality: null };
     return withDecrees(await envelope({ ...row, ...page, documents: theirs }, "ministries"), theirs.some(d => d.in_force_decree));
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };

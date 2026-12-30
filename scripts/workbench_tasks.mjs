@@ -54,9 +54,11 @@ const flat = text => text.replace(/\s+/g, " ").trim();
 
 // ---- the judging of a copied text: a plain function, tested without a browser ----------------------------------------------------
 const labelOf = line => { const m = /^([^:«»]{3,70}): /.exec(line); return m ? LABELS.filter(l => m[1] === l || m[1].startsWith(l + " (") || m[1].startsWith(l + ", ")).sort((a, b) => b.length - a.length)[0] || null : null; };
-export function judge(plain) {
+// A source must have an https address. The portal links to itself too, and on a build that is served on this machine that address is http: only that one is taken (`own`).
+let served = "";
+export function judge(plain, own = served) {
   const lines = plain.split("\n").map(l => l.trim()).filter(Boolean), at = lines.indexOf("KILDER"), body = at < 0 ? lines : lines.slice(0, at), list = at < 0 ? [] : lines.slice(at + 1);
-  const rows = list.map(l => /^\[(\d+)\] (.+?): (.+?) (https:\/\/\S+) \. (.+)$/.exec(l)), said = body.map(l => ({ l, label: labelOf(l) })).filter(x => x.label), grounded = said.filter(x => !["Vår tekst", "Min tekst"].includes(x.label));
+  const rows = list.map(l => /^\[(\d+)\] (.+?): (.+?) (https?:\/\/\S+) \. (.+)$/.exec(l)).map(r => r && (r[4].startsWith("https://") || (own && r[4].startsWith(own + "/"))) ? r : null), said = body.map(l => ({ l, label: labelOf(l) })).filter(x => x.label), grounded = said.filter(x => !["Vår tekst", "Min tekst"].includes(x.label));
   const refs = l => [...(/(?: \[\d+\])+$/.exec(l) || [""])[0].matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])), used = [...new Set(grounded.flatMap(x => refs(x.l)))], numbers = rows.filter(Boolean).map(r => Number(r[1]));
   const without = grounded.filter(x => !refs(x.l).length), forbidden = body.filter(l => /\b(besparelse|innsparing|bryter loven|oppfyller (ikke )?loven|ulovlig|beste alternativ|rangert)\b/i.test(l) && !/\b(ikke|ingen)\b/i.test(l));
   const heads = HEADS[lines[0]] || ["a known kind of text"];
@@ -384,8 +386,8 @@ Object.assign(WALKS, {
     await pick(0, "Plikt for oss"); if (n > 1) await pick(1, "Må ses nærmere på"); if (n > 2) await pick(n - 1, "Gjelder ikke oss");
     await page.locator("#wb-alternativene select").first().selectOption({ label: "En rolle som har ansvar" }); await page.locator("#wb-alternativene input").first().fill("Prøverolle <b>her</b>");
     const text = await copied(page), j = judge(text.plain), t = tablesOf(text.plain), left = t["IKKE VURDERT"], yes = t["PLIKTER VI HAR BEKREFTET"], look = t["MÅ SES NÆRMERE PÅ"], out = t["IKKE PLIKT, ELLER GJELDER IKKE OSS"], every = [...yes, ...look, ...out, ...left], html = await page.evaluate(h => { const d = new DOMParser().parseFromString(h, "text/html"); return { rows: d.querySelectorAll("table tbody tr").length, heads: d.querySelectorAll("table th").length }; }, text.rich);
-    await page.locator("#wb-analysen details:not(.wb-layer) summary").first().click(); await page.waitForFunction(() => { const d = document.querySelector("#wb-analysen details:not(.wb-layer) p"); return d && !/Henter/.test(d.textContent); });
-    const whole = flat(await page.locator("#wb-analysen details:not(.wb-layer) p").first().innerText()), quoted = [...yes[0][1].matchAll(/«([^»]+)»/g)].map(m => flat(m[1]));
+    await page.locator("#wb-analysen .wb-alt details summary").first().click(); await page.waitForFunction(() => { const d = document.querySelector("#wb-analysen .wb-alt details p"); return d && !/Henter/.test(d.textContent); });
+    const whole = flat(await page.locator("#wb-analysen .wb-alt details p").first().innerText()), quoted = [...yes[0][1].matchAll(/«([^»]+)»/g)].map(m => flat(m[1]));
     await page.waitForTimeout(500); await page.reload(); await ready(page); const back = tablesOf((await copied(page)).plain)["PLIKTER VI HAR BEKREFTET"];
     await page.evaluate(() => document.querySelectorAll("#wb-analysen .wb-layer").forEach(d => { d.open = true; })); await rows.nth(0).getByRole("button", { name: "Fjern vurderingen" }).click(); const undone = tablesOf((await copied(page)).plain);
     await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(200); const phone = await page.evaluate(() => { document.querySelectorAll(".wb details").forEach(d => { d.open = true; }); return { over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length }; });
@@ -667,7 +669,7 @@ async function main(argv) {
   const names = options.only ? options.only.split(",") : cases.map(c => c.id), strange = names.filter(n => !cases.some(c => c.id === n)), unknown = Object.keys(options).filter(k => !["page", "only", "json", "kommune", "without", "section", "changed"].includes(k) || !options[k]);
   if (rest.length !== 1 || strange.length || unknown.length) { console.error("node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1] [--kommune 4032] [--without 5601] [--section CITATION] [--changed CITATION] [--json FILE]" + (strange.length ? "\nno such case: " + strange.join(", ") : "") + (unknown.length ? "\nnot known, or without a value: " + unknown.join(", ") : "")); return 2; }
   const address = rest[0].replace(/\/+$/, ""), { chromium } = createRequire(import.meta.url)("playwright"), proxy = process.env.HTTPS_PROXY && !/^https?:\/\/(localhost|127\.)/.test(address) ? { server: process.env.HTTPS_PROXY } : undefined;
-  const browser = await chromium.launch({ proxy, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}) }), origin = new URL(address).origin;
+  const browser = await chromium.launch({ proxy, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}) }), origin = new URL(address).origin; served = origin;
   const fresh = async () => {   // a browser of its own for each case: no draft of one is seen by another
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", locale: "nb-NO" }), outside = [];
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });

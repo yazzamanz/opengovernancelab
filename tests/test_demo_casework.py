@@ -97,6 +97,20 @@ def test_every_quote_from_lovdata_stands_in_the_packs():
     assert [(where, words) for name, parts in quoted.items() for where, words in parts if words not in texts.get(name, "")] == []
 
 
+@needs_node
+def test_the_rates_for_2027_are_the_circulars_and_have_a_link_to_it():
+    """QA on #1422: the rule named the rates for 2027 and linked only to the page that is quoted for 2026."""
+    rows = [json.loads(line) for line in (ROOT / "core/publish/sources/ministry_circulars.jsonl").read_text("utf-8").splitlines()]
+    circular = next(r for r in rows if r["rundskriv"] == "a-1-2026" and r["section_number"] == "18")
+    rates = [tuple(int(re.sub(r"\s", "", n)) for n in pair) for pair in re.findall(r": kr (\d[\d\s]*?) \(kr (\d[\d\s]*?)\)", circular["comment"])]
+    rule = next(r for r in walked(DEMO / "sosialhjelp")["rules"] if r["id"] == "R12")
+    said = re.sub(r"(?<=\d)\s(?=\d{3})", "", rule["says"].split("Fra 1. januar 2027")[1])
+    assert len(rates) == 6 and all(str(new) in said for new, _ in rates) and rule["also"]["url"] == circular["page_url"]
+    source = (DEMO / "sosialhjelp/engine.js").read_text("utf-8")   # the made-up cases are from December 2026 and reckon with that year's
+    assert [int(n) for n in re.findall(r": (\d{4,5})\b", re.search(r"const RATE = \{(.+?)\}", source)[1])] == [old for _, old in rates]
+    assert "2026 og 2027" in rule["title"] and "r.also.url" in (SHARED / "app.js").read_text("utf-8")
+
+
 FORM = """<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const out = {}, tries = ["demo/skoleskyss/r-ROAD", "demo/dagpenger", "demo/x%22y/r-ROAD", "demo/skoleskyss/%3Cb%3E"];
 const seen = w => { const d = w.document, form = d.getElementById("feedback-form"); return { text: form.elements.message.value, kind: form.elements.kind.value, source: !form.elements.source.disabled, file: d.querySelector("#feedback-file a").getAttribute("href"), focus: d.activeElement.id }; };

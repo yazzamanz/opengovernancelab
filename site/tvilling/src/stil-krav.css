@@ -159,6 +159,41 @@ button.krs:not(:disabled):hover {
   display: block;
   margin-top: 8px;
 }
+/* The kommune's own, with one kommune locked: its grant and the changes in it, and its economy beside kommuner of the same size */
+.krkom {
+  margin-bottom: 12px;
+}
+.krkom .btn {
+  display: block;
+  margin-top: 8px;
+}
+#desk .krkom .dkc > p + p {
+  margin-top: 6px;
+}
+#desk .krm,
+#desk .krfs {
+  list-style: none;
+  margin: 6px 0 10px;
+  padding: 0;
+}
+#desk .krm li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.krm b {
+  white-space: nowrap;
+}
+#desk .krfs li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 0;
+}
+.krfs .strip {
+  max-width: 260px;
+}
 @media (max-width: 760px) {
   .krws {
     grid-template-columns: minmax(0, 1fr);

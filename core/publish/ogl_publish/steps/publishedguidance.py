@@ -90,7 +90,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("published guidance: every document stands once, with title, issuer, ministry, day and the address its list gives", wrong)
     if wrong:
         return
-    reader, regulations = Reader(build.rows("document"), (), None), Regulations(build.rows("document"))
+    reader, regulations = Reader(build.rows("document"), (), None, kinds=("law",)), Regulations(build.rows("document"))   # regulations are read by Regulations
     out = []
     for r in rows:
         laws, rules, places = [], [], []

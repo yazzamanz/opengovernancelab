@@ -205,7 +205,7 @@ def link_note(address: str, noted: dict[str, dict[str, Any]]) -> tuple[bool, str
     if not re.fullmatch(r"https?://[^\s/]+\S*", whole(address), re.I):
         return False, "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke."
     row = noted.get(address)
-    if not row:
+    if not row or (row["verdict"] == "error" and not row["http_status"]):  # one failed connection may be the checker's own network (issue #1030)
         return None
     seen, status = f" da vi sjekket den {day(row['checked_on'])}.", row["http_status"] or 0
     of_link = seen.replace("den", "lenken", 1)
@@ -1190,8 +1190,8 @@ def _ministry_hearings(pages: _Pages, name: str) -> list[str]:
     dated, saved = any(c["deadline"] for c in sent or []), max((c["list_saved"] for c in sent or [] if c["list_saved"]), default=None)
     return [title, p(f"Her står høringer med frist {day(since)} eller senere. Noen av fristene kan ha gått ut når du leser dette."),
             *([p("Sendt ut av departementet:") + ul(map(line, own)) if own else p("Vi fant ingen fra dette departementet.")] if dated else []),
-            p("Høringer som nevner en lov der Lovdata oppgir dette departementet. Et program har funnet lovens navn i tittelen eller omtalen, og det kan ta feil. [Ikke validert]") + ul(map(line, others)) if others
-            else p("Vi fant ingen " + ("andre " if dated else "") + "høringer som nevner en lov der Lovdata oppgir dette departementet."),
+            p("Høringer som nevner en lov eller forskrift der Lovdata oppgir dette departementet. Et program har funnet navnet i tittelen eller omtalen, og det kan ta feil. [Ikke validert]") + ul(map(line, others)) if others
+            else p("Vi fant ingen " + ("andre " if dated else "") + "høringer som nevner en lov eller forskrift der Lovdata oppgir dette departementet."),
             _storting_read(pages),
             p("Høringene fra departementene er fra ", pages.web(source, "listen hos regjeringen.no"), f", lagret {day(saved)}. Nye høringer og endrede frister etter den dagen er ikke med.") if saved
             else "" if dated else p("Fristene for høringene fra departementene er ikke i dataene våre. ", pages.web(source, "Se dem hos regjeringen.no"), ".")]

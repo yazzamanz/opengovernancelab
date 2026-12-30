@@ -37,7 +37,7 @@ def _says(row: dict[str, Any], today: str = "2026-12-30") -> Any:
 
 def test_the_new_law_is_named_with_the_day_it_begins():
     assert _says(EXCISE) == {"key": "l2026-06-19-41", "name": "Særavgiftsloven", "head": "En ny lov opphever denne", "own": "Det står i teksten til den nye loven.",
-                             "when": "Den begynner å gjelde 2027-01-01.", "ahead": True}
+                             "when": "Den begynner å gjelde 2027-01-01.", "ahead": True, "fact": "Særavgiftsloven av 2026, som begynner å gjelde 2027-01-01"}
     college = _says(COLLEGE)
     assert (college["key"], college["name"], college["head"]) == ("f2026-10-26-2162", COLLEGE["title"], "En ny forskrift opphever denne")
 
@@ -49,13 +49,29 @@ def test_a_law_without_a_day_says_that_none_is_set():
 
 def test_a_decree_gives_the_day_where_the_header_has_none_and_says_whether_it_is_the_whole():
     decree = {"date": "2027-07-01", "in_part": True, "state": "ahead"}
-    assert _says({**ADMINISTRATION, "in_force_decree": decree})["when"] == "Deler av den begynner å gjelde 2027-07-01."
-    assert _says({**ADMINISTRATION, "in_force_decree": {**decree, "in_part": False}})["when"] == "Hele eller deler av den begynner å gjelde 2027-07-01."
+    assert _says({**ADMINISTRATION, "in_force_decree": decree})["when"] == "Deler av den begynner å gjelde 2027-07-01, etter en egen forskrift."
+    assert _says({**ADMINISTRATION, "in_force_decree": {**decree, "in_part": False}})["when"] == "Hele eller deler av den begynner å gjelde 2027-07-01, etter en egen forskrift."
 
 
 def test_from_the_day_itself_the_new_law_is_not_spoken_of_as_coming():
     said = _says(EXCISE, today="2027-01-01")
     assert said["when"] == "Den begynte å gjelde 2027-01-01." and said["ahead"] is False
+
+
+def test_a_decree_that_has_set_it_in_force_is_told_of_as_past_and_as_the_decrees_word():
+    decree = {"date": "2026-07-01", "in_part": True, "state": "set"}
+    said = _says({**ADMINISTRATION, "in_force_decree": decree})
+    assert said["when"] == "Deler av den begynte å gjelde 2026-07-01, etter en egen forskrift." and said["ahead"] is False
+    assert _says({**ADMINISTRATION, "in_force_decree": {**decree, "in_part": False}})["when"] == "Hele eller deler av den begynte å gjelde 2026-07-01, etter en egen forskrift."
+
+
+def test_the_facts_say_what_repeals_it_and_only_the_day_the_new_rule_itself_has():
+    assert _says(ADMINISTRATION)["fact"] == "Forvaltningsloven av 2025, dagen er ikke fastsatt"
+    assert _says(COLLEGE)["fact"] == COLLEGE["title"] + " av 2026, som begynner å gjelde 2027-01-01"
+    assert _says(EXCISE, today="2027-01-01")["fact"] == "Særavgiftsloven av 2026, som begynte å gjelde 2027-01-01"
+    part = {**ADMINISTRATION, "in_force_decree": {"date": "2027-07-01", "in_part": True, "state": "ahead"}}
+    assert _says(part)["fact"] == "Forvaltningsloven av 2025"
+    assert '...by.map((b) => ["Oppheves av", b.fact]),' in CODE
 
 
 def _tab(rp: list[dict[str, Any]], coming: list[Any], same: list[Any] | None = None) -> Any:

@@ -133,6 +133,19 @@ def test_where_an_expense_is_sorted(chapter, post, group):
     assert simulator.budget_group({"chapter": chapter, "post": post}) == group
 
 
+def test_each_part_of_the_expenses_lists_the_chapters_the_rule_sends_to_it(data):
+    """Issue #1030: «Alderspensjon» held two more chapters than old-age pensions, and the page said only that the sorting was ours."""
+    parts = {g["id"]: g for g in data["budget"]["groups"]}
+    spending = [k for k in simulator.BUDGET_GROUPS if k != "oil"]
+    assert {k for k, g in parts.items() if g["chapters"]} == set(spending)
+    for k in spending:
+        held = parts[k]["chapters"]
+        assert sum(c["now"] for c in held) == pytest.approx(parts[k]["now"], abs=1e-6) and all(c["title"] and c["now"] for c in held), k
+        assert [c["now"] for c in held] == sorted((c["now"] for c in held), reverse=True), k
+        assert k == "kom" or {simulator.budget_group({"chapter": c["chapter"], "post": 1}) for c in held} == {k}
+    assert all(parts[k]["chapters"] is None for k in parts if k not in spending)
+
+
 def test_every_figure_has_a_source_and_says_what_kind_it_is(data, assumed):
     assert all(f["publisher"] and f["links"] and all(link["url"].startswith("https://") and link["words"] for link in f["links"]) for f in data["figures"])
     assert {f["kind"] for f in data["figures"]} == {"read", "reckoned", "known"} and all(bool(f["how"]) == (f["kind"] == "reckoned") for f in data["figures"])

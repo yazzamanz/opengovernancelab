@@ -190,6 +190,24 @@ def test_the_map_is_drawn_without_the_hazard_map_and_not_without_the_borders(tmp
 
 # --- kommuner
 
+def test_each_kommune_keeps_all_its_names_in_source_order(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    # From https://forvaltningstvilling.no/data/kommune_spending.json on 29 December 2026.
+    places = [
+        ["0301", "Oslo - Oslove", 728714],
+        ["1826", "Aarborte - Hattfjelldal", 1255],
+        ["5540", "Gáivuotna - Kåfjord - Kaivuono", 1939],
+        ["5601", "Alta", 22074],
+        ["5612", "Guovdageaidnu - Kautokeino", 2886],
+        ["5628", "Deatnu - Tana", 2806],
+    ]
+    put(tmp_path / "data", "kommune_spending.json", {"year": "2025", "residents_year": "2026", "functions": {}, "kommuner": places})
+    for code, _, _ in places:
+        put(tmp_path / "data", f"kommune/{code}.json", {})
+    monkeypatch.setattr(kommuner, "_measures", lambda k, pack: ({}, {}))
+    rows = kommuner.kom(kommuner.Kommuner(Source(tmp_path)), {})["rows"]
+    assert [row[:2] for row in rows] == [row[:2] for row in places]
+
+
 def test_the_last_year_of_a_period():
     assert [kommuner._last_year(p) for p in ("2025", "2022-2024", "2023/24-2025/26", "2071-2100", "mot slutten av århundret")] == ["2025", "2024", "2026", "2100", None]
 

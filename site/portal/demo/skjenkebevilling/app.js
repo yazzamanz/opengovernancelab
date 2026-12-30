@@ -623,11 +623,11 @@
   function showContinuation() {
     const needs = [
       ["policy-reviewed", "kommunestyret må gå gjennom alkoholpolitikken"],
-      ["criteria-written", "kommunen må skrive kriterier"],
+      ...(checked("only-some-places") ? [["criteria-written", "kommunen må skrive kriterier"]] : []),
       ["decided-in-time", "stedet må få sitt eget vedtak i tide"],
     ];
     const { allowed } = Engine.answer("event", {
-      what: "goes_on_without_application", council_reviewed_policy: checked("policy-reviewed"),
+      what: "goes_on_without_application", council_reviewed_policy: checked("policy-reviewed"), only_some_places: checked("only-some-places"),
       written_criteria: checked("criteria-written"), decided_before_end: checked("decided-in-time"),
     });
     const missing = needs.filter(([id]) => !checked(id)).map(([, text]) => text);

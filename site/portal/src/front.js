@@ -19,7 +19,8 @@ const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)
 function linkNote(address) {
   if (!isWebAddress(whole(address))) return { link: false, words: "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke." };
   const row = linksNoted.get(address);
-  if (!row) return null;
+  // One failed connection may be the checker's own network and says nothing of the page, so the reader is told nothing (issue #1030)
+  if (!row || (row.verdict === "error" && !row.http_status)) return null;
   const on = " da vi sjekket den " + day(row.checked_on) + ".", status = row.http_status;
   if (row.verdict === "dead") return { link: false, words: "Lenken svarte " + status + on };
   if (row.verdict === "moved_home") return { link: true, words: "Lenken førte til forsiden av et nettsted" + on };
@@ -500,6 +501,11 @@ async function search(asked, q) {   // asked: "alt" (everything), "section" (the
   // The portal's own pages, the ministries, the bills and law decisions a reference names, and the consultations stand first (issue #1005).
   // Their code comes with the first search. A file that is gone says so in its own place, and the word hits still stand.
   const lookingPages = citing ? null : fetchPart("search").then(() => ownHits(q)).catch(error => error && error.reload ? notFetched("sidene våre som kan passe", () => location.reload(), "Last siden på nytt") : null);
+  // The forms by name and number (issue #1006). The list is asked for only here, on the page with the hits, and a build without forms gives none.
+  const lookForms = () => fetchPart("search").then(() => everyRow("/forms")).then(body => formBlock(body.data, q)).catch(error => error && error.failed ? { failed: true } : null);   // code that is gone is told of once, above
+  const formsOf = block => { if (!block || !block.failed) return block;
+    const node = notFetched("skjemaene som kan passe", retry(async () => { const now = formsOf(await lookForms()); now ? node.replaceWith(now) : node.remove(); })); return node; };
+  const lookingForms = all && !citing ? lookForms() : null;
   // The texts outside the sections are searched beside the sections and stand in a list of their own (issue #619). null: a build that cannot search them.
   const lookOutside = () => api("/search", { q, in: "outside_text", limit: 50 }).catch(error => error && error.failed ? { failed: true } : null);
   const asideOf = found => { if (!found || !found.failed) return found ? outsideHits(found) : null;
@@ -512,20 +518,20 @@ async function search(asked, q) {   // asked: "alt" (everything), "section" (the
   const lookingNames = all && !citing ? lookNames() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? block(await citing) : null;
-  const own = await lookingPages, found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
+  const own = await lookingPages, found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), forms = formsOf(await lookingForms), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
   if (movedOn()) return;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = own || near || names || many;
-  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), own, named && named.named ? [names, near] : [near, names],   // the law that is called what was asked for stands first
+  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = own || near || names || forms || many;
+  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), own, named && named.named ? [names, near] : [near, names], forms,   // the law that is called what was asked for stands first
     split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
     many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
     !own && !near && found && body.data.length && found.types.length ? nothingBeside() : null,
-    own || near || names ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], own || near || names, where === "section" && !(apart && apart.data)), aside, caveats(body));
+    own || near || names || forms ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
+    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], own || near || names || forms, where === "section" && !(apart && apart.data)), aside, caveats(body));
   foot(body, apart && apart.data ? apart : null);
 }
 

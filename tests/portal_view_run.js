@@ -75,6 +75,7 @@ const code = [
   "explore.js",
   "consequence.js",
   "decision.js",
+  "quality.js",
   "country.js",
   "kept.js",
   "meeting.js",

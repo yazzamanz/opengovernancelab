@@ -179,13 +179,18 @@ def electricity(web: Web) -> dict[str, Any]:
     return out
 
 
-def power_areas(web: Web, features: list[dict[str, Any]]) -> list[list[Any]]:
-    """Electricity made and used in the five price areas over the last twelve months (14093 and 14092), with NVE's borders. None where SSB withholds a month."""
+def power_areas(web: Web, features: list[dict[str, Any]]) -> dict[str, Any]:
+    """Electricity made and used in the five price areas over the last twelve months (14093 and 14092), with NVE's borders. None where SSB withholds a month.
+    What is used is what reaches the users. ``loss`` is what is lost in the grid (with SSB's statistical difference), which SSB has for the whole country only (14091):
+    without it the areas added up are far more than Norway sells abroad (16 against 8 TWh in the twelve months to November 2026)."""
     months = "top(12)"
     made = web.ssb("14093", Prisomraade=list(PRICE_AREAS), ContentsCode=["ProdTotal"], Tid=months)
     used = web.ssb("14092", Prisomraade=list(PRICE_AREAS), Forbrukargruppe=["0", *(code for _, code in USE)], ContentsCode=["ForbrukTotal"], Tid=months)
     if {key[-1] for key in made} != {key[-1] for key in used}:
         raise SourceError("SSB's tables 14092 and 14093 do not end with the same month")
+    whole = web.ssb("14091", Produk2=["6"], ContentsCode=["Kraft"], Tid=months)
+    if {key[-1] for key in made} != {key[-1] for key in whole}:
+        raise SourceError("SSB's table 14091 does not end with the same month as 14093")
 
     def year(values: list[Any]) -> float | None:
         return None if len(values) != 12 or None in values else round(sum(values) / 1e6, 1)
@@ -194,4 +199,4 @@ def power_areas(web: Web, features: list[dict[str, Any]]) -> list[list[Any]]:
         area = feature["attributes"]["budomr"].replace(" ", "")
         use = lambda code: year([n for (a, c, *_), n in used.items() if a == area and c == code])  # noqa: E731,B023
         out.append([PRICE_AREAS[area], year([n for (a, *_), n in made.items() if a == area]), use("0"), [[name, use(code)] for name, code in USE], rings(feature["geometry"]["rings"], 900, 1e8)])
-    return out
+    return {"to": max(key[-1] for key in made).replace("M", "-"), "loss": year(list(whole.values())), "area": out}

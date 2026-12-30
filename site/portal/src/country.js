@@ -3,7 +3,7 @@
 // mechanism weighs the whole. This page does not weigh it. It adds up what the data has (ogl_publish.country) and leads from each sum to the
 // ministry, the law or the kommune behind it. It ranks no kommune and sets no limit for good or bad. The one limit of ours, from what overspending a kommune is listed, is named as ours on the page. An AI summary stands first, in its box.
 const country = (() => {
-const PLACES = ["regler", "rundskriv", "okonomi", "robek", "tjenestene", "framover", "nytt-krav", "kommunene"];
+const PLACES = ["livskvalitet", "regler", "rundskriv", "okonomi", "robek", "tjenestene", "framover", "nytt-krav", "kommunene"];
 const GROUPS = [["Omsorgstjenester", ["cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon"], "80 år og eldre"], ["Barnehage", ["cost:barnehage"], "1–5 år"],
   ["Grunnskole og SFO", ["cost:grunnskole", "cost:skolefritidsordning"], "6–15 år, SFO 6–9 år"], ["Barnevern", ["cost:barnevern"], "0–17 år"], ["Helsestasjon og skolehelse", ["cost:helsestasjon-skolehelse"], "0–20 år"]];
 const AGES = [["1-5", "1–5 år"], ["6-15", "6–15 år"], ["16-18", "16–18 år"], ["19-66", "19–66 år"], ["67-79", "67–79 år"], ["80+", "80 år og eldre"]];
@@ -211,15 +211,16 @@ const unknown = () => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("u
 async function open(place) {
   const movedOn = pageWatch();
   const body = await api("/country"), d = body.data, e = d.economy;
+  const told = d.quality ? await fetchPart("figures").then(() => quality.countryPart(d.quality, heading), () => false) : null;   // how people have it: a part that comes when it is needed (issue #1072); false when it could not be fetched
   if (movedOn()) return;
   visit("Hele landet");
-  const parts = [["regler", "Kravene"], d.rules.circulars && d.rules.circulars.length ? ["rundskriv", "Rundskriv"] : null, e ? ["okonomi", "Økonomien"] : null, e && d.robek ? ["robek", "ROBEK"] : null, d.services ? ["tjenestene", "Hva tjenestene koster"] : null, e && e.years.length ? ["framover", "Framover"] : null, e ? ["nytt-krav", "Prøv et nytt krav"] : null, e ? ["kommunene", "Alle kommuner"] : null].filter(Boolean);
+  const parts = [told ? ["livskvalitet", "Hvordan folk har det"] : null, ["regler", "Kravene"], d.rules.circulars && d.rules.circulars.length ? ["rundskriv", "Rundskriv"] : null, e ? ["okonomi", "Økonomien"] : null, e && d.robek ? ["robek", "ROBEK"] : null, d.services ? ["tjenestene", "Hva tjenestene koster"] : null, e && e.years.length ? ["framover", "Framover"] : null, e ? ["nytt-krav", "Prøv et nytt krav"] : null, e ? ["kommunene", "Alle kommuner"] : null].filter(Boolean);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "For Stortinget"), el("h1", { class: "small" }, "Kravene til kommunene og økonomien deres, for hele landet"),
     el("p", { class: "lead" }, "Her er det som gjelder hver kommune, lagt sammen. Du kan gå fra hvert tall til departementet, loven eller kommunen bak."),
     d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." })
       : d.brief_left_out ? el("p", { class: "caveat" }, "Oppsummeringen fra KI er ikke her nå. Den er tatt bort fordi noe den bygger på, har endret seg, og kommer tilbake når den er lest på nytt. Tallene under er oppdatert.") : null,
     el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link("landet/" + id, words))))), caveats(body),
-    rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
+    told === false ? el("p", { class: "note" }, "Vi fikk ikke hentet delen som viser hvordan folk har det. Last siden på nytt.") : told, rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
     el("section", {}, el("h2", {}, "Gå videre"), el("ul", {}, el("li", {}, link("horinger", "Høringer med åpen frist")), el("li", {}, link("law-decisions", "Lovvedtak i Stortinget, nyeste først")), el("li", {}, link("service-areas", "Hva tjenestene koster, for landet og hver kommune")), el("li", {}, link("lab", "Se hva som henger på en paragraf før den endres")))), reviewIt()));
   foot(body);
   const target = PLACES.includes(place) && document.getElementById("l-" + place);

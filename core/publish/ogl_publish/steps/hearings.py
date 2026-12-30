@@ -19,6 +19,11 @@ the short text, and each is given with the words it rests on:
 * they hold a word for something the project's draft list has as a service of kommuner (``SUBJECTS``).
 
 A title is short, so a row without a sign can still concern kommuner. The page says so, and shows every row.
+
+**The acts the words name** (``laws``) are laws and, since issue #1272, central regulations: by a short name
+("kringkastingsforskriften"), by a whole title that ends where the words do, or by day and number ("forskrift 16. desember
+2021 nr. 3738"). A name more than one act has ties none. A row with no act says why in ``untied_because``, read from the
+words alone (``UNTIED``); that reading ties nothing.
 """
 
 from __future__ import annotations
@@ -31,7 +36,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.ids.citation import cite_names, other_spellings
+from ogl_ontology.ids.citation import _CHANGES_ANOTHER, cite_names, other_spellings
 
 from ..build import Build
 from ..tables import Column, Table
@@ -78,6 +83,42 @@ SUBJECTS: tuple[tuple[str, str], ...] = (
 _SUBJECTS = [(re.compile(rf"(?<![\w-])(?:{words})(?![\w-])", re.IGNORECASE), service) for words, service in SUBJECTS]
 SIGNS = ("kommune_words", "service_words", "laws")
 
+# The acts a text is read for, and the word a name of each must hold: the laws, and the central regulations (issue #1272).
+_ACT_WORD = {"law": r"lov(?:en|a)?\b", "forskrift": r"forskrift(?:en|a)?\b"}
+# A whole title, "forskrift om utdanningsstøtte", is the start of other titles too ("... for undervisningsåret 2026–2027"), and the
+# rest may be an act the build does not have. So it names its act only where the words end with it: at the end, at a sign, before
+# "og" and the next act, or with the s of the genitive ("lov om militær politimyndighets anvendelse"). A short name, "kringkastingsforskriften", is whole by itself.
+_TITLE_START = re.compile(r"(?:lov|forskrift(?:er)?) (?:om|til|for)\b", re.IGNORECASE)
+_TITLE_END = r"(?=s(?![\w-])|\s*(?:$|[·–—,.;:()\[\]-]|og (?:lov|forskrift)\w*\b|mv\b|m\.m\b))"
+
+
+def _names(names: Iterable[str]) -> re.Pattern[str] | None:
+    """One pattern for the names, the longest first, each a whole word; a whole title also ends where the words do (``_TITLE_END``)."""
+    longest_first = sorted(set(names), key=lambda n: (-len(n), n))
+    parts = [re.escape(n) + (_TITLE_END if _TITLE_START.match(n) else "") for n in longest_first]
+    return re.compile(rf"(?<![\w-])({'|'.join(parts)})s?(?![\w-])", re.IGNORECASE) if parts else None
+
+
+_MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
+# An act cited by its day and number: "forskrift 16. desember 2021 nr. 3738".
+_DATED = re.compile(rf"(?<![\w-])(lov|forskrift)(?:en|a)? (\d{{1,2}})\. ({'|'.join(_MONTHS)}) (\d{{4}}) nr\. ?(\d+)", re.IGNORECASE)
+
+# Why a row names no act of the build (issue #1272), the first that fits. The words are read, and nothing is tied by them.
+_UNTIED: tuple[tuple[str, re.Pattern[str] | None], ...] = (
+    # a new act: "ny lov om", "forslag til forskrift om", "ny postlov", "forslag til ny psykisk helsevernforskrift"
+    ("new_act", re.compile(r"(?<![\w-])(?:(?:forslag|framlegg|utkast) til (?:ny |nye |nytt )?|ny |nye |nytt )(?:[\w-]+ )?\w*(?:lov|lova|loven|forskrift|forskrifta|forskriften|forskrifter)(?![\w-])", re.IGNORECASE)),
+    # an act of the EU or the EEA
+    ("eu_act", re.compile(r"(?<![\w-])(?:[\w-]*forordning\w*|[\w-]*direktiv\w*|EU|EUs|EU-[\w-]+|EØS\w*|Europakommisjonen\w*)(?![\w-])", re.IGNORECASE)),
+    # the name of one act, which no act of the build has in this form
+    ("act_not_found", re.compile(r"(?<![\w-])(?:\w+(?:loven|lova|forskriften|forskrifta)|(?:lov|forskrift)(?: \d{1,2}\. \w+ \d{4}(?: nr\. ?\d+)?)? (?:om|til|for|angående))(?![\w-])", re.IGNORECASE)),
+    # a field of law or a set of rules, not one act: "plan- og bygningslovgivningen", "regelverket", "lov- og forskriftsendringer"
+    ("body_of_law", re.compile(r"(?<![\w-])(?:\w*lovgiving\w*|\w*lovgivning\w*|[\w-]*regelverk\w*|regler|reglene|reglane|reglar|\w*forskriftene|\w*forskrifter|lov-|\w*lovendring\w*|lovverk\w*|\w*lovforslag\w*|forskrifts\w+)(?![\w-])", re.IGNORECASE)),
+    # a report, a strategy or a plan sent on consultation
+    ("report", re.compile(r"(?<![\w-])(?:NOU|\w*rapport\w*|\w*utredning\w*|\w*strategi\w*|\w*plan|\w*planen|ekspertutval\w*|arbeidsgruppe\w*)(?![\w-])", re.IGNORECASE)),
+    ("no_act_named", None),
+)
+UNTIED = ("name_fits_several", *(cause for cause, _ in _UNTIED))
+
 READING = (
     Column("kommune_words", "json", nullable=False, description="the words in the title and the short text that name kommuner or fylkeskommuner, as written"),
     Column("service_words", "json", nullable=False, description="words for a service of kommuner: word, service_type_id, label, service_area_id (the service area with figures the type belongs to; null where it has none), "
@@ -85,7 +126,10 @@ READING = (
            "null when the build has no list from SSB), and the model that wrote the service type (generated_by) and the day (drafted)"),
     Column("laws", "json", nullable=False, description="the laws of the build the words name: document_id, as_written, duty_sections (sections the duty readers marked for a kommune, alone or with the fylkeskommune; null without them)"),
     Column("may_concern_kommuner", "boolean", nullable=False, description=f"whether there is a sign: a word of either kind, or a law with at least {DUTY_SECTIONS} sections marked for a kommune"),
-    Column("review_status", nullable=False, description="unreviewed on every row: the four columns before this are the project's own reading"),
+    Column("untied_because", description="why laws is empty, read from the words alone and never a tie: name_fits_several (a name there fits more than one act of the build), "
+           "new_act (a new law or regulation is proposed), eu_act (an act of the EU or the EEA), act_not_found (an act is named, by a name no act of the build has in that form), "
+           "body_of_law (a field of law or a set of rules, not one act), report (a report, a strategy or a plan), no_act_named; null when laws is not empty"),
+    Column("review_status", nullable=False, description="unreviewed on every row: the five columns before this are the project's own reading"),
 )
 STORTING_HEARING = Table(
     name="storting_hearing", sources=(HEARINGS,),
@@ -125,7 +169,8 @@ class Reader:
     """The three signs, read from words against the laws and the service types of one build."""
 
     def __init__(self, documents: Iterable[Mapping[str, Any]], service_types: Iterable[Mapping[str, Any]], duty_sections: Mapping[str, int] | None,
-                 functions: Mapping[str, str] | None = None) -> None:
+                 functions: Mapping[str, str] | None = None, kinds: Iterable[str] = ("law", "forskrift")) -> None:
+        # kinds: the kinds of act read; a step that reads regulations its own way asks for laws alone.
         # functions: SSB's own list of KOSTRA functions, code -> SSB's label (issue #1164); None when the build has none, which is not "none fits".
         # A code the draft service type names and SSB does not list is left out: the key is SSB's list, not the draft.
         self.services = {s["id"]: {"label": s["label"], "service_area_id": s.get("service_area_id"),
@@ -134,26 +179,51 @@ class Reader:
         self.duty_sections = duty_sections
         named: tuple[dict[str, set[str]], dict[str, set[str]]] = (defaultdict(set), defaultdict(set))
         for d in documents:
-            if d["kind"] != "law":
+            word = _ACT_WORD.get(d["kind"]) if d["kind"] in kinds else None
+            # A regulation that changes another, delegates under it or brings it into force has that act's name in its own title (issue #1272):
+            # "Forskrift om endring i forskrift om kringkasting ... (kringkastingsforskriften)". Read, it would make the name fit two.
+            if word is None or (d["kind"] != "law" and _CHANGES_ANOTHER.search(d["title"] or "")):
                 continue
             # A title read by the name in round brackets also past a second name in square ones: Lovdata titles Nav-loven "Lov om
             # arbeids- og velferdsforvaltningen (arbeids- og velferdsforvaltningsloven) [Nav-loven]", and Prop. 32 L names the first (issue #1313).
-            for rank, names in enumerate(cite_names("law", d["lov_id"], d["title"], d["short_title"])[:2]):
+            for rank, names in enumerate(cite_names(d["kind"], d["lov_id"], d["title"], d["short_title"])[:2]):
                 for name in names:
-                    if re.search(r"lov(?:en|a)?\b", name) and len(name) > 6:
+                    if re.search(word, name) and len(name) > 6:
                         for spelling in (name, *other_spellings(name)):
                             named[rank][spelling].add(d["id"])
-        # A name two laws have says nothing of which is meant, so it names neither.
+        # A name two acts have says nothing of which is meant, so it names neither. It is kept, so that the row can say why it has no tie.
         found = {**{n: ids for n, ids in named[1].items() if n not in named[0]}, **named[0]}
         self.laws = {n: next(iter(ids)) for n, ids in found.items() if len(ids) == 1}
-        longest_first = sorted(self.laws, key=lambda n: (-len(n), n))
-        self._law = re.compile(rf"(?<![\w-])({'|'.join(map(re.escape, longest_first))})s?(?![\w-])", re.IGNORECASE) if longest_first else None
+        self._law = _names(self.laws)
+        self._shared = _names(n for n, ids in found.items() if len(ids) > 1)
+        self._ids = {i for ids in found.values() for i in ids}
+
+    def _dated(self, text: str) -> dict[str, str]:
+        """The acts the text cites by day and number, "forskrift 16. desember 2021 nr. 3738": the number is the act's own, so it is read as
+        it stands. A day without a number is not read: more than one act can have it, and the build does not hold every act."""
+        found: dict[str, str] = {}
+        for m in _DATED.finditer(text):
+            kind = "law" if m[1].lower() == "lov" else "forskrift"
+            act = f"{kind}:{m[4]}-{_MONTHS.index(m[3].lower()) + 1:02d}-{int(m[2]):02d}-{m[5]}"
+            if act in self._ids:
+                found.setdefault(act, m[0])
+        return found
+
+    def untied_because(self, text: str) -> str:
+        """Why the words name no act of the build: the first of ``UNTIED`` that fits. It is read from the words alone and never ties anything."""
+        if self._shared and self._shared.search(text):
+            return "name_fits_several"
+        return next(cause for cause, words in _UNTIED if words is None or words.search(text))
 
     def read(self, *texts: str | None) -> dict[str, Any]:
-        text = _BODIES.sub(" ", re.sub(r"\s+", " ", " · ".join(t for t in texts if t)))
-        named: dict[str, str] = {}
+        whole = re.sub(r"\s+", " ", " · ".join(t for t in texts if t))
+        text = _BODIES.sub(" ", whole)
+        named = self._dated(text)
         for match in self._law.finditer(text) if self._law else ():
             named.setdefault(self.laws[match[1].lower()], match[1])
+            # A whole title may hold the name of another act: "forskrift om lov om militær politimyndighets anvendelse for Jan Mayen".
+            for inner in self._law.finditer(match[1], 1) if _TITLE_START.match(match[1]) else ():
+                named.setdefault(self.laws[inner[1].lower()], inner[1])
         kommune_words = sorted({m[0].lower() for m in _KOMMUNE.finditer(text)})
         if self._law:   # "barnehageloven" is the name of a law, and is not read once more as a word for a service
             text = self._law.sub(" ", text)
@@ -167,6 +237,7 @@ class Reader:
             "service_words": [{"word": word, "service_type_id": service, **self.services[service]} for service, word in services.items()],
             "laws": laws,
             "may_concern_kommuner": bool(kommune_words or services or any((law["duty_sections"] or 0) >= DUTY_SECTIONS for law in laws)),
+            "untied_because": None if laws else self.untied_because(whole),
             "review_status": "unreviewed",
         }
 
@@ -234,5 +305,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     for name, rows in tables.items():
         build.check_none(f"{name}: every reading is unreviewed and names only laws of this build",
                          [r["id"] for r in rows if r["review_status"] != "unreviewed" or any(law["document_id"] not in laws for law in r["laws"])])
+        build.check_none(f"{name}: a row without a law or regulation says why, and a row with one does not",
+                         [r["id"] for r in rows if (r["untied_because"] is None) == (not r["laws"]) or (r["untied_because"] or UNTIED[0]) not in UNTIED])
         build.notes[name] = {"rows": len(rows), **{f"with_{sign}": sum(bool(r[sign]) for r in rows) for sign in SIGNS},
-                             "with_a_sign": sum(r["may_concern_kommuner"] for r in rows), "reviewed": 0}
+                             "with_a_sign": sum(r["may_concern_kommuner"] for r in rows), "reviewed": 0,
+                             "untied_because": {cause: sum(r["untied_because"] == cause for r in rows) for cause in UNTIED}}

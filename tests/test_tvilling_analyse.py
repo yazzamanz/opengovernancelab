@@ -1,0 +1,117 @@
+"""Analyser under Kommune: which chart suits two axes, what is worked out from the numbers, and what a link and a file carry."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from pathlib import Path
+
+import pytest
+
+from ogl_publish import english
+from node_script import run_node
+
+SRC = Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src"
+CODE = {name: (SRC / name).read_text("utf-8") for name in ("analyse-regne.js", "analyse.js", "analyse-figur.js", "sporsmal.js", "tilstand.js", "pyramide.js", "olje.js", "samme-tid.js")}
+
+
+def _js(expression: str):
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    done = run_node("const clamp = (v, a, b) => Math.min(b, Math.max(a, v));\n" + CODE["analyse-regne.js"] + f"\nconsole.log(JSON.stringify({expression}));")
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+@pytest.mark.parametrize("axes, best", [
+    ('{x: "tall", years: 5, n: 357}', "punkt"),
+    ('{x: "tid", years: 5, n: 357}', "linje"),
+    ('{x: "fylke", years: 5, n: 357}', "stolper"),
+    ('{x: "str", years: 1, n: 357, date: true}', "prikker"),   # a year has no length to draw as a bar
+    ('{x: "rad", years: 5, n: 357}', "fordeling"),
+    ('{x: "rad", years: 5, n: 12}', "rang"),
+    ('{x: "rad", years: 1, n: 226, unsure: true}', "rang"),   # the span of the source is drawn at the end of each bar
+    ('{x: "tid", years: 25, n: 357, mix: true}', "areal"),
+    ('{x: "rad", years: 1, n: 357, mix: true, money: true}', "kake"),
+    ('{x: "fylke", years: 1, n: 357, mix: true}', "stabel"),
+    ('{x: "sted", years: 1, n: 357}', "kart"),
+])
+def test_the_axes_choose_the_chart(axes, best):
+    assert _js(f"figsFor({axes})[0]") == best
+
+
+def test_the_steps_from_the_average_need_a_kommune_and_money():
+    assert "trapp" in _js('figsFor({x: "rad", mix: true, money: true, one: true, years: 1, n: 357})')
+    assert "trapp" not in _js('figsFor({x: "rad", mix: true, money: true, years: 1, n: 357})')
+
+
+def test_every_chart_that_can_be_chosen_is_named_and_drawn():
+    can = set(_js('["tall","tid","fylke","str","rad"].flatMap((x) => [0, 1].flatMap((mix) => [0, 1].flatMap((date) => [1, 5].flatMap((years) => figsFor({x, mix, date, years, n: 357, money: 1, one: 1})))))'))
+    assert can <= set(_js("Object.keys(ANAFIG)"))
+    assert all(re.search(rf"^  {name}\(n", CODE["analyse-figur.js"], re.M) for name in can)
+
+
+def test_the_line_ahead_widens_and_needs_four_years():
+    assert _js("ahead5([[2021, 1], [2022, 2], [2023, 3]])") == []
+    exact = _js("ahead5([[2021, 1], [2022, 2], [2023, 3], [2024, 4]])")
+    assert [round(p["v"], 6) for p in exact] == [5, 6, 7, 8, 9] and all(abs(p["hi"] - p["lo"]) < 1e-6 for p in exact)
+    noisy = _js("ahead5([[1, 10], [2, 12], [3, 9], [4, 13], [5, 11]])")
+    widths = [p["hi"] - p["lo"] for p in noisy]
+    assert widths == sorted(widths) and widths[0] > 0
+    # by hand: slope 0.3, the residuals' standard deviation 1.7416, t for 80 % and 3 degrees of freedom 1.638
+    assert noisy[0]["v"] == pytest.approx(11.9) and widths[0] / 2 == pytest.approx(1.638 * 1.7416 * (1 + 1 / 5 + 9 / 10) ** 0.5, rel=1e-3)
+    assert min(p["lo"] for p in _js("ahead5([[1, 3], [2, 2], [3, 1], [4, 0]], 5, 0)")) == 0, "a share does not go under nought"
+
+
+def test_the_connection_is_counted_by_order_and_ties_share_a_place():
+    assert _js("rankCorr([[1, 1], [2, 4], [3, 9], [4, 1000]])") == pytest.approx(1)
+    assert _js("rankCorr([[1, 9], [2, 5], [3, 1]])") == pytest.approx(-1)
+    assert _js("rankCorr([[1, 1], [1, 2], [2, 3], [3, 4]])") == pytest.approx(0.9487, abs=1e-3)
+    assert _js("rankCorr([[1, 1], [2, 1], [3, 1]])") is None
+
+
+def test_the_middle_and_the_middle_half():
+    mid = _js("midOf([4, 1, null, 3, 2, 5])")
+    assert (mid["n"], mid["q1"], mid["q2"], mid["q3"]) == (5, 2, 3, 4)
+    assert sum(b["n"] for b in _js("binsOf([0, 1, 2, 2, 9.5, 10], 5)")) == 6
+
+
+def test_the_span_of_the_source_is_read_from_its_own_words_and_a_near_year_is_found():
+    assert _js('[spanOf("mellom −10 og 30 cm"), spanOf("ukjent"), nearY(["2021", "2025"], "2050"), nearY(["2021", "2025"], "2021")]') == [[-10, 30], None, "2025", "2021"]
+
+
+def test_the_file_opens_in_a_norwegian_excel_and_holds_no_formula():
+    text = _js('csvOf([["Navn", "Tall"], ["Ås; \\"by\\"", 1234.5], ["=SUM(A1)", -2], [null, null]])')
+    assert text == '\ufeffNavn;Tall\r\n"Ås; ""by""";1234,5\r\n\'=SUM(A1);-2\r\n;'
+
+
+def test_a_link_carries_the_axes_the_chart_the_year_and_who_stands_out():
+    state, view = CODE["tilstand.js"], CODE["pyramide.js"]
+    assert "x: S.x, fig: S.fig, xy: S.xy, hl: S.hl" in state and "anaRecall(s, k)" in state
+    assert "o.s.hl = L;" in view and "o.s.th = qOf().id;" in view
+    assert "share(viewNow(), anaTitle(), anaWords(), null)" in view and "share(viewNow(), anaTitle(), anaWords(), null)" in CODE["analyse.js"]
+
+
+def test_the_themes_stand_on_axes_that_are_there():
+    themes = CODE["sporsmal.js"].split("  kommune: [\n")[1].split("  tjenester: [\n")[0]
+    assert re.findall(r'^      id: "(\w+)"', themes, re.M) == ["befolkning", "okonomi", "tjenester", "verdiskaping", "regler", "klima"]
+    words = set(_js("ANAX.map((a) => a[0])"))
+    known = CODE["analyse.js"] + CODE["olje.js"] + (SRC / "kart-tall.js").read_text("utf-8")
+    tries = re.findall(r'^        \["[^"]+\?", "([\w-]+)", "([\w-]+)"\],', themes, re.M)
+    assert len(tries) == 24
+    for y, x in tries:
+        for axis in {y, x} - words:
+            assert axis.startswith("fig-") or f'"{axis}"' in known, axis
+
+
+def test_the_part_is_called_analyser_in_both_languages():
+    assert 'kommune: ["Analyser", "chart"]' in CODE["samme-tid.js"] and '["Sammenlign", "swarm"' not in CODE["olje.js"]
+    assert english.read(SRC.parent)["text"]["Analyser"] == "Analyses"
+
+
+def test_what_the_page_reckons_is_not_called_the_words_of_the_source():
+    assert "Den stiplede linjen er vår egen utregning, ikke en prognose fra SSB." in CODE["analyse.js"]
+    assert "Den er ikke en feilmargin." in CODE["analyse.js"]
+    assert "betyr ikke at det ene er årsaken til det andre" in CODE["analyse.js"]
+    assert "Regnet ut av siden fra tallene i kildene." in CODE["analyse.js"]

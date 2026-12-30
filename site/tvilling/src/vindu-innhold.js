@@ -53,8 +53,14 @@ const successor = (r) => {
     name: r.short_title || r.title,
     head: law ? "En ny lov opphever denne" : "En ny forskrift opphever denne",
     own: law ? "Det står i teksten til den nye loven." : "Det står i teksten til den nye forskriften.",
-    when: day ? says + dn(day) + "." : "Dagen den begynner å gjelde, er ikke fastsatt.",
+    when: day ? says + dn(day) + (decree ? ", etter en egen forskrift." : ".") : "Dagen den begynner å gjelde, er ikke fastsatt.",
     ahead,
+    // the same in one line, for the facts at the top. Where only a decree gives a day, it may be for a part, so the line leaves the day to the tab
+    fact:
+      (r.short_title || r.title) +
+      " av " +
+      r.id.slice(r.id.indexOf(":") + 1).slice(0, 4) +
+      (decree?.date ? "" : !day ? ", dagen er ikke fastsatt" : (ahead ? ", som begynner å gjelde " : ", som begynte å gjelde ") + dn(day)),
   };
 };
 /* Each kind gives: the row it belongs to, its surface, the word for its kind, the first link, and its tabs [id, name, count, nodes] */
@@ -230,6 +236,7 @@ const WT2 = {
             .map((s) => dn(s.trim()))
             .join(", ") || "Ikke oppgitt",
         ],
+        ...by.map((b) => ["Oppheves av", b.fact]),
         ["Ansvarlig", L.m.join(", ") || "Ikke oppgitt"],
         ["Sist endret", r.changed == null ? "Ikke oppgitt" : say(r.changed)],
         ["Paragrafer", nf(L.s.length)],

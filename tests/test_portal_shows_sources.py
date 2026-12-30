@@ -24,6 +24,7 @@ NOT_SHOWN = {
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
     "/v1/simplification": "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle), which read tvilling/forenkling.json made from the same rows; this test reads only site/portal",
     "/v1/simulator-map": "waits for the pages of SIM Norge on the map, the last parts of issue #1181",
+    "/v1/forms-not-in-packs": "a part of /v1/form-links, for machines; the pages count from /v1/form-links, so that a basis nobody could look up is counted too (issue #1030)",
 }
 
 # Columns of the build that no page names, each with the reason. A new column gets a place on a page, or a line here.
@@ -117,10 +118,13 @@ NOT_NAMED = {
     ("ministry_work", "position"): "the page keeps the order of the answer, and says that it is no ranking",
     ("ministry_issue", "position"): "the page puts the issues in order by the same rule, so that a reader can turn a sign off",
     ("perspective_figure", "position"): "the order the page shows the figures in", ("perspective_figure", "data_url"): _ID,
+    ("quality_of_life", "data_url"): _ID,
     ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
+    ("form_link_cause", "link_id"): "the key that ties a cause to its row of form_link; the answer carries the cause on the row as not_found (issue #1273)",
+    ("form_link", "regulation_with_the_same_number"): "the page names that regulation from not_found, whose act_id and act_title are the same (issue #1273)",
 }
 
 

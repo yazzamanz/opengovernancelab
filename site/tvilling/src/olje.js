@@ -479,8 +479,9 @@ function kommuneSurface() {
       ],
       sort: 2,
       views: [
+        ["Analyse", "ana", ""],
         ["Kart", "map", ""],
-        ["Sammenlign", "swarm", "Hver prikk er en kommune eller bydel. Jo lenger til høyre, jo høyere tall. Streken er den i midten."],
+        ["Prikker", "swarm", "Hver prikk er en kommune eller bydel. Jo lenger til høyre, jo høyere tall. Streken er den i midten."],
         ["Folketall", "bubbles", "Størrelsen er innbyggere i " + now + ", samlet etter fylke. Fargen er tallet du har valgt."],
         ["Tusen mennesker", "rooms", ""],
         ["Landskapet", "land", ""],

@@ -56,8 +56,9 @@ READ_FROM_SSB: dict[str, tuple[str, int, float, str, str]] = {
     **{f"at_work_{ages}": (f"at_work_{ages}", _Y, 1, f"I arbeid fra {ages.replace('-', ' til ')} år", PCT) for ages in ("15-19", "20-24", "25-39", "40-54", "55-66", "67-74")},
 }
 # What a reader calls each part of the budget, by what makes it grow. A part of the pyramid's river is split where two things drive it.
-BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Alderspensjon", "sick": "Sykepenger, uføretrygd og foreldrepenger", "hosp": "Sykehus og helse", "def": "Forsvar og støtte til Ukraina", "edu": "Skole, studier og barnehage",
-                 "road": "Vei og bane", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
+# A name covers what ``budget_group`` sends there; the page lists the chapters under it (issue #1030).
+BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Pensjon", "sick": "Sykdom, uførhet, familie og ledighet", "hosp": "Sykehus og helse", "def": "Forsvar og støtte til Ukraina", "edu": "Skole, studier, barnehage og forskning",
+                 "road": "Vei, bane, fly og post", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
 
 INCOME_TITLES = {group: title for group, title, _ in statebudget.GROUPS}
 # What a single number rests on. The words are the page's: a figure or an estimate that is published and linked, one reckoned from such figures, no change from today,
@@ -99,12 +100,14 @@ def budget_of(budget: Mapping[str, Any] | None) -> dict[str, Any]:
         for n, year in enumerate(("before", "now")):
             held[n] += sign * (line[year] or 0)
 
+    held_by: dict[str, dict[str, list[Any]]] = {}               # what each part of the ordinary expenses is made of: chapter -> its name and the kroner of the later year
     aid, aid_url = 0, None
     for line in budget["spending_lines"]:
         if 150 <= int(line["chapter"]) <= 179 and line["now"]:      # with the capital to Norfund, which the shares of the budget leave out
             aid, aid_url = aid + line["now"], line["source_url"]
         if line["part"] == statebudget.ORDINARY:
-            put(budget_group(line), line)
+            put(group := budget_group(line), line)
+            held_by.setdefault(group, {}).setdefault(line["chapter"], [line["chapter_title"], 0])[1] += line["now"] or 0
         elif line["part"] == statebudget.PETROLEUM:
             put("oil", line, -1)
     for line in budget["income_lines"]:
@@ -116,7 +119,8 @@ def budget_of(budget: Mapping[str, Any] | None) -> dict[str, Any]:
             put("fund", line)
     out = [k for k in BUDGET_GROUPS if k != "oil"]
     left = [sum(v[n] * (-1 if k in out else 1) for k, v in kroner.items() if k != "oil") for n in (0, 1)]
-    return {"groups": {k: [n / 1e9 for n in v] for k, v in kroner.items()}, "left_over_kroner": left, "aid": aid / 1e9, "aid_url": aid_url}
+    return {"groups": {k: [n / 1e9 for n in v] for k, v in kroner.items()}, "left_over_kroner": left,
+            "chapters": {k: [{"chapter": int(c), "title": title, "now": now / 1e9} for c, (title, now) in sorted(v.items(), key=lambda x: (-x[1][1], x[0])) if now] for k, v in held_by.items()}, "aid": aid / 1e9, "aid_url": aid_url}
 
 
 def _links(*records: Mapping[str, Any]) -> list[dict[str, str]]:
@@ -579,7 +583,7 @@ def of(rows_of: Callable[[str], list[dict[str, Any]] | None], budget: Mapping[st
         "base_year": BASE, "last_year": LAST,
         "ages": {"start": at(BASE, "residents"), "lives": [at(y, "lives_on")[:-1] for y in years], "moves": [at(y, "moves")[:-1] for y in years], "births": births},
         "weather": {k: list(series[k].values()) for k in ("water", "grain")}, "oil": {"forecast": list(series["oil_forecast"].values())},
-        "fish": {r["stock"]: {k: v for k, v in r.items() if k != "stock"} for r in held(FISH)}, "budget": {"left_over_kroner": parts["left_over_kroner"], "groups": [{"id": k, "title": BUDGET_GROUPS.get(k) or INCOME_TITLES[k], "before": before, "now": now} for k, (before, now) in parts["groups"].items()]}, "earlier": {str(r["year"]): r["residents"] for r in held(EARLIER_PEOPLE)},
+        "fish": {r["stock"]: {k: v for k, v in r.items() if k != "stock"} for r in held(FISH)}, "budget": {"left_over_kroner": parts["left_over_kroner"], "groups": [{"id": k, "title": BUDGET_GROUPS.get(k) or INCOME_TITLES[k], "before": before, "now": now, "chapters": parts["chapters"].get(k)} for k, (before, now) in parts["groups"].items()]}, "earlier": {str(r["year"]): r["residents"] for r in held(EARLIER_PEOPLE)},
         "figures": figures, "assumptions": held(ASSUMPTION), "plans": held(PLAN), "events": held(EVENT), "floor": held(FLOOR),
         "projection": {"residents": sum(at(LAST, "residents")), "without_moves": sum(at(LAST, "without_moves"))},
     }

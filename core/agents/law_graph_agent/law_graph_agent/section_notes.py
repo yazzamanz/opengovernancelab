@@ -92,7 +92,9 @@ _CORRESPONDS_RE = re.compile(r"\bsvarer\s+til\b[^.;]*$")
 _MONTH = r"(?:jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)[a-zæøå]*\.?"
 # An act written without a link, as in "8 juni 1979 nr. 43" or "14 aug 1918 nr. 4 § 84".
 _UNLINKED_ACT = rf"(?:\d{{1,2}}\.?\s+{_MONTH}\s+\d{{4}}(?:\s+nr\.?\s*\d+)?(?:\s+§+\s*[\w-]+)?)"
-_GAP = rf"(?:[\s,;]|og\b|and\b|lov(?:er|ene)?\b|{_UNLINKED_ACT})*"  # "lov" too: a list can say it before each act
+# "og 50" is a second act of the same day written by its number alone, as in "9 juni 1978 nr. 49 og 50" (issue #1440).
+_SAME_DAY_ACT = r"(?:og|and)\s+(?:nr\.?\s*)?\d{1,4}\b"
+_GAP = rf"(?:[\s,;]|{_SAME_DAY_ACT}|og\b|and\b|lov(?:er|ene)?\b|{_UNLINKED_ACT})*"  # "lov" too: a list can say it before each act
 _LIST_GAP_RE = re.compile(rf"^{_GAP}$", re.IGNORECASE)
 _BY_LIST_RE = re.compile(rf"\b(?:ved|med|by)\s+(?:lov|lover|lovene|act|acts)?\s*{_GAP}$", re.IGNORECASE)
 # "som endret ved lov(er)", and inside a parenthesis "endret ved lov(er)", with any acts written without a link after it.
@@ -100,18 +102,27 @@ _AS_CHANGED_GAP_RE = re.compile(rf"\bsom\s+(?:endret|endra)\s+(?:ved|med)\s+(?P<
 _CHANGED_AGAIN_GAP_RE = re.compile(
     rf"\b(?:som\s+)?(?:endret|endra|endres|amended)\s+(?:igjen\s+)?(?:ved|med|by)\s+(?P<noun>lover|lov)?\s*(?P<gap>{_GAP})$", re.IGNORECASE)
 _NOUN_RE = re.compile(r"\s*(?:lover|lovene|lov)\b", re.IGNORECASE)
-_OG_RE = re.compile(r"\b(?:og|and)\b", re.IGNORECASE)
+_OG_RE = re.compile(r"\b(?:og|and)\b(?!\s+(?:nr\.?\s*)?\d)", re.IGNORECASE)  # not "og 50": that is an act, not the end of a list
+# A full stop where the list has a comma: "… nr. 647). <a>21 juni 2013 nr. 82</a> (ikr. …)" (issue #1440). Lovdata's notes have it
+# only in front of a link whose words are an act's day, so the stop goes on with the list only there.
+_STOP_RE = re.compile(r"^\s*\.\s*$")
+_STARTS_WITH_A_DAY_RE = re.compile(rf"\s*{_UNLINKED_ACT}", re.IGNORECASE)
+
+
+def starts_with_a_day(words: str) -> bool:
+    """Whether the words of a link begin with an act's day, as in "21 juni 2013 nr. 82"."""
+    return bool(_STARTS_WITH_A_DAY_RE.match(words))
 
 
 def roles(parts: list[tuple[str, bool]]) -> list[str]:
     """The role of each link in a note, from the text in front of it.
 
-    ``parts`` is the note in order: (text before the link, unused). The words that decide are the ones Lovdata
+    ``parts`` is the note in order: (text before the link, whether the link's own words begin with an act's day). The words that decide are the ones Lovdata
     writes: "… ved lov X" names the act that made the change; in a parenthesis "iflg. lov X" is how it came into
     force and "endret ved lov X" is an act that changed the amending act; "som endret ved lov X" is the same
     outside one; "se", "sjå" and "jf." are references; "Svarer til lov X" says the provision corresponds to one
     in another law. In a list, a link after a comma, "og", a closed parenthesis or acts written without a link
-    has the role of the link before it at the same depth. "Som endret ved lov X" in the singular binds X only,
+    has the role of the link before it at the same depth; so has a link that is an act's day after a lone full stop. "Som endret ved lov X" in the singular binds X only,
     and the act after it takes up the role the list had. "Som endret ved lover X, Y og Z" in the plural binds
     the acts up to and with the one after "og", and then the list's role comes back. Anything else is ``not_read``.
     """
@@ -120,7 +131,7 @@ def roles(parts: list[tuple[str, bool]]) -> list[str]:
     last: dict[bool, str | None] = {False: None, True: None}  # the last role outside and inside a parenthesis
     bound: dict[bool, bool] = {False: False, True: False}  # inside the list of a plural "som endret ved lover"
     resume: dict[bool, str | None] = {False: None, True: None}  # the role the list had before that cue
-    for before, _ in parts:
+    for before, is_a_day in parts:
         words = before.lower()
         cut = 0
         for position, character in enumerate(words):
@@ -134,7 +145,9 @@ def roles(parts: list[tuple[str, bool]]) -> list[str]:
         inside = depth > 0
         words = words[cut:]  # what stands after the last parenthesis mark: the words at this depth
         changed = _AS_CHANGED_GAP_RE.search(words) or (_CHANGED_AGAIN_GAP_RE.search(words) if inside else None)
-        if _LIST_GAP_RE.match(words) and last[inside]:
+        if not inside and is_a_day and _STOP_RE.match(words) and last[inside]:
+            role = last[inside]
+        elif _LIST_GAP_RE.match(words) and last[inside]:
             role = last[inside]
             if bound[inside] and _OG_RE.search(words):
                 # "X, Y og Z" after the plural cue: the act after "og" is the last one it covers.
@@ -192,7 +205,8 @@ def _roles_of(parts: list[tuple[str, Any]]) -> list[dict[str, Any]]:
     # Lovdata often puts the noun inside the link ("ved <a>lover 26 jan 2007 nr. 3</a>"), and singular or plural
     # decides how far "som endret ved" reaches. The noun is therefore read together with the words before.
     # In a few notes on the title the whole sentence stands inside the link ("<a>Lovens tittel endret ved lov 17 juni 2016 nr. 33</a>").
-    found = roles([(before + " " + (_NOUN_RE.match(link.get_text()) or _TITLE_NOTE_IN_LINK_RE.match(link.get_text()) or [""])[0], True) for before, link in parts])
+    found = roles([(before + " " + (_NOUN_RE.match(link.get_text()) or _TITLE_NOTE_IN_LINK_RE.match(link.get_text()) or [""])[0],
+                    starts_with_a_day(link.get_text())) for before, link in parts])
     return [{**link, "role": role, "words_before": re.sub(r"\s+", " ", before).strip()[-60:]}
             for link, role, (before, _) in zip(read, found, parts)]
 

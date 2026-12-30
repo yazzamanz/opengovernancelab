@@ -123,8 +123,9 @@ def _roles(note: Any) -> list[str]:
             words = noun.sub(known, words)
         return words
     # The noun often stands inside the link ("ved <a>forskrifter 5 nov 2004 nr. 1448</a>"), and is then read with the words before it.
-    inside = [(before, plain(" ".join(link.get_text().split()[:1]))) for before, link in section_notes._parts(note)]
-    return section_notes.roles([(plain(before) + (" " + noun if noun in ("lov", "lover") else ""), True) for before, noun in inside])
+    inside = [(before, plain(" ".join(link.get_text().split()[:1])), section_notes.starts_with_a_day(link.get_text()))
+              for before, link in section_notes._parts(note)]
+    return section_notes.roles([(plain(before) + (" " + noun if noun in ("lov", "lover") else ""), day) for before, noun, day in inside])
 
 
 def last_change_notes(item: tuple[str, str]) -> tuple[str, list[dict[str, Any]]] | None:

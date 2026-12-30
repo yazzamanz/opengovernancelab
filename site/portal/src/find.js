@@ -96,5 +96,5 @@ function noHits(where, q, areas, near, sectionsOnly) {
     again.length ? el("p", {}, again.length > 1 ? "Prøv ett ord om gangen: " : "Prøv også ", again.map((w, i) => [i ? ", " : "", link("search/" + where + "/" + enc(w), "«" + w + "»")]), ".") : null,
     near ? null : el("p", {}, "Eller velg herfra:"),
     near ? null : el("ul", { class: "list" }, areas.map(a => el("li", {}, link("service-area/" + enc(a.id), a.label))),
-      el("li", {}, link("service-types", "Alle tjenestene, med paragrafene bak")), el("li", {}, link("kommune", "Finn en kommune")), el("li", {}, link("lover", "Lover og forskrifter"))));
+      el("li", {}, link("service-types", "Alle tjenestene, med paragrafene bak")), el("li", {}, link("kommune", "Finn en kommune")), el("li", {}, link("forms", "Skjemaer til næringslivet")), el("li", {}, link("lover", "Lover og forskrifter"))));
 }

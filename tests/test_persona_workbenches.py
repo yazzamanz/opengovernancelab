@@ -118,6 +118,18 @@ def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: 
     assert (not failed) if fault is None else failed and all(f.startswith(fault) for f in failed)
 
 
+@needs_node
+@pytest.mark.parametrize(("source", "own", "fails"), [
+    ("http://127.0.0.1:8961/index.html#kommende-endringer", "http://127.0.0.1:8961", False),   # the build under test is served on this machine and links to itself
+    ("http://127.0.0.1:8961/index.html#kommende-endringer", "https://portal.example", True), ("http://example.no/b", "http://127.0.0.1:8961", True), ("http://127.0.0.1:89610/b", "http://127.0.0.1:8961", True)])
+def test_a_source_without_https_is_taken_only_when_it_is_the_address_under_test(source: str, own: str, fails: bool):
+    """QA's gate on 30 December 2026: the page passed on the live site and failed on a local build, and nothing was wrong with it."""
+    text = GOOD.replace("https://example.no/b", source)
+    done = run_node(f"import {{ judge }} from {json.dumps(SCRIPT.as_uri())}; console.log(JSON.stringify(judge({json.dumps(text)}, {json.dumps(own)}).checks))", "--input-type=module", timeout=30)
+    assert done.returncode == 0, done.stderr
+    assert any(c["verdict"] == "FAIL" and c["name"].startswith("W-06 every number") for c in json.loads(done.stdout)) is fails
+
+
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 OWN_PARTS = "a folder with parts of its own"
 FAULTS = {
@@ -1250,6 +1262,14 @@ def change(number: int, *roles: str, applies: str | None = "2026-07-01", header:
     """A row of /v1/documents/{id}/changed-sections, for an act whose day in the law's header is ``header``."""
     return {"act_id": "law:2026-06-19-35", "act_href": "lov/2026-06-19-35", "kind": "law", "section_id": f"section:x:{number}", "in_force": header, "applies_from": applies, "day_from": read if applies else None,
             "other_days": list(others), "roles": list(roles or ("amending_act",))}
+
+
+@needs_node
+def test_the_sections_left_out_and_those_on_the_list_are_all_the_sections_of_the_law():
+    """Issue #1030: the page said that the list is not complete, and not which sections it lacks."""
+    sections = [{"id": f"section:x:{n}", "number": str(n), "title": "Prøving", "status": "repealed" if n == 6 else None if n == 5 else "in_force"} for n in range(1, 7)]
+    said = duties(f"[D.unlisted({json.dumps(sections)}, d.rows), d.rows.program.length + d.rows.ai.length]", first=[possible(1, "Kommunen skal prøve.")], more=[other(2, "skal"), other(3, "skal", by="model")])
+    assert [s["id"] for s in said[0]["open"]] == ["section:x:4", "section:x:5"] and said[0]["repealed"] == 1 and said[1] + 2 + 1 == len(sections)
 
 
 def last_change(*changes: dict, then: str = "news.map(c => c.text).join(' | ')"):

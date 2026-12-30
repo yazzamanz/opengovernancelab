@@ -21,7 +21,7 @@ from ..modeltext import REVIEW_STATUS, mark
 from ..tables import Column, Table
 from . import publishedguidance
 from .kommunebrief import words_of
-from .ministryissue import FACTS
+from .ministryissue import FACTS, unmatched
 from .modeltext import INPUT, drafts_of
 
 MINISTRY_WORK = Table(
@@ -55,11 +55,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     facts = publishedguidance.rows_of(build.input(FACTS).path)
     build.check_none("ministry work: every figure or quote has its source and address, and says where its words stand or why not", [f"{r['id']}: {fault}" for r in facts for fault in row_faults(r)])
     found = words_of(build)
+    build.check_none("ministry work: every fragment a figure or quote looks for has fitted one place in its source at least once", unmatched(found, facts))
     rows, refused = rows_of([d for d in drafts if d.get("ministry") in MINISTRIES], Facts(facts, found))
     build.add(replace(MINISTRY_WORK, sources=(*MINISTRY_WORK.sources, factwords.INPUT)) if found.read else MINISTRY_WORK, rows)
     # Read again, apart from the code that let them in.
     build.check_none(MARKING, [r["work"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
                                                               and r["mark"] == mark("proposal", r["generated_by"], r["written_on"], r["edited_on"]))])
     build.check_none("ministry work: time that could be freed stands with the share it rests on, and a row without it says why", [r["work"] for r in rows if not (r["frees"] or r["lacks"]) or any(x["share"] <= 0 or x["fte"] <= 0 for f in r["frees"] for x in (*f["assumed"].values(), f["calculated"]))])
-    build.notes[TABLE] = {"drafts": len(drafts), "shown": len(rows), "with_a_figure": sum(bool(r["frees"]) for r in rows), "refused": refused, "reviewed": 0,
+    build.notes[TABLE] = {"drafts": len(drafts), "shown": len(rows), "with_a_figure": sum(bool(r["frees"]) for r in rows), "refused": refused, "words_gone_from_source": unmatched(found, facts, new=False), "reviewed": 0,
                           "what_the_gate_does_not_see": "whether the assumption is a fair one, whether SSB's share of one occupation holds for the others beside it, and whether freed time is used well"}

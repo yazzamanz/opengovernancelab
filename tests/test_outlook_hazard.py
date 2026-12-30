@@ -7,6 +7,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -58,6 +59,7 @@ def test_a_day_counts_once_with_the_level_published_last():
     again = {**_first(answers), "Id": "a later version", "ActivityLevel": "3", "PublishTime": "2025-12-31T23:00:00"}
     answers["flood2025"].insert(0, again)
     found = read(answers)
+    assert row(read({**answers, "flood2025": answers["flood2025"][1:] + [again]}), "nve-flood-warning-days-high", "4032", FIVE).value == 1, "wherever in the list it stands"
     assert row(found, "nve-flood-warning-days", "4032", FIVE).value == 22 and row(found, "nve-flood-warning-days-high", "4032", FIVE).value == 1
     again["ActivityLevel"] = "1"  # called off
     assert row(read(answers), "nve-flood-warning-days", "4032", FIVE).value == 21
@@ -89,7 +91,7 @@ def test_buildings_are_ssbs_figures(found):
 
 def test_not_mapped_is_a_mark_and_not_a_zero(found):
     fyresdal = row(found, "ssb-flood-zone-buildings", "4032")
-    assert fyresdal.value is None and "ikke er kartlagt" in fyresdal.mark
+    assert fyresdal.value is None and fyresdal.mark.startswith("Kanskje ikke kartlagt: ") and "ikke er kartlagt" in fyresdal.mark
     assert row(found, "ssb-quick-clay-high-buildings", "5610").mark and row(found, "ssb-permits-in-hazard-zone", "4032").mark
 
 
@@ -160,7 +162,7 @@ def test_the_page_never_takes_a_warning_for_an_event_or_not_mapped_for_safe(foun
     given = json.dumps([outlook("4032"), outlook("5610"), outlook("1508"), []])
     out = run_node(SHOWN + parts + f"\nconsole.log(JSON.stringify({given}.map(o => {{ const n = hazardOf(o, 'Kommunen', '1'); return n && flat(n); }})));", check=True, timeout=30).stdout
     fyresdal, karasjok, alesund, nothing = json.loads(out)
-    assert "NVE varslet om flom 22 dager og om jordskred og sørpeskred 21 dager i Kommunen i årene 2021–2025." in fyresdal and "Ingen av varslene var på de to høyeste nivåene" in fyresdal
+    assert "NVE varslet om flom 22 dager og om jordskred, flomskred og sørpeskred 21 dager i Kommunen i årene 2021–2025." in fyresdal and "Ingen av varslene var på de to høyeste nivåene" in fyresdal
     assert "4 dager med varsel om flom og 6 dager med varsel om skred" in alesund
     first = fyresdal.split("Alle tallene om naturfare")[0]
     assert "Flomfaren er kanskje ikke kartlagt i detalj" in first and "Det betyr ikke at det er trygt" in first and "913 bygninger" in first and "stormflo kan nå" not in first
@@ -169,3 +171,21 @@ def test_the_page_never_takes_a_warning_for_an_event_or_not_mapped_for_safe(foun
     for text in (fyresdal, karasjok, alesund):
         assert "det sier ikke at noe skjedde" in text and "[Ikke validert]" in text and "NVE<https://www.nve.no/" in text and "undefined" not in text and "null " not in text.replace("har null", "")
     assert nothing is None
+
+
+def test_a_hazard_stands_under_preparedness_and_a_missing_figure_says_why():
+    """Without its own topic a hazard stood under the residents, and "not mapped" was shown as a dash (issue #636)."""
+    from types import SimpleNamespace
+
+    from ogl_publish.tvilling.topics import _one
+
+    def measure(name: str, topic: str, period: str, **given: Any) -> dict[str, Any]:
+        return {"id": name, "topic": topic, "label": name, "basis": "modelled", "country": [["2026", 28101]], "ties": [], "figures": [{"period": period, "value": None, "text": None, "mark": None, "url": None, **given}]}
+
+    outlook = [measure("nve-flood-warning-days", "hazard", "2021-01-01/2025-12-31", value=0), measure("ssb-flood-zone-buildings", "hazard", "2026", mark="Kanskje ikke kartlagt"),
+               measure("climate-temperature", "climate", "2071-2100", value=3.0), measure("dsb-ku-plan", "preparedness", "2026", text="Ja")]
+    source = SimpleNamespace(rules={}, read=lambda path: {"size": 0, "figures": {}})
+    measures: dict[str, list[Any]] = {}
+    one = _one(SimpleNamespace(source=source, own={"4032": {"outlook": outlook, "state_grants": None, "buildings": None, "robek": None}}), "4032", [], measures)
+    assert [(name, measures[name][2]) for name in measures] == [("nve-flood-warning-days", 14), ("ssb-flood-zone-buildings", 14), ("climate-temperature", 12), ("dsb-ku-plan", 14)]
+    assert [row[1:3] for row in one["o"]] == [[0, "2021–2025"], ["Kanskje ikke kartlagt", "2026"], [3.0, "2071–2100"], ["Ja", "2026"]]

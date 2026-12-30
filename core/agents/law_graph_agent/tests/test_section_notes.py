@@ -275,3 +275,88 @@ def test_a_link_that_says_an_act_changed_another_law_is_not_an_act_that_changed_
         assert [(l["target"], l["role"]) for l in notes[0]["links"]] == [("law:2001-12-14-98", "amending_act"), ("law:1993-06-11-80", "not_read")]
     _, _, notes = section_notes.notes_in(_with_field("", _note('<a href="lov/2001-06-15-79">Lovens tittel endret ved lov 15 juni 2001 nr. 79</a> (ikr. 1 juli 2002).')), "nl/x.xml")
     assert [(n["parent_kind"], n["links"][0]["role"]) for n in notes] == [("document", "amending_act")]
+
+
+# Two notes as they stand in gjeldende-lover (Lovdata, NLOD 2.0), read 30 Dec 2026: inkassoloven § 5 and oreigningslova § 30 (issue #1440).
+INKASSOLOVEN_5 = _note(
+    'Endret ved lover <a href="lov/2001-03-16-8">16 mars 2001 nr. 8</a> (ikr. 1 jan 2002 iflg. <a href="forskrift/2001-03-16-'
+    '1493">res. 16 mars 2001 nr. 1493</a>), <a href="lov/2002-12-20-106">20 des 2002 nr. 106</a> (ikr. 1 jan 2003 iflg. <a hr'
+    'ef="forskrift/2002-12-20-1616">res. 20 des 2002 nr. 1616</a>), <a href="lov/2005-06-17-83">17 juni 2005 nr. 83</a> (ikr.'
+    ' 1 jan 2006 iflg. <a href="forskrift/2005-06-17-624">res. 17. juni 2005 nr. 624</a>), <a href="lov/2008-09-19-76">19 sep'
+    ' 2008 nr. 76</a> (ikr. 1 okt 2008 iflg. <a href="forskrift/2008-09-19-1036">res. 19 sep 2008 nr. 1036</a>), <a href="lov'
+    '/2009-06-19-48">19 juni 2009 nr. 48</a> (ikr. 21 des 2009 iflg. <a href="forskrift/2009-12-18-1603">res. 18 des 2009 nr.'
+    ' 1603</a>), <a href="lov/2009-06-19-103">19 juni 2009 nr. 103</a> (ikr. 28 des 2009 iflg. <a href="forskrift/2009-06-19-'
+    '672">res. 19 juni 2009 nr. 672</a>), <a href="lov/2011-06-24-33">24 juni 2011 nr. 33</a> (ikr. 1 juli 2011 iflg. <a href'
+    '="forskrift/2011-06-24-647">res. 24 juni 2011 nr. 647</a>). <a href="lov/2013-06-21-82">21 juni 2013 nr. 82</a> (ikr. 1 '
+    'jan 2014 iflg. <a href="forskrift/2013-09-27-1132">res. 27 sep 2013 nr. 1132</a> som endret ved <a href="forskrift/2013-'
+    '12-13-1449">res. 13 des 2013 nr. 1449</a>), <a href="lov/2014-05-09-16">9 mai 2014 nr. 16</a> (ikr. 9 mai 2014 iflg. <a '
+    'href="forskrift/2014-05-09-625">res. 9 mai 2014 nr. 625</a>), <a href="lov/2015-12-11-98">11 des 2015 nr. 98</a> (ikr. 1'
+    ' jan 2016 iflg. <a href="forskrift/2015-12-11-1438">res. 11 des 2015 nr. 1438</a>), <a href="lov/2019-06-21-50">21 juni '
+    '2019 nr. 50</a> (ikr. 1 juli 2019 iflg. <a href="forskrift/2019-06-21-779">res. 21 juni 2019 nr. 779</a>).')
+
+OREIGNINGSLOVA_30 = _note(
+    'Endra med <a href="lov/1960-12-16-1">lover 16 des 1960 nr. 1</a>, <a href="lov/1961-06-09-24">9 juni 1961 nr. 24</a>, <a'
+    ' href="lov/1962-06-08-4/§21">8 juni 1962 nr. 4 § 21</a>, <a href="lov/1963-06-21-23/§67">21 juni 1963 nr. 23 § 67</a>, 6'
+    ' mars 1964 <a href="lov/1964-03-06/§92">§ 92</a>, 2 apr 1965 nr. 3, <a href="lov/1965-06-18-7/§121">18 juni 1965 nr. 7 §'
+    ' 121</a>, <a href="lov/1967-04-28-1/§24">28 apr 1967 nr. 1 § 24</a>, 29 nov 1968, <a href="lov/1971-12-10-103">10 des 19'
+    '71 nr. 103</a>, <a href="lov/1972-06-09-31">9 juni 1972 nr. 31</a>, <a href="lov/1972-06-30-70">30 juni 1972 nr. 70</a>,'
+    ' <a href="lov/1973-06-01-29">1 juni 1973 nr. 29</a>, <a href="lov/1976-04-02-15">2 apr 1976 nr. 15</a>, <a href="lov/197'
+    '8-06-09-49">9 juni 1978 nr. 49</a> og 50, <a href="lov/1984-12-21-101">21 des 1984 nr. 101</a>, <a href="lov/1985-03-08-'
+    '9">8 mars 1985 nr. 9</a>, <a href="lov/1985-06-14-77">14 juni 1985 nr. 77</a> (nr. 30, 31 og 32), <a href="lov/1986-07-1'
+    '1-54">11 juli 1986 nr. 54</a>, <a href="lov/1990-06-29-50">29 juni 1990 nr. 50</a>, <a href="lov/1992-03-06-24">6 mars 1'
+    '992 nr. 24</a>, <a href="lov/1992-05-15-47">15 mai 1992 nr. 47</a>, <a href="lov/1994-03-25-7">25 mars 1994 nr. 7</a> (i'
+    'kr. 1 jan 1995), <a href="lov/1995-06-23-39">23 juni 1995 nr. 39</a> (ikr. 1 jan 1996), <a href="lov/1996-11-29-73">29 n'
+    'ov 1996 nr. 73</a> (ikr. 1 juni 1997), <a href="lov/2000-01-21-7">21 jan 2000 nr. 7</a> (ikr. 1 juli 2000 iflg. <a href='
+    '"forskrift/2000-01-21-95">res. 21 jan 2000 nr. 95</a>), <a href="lov/2000-11-24-82">24 nov 2000 nr. 82</a> (ikr. 1 jan 2'
+    '001 iflg. <a href="forskrift/2000-11-24-1169">res. 24 nov 2000 nr. 1169</a>), <a href="lov/2003-06-20-45">20 juni 2003 n'
+    'r. 45</a> (ikr. 1 juli 2003 iflg. <a href="forskrift/2003-06-20-712">res. 20 juni 2003 nr. 712</a>), <a href="lov/2003-0'
+    '7-04-83">4 juli 2003 nr. 83</a> (ikr. 25 juli 2003 iflg. <a href="forskrift/2003-07-04-879">res. 4 juli 2003 nr. 879</a>'
+    ', formentlig ved en inkurie henviser endringen til § 30 nr. 2), <a href="lov/2007-06-15-40">15 juni 2007 nr. 40</a> (ikr'
+    '. 1 juli 2007 iflg. <a href="forskrift/2007-06-15-627">res. 15 juni 2007 nr. 627</a>), <a href="lov/2005-06-17-101">17 j'
+    'uni 2005 nr. 101</a> (ikr. 1 jan 2010 iflg. <a href="forskrift/2009-06-05-600">res. 5 juni 2009 nr. 600</a>), <a href="l'
+    'ov/2009-06-19-101">19 juni 2009 nr. 101</a> (ikr. 1 jan 2010 iflg. <a href="forskrift/2009-06-19-673">res. 19 juni 2009 '
+    'nr. 673</a>), <a href="lov/2008-06-27-71">27 juni 2008 nr. 71</a> (ikr. 1 juli 2010 iflg. <a href="forskrift/2010-06-18-'
+    '896">res. 18 juni 2010 nr. 896</a>) som endra med <a href="lov/2009-05-08-27">lov 8 mai 2009 nr. 27</a>, <a href="lov/20'
+    '13-06-21-100">21 juni 2013 nr. 100</a> (ikr. 1 jan 2016 iflg. <a href="forskrift/2013-06-21-736">res. 21 juni 2013 nr. 7'
+    '36</a>), <a href="lov/2014-08-15-59">15 aug 2014 nr. 59</a> (ikr. 1 jan 2017 iflg. <a href="forskrift/2014-08-15-1084">r'
+    'es. 15 aug 2014 nr. 1084</a>), <a href="lov/2017-05-22-29">22 mai 2017 nr. 29</a> (ikr. 1 juli 2017 iflg. <a href="forsk'
+    'rift/2017-05-22-617">res. 22 mai 2017 nr. 617</a>), <a href="lov/2024-12-13-76">13 des 2024 nr. 76</a> (i kraft 1 jan 20'
+    '25 iflg. <a href="forskrift/2024-12-13-3095">res. 13 des 2024 nr. 3095</a>), <a href="lov/2025-06-20-102">20 juni 2025 n'
+    'r. 102</a> (i kraft 1 juli 2026 iflg. <a href="forskrift/2025-06-20-1105">res. 20 juni 2025 nr. 1105</a>). <strong>Vert '
+    'endra</strong> ved lov <a href="lov/2023-12-20-110">20 des 2023 nr. 110</a> (i kraft frå den tid Kongen bestemmer, endri'
+    'ng <strong>vert endra</strong> ved lov <a href="lov/2024-11-29-73">29 nov 2024 nr. 73</a>).')
+
+
+def _acts(note):
+    from bs4 import BeautifulSoup
+    block = BeautifulSoup(note, "html.parser").select_one(".changesToParent")
+    return {l["target"]: l["role"] for l in section_notes._links_with_roles(block) if l["kind"] == "law" and l["part"] is None}
+
+
+def test_a_full_stop_where_the_list_has_a_comma_does_not_end_the_list():
+    # "… res. 24 juni 2011 nr. 647). 21 juni 2013 nr. 82 (ikr. 1 jan 2014 …), 9 mai 2014 nr. 16 …"
+    found = _acts(INKASSOLOVEN_5)
+    assert set(found.values()) == {"amending_act"}
+    assert [found[a] for a in ("law:2011-06-24-33", "law:2013-06-21-82", "law:2014-05-09-16", "law:2015-12-11-98", "law:2019-06-21-50")] == ["amending_act"] * 5
+
+
+def test_a_second_act_of_the_same_day_by_its_number_alone_does_not_end_the_list():
+    # "Endra med lover … 9 juni 1978 nr. 49 og 50, 21 des 1984 nr. 101, …, 21 juni 2013 nr. 100 (ikr. 1 jan 2016 …), …"
+    found = _acts(OREIGNINGSLOVA_30)
+    assert found["law:1978-06-09-49"] == found["law:1984-12-21-101"] == found["law:2013-06-21-100"] == found["law:2025-06-20-102"] == "amending_act"
+    assert found["law:2009-05-08-27"] == "changed_the_amending_act"  # "som endra med lov 8 mai 2009 nr. 27"
+    assert found["law:2023-12-20-110"] == "amending_act" and found["law:2024-11-29-73"] == "changed_the_amending_act"
+    assert "not_read" not in found.values()
+
+
+def test_a_full_stop_before_a_link_that_is_not_an_act_s_day_still_ends_the_list():
+    act = '<a href="lov/2010-01-01-1">1 jan 2010 nr. 1</a>'
+    assert _roles(f'Endret ved lov {act}. <a href="lov/2011-01-01-2">Lov om noe</a>.') == [("law:2010-01-01-1", "amending_act"), ("law:2011-01-01-2", "not_read")]
+    assert _roles(f'Endret ved lov {act}. Noe annet <a href="lov/2011-01-01-2">1 jan 2011 nr. 2</a>.') == [("law:2010-01-01-1", "amending_act"), ("law:2011-01-01-2", "not_read")]
+
+
+def test_og_and_a_number_in_a_plural_som_endret_ved_lover_is_one_more_bound_act_not_the_end_of_it():
+    def act(date, number):
+        return f'<a href="lov/{date}-{number}">{date} nr. {number}</a>'
+    line = f"Endret ved lov {act('2005-06-17', 90)} som endret ved lover {act('2007-01-26', 3)} og 4, {act('2007-12-21', 127)} og {act('2008-06-20', 46)}, {act('2009-06-19', 50)}."
+    assert [role for _, role in _roles(line)] == ["amending_act", "changed_the_amending_act", "changed_the_amending_act", "changed_the_amending_act", "amending_act"]

@@ -42,6 +42,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
     data/reference_series.json  oil and gas, electricity, fish and minerals, year by year, with the publishers' own forecasts; only when the build has them
     data/service_use.json      the users of eleven public services by age, what one costs, and the hours worked since 1970; only when the build has them
+    data/quality_of_life.json  how people say they are doing: SSB's figure for every measure, group and year, with the number who answered; only when the build has them
     data/simulator.json        what SIM Norge starts from: figures with their sources, and every assumption an AI wrote; only when the build has it
     data/simulator_map.json    the challenges and the happenings in SIM Norge on the map, an AI model's, with the sources of what is known, and the measured figures and the trade it starts from; only when the build has them
     data/catalogue_services.json  the services registered in Felles datakatalog
@@ -136,6 +137,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     plainpages,
     privacy,
     pyramid,
+    qualityoflife,
     referenceseries,
     sectionhistory,
     serviceuse,
@@ -638,6 +640,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     reference = referenceseries.of(ministry.rows_of(db))
     if reference:
         writer.write("data/reference_series.json", reference)
+    quality = api.quality_of_life_of(db)
+    if quality:   # one shared table, for the pages that show it and for Borgerreisen (issue #1276)
+        writer.write("data/quality_of_life.json", quality)
 
     # --- where to complain about a decision on each service (only when the build has the rules) ---
     has_appeals = api._has_table(db, "service_type_appeal")
@@ -957,6 +962,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
         **({"service_use": [api.SERVICE_USE_IS]} if used else {}),
         **({"reference_series": [api.REFERENCE_IS]} if reference else {}),
+        **({"quality_of_life": [api.QUALITY_IS]} if quality else {}),
         **({"simulator": [api.SIMULATOR_IS, api.STATE_BUDGET_IS]} if simulated else {}),
         **({"simulator_map": [api.SIMULATOR_MAP_IS]} if on_map else {}),
         "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), *([api.PERSPECTIVES_ARE] if "perspective_figure" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
@@ -1039,6 +1045,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
                        **({"service_use": provenance(*api.SERVICE_USE_TABLES)} if used else {}),
                        **({"reference_series": provenance(*api.REFERENCE_TABLES)} if reference else {}),
+                       **({"quality_of_life": provenance(qualityoflife.TABLE)} if quality else {}),
                        **({"simulator": provenance(*api.SIMULATOR_TABLES)} if simulated else {}),
                        **({"simulator_map": provenance(simulator.MAP, mapfigures.FIGURE, mapfigures.TRADE)} if on_map else {}),
                        **({"simplification": provenance(*(t for t in ("simplification_finding", "simplification_sign", "simplification_rule_proposal") if api._has_table(db, t)))} if api._has_table(db, "simplification_finding") else {}),
@@ -1165,6 +1172,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "notice_texts": api.NOTICE_TEXTS_SAY,
             "outdated_references": api.OUTDATED_SUGGESTED,
             "pyramid": api.PYRAMID_STATEMENTS,
+            "quality_of_life": api.QUALITY_STATEMENTS,
             "reference_series": api.REFERENCE_STATEMENTS,
             "references": api.ASSERTED,
             "regelide_section": api.REGELIDE_STATEMENTS,

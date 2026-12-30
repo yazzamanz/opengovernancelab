@@ -57,6 +57,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("ministry/", "/services[]/more_by"): NOT_COPIED,
     ("ministry/", "/services[]/services[]"): NOT_COPIED,
     ("ministry/", "/work[]"): NOT_COPIED,
+    ("ministry/", "/quality/ties[]"): NOT_COPIED,  # which measure of the quality of life lies near a ministry, AI's proposal (issue #1276)
     ("pending_bills.json", "/bills[]"): ("six.json bills", "win.json bills", "data.json bills"),
     ("pending_bills.json", "/bills[]/service_words[]"): ("win.json bills",),
     ("pyramid.json", "/budget/income[]/note"): NOT_COPIED,

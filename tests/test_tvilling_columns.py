@@ -146,6 +146,9 @@ YEARS = {
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),
+    "analyse.js": {'"http://www.w3.org/2000/svg"'}, "analyse-regne.js": set(),
+    # the years Statistics Norway gives a low and a high alternative for
+    "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -182,7 +185,7 @@ YEARS = {
     "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
-        '"18–66 år i 2040"', '"28. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
+        '"18–66 år i 2040"', '"28. desember 2026"', '"30. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
 NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
@@ -250,6 +253,50 @@ def test_a_limit_ai_chose_says_so():
     for limit in ("Grensen på 12 prosent er KIs valg.", "Grensen på 3 prosent er KIs valg."):
         assert code.count(limit) == 1
     assert '["2040"] >= 12' in code and "?? 99) < 3" in code
+
+
+def test_the_map_keeps_the_first_kommune_name_for_position_and_label():
+    """Brekken comes before Røros in the map file. Røros still matches by name when the table also shows Rosse."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    source = (SRC / "kart.js").read_text("utf-8")
+    anchor = source[source.index("function firstKommuneName("): source.index("function readBase(")]
+    unit = source[source.index("function unitOf("): source.index("function glyphs(")]
+    # From data/kommune_spending.json and tvilling/base.json on 29 December 2026.
+    program = anchor + unit + """
+const DATA = {kom: {}}, r = {level: "k", code: "5025", name: "Røros - Rosse"};
+const names = [["Brekken", 339068, 6950581, 1, 402, "5025"], ["Røros", 315384, 6941590, 1, 402, "5025"]];
+console.log(JSON.stringify([kommuneAnchor(r, names).slice(0, 3), unitOf(r, {}).name, firstKommuneName("Sør-Varanger")]));"""
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout) == [["Røros", 315384, 6941590], "Røros", "Sør-Varanger"]
+
+
+def test_local_regulation_titles_use_the_first_name_in_both_languages():
+    """The title in lok-56.json stays in Norwegian when the page is translated."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    from ogl_publish import english
+
+    translate = english.change(SRC.parent)
+    for change in (lambda _, text: text, translate):
+        names = change("kart.js", (SRC / "kart.js").read_text("utf-8"))
+        desk = change("samme-tid.js", (SRC / "samme-tid.js").read_text("utf-8"))
+        first = names[names.index("function firstKommuneName("): names.index("function kommuneAnchor(")]
+        title = desk[desk.index("function localRegulationTitle("): desk.index("async function buildMin(")]
+        # LTII/forskrift/2006-05-11-559 and the names in data/kommune_spending.json.
+        done = run_node(first + title + """
+const law = "Forskrift om hundehold, Porsanger kommune, Finnmark.";
+console.log(JSON.stringify([localRegulationTitle(law, "Porsanger - Porsángu - Porsanki"),
+                            localRegulationTitle(law, "Hammerfest - Hámmerfeasta")]));""", timeout=30)
+        assert done.returncode == 0, done.stderr[-800:]
+        assert json.loads(done.stdout) == ["Forskrift om hundehold", "Forskrift om hundehold, Porsanger kommune, Finnmark."]
+
+
+def test_saved_kommune_filters_keep_the_first_name_for_a_group_of_kommuner():
+    several = _code("kart-filter.js")
+    assert "names = C.map((c) => firstKommuneName(komName(c)));" in several
+    assert "ks: [names[k]]" in several and "ks: names," in several and "vs: (r) => r.ks," in several
 
 
 def test_a_layer_on_the_map_says_when_it_was_read():
@@ -511,7 +558,9 @@ def test_robek_is_said_only_with_the_day_of_the_list():
     assert 'ROBEKBY = "Kommunal- og distriktsdepartementets liste";' in begins and 'ROBEKBY + ", lest fra kopien hos " + DATA.kom.robek_from[0]' in begins
     assert 'out(DATA.kom.robek_from[2], ROBEKBY), ", lest fra ", out(DATA.kom.robek_from[1], "kopien hos "' in begins, "the ministry's own list first, then the copy"
     said = [(name, m[0]) for name, text in code.items() for m in re.finditer(r"ROBEK-listen[^,;]{0,14}", text)]
-    assert len(said) == 3 and all("rbOn()" in words or name == "kommune.js" for name, words in said), said
+    assert len(said) == 4 and all("rbOn()" in words or name in ("kommune.js", "krav.js") for name, words in said), said
+    # «Krav fra staten» with a kommune locked says it as the desk does (issue #1356)
+    assert "M?.rb == null || !rbOn()" in code["krav.js"] and '"ROBEK-listen per " + rbOn() + ": "' in code["krav.js"] and code["krav.js"].count("rbLink()") == 1
     assert not re.search(r"ubalanse|står (?:ikke )?på (?:listen|ROBEK)|\"ROBEK\",", " ".join(code.values()))
 
 
@@ -584,6 +633,17 @@ def test_the_power_across_the_border_has_the_years_and_the_day_of_the_file():
     assert 'l.now == null ? "Ikke målt"' in code and "if (kNow() && l.now == null) return null;" in code, "a figure that did not come is not a cable that stands still"
 
 
+def test_the_figures_for_power_say_when_they_are_from_and_what_they_leave_out():
+    """The map had flows without an hour, and said that a cable was not in operation when the file had no figure for it."""
+    if not (SRC / "om.js").is_file():
+        pytest.skip("comes with a later part")
+    code, layers = _code("om.js"), _code("kart-lag.js")
+    assert "if (z && kNow()) write(kAt()," in code and 'z ? z.w : "Ingen tall"' in code and "Ikke i drift" not in code
+    assert "M[(m + 1200) % 12]" in code, "a month before the first in the file has a name too"
+    assert "(raw.area || raw).map(" in layers and '"Tap i nettet"' in layers
+    assert "names.forEach((f) => f());" in layers, "the figures lie over the dots"
+
+
 def test_ai_text_in_lovlab_and_the_prototypes_says_where_it_stands_that_no_one_has_checked_it():
     code = {name: _code(name) for name in ("strommer.js", "losninger.js", "tabell.js", "folk.js")}
     assert '{ h: "Hva saken er", ki: 2, v:' in code["strommer.js"] and '" Ikke validert."' in code["strommer.js"]
@@ -618,7 +678,7 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
-    "krav.js": 2,
+    "krav.js": 3,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,

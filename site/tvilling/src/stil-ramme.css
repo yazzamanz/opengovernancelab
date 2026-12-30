@@ -1569,6 +1569,13 @@ dialog::backdrop {
   white-space: nowrap;
   position: relative;
 }
+#rows td .why {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--t1);
+  line-height: 1.35;
+}
 #rows .none {
   color: var(--soft);
 }
