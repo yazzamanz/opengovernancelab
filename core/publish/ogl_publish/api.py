@@ -5252,6 +5252,8 @@ NORWEGIAN: dict[str, str] = {
     STATE_DEMANDS_ARE: ("KI har lest lovene fra 2024, 2025 og 2026 og det forslagene til Stortinget sier om pengene, og gått gjennom alle radene en gang til. Ingen jurist og ingen offentlig etat har kontrollert det. "
                         "Forskrifter er ikke lest, så listen er ikke alt som er endret. Få og store lover avgjør hvert år, så tre år er ingen trend. Det staten sa om pengene, gjelder ofte hele loven. Beløpene for "
                         "endringer i rammetilskuddet er regjeringens forslag og ikke hva et krav koster."),
+    COMING_DEMANDS_ARE: ("KI har lest høringer, lovforslag, budsjettforslaget og vedtak i Stortinget for sju tjenester, 29. desember 2026. Dette er ikke regler som gjelder. Hver rad sier hvor langt forslaget var kommet den dagen, "
+                         "og det kan bli endret eller falle bort. Andre tjenester er ikke lest, så listen er ikke alt som er på vei. Der det står at et forslag ikke er lest, vet vi bare at det finnes. Alternativene er forslag fra KI."),
 }
 
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
@@ -5421,6 +5423,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     LAB_CASES_ARE: "KI har skrevet sakene som forslag, og ingen jurist har lest dem.",
     SIMULATOR_MAP_IS: "KI har skrevet dette til et spill, og det er ikke validert og ingen prognose.",
     STATE_DEMANDS_ARE: "KI har lest lovene fra 2024 til 2026, og ingen jurist eller offentlig etat har kontrollert det.",
+    COMING_DEMANDS_ARE: "KI har lest hva som er foreslått for sju tjenester, og forslagene kan bli endret eller falle bort.",
 }
 
 ROUTES: tuple[Route, ...] = (
