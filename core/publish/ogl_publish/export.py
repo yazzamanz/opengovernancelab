@@ -65,7 +65,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/rule_faults/<body>.json  the same rows, by the first body that can see to a correction; data/rule_faults/index.json names the parts (issue #1332)
     data/outdated_references/<kind>[-<n>].json  the rows of data/outdated_references.json, those in lover and those in forskrifter, in parts with an index.json (issue #1332)
     data/changed_sections/, data/service_types/, data/more_duties/  the rows of the whole files of those names in the same way: by lover and forskrifter, by level, and by lover and forskrifter (issue #1332)
-    data/state_demands.json    what acts of the last years added to or took from what a kommune must do, what the state said about the money, and the ministry's table of changes in the general grant (unreviewed)
+    data/state_demands.json    what acts of the last years added to or took from what a kommune must do, what the state said about the money, the ministry's table of changes in the general grant, and what is proposed or adopted and not in force, with alternatives (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
     data/section_alternatives.json  by section: what a language model says an alternative could be there, with what speaks for and against it (unreviewed)
     data/background_texts.json  what a language model says for and against each thing Stortinget can do about a section, and questions to the minister (unreviewed)
@@ -908,7 +908,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "service_ideas": ([api.SERVICE_IDEAS_ARE] if has_ideas else []),
         **({name: [api.CHECKLIST_POINTS_ARE, api.CHECKLIST_READINGS_ARE, api.CHECKLIST_DOUBTS_ARE] for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
         **({"life_events": [api.LIFE_EVENTS_ARE]} if has_life_events else {}),
-        **({"state_demands": [api.STATE_DEMANDS_ARE]} if has_demands else {}),
+        **({"state_demands": [api.STATE_DEMANDS_ARE, api.COMING_DEMANDS_ARE]} if has_demands else {}),
         **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
         **({"form_previews": [api.FORM_PREVIEWS_ARE]} if has_previews else {}),
         **({"state_services": [api.STATE_MORE_ARE]} if has_state_more else {}),

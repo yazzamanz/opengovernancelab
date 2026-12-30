@@ -31,9 +31,11 @@ _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
-    **{(table, name): "shown on the front page, under Kommune, from tvilling/krav.json (issue #1356)" for table, names in {
+    **{(table, name): "shown on the front page, under Kommune, from tvilling/krav.json (issues #1356 and #1270)" for table, names in {
         "state_demand": ("act_year", "act_url", "words_stand", "falls_on", "force_from", "label_nb", "money_says", "money_quote", "money_source", "money_url", "objection_nb",),
         "state_grant_change": ("source_title",),
+        "coming_demand": ("falls_on", "stage_nb", "force_from", "label_nb", "today_nb", "source_title"),
+        "coming_alternative": ("for_nb", "against_nb"),
     }.items() for name in names},
     **{(f"simplification_{table}", name): "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle); this test reads only site/portal"
        for table, name in (("finding", "section_ids"), ("finding", "guards"), ("finding", "lane"), ("sign", "lane"), ("rule_proposal", "lane"))},

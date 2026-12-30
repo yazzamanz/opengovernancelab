@@ -40,6 +40,7 @@ def _build(args: argparse.Namespace) -> int:
         changes,
         changetexts,
         comingchanges,
+        comingdemands,
         countrybrief,
         decisionsheet,
         duties,
@@ -454,6 +455,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(rulefaults.run)  # after the law graph, which the words of every finding are looked up in
         inputs.append(Input(name=statedemands.CHANGES, path=str(statedemands.FILE), source=statedemands.SOURCE, licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=statedemands.ATTRIBUTION))
         steps.append(statedemands.run)  # after the law graph, which the sections and the words are looked up in
+        steps.append(comingdemands.run)
     if args.model_drafts and args.service_types:
         steps.append(appealrules.run)  # after the services and the references to law that is gone, which its words are held against
     if args.state_services:

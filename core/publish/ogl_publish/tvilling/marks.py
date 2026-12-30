@@ -87,6 +87,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("simulator.json", "/events[]"): ("six.json sim.events",),
     ("simulator.json", "/floor[]"): NOT_COPIED,
     ("simulator.json", "/plans[]"): ("six.json sim.plans",),
+    ("state_demands.json", "/coming[]"): ("krav.json n",),
+    ("state_demands.json", "/coming_alternatives[]"): ("krav.json v",),
     ("state_demands.json", "/demands[]"): ("krav.json d",),
     ("state_budget.json", "/income[]/note"): NOT_COPIED,
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),

@@ -3087,25 +3087,31 @@ def service_prototypes_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
             for r in map(dict, db.execute('SELECT p.*, t.label AS service_type_label FROM "service_prototype" AS p JOIN "service_type" AS t ON t.id = p.service_type_id ORDER BY t.label, p.id'))]
 
 
-STATE_DEMAND_TABLES = ("state_demand", "state_grant_change")
+STATE_DEMAND_TABLES = ("state_demand", "state_grant_change", "coming_demand", "coming_alternative")
 STATE_DEMANDS_ARE = ("A language model read the acts of 2024, 2025 and 2026 and what the propositions say about the money, and another reading went through every row. No lawyer and no public body has checked it. Regulations are not read, so the "
                      "list is not all that changed. Few and large acts decide each year, so three years are no trend. What the state said about the money is often said of the whole act. The amounts in grant_changes are the government's "
                      "proposal and not what a demand costs.")
+COMING_DEMANDS_ARE = ("A language model read consultation papers, bills, the budget proposal and decisions of Stortinget for seven services, on 29 December 2026. The rows in coming are not rules in force: stage says how far each had come that "
+                      "day, and it can be changed or dropped. Other services are not read, so the list is not all that is coming. A row with effect not_read says only that a paper is there. The alternatives are the model's proposals.")
 STATE_DEMAND_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "changes in what a kommune must do, read out of acts and propositions by a language model; the grant changes are the ministry's own words and amounts"}
 
 
 def state_demands_of(db: sqlite3.Connection) -> dict[str, Any]:
-    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order. ``grant_changes`` is null in a build without the table."""
+    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order; then what is coming, and what can be answered.
+    ``grant_changes``, ``coming`` and ``coming_alternatives`` are null in a build without their table."""
     rows = [dict(r, words_stand=bool(r["words_stand"]), generated_by=json.loads(r["generated_by"]), checked_by=json.loads(r["checked_by"])) for r in map(dict, db.execute('SELECT * FROM "state_demand" ORDER BY act_id, id'))]
     changes = [dict(r) for r in db.execute('SELECT * FROM "state_grant_change" ORDER BY year, ordinal')] if _has_table(db, "state_grant_change") else None
-    return {"demands": rows, "grant_changes": changes}
+    marked = lambda r: {**r, "generated_by": json.loads(r["generated_by"]), "checked_by": r["checked_by"] and json.loads(r["checked_by"])}  # noqa: E731
+    coming = [marked(dict(r)) for r in db.execute('SELECT * FROM "coming_demand" ORDER BY id')] if _has_table(db, "coming_demand") else None
+    ways = [dict(marked(dict(r)), rests_on=json.loads(r["rests_on"])) for r in db.execute('SELECT * FROM "coming_alternative" ORDER BY area, ordinal')] if _has_table(db, "coming_alternative") else None
+    return {"demands": rows, "grant_changes": changes, "coming": coming, "coming_alternatives": ways}
 
 
 def state_demands(request: Request) -> Answer:
     """What acts of the last years added to or took from what a kommune must do, and what the state said about the money (issue #1356)."""
     if not _has_table(request.db, "state_demand"):
         raise ApiError(404, "this build has no list of changed demands")
-    return Answer(state_demands_of(request.db), STATE_DEMAND_TABLES, statements=STATE_DEMAND_STATEMENTS, caveats=(STATE_DEMANDS_ARE,))
+    return Answer(state_demands_of(request.db), STATE_DEMAND_TABLES, statements=STATE_DEMAND_STATEMENTS, caveats=(STATE_DEMANDS_ARE, COMING_DEMANDS_ARE))
 
 
 def service_prototypes(request: Request) -> Answer:
@@ -5503,7 +5509,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/life-events", "Life events from birth to death, by a language model, unreviewed: the services one meets and what each asks, SSB's count, proposals to make them simpler with their prototypes, "
           "and the sections, forms, solutions, demos and possible faults each reaches", life_events, (), LIFE_EVENT_TABLES),
     Route("/v1/state-demands", "What acts of 2024 to 2026 added to, sharpened, eased or took away from what a kommune must do, with the act's words and what the state said about the money, read by a language model, unreviewed, "
-          "and the ministry's table of changes in the general grant (issue #1356)", state_demands, (), STATE_DEMAND_TABLES),
+          "the ministry's table of changes in the general grant, and what is proposed or adopted and not in force, with alternatives (issues #1356 and #1270)", state_demands, (), STATE_DEMAND_TABLES),
     Route("/v1/service-prototypes", "Demos of services built by a language model, with invented cases: how many test cases each passes, what was missing and what a professional must settle (issue #638)",
           service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/sections/{id}/change-alternatives", "What a language model says an alternative could be for this section, and what speaks for and against it, unreviewed, each claim with the sections it cites (issue #202)",

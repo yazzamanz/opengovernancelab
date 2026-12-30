@@ -7,8 +7,9 @@ const KRK = [
     ["Mulig plikt i forskrift", "reg"],
     ["Krav i rundskriv", "guide"],
     ["Rapportering", "form"],
+    ["På vei", "sol"],
   ],
-  KRE = { new_duty: "Nytt krav", stricter: "Strengere krav", eased: "Lettere krav", removed: "Fjernet krav" },
+  KRE = { new_duty: "Nytt krav", stricter: "Strengere krav", eased: "Lettere krav", removed: "Fjernet krav", may: "Kan, må ikke", possible: "Mulig endring", not_read: "Ikke lest" },
   KRNEW = ["Nytt krav", "Strengere krav"],
   KRGONE = ["Lettere krav", "Fjernet krav"],
   KRM = {
@@ -35,11 +36,18 @@ const KRK = [
   },
   KRS = ["Rundskrivet sier det samme som loven", "Rundskrivet går lenger enn loven", "Står bare i rundskrivet", "To KI-lesninger er uenige"],
   KRROOM = [KRS[1], KRS[2]],
+  // How far it has come on the day it is read here: a deadline that has passed is a consultation that is over, and a day that has come is a demand in force
+  KRT = { adopted: "Vedtatt, gjelder ikke ennå", bill: "Forslag i Stortinget", consultation: "På høring", over: "Høringen er over", asked: "Stortinget har bedt om det", signalled: "Varslet av staten", now: "Gjelder nå" },
+  KRAHEAD = Object.values(KRT).slice(0, -1),
+  krStage = (t, dl, from) => KRT[t === "consultation" && !(dl >= TODAY) ? "over" : t === "adopted" && from != null && from <= TODAY ? "now" : t],
   KRR = ["Rapport uten oppgitt lov", "Rapport med oppgitt lov"],
   KRZ = { small: "Lite", medium: "Middels", large: "Mye" },
   // Who read it and when: the circulars were read by other models and on other days than the acts
   krMark = (p) => (p === "cs" && KRAV.cm ? [say(num(KRAV.cm[1])), KRAV.cm[0]] : madeBy("krav.json " + p, "30. desember 2026", OPUS)),
-  KRMK = { c: ["KI har lest rundskrivet, skrevet hva det krever og holdt det opp mot loven. Sitatet er kildens eget."], p: ["KI har funnet at paragrafen kan være en plikt for kommunen. Ordene er lovens egne."] };
+  KRMK = {
+    n: ["KI har lest høringer, lovforslag og budsjettet, skrevet hva som er foreslått, og hvor langt det var kommet. Sitatet er kildens eget. Forslag kan bli endret eller falle bort."],
+    c: ["KI har lest rundskrivet, skrevet hva det krever og holdt det opp mot loven. Sitatet er kildens eget."], p: ["KI har funnet at paragrafen kan være en plikt for kommunen. Ordene er lovens egne."],
+  };
 function kravRows() {
   const D = DATA.docs,
     dep = (i) => (i == null ? -1 : D[i][2]),
@@ -125,6 +133,31 @@ function kravRows() {
         links: [null, u],
       }),
     ),
+    ...(KRAV.n || []).map((d, k) => {
+      const dl = d.d && num(d.d),
+        from = d.f && num(d.f);
+      return row({
+        id: "krn" + k,
+        kind: 5,
+        name: d.n,
+        l: null,
+        ai: 1,
+        mk: [, ...KRMK.n, ...krMark("n")],
+        law: d.ln && up1(d.ln),
+        ef: KRE[d.e],
+        area3: d.o,
+        stage: krStage(d.t[0], dl, from),
+        stw: d.t[1],
+        dl: dl >= TODAY ? dl : null, // a deadline that has passed is told in the row's own window, and never stands first in the table
+        gone: dl && dl < TODAY ? dl : null,
+        force: d.t[0] === "adopted" ? (from ? ["dated", d.f] : ["not_decided"]) : null,
+        reach: d.b ? "Kommuner og fylkeskommuner" : "Kommuner",
+        today: d.y,
+        words: d.q,
+        doc: d.u[0],
+        links: [null, d.u[1]],
+      });
+    }),
   ];
 }
 const krForce = (r) =>
@@ -143,7 +176,7 @@ function kravSurface() {
     name: "Krav fra staten",
     title: "Hva krever staten av kommunene?",
     about: "Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024.",
-    src: "Lovdata har lovene og forskriftene. Regjeringen har lovforslagene og rundskrivene. Oppgaveregisteret har rapporteringene, og Kommunal- og distriktsdepartementet har tabellen over rammetilskuddet. KI har lest lovene og rundskrivene.",
+    src: "Lovdata har lovene og forskriftene. Regjeringen har lovforslagene og rundskrivene. Oppgaveregisteret har rapporteringene, og Kommunal- og distriktsdepartementet har tabellen over rammetilskuddet. KI har lest lovene, rundskrivene og høringene.",
     notime: 1,
     from: YA,
     to: TODAY,
@@ -154,9 +187,16 @@ function kravSurface() {
     kindLabel: "Type",
     kpis: (rows) => {
       const n = (f) => nf(rows.filter(f).length);
+      if (rows.length && rows.every((r) => r.kind === 5))
+        return [
+          [n((r) => KRNEW.includes(r.ef)), "nye eller strengere krav på vei", null, "in"],
+          [n((r) => KRGONE.includes(r.ef)), "lettere eller fjernet", null, "guide"],
+          [n((r) => r.stage === KRT.consultation), "kan dere svare på nå", null, "sol"],
+          [n((r) => r.ef === KRE.possible), "mulige endringer", null, "mute"],
+        ];
       return [
-        [n((r) => KRNEW.includes(r.ef)), "nye eller strengere krav", null, "in"],
-        [n((r) => KRGONE.includes(r.ef)), "lettere eller fjernet", null, "guide"],
+        [n((r) => !r.kind && KRNEW.includes(r.ef)), "nye eller strengere krav", null, "in"],
+        [n((r) => !r.kind && KRGONE.includes(r.ef)), "lettere eller fjernet", null, "guide"],
         [n((r) => r.kind === 1 || r.kind === 2), "mulige plikter i dag", null, "law"],
         [n((r) => KRROOM.includes(r.room)), "krav bare i rundskriv eller strengere der", null, "reg"],
       ];
@@ -164,6 +204,14 @@ function kravSurface() {
     cols: [
       { h: "Type", role: "kind", v: (r) => KRK[r.kind][0], wd: 170 },
       { h: "Inn eller ut", ki: 2, t: "cat", wd: 140, g: "Lover", v: (r) => none(r.ef) },
+      ...(KRAV.n
+        ? [
+            { h: "Hvor langt det har kommet", ki: 2, t: "cat", wd: 220, g: "Lover", v: (r) => none(r.stage) },
+            { h: "Frist for svar", n: 1, wd: 140, g: "Lover", tip: "Siste dag dere kan svare på høringen.", v: (r) => r.dl ?? null, f: (r) => (r.dl == null ? "–" : say(r.dl)) },
+            { h: "Slik er det i dag", ki: 2, t: "text", off: 1, wd: 300, g: "Lover", v: (r) => none(r.today) },
+            { h: "Dokument", t: "cat", off: 1, wd: 280, g: "Lover", v: (r) => none(r.doc) },
+          ]
+        : []),
       { h: "Penger", ki: 2, t: "cat", wd: 220, g: "Økonomi", tip: "Det staten sier i lovforslaget. Ofte gjelder det hele loven, ikke bare dette kravet.", v: (r) => none(r.money) },
       { h: "Staten skriver om pengene", t: "text", wd: 340, g: "Økonomi", v: (r) => none(r.mq) },
       { h: "Hvor fast er kravet?", ki: 1, kw: () => kiWords(...krMark("cs")) + ".", t: "cat", wd: 270, g: "Lover", v: (r) => none(r.room) },
@@ -212,6 +260,10 @@ function kravSurface() {
       [
         ["Type", KRK[r.kind][0]],
         ["Inn eller ut", r.ef],
+        ["Hvor langt det har kommet", r.stage && r.stage + ". " + r.stw + "."],
+        ["Frist for svar", r.dl == null ? null : say(r.dl)],
+        ["Fristen gikk ut", r.gone && say(r.gone)],
+        ["Slik er det i dag", r.today],
         ["Hva det betyr", r.why],
         ["Lov", r.law && r.law + (r.sec ? " § " + r.sec : "")],
         ["Kildens egne ord", r.words && "«" + r.words + "»"],
@@ -224,6 +276,7 @@ function kravSurface() {
         ["Hvor fast er kravet?", r.room],
         ["Hva som er annerledes", r.diff],
         ["Rundskriv", r.circ && out(r.circ[3], r.circ[0])],
+        ["Dokument", r.doc && out(r.links[1], r.doc)],
         ["Hvem ber om det", r.by],
         ["Ganger i året", r.times == null ? null : nf(r.times)],
         ["Minutter per rapport", r.min == null ? null : nf(r.min) + ", etter registerets anslag"],
@@ -244,7 +297,7 @@ function kravSurface() {
       {
         id: "vent",
         name: (L) => nf(L.length) + " krav er vedtatt, men har ikke fått dato",
-        rows: (r) => KRNEW.includes(r.ef) && r.force[0] === "not_decided",
+        rows: (r) => !r.kind && KRNEW.includes(r.ef) && r.force[0] === "not_decided",
         fact: (L) => "Lovene bak " + nf(L.length) + " krav er vedtatt, men staten har ikke bestemt når de skal gjelde.",
         read: "Dere har tid til å forberede dere, men vet ikke hvor lenge.",
         ask: "Velg hvem som følger med på datoen, og finn ut hvilke rutiner som må endres.",
@@ -331,11 +384,28 @@ QS.krav = [
   },
 ];
 const krOwnCol = () => (store.lock ? ["Egne forskrifter etter loven"] : []);
+/* The question about what is coming, in a build that has it: right after the money */
+const KRQN = {
+  id: "kommer",
+  n: "På vei",
+  t: "Hva er foreslått, og hva kan dere svare på?",
+  who: "Kommunalledelse og folkevalgte",
+  a: "Tabellen viser forslag, og krav som er vedtatt men ikke gjelder ennå. De med kortest frist for svar står øverst. Trykk på en rad for å se kildens egne ord.",
+  view: "Oversikt",
+  kinds: ["På vei"],
+  cf: { "Hvor langt det har kommet": { in: KRAHEAD } },
+  sort: "Frist for svar",
+  asc: 1,
+  get cols() {
+    return ["Inn eller ut", "Hvor langt det har kommet", "Frist for svar", "Gjelder fra", "Område", "Lov", "Hvem det gjelder", "Kilde"];
+  },
+};
 QI.krav = {
   sum: ["Nye krav", "clock"],
   penger: ["Pengene", "coin"],
   rom: ["Rundskriv", "scale"],
   rapport: ["Rapporter", "send"],
+  kommer: ["På vei", "cal"],
   alt: ["Alt", "doc"],
 };
 PART.krav = "Krav fra staten";
@@ -348,6 +418,7 @@ async function addKrav() {
   } catch {
     return; // a build without the list has no such surface
   }
+  if (KRAV.n) QS.krav.splice(1, 0, KRQN);
   U.push(kravSurface());
   const n = NAV.find((n) => n[0] === "Kommune")[1];
   n.splice(0, n.length, ...KOMN("kommune"));
@@ -386,7 +457,7 @@ function krBar(name, n, max, col, q, f, sub) {
   );
 }
 /* Out to the left and in to the right of one line, on the same scale */
-function krTwo(name, out2, in2, max, f) {
+function krTwo(name, out2, in2, max, f, q = "sum") {
   const part = (n, side, col, L, w) =>
     el(
       "button",
@@ -394,10 +465,10 @@ function krTwo(name, out2, in2, max, f) {
         type: "button",
         class: "krs " + side,
         disabled: !n,
-        "aria-pressed": kravLit("sum", { "Inn eller ut": L, ...f }),
+        "aria-pressed": kravLit(q, { "Inn eller ut": L, ...f }),
         "aria-label": name + ": " + nf(n) + " " + w,
         title: name + ": " + nf(n) + " " + w,
-        onclick: () => kravPick("sum", { "Inn eller ut": L, ...f }),
+        onclick: () => kravPick(q, { "Inn eller ut": L, ...f }),
       },
       el("b", {}, n ? nf(n) : "0"),
       n ? el("i", { style: "width:" + (78 * n) / max + "%;background:var(--" + col + ")" }) : null,
@@ -422,6 +493,137 @@ function kravCount() {
     up = D.filter((r) => KRNEW.includes(r.ef)),
     down = D.filter((r) => KRGONE.includes(r.ef));
   return { R, D, up, down, of: (L, k) => L.reduce((m, r) => m.set(k(r), (m.get(k(r)) || 0) + 1), new Map()) };
+}
+/* What is on its way (issue #1270): how much for each service, how far it has come, what can be answered now, and what the kommune can choose between. A new service is new rows and no code. */
+let krArea = null,
+  krWas = null; // the question the picture was last drawn for
+const kravNow = (R) => {
+  const n = R.filter((r) => r.kind === 5 && r.stage === KRT.consultation).length;
+  return n
+    ? [" ", el("button", { type: "button", class: "lnk2 krj", onclick: () => $("krkh").scrollIntoView({ behavior: calm ? "auto" : "smooth" }) }, nf(n) + " forslag er på høring nå. Se dem og fristene.")]
+    : null;
+};
+function krComing(R) {
+  const L = R.filter((r) => r.kind === 5 && r.stage !== KRT.now);
+  if (!L.length) return null;
+  const n = (f) => L.filter(f).length,
+    H = "Hvor langt det har kommet",
+    up = (r) => KRNEW.includes(r.ef),
+    down = (r) => KRGONE.includes(r.ef),
+    ars = [...new Set(L.map((r) => r.area3))].map((k) => [k, n((r) => r.area3 === k && down(r)), n((r) => r.area3 === k && up(r))]).filter((a) => a[1] + a[2]).sort((a, b) => b[2] - a[2] || b[1] - a[1] || a[0].localeCompare(b[0], "nb")),
+    max = Math.max(...ars.flatMap((a) => a.slice(1))),
+    st = KRAHEAD.map((k) => [k, n((r) => r.stage === k)]).filter((x) => x[1]),
+    open = L.filter((r) => r.stage === KRT.consultation),
+    papers = [...open.reduce((m, r) => m.set(r.dl + r.doc + r.area3, [...(m.get(r.dl + r.doc + r.area3) || []), r]), new Map()).values()].sort((a, b) => a[0].dl - b[0].dl),
+    ways = KRAV.v || [],
+    names = [...new Set(ways.map((w) => w[0]))];
+  if (!names.includes(krArea)) krArea = names.includes("Skole og SFO") ? "Skole og SFO" : names[0];
+  const paper = (P) =>
+    el(
+      "li",
+      {},
+      el(
+        "button",
+        { type: "button", class: "lnk2", onclick: () => (P.length > 1 ? kravPick("kommer", { Dokument: [P[0].doc], Område: [P[0].area3] }) : openWin(P[0])) },
+        el("small", {}, P[0].ef + ": "),
+        P[0].name,
+        P.length > 1 ? el("small", {}, " og " + nf(P.length - 1) + " til i samme høring") : null,
+      ),
+      el("b", {}, say(P[0].dl)),
+    );
+  return el(
+    "section",
+    { class: "krk2", "aria-labelledby": "krkh" },
+    el(
+      "header",
+      { class: "dkh" },
+      el("h2", { id: "krkh" }, "På vei: " + nf(n(up)) + " nye eller strengere krav, " + nf(n(down)) + " lettere eller fjernet"),
+      el(
+        "p",
+        {},
+        "Dere kan svare på " + nf(papers.length) + " høringer nå. ",
+        papers.length ? "Den første fristen er " + say(papers[0][0].dl) + ". " : null,
+        nf(n((r) => r.ef === KRE.possible)) + " forslag er mulige endringer der det ikke er avgjort hva dere må gjøre, og " + nf(n((r) => r.ef === KRE.not_read)) + " er ikke lest. Bare områdene i bildet er gått gjennom.",
+      ),
+      kib(KRMK.n[0], ...krMark("n")),
+    ),
+    el(
+      "div",
+      { class: "dk3 kr3" },
+      el(
+        "section",
+        { class: "dkc" },
+        el("h3", {}, "Hvor forslagene kommer"),
+        el("p", { class: "soft" }, "Forslag, og krav som er vedtatt men ikke gjelder ennå. Mulige endringer er ikke talt her."),
+        krKey(["guide", "lettere eller fjernet"], ["in", "nye eller strengere"]),
+        el("div", { class: "krl" }, ars.map(([k, d, u]) => krTwo(k, d, u, max, { Område: [k], [H]: KRAHEAD }, "kommer"))),
+      ),
+      el(
+        "section",
+        { class: "dkc" },
+        el("h3", {}, "Hvor langt de har kommet"),
+        el("p", { class: "soft" }, "Alle " + nf(L.length) + ", også mulige endringer og dem som ikke er lest."),
+        el("div", { class: "krl" }, st.map(([k, v]) => krBar(k, v, Math.max(...st.map((x) => x[1])), k === KRT.adopted ? "in" : k === KRT.consultation ? "sol" : "mute", "kommer", { [H]: [k] }))),
+      ),
+      el(
+        "section",
+        { class: "dkc" },
+        el("h3", {}, "Frister for å svare"),
+        el("p", { class: "soft" }, "Her kan dere påvirke kravet før det blir vedtatt."),
+        el("ul", { class: "krr" }, papers.slice(0, 6).map(paper)),
+        papers.length ? el("button", { type: "button", class: "btn", "aria-pressed": kravLit("kommer", { [H]: [KRT.consultation] }), onclick: () => kravPick("kommer", { [H]: [KRT.consultation] }) }, "Se alt som er på høring") : null,
+      ),
+    ),
+    names.length
+      ? el(
+          "section",
+          { class: "aib in krp" },
+          el("div", { class: "aih" }, kib("KI foreslår hva dere kan svare eller gjøre. Dere bestemmer.", ...krMark("v")), el("h3", {}, "Forslag fra KI: hva dere kan svare")),
+          el(
+            "div",
+            { class: "chips", role: "group", "aria-label": "Velg område" },
+            names.map((k) =>
+              el(
+                "button",
+                {
+                  type: "button",
+                  class: "chip",
+                  "aria-pressed": k === krArea,
+                  onclick: () => {
+                    krArea = k;
+                    kravDraw($("desk"));
+                    [...$("desk").querySelectorAll(".krk2 .chip")].find((b) => b.textContent === k)?.focus();
+                  },
+                },
+                k,
+              ),
+            ),
+          ),
+          el(
+            "div",
+            { class: "krws" },
+            ways
+              .filter((w) => w[0] === krArea)
+              .map(([, h, pro, con, on]) => {
+                const T = on.map((i) => R.find((r) => r.id === "krn" + i));
+                return el(
+                  "div",
+                  { class: "krw" },
+                  el("h4", {}, h),
+                  el("p", {}, el("b", {}, "For: "), pro),
+                  el("p", {}, el("b", {}, "Mot: "), con),
+                  el("p", { class: "soft" }, "Gjelder:"),
+                  el(
+                    "ul",
+                    { class: "krr" },
+                    T.map((r) => el("li", {}, el("button", { type: "button", class: "lnk2", onclick: () => openWin(r) }, r.name), el("small", {}, r.ef + ". " + r.stage))),
+                  ),
+                );
+              }),
+          ),
+        )
+      : null,
+  );
 }
 function kravDraw(B) {
   const { R, D, up, down, of } = kravCount(),
@@ -486,6 +688,7 @@ function kravDraw(B) {
         lk
           ? "Kravene er de samme for alle kommuner, men noen gjelder bare dem som har slike saker. " + lk.name + " har egne forskrifter etter " + nf(ownN) + " av lovene som er endret."
           : "Tallene gjelder kommunene samlet. Noen krav gjelder bare kommuner som har slike saker.",
+        kravNow(R),
       ),
       mark("d", "KI har lest lovene og lovforslagene og talt kravene. Ingen har kontrollert det."),
     ),
@@ -557,6 +760,7 @@ function kravDraw(B) {
         el("p", { class: "soft" }, "Paragrafer der et program eller KI har funnet en mulig plikt for kommunen. Ikke validert."),
       ),
     ),
+    ...[krComing(R)].filter(Boolean),
     el(
       "section",
       { class: "aib in krp" },
@@ -588,7 +792,11 @@ function kravDraw(B) {
       ),
     ),
   );
-  B.scrollTop = y;
+  // The question about what is coming opens on its own part of the picture. A press in the picture keeps its place (kravPick)
+  const q = qOf()?.id,
+    to = q === "kommer" && krWas !== q && $("krkh");
+  krWas = q;
+  B.scrollTop = to ? B.scrollTop + to.getBoundingClientRect().top - B.getBoundingClientRect().top - 12 : y;
 }
 /* The same sum in short, on the desk of one kommune */
 function kravCard() {
