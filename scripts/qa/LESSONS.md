@@ -735,3 +735,12 @@ Check:
 - Before each freeze, run `df -h /`, and remove old build copies and worktrees under the scratchpad (with `"${S:?}/${d:?}"`).
 - Keep at least 15 GB free for a full `netlify_build.sh`.
 - Keep only the gate worktree, the pack, the hazard folder and the review notes.
+
+## 2026-12-30: a merged step read an AI- or program-marked file that marks.py did not know
+
+#1359 made the tvilling step read `data/duties.json` into `krav.json p`. Every row of that file has `review_status: unreviewed`, but `tvilling/marks.py` had no entry for it. The PR's own tests passed and CI was green. Only `check_export`, which runs inside the full `netlify_build.sh`, stopped the gate on the frozen SHA. That cost the round a fix PR, a second portal-data run and a second gate.
+
+Check:
+- When a PR adds `source.read("<file>.json")` to `core/publish/ogl_publish/tvilling/`, grep that file's step for `review_status`, `generated_by` or `checked_by`.
+- If the file has any of these, the PR must add the file to `MARKS` in `tvilling/marks.py`, with a test.
+- Ask for a full gate build of such a PR before merging it into a data round, not only after the freeze.
