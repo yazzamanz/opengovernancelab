@@ -28,7 +28,7 @@ def ssb(url: str, missing: str | None = None) -> dict:
     values = [None if table == missing else 1 if table in ("07459", "14740") else 100 + n for n, _ in enumerate(cells)]
     return {"class": "dataset", "label": f"{table}: prøve", "updated": "2026-06-15T06:00:00Z", "id": list(dims), "size": [len(c) for c in dims.values()], "value": values,
             "status": {str(n): ":" for n, v in enumerate(values) if v is None},
-            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}, "label": {c: UNITS.get(c, c) if n == "StatligEnhet" else f"navn {c}" for c in codes}, **({"unit": {c: {"base": "tonn" if table == "07326" else "GWh"} for c in codes}} if n == "ContentsCode" else {})}} for n, codes in dims.items()}}
+            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}, "label": {c: UNITS.get(c, c) if n == "StatligEnhet" else f"navn {c}" for c in codes}, **({"unit": {c: {"base": "tonn" if table == "07326" else "MWh" if table in ("14092", "14093") else "GWh"} for c in codes}} if n == "ContentsCode" else {})}} for n, codes in dims.items()}}
 
 
 def test_the_run_writes_every_line_every_ministry_and_every_age(tmp_path: Path):
@@ -134,7 +134,7 @@ def test_electricity_year_by_year_is_in_the_same_file_and_takes_nothing_else_wit
     """Issue #1120."""
     manifest = run_state_services(tmp_path, "2026-12-28T12:00:00Z", ssb)
     lines = [r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines()) if r["type"] == reference.LINE]
-    assert manifest["reference_lines"] == len(lines) == len(reference.MADE) + len(reference.USED) + len(reference.FISH) and manifest["reference_failed"] is None and {r["unit"] for r in lines} == {"GWh", "tonn"}
+    assert manifest["reference_lines"] == len(lines) == len(reference.MADE) + len(reference.USED) + len(reference.FISH) + len(reference.MADE_IN) + len(reference.USED_IN) and manifest["reference_failed"] is None and {r["unit"] for r in lines} == {"GWh", "tonn", "MWh"}
 
     def other_unit(url: str) -> dict:
         answer = ssb(url)

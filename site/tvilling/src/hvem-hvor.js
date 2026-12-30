@@ -123,10 +123,41 @@ function whoOk(r, skip) {
     } else if (!placeRow(r)) return false;
   }
   if (S.org && c.org && skip !== "org" && !who(r).o.has(orgAt(S.org))) return false;
-  if (S.aud && c.aud && skip !== "aud" && !who(r).a.has(ORG.an.indexOf(S.aud))) return false;
-  if (S.tema && c.tema && skip !== "tema" && !who(r).f.has(S.tema)) return false;
+  if (S.aud && c.aud && skip !== "aud" && !(S.aud === NONE.aud ? !who(r).a.size : who(r).a.has(ORG.an.indexOf(S.aud)))) return false;
+  if (S.tema && c.tema && skip !== "tema" && !(S.tema === NONE.tema ? !who(r).f.size : who(r).f.has(S.tema))) return false;
   return true;
 }
+/* A rule gets a group and a field only through a service that builds on it, and most rules have none in the data. A choice of group or field
+   leaves those rows out, so the line by the filters says how many, and can show them. Nothing is guessed (issue #1305). */
+const NONE = { aud: "Uten brukergruppe i dataene", tema: "Uten tema i dataene" },
+  NONEW = { aud: "en brukergruppe", tema: "et tema" },
+  whoSet = (r, k) => (k === "aud" ? who(r).a : who(r).f);
+let WLEFT = null;
+/* `near` and `late` are the other steps the table takes, so that the count is of the rows the choice alone keeps out */
+function whoLeft(near, late) {
+  const c = ORG && !A.sim ? can() : {},
+    k = ["aud", "tema"].find((k) => S[k] && S[k] !== NONE[k] && c[k]);
+  if (!k) return null;
+  const n = near(A.rows.filter((r) => !whoSet(r, k).size && through(r, { who: k }))).filter(late).length;
+  return n ? { k, n } : null;
+}
+const whoLeftLine = () =>
+  WLEFT
+    ? [
+        el(
+          "span",
+          { class: "wleft" },
+          nf(WLEFT.n) +
+            (WLEFT.n === 1 ? " rad er" : " rader er") +
+            " holdt utenfor fordi ingen tjeneste i dataene knytter " +
+            (WLEFT.n === 1 ? "den" : "dem") +
+            " til " +
+            NONEW[WLEFT.k] +
+            ". ",
+          el("button", { type: "button", class: "lnk2", onclick: () => setWho(WLEFT.k, NONE[WLEFT.k]) }, "Vis dem"),
+        ),
+      ]
+    : [];
 /* The columns that say what the choice means for each row */
 const PCOL = "Hos valgt kommune",
   OCOL = "Rollen til valgt organ";
@@ -388,27 +419,30 @@ function whoBox(pre) {
     );
   }
   if (c.aud) {
-    const m = n("aud", (r, m) => who(r).a.forEach((a) => inc(m, a)));
+    const m = n("aud", (r, m) => (who(r).a.size ? who(r).a.forEach((a) => inc(m, a)) : inc(m, -1)));
     out3.push(
       pick(
         "aud",
         "Hvem det er for",
         "Alle grupper",
-        ORG.an
-          .map((a, i) => [a, m.get(i) || 0])
+        [...ORG.an.map((a, i) => [a, m.get(i) || 0]), [NONE.aud, m.get(-1) || 0]]
           .filter((x) => x[1] || S.aud === x[0])
           .map(([a, k]) => opt(a, a + " (" + nf(k) + ")", "aud")),
       ),
     );
   }
   if (c.tema) {
-    const m = n("tema", (r, m) => who(r).f.forEach((a) => inc(m, a)));
+    const m = n("tema", (r, m) => (who(r).f.size ? who(r).f.forEach((a) => inc(m, a)) : inc(m, NONE.tema))),
+      no = m.get(NONE.tema);
+    m.delete(NONE.tema);
     out3.push(
       pick(
         "tema",
         "Tema",
         "Alle temaer",
-        [...m].sort((a, b) => a[0].localeCompare(b[0], "nb")).map(([a, k]) => opt(a, a + " (" + nf(k) + ")", "tema")),
+        [...[...m].sort((a, b) => a[0].localeCompare(b[0], "nb")), ...(no || S.tema === NONE.tema ? [[NONE.tema, no || 0]] : [])].map(([a, k]) =>
+          opt(a, a + " (" + nf(k) + ")", "tema"),
+        ),
       ),
     );
   }
@@ -433,7 +467,8 @@ function whoBox(pre) {
                 "."
               : "SSB grupperer kommuner som ligner i størrelse og økonomi."
             : "Valget følger med til de andre flatene." +
-                (c.org || c.aud ? " KI og et program har lest ut roller og grupper. Ikke kontrollert." : ""),
+                (c.org || c.aud ? " KI og et program har lest ut roller og grupper. Ikke kontrollert." : "") +
+                (c.aud || c.tema ? " En regel får gruppe og tema bare gjennom en tjeneste som bygger på den. De fleste har ingen." : ""),
         ),
       )
     : null;

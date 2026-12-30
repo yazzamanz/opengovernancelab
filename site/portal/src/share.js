@@ -398,7 +398,7 @@ function halfLoaded() {
 }
 // "Hopp til hovedinnhold" leads to the content of the view the reader is on. "#view" is not the address of a view, so the link is
 // not followed: the address and the view stay, and the focus and the scroll go to the content (issue #978).
-// The logo's drawing leads to the code on GitHub (the owner, 29 Dec 2026), and the name beside it to "Tvillingen". el() makes the link, as every link out.
+// The logo's drawing leads to the code on GitHub (the owner, 29 Dec 2026), and the name beside it to "Tvillingen", the front page at /tvilling/ (issue #1327). el() makes the link, as every link out.
 { const drawn = document.querySelector(".brand .code"), says = "Åpen kildekode: se koden på GitHub";
   if (drawn) drawn.replaceWith(el("a", { class: "code", href: REPO, title: says, "aria-label": says }, [...drawn.childNodes])); }
 document.querySelector("a.skip").addEventListener("click", event => { event.preventDefault(); view.focus({ preventScroll: true }); view.scrollIntoView(); });

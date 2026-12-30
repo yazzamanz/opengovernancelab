@@ -181,7 +181,8 @@ def _forms(source: Source, drawn_of: dict[str, int]) -> list[dict[str, Any]]:
              "re": f["reuses"], "units": f["units_stated"], "pur": f["purposes"], "law": links[f["id"]], "pv": drawn_of.get(f["id"]), "api": f["source_uri"]} for f in source.read("forms.json")]
 
 
-def _service(service: dict[str, Any], source: Source, appeal: dict[str, Any], drawn_of: dict[str, int], solutions: list[dict[str, Any]], demo: str | None, role: dict[str, Any]) -> dict[str, Any]:
+def _service(service: dict[str, Any], source: Source, appeal: dict[str, Any], drawn_of: dict[str, int], solutions: list[dict[str, Any]], demo: str | None, role: dict[str, Any], basis: bool = False) -> dict[str, Any]:
+    """``bb`` is 1 when ``has_basis`` in ``build_basis.json`` says the service has a basis to build from, an AI draft (issue #1421)."""
     slug, state, description = service["id"].split(":")[1], service.get("state"), service["description"] or {}
     pages = source.read(f"service_pages/{slug}.json") if source.has(f"service_pages/{slug}.json") else []
     purpose = service.get("purpose")
@@ -193,7 +194,7 @@ def _service(service: dict[str, Any], source: Source, appeal: dict[str, Any], dr
                 for r in appeal.get("rules", []) if any((r[k] or {}).get("text") for k in ("body", "deadline", "send_to"))],
         "pg": [_pick(p, "kommune", "title", "url") for p in pages], "src": [_pick(s, "title", "url", "source") for s in service.get("sources") or [] if s.get("url")], "kom": service["kommuner_with_a_form"],
         "reg": [[*_pick(r, "title", "authority_name", "catalogue_page"), drawn_of.get(r["id"])] for r in service["registered_services"] or []],
-        "sys": [i for i, s in enumerate(solutions) if service["id"] in s["service_types"]], "ks": [], "demo": demo, "by": service["drafted"], "ro": role}
+        "sys": [i for i, s in enumerate(solutions) if service["id"] in s["service_types"]], "ks": [], "demo": demo, "by": service["drafted"], "ro": role, "bb": int(basis)}
 
 
 def _sort(row: list[Any]) -> int:
@@ -237,12 +238,17 @@ def _solutions(source: Source, services: list[dict[str, Any]], systems: list[dic
     return rows, [{"t": s["title"], "d": s["text"], "u": s["url"], "dev": s["being_made"]} for s in shared.get("catalogue", [])]
 
 
+def with_basis(source: Source) -> set[str]:
+    """The services ``build_basis.json`` says have a basis to build from (``has_basis``), and no other: the page never guesses one (issue #1421)."""
+    return {s["id"] for s in source.read("build_basis.json")["services"] if s["has_basis"] is True}
+
+
 def write_win(files: Files, source: Source, documents: Documents, roles: dict[str, dict[str, Any]], shard: dict[str, int], drawn: list[dict[str, Any]], drawn_of: dict[str, int], pack: dict[str, Any]) -> list[list[Any]]:
     """Writes the details, and returns the solutions as rows for ``six.json``."""
-    built, appeals = source.read("build_basis.json")["solutions"], source.read("service_appeals.json")
+    built, appeals, basis = source.read("build_basis.json")["solutions"], source.read("service_appeals.json"), with_basis(source)
     prototypes = {p["service_type_id"]: p for p in source.read("service_prototypes.json")}
     demo_of = {service: p["path"].split("/")[1] for service, p in prototypes.items()}
-    services = [_service(s, source, appeals.get(s["id"]) or {}, drawn_of, built, demo_of.get(s["id"]), roles[s["id"]]) for s in source.service_types]
+    services = [_service(s, source, appeals.get(s["id"]) or {}, drawn_of, built, demo_of.get(s["id"]), roles[s["id"]], s["id"] in basis) for s in source.service_types]
     systems = [{name: s[name] for name in ("title", "owner", "does", "note", "url", "kind", "licence", "country", "checked_on")} for s in built]
     demos = {demo_of[i]: {"t": p["title_nb"], "s": p["service_type_label"], "g": p["gaps_nb"], "q": p["open_nb"], "n": p["now"], "on": p["written_on"], "by": p["generated_by"]} for i, p in prototypes.items()}
     solutions, shared = _solutions(source, services, systems, demos, drawn, pack.get("ks") or {})

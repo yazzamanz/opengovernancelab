@@ -713,9 +713,14 @@ function coneLights() {
 }
 /* ---- Time runs by itself, in a loop, until the reader stops it. It waits while a window is open, and it never starts for those who have asked for less motion. ---- */
 let held = !!window.__hold;
+const onScreen = (e) => {
+  const r = e.getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight;
+};
 function autoplay() {
   if (calm || held || (A.notime && !A.clk) || (A.yearly && A.yearly.length < 2) || S.to <= S.from) return;
   if (A.id !== "tvillingen" || A.clk === "life") return; // the years ahead run when the reader starts them
+  if (innerWidth < 761 && !onScreen($("time"))) return; // figures that change by themselves, with «Pause» two screens down (issue #1327)
   S.t = S.tf = S.from;
   playing = true;
   last = 0;

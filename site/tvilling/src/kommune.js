@@ -54,8 +54,10 @@ async function getKm(c) {
   return KMX[k][c];
 }
 function lockTo(code, stay) {
-  if (code) store.lock = code;
-  else delete store.lock;
+  if (code) {
+    store.lock = code;
+    if (stedL().length) delete store.flt.Kommune.sted; // one kommune to work with, and not beside others
+  } else delete store.lock;
   delete store.wide;
   CTX = { ...CTX };
   if (code) CTX.place = code;

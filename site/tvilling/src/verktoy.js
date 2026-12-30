@@ -17,7 +17,7 @@ const old = (at) => new URL("../#" + at, location.href).href,
     landet: ["landet", "Kravene til kommunene i hele landet"],
   },
   TOOLS = {
-    tvillingen: ["konsekvens", "landet", "stortinget"],
+    tvillingen: ["innbygger", "konsekvens", "landet", "stortinget"],
     borgerreisen: ["innbygger", "horing", "paragraf"],
     forbedring: ["innbygger", "horing", "paragraf"],
     prototyper: ["innbygger", "horing", "paragraf"],
@@ -53,6 +53,31 @@ const AREA = {
 function toolLink(k) {
   const [at, w] = TOOL[k];
   return out(old(at + (store.lock && (k === "kommunesak" || k === "motet") ? "/" + store.lock : "")), w);
+}
+/* How many hearings are open: the portal's own list, and the portal's own rule for what is open (hearings.js), so the two pages say the same (issue #1327).
+   A ministry's deadline is a day, and it is open until that day is over in Norway. */
+function openHearings(d, now = Date.now()) {
+  const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" }).format(new Date(now)),
+    open = (h) => {
+      const end = h.input_deadline || h.start || h.deadline;
+      return !h.cancelled && !!end && !(end.length === 10 ? end < day : Date.parse(end) < now);
+    },
+    sent = d.ministry_consultations;
+  return [d.storting_hearings.filter(open).length, sent?.some((h) => h.deadline) ? sent.filter(open).length : null];
+}
+/* The bills are half of what can be answered: the ministries' hearings are open too. The figures come when the list has come; the way there stands at once. */
+function hearingsToo() {
+  const n = el("span", {});
+  getF("../data/hearings.json").then(
+    (d) => {
+      const [s, m] = openHearings(d);
+      n.replaceChildren(
+        "Høringer med åpen frist: " + nf(s) + " i Stortinget" + (m == null ? "" : " og " + nf(m) + " fra departementene") + ". ",
+      );
+    },
+    () => {},
+  );
+  return el("span", { class: "lists" }, n, out(old("horinger"), "Se høringene du kan svare på"));
 }
 function toolRail() {
   $("toolu").replaceChildren(

@@ -1,0 +1,119 @@
+/* «Meny» stands for the row of surfaces where the row has no room (navFit) */
+#top #mny {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ffffff40;
+}
+#top.few #mny {
+  display: inline-flex;
+}
+#top.few [data-u]:not([aria-current]) {
+  display: none;
+}
+#top.few [aria-current] {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 60px;
+  line-height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#top.few [aria-current] > span {
+  margin: 0 0 0 7px;
+  vertical-align: middle;
+}
+#navm {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(280px, calc(100vw - 16px));
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 22px 60px #0007;
+}
+#navm button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: left;
+}
+#navm button:hover {
+  background: var(--stage);
+}
+#navm [aria-current] {
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  #top.few {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  #top.few :is(#mny, [aria-current]) {
+    padding: 0 9px;
+  }
+  #top.few > span {
+    flex-basis: 0;
+  }
+}
+@media (max-width: 660px) {
+  #top.few .brand .name {
+    display: none;
+  }
+}
+/* On a phone the button for the dark or the light page goes into the menu, so the name of the surface has its room */
+#navm .day {
+  display: none;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  font-weight: 400;
+}
+@media (max-width: 430px) {
+  #top.few #dn {
+    display: none;
+  }
+  #navm .day {
+    display: block;
+  }
+  #top.few .brand .kim.kim {
+    width: 34px;
+    height: 22px;
+  }
+}
+/* The code is reached from «Om» too */
+@media (max-width: 370px) {
+  #top.few .brand {
+    display: none;
+  }
+}
+/* The window of KI's hypotheses: «Lukk» stays at the top while the list rolls */
+dialog.sg {
+  padding-top: 0;
+  scroll-padding-top: 84px;
+}
+.sgh {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 -24px 8px;
+  padding: 14px 24px 10px;
+  border-bottom: 1px solid var(--line);
+  background: light-dark(#fff, #142845);
+}
+.sgh .aih {
+  flex: 1;
+  min-width: 0;
+}

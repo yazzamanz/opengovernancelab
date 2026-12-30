@@ -230,7 +230,7 @@ def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is
 def test_the_faults_the_first_run_found_stay_away():
     explore, services = (SRC / "explore.js").read_text("utf-8"), (SRC / "services.js").read_text("utf-8")
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
-    assert '<a class="name" href="#utforsk"><strong>' in (SRC / "page.html").read_text("utf-8")
+    assert '<a class="name" href="tvilling/"><strong>' in (SRC / "page.html").read_text("utf-8")
     assert '$("tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
 
 

@@ -56,7 +56,7 @@ setToday("2026-12-30");
 const Z = {{ rows: bills, actions: [], kpis: () => [], facts: (r) => [] }},
   E = {{ rows: {bill_rows}, cols: [], kpis: () => [], facts: () => [], lists: () => [], src: "", actions: [], views: [] }},
   surf = (id) => (id === "stortinget" ? Z : E), S = {{ kinds: new Set() }}, QS = {{ lovendringer: [] }}, QI = {{ lovendringer: {{}} }},
-  NAV = [["Lovverk", ["stortinget"]]], store = {{}};
+  NAV = [["Lovverk", ["stortinget"]]], store = {{}}, hearingsToo = () => null;
 {bills}
 addBills();
 {body}

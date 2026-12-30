@@ -18,7 +18,9 @@ const naturalResources = (() => {
       { title: "Hva strømmen er laget av", lines: [["ssb-water", "Vann"], ["ssb-wind", "Vind"], ["ssb-heat", "Varme"], ["ssb-sun", "Sol"]], also: ["nve-water", "nve-wind", "nve-sea-wind", "nve-sun", "statnett-water", "statnett-wind", "statnett-sea-wind", "statnett-sun"] },
       { title: "Hvem som bruker strømmen", lines: [["ssb-households", "Husholdninger"], ["ssb-industry", "Kraftintensiv industri"], ["ssb-petroleum", "Olje og gass"], ["ssb-information", "IT og kommunikasjon"]],
         also: ["ssb-transport", "nve-industry", "nve-transport", "nve-data-centres", "nve-petroleum", "statnett-industry", "statnett-transport", "statnett-data-centres", "statnett-petroleum"] },
-      { title: "Strøm over grensen", lines: [["ssb-sold", "Solgt til andre land"], ["ssb-bought", "Kjøpt fra andre land"]] }],
+      { title: "Strøm over grensen", lines: [["ssb-sold", "Solgt til andre land"], ["ssb-bought", "Kjøpt fra andre land"]] },
+      // One picture for each price area: what it made and what it used. SSB has them from 2020.
+      ...[["no1", "Sørøst-Norge"], ["no2", "Sørvest-Norge"], ["no3", "Midt-Norge"], ["no4", "Nord-Norge"], ["no5", "Vest-Norge"]].map(([a, name]) => ({ title: `Strøm i ${name} (${a.toUpperCase()})`, lines: [["ssb-made-" + a, "Laget"], ["ssb-used-" + a, "Brukt"]] }))],
     // SSB has the first years of farmed fish and Fiskeridirektoratet the rest: `before` is drawn only for the years the line itself does not have.
     fish_farming: [
       { title: "Fisk fra oppdrett", lines: [["farmed-salmon", "Laks", "ssb-salmon"], ["farmed-trout", "Regnbueørret", "ssb-trout"]] },
@@ -33,7 +35,7 @@ const naturalResources = (() => {
   const SCENARIO = { basisbanen: "NVEs hovedanslag", Medium: "Statnetts hovedanslag", "Lav vekst": "Statnett: lav vekst", "Høy med overskudd": "Statnett: høy vekst, nok kraft", "Høy med underskudd": "Statnett: høy vekst, for lite kraft" };
   const nf = (n, d = 1) => Number(n).toLocaleString("nb-NO", { maximumFractionDigits: d });
   // The source's unit -> how many of it go in the unit the page uses, and what that is called. A unit that is not here is shown as it stands.
-  const SHOWN = { GWh: [1000, "TWh"], tonn: [1000, "tusen tonn"], "1000 kr": [1e6, "milliarder kroner, priser det året"], "millioner kroner": [1000, "milliarder kroner, priser det året"] };
+  const SHOWN = { MWh: [1e6, "TWh"], GWh: [1000, "TWh"], tonn: [1000, "tusen tonn"], "1000 kr": [1e6, "milliarder kroner, priser det året"], "millioner kroner": [1000, "milliarder kroner, priser det året"] };
   const shownAs = (s, v) => v / (SHOWN[s.unit] || [1])[0], said = (s, v) => nf(shownAs(s, v)), unitOf = s => (SHOWN[s.unit] || [1, s.unit])[1];
   const capital = t => t.charAt(0).toUpperCase() + t.slice(1);
   const last = (s, kind) => s.values.filter(v => v.kind === kind).at(-1);
@@ -93,9 +95,15 @@ const naturalResources = (() => {
     for (const s of whole) for (const t of [s.note, shown.includes(s) ? null : s.summed]) if (t) notes.set(t, [...new Set([...(notes.get(t) || []), heading(s)])]);
     // Where one line is from two publishers it is broken between them, and the year is said.
     const joined = [...new Set(lines.filter(l => l.before && l.points[0].from !== l.s.publisher).map(l => `Årene før ${l.s.values[0].year} er fra ${l.before.publisher}, og resten fra ${l.s.publisher}. De to kan telle litt ulikt, så linjen er brutt der.`))];
+    // Years a source has no figure for, between two it has, break the line too: say which, in one sentence for the lines they break.
+    const empty = new Map(), and = t => t.join(", ").replace(/, ([^,]+)$/, " og $1");
+    for (const l of lines) { const runs = new Map();   // publisher -> the years it leaves empty
+      for (const [q, p] of l.points.slice(1).map((p, i) => [l.points[i], p])) if (q.from === p.from && p.kind !== "forecast" && p.year - q.year > 1) runs.set(p.from, [...(runs.get(p.from) || []), q.year + 1 === p.year - 1 ? String(q.year + 1) : `${q.year + 1}–${p.year - 1}`]);
+      for (const [who, years] of runs) { const k = who + "|" + and(years); empty.set(k, [...(empty.get(k) || []), l.word]); } }
+    const holes = [...empty].map(([k, words]) => { const [who, years] = k.split("|"); return `${lines.length > 1 ? and(words) + ": " : ""}${who} har ikke tall for ${years}, så linjen er brutt der.`; });
     const node = el("figure", { class: "chart nr-chart" }, el("figcaption", {}, title, el("div", { class: "soft" }, capital(unit))),
       el("ul", { class: "nr-key" }, lines.length > 1 ? lines.map(l => { const k = el("i", { "aria-hidden": "true" }); k.style.background = l.colour; return el("li", {}, k, l.word); }) : null, ahead ? el("li", {}, el("i", { class: "nr-dashes", "aria-hidden": "true" }), lines.some(l => l.s.summed && last(l.s, "forecast")) ? "Stiplet: kildens anslag, lagt sammen av oss" : was ? "Stiplet: anslag fra kilden" : "Anslag fra kilden") : null),
-      pic.nodes, [...new Set(shown.map(s => s.summed).filter(Boolean))].concat(joined).map(t => el("p", { class: "soft" }, t)), from(whole), el("details", {}, el("summary", {}, whole.length === shown.length ? "Alle tallene" : whole.some(s => !shown.includes(s) && last(s, "forecast")) ? "Alle tallene, med flere anslag og deler" : "Alle tallene, også flere enn i bildet"), numbers(whole, title), notes.size ? el("ul", {}, [...notes].map(([t, about]) => el("li", {}, about.join(" og ") + ": " + t))) : null));
+      pic.nodes, [...new Set(shown.map(s => s.summed).filter(Boolean))].concat(joined, holes).map(t => el("p", { class: "soft" }, t)), from(whole), el("details", {}, el("summary", {}, whole.length === shown.length ? "Alle tallene" : whole.some(s => !shown.includes(s) && last(s, "forecast")) ? "Alle tallene, med flere anslag og deler" : "Alle tallene, også tall som ikke er i bildet"), numbers(whole, title), notes.size ? el("ul", {}, [...notes].map(([t, about]) => el("li", {}, about.join(" og ") + ": " + t))) : null));
     return { node, begin: pic.begin };
   }
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -19,7 +20,9 @@ from test_bill_remarks import failed
 from test_publish import get
 from test_simulator import DRAFTS, built
 
+ROOT = Path(__file__).resolve().parents[1]
 ROWS = [line for line in DRAFTS if line["kind"] == simulator.MAP]
+FLOOR = {line["key"] for line in DRAFTS if line["kind"] == simulator.FLOOR and line["about"] == "project"}
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +39,7 @@ def test_the_file_and_the_route_say_the_same_and_the_other_pages_do_not_fetch_it
     api, file, other = served
     body = get(api, "/v1/simulator-map")
     assert body["data"] == file and body["caveats"][0].startswith("The challenges, what may happen and what can be done are written by a language model")
-    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 31, 16]
+    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 54, 16]
     assert "challenges" not in other and "happenings" not in other
 
 
@@ -58,8 +61,22 @@ def test_every_law_a_happening_touches_has_an_address(served):
 def test_every_effect_has_a_unit_and_every_event_is_one_the_model_has(served):
     file = served[1]
     assert {k for r in file["happenings"] for k in r["shape"].get("effects", {})} <= set(file["effects"])
-    assert {k for r in file["measures"] for k in r["shape"]["effects"]} <= set(file["measure_effects"])
+    assert {k for r in file["measures"] for k in r["shape"].get("effects", {})} <= set(file["measure_effects"])
     assert {r["shape"]["event"] for r in file["happenings"] if "event" in r["shape"]} == set(simulator.EVENTS)
+
+
+def test_a_measure_moves_only_what_the_model_has_and_builds_only_on_what_the_floor_has(served):
+    _, file, other = served
+    steps = re.search(r"const STEPS = \{(.*?)\};", (ROOT / "site" / "portal" / "src" / "sim_model.js").read_text("utf-8"), re.S)[1]
+    assert set(simulator.MAP_LEVERS) <= set(re.findall(r"(\w+):", steps))
+    projects = {r["key"] for r in other["floor"] if r["about"] == "project"}
+    assert {k for r in file["measures"] for k in r["shape"].get("builds_on", [])} <= projects
+
+
+def test_a_number_reckoned_from_a_source_links_to_it(served):
+    values = [v for r in served[1]["measures"] for v in r["shape"].get("values", [])]
+    assert values and all(v["links"] for v in values if v["rests_on"] in ("source", "reckoned"))
+    assert not [v for v in values if "Se analysen" in v["how"]]
 
 
 def test_a_lower_figure_is_never_called_a_saving():
@@ -97,13 +114,21 @@ def _first(rows: list[dict], about: str, has: str | None = None) -> dict:
     (lambda rows: _first(rows, "measure")["shape"].update(answers=[]), "is no challenge in the game"),
     (lambda rows: _first(rows, "measure")["shape"].update(answers=[{"challenge": "strom", "way": 9}]), "has no such way"),
     (lambda rows: _first(rows, "measure").update(gains="Gir 987 arbeidsplasser."), "987 has neither a source"),
+    (lambda rows: _first(rows, "measure", "lever")["shape"]["lever"].update(key="gull"), "gull is no choice the model has"),
+    (lambda rows: _first(rows, "measure", "lever")["shape"].update(builds_on=["warm"]), "says what it does in two ways"),
+    (lambda rows: _first(rows, "measure", "builds_on")["shape"].update(builds_on=["gull"]), "gull is no project on the floor"),
+    (lambda rows: _first(rows, "measure", "effects")["shape"].update(reckoned_by="gull"), "gull is no rule of the game"),
+    (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].pop("unit"), "does not say what it is, its unit"),
+    (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(value="mye"), "does not say what it is, its unit"),
+    (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(rests_on="reckoned", links=[]), "does not link to it"),
+    (lambda rows: _first(rows, "measure", "values")["shape"]["values"].append(_first(rows, "measure", "values")["shape"]["values"][0]), "is there twice"),
     (lambda rows: _first(rows, "choice").update(key="pension"), "is named with L:"),
     (lambda rows: _first(rows, "choice")["shape"].pop("step"), "a choice without a step"),
 ])
 def test_a_row_that_lacks_what_the_page_must_say_is_named(change, said):
     rows = copy.deepcopy(ROWS)
     change(rows)
-    assert simulator.map_faults(ROWS) == [] and any(said in fault for fault in simulator.map_faults(rows))
+    assert simulator.map_faults(ROWS, FLOOR) == [] and any(said in fault for fault in simulator.map_faults(rows, FLOOR))
 
 
 @pytest.mark.parametrize("change", [{"review_status": "reviewed"}, {"text": "Det koster 987 milliarder kroner."}])

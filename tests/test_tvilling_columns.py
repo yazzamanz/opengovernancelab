@@ -165,8 +165,8 @@ YEARS = {
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
-    # the month of KS Digital's own list
-    "vindu-innhold.js": {'"27. desember 2026"',
+    # the month of KS Digital's own list, and the day AI wrote the bases to build from, said until om.json is read (issue #1421)
+    "vindu-innhold.js": {'"27. desember 2026"', '"22. desember 2026"',
                          '". Kilden er KS Digitals oversikt fra august 2026. Der står hva kommunen har oppgitt for opplysninger fra Skatteetaten, ikke alle systemene den har."'},
     # what the owner has said of the project's plan, and the name of a document
     "om.js": {
@@ -558,7 +558,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -639,7 +639,7 @@ SAID = {
     "samme-tid.js": 3,
     "tilstand.js": 1,
     "trykk.js": 2,
-    "vindu-innhold.js": 6,
+    "vindu-innhold.js": 7,
     "vindu-ramme.js": 2,
 }
 

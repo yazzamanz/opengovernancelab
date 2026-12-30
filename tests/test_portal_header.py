@@ -59,7 +59,7 @@ def test_the_logo_leads_to_the_code_and_the_name_to_the_twin():
     brand = PAGE[PAGE.index('<div class="brand">'):PAGE.index('id="meny-knapp"')]
     code, name = re.findall(r"<a [^>]*>", brand)
     assert code == '<a class="code">' and 'el("a", { class: "code", href: REPO, title: says, "aria-label": says }' in (SRC / "share.js").read_text("utf-8")
-    assert name == '<a class="name" href="#utforsk">' and brand.index('class="mark"') < brand.index(name)
+    assert name == '<a class="name" href="tvilling/">' and brand.index('class="mark"') < brand.index(name)
 
 
 RUN = """

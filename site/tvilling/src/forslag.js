@@ -197,7 +197,12 @@ function suggest(one) {
   say2();
   const tick = acts().some((a) => !a.idea);
   $("dlg").replaceChildren(
-    el("div", { class: "aih" }, kib(null, picks[0]?.[0].when), el("h2", {}, "KI-hypoteser")),
+    el(
+      "div",
+      { class: "sgh" },
+      el("div", { class: "aih" }, kib(null, picks[0]?.[0].when), el("h2", {}, "KI-hypoteser")),
+      el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk"),
+    ),
     el(
       "p",
       { class: "soft" },
@@ -295,7 +300,7 @@ function suggest(one) {
     }),
     el("div", { class: "acts" }, go, el("button", { type: "button", class: "btn", onclick: () => $("dlg").close() }, "Lukk")),
   );
-  (($("dlg").className = ""), $("dlg").showModal());
+  (($("dlg").className = "sg"), $("dlg").showModal());
   if (one) $("sug-" + one.id).scrollIntoView({ block: "nearest" });
 }
 // The choices at left that would hide the rows are let go, and the period is made wide enough to hold them.

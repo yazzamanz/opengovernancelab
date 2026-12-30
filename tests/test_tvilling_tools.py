@@ -134,3 +134,47 @@ def test_without_ai_or_without_the_second_list_the_count_says_so():
     lists, by, ki, box, _ = _duty_page("let ABOUT = null, KOM = null;\n" + SAY)
     assert lists == "" and len(box) == 3 and None not in box
 
+
+
+def test_the_front_page_and_the_tab_on_complaints_lead_to_help_with_one(tools):
+    """Issue #1327: the front page had no way to help with a right or a complaint."""
+    assert tools["TOOLS"]["tvillingen"][0] == "innbygger" and tools["TOOL"]["innbygger"] == ["arbeidsbenk/innbygger", "Få hjelp til et spørsmål eller en klage"]
+    window = (SRC / "vindu-innhold.js").read_text("utf-8")
+    tab = window[window.index('"klage",\n          "Klage",'): window.index('"hvem",\n          "Kommuner og kilder"')]
+    assert tab.rstrip().endswith('el("p", {}, toolLink("innbygger")),\n          ],\n        ],\n        [') and tab.index("Vi har ikke lest") < tab.index('toolLink("innbygger")'), "whether we have read a rule or not"
+
+
+def test_the_open_hearings_are_counted_as_on_the_portals_own_page():
+    """Issue #1327: the question on bills said nothing of the ministries' hearings. The two pages must never say two figures."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    ours, theirs = (SRC / "verktoy.js").read_text("utf-8"), (OLD / "hearings.js").read_text("utf-8")
+    rule = "\n".join(line for line in theirs.splitlines() if re.match(r"const (hearingEnd|endIsOver|hearingOpen|timeOf|asksFirst|nextDeadline|byDeadline|openOnes|osloDay) = ", line))
+    assert rule.count("\n") == 8
+    done = run_node(rule + "\n" + ours[ours.index("function openHearings("): ours.index("/* The bills are half")] + """
+const s = (o) => ({ cases: [{}], cancelled: false, input_deadline: null, start: null, ...o }), m = (o) => ({ deadline: null, ...o }), now = Date.parse("2026-12-30T22:30:00Z"),
+  storting = [s({ input_deadline: "2027-01-05T18:00:00+01:00" }), s({ input_deadline: "2026-12-30T18:00:00+01:00" }), s({ start: "2027-01-08T09:00:00+01:00" }), s({ start: "2027-01-08T09:00:00+01:00", cancelled: true }), s({})],
+  sent = [m({ deadline: "2026-12-30" }), m({ deadline: "2026-12-29" }), m({ deadline: "2027-03-21" }), m({})],
+  both = (d, at) => { const open = openOnes(d, at); return [openHearings(d, at), [open.filter((h) => h.cases).length, open.filter((h) => !h.cases).length]]; };
+console.log(JSON.stringify([both({ storting_hearings: storting, ministry_consultations: sent }, now), both({ storting_hearings: storting, ministry_consultations: sent }, now + 36e5),
+  openHearings({ storting_hearings: storting, ministry_consultations: null }, now), openHearings({ storting_hearings: [], ministry_consultations: [m({})] }, now)]));""", timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    first, after_midnight, no_list, no_deadlines = json.loads(done.stdout)
+    assert first == [[2, 2], [2, 2]] and after_midnight == [[2, 1], [2, 1]], "a ministry's day is over at midnight in Norway"
+    assert no_list == [2, None] and no_deadlines == [0, None], "without the ministries' deadlines nothing is said of them"
+    bills = (SRC / "rader.js").read_text("utf-8")
+    assert "too: hearingsToo," in bills[bills.index('id: "forslag",'): bills.index("QI.lovendringer.forslag")]
+    assert "...(now.too ? [now.too()] : [])," in (SRC / "sporsmal.js").read_text("utf-8") and 'out(old("horinger"), "Se høringene du kan svare på")' in ours
+
+
+def test_a_year_that_cannot_be_changed_is_not_compared_with_itself():
+    """Issue #1327: on Min kommune the sum said «Stiplet er 2026» of 2026."""
+    code = (SRC / "flere-bilder.js").read_text("utf-8")
+    part = code[code.index("function drawCalc() {"): code.index("/* What one person of working age stands for")]
+    was, words = re.search(r"was = (.+?), //", part)[1], re.search(r'^    ("Hvor mange, ganger .+),$', part, re.M)[1]
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    done = run_node("const say = (A, first, now) => { const was = " + was + "; return " + words + "; };\n"
+                    "console.log(JSON.stringify([say({ notime: 1 }, { y: 2026 }, { y: 2026 }), say({}, { y: 2026 }, { y: 2026 }), say({}, { y: 2026 }, { y: 2040 })]));", timeout=30)
+    assert json.loads(done.stdout) == ["Hvor mange, ganger hva én koster. Fargen er alder.", *["Hvor mange, ganger hva én koster. Stiplet er 2026. Fargen er alder."] * 2]
+    assert part.count("if (was) dash(") == part.count("dash(") == 2

@@ -23,7 +23,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("budget_ties.json", "[]"): ("budsjett.json g", "data.json pay"),
     ("build_basis.json", "/solutions[]"): ("win.json sys", "six.json sol"),
     ("build_basis.json", "/catalogues[]"): NOT_COPIED,
-    ("build_basis.json", "/services[]"): NOT_COPIED,
+    ("build_basis.json", "/services[]"): ("win.json tj.bb",),  # which services have a basis to build from (issue #1421)
     ("build_basis.json", "/shared_parts[]"): NOT_COPIED,
     ("coming_changes.json", "/patterns[]"): NOT_COPIED,
     ("coming_changes.json", "/rows[]/text"): NOT_COPIED,

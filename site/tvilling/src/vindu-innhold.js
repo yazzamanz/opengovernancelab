@@ -17,6 +17,28 @@ const TJ_GO = {
           ? [t.pg[0][2], "Se den hos " + t.pg[0][0]]
           : null;
   };
+/* "Historien" heads each act with the day it was adopted (issue #1304). The sections it changed that still wait for it are those the list of what is
+   coming has a row for from the same act, with a day after today or none; such an act is said to be adopted and not yet in force, never changed. The
+   coming rows name the act "law/…", the history "lov/…". */
+const sameAct = (a, b) => !!a && !!b && a.replace(/^law\//, "lov/") === b.replace(/^law\//, "lov/"),
+  waitsFor = (L, a) => {
+    const wait = new Map();
+    for (const c of L.k) if (c[2] && sameAct(c[5], a[1]) && (c[0] == null || num(c[0]) > TODAY)) wait.set(c[2], c[0]);
+    const at = a[3].filter((j) => wait.has(parN(L.s[j][0]))),
+      days = [...new Set(at.map((j) => wait.get(parN(L.s[j][0]))))];
+    return { at, rest: a[3].filter((j) => !at.includes(j)), days };
+  },
+  // When it applies, as far as the data says: the coming day of what waits, or the day the header gives
+  whenIn = (w, from) =>
+    w.at.length
+      ? w.days.length > 1
+        ? "Dagene er ulike, se «Det som kommer»."
+        : w.days[0]
+          ? "Gjelder fra " + dn(w.days[0]) + "."
+          : "Dagen er ikke fastsatt."
+      : from
+        ? "Gjelder fra " + dn(from) + "."
+        : "";
 /* Each kind gives: the row it belongs to, its surface, the word for its kind, the first link, and its tabs [id, name, count, nodes] */
 const WT2 = {
   async law(x) {
@@ -80,12 +102,7 @@ const WT2 = {
       el(
         "article",
         { class: "ev" },
-        el(
-          "h3",
-          {},
-          (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ",
-          c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten",
-        ),
+        el("h3", {}, (c[0] ? dn(c[0]) : "Dagen er ikke fastsatt") + ": ", c[2] ? el("span", { lang: langOf(c[2]) }, c[2]) : "Hele teksten"),
         el("p", {}, (COMES[c[1]] || "Endres") + ". ", el("span", { class: "soft", lang: langOf(c[3]) }, c[3] || "")),
         c[4].map(([sy, wo]) =>
           el(
@@ -98,9 +115,26 @@ const WT2 = {
         c[5] && ltUrl(c[5]) ? out(ltUrl(c[5]), c[6] || act2(c[5])) : null,
       ),
     );
+    const secs = (at, lead) =>
+      at.length
+        ? el(
+            "p",
+            {},
+            lead + (at.length === 1 ? "" : nf(at.length) + " paragrafer: "),
+            at
+              .slice(0, 24)
+              .flatMap((j, z) => [
+                z ? ", " : "",
+                el("button", { type: "button", class: "lnk", onclick: () => toPar(L.s[j][3]) }, parN(L.s[j][0]) || L.s[j][1]),
+              ]),
+            at.length > 24 ? " og " + nf(at.length - 24) + " til." : "",
+          )
+        : null;
     const hist = L.h.map((a) => {
-      const o = L.o[a[1]],
-        own = x.act && x.act.replace(":", "/") === a[1];
+      const w = waitsFor(L, a),
+        when = whenIn(w, a[4]),
+        o = L.o[a[1]],
+        own = sameAct(x.act && x.act.replace(":", "/"), a[1]);
       return el(
         "article",
         { class: "ev" + (own ? " now" : "") },
@@ -111,22 +145,9 @@ const WT2 = {
           a[2] ? el("span", { lang: langOf(a[2]) }, a[2]) : act2(a[1]),
           ltUrl(a[1]) ? [" ", out(ltUrl(a[1]), "Endringen hos Lovdata")] : null,
         ),
-        a[3].length
-          ? el(
-              "p",
-              {},
-              "Endret " + (a[3].length === 1 ? "" : nf(a[3].length) + " paragrafer: "),
-              a[3]
-                .slice(0, 24)
-                .flatMap((j, z) => [
-                  z ? ", " : "",
-                  el("button", { type: "button", class: "lnk", onclick: () => toPar(L.s[j][3]) }, parN(L.s[j][0]) || L.s[j][1]),
-                ]),
-              a[3].length > 24 ? " og " + nf(a[3].length - 24) + " til." : "",
-            )
-          : a[4]
-            ? el("p", { class: "soft" }, "Gjelder fra " + dn(a[4]) + ".")
-            : null,
+        secs(w.rest, "Endret "),
+        secs(w.at, w.rest.length ? "Gjelder ikke ennå: " : "Vedtatt, gjelder ikke ennå: "),
+        when ? el("p", { class: "soft" }, when) : null,
         o ? storting(o, L.p[a[1]]) : null,
       );
     });
@@ -214,7 +235,7 @@ const WT2 = {
             el(
               "p",
               { class: "soft" },
-              "Nyeste først. Endringene er lest fra notene under hver paragraf hos Lovdata. Gamle ordlyder er ikke i de åpne filene.",
+              "Nyeste først. Datoen over hver endring er dagen den ble vedtatt. Når den begynner å gjelde, står under, der dataene sier det. Endringene er lest fra notene under hver paragraf hos Lovdata. Gamle ordlyder er ikke i de åpne filene.",
             ),
             ...hist,
             orig,
@@ -382,6 +403,25 @@ const WT2 = {
           "Om tjenesten",
           0,
           [
+            // Only where build_basis.json has has_basis: a basis AI wrote, which the portal shows whole (issue #1421)
+            t.bb
+              ? el(
+                  "div",
+                  { class: "aib in" },
+                  el(
+                    "div",
+                    { class: "aih" },
+                    kib("KI har skrevet grunnlaget fra lover, forskrifter og veiledere.", ...madeBy("win.json tj.bb", "22. desember 2026", OPUS)),
+                    el("h3", {}, "Grunnlag for å bygge løsningen"),
+                  ),
+                  el(
+                    "p",
+                    {},
+                    "Regler, data, saksgang og testtilfeller, slik at et team eller en KI-agent kan lage en prototype. ",
+                    out(P + "service-type/" + encodeURIComponent("service_type:" + t.id), "Se grunnlaget i portalen"),
+                  ),
+                )
+              : null,
             ...(t.txt.length
               ? t.txt.map((p) =>
                   el(
@@ -442,17 +482,20 @@ const WT2 = {
           "klage",
           "Klage",
           ap.length,
-          ap.length
-            ? [
-                el(
-                  "div",
-                  { class: "aih" },
-                  kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", ...madeBy("win.json tj.app", "27. desember 2026")),
-                  el("h3", {}, "Hvis du er uenig i vedtaket"),
-                ),
-                ...ap,
-              ]
-            : [el("p", { class: "soft" }, "Vi har ikke lest en egen klageregel for denne tjenesten.")],
+          [
+            ap.length
+              ? [
+                  el(
+                    "div",
+                    { class: "aih" },
+                    kib("KI har lest klagereglene. Ordene fra loven er lovens egne.", ...madeBy("win.json tj.app", "27. desember 2026")),
+                    el("h3", {}, "Hvis du er uenig i vedtaket"),
+                  ),
+                  ...ap,
+                ]
+              : [el("p", { class: "soft" }, "Vi har ikke lest en egen klageregel for denne tjenesten.")],
+            el("p", {}, toolLink("innbygger")),
+          ],
         ],
         [
           "hvem",

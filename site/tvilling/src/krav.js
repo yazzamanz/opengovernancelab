@@ -687,7 +687,9 @@ function kravDraw(B) {
         (/ \(ny\)$/.test(top[0]) ? "Den nye " + top[0].slice(0, -5).toLowerCase() : top[0]) + " står alene for " + nf(top[1]) + " av kravene. ",
         lk
           ? "Kravene er de samme for alle kommuner, men noen gjelder bare dem som har slike saker. " + lk.name + " har egne forskrifter etter " + nf(ownN) + " av lovene som er endret."
-          : "Tallene gjelder kommunene samlet. Noen krav gjelder bare kommuner som har slike saker.",
+          : pickC().length > 1
+            ? "Kravene er de samme for alle kommunene du har valgt, men noen gjelder bare dem som har slike saker. Velg én kommune for å se dens egne forskrifter."
+            : "Tallene gjelder kommunene samlet. Noen krav gjelder bare kommuner som har slike saker.",
         kravNow(R),
       ),
       mark("d", "KI har lest lovene og lovforslagene og talt kravene. Ingen har kontrollert det."),

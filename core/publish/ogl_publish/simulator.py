@@ -16,7 +16,7 @@ import json
 import math
 import re
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Container, Iterable, Mapping
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -424,6 +424,11 @@ MAP_MEASURE_EFFECTS = {
     "cleanFarm": "endring i utslippene fra jordbruket, som andel", "dmg": "endring i skadene fra flom og skred, som andel", "pace": "andel av arbeidet med rørene fram til 2045 som blir gjort i tillegg",
     "watch": "andel som er under oppsyn, av gassrørene (sea) eller viktige steder (air)", "arms": "andel av dem vi ser, som kan stanses, til havs (sea) eller i lufta (air)", "fix": "tiden en reparasjon tar, som andel av i dag",
 }
+# What an older measure turns up in the model: one of the choices ``sim_model.js`` already has, by so much each time.
+MAP_LEVERS = ("oil", "power", "industry", "climate", "farm", "fish", "protect", "tech", "auto", "office", "open", "own", "health", "school")
+# A measure says in one of these ways what it does: numbers of its own, one of the model's choices, projects the floor already has, or a rule of the game (part 4 of #1181).
+MAP_DOES = ("effects", "values", "lever", "builds_on", "reckoned_by")
+MAP_RECKONED = ("fleet", "ships", "open_ai", "in_kind", "in_cash")
 _NUMBER = re.compile(r"\d+(?:[ \u00a0]\d{3})*(?:,\d+)?")
 
 
@@ -454,7 +459,12 @@ def _map_words(line: Mapping[str, Any]) -> list[Any]:
             watch.get("averted"), *(law.get("why") for law in line.get("laws", []))]
 
 
-def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int]) -> list[str]:
+def _linked(link: Mapping[str, Any]) -> bool:
+    """True when a link has words and leads to a page, not to a front page."""
+    return bool(link.get("words") and str(link.get("url")).startswith("https://") and (urlsplit(link["url"]).path.strip("/") or urlsplit(link["url"]).query))
+
+
+def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int], floor: Container[str] | None) -> list[str]:
     """What is wrong with something the player can do: a measure, which is built or started, or a choice, which is a rule that is changed a step at a time."""
     name, shape, found = str(line.get("id")), line["shape"], []
     if not all(line.get(k) for k in ("title", "text", "gains", "against")):
@@ -465,26 +475,42 @@ def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int]) -> list
         found.append(f"{name}: a choice is named with L: before it, and nothing else is")
     if line["about"] == "choice":
         return found if shape.get("step") else [*found, f"{name}: a choice without a step"]
-    if "KI antar" not in str(shape.get("how")) or not shape.get("effects") or not isinstance(shape.get("max"), int):
+    does = [k for k in MAP_DOES if shape.get(k)]
+    if "KI antar" not in str(shape.get("how")) or not does or not (isinstance(shape.get("max"), int) or "lever" in does):
         found.append(f"{name}: does not say what the AI assumes, what it does or how many times it can be chosen")
+    if len([k for k in does if k != "effects"]) > 1:
+        found.append(f"{name}: says what it does in two ways, {' and '.join(does)}")
+    lever = shape.get("lever")
+    if lever and not (lever.get("key") in MAP_LEVERS and isinstance(lever.get("by"), (int, float)) and lever["by"]):
+        found.append(f"{name}: {lever.get('key')} is no choice the model has, or it is not moved")
+    if shape.get("reckoned_by") and shape["reckoned_by"] not in MAP_RECKONED:
+        found.append(f"{name}: {shape['reckoned_by']} is no rule of the game")
+    found += [f"{name}: {key} is no project on the floor" for key in shape.get("builds_on") or [] if floor is not None and key not in floor]
+    values = shape.get("values") or []
+    found += [f"{name}: {key} is there twice" for key, n in Counter(v.get("key") for v in values).items() if n > 1]
+    for v in values:
+        if not isinstance(v.get("value"), (int, float)) or not all(v.get(k) for k in ("key", "what", "unit", "how")) or v.get("rests_on") not in RESTS_ON:
+            found.append(f"{name}: {v.get('key')} does not say what it is, its unit or what it rests on")
+        elif v["rests_on"] in ("source", "reckoned") and not v.get("links") or not all(_linked(x) for x in v.get("links", [])):
+            found.append(f"{name}: {v['key']} is said to be reckoned from a source, and does not link to it")
     found += [f"{name}: {key} is no effect of a measure" for key in shape.get("effects") or {} if key not in MAP_MEASURE_EFFECTS]
     return found
 
 
-def map_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
-    """What is wrong with the game on the map, in words: a challenge or a happening that lacks what the page must say beside it, or a number nobody can trace."""
+def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None = None) -> list[str]:
+    """What is wrong with the game on the map, in words: a challenge or a happening that lacks what the page must say beside it, or a number nobody can trace. ``floor`` is the keys of the floor's projects, for the measures that take their numbers from there."""
     lines = list(lines)
     found = [f"{key} is there twice" for key, n in Counter((line.get("about"), line.get("key")) for line in lines).items() if n > 1]
     challenges = {line.get("key") for line in lines if line.get("about") == "challenge"}
     ways_of = {line.get("key"): len((line.get("shape") or {}).get("ways") or []) for line in lines if line.get("about") == "challenge"}
-    linked = lambda k: bool(k.get("text") and k.get("links") and all(x.get("words") and str(x.get("url")).startswith("https://") and urlsplit(x["url"]).path.strip("/") for x in k["links"]))  # noqa: E731
+    linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x) for x in k["links"]))  # noqa: E731
     for line in lines:
         name, about, shape = str(line.get("id")), line.get("about"), line.get("shape") or {}
         if about not in MAP_ABOUT or shape.get("sort") not in MAP_SORTS.get(about, (None,)) or not isinstance(shape.get("order"), int):
             found.append(f"{name}: about nothing the game has, or in no order")
             continue
         if about in ("measure", "choice"):
-            found += _measure_faults(line, ways_of)
+            found += _measure_faults(line, ways_of, floor)
         elif not (line.get("title") and line.get("text")) or len(shape.get("ways") or []) < 2 or not all(w.get("title") and w.get("gains") and w.get("against") for w in shape["ways"]):
             found.append(f"{name}: no title or text, or fewer than two ways to answer it with what speaks for and against each")
         found += [f"{name}: something is said to be known without a source or its words" for k in line.get("known", []) if not (linked(k) and k.get("passages") and all(k["passages"]))]

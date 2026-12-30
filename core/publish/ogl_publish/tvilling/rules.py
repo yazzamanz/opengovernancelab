@@ -15,6 +15,7 @@ STACK_FROM = 2013
 STACK_DAY_ZERO = date(2001, 1, 1)  # law_stack.json counts days from here
 CELEX = re.compile(r"3(\d{4})([a-z*])(\d+)\*?")
 LANGUAGE_ONLY = re.compile(r"\bcorrect\w*\b.*\blanguage versions?\b of", re.IGNORECASE)  # an act that only corrects a translation changes no rule
+NOTE, ADOPTED = 1, 3  # places in ``api.SINCE_READ``: the day from the act's bracket in a note, or the day the act was adopted
 SHELF = {LAW: "NL", REGULATION: "SF"}  # where at Lovdata most laws and regulations stand; another shelf is written on the row
 
 
@@ -53,15 +54,29 @@ def acting_on_others(source: Source) -> list[int]:
 
 def changes(source: Source, texts: Documents) -> list[list[Any]]:
     """``[day, document, act, where the act came from, how the day was read]``. From 2014 as the build counts them. Before that only the notes under
-    the sections are read, and the day is the day the act was passed."""
+    the sections are read, as ``law_change_since_2014`` reads them (issue #1304): an act whose notes say that its day is not decided has changed nothing
+    and is left out; the day is the act's own day in force from its bracket in a note (``note``), and only where no note gives one the day it was
+    adopted (``adopted``). The last field is a place in ``SINCE_READ``."""
+    from ..steps.pastyear import days_of, waits  # here, since the build's steps import this package through ``privacy``
+
     twin = source.read("twin_time.json")
     later = [[day(on), source.number[twin["documents"][document]], "" if act is None else twin["acts"][act], came_from, read_from]
              for on, document, act, came_from, read_from in twin["changes"] if twin["documents"][document] in source.number]
     first, earlier = day(FIRST_CHANGE), []
     for document_id, number in source.rules.items():
-        for act in texts.texts[key(document_id)]["h"]:
-            if act[0] and re.fullmatch(r"\d{4}-\d\d-\d\d", act[0]) and first <= day(act[0]) < 0:
-                earlier.append([day(act[0]), number, act[1].replace("/", ":", 1), 0 if act[1].startswith("lov/") else 1, 0])
+        text = texts.texts[key(document_id)]
+        for act in text["h"]:
+            if not (act[0] and re.fullmatch(r"\d{4}-\d\d-\d\d", act[0]) and first <= day(act[0]) < 0):
+                continue
+            act_id = "law:" + act[1][4:] if act[1].startswith("lov/") else act[1].replace("/", ":", 1)  # as the rows from 2014 name it
+            notes = [note for place in act[3] for note in text["s"][place][6]]
+            if waits(act_id, notes):
+                continue
+            came_from = 0 if act[1].startswith("lov/") else 1
+            if said := days_of(act_id, notes):
+                earlier += [[day(on), number, act_id, came_from, NOTE] for on in sorted(said) if first <= day(on) < 0]
+            else:
+                earlier.append([day(act[0]), number, act_id, came_from, ADOPTED])
     return sorted(earlier) + [row for row in later if row[0] >= 0]
 
 

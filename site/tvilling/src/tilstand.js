@@ -315,6 +315,8 @@ function recall(k) {
   for (const [h, f] of Object.entries(k.cf || {})) if (A.cols.some((c) => c.h === h) && f) s.cf[h] = f;
   return s;
 }
+/* The page was loaded again, or come back to with the browser's own button */
+const sameVisit = () => ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
 function open(id, clean) {
   if (id === "stortinget" && NAV.every((n) => !n[1].includes(id))) {
     (store.qs ||= {}).lovendringer = "forslag";
@@ -342,14 +344,15 @@ function open(id, clean) {
     }
   }
   /* Each surface answers a question of its own. One who comes from another surface lands on the picture, the rows and the columns that answer it, and not on what was looked
-     at last time. A saved or shared view, and one who only reloads the page, get what was there. What is ticked is kept. */
+     at last time. A saved or shared view, and one who only reloads the page, get what was there. What is ticked is kept.
+     Tvillingen is the front page: a new visit starts there with its own first picture, and keeps only the columns and the pace (issue #1295). */
   const was = store.s[A.id],
     lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
   open.at = A.id;
   open.keep = 0;
   let k = clean || lands ? null : was;
   if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
-  if (k && A.id === "tvillingen" && !open.seen)
+  if (k && A.id === "tvillingen" && !open.seen && !sameVisit())
     k = { desc: true, money: true, sort: "*", cols: k.cols, ord: k.ord, w: k.w, loop: k.loop, speed: k.speed };
   open.seen = 1;
   const q0 = !k && QS[A.id] && !window.__plain ? qOf() : null;
@@ -376,6 +379,9 @@ function open(id, clean) {
   $("app").classList.remove("det");
   $("ttl").textContent = A.title;
   $("abt").textContent = A.about;
+  // ``go``: one link to a page of the portal, in its own line, since the questions of a surface write over the one above (issue #1421)
+  $("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));
+  $("ago").hidden = !A.go;
   $("abt").hidden = !A.about;
   $("lead").hidden = !A.lead;
   $("dfa").hidden = !A.dept?.m;
@@ -413,12 +419,7 @@ function open(id, clean) {
       : b.removeAttribute("aria-current"),
   );
   navMark();
-  if (innerWidth < 761) $("top").scrollLeft = ($("top").querySelector("[aria-current]")?.offsetLeft || 0) - 14; // on a phone the menu is wider than the screen
   !navKeep && $("navp").matches(":popover-open") && $("navp").hidePopover();
-  if (popN) {
-    popN = 0;
-    setTimeout(() => navPop($("top").querySelector("[aria-current]")), 350);
-  }
   qRail();
   rail();
   bar();
@@ -519,28 +520,6 @@ function rail() {
                 ),
               )
             : null,
-          A.id === "olje" || !A.measures
-            ? null
-            : opt(
-                "home",
-                "Din kommune",
-                el(
-                  "select",
-                  {
-                    class: "f",
-                    id: "home",
-                    onkeydown: askFirst,
-                    onchange: (e) => {
-                      lockTo(e.target.value.slice(1));
-                    },
-                  },
-                  el("option", { value: "" }, "Velg kommune"),
-                  KS.rows
-                    .filter((r) => r.level === "k")
-                    .sort((a, b) => a.name.localeCompare(b.name, "nb"))
-                    .map((r) => el("option", { value: r.id, selected: HOME === r.id ? "" : null }, r.name)),
-                ),
-              ),
           opt(
             "spot",
             "Finn et sted på kartet",
@@ -640,8 +619,11 @@ let found = []; // the rows after the search and what is pressed at left, before
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
     has = finder(S.q);
-  found = base.filter((r) => (!F || F.has(r)) && has(r));
-  vis = found.filter((r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r)));
+  const near = (L) => L.filter((r) => (!F || F.has(r)) && has(r)),
+    late = (r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r));
+  found = near(base);
+  vis = found.filter(late);
+  WLEFT = whoLeft(near, late);
   sorted();
   figures();
   layout(jump);

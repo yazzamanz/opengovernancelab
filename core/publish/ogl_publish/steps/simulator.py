@@ -140,7 +140,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("simulator: every figure read by hand has a source, every assumption a number and a reason, every plan choices the model has, and every event its sources and its laws", wrong)
     not_whole = simulator.floor_faults(floor)
     build.check_none("simulator: every need has its law, every project what speaks against it, every law its proposed words, and nothing on top is said to meet a need", not_whole)
-    not_traced = simulator.map_faults(on_map)
+    not_traced = simulator.map_faults(on_map, {line.get("key") for line in floor if line.get("about") == "project"})
     build.check_none("simulator: every challenge, happening and measure on the map says what is known with the source's words, what speaks for and against each way, and where every number comes from", not_traced)
     if wrong or not_whole or not_traced or any(marking_faults(a) for a in [*lines, *plans, *events, *floor, *on_map]):
         return

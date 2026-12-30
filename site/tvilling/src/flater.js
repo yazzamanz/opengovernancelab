@@ -131,6 +131,15 @@ const notYet = (i) =>
     const j = DATA.docs.findIndex((o, k) => o[1] === 0 && o[0] === d[0] && o[4] > d[4] && notYet(k));
     return j < 0 ? null : [j, notYet(j)[0]];
   };
+/* A change whose day no note gives stands on the day its act was adopted, and the page says so (issue #1304). ADOPTED is the place of "adopted" in
+   the build's read_from of data.json's "changes". */
+const ADOPTED = 3,
+  ADOPTED_DAY = ", dagen endringen ble vedtatt. Ingen note sier når den begynte å gjelde.",
+  adoptedOnly = (changes) => {
+    const n = changes.filter((c) => c[4] === ADOPTED).length;
+    const it = n === 1 ? "den" : "de";
+    return n ? " " + nf(n) + (n === 1 ? " endring står" : " endringer står") + " på dagen " + it + " ble vedtatt, fordi ingen note sier når " + it + " begynte å gjelde." : "";
+  };
 /* What is coming, in words (issue #1384). The keys are the kinds of change in "Coming changes" in the contract; "change" alone is in the fallback. */
 const COMES = {
   add: "Nytt legges til",
@@ -233,7 +242,7 @@ function surfaces() {
     secsLong = (r) =>
       !r.secs.length ? "Ingen paragraf er nevnt" : r.secs.map((p) => (p[1] ? p[0] + " " + p[1] : p[0])).join("; ");
   const evRows = [
-    ...DATA.changes.map((c, k) => [c[0], c[1], c[2], c[3], "Endret"]),
+    ...DATA.changes.map((c) => [c[0], c[1], c[2], c[3], "Endret", "", null, c[4] === ADOPTED]),
     ...DATA.coming
       .filter((c) => c[0] != null && c[0] > TODAY - 2)
       .map((c) => [
@@ -260,6 +269,7 @@ function surfaces() {
       act: c[2],
       actTitle: c[5] || "",
       secs: c[6] || null, // the parts the act changes, in Lovdata's words (issue #1365); null for a change that is in force
+      byAdoption: !!c[7], // no note gives the day it began to apply, so it stands on the day it was adopted (issue #1304)
       links: hrefs(d),
       doc: c[1],
       size: 0,
@@ -675,7 +685,8 @@ function surfaces() {
       src:
         "Lovdatas åpne filer, Norsk Lovtidend. " +
         DATA.coming.filter((c) => c[0] == null).length +
-        " vedtatte endringer uten dag er ikke med.",
+        " vedtatte endringer uten dag er ikke med." +
+        adoptedOnly(DATA.changes),
       rows: evRows,
       kinds: [...KIND.slice(0, 2), ["Nye EU-regler", "guide"], ["Forslag i Stortinget", "svc"]],
       from: Y10,
@@ -725,7 +736,7 @@ function surfaces() {
       facts: (r) => [
         ["Hva skjer", r.what],
         ...(r.nb && !EN ? [[r.nbm, r.nb]] : []),
-        ["Dag", r.wait ? (r.adopted ? "Vedtatt i EU " + say(r.adopted) : "Ikke vedtatt") : say(r.changed)],
+        ["Dag", r.wait ? (r.adopted ? "Vedtatt i EU " + say(r.adopted) : "Ikke vedtatt") : say(r.changed) + (r.byAdoption ? ADOPTED_DAY : "")],
         ["Departement", depName(r.dep) + (r.guess && r.dep >= 0 ? " (gjettet av et program)" : "")],
         ["Kom fra", r.origin == null ? "Ikke lest" : FROM[r.origin]],
         ["Endret av", r.wait ? "Venter" : r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "Ikke oppgitt"],
@@ -782,6 +793,7 @@ function surfaces() {
       title: "Hvilke tjenester gir det offentlige, og hvilke regler bygger de på?",
       about: "Tidslinjen viser når reglene bak en tjeneste ble endret. En tjeneste lyser når minst én av reglene er endret i perioden.",
       src: "Tjenestene er foreslått av KI fra lover, offentlige nettsider og Regel-IDE.",
+      go: ["Hvilke tjenester kan bygges fra det vi har?", P + "build-basis"], // issue #1421
       rows: svRows,
       kinds: LEV.map((l) => [LN[l], LC[l]]),
       kindLabel: "Hvem gir tjenesten",

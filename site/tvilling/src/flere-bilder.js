@@ -146,6 +146,7 @@ function drawCalc() {
     L = folkRows(now),
     F = folkRows(first),
     kom = isKom(code),
+    was = !A.notime || first.y !== now.y, // on Min kommune the year stands still, and a dashed line would compare it with itself (issue #1327)
     sm = W < 640,
     x = sm ? [10, W * 0.52, W * 0.8] : [190, W * 0.52, W * 0.74],
     top = (sm ? 94 : 104) + (kom ? (W < 1101 ? 40 : 30) : 0), // the words on what the model is take room
@@ -160,7 +161,7 @@ function drawCalc() {
   $("say").replaceChildren(
     el("b", {}, name + ", " + now.y + ": " + (kom ? "om lag " : "") + money(add(L, (q) => q.n * q.v.one)) + (kom ? ROUGH : "")),
     ...notAcc(code),
-    "Hvor mange, ganger hva én koster. Stiplet er " + first.y + ". Fargen er alder.",
+    "Hvor mange, ganger hva én koster. " + (was ? "Stiplet er " + first.y + ". " : "") + "Fargen er alder.",
     folkMark(),
   );
   roughSm(kom, x[0], top - 48);
@@ -186,7 +187,7 @@ function drawCalc() {
       tile2(a, y, Math.max(0, w - 1), bh, C[LAGS[k][4]], 0.9, 3);
       a += w;
     });
-    dash(() => g.roundRect(x[0] - 1.5, y - 2.5, w0 + 3, bh + 5, 4));
+    if (was) dash(() => g.roundRect(x[0] - 1.5, y - 2.5, w0 + 3, bh + 5, 4));
     write(
       q.n >= 1e6 ? nf(q.n / 1e6, 1) + " mill." : nf(q.n >= 1e4 ? Math.round(q.n / 100) * 100 : q.n),
       Math.max(a, x[0] + w0) + 9,
@@ -199,7 +200,7 @@ function drawCalc() {
     const v = q.n * q.v.one,
       vc = toward("cv" + q.v.id, (wc * v) / mk);
     tile2(x[2], y, vc, bh, C.accent, 0.85, 3);
-    dash(() => g.roundRect(x[2] - 1.5, y - 2.5, (wc * f.n * f.v.one) / mk + 3, bh + 5, 4));
+    if (was) dash(() => g.roundRect(x[2] - 1.5, y - 2.5, (wc * f.n * f.v.one) / mk + 3, bh + 5, 4));
     write(sum1(v), Math.max(x[2] + vc, x[2] + (wc * f.n * f.v.one) / mk) + 9, y + bh * 0.7, {
       b: 1,
       z: 14,

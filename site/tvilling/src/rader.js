@@ -697,6 +697,7 @@ function addBills() {
     asc: 1,
     cols: ["Steg i Stortinget", "Det neste som skjer", "Neste dato", "Endrer", "Kan angå kommuner", "Komité", "Fremmet av", "Departement"],
     act: ["b-horing", "b-snart", "b-kom"],
+    too: hearingsToo,
   });
   QI.lovendringer.forslag = ["Forslag", "org"];
   const n = NAV.find((n) => n[0] === "Lovverk")[1];

@@ -1,10 +1,12 @@
 function navFill() {
   const n = navN(),
     p = $("navp"),
-    o = flt(n),
+    kom = n === "Kommune",
+    o = kom ? { ...flt(n), sted: pickL() } : flt(n),
     y = p.scrollTop,
     ys = [...p.querySelectorAll(".nfs>div")].map((d) => d.scrollTop),
-    K = FG[n].filter((k) => fltHas(k)),
+    picks = kom ? pickC() : [],
+    K = FG[n].filter((k) => (kom && k === "sted") || fltHas(k)),
     cnt = Object.values(o).reduce((m, v) => m + v.length, 0),
     rowsN = A.dept ? surf("departement").rows : A.rows,
     saved = (store.views || []).filter(
@@ -66,7 +68,7 @@ function navFill() {
                 onclick: () => {
                   clearAll();
                   if (A.dept) delete store.flt.Forvaltningen;
-                  fltDo();
+                  kom ? setPick([]) : fltDo();
                   navFill();
                 },
               },
@@ -79,31 +81,10 @@ function navFill() {
         { class: "soft" },
         n === "Forvaltningen"
           ? "Velg ett departement for å åpne siden, eller flere for å sammenligne."
-          : "Gjelder alt under " + n + ". Huskes i denne nettleseren.",
+          : kom
+            ? "Åpne et fylke og velg én eller flere kommuner. Valget huskes i denne nettleseren."
+            : "Gjelder alt under " + n + ". Huskes i denne nettleseren.",
       ),
-      n === "Kommune"
-        ? el(
-            "div",
-            { class: "nk" },
-            el("span", { class: "soft" }, "Jobb med én kommune"),
-            lockSel("lock3"),
-            store.lock ? el("button", { type: "button", class: "lnk2", onclick: () => lockTo("") }, "Lås opp") : null,
-            A.id === "min" && !A.codes
-              ? el(
-                  "button",
-                  {
-                    type: "button",
-                    class: "lnk2",
-                    onclick: () => {
-                      popN = 1;
-                      location.hash = "kommune";
-                    },
-                  },
-                  "Velg flere kommuner eller fylker",
-                )
-              : null,
-          )
-        : null,
       cnt
         ? el(
             "div",
@@ -119,6 +100,10 @@ function navFill() {
                     onclick: () => {
                       const q = new Set(o[k]);
                       q.delete(x);
+                      if (k === "sted") {
+                        setPick([...q]);
+                        return navFill();
+                      }
                       const z = { ...flt(n), [k]: [...q] };
                       if (!q.size) delete z[k];
                       store.flt[n] = z;
@@ -127,29 +112,47 @@ function navFill() {
                       navFill();
                     },
                   },
-                  k === "sted" && x[0] === "f" ? "Hele " + fW(k, x) : fW(k, x),
+                  k === "sted" ? pickW(x) : fW(k, x),
                   ico("x", 13),
                 ),
               ),
             ),
           )
         : null,
-      el("input", {
-        type: "search",
-        class: "f",
-        id: "nfq",
-        "aria-label": n === "Kommune" && fltHas("sted") ? "Finn et fylke eller en kommune" : "Finn et område",
-        placeholder: n === "Kommune" && fltHas("sted") ? "Finn et fylke eller en kommune" : "Finn et område",
-        value: fq,
-        oninput: (e) => {
-          fq = e.target.value.trim().toLowerCase();
-          const c = e.target.selectionStart;
-          navFill();
-          const i = $("nfq");
-          i.focus();
-          i.setSelectionRange(c, c);
-        },
-      }),
+      kom && A.id !== "min" && picks.length && picks.length <= MAXK
+        ? el(
+            "p",
+            { class: "nk" },
+            el(
+              "button",
+              {
+                type: "button",
+                class: "btn",
+                onclick: () => pickQ.then(() => goItems("")),
+              },
+              picks.length === 1 ? "Åpne " + komName(picks[0]) : "Se alt for de " + nf(picks.length) + " kommunene",
+            ),
+          )
+        : null,
+      // Nothing to choose, nothing to search in
+      K.length
+        ? el("input", {
+            type: "search",
+            class: "f",
+            id: "nfq",
+            "aria-label": kom ? "Finn et fylke eller en kommune" : "Finn et område",
+            placeholder: kom ? "Finn et fylke eller en kommune" : "Finn et område",
+            value: fq,
+            oninput: (e) => {
+              fq = e.target.value.trim().toLowerCase();
+              const c = e.target.selectionStart;
+              navFill();
+              const i = $("nfq");
+              i.focus();
+              i.setSelectionRange(c, c);
+            },
+          })
+        : null,
       body3.children.length
         ? body3
         : el("p", { class: "soft pad" }, K.length ? "Ingen områder passer." : "Denne siden har ingen områder å velge."),

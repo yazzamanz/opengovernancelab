@@ -41,15 +41,25 @@ FROM_SSB: dict[str, tuple[str, str, str | None]] = {
     "trout": ("farmed", "Regnbueørret fra oppdrett, solgt", _ENDED),
 }
 FARMED = ("salmon", "trout")
+# SSB's lines of power made and used in each price area (tables 14093 and 14092) come month by month. A year is the sum of its twelve months, and only a year SSB has all twelve for.
+AREAS = {"no1": "Sørøst-Norge (NO1)", "no2": "Sørvest-Norge (NO2)", "no3": "Midt-Norge (NO3)", "no4": "Nord-Norge (NO4)", "no5": "Vest-Norge (NO5)"}
+BY_AREA = {f"{way}-{a}": (f"power-area-{a}", f"Strøm {word} i {name}") for a, name in AREAS.items() for way, word in (("made", "laget"), ("used", "brukt"))}
+_MONTHS = "Vi har lagt sammen SSBs tall for hver måned. Bare år der SSB har tall for alle tolv månedene, er med."
+_OTHER = "Dette er fra en annen tabell enn tallene for hele landet (08307). De fem områdene lagt sammen trenger ikke bli det samme som tallet for hele landet."
 # What issue #1120 asked for and this table does not have, with why, and where a person can look.
 GAPS: tuple[dict[str, str], ...] = (
     {"id": "oil-gas-fields", "sector": "oil_gas", "title": "Tall for hvert felt", "text": "Sokkeldirektoratet har produksjon og reserver for hvert felt. Vi har bare tatt med tallene for hele sokkelen.", "url": "https://factpages.sodir.no/no/field"},
     {"id": "power-by-day", "sector": "electricity", "title": "Strøm dag for dag", "text": "Statnett viser produksjon og forbruk for hver dag. Her har vi bare med hele år, og de er fra SSB.",
      "url": "https://www.statnett.no/for-aktorer-i-kraftbransjen/tall-og-data-fra-kraftsystemet/"},
+    {"id": "power-by-month", "sector": "electricity", "title": "Strøm måned for måned", "text": "SSB har tall for hver måned i hvert prisområde fra 2020. Her har vi bare med hele år.", "url": "https://www.ssb.no/statbank/table/14093"},
     {"id": "fish-farming-ahead", "sector": "fish_farming", "title": "Anslag framover", "text": "Vi har ikke funnet et anslag for årene som kommer hos Fiskeridirektoratet.", "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-akvakultur"},
     {"id": "fishing-ahead", "sector": "fishing", "title": "Anslag framover", "text": "Vi har ikke funnet et anslag for fangsten. Kvotene for neste år sier hvor mye det er lov å fiske, ikke hvor mye noen venter blir fisket, så de er ikke med.", "url": "https://www.fiskeridir.no/yrkesfiske"},
     {"id": "fish-stocks", "sector": "fishing", "title": "Hvor mye fisk det er i havet", "text": "Fiskeridirektoratet viser hvor store bestandene er. De tallene er regnet ut av forskere og ikke målt, så de er ikke med her.", "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/fiskebestander"},
+    {"id": "fishing-places", "sector": "fishing", "title": "Der det fiskes og der fisken gyter", "text": "Redskap i sjøen og gyteområder er steder på et kart, ikke tall for hvert år. Derfor er de ikke på denne siden.",
+     "url": "https://portal.fiskeridir.no/portal/apps/sites/#/yggdrasil"},
     {"id": "minerals-before", "sector": "minerals", "title": "Årene før 2016", "text": "Filene fra Direktoratet for mineralforvaltning har de siste ti årene. Eldre tall står i rapportene fra hvert år, og dem har vi ikke lest.", "url": "https://www.dirmin.no/hardefakta"},
+    {"id": "minerals-deposits", "sector": "minerals", "title": "Forekomstene NGU kjenner til", "text": "Da vi prøvde 27., 28. og 29. desember 2026, svarte NGU med en feil (503) da vi spurte hva programmer får lese hos dem. Da leser vi ikke kartet deres.",
+     "url": "https://geo.ngu.no/kart/mineralressurser_mobil/?lang=nor"},
     {"id": "minerals-ahead", "sector": "minerals", "title": "Anslag framover", "text": "Vi har ikke funnet et anslag for årene som kommer hos Direktoratet for mineralforvaltning.", "url": "https://www.dirmin.no/kunnskap-og-statistikk"},
 )
 
@@ -65,7 +75,20 @@ def ssb_series(records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             found.append({"id": f"ssb-{name}", "source": SSB, "sector": "fish_farming" if name in FARMED else "electricity", "group": group, "title": title, "unit": r["unit"], "publisher": "Statistisk sentralbyrå",
                           "page": f"https://www.ssb.no/statbank/table/{r['table']}", "data_url": r["provenance"]["source_url"], "scenario": None, "edition": f"oppdatert {_day(r['provenance']['table_updated'])}",
                           "note": note, "summed": None, "read_on": r["provenance"]["retrieved_at"][:10], "values": values})
+    for name, (group, title) in BY_AREA.items():
+        r = lines.get(name)
+        values = [{"year": y, "value": total, "kind": MEASURED} for y, total in whole_years(r["months"])] if r and "months" in r else []
+        if values:
+            found.append({"id": f"ssb-{name}", "source": SSB, "sector": "electricity", "group": group, "title": title, "unit": r["unit"], "publisher": "Statistisk sentralbyrå",
+                          "page": f"https://www.ssb.no/statbank/table/{r['table']}", "data_url": r["provenance"]["source_url"], "scenario": None, "edition": f"tabell {r['table']}, oppdatert {_day(r['provenance']['table_updated'])}",
+                          "note": _OTHER, "summed": _MONTHS, "read_on": r["provenance"]["retrieved_at"][:10], "values": values})
     return found
+
+
+def whole_years(months: Mapping[str, float | None]) -> list[tuple[int, float]]:
+    """``2020M01``: figure -> (year, the sum of its months), for each year that has a figure for all twelve. A month with no figure leaves its year out; it is never nought."""
+    years = sorted({int(m[:4]) for m in months})
+    return [(y, sum(months[f"{y}M{n:02d}"] for n in range(1, 13))) for y in years if all(months.get(f"{y}M{n:02d}") is not None for n in range(1, 13))]
 
 
 def _day(stamp: str) -> str:

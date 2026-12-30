@@ -61,7 +61,22 @@ function choose(r) {
   act();
   if (sel) seeRow(sel);
   else if (PK) delete PK.mark;
+  if (sel) seeDet();
   wake();
+}
+/* In one column the details stand over the table, and a press far down could open them above the window (issue #1326): then the page goes to them. */
+function seeDet() {
+  if (innerWidth > 760) return;
+  const d = $("det"),
+    y = d.getBoundingClientRect().top,
+    bar = $("time").offsetHeight + (parseFloat(getComputedStyle($("time")).top) || 0); // the timeline stands still at the top, over what rolls
+  if (y >= bar - 1 && y < innerHeight - 40) return;
+  d.style.scrollMarginTop = bar + "px";
+  d.scrollIntoView({ block: "start" });
+  const h = d.querySelector("h2");
+  if (!h) return;
+  h.setAttribute("tabindex", "-1");
+  h.focus({ preventScroll: true });
 }
 function body(r, whole) {
   return body2(r, whole, r.level === "o" ? OS : r.level ? KS : A, A);
@@ -78,7 +93,8 @@ function body2(r, whole, A, A1) {
                 ? "KI har sortert postene i statsbudsjettet etter hvem pengene " +
                     (r.side === "out" ? "går til" : "kommer fra") +
                     ". Beløpene er statens egne."
-                : (r.mk || A.mark)?.[1] || "KI har foreslått tjenesten ut fra lover og offentlige nettsider. Lovene og datoene er kildenes egne.",
+                : (r.mk || A.mark)?.[1] ||
+                    "KI har foreslått tjenesten ut fra lover og offentlige nettsider. Lovene og datoene er kildenes egne.",
               (r.mk || A.mark)?.[2],
               (r.mk || A.mark)?.[3],
             ),

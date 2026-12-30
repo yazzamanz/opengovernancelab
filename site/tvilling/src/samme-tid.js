@@ -509,7 +509,9 @@ async function buildMin(c) {
               ? ". " +
                 nf(b.length) +
                 " til står ikke bak en kommunal tjeneste" +
-                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(b.filter((d) => KOM.duty[d]).length)
+                ((n) => (n ? ". " + (n === b.length ? "Alle" : nf(n)) + " av dem kan ha plikter for kommuner." : "."))(
+                  b.filter((d) => KOM.duty[d]).length,
+                )
               : ".")
           );
         },
@@ -1392,8 +1394,24 @@ const FY = {},
     fyOf("");
     return [...new Set(stedL().flatMap((v) => (v[0] === "f" ? (FY.k.get(v.slice(2)) || []).map((r) => r.code) : [v.slice(2)])))];
   };
+/* ---- Which kommuner the reader works with, chosen in one list: first the county, then one kommune or more. One alone is kept in store.lock and follows to every surface.
+   Several are kept in the filter («sted»), and no kommune is locked then. A link that shows other kommuner than the reader's own shows those as ticked. ---- */
+const pickC = () => (A.id === "min" && minAt && minAt !== places().join() ? minAt.split(",") : places()),
+  pickL = () => {
+    const C = new Set(pickC()),
+      L = [];
+    fyOf("");
+    for (const [f, K] of FY.k)
+      if (K.every((r) => C.has(r.code))) {
+        L.push("f:" + f);
+        K.forEach((r) => C.delete(r.code));
+      }
+    return [...L, ...[...C].map((c) => "k:" + c)];
+  },
+  pickW = (v) =>
+    v[0] === "f" && FY.k.get(v.slice(2))?.length > 1 ? "Hele " + v.slice(2) : v[0] === "f" ? v.slice(2) : komName(v.slice(2));
 function setSted(f, code, on) {
-  const L = new Set(stedL()),
+  const L = new Set(pickL()),
     K = FY.k.get(f) || [];
   if (!code) {
     K.forEach((r) => L.delete("k:" + r.code));
@@ -1401,21 +1419,78 @@ function setSted(f, code, on) {
   } else {
     if (L.delete("f:" + f)) K.forEach((r) => L.add("k:" + r.code));
     on ? L.add("k:" + code) : L.delete("k:" + code);
-    if (K.every((r) => L.has("k:" + r.code))) {
-      K.forEach((r) => L.delete("k:" + r.code));
-      L.add("f:" + f);
-    }
   }
-  const o = { ...flt("Kommune"), sted: [...L] };
-  if (!L.size) delete o.sted;
+  setPick([...L]);
+}
+let pickN = 0,
+  pickQ = Promise.resolve();
+function setPick(L) {
+  const o = { ...flt("Kommune"), sted: L };
+  delete store.lock;
   (store.flt ||= {}).Kommune = o;
+  const C = stedK(),
+    one = C.length === 1 ? C[0] : "";
+  if (one) store.lock = one;
+  if (one || !L.length) delete o.sted;
   if (!Object.keys(o).length) delete store.flt.Kommune;
-  fltDo();
+  delete store.wide;
+  CTX = { ...CTX };
+  if (one) CTX.place = one;
+  else delete CTX.place;
+  HOME = one ? "k" + one : "";
+  deskKey = "";
+  navMark();
+  const me = ++pickN;
+  // One at a time, so that a slow answer never puts an earlier choice back
+  pickQ = pickQ
+    .then(() => (me === pickN ? pickDo(C) : null))
+    .catch((e) => {
+      console.error(e);
+      toast("Radene kom ikke fram. Prøv igjen.");
+    });
+}
+/* The page follows the choice, and the menu stays open while the reader ticks */
+async function pickDo(C) {
+  const at = A.id,
+    rows = at === "min" && C.length > 1 && C.length <= MAXK;
+  if (C.length === 1) await putMin(C[0]);
+  else if (rows) await putMany(C);
+  else await putMin("");
+  minName();
+  if (A.id !== at) return;
+  navKeep = 1;
+  if (at === "min" && C.length !== 1 && !rows) {
+    delete store.last?.Kommune;
+    if (C.length) toast("Velg " + MAXK + " kommuner eller færre for å se alle radene.");
+    await new Promise((r) => {
+      addEventListener("hashchange", () => setTimeout(r, 0), { once: true });
+      location.hash = "kommune";
+    });
+  } else if (at === "kommune") {
+    fltDo();
+    subRail();
+    whoFill();
+  } else {
+    const k = [...checked];
+    open(at);
+    checked = new Set(k.filter((x) => A.rows.some((r) => r.id === x)));
+    narrow();
+  }
+  navKeep = 0;
+  keep();
+  const p = $("navp"),
+    f = document.activeElement;
+  if (!p.matches(":popover-open")) return;
+  const q =
+    p.contains(f) &&
+    (f.dataset.v ? '[data-v="' + f.dataset.v + '"]' : f.dataset.f ? '[data-f="' + f.dataset.f + '"]' : f.id === "nfq" ? "#nfq" : "");
+  navFill();
+  if (q) p.querySelector(q)?.focus({ preventScroll: true });
 }
 const treeO = new Set();
 function stedTree(p) {
   fyOf("");
-  const L = new Set(stedL()),
+  const L = new Set(pickL()),
     refocus = (q) => {
       navFill();
       p.querySelector(q)?.focus({ preventScroll: true });
@@ -1543,7 +1618,7 @@ function navMark() {
     .querySelectorAll("[data-u]")
     .forEach((b) => {
       const w = b.dataset.u,
-        n = Object.values(flt(w)).reduce((m, v) => m + v.length, 0),
+        n = w === "Kommune" ? stedK().length + (flt(w).ktema || []).length : Object.values(flt(w)).reduce((m, v) => m + v.length, 0),
         on = b.hasAttribute("aria-current"),
         has = !!FG[w],
         lk = w === "Kommune" && store.lock,
@@ -1573,13 +1648,72 @@ function navMark() {
         b.removeAttribute("title");
       }
     });
+  navFit();
 }
-let fq = "",
-  popN = 0;
+/* To a surface: to the part of it the reader had last */
+function navGo(w) {
+  const ids = NAV.find((n) => n[0] === w)[1],
+    last = (store.last || {})[w];
+  location.hash = w === "Forvaltningen" && depOne() ? depOne().id : ids.includes(last) ? last : ids[0];
+}
+/* Where the row of surfaces is wider than its place (a phone, a tablet), «Meny» and the surface the reader is on stand for it (issue #1327). It is measured, for the names are longer in English and with a kommune or a filter in them. */
+function navFit() {
+  const t = $("top"),
+    m = $("mny");
+  if (!m) return;
+  t.classList.remove("few");
+  t.classList.toggle("few", t.scrollWidth > t.clientWidth + 1);
+  if (!t.classList.contains("few") && $("navm").matches(":popover-open")) $("navm").hidePopover();
+}
+function menuFill() {
+  const p = $("navm");
+  p.replaceChildren(
+    ...NAV.map(([w]) => {
+      const on = $("top").querySelector(`[data-u="${w}"]`).hasAttribute("aria-current"),
+        b = el(
+          "button",
+          {
+            type: "button",
+            onclick: () => {
+              p.hidePopover();
+              $("mny").focus();
+              if (!on) navGo(w);
+            },
+          },
+          w,
+        );
+      if (on) b.setAttribute("aria-current", "page");
+      return b;
+    }),
+    el(
+      "button",
+      {
+        type: "button",
+        class: "day",
+        onclick: () => {
+          p.hidePopover();
+          $("mny").focus();
+          $("dn").click();
+        },
+      },
+      $("dn").title,
+    ),
+  );
+}
+function menuPlace() {
+  const p = $("navm"),
+    r = $("mny").getBoundingClientRect();
+  p.style.left = clamp(r.left, 8, Math.max(8, innerWidth - p.offsetWidth - 8)) + "px";
+  p.style.top = r.bottom + 8 + "px";
+  (p.querySelector("[aria-current]") || p.firstChild).focus();
+}
+let fq = "";
 function navPop(b) {
   const p = $("navp");
   if (p.matches(":popover-open")) return p.hidePopover();
   fq = "";
+  // A county where some are chosen stands open
+  if (navN() === "Kommune") for (const v of pickL()) if (v[0] === "k") treeO.add(fyOf(v.slice(2)));
   p.replaceChildren();
   navFill();
   p.showPopover();

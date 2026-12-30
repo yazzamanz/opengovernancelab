@@ -235,7 +235,7 @@ Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the
 
 ### Oil, gas, electricity, fish and minerals year by year
 
-`#simnorge/ressurser` draws the reference series (issue #1120): what was measured, and with a dashed line what Sokkeldirektoratet, NVE and Statnett themselves expect. For fish and minerals no forecast was found, and the page says so. Each picture has its figures in a table, its source and the day it was read. The page says what was looked for and is not there. The same figures are in `data/reference_series.json`.
+`#simnorge/ressurser` draws the reference series (issue #1120): what was measured, and with a dashed line what Sokkeldirektoratet, NVE and Statnett themselves expect. For fish and minerals no forecast was found, and the page says so. Each picture has its figures in a table, its source and the day it was read. The page says what was looked for and is not there. The same figures are in `data/reference_series.json`. Power made and used in each price area comes from SSB month by month; the page shows whole years, which this project has added up and says so. Where a source has no figure for a year, the line is broken and the page names the year.
 
 ### What a service costs to run
 

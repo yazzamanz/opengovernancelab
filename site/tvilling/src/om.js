@@ -921,7 +921,8 @@ function setDay() {
   }
   for (const x of U) if (x.id !== "tvillingen" && x.from === Y10) x.from = YA;
   $("top").append(
-    ...NAV.map(([w, ids]) =>
+    el("button", { type: "button", id: "mny", popovertarget: "navm" }, ico("menu", 17), "Meny"),
+    ...NAV.map(([w]) =>
       el(
         "button",
         {
@@ -929,12 +930,7 @@ function setDay() {
           "data-u": w,
           onclick: (e) => {
             if (e.currentTarget.hasAttribute("aria-current") && FG[w] && !IMPS.includes(partOf(A.id))) return navPop(e.currentTarget);
-            if (w === "Forvaltningen" && depOne()) {
-              location.hash = depOne().id;
-              return;
-            }
-            const last = (store.last || {})[w];
-            location.hash = ids.includes(last) ? last : ids[0];
+            navGo(w);
           },
         },
         w,
@@ -968,6 +964,17 @@ function setDay() {
       }),
     ),
   );
+  new ResizeObserver(navFit).observe($("top"));
+  $("navm").onbeforetoggle = (e) => e.newState === "open" && menuFill();
+  $("navm").ontoggle = (e) => e.newState === "open" && menuPlace();
+  // A press outside a window closes it, as people expect on a phone; not where something may have been written in it.
+  let outside = false;
+  const off = (e) => {
+    const r = $("dlg").getBoundingClientRect();
+    return e.target === $("dlg") && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  };
+  $("dlg").addEventListener("pointerdown", (e) => (outside = off(e)));
+  $("dlg").addEventListener("click", (e) => outside && off(e) && !$("dlg").querySelector("form,textarea") && $("dlg").close());
   $("betam").onclick = () => omOpen();
   setDay();
   HOME = KS.rows.some((r) => r.id === store.home) ? store.home : "";

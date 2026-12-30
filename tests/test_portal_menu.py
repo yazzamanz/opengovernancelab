@@ -44,7 +44,8 @@ def test_every_item_opens_an_address_the_page_knows_and_is_marked_when_the_reade
 
 def test_every_address_the_page_knows_belongs_to_one_item_of_the_menu():
     assert ROUTES - set(MENU_OF) == set()   # a new address is given its place in the menu, or this fails
-    assert set(MENU_OF.values()) == {item for _, item, _ in ITEMS}
+    # «Tvillingen» leads to the front page at /tvilling/ (issue #1327); the older picture at #utforsk keeps its address, and marks the same item
+    assert '<a href="tvilling/" data-menu="utforsk">' in PAGE and set(MENU_OF.values()) == {item for _, item, _ in ITEMS} | {"utforsk"}
 
 
 def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():

@@ -108,3 +108,21 @@ def test_the_changed_part_of_a_tile_is_told_by_a_line_and_words_and_not_by_being
     (some, none) = json.loads(done.stdout)
     assert some == {"s": 241 / 369, "sw": "241 endret"} and none == {"s": 0, "sw": ""}
     assert drawn.index("const edge = (from) => {") < drawn.index("edge(x + 2);\n      continue;") < drawn.index("edge(at < yy + 5") < drawn.index("g.fillText(b.o.sw, "), "also a tile too small for words has its line"
+
+
+def test_the_front_page_keeps_its_picture_after_a_reload_and_a_new_visit_starts_with_the_first_one():
+    """Issue #1295: the comment said that a reload keeps the picture, and Tvillingen went back to the pyramid."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    code = _file("tilstand.js")
+    same = code[code.index("const sameVisit = "): code.index("function open(id, clean)")]
+    choose = code[code.index("  let k = clean || lands ? null : was;"): code.index("  open.seen = 1;", code.index("  let k = clean"))]
+    done = run_node("""let type, performance = { getEntriesByType: () => (type ? [{ type }] : []) };
+""" + same + """
+const at = (id, how, seen, lands) => { type = how; const A = { id }, clean = false, was = { view: "Flater", q: "barn", cols: ["Navn"], loop: true }, open = { seen };
+""" + choose + """
+  return [k.view ?? null, k.q ?? null, k.cols ?? null]; };
+console.log(JSON.stringify([at("tvillingen", "reload"), at("tvillingen", "back_forward"), at("tvillingen", "navigate"), at("tvillingen", ""), at("tvillingen", "reload", 1, 1), at("lover", "navigate")]));""", timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    kept, first = ["Flater", "barn", ["Navn"]], [None, None, ["Navn"]]
+    assert json.loads(done.stdout) == [kept, kept, first, first, [None, None, None], kept], "one who comes from another surface lands on the first picture too, and the other surfaces keep theirs"

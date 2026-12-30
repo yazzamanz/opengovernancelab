@@ -381,12 +381,30 @@ def test_ssb_gives_a_line_for_each_kind_of_power_each_user_and_each_farmed_fish_
         table = url.split("/tables/")[1].split("/")[0]
         by, lines, unit, asked = next((by, lines, unit, asked) for name, by, lines, unit, asked in reference.QUESTIONS if name == table)
         codes = list(lines.values())
-        dims = {**{k: v for k, v in asked.items() if k != "Tid"}, "Tid": ["1950", "2025"]}
+        dims = {**{k: v for k, v in asked.items() if k != "Tid"}, "Tid": ["2025M11", "2025M12"] if table in (reference.AREA_MADE, reference.AREA_USED) else ["1950", "2025"]}
         return {"class": "dataset", "label": f"{table}: prøve", "updated": "2026-05-08T06:00:00Z", "id": list(dims), "size": [len(v) for v in dims.values()], "value": [None if n % 2 == 0 else n for n in range(2 * len(codes))],
                 "dimension": {k: {"category": {"index": {c: i for i, c in enumerate(v)}, "label": {c: c for c in v}, **({"unit": {c: {"base": unit} for c in v}} if k == "ContentsCode" else {})}} for k, v in dims.items()}}
     found = {r["line"]: r for r in reference.read(AT, ssb)}
-    assert set(found) == set(own.FROM_SSB) and found["production"]["years"] == {"1950": None, "2025": 1} and found["water"]["years"]["2025"] == 3 and found["households"]["table"] == "14489" and (found["salmon"]["unit"], found["salmon"]["table"]) == ("tonn", "07326")
+    assert set(found) == set(own.FROM_SSB) | set(own.BY_AREA) and found["production"]["years"] == {"1950": None, "2025": 1} and found["used-no5"]["months"] == {"2025M11": None, "2025M12": 9} and "years" not in found["made-no1"] and found["water"]["years"]["2025"] == 3 and found["households"]["table"] == "14489" and (found["salmon"]["unit"], found["salmon"]["table"]) == ("tonn", "07326")
     assert [v["year"] for v in own.ssb_series(found.values())[0]["values"]] == [2025], "a year with no figure is no year"
+
+
+def test_a_year_of_a_price_area_is_its_twelve_months_added_up_and_only_when_ssb_has_all_twelve():
+    full = dict(zip(MONTHS, MADE_NO1))
+    assert own.whole_years(full) == [(2024, 21590049), (2025, 19660192)], "2026 has only January"
+    assert own.whole_years({**full, "2024M07": None}) == [(2025, 19660192)], "a month with no figure is never nought"
+    assert own.whole_years({k: v for k, v in full.items() if k != "2025M03"}) == [(2024, 21590049)]
+
+
+def test_a_line_of_both_years_and_months_is_not_read():
+    def ssb(url: str) -> dict:
+        table = url.split("/tables/")[1].split("/")[0]
+        by, lines, unit, asked = next((by, lines, unit, asked) for name, by, lines, unit, asked in reference.QUESTIONS if name == table)
+        dims = {**{k: v for k, v in asked.items() if k != "Tid"}, "Tid": ["2025", "2025M12"]}
+        return {"class": "dataset", "label": f"{table}: prøve", "updated": "2026-12-15T07:00:00Z", "id": list(dims), "size": [len(v) for v in dims.values()], "value": [1] * (2 * len(lines)),
+                "dimension": {k: {"category": {"index": {c: i for i, c in enumerate(v)}, "label": {c: c for c in v}, **({"unit": {c: {"base": unit} for c in v}} if k == "ContentsCode" else {})}} for k, v in dims.items()}}
+    with pytest.raises(SourceError, match="years and months in one line"):
+        reference.read(AT, ssb)
 
 
 # ---- the build ---------------------------------------------------------------------------------------------------------------------------
@@ -396,8 +414,14 @@ def ssb_line(line: str, years: dict[str, float | None]) -> dict:
     return {"type": "reference_line", "line": line, "table": "08307", "unit": "GWh", "years": years, "provenance": {"source_url": "https://data.ssb.no/api/pxwebapi/v2/tables/08307/data", "table_updated": "2026-05-08T06:00:00Z", "retrieved_at": AT}}
 
 
-FARMED = [{**ssb_line(line, years), "unit": "tonn", "table": "07326"} for line, years in (("salmon", {"1992": 124137, "1993": 155580, "1994": 202460}), ("trout", {"1992": 6582, "1993": 8351, "1994": 14368}))]   # SSB's own, table 07326
-POWER = [*FARMED, ssb_line("production", {"1950": 16924, "2024": 157136, "2025": 161793}), ssb_line("use", {"1950": 16924, "2024": 138697, "2025": 138993}), ssb_line("wind", {"1950": None, "2025": 13899})]   # SSB's own, table 08307
+FARMED = [{**ssb_line(line, years), "unit": "tonn", "table": "07326"} for line, years in (("salmon", {"1990": 145990, "1991": None, "1992": 124137, "1993": 155580, "1994": 202460}),
+                                                                                            ("trout", {"1990": 3795, "1991": None, "1992": 6582, "1993": 8351, "1994": 14368}))]   # SSB's own, table 07326: 1991 is empty there
+MONTHS = [f"{y}M{m:02d}" for y in (2024, 2025) for m in range(1, 13)] + ["2026M01"]
+# SSB's own, tables 14093 and 14092, Sørøst-Norge (NO1), MWh, read on 29 December 2026
+MADE_NO1 = [1521757, 1378519, 1596816, 1629768, 1942488, 2011312, 2061422, 1902192, 2063663, 2074524, 1728917, 1678671, 1771856, 1657423, 1813539, 1682855, 1309492, 1364044, 1424727, 1407636, 1622569, 1809737, 1914195, 1882119, 1802596]
+USED_NO1 = [4400339, 3632813, 3271754, 2754523, 1993430, 1967393, 1740503, 1942356, 2134658, 2659783, 3243277, 3652900, 4009742, 3509004, 3193139, 2415834, 2194597, 1950588, 1774844, 1940678, 2097933, 2683956, 3185319, 3458430, 4417239]
+AREA = [{**{k: v for k, v in ssb_line(line, {}).items() if k != "years"}, "unit": "MWh", "table": table, "months": dict(zip(MONTHS, figures))} for line, table, figures in (("made-no1", "14093", MADE_NO1), ("used-no1", "14092", USED_NO1))]
+POWER = [*FARMED, *AREA, ssb_line("production", {"1950": 16924, "2024": 157136, "2025": 161793}), ssb_line("use", {"1950": 16924, "2024": 138697, "2025": 138993}), ssb_line("wind", {"1950": None, "2025": 13899})]   # SSB's own, table 08307
 
 
 def built(folder: Path, power: list[dict] = POWER, held: dict[str, bytes] | None = None):
@@ -491,6 +515,19 @@ def test_the_page_says_what_is_a_forecast_whose_it_is_and_what_is_missing(served
     assert "1 754,6 tusen tonn solgt i 2025, mot 204,7 i 1994." in said and "solgt for 13,9 milliarder kroner i 2025." in said
     assert "Fangst fra norske fartøy, uten tang og tare: " in said and said.count("Tang og tare er trukket fra av oss.") == 2, "what we took away is said where the figure stands"
     assert said.count("Årene før 1994 er fra Statistisk sentralbyrå, og resten fra Fiskeridirektoratet.") == 1 and "Oppdrettslaks, solgt og Regnbueørret fra oppdrett, solgt: SSB sluttet" in said
-    assert said.count("Alle tallene, også flere enn i bildet") == 3, "farmed fish, catch and minerals have no forecast, and none is promised"
+    assert said.count("Alle tallene, også tall som ikke er i bildet") == 3, "farmed fish, catch and minerals have no forecast, and none is promised"
+    assert said.count("Laks og Regnbueørret: Statistisk sentralbyrå har ikke tall for 1991, så linjen er brutt der.") == 1, "both breaks in the line are said"
+    assert "Strøm i Sørøst-Norge (NO1)" in said and "Strøm i Vest-Norge (NO5)" not in said and said.count("Vi har lagt sammen SSBs tall for hver måned.") == 1 and "tabell 14093, oppdatert 08.05.2026" in said and "Laget: 21,6 i 2024, 19,7 i 2025. Brukt: 33,4 i 2024, 32,4 i 2025" in page
+    fish = segments(page, "Fisk fra oppdrett")
+    assert (1992, 1993) in fish and (1994, 1995) in fish and (1993, 1994) not in fish and (1990, 1992) not in fish, "no line joins SSB's last year to the directorate's first, or over the empty year"
     assert all(g["title"] in said for g in own.GAPS) and "lest 28.12.2026" in said
     assert 'data-head="Strøm laget i Norge (NVEs hovedanslag)"' in page, "on a phone each figure says whose it is"
+
+
+def segments(page: str, title: str) -> set[tuple[int, int]]:
+    """The years each drawn piece of line in the picture called ``title`` joins, read back from where the years stand under it."""
+    figure = page[page.index(f"<figcaption>{title}"):]
+    figure = figure[:figure.index("</figure>")]
+    (x1, y1), (x2, y2) = [(float(x), int(y)) for x, y in re.findall(r'<text x="([\d.]+)" y="224"[^>]*>(\d{4})</text>', figure)][::-1][:2]
+    year = lambda x: round(y1 + (float(x) - x1) / (x2 - x1) * (y2 - y1))  # noqa: E731
+    return {(year(a), year(b)) for a, b in re.findall(r'<path d="M([\d.]+) [\d.]+L([\d.]+) [\d.]+" class="nr-line', figure)}

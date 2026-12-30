@@ -903,21 +903,6 @@ td .kib {
   line-height: 1.18;
   overflow-wrap: anywhere;
 }
-@media (min-width: 761px) {
-  #asp:has(#mea):has(#home) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 9px;
-  }
-  #asp:has(#mea):has(#home) > .chips {
-    grid-column: 1/-1;
-  }
-  #asp:has(#mea):has(#home) > div {
-    margin: 0;
-    min-width: 0;
-  }
-}
 #abt b {
   font-weight: 600;
   color: var(--ink);
@@ -2235,9 +2220,6 @@ td .kib {
   margin-bottom: 10px;
   font-size: var(--t2);
 }
-.nk select {
-  flex: 1;
-}
 @media (max-width: 600px) {
   .nfg {
     grid-template-columns: 1fr;
@@ -2329,12 +2311,6 @@ td .kib {
     right: 0;
     background: light-dark(#1f2f44, #0d1c34);
   }
-}
-#navp .nk {
-  flex-wrap: wrap;
-}
-#navp .nk select {
-  flex: 1 1 200px;
 }
 #top [aria-current]:hover {
   background: #fff;
@@ -2484,12 +2460,6 @@ td .kib {
   }
 }
 @media (max-width: 760px) {
-  #top .tr {
-    position: sticky;
-    right: -14px;
-    padding: 0 10px 0 6px;
-    background: light-dark(#1f2f44, #0d1c34);
-  }
   #top .tr span {
     display: none;
   }

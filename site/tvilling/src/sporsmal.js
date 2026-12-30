@@ -439,6 +439,7 @@ const abtParts = (now) => [
   now.a,
   el("small", { class: "kiw" }, kiWords("28. desember 2026")),
   ...(now.lists && dutyLists() ? [el("span", { class: "lists" }, dutyLists())] : []),
+  ...(now.too ? [now.too()] : []),
 ];
 function qRail() {
   const L = QS[A.id],
