@@ -751,11 +751,11 @@ QA had called `bash scripts/qa/page_side.sh origin/main <PR>` all day. The scrip
 
 **Check:** page_side.sh now refuses anything but one argument (exit 2). Call it as `bash scripts/qa/page_side.sh <PR ref>`. Before naming a PR the carrier of a fast-lane publish, also list its files by hand (`git diff --name-only origin/main...<ref>`) and read the list.
 
-## 30 Dec 2026: the workbench script was not part of the gate
+## 30 Dec 2026: the workbench script, run over http, cried wolf
 
-#1467 changed `workbench_tasks.mjs` (the WB-J1 selector), and its own tests passed. It also made the lawyer's workbench always load every section of the law. QA read the selector change closely, but ran the script only at the round-seven gate. There WB-J1 and WB-J2 failed W-06. The copied text cites source [4], and KILDER has 3 rows. The live site passed both cases, so it was a new regression, caught after the freeze. That held publish 12 for a fix PR.
+At the round-seven gate QA ran `scripts/workbench_tasks.mjs` against dist served at http://127.0.0.1:8974. WB-J1 and WB-J2 failed W-06: «3 sources, 4 used». QA took it for a regression from #1467 and held publish 12. It was not. Source [2] of the copied text, «Kommende endringer i …», has the portal's own address (location.origin). The checker's `judge` reads only `https://` rows, so over http it drops that row. The page built from 0ba8e0a + #1471, run with `--page DIR` over https://forvaltningstvilling.no, passed both cases with 4 sources and 4 used. The hold cost about 25 minutes.
 
 **Check:**
-- Every gate runs `node scripts/workbench_tasks.mjs http://127.0.0.1:8974` against the served dist.
-- Compare the failures with the same cases on the live site: `--only <ids>` against https://forvaltningstvilling.no. A failure that is also live is older; note it, it does not hold the round.
-- Any PR that touches `site/portal/src/workbench*.js` or `scripts/workbench_tasks.mjs` gets the script run on a build before it is merged, not only at the gate.
+- At the gate, run the workbench script on the new page over https: `python -m ogl_publish page --out DIR/index.html`, then `node scripts/workbench_tasks.mjs https://forvaltningstvilling.no --page DIR`.
+- Before holding a round, run the failing cases on the live site, and the same page over https. Hold only for a failure that shows over https and is not on the live site.
+- The checker itself is to accept the address it was given (the UI builder's follow-up PR after round seven).
