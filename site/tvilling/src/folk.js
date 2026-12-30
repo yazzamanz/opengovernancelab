@@ -446,7 +446,7 @@ function drawRooms(f) {
       y = sm ? b.y + b.h - 21 : b.y + (b.h - bh) / 2 + (tall ? 3 : 10),
       ly = y - (sm ? 6 : 11),
       w = 1,
-      z = sm ? 12 : 14.5,
+      z = sm ? 12 : 14,
       ppl = now.layers[k];
     moneyBar(xi, y, w, bh, "in", late ? first.tax[k] * px : null, C.in, [[T * px, 0.85]]);
     const L = now.rows
@@ -757,7 +757,10 @@ function layout(jump) {
     folkLayout();
     return;
   }
-  $("say").replaceChildren(el("b", {}, vis.length === A.rows.length ? nf(vis.length) + " i alt" : nf(vis.length) + " i utvalget"), words);
+  const count = vis.length === A.rows.length ? nf(vis.length) + " i alt" : nf(vis.length) + " i utvalget";
+  // Where each dot is placed by one figure, the heading says which figure and which year, as the map's does (issue #1328)
+  if (mode === "swarm" && A.id === "kommune") $("say").replaceChildren(el("b", {}, A.measure().name + ", " + A.yr(S.t)), count, ". ", words);
+  else $("say").replaceChildren(el("b", {}, count), words);
   const rows =
       mode === "stack" ? [] : mode === "calendar" ? vis.filter((r) => r.hits.length) : moneyOnly() ? vis : vis.filter((r) => !r.side),
     top = 74,
@@ -1058,6 +1061,7 @@ const sign = (x, y, h) => {
 };
 const write = (t, x, y, o) => {
   t = asShown(t);
+  y = Math.round(y * DPR) / DPR; // the letters stand on a whole point of the screen, or their level strokes are smoothed (issue #1289)
   g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
   if (o.ki) sign(o.al === "right" ? x - g.measureText(t).width - 31 : x - 31, y - 14, 18);
   g.font = (o.b ? "600 " : "400 ") + (o.z || 13) + "px system-ui,sans-serif";
@@ -1237,7 +1241,7 @@ function draw(now) {
       const every = !playing || yearOf(S.t) !== yearOf(was) || timed > (A.only ? 0.55 : 0.3);
       if (every) {
         timed = 0;
-        playing ? tick(now) : narrow();
+        playing ? tick(now) : settle();
       }
       if (playing) {
         runner();

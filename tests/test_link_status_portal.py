@@ -213,7 +213,7 @@ def test_what_is_no_web_address_is_text(address):
 
 @needs_node
 @pytest.mark.parametrize("answer, words", [
-    (("error", None), "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."), (("error", 502), "Nettstedet svarte med feil 502 da vi sjekket lenken 22.12.2026."),
+    (("error", 302), "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."), (("error", 502), "Nettstedet svarte med feil 502 da vi sjekket lenken 22.12.2026."),
     (("moved_home", 200), "Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."), (("unclear", 400), "Lenken svarte 400 da vi sjekket den 22.12.2026."),
     (("unclear", 200), "Det var uklart om lenken førte til riktig side da vi sjekket den 22.12.2026.")])
 def test_a_link_without_a_clear_answer_is_still_a_link_with_a_note(answer, words):
@@ -224,10 +224,18 @@ def test_a_link_without_a_clear_answer_is_still_a_link_with_a_note(answer, words
 
 
 @needs_node
-@pytest.mark.parametrize("address", ["https://etat.example.no/a", "https://etat.example.no/d", "https://ny.example.no/ikke-sjekket"])
+@pytest.mark.parametrize("address", ["https://etat.example.no/a", "https://etat.example.no/c", "https://etat.example.no/d", "https://ny.example.no/ikke-sjekket"])
 def test_a_link_that_worked_or_was_refused_or_not_checked_is_a_plain_link(address):
+    """/c gave no answer at all, which may be the checker's own network (issue #1030)."""
     page = shown("formPage", {**A_FORM, "web_address": address, "register_page": None})
     assert [a["attrs"] for a in find(page, "a")] == [{"href": address, "target": "_blank", "rel": "noopener"}] and text(page) == "Skjemaets side hos etaten"
+
+
+@needs_node
+@pytest.mark.parametrize("address, words", [("https://etat.example.no", "Nettstedet til etaten"), ("https://www.etat.example.no/", "Nettstedet til etaten"), ("www.etat.example.no", "Nettstedet til etaten"), ("https://etat.example.no/skjema/x", "Skjemaets side hos etaten"), ("https://etat.example.no/?skjema=1", "Skjemaets side hos etaten")])
+def test_the_address_of_a_whole_site_is_not_called_the_forms_page(address, words):
+    """Issue #1030: 86 forms have only the address of the body's front page."""
+    assert text(shown("formPage", {**A_FORM, "web_address": address, "register_page": None})) == words
 
 
 @needs_node
@@ -291,10 +299,11 @@ def test_the_ordinary_pages_offer_no_dead_link_either(built):
     pages = "".join(p.read_text("utf-8") for p in (built[0] / "les").rglob("*.html"))
     assert f'href="{FORM_PAGE}"' not in pages
     assert f"(Lenken svarte 404 da vi sjekket den 22.12.2026. Adressen er <code>{FORM_PAGE}</code>)" in pages
-    noted = {r["url"]: r for r in RECORDS if r["verdict"] in LINKS_NOTED}
+    noted = {r["url"]: r for r in [*RECORDS, record("https://etat.example.no/f", "error", 302)] if r["verdict"] in LINKS_NOTED}
     front = (SRC / "front.js").read_text("utf-8")
-    for url, words in (("https://etat.example.no/b", "Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."), ("https://etat.example.no/c", "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."),
+    for url, words in (("https://etat.example.no/b", "Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."), ("https://etat.example.no/f", "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."),
                        ("https://etat.example.no/e", "Lenken svarte 400 da vi sjekket den 22.12.2026.")):
         assert link_note(url, noted) == (True, words)
         assert words.split(" da vi")[0].replace("400", '" + status') in front
+    assert "https://etat.example.no/c" in noted and link_note("https://etat.example.no/c", noted) is None   # no answer at all: nothing is said (issue #1030)
     assert link_note("https://etat.example.no/a", noted) is None and link_note("www.altinn.no", noted) is None and link_note("ta kontakt", noted)[0] is False

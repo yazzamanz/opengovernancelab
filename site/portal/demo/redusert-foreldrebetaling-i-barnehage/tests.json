@@ -64,6 +64,9 @@
 {"id": "T60", "title": "Nytt år, og søknaden gjelder fortsatt", "kind": "event", "given": {"what": "new_year", "application_still_holds": true}, "expect": {"new_decision": true, "new_application": false}},
 {"id": "T61", "title": "Nytt år, og søknaden gjaldt bare ett år", "kind": "event", "given": {"what": "new_year", "application_still_holds": false}, "expect": {"new_decision": false, "new_application": true}},
 {"id": "T62", "title": "Inntekten øker i barnehageåret", "kind": "event", "given": {"what": "income_rises"}, "expect": {"new_decision": false}},
-{"id": "T63", "title": "Maksprisen endres i barnehageåret", "kind": "event", "given": {"what": "max_price_changes"}, "expect": {"new_decision": false}}
+{"id": "T63", "title": "Maksprisen endres i barnehageåret", "kind": "event", "given": {"what": "max_price_changes"}, "expect": {"new_decision": false}},
+{"id": "T64", "title": "Søknad lenge etter at det valgte barnehageåret er over", "kind": "period", "given": {"applied": "2028-09-20", "year_starts": "2026-08-01"}, "expect": {"from": "2028-10-01", "to": "2029-07-31"}},
+{"id": "T65", "title": "Søknad i juli to år for sent: neste barnehageår", "kind": "period", "given": {"applied": "2028-07-10", "year_starts": "2026-08-01"}, "expect": {"from": "2028-08-01", "to": "2029-07-31"}},
+{"id": "T66", "title": "Søknad 1. august året etter det valgte barnehageåret", "kind": "period", "given": {"applied": "2027-08-01", "year_starts": "2026-08-01"}, "expect": {"from": "2027-08-01", "to": "2028-07-31"}}
 ]
 }

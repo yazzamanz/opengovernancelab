@@ -19,6 +19,12 @@ def test_every_caveat_has_a_short_form_and_no_short_form_is_left_over():
     assert set(api.NORWEGIAN_SHORT) == set(api.NORWEGIAN)
 
 
+def test_every_caveat_in_the_code_is_in_norwegian_whatever_tables_a_build_has():
+    """Issue #1030: five stood in English on the live pages. The build in the tests lacks their tables, so no page of it showed them."""
+    named = {name: said for name, said in vars(api).items() if name.isupper() and name.endswith(("_ARE", "_IS")) and isinstance(said, str)}
+    assert len(named) > 50 and [name for name, said in named.items() if said not in api.NORWEGIAN] == []
+
+
 @pytest.mark.parametrize("short", [*api.NORWEGIAN_SHORT.values(), api.marking_caveat(None)[2], api.marking_caveat("2024")[2]])
 def test_a_short_form_is_at_most_twenty_words(short: str):
     assert 0 < words(short) <= LIMIT, short

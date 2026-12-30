@@ -295,7 +295,24 @@ def test_a_source_that_does_not_answer_leaves_a_reason_and_what_was_read_before_
 def test_a_source_that_has_changed_its_words_is_not_quoted_from_before(tmp_path: Path):
     fact_words.run(places(), date(2026, 12, 1), str(tmp_path), lambda _: PAGE)
     row = fact_words.run(places(), date(2026, 12, 10), str(tmp_path), lambda _: b"<html><p>Bygget er utsatt.</p></html>")[0]
-    assert (row["words"], row["why"], row["read_on"]) == (None, "not_found", None)
+    assert (row["words"], row["why"], row["read_on"], row["missing"], row["new"]) == (None, "not_found", None, ["vedtar et nytt bygg"], False), "it fitted before: the source has changed"
+
+
+def test_a_place_that_has_never_fitted_is_new_and_one_that_fitted_once_is_remembered_however_old(tmp_path: Path):
+    """Issue #1287: only a fragment that has never fitted is a typo; a page someone else edited must not stop the build."""
+    folder, changed = str(tmp_path), lambda _: b"<html><p>Bygget er utsatt.</p></html>"
+    assert "new" not in fact_words.run(places(), date(2026, 12, 1), folder, changed, pause=0)[0], "no earlier run: nobody can tell"
+    assert fact_words.run(places(), date(2026, 12, 2), folder, changed, pause=0)[0]["new"] is True, "an earlier run, and it never fitted"
+    fact_words.run(places(), date(2026, 12, 3), folder, lambda _: PAGE, pause=0)
+    for day in (date(2026, 12, 10), date(2027, 3, 1)):   # asked again after six days, and again after the words are too old to be used
+        assert fact_words.run(places(), day, folder, changed, pause=0)[0]["new"] is False
+
+
+def test_the_fragment_that_fits_no_place_is_named_and_one_that_fits_is_not():
+    place = {"words": ["vedtar et nytt bygg", "vedtar et nyt bygg"], "rows": ["12 | Bygg", "13 | Bygg"]}
+    assert factwords.missing_at(place, [SAID, "12 | Bygg | 4"]) == ["vedtar et nyt bygg", "13 | Bygg"]
+    assert factwords.missing_at(PLACE, [SAID, SAID.replace(".", " i år.")]) == ["vedtar et nytt bygg"], "two sentences that differ: no one place"
+    assert "missing" not in fact_words.run(places(), date(2026, 12, 1), get=_refuses, pause=0)[0], "a source that did not answer says nothing of the fragments"
 
 
 @pytest.fixture

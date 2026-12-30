@@ -166,7 +166,7 @@ function drawTree() {
     g.rect(x, y, w - 4, h);
     g.clip();
     const big = w > 170 && h > 90,
-      z = big ? 15 : 12.5,
+      z = big ? 14 : 12,
       all = lines2(w < 230 ? r.name.replace(/departementet$/, "") : r.name, w - 14, "600 " + z + "px system-ui,sans-serif"),
       N = all.slice(0, Math.max(1, Math.floor((h - 24) / (z + 3))));
     N.forEach((q, i) => {

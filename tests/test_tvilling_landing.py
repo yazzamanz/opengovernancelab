@@ -66,6 +66,17 @@ def test_one_scale_of_text_sizes_in_the_style_and_in_what_is_drawn():
     assert odd == {"9px": {"#rlv button::after"}, "9.5px": {".kbr text"}, "11.5px": {".lnb text"}, "46px": {".ppi.ok"}}
     drawn = {size for part in root.glob("*.js") for size in re.findall(r"[ \"](\d+(?:\.\d+)?)px system-ui", part.read_text("utf-8"))}
     assert drawn <= {"11", "12", "13", "14", "16"}, drawn
+    # No letters under 12 px, and no half sizes (issue #1289): the 11 is the sign of an airport, which is a drawing. A size may be chosen by the width of the window, so both are read.
+    small: set[str] = set()
+    for part in root.glob("*.js"):
+        code = part.read_text("utf-8")
+        if re.search(r'"11px system-ui', code):
+            assert part.name == "kart.js" and code.count('"11px system-ui') == 1 and 'fillText("✈"' in code
+        sizes = re.findall(r"\bz: ([\w ?:.>]+)", code) + re.findall(r"font = ([^;\n]*?)px (?:system-ui|Inter)", code)
+        small |= {f"{part.name}: {s}" for s in sizes for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", re.sub(r"[<>] \d+|[4-7][05]0 ", "", s)) if n != "0" and (float(n) < 12 or "." in n)}
+    assert small == {'kart.js: "11'}, small
+    letters = (root / "folk.js").read_text("utf-8")
+    assert "y = Math.round(y * DPR) / DPR;" in letters[letters.index("const write = "): letters.index("g.fillText(t, x, y);")], "a line of letters stands on a whole point of the screen"
 
 
 def test_a_drawing_has_the_points_the_screen_has():

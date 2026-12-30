@@ -41,7 +41,7 @@ const DEP = ["Arbeids- og inkluderings", "Barne- og familie", "Kunnskaps", "Klim
   A = { id: "tvillingen", name: "Tvillingen", title: "Alt", src: "Kilden.", kinds: [["Lov"]], cols: [], views: [["Bilde"]],
     rows: Array.from({ length: 200 }, (_, i) => ({ id: "d" + i, name: "Lov " + i, dep: i % 4 === 3 && i < 80 ? -1 : i % 4 })) },
   depName = (d) => (d < 0 ? "Uten departement" : DEP[d] + "departementet"), FOLK = { s: [] }, HOLDS = {}, LIV = [];
-let S = { view: 0, from: 1, t: 2, dep: "", kinds: new Set([0]), q: "skole" }, vis = A.rows.filter((r) => +r.id.slice(1) < 100), shown = 60, sel = null;
+let S = { view: 0, from: 1, t: 2, dep: "", kinds: new Set([0]), q: "skole" }, vis = A.rows.filter((r) => +r.id.slice(1) < 100), shown = 60, sel = null; const ownP = () => S;
 const $ = () => ({ scrollTop: 0, querySelectorAll: () => [] }), pills = () => {}, table = () => {}, specOf = (r) => ({ t: "row" });
 """
 PICTURE = _text("bilde-tabell.js")

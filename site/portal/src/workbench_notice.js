@@ -37,7 +37,7 @@ const clientNotice = (() => {
     const often = f.occasions.map(o => [o.kind || "Innsending", o.times_per_year ? timesWords(o.times_per_year) : "", o.deadlines.length ? "frist " + joined(o.deadlines.map(dayMonth)) : "", o.event && !o.event.startsWith("(") ? lowerFirst(o.event) : ""].filter(Boolean).join(", ")), each = f.minutes_electronic || f.minutes_paper;
     return { id: f.id, title: f.title, owner: f.owner_name, form: f, comes: fact("Skjemaet kommer fra " + f.owner_name + ".", of), who: who.length ? fact(who.join(" "), of) : null, often: often.length ? fact("Når det sendes inn: " + once(often, x => x).join("; ") + ".", of) : null,
       time: each ? fact("Etaten anslår i registeret at én innsending tar " + minutesWords(each) + (f.submissions_per_year ? ", og at det er " + count(f.submissions_per_year, "innsending", "innsendinger") + " i året." : "."), of) : null,
-      page: f.web_address && !linkNote(f.web_address) ? fact("Skjemaet har en side hos etaten.", [{ publisher: f.owner_name, title: f.title, url: f.web_address, date: "Adressen er den registeret oppgir" }]) : null };
+      page: f.web_address && !siteOnly(f.web_address) && !linkNote(f.web_address) ? fact("Skjemaet har en side hos etaten.", [{ publisher: f.owner_name, title: f.title, url: f.web_address, date: "Adressen er den registeret oppgir" }]) : null };
   }
 
   // `d`: the rows on what has changed the section (null when they are not in the build), the forms that rest on it, the day the head of the law gives and for which act, whether it is a law, and today.

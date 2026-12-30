@@ -694,6 +694,7 @@ function kravDraw(B) {
       ),
       mark("d", "KI har lest lovene og lovforslagene og talt kravene. Ingen har kontrollert det."),
     ),
+    lk ? kravKom(lk, up, ownN) : null,
     el(
       "div",
       { class: "dk3 kr3" },
@@ -799,6 +800,114 @@ function kravDraw(B) {
     to = q === "kommer" && krWas !== q && $("krkh");
   krWas = q;
   B.scrollTop = to ? B.scrollTop + to.getBoundingClientRect().top - B.getBoundingClientRect().top - 12 : y;
+}
+/* With one kommune locked: what of the sum, the money and the room to act is its own (issue #1356). The demands are the same for all kommuner.
+   The money is the kommune's own in the ministry's annex to circular H-3, and the room in its economy is SSB's KOSTRA figures, each with its link.
+   Nothing here is reckoned but counted: a figure the data does not hold is said to be missing, and a change down keeps its minus and the ministry's own words. */
+const KRKNO = {},
+  KRKWAIT = {};
+const krKr = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + krn(Math.abs(v) * 1000),
+  krKomM = (lk) => {
+    const c = lk.code,
+      M = kmOf(c);
+    if ((M && KMD) || KRKNO[c]) return M && KMD ? M : null;
+    if (!KRKWAIT[c])
+      KRKWAIT[c] = getKm(c)
+        .catch(() => (KRKNO[c] = 1))
+        .then(() => {
+          delete KRKWAIT[c];
+          if (A.id === "krav" && isDesk() && store.lock === c) deskDraw();
+        });
+    return undefined; // on its way
+  };
+function kravKom(lk, up, ownN) {
+  const M = krKomM(lk),
+    nm = lk.name,
+    gy = DATA.money.years.at(-1),
+    all = up.filter((r) => r.reach === KRH.all).length,
+    allF = { "Inn eller ut": KRNEW, "Hvem det gjelder": [KRH.all] },
+    box = (...k) => el("section", { class: "dk3 kr3 krkom", "aria-label": "Det betyr for " + nm }, ...k);
+  if (M === undefined) return box(el("p", { class: "soft", role: "status" }, "Henter tallene for " + nm + " …"));
+  const g = M?.g,
+    every = g?.[4] ? KMD.gk.map((w, i) => [w, g[4][i]]) : [],
+    parts = every.filter(([, v]) => v),
+    fig = (id) => {
+      const f = fdef(id),
+        v = f && f5(M, id),
+        s = f && KMD.f[id].s[M.z],
+        m = M.f[id];
+      if (!f) return null;
+      return el(
+        "li",
+        { class: "krf" },
+        el("span", {}, f[2] + ": ", el("b", {}, v == null ? "ikke i dataene" : fval(id, v))),
+        v == null ? null : strip(M, id),
+        el(
+          "span",
+          { class: "soft" },
+          v == null
+            ? "SSB har ikke tallet for " + nm + ". "
+            : [m?.[0] >= 0 ? up1(PLW[m[0]]) : null, s ? "midten er " + fval(id, s[2]) : null, KMD.f[id].c != null ? "landet " + fval(id, KMD.f[id].c) : null]
+                .filter(Boolean)
+                .join(", ") +
+                ". Tall for " +
+                f[7] +
+                ". ",
+          out(KMD.f[id].u.replace("{code}", lk.code), "SSB, tabell " + f[8]),
+        ),
+      );
+    };
+  return box(
+    el(
+      "section",
+      { class: "dkc" },
+      el("h3", {}, "Kravene i " + nm),
+      el("p", {}, "Kravene er de samme i hele landet. " + nf(all) + " av de " + nf(up.length) + " nye eller strengere gjelder alle kommuner. De andre gjelder bare noen."),
+      el("p", {}, nm + " har egne forskrifter etter " + nf(ownN) + " av lovene som er endret. Tabellen viser hvor mange i kolonnen «Egne forskrifter etter loven»."),
+      kib("KI har lest lovene og talt kravene. Ingen har kontrollert det.", ...krMark("d")),
+      el("button", { type: "button", class: "btn", "aria-pressed": kravLit("sum", allF), onclick: () => kravPick("sum", allF) }, "Se de " + nf(all) + " som gjelder alle"),
+    ),
+    el(
+      "section",
+      { class: "dkc" },
+      el("h3", {}, "Penger til " + nm + " i " + gy),
+      g?.[0] == null
+        ? el("p", {}, M ? "Rammetilskuddet til " + nm + " er ikke i dataene." : "Tallene for " + nm + " kom ikke fram. Last siden på nytt.")
+        : [
+            el("p", { class: "big" }, grantKr(g)),
+            el("p", {}, "Rammetilskudd etter at Stortinget har vedtatt budsjettet. Endret fra regjeringens forslag i oktober: ", el("b", {}, grantChange(g)), "."),
+            parts.length
+              ? [
+                  el("p", { class: "soft" }, "Det departementet har lagt til eller trukket fra for " + nm + ":"),
+                  el("ul", { class: "krm" }, parts.map(([w, v]) => el("li", {}, el("span", {}, w), el("b", {}, krKr(v))))),
+                  parts.length < every.length
+                    ? el("p", { class: "soft" }, "Ingen endring for " + nm + ": " + every.filter(([, v]) => !v).map(([w]) => w).join("; ") + ".")
+                    : null,
+                ]
+              : null,
+          ],
+      g?.[0] == null
+        ? null
+        : el(
+            "p",
+            { class: "soft" },
+            "Beløpene er departementets egne. De sier hva kommunen får mer eller mindre for, ikke hva et krav koster. Hva hvert av de nye kravene i lovene koster " + nm + ", er ikke i dataene. ",
+            g[5] ? out(g[5], "Vedlegg 1 til rundskrivet") : null,
+            g[5] && g[3] ? " " : null,
+            g[3] ? out(g[3], "Rundskrivet fra departementet") : null,
+          ),
+    ),
+    el(
+      "section",
+      { class: "dkc" },
+      el("h3", {}, "Rommet i økonomien"),
+      el("p", { class: "soft" }, "Tre tall fra KOSTRA om økonomien i " + nm + ", holdt opp mot kommuner på samme størrelse. Om det er rom for nye krav, sier de ikke alene."),
+      M ? el("ul", { class: "krfs" }, ECON1.map(fig)) : el("p", {}, "Tallene for " + nm + " kom ikke fram. Last siden på nytt."),
+      M?.rb == null || !rbOn()
+        ? null // the register was not read: nothing is said
+        : el("p", {}, el("span", { title: ROBEKIS }, "ROBEK-listen per " + rbOn() + ": "), el("b", {}, M.rb ? nm + " sto på listen" : nm + " sto ikke på listen"), " ", rbLink()),
+    ),
+  );
 }
 /* The same sum in short, on the desk of one kommune */
 function kravCard() {

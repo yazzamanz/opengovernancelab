@@ -45,7 +45,7 @@ def test_the_sentence_names_the_hazards_it_counts_also_when_there_are_none():
 
 def test_a_phone_keeps_every_class_of_the_legend():
     page = _code("kart.js")
-    legend = page[page.index("const m = GEO().measure(), b = m.breaks, items = [];"): page.index("const lh = items.length * 18")]
+    legend = page[page.index("const m = GEO().measure(), b = m.breaks, items = [];"): page.index("= legendAt(items.length")]
     assert not re.search(r"items\.splice\(1,", legend), "no class of the figure is dropped on a narrow screen"
     assert "items.length = 0" in legend   # only the hazards' own view, the zones and the cables clear the figure's lines, as before
 
@@ -59,3 +59,17 @@ def test_the_heading_over_the_map_names_what_gives_the_colours():
     assert 'SSBG = ["SSB, tabell 04362.' in _code("kart-filter.js")
     page = _code("kart.js")
     assert 'if (S.over.has("zone") || hazOnly()) items.length = 0;' in page and "if (kr) items.unshift([null, krName(kr)]);" in page   # on a phone, where the heading is hidden, the legend names the layer
+
+
+def test_a_long_legend_lies_beside_norway_and_the_zoom_buttons_on_a_phone():
+    """Left over from issue #1317: with two or more layers on, the legend lay over southern Norway. Norway ends at 165 px from the left at the opening zoom on a screen of 390, and the zoom buttons begin 52 px from the right."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    program = "const W = 390, H = 460;\n" + _part("kart.js", "const legendAt = ", "/* The few buildings") + "console.log(JSON.stringify([6, 8, 10, 13].map((n) => legendAt(n, true, true)).concat([legendAt(10, false, true), legendAt(10, true, false)])));"
+    done = run_node(program, timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    short, *long, wide, several = json.loads(done.stdout)
+    assert short[0] + 150 < 390 and short[1] + short[3] < 460 - 150, "over the zoom buttons"
+    for left, top, line, height in long:
+        assert left > 165 and left + 150 <= 390 - 52 and top > 165 and top + height <= 460 - 58 and line >= 15, "beside the buttons, under the note and over the row of forms"
+    assert wide[0] == 8 and wide[2] == 18 and several[0] == 8, "elsewhere it lies as before"

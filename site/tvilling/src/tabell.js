@@ -172,6 +172,31 @@ function clearAll() {
   apply();
   syncMany();
 }
+/* Services the search fits that stand under Tjenester and not in this table, such as the state's (issue #1302). The button opens Tjenester with the same
+   search and no filters, so that the default choice of kommune there does not hide them. */
+const elsewhereLine = () =>
+  ELSEWHERE
+    ? [
+        el(
+          "span",
+          { class: "wleft" },
+          nf(ELSEWHERE) +
+            (ELSEWHERE === 1 ? " tjeneste som passer med søket, står" : " tjenester som passer med søket, står") +
+            " under Tjenester, ikke i denne tabellen. ",
+          el("button", { type: "button", class: "lnk2", onclick: () => toServices(S.q) }, ELSEWHERE === 1 ? "Vis den" : "Vis dem"),
+        ),
+      ]
+    : [];
+async function toServices(q) {
+  await new Promise((r) => {
+    addEventListener("hashchange", () => setTimeout(r, 0), { once: true });
+    location.hash = "tjenester";
+  });
+  clearAll();
+  S.q = q;
+  bar();
+  narrow();
+}
 /* ---- above the table: search, what is filtered, columns and the file ---- */
 function bar() {
   roles();
@@ -293,6 +318,7 @@ function pills() {
     ...fltPills(),
     ...whoPills(),
     ...whoLeftLine(),
+    ...elsewhereLine(),
     ...(pkNow()?.ids
       ? [
           el(
@@ -770,6 +796,15 @@ function table() {
                 )
               : []),
             el("button", { type: "button", class: "btn", onclick: clearAll }, "Nullstill"),
+            // The portal's own search reads the words of every section, which this table does not (issue #1302)
+            S.q && !EN
+              ? el(
+                  "p",
+                  {},
+                  out(P + "search/alt/" + encodeURIComponent(S.q), "Søk etter «" + S.q + "» i hele portalen"),
+                  " – i teksten til lovene og forskriftene, i tjenestene og i kommunene.",
+                )
+              : null,
           ),
         ]),
   );
@@ -784,7 +819,8 @@ function table() {
     air = !A.mark && T.some((r) => r.ai);
   $("nodep").textContent = noDepBills();
   $("nodep").hidden = !$("nodep").textContent;
-  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);
+  const said = S.q ? [...viaList] : []; // words the list of everyday words linked to a row (issue #1302)
+  $("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || said.length);
   $("kin").replaceChildren(
     ...(kis.length || air
       ? [
@@ -806,6 +842,17 @@ function table() {
       .filter((c) => c.prIf)
       .map((c) => " " + c.tip)
       .join(""),
+    ...(said.length
+      ? [
+          " ",
+          kim(),
+          " Søket koblet " +
+            said.map((w) => "«" + w + "»").join(" og ") +
+            " til rader som heter noe annet, med en liste over hverdagsord laget av KI i " +
+            new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) +
+            ". Ikke validert.",
+        ]
+      : []),
   );
   head2(all, some);
   cols2();

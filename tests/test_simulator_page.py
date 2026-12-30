@@ -175,6 +175,11 @@ def test_the_adopted_budget_keeps_its_own_words_whatever_the_reader_assumes(draw
     assert not any("prosent" in row or "Til overs" in row for row in drawn["adopted"])
 
 
+def test_the_page_lists_what_each_part_of_the_adopted_expenses_holds(drawn):
+    page = drawn["all"].split("Se hva hver del av utgiftene inneholder")[1]
+    assert re.search(r"Pensjon: \d+,\d.*\(kapittel 612\): \d+,\d", page) and "Sykdom, uførhet, familie og ledighet: " in page
+
+
 def test_no_table_has_both_adopted_budgets_and_the_models_results(drawn):
     assert ["2026", "2027", "Endring", "Andel i 2027"] in drawn["tables"] and not any({"2026", "2027"} & set(heads) and any("vei" in h or "kurs" in h for h in heads) for heads in drawn["tables"])
 

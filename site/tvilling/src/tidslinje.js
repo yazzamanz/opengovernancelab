@@ -488,6 +488,7 @@ function mark() {
           "aria-pressed": i === S.view,
           onclick: () => {
             $("vp").hidePopover();
+            const was = S.t;
             S.view = i;
             setClock(clockOf());
             if (/^(folk|qol)$/.test(osel?.k)) {
@@ -498,7 +499,7 @@ function mark() {
             }
             if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
             if (A.id !== "tvillingen" && !A.sim) {
-              S.t = nowT();
+              S.t = keptT(was);
               S.tf = null;
             }
             autoplay();

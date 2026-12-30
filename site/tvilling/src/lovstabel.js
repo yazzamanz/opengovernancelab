@@ -195,7 +195,7 @@ function stack() {
     if (two) {
       write(nm, x0, ly, { al: "right", z: 13, b: on, w: x0 - 22 });
       write(cn, x0, ly + 14, { al: "right", z: 12, soft: 1 });
-    } else write(sm ? nm : nm + "  " + nf(s.n), x0, ly + 4, { al: "right", z: sm ? 11 : 12, b: on, w: x0 - (sm ? 16 : 22) });
+    } else write(sm ? nm : nm + "  " + nf(s.n), x0, ly + 4, { al: "right", z: 12, b: on, w: x0 - (sm ? 16 : 22) });
     LN2.labs.push([4, ly - sp / 2, x0 + lane - 14, sp, s]);
   });
   if (foc && !hd && foc[4]?.path) {

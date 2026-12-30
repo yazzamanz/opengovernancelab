@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -54,10 +55,16 @@ def test_the_english_page_says_so_all_the_time_and_leads_back():
     assert '<html lang="nb">' in _page() and "const EN = false," in _page()
 
 
-def test_nearly_every_text_of_the_page_has_an_english_one():
-    """A new text may come in Norwegian first; the page says that some are. Many must not. ``python -m ogl_publish.english`` lists them."""
-    left = english.missing(SITE)
-    assert len(left) < 150, left[:20]
+def test_a_text_without_english_is_reported_and_fails_nothing(tmp_path):
+    """The owner on 30 December 2026: a missing English text never stops a merge or a publish. ``scripts/english_gaps.py`` counts and lists them."""
+    (tmp_path / "en").mkdir()
+    (tmp_path / "src").mkdir()
+    (tmp_path / "en" / "words.json").write_text(json.dumps({"text": {}, "shown": {}, "generated_by": "x", "review_status": "unreviewed"}), "utf-8")
+    (tmp_path / "src" / "a.js").write_text('say("Lov og rett");', "utf-8")
+    script = Path(__file__).resolve().parents[1] / "scripts" / "english_gaps.py"
+    done = subprocess.run([sys.executable, str(script), str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert done.returncode == 0, done.stderr[-1500:]
+    assert done.stdout.splitlines() == ["1 texts have no English one", "a.js: 'Lov og rett'"]
 
 
 def test_the_code_in_both_languages_finds_the_same_names():
@@ -86,7 +93,8 @@ def test_the_export_writes_both_pages():
     assert 'files.put("en.html"' in code
     page, later = portal.split(SITE / "src", english.change(SITE))
     assert all(name in page for name in later) and "const LATER = {};" not in page
-    assert not set(later) & set(portal.split(SITE / "src")[1]) or all(n.endswith(".css") for n in set(later) & set(portal.split(SITE / "src")[1]))
+    norwegian = portal.split(SITE / "src")[1]
+    assert all(later[n] == norwegian[n] for n in set(later) & set(norwegian)), "one name, one content: neither page takes the other's part"
 
 
 def test_a_law_in_english_keeps_the_words_that_apply():
@@ -149,11 +157,14 @@ globalThis.fetch = async () => ({ ok: false }); let A = null;
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed")
-def test_the_words_of_a_law_stand_untouched_on_the_english_page():
+def test_the_words_of_a_law_stand_untouched_on_the_english_page(monkeypatch):
     """Single words inside the Norwegian text of a law were changed to English. A law is shown as it is, or in a draft of the whole section, never in between."""
+    # Words of the test's own, so that the check does not hang on which texts have an English one
+    known = ["Alfaord", "Betaord", "Gammaord", "Deltaord", "Epsilonord", "Zetaord", "Etaord", "Thetaord"]
+    held = {**english.read(SITE), "shown": {w: f"{w} in English" for w in known}}
+    monkeypatch.setattr(english, "read", lambda site: held)
     change = english.change(SITE)
     code = "\n".join(change(n, (SITE / "src" / n).read_text("utf-8")) for n in ("grunn.js", "vindu.js", "sprak.js"))
-    known = [w for w in english.read(SITE)["shown"] if re.fullmatch(r"[A-ZÆØÅ][a-zæøå]{4,}", w)][:40]
     lines = [", ".join(known[:3]), f"{known[3]}: 2 {known[4]} (særlige regler)", *known, f"Loven gjelder {known[5].lower()}, 10 {known[6]}"]
     law = {"d": "NL/lov/2005-06-17-64", "c": [], "s": [["1", known[0], "\n".join(lines), "a", None, 0, [known[1], f"Endret ved lov, 1 {known[2]}"], 0]]}
     run = f"""{DOM}{code}
@@ -166,7 +177,7 @@ def test_the_words_of_a_law_stand_untouched_on_the_english_page():
     plain, searched, heading, notes, own = json.loads(done.stdout)
     assert plain == lines and searched == lines, "each paragraph is the law's own, also when a word is searched for"
     assert heading == f"§ 1 {known[0]}" and notes == law["s"][0][6]
-    assert own == english.read(SITE)["shown"][known[0]] != known[0], "what is the page's own, is in English"
+    assert own == held["shown"][known[0]], "what is the page's own, is in English"
 
 
 def test_every_place_that_shows_a_law_says_which_language_it_is_in():

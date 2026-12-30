@@ -23,6 +23,7 @@ NUMBER_WORDS = {2: "to|two", 3: "tre|three", 4: "fire|four", 5: "fem|five", 6: "
 SCALE = {"kroner": 1, "millioner kroner": 10**6, "milliarder kroner": 10**9}   # units that can be told in each other
 COUNTED = {"årsverk": 1, "tusen årsverk": 1000}   # units a sum of money can be shared out over
 NOT_ASKED, NEVER_ASKED = "not_asked", "https://www.regjeringen.no/"   # scripts/kommune_briefs/asking.py asks nothing of this site
+WHY_TYPED_IN = "scripts/fact_words.py asks nothing of regjeringen.no (scripts/kommune_briefs/asking.py), so these words cannot be looked up with find and stay typed in"   # issue #1287
 NAMED = 4   # how many cells of a sum the page names; the rest are told together
 
 

@@ -43,9 +43,14 @@ const kommuneStatus = (() => {
     if (warm || wet || sea) rows.push(["Klimaet", warm ? "Det kan bli " + number(givenOf(warm).value) + " grader varmere mot slutten av århundret." : "Dere må planlegge for mer kraftig regn.",
       [wet ? "Planlegg med " + climateValue(wet, givenOf(wet)) + " mer vann i kraftig regn. " : "", sea ? "Havet kan stige " + number(givenOf(sea).value) + " centimeter fram mot 2100. " : "", "Tallene er regnet ut for høye utslipp i verden, og er ikke målt."],
       [outside(givenOf(warm || wet || sea).url || (warm || wet || sea).page, "Se klimaprofilen"), link(at(code, "klima-og-natur"), "Mer om klima og natur")]]);
-    const held = whole.topics.flatMap(t => t.figures).filter(f => has(f, mine) && mine[f.id].place), out = held.filter(f => OUT.includes(mine[f.id].place)), most = whole.topics.map(t => ({ t, n: standing(t, mine, OUT).length })).filter(r => r.n).sort((a, b) => b.n - a.n).slice(0, 3);
-    if (held.length) rows.push(["Tjenestene", number(out.length) + " av " + number(held.length) + " tall skiller seg klart ut fra kommuner på samme størrelse.", [most.length ? "Flest gjelder " + listed(most.map(r => lower(r.t.label) + " (" + number(r.n) + ")")) + ". " : ""], [jumpTo("temaer", "Se tema for tema")]]);
+    const held = whole.topics.flatMap(t => t.figures).filter(f => has(f, mine) && mine[f.id].place), out = held.filter(f => OUT.includes(mine[f.id].place)), most = whole.topics.map(t => ({ t, n: standing(t, mine, OUT).length })).filter(r => r.n).sort((a, b) => b.n - a.n);
+    if (held.length) rows.push(["Tjenestene", number(out.length) + " av " + number(held.length) + " tall skiller seg klart ut fra kommuner på samme størrelse.", [mostWords(most)], [jumpTo("temaer", "Se tema for tema")]]);
     return rows;
+  }
+  // The themes with the most, three at most, and only where they have more than the next one: with a tie no theme has the most (issue #1030).
+  function mostWords(rows) {
+    const said = n => listed(rows.slice(0, n).map(r => lower(r.t.label) + " (" + number(r.n) + ")")) + ". ", first = [3, 2, 1].find(n => rows.length > n && rows[n - 1].n > rows[n].n);
+    return !rows.length ? "" : rows.length <= 3 ? "Det gjelder " + said(3) : first ? "Flest gjelder " + said(first) : "De er spredt på " + number(rows.length) + " temaer. ";
   }
   const jumpTo = (id, words) => el("button", { type: "button", onclick: () => { const to = document.getElementById(id); to.scrollIntoView(); to.focus({ preventScroll: true }); } }, words);
   const status = rows => el("section", { class: "group fv-short", id: "status-na", tabindex: "-1" }, el("h2", { class: "small" }, "Status nå"),

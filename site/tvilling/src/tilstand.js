@@ -326,6 +326,8 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  // One the menu knows but that was never made: it is Tvillingen that is shown, and the reader is told why
+  if (sayLost.was && A.id !== id && NAV.some((n) => n[1].includes(id))) sayLost();
   impHome();
   const nav = NAV.find((n) => n[1].includes(partOf(A.id)));
   if (nav && nav[1].length > 1 && !IMPS.includes(partOf(A.id))) (store.last ||= {})[nav[0]] = A.id;
@@ -378,6 +380,7 @@ function open(id, clean) {
   $("app").classList.add("nodet");
   $("app").classList.remove("det");
   $("ttl").textContent = A.title;
+  document.title = titled();
   $("abt").textContent = A.about;
   // ``go``: one link to a page of the portal, in its own line, since the questions of a surface write over the one above (issue #1421)
   $("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));
@@ -595,35 +598,121 @@ function apply() {
   base = A.rows.filter((r) => through(r));
   narrow();
 }
-/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, and the services a solution or a life event belongs to */
+/* What a search looks in: the name of a row, its field and whom it is for, a bill's committee, the services a solution or a life event belongs to, a service's
+   own id (barnehageplass), and for a law or regulation its number as Lovdata writes it (2005-06-17-64, LOV-2005-06-17-64), its whole title and its short title with
+   the abbreviation (pbl). The titles are in ../data/documents.json, the same list the portal has; it is asked for the first time a search is made among laws
+   (issue #1302). Until it has come, and if it does not come, the search reads the names only. */
 let bySlug = null;
-const servicesOf = (r) => {
+const TITLES = { of: null, asked: 0 },
+  titles = () => {
+    if (TITLES.asked) return;
+    TITLES.asked = 1;
+    askFile("../data/documents.json")
+      .then((L) => {
+        TITLES.of = new Map(L.map((d) => [d[0], [d[3], d[4]].filter(Boolean).join("\n")]));
+        if (S.q) narrow();
+      })
+      .catch(() => {});
+  },
+  servicesOf = (r) => {
     if (r.liv == null) return (r.base2 || []).map((i) => DATA.services[i][0]);
     bySlug ||= new Map(DATA.services.map((s) => [s[4], s[0]]));
     return r.e.s.map((s) => bySlug.get(s));
   },
+  lawWords = (r) => {
+    const d = DATA.docs[r.i ?? r.doc];
+    if (!d || d[1] > 1) return [];
+    if (!TITLES.of) titles();
+    return [d[4], (d[1] ? "for-" : "lov-") + d[4], TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4])];
+  },
   wordsIn = (r) => {
-    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, ...servicesOf(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...servicesOf(r), ...lawWords(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
+  /* A word is met by its letters; by a word of the row with an ending the portal's search knows (ENDING in portal/words.js), where an ending that is a word of its
+     own must stand in the row too (sykehjemsplass is sykehjem and plass, so "Plass i sykehjem"); or as a nynorsk law's name in bokmål (barnehagelova). Those
+     are the program's own rules. The portal's lists (portal/words.js) are a draft by AI: a nynorsk word in bokmål (sjukeheim, skule), met by a whole word of
+     the row as the portal meets it, and everyday words for a service named something else (hjemmehjelp, byggesak). A row one of them found counts as a list
+     hit (2), and the page says so with the AI mark (viaList), as the portal's readAs does. */
+  lawForm = (w) => w.replace(/lova$/, "loven").replace(/forskrifta$/, "forskriften"),
+  /* "-hjelp" is split here too (overgrepshjelp is overgrep and hjelp), and only here: ENDING is the portal's as well, and its search has no rule that the
+     part must stand in the row, so there "sosialhjelp" would meet every word that begins "sosial" (issue #1302) */
+  HELP = /^s?hjelp(?:en|a)?$/,
+  joined = (b, x, t) => {
+    const tail = /^s?(lov|plass|hjelp)/.exec(b.slice(x.length));
+    return (isWord(b, x) || (x.length >= 6 && b.startsWith(x) && HELP.test(b.slice(x.length)))) && (!tail || t.includes(tail[1]));
+  },
+  meetsIn = (w, t, name) => {
+    const b = lawForm(w),
+      words = t.split(/[^\p{L}\p{N}]+/u);
+    if (t.includes(w) || t.includes(b) || (b.length >= 7 && words.some((x) => joined(b, x, t)))) return 1;
+    const a = ALSO_WRITTEN[w];
+    if (a && words.some((x) => x === a || joined(a, x, t))) return 2;
+    const line = lineOf(w) || SAME_STATE_SERVICE.find(([said]) => said.includes(w));
+    return line && line[1].some((s) => name.startsWith(s) || name.includes(" " + s)) ? 2 : 0;
+  },
+  viaList = new Set(), // the words the list of everyday words found a row for in the last search
   // Every word has to be there, in any order
-  finder = (q) => {
+  finder = (q, said) => {
     const W2 = q.toLowerCase().split(/\s+/).filter(Boolean);
     return (r) => {
       if (!W2.length) return true;
-      const t = wordsIn(r);
-      return W2.every((w) => t.includes(w));
+      const t = wordsIn(r),
+        name = (r.name || "").toLowerCase(),
+        m = W2.map((w) => meetsIn(w, t, name));
+      if (!m.every(Boolean)) return false;
+      W2.forEach((w, k) => m[k] === 2 && said?.add(w));
+      return true;
     };
   };
+/* How near a row is to what was searched for, so that the best comes first (issue #1302): 0 when the whole search is the row's name (also without what stands
+   in brackets, or that alone: "pbl", "SAK 10", "sosialhjelp"), its number (2005-06-17-64, with LOV- or FOR- too), its abbreviation, its whole title or its own
+   id; 1 when the name holds the search or a word of the name begins with it; 2 for the rest, found in other words of the row. The order the reader chose is kept
+   inside each step. */
+const exactOf = (r) => {
+    const n = (r.name || "").toLowerCase(),
+      d = r.i != null || r.doc != null ? DATA.docs[r.i ?? r.doc] : null,
+      L = [n, n.replace(/\s*\([^)]*\)\s*/g, " ").trim(), ...[...n.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]), r.slug];
+    if (d && d[1] <= 1) {
+      L.push(d[4], (d[1] ? "for-" : "lov-") + d[4]);
+      for (const t of (TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4]) || "").toLowerCase().split("\n"))
+        L.push(t, ...t.split(" – "), ...[...t.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]));
+    }
+    return new Set(L.filter(Boolean).map((x) => x.trim()));
+  },
+  ranker = (q) => {
+    const w = q.toLowerCase().trim().split(/\s+/).join(" "),
+      b = lawForm(w),
+      W = b.split(" ");
+    if (!w) return () => 0;
+    return (r) => {
+      const n = (r.name || "").toLowerCase();
+      const E = exactOf(r);
+      if (E.has(w) || E.has(b)) return 0;
+      if (n.includes(w) || n.includes(b)) return 1;
+      const words = n.split(/[^\p{L}\p{N}]+/u);
+      return W.every((x) => words.some((y) => y.startsWith(x))) ? 1 : 2;
+    };
+  };
+/* The front page's table holds what the kommuner provide, from /v1/pyramid, which leaves the state's services out (docs/contract/CONTRACT.md). A search there
+   counts the services of Tjenester it would find that this table does not have, so that the page can say where they are: «dagpenger» (issue #1302). */
+let ELSEWHERE = 0;
+const elsewhere = (has) => {
+  if (A.id !== "tvillingen" || !S.q) return 0;
+  const here = new Set(DATA.docs.filter((d) => d[1] === 3).map((d) => d[4]));
+  return (U.find((u) => u.id === "tjenester")?.rows || []).filter((r) => !here.has("service_type:" + r.slug) && has(r)).length;
+};
 let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
     has = finder(S.q);
-  const near = (L) => L.filter((r) => (!F || F.has(r)) && has(r)),
+  const near = (L, h = has) => L.filter((r) => (!F || F.has(r)) && h(r)),
     late = (r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r));
-  found = near(base);
+  viaList.clear(); // the AI word list is named for the rows shown, not for those a choice leaves out (whoLeft)
+  found = near(base, finder(S.q, viaList));
   vis = found.filter(late);
   WLEFT = whoLeft(near, late);
+  ELSEWHERE = elsewhere(has);
   sorted();
   figures();
   layout(jump);
@@ -631,6 +720,11 @@ function narrow(jump) {
   hist();
   mark();
   wake(); // a picture that lay over the one before is taken away when the next is drawn
+}
+/* The play has stopped: the headline, the table, the line at the date and the details are all counted to the same day (issue #1299) */
+function settle() {
+  narrow();
+  if (sel && !osel) detail();
 }
 function sorted() {
   const c =
@@ -642,8 +736,11 @@ function sorted() {
           ? { v: (r) => r.name }
           : A.cols[S.sort];
   const k = new Map(vis.map((r) => [r, c.v(r)]));
-  const me = A.id === "kommune" && S.place ? S.place : null;
+  const me = A.id === "kommune" && S.place ? S.place : null,
+    rank = S.q ? ranker(S.q) : null,
+    near = rank ? new Map(vis.map((r) => [r, rank(r)])) : null;
   vis.sort((a, b) => {
+    if (near && near.get(a) !== near.get(b)) return near.get(a) - near.get(b);
     if (me && (a.code === me) !== (b.code === me)) return a.code === me ? -1 : 1;
     const x = k.get(a),
       y = k.get(b);

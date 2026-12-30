@@ -415,7 +415,7 @@ function coneKey() {
 function coneFront(e) {
   const { cx, tilt: T, sect, half, y1, sm } = cone,
     past = S.t < TODAY - 2,
-    Z = clamp(cone.s / 15, 13.5, 18);
+    Z = Math.round(clamp(cone.s / 15, 13, 18));
   cone.hits = [];
   if (A.river) coneKey();
   if (sect.length && !sm) {
@@ -487,7 +487,7 @@ function coneFront(e) {
   const N = String(new Date(T0 + S.t * 864e5).getUTCFullYear());
   if (cone.year) write(N, cx, cone.y0 - 12, { al: "center", b: 1, z: 26, halo: C.stage });
   if (cone.wait) {
-    write(N, cx, cone.y0 - 16, { al: "center", b: 1, z: clamp(cone.s / 9, 22, 34), halo: C.stage });
+    write(N, cx, cone.y0 - 16, { al: "center", b: 1, z: Math.round(clamp(cone.s / 9, 22, 34)), halo: C.stage });
     const tt = playing ? Math.min(S.t, figures.t ?? S.t) : S.t,
       eu = euAt(S.from, tt),
       early = yearOf(S.t) < euFrom();
@@ -1001,7 +1001,8 @@ function chosen(L) {
     ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
     // A surface without a timeline has no period: its rows are as they stand now, and the day of the download is said on its own line.
     // A surface that goes by the year says the years.
-    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr ? A.yr(S.from) + " til " + A.yr(S.t) : say(S.from) + " til " + say(S.t)]]),
+    // Where the picture runs through years to come, the rows still go by the surface's own days.
+    ...(A.notime && !A.clk ? [] : [["Periode", A.yearly && A.yr && ownP() === S ? A.yr(S.from) + " til " + A.yr(S.t) : say(ownP().from) + " til " + say(ownP().t)]]),
     ...(hand
       ? []
       : [
@@ -1140,7 +1141,17 @@ function toast(...n) {
   t.replaceChildren(...n);
   t.className = "on";
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => (t.className = ""), 9000);
+  toast.t = setTimeout(() => (toast.stay ? t.replaceChildren(...toast.stay) : (t.className = "")), 9000);
+}
+/* A file that did not come leaves surfaces out, so the message stays until the reader closes it (issue #1328). Other messages give way to it again. */
+function sayLost() {
+  const close = () => {
+    toast.stay = null;
+    $("toast").className = "";
+  };
+  sayLost.was = true;
+  toast.stay = ["Noe av innholdet kom ikke fram. Last siden på nytt.", el("button", { type: "button", onclick: close }, "Lukk")];
+  toast(...toast.stay);
 }
 async function copy(text, done) {
   try {
@@ -1945,8 +1956,7 @@ $("play").onclick = () => {
     S.tf = S.t;
     last = 0;
     narrow();
-  }
-  mark();
+  } else settle();
   wake();
 };
 $("hva").onclick = () =>

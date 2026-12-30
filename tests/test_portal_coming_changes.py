@@ -69,6 +69,15 @@ def test_a_kommunes_page_lists_the_next_days_and_leaves_out_one_that_has_passed(
     assert render("coming.onKommune", {"data": []}) is None
 
 
+def test_the_lines_on_a_kommunes_page_add_up_to_the_total():
+    """Issue #1030: two acts changed barnevernsloven on one day, it was named once, and 52 changes had lines for 51."""
+    laws = [entry(document_id=f"law:2001-01-0{n}-1", title=f"Lov {n}", short_title=None) for n in range(1, 9)]
+    said = text(render("coming.onKommune", {"data": [*laws, {**laws[0], "act_id": "law:2026-06-19-36"}]}))
+    assert "9 vedtatte endringer" in said and "Lov 1 (2 endringer), Lov 2" in said and "Lov 6 og 2 til." in said, said   # 2 + 5 + 2
+    two = text(render("coming.onKommune", {"data": [laws[0], {**laws[0], "act_id": "law:2026-06-19-36"}]}))
+    assert "Lov 1 (2 endringer)." in two and " til." not in two
+
+
 def test_a_day_the_header_does_not_explain_is_said_so_on_a_kommunes_page():
     unsaid = "(Lovdata sier ikke hvilke deler det gjelder)"
     several = entry(act_id=None, parts=[part(section_id=None, number=None, stands_under="header", change="starts_in_part", duty="within")])

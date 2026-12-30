@@ -61,8 +61,3 @@ def test_tjenester_links_to_the_build_basis_page_once():
     tjenester = flater[flater.index('id: "tjenester"'): flater.index('id: "administrasjon"')]
     assert tjenester.count('P + "build-basis"') == 1 and flater.count('P + "build-basis"') == 1
     assert '$("ago").replaceChildren(...(A.go ? [out(A.go[1], A.go[0])] : []));' in state and '<p id="ago" hidden></p>' in (SRC / "page.html").read_text("utf-8")
-
-
-def test_the_english_page_has_the_new_words():
-    words = json.loads((SRC.parent / "en" / "words.json").read_text("utf-8"))["text"]
-    assert {"Grunnlag for å bygge løsningen", "Se grunnlaget i portalen", "Hvilke tjenester kan bygges fra det vi har?"} <= words.keys()

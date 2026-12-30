@@ -40,7 +40,7 @@ PAGE = """
 const nf = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, " "), say = (d) => "dag " + d, num = () => 99, iso = () => "2025-01-01",
   depName = () => "Dep", fOf = (c) => c.flt || null, fWords = () => "", focus = () => [], kiWords = () => "KI", readOn = () => "Hentet 1. desember 2026.",
   MIXED = "modellene", WHEN = "desember 2026", LES = "https://x.no/les/dokument/", SOURCE = {}, srcName = () => "Kilden", surfN = (id) => "Flaten " + id,
-  HOMEURL = "https://forvaltningstvilling.no/tvilling/", refText = () => "", DATA = { docs: [] }, checked = new Set();
+  HOMEURL = "https://forvaltningstvilling.no/tvilling/", refText = () => "", ownP = () => S, DATA = { docs: [] }, checked = new Set();
 let A, S, PK = null;
 const pkNow = () => PK, shownCols = () => A.cols.map((_, i) => i), tabRows = () => A.rows;
 """

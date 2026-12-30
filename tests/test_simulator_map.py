@@ -39,7 +39,7 @@ def test_the_file_and_the_route_say_the_same_and_the_other_pages_do_not_fetch_it
     api, file, other = served
     body = get(api, "/v1/simulator-map")
     assert body["data"] == file and body["caveats"][0].startswith("The challenges, what may happen and what can be done are written by a language model")
-    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 54, 16]
+    assert [len(file[k]) for k in ("challenges", "happenings", "measures", "choices")] == [12, 18, 107, 16]
     assert "challenges" not in other and "happenings" not in other
 
 
@@ -80,7 +80,7 @@ def test_a_number_reckoned_from_a_source_links_to_it(served):
 
 
 def test_a_lower_figure_is_never_called_a_saving():
-    assert not [r["key"] for r in ROWS if any(word in json.dumps(r, ensure_ascii=False).lower() for word in ("besparelse", "innsparing", "staten sparer"))]
+    assert not [r["key"] for r in ROWS if any(word in json.dumps({**r, "known": [k["text"] for k in r["known"]]}, ensure_ascii=False).lower() for word in ("besparelse", "innsparing", "staten sparer"))]
 
 
 def _first(rows: list[dict], about: str, has: str | None = None) -> dict:
@@ -116,12 +116,17 @@ def _first(rows: list[dict], about: str, has: str | None = None) -> dict:
     (lambda rows: _first(rows, "measure").update(gains="Gir 987 arbeidsplasser."), "987 has neither a source"),
     (lambda rows: _first(rows, "measure", "lever")["shape"]["lever"].update(key="gull"), "gull is no choice the model has"),
     (lambda rows: _first(rows, "measure", "lever")["shape"].update(builds_on=["warm"]), "says what it does in two ways"),
+    (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(rests_on="judgement", links=[{"words": "Et sted", "url": "https://www.ssb.no/"}]), "has a link that leads to no page"),
     (lambda rows: _first(rows, "measure", "builds_on")["shape"].update(builds_on=["gull"]), "gull is no project on the floor"),
     (lambda rows: _first(rows, "measure", "effects")["shape"].update(reckoned_by="gull"), "gull is no rule of the game"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].pop("unit"), "does not say what it is, its unit"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(value="mye"), "does not say what it is, its unit"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"][0].update(rests_on="reckoned", links=[]), "does not link to it"),
     (lambda rows: _first(rows, "measure", "values")["shape"]["values"].append(_first(rows, "measure", "values")["shape"]["values"][0]), "is there twice"),
+    (lambda rows: _first(rows, "happening")["shape"].update(ready=["gull"]), "gull is no measure or choice"),
+    (lambda rows: _first(rows, "measure", "with")["shape"].update(**{"with": ["gull"]}), "gull is no measure or choice"),
+    (lambda rows: _first(rows, "measure", "cheaper")["shape"]["cheaper"].update(measure="gull"), "gull is no measure or choice"),
+    (lambda rows: next(w for r in rows for w in r["shape"].get("ways", []) if "gives" in w)["gives"].update(measure="gull"), "gull is no measure or choice"),
     (lambda rows: _first(rows, "choice").update(key="pension"), "is named with L:"),
     (lambda rows: _first(rows, "choice")["shape"].pop("step"), "a choice without a step"),
 ])
@@ -135,6 +140,12 @@ def test_a_row_that_lacks_what_the_page_must_say_is_named(change, said):
 def test_a_row_without_its_mark_or_a_number_nobody_can_trace_stops_the_build(tmp_path, change):
     lines = copy.deepcopy(DRAFTS)
     next(r for r in lines if r["kind"] == simulator.MAP).update(change)
+    assert failed(built(tmp_path, drafts=lines))
+
+
+def test_a_measure_that_builds_on_no_project_of_the_floor_stops_the_build(tmp_path):
+    lines = copy.deepcopy(DRAFTS)
+    _first([r for r in lines if r["kind"] == simulator.MAP], "measure", "builds_on")["shape"].update(builds_on=["gull"])
     assert failed(built(tmp_path, drafts=lines))
 
 
@@ -152,6 +163,7 @@ def test_a_build_without_the_rows_still_has_the_simulator(tmp_path):
     ("Produksjonen var 239,2 millioner.", ["Norway produced 239.2 million"], set()),
     ("SSB sier 369 544 i 2040 og 361 455 i 2060.", ["369 544 361 455"], set()),
     ("Produksjonen er 159 millioner i 2035, 34 prosent mindre.", ["Norway produced 239.2 million"], {"159", "34"}),
+    ("1X og DHIS2 lager 10 000 deler med 3D-print.", ["capacity for 10,000 units"], set()),
     ("Det er 15 prosent.", ["Det er 115 prosent, eller 15,5."], {"15"}),
 ])
 def test_a_figure_said_to_be_known_stands_in_the_words_of_the_source(text, passages, missing):
@@ -160,6 +172,18 @@ def test_a_figure_said_to_be_known_stands_in_the_words_of_the_source(text, passa
     row["known"].append({**row["known"][0], "text": text, "passages": passages})
     row["shape"]["numbers"] = [n for n in row["shape"]["numbers"] if n["number"] not in ("159", "34", "15")]
     assert {f.split(": ")[1].split(" ")[0] for f in simulator.map_faults(rows) if "is said to be known" in f} == missing
+
+
+def test_a_front_page_is_a_source_only_where_its_own_words_are_given():
+    known = {**_first(ROWS, "challenge")["known"][0], "links": [{"words": "Et firma", "url": "https://example.org/"}]}
+    link = known["links"][0]
+    assert simulator._linked(link, front=True) and not simulator._linked(link)
+    rows = copy.deepcopy(ROWS)
+    row = _first(rows, "challenge")
+    row["known"][0] = known
+    assert not [f for f in simulator.map_faults(rows) if f.startswith(row["id"])]
+    known["passages"] = []
+    assert any("known without a source" in f for f in simulator.map_faults(rows))
 
 
 class Whole:
@@ -176,14 +200,14 @@ def test_the_constitutions_words_are_looked_up_and_an_act_a_whole_build_lacks_is
     grounded = [{"id": r["key"], "laws": [law for law in r["laws"] if law["document_id"] == CONSTITUTION]} for r in ROWS]
     grounded = [r for r in grounded if r["laws"]]
     words = {law["place"]: law["quote"] for r in grounded for law in r["laws"]}
-    assert {r["id"] for r in grounded} == {"usa", "hav", "uniai"} and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
+    assert {r["id"] for r in grounded} == {"usa", "hav", "uniai", "kind1", "cash1"} and not [law for r in ROWS for law in r["laws"] if law["document_id"] == "law:1814-05-17"]
 
     kept, changed = step._laws(Whole(words), grounded)
     assert changed == [] and all(law["section_id"] for laws in kept.values() for law in laws)
-    assert {law["url"] for laws in kept.values() for law in laws} == {f"https://lovdata.no/lov/1814-05-17/§{n}" for n in (26, 109, 112)}
+    assert {law["url"] for laws in kept.values() for law in laws} == {f"https://lovdata.no/lov/1814-05-17/§{n}" for n in (26, 109, 110, 112)}
 
     kept, changed = step._laws(Whole(dict.fromkeys(words, "Andre ord.")), grounded)
-    assert len(changed) == 3 and not any(kept.values())
+    assert len(changed) == 5 and not any(kept.values())
 
 
 

@@ -168,6 +168,44 @@ const comes = (kinds, parts) => {
   }
   return kinds.includes("repeal") ? "Vedtatt endring, noe oppheves" : "Vedtatt endring";
 };
+/* How many sections of a coming row change, are new, are repealed, begin or end to apply, from each part's own kinds (issue #1304). Rows of the same
+   law and day by other acts then differ in the row itself. A section with a repeal is counted as repealed, one that is only added as new, one that
+   only begins or ends as that, and every other as changed. Parts that are no section are counted apart. A row of the data before #1304 has no kinds. */
+const COUNTED = [
+  ["repeal", "oppheves", "oppheves"],
+  ["add", "ny", "nye"],
+  ["starts", "begynner å gjelde", "begynner å gjelde"],
+  ["ends", "slutter å gjelde", "slutter å gjelde"],
+  ["change", "endres", "endres"],
+];
+const howOne = (kinds) =>
+  kinds.includes("repeal")
+    ? "repeal"
+    : kinds.every((k) => k === "add")
+      ? "add"
+      : kinds.every((k) => k === "starts" || k === "starts_in_part")
+        ? "starts"
+        : kinds.every((k) => k === "ends")
+          ? "ends"
+          : "change";
+const howMany = (parts) => {
+  if (!parts?.length || parts.some((p) => !Array.isArray(p[2]))) return "";
+  const secs = parts.filter((p) => p[0].startsWith("§")),
+    n = {};
+  for (const p of secs) n[howOne(p[2])] = (n[howOne(p[2])] || 0) + 1;
+  const said = COUNTED.filter(([k]) => n[k]).map(([k, one, more]) => nf(n[k]) + " " + (n[k] === 1 ? one : more)),
+    other = parts.length - secs.length;
+  return [
+    said.length === 1
+      ? nf(secs.length) + (secs.length === 1 ? " paragraf " + COUNTED.find(([k]) => n[k])[1] : " paragrafer " + COUNTED.find(([k]) => n[k])[2])
+      : said.length
+        ? nf(secs.length) + " paragrafer: " + said.join(", ")
+        : "",
+    other ? nf(other) + (other === 1 ? " annen del" : " andre deler") : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+};
 function surfaces() {
   const D = DATA.docs,
     hits = D.map(() => []);
@@ -325,6 +363,7 @@ function surfaces() {
     base: s[3],
     result: s[5],
     who: s[6],
+    slug: s[4], // the service's own id, often the everyday word: barnehageplass (issue #1302)
     hits: [...new Set(s[3].flatMap((i) => hits[i]))].sort((a, b) => a - b),
     color: LC[s[2]],
     size: s[3].length,
@@ -709,13 +748,15 @@ function surfaces() {
         ];
       },
       cols: [
-        { h: "Hva skjer", v: (r) => r.what },
+        // The widths are those of the words in them, so that on a screen of 1440 the question on 1 January shows what is changed, by what and whose it is without rolling sideways (#1453)
+        { h: "Hva skjer", wd: 148, v: (r) => r.what },
         { h: "Type", v: (r) => (r.wait ? (r.kind === 2 ? "EU-regel" : "Lovforslag") : KIND[r.kind][0]) },
-        { ...depCol, ...DEPG },
+        { ...depCol, ...DEPG, wd: 194 },
         { h: "Endringen kom fra", v: (r) => (r.origin == null ? "–" : FROM[r.origin]) },
         { h: "Dag", n: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "Venter" : say(r.changed)) },
-        { h: "Endret av", off: 1, v: (r) => (r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "–") },
-        { h: "Paragrafer", v: (r) => secsShort(r) },
+        { h: "Endret av", off: 1, wd: 196, v: (r) => (r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "–") },
+        { h: "Paragrafer", wd: 170, v: (r) => secsShort(r) },
+        { h: "Hvor mange", wd: 184, v: (r) => (r.secs ? howMany(r.secs) || "–" : "–") },
         { h: "Vedtatt i EU", n: 1, off: 1, v: (r) => r.adopted ?? null, f: (r) => (r.adopted == null ? "–" : say(r.adopted)) },
         SOURCE,
       ],
@@ -740,7 +781,7 @@ function surfaces() {
         ["Departement", depName(r.dep) + (r.guess && r.dep >= 0 ? " (gjettet av et program)" : "")],
         ["Kom fra", r.origin == null ? "Ikke lest" : FROM[r.origin]],
         ["Endret av", r.wait ? "Venter" : r.act ? r.act.replace("law:", "lov ").replace("forskrift:", "forskrift ") : "Ikke oppgitt"],
-        ...(r.secs ? [["Tittel på endringen", r.actTitle || (r.act ? "Ikke i dataene våre: endringen er ikke i Lovdatas åpne filer vi leser" : "Ikke oppgitt")], ["Paragrafer", secsLong(r)]] : []),
+        ...(r.secs ? [["Tittel på endringen", r.actTitle || (r.act ? "Ikke i dataene våre: endringen er ikke i Lovdatas åpne filer vi leser" : "Ikke oppgitt")], ["Paragrafer", secsLong(r)], ...(howMany(r.secs) ? [["Hvor mange", howMany(r.secs)]] : [])] : []),
       ],
       lists: (r) =>
         r.wait

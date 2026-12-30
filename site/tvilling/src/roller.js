@@ -213,7 +213,7 @@ function drawWho() {
       write(s2, X(c) + bw + 7, ty, { b: !un, soft: un, z: sm ? 12 : 13, halo: C.stage, w: sm ? W / 3 - 56 : W * 0.155 });
       g.font = (un ? "400 " : "600 ") + (sm ? 12 : 13) + "px system-ui,sans-serif";
       write(nf(cnt), X(c) + bw + 13 + Math.min(g.measureText(s2).width, sm ? W / 3 - 56 : W * 0.155), ty, {
-        z: sm ? 11 : 12,
+        z: 12,
         soft: 1,
         halo: C.stage,
       });

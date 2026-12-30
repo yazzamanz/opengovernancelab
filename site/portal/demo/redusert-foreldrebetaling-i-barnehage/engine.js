@@ -209,7 +209,7 @@
 
   // ---------- R11: the days a decision covers ----------
   function period(given) {
-    const from = given.applied <= given.year_starts ? given.year_starts : firstOfMonth(given.applied, 1);   // V3
+    const from = given.applied <= given.year_starts ? given.year_starts : given.applied.slice(5) === '08-01' ? given.applied : firstOfMonth(given.applied, 1);   // V3
     return { from, to: addDays(addMonths(yearStart(from), 12), -1) };
   }
   // The first day of the kindergarten year a day is in.

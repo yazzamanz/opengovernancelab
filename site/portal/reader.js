@@ -880,7 +880,7 @@ async function staticApi(path, params) {
     // one row per decision and case, as the API gives them: the decision, the case, and the act Lovtidend names for the decision
     const rows = all.decisions.flatMap(d => d.cases.flatMap(c => (d.acts.length ? d.acts : [null]).map(act => {  // a decision that became two laws: a row per act
       return { law_decision_id: d.law_decision_id, session: d.session, law_decision_url: d.law_decision_url, named_in: c.named_in, case_id: c.id, case_title: c.title, case_reference: c.reference,
-               last_event: c.last_event, votes: c.votes, finished: c.finished, act_id: act ? act.act_id : null, act_title: act ? act.title : null,
+               last_event: c.last_event, events: c.events, votes: c.votes, finished: c.finished, act_id: act ? act.act_id : null, act_title: act ? act.title : null,
                act_short_title: act ? act.short_title : null, act_in_build: act ? act.in_build : null };
     })));
     const [shown, page] = paged(rows, params);

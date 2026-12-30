@@ -170,3 +170,45 @@ def test_what_the_authorities_wrote_is_counted_for_the_colour(tmp_path: Path):
     content = {"section_comments": {FIRST: [comment(comment="x" * 100), comment()]}, "legal_sources": ["circular_requirements"]}
     assert texts._notes(Given(), "law-1", content) == 100 + 2 * 330 + 16 + 390
     assert texts._notes(Given(), "law-1", {"legal_sources": None}) == 0 and Documents().notes == {}
+
+
+@needs_node
+def test_the_closest_linked_rules_can_be_taken_along():
+    """Issue #1262: a search for «alkohol» does not find serveringsloven, though a place that serves beer needs a licence under both."""
+    to = [["HENVISER_TIL", FIRST, None, "section", "law:3", "4", None, None, "x"], ["HENVISER_TIL", FIRST, None, "section", "law:3", "5", None, None, "x"], ["HJEMLER", None, None, None, "law:4", "1", None, None, "x"],
+          ["HENVISER_TIL", FIRST, None, "section", "law:5", "4", None, None, "x", "4"]]
+    by = [["HENVISER_TIL", "law:6", None, None, FIRST, "x"], ["HENVISER_TIL", RULE, None, None, FIRST, "x"], ["HJEMLER", "forskrift:7", None, None, FIRST, "x"]]
+    docs = [["Noeloven", 0, 0, 0, "2000-01-01-1"], *[[n, 0, 0, 0, str(k)] for k, n in ((3, "Tre"), (4, "Fire"), (5, "Usikker"), (6, "Seks"))], *[["Endringer i noe", 0, 0, 0, "8"]], *[[f"Nr. {k}", 0, 0, 0, str(k)] for k in range(20, 40)]]
+    call = """(() => { globalThis.DATA = { docs: v[1] }; globalThis.docOf = (k) => { const i = v[1].findIndex((d) => "l" + d[4] === k); return i < 0 ? null : i; }; globalThis.isAmend = () => false;
+      const near = docText(v[0], null, null, name).near; GOT.set(0, { near: [...near, ["law:8", 50]] });
+      const first = linkedTo(new Set([0]), (i) => i === 0); GOT.set(0, { near: v[1].slice(6).map((d) => ["law:" + d[4], 1]) });
+      return [near, first, linkedTo(new Set([0]), (i) => i === 6).length]; })()"""
+    near, first, many = written(call, document(refers_to=to, referred_by=by), docs)
+    assert dict(near) == {"law:3": 2, "law:4": 1000, "law:6": 1}, "the program is not sure of the fifth, and what is made under it has a choice of its own"
+    assert [i for i, _ in first] == [2, 1, 4] and {i for _, i in first} == {0}, "the act it is made under, then the one it refers to most, and no act that only changes another"
+    assert many == 10
+    assert "add1 = new Set()," in CODE and "...add1] : [])" in CODE, "none is with until the reader adds it"
+    assert "add1.delete(i) || out1.add(i);" in CODE, "taken out again it is not named as left out"
+
+
+@needs_node
+def test_the_ai_is_told_what_a_circular_is_and_that_what_is_missing_is_not_repealed():
+    call = """(() => { const d = docText(v[0], null, null, name), base = { goal: "", rows: "# Rader", ties: [], docs: [d], noted: true, why: new Map([[d.id, "koblet til Tre"]]), left: [], failed: [], guides: [], read: null };
+      return [bundle(base), bundle({ ...base, docs: [] })]; })()"""
+    full, table = written(call, document())
+    head = full[: full.index("# Rader")]
+    for words in ("Rundskriv og kommentarer er myndighetens syn på loven, ikke loven selv.", "ikke opphevet av den grunn", "Skill mellom fakta, analyse og forslag", "«laget av KI» og «ikke validert»"):
+        assert words in head
+    assert "Rundskriv" not in table and "Skill mellom fakta" in table and "- Noeloven: koblet til Tre" in full
+
+
+@needs_node
+def test_the_period_in_a_file_is_that_of_the_rows_and_not_of_the_years_in_the_picture():
+    """Lovverk opens on a picture that runs from 2026 on, and every file from it said «Periode: 2026 til 2026»."""
+    page = (SRC / "pyramide.js").read_text("utf-8")
+    line = re.search(r'^    \.\.\.\(A\.notime && !A\.clk \? \[\] : (\[\["Periode", .+\]\])\),$', page, re.M)[1]
+    own = re.search(r"const ownP = (.+),\n", (SRC / "flater.js").read_text("utf-8"))[1]
+    done = run_node("let A, S; const say = (d) => 'dag ' + d, ownP = " + own + ", at = (a, s) => { A = a; S = s; return " + line + "[0][1]; }, yr = (t) => 'år ' + t;\n"
+                    "console.log(JSON.stringify([at({ clk: 'life', yearly: [1], yr }, { from: 1, t: 2, own: { from: 5, t: 9 } }), at({ yearly: [1], yr }, { from: 1, t: 2 }), at({}, { from: 1, t: 2 })]));")
+    assert done.returncode == 0, done.stderr[-500:]
+    assert json.loads(done.stdout) == ["dag 5 til dag 9", "år 1 til år 2", "dag 1 til dag 2"]

@@ -168,7 +168,7 @@ globalThis.Engine = (() => {
   function hours(given) {
     const [start, end] = hoursOf(given.local, given.group);
     let lawful = EARLIEST_START[given.group] <= start && start < end && end <= DAY_ENDS;
-    if (given.group === "3") lawful = lawful && end <= hoursOf(given.local, "2")[1];
+    if (given.group === "3") lawful = lawful && end <= Math.min(...["1", "2"].map(group => hoursOf(given.local, group)[1]));
     return { within_the_law: lawful, drink_up_by: lawful ? clockText(end + 30) : null };
   }
 
@@ -300,7 +300,7 @@ globalThis.Engine = (() => {
     new_manager: () => ({ needs_approval: true, new_licence: false }),                                  // R37
     licence_decided: given => ({ in_the_register: !isOneTime(given.licence) }),                         // R24
     goes_on_without_application: given => ({                                                            // R38
-      allowed: given.council_reviewed_policy && given.written_criteria && given.decided_before_end,
+      allowed: given.council_reviewed_policy && (given.written_criteria || given.only_some_places === false) && given.decided_before_end,
     }),
     asks_to_make_or_import: given => {                                                                  // R39
       const impossible = given.licence !== "ordinary" || given.groups.join(",") === "2";

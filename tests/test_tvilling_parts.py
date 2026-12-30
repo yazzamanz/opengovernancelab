@@ -84,7 +84,8 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     assert sum(text.count("kiSign") for text in code.values()) == 2, "kiSign is defined once and used once, in kib"
     # The drawing itself: in kiSign, and in the table in a heading, in a row and in the words under it.
     drawn = {name: len(re.findall(r"\bkim\(", text)) for name, text in code.items() if re.search(r"\bkim\(", text)}
-    assert drawn == {"forslag.js": 1, "tabell.js": 6}   # and in the words of a surface that is AI's, and of a column that says itself who found it (issue #1264)
+    # and in the words of a surface that is AI's, of a column that says itself who found it (issue #1264), and of a search the AI word list helped (issue #1302)
+    assert drawn == {"forslag.js": 1, "tabell.js": 7}
     assert 'el("small", { class: "nbt" }, kim(), r.nb, el("span", {}, r.nbm))' in table, "and beside a Norwegian working title, with its mark in the same place (issue #1366)"
     assert [name for name, text in code.items() if '"#kim"' in text or "#kim'" in text] == ["forslag.js"]
     # The words under the table are there whenever a heading or a row has the sign, and name the columns.
@@ -92,7 +93,10 @@ def test_what_ai_made_says_so_in_words_with_the_model_and_the_date():
     assert "kis = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && !c.kw)" in table and "air = !A.mark && T.some((r) => r.ai);" in table
     assert "own = I.map((i) => A.cols[i]).filter((c) => c.ki === 2)" in table
     assert "kws = I.map((i) => A.cols[i]).filter((c) => c.ki === 1 && c.kw)" in table and '...kws.flatMap((c) => ["Merket ", kim(), ": " + c.h + ", " + c.kw() + " "]),' in table
-    assert table.count('$("kin").hidden') == 1 and '$("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length);' in table
+    assert table.count('$("kin").hidden') == 1 and '$("kin").hidden = !(kis.length || prs.length || air || own.length || kws.length || said.length);' in table
+    linked = '" Søket koblet " + said.map((w) => "«" + w + "»").join(" og ") + " til rader som heter noe annet, med en liste over hverdagsord laget av KI i " + ' \
+        'new Date(WORD_LISTS.written_on).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) + ". Ikke validert.",'
+    assert linked in table, "the words the AI word list linked, with the mark (issue #1302)"
     assert '". Laget eller koblet av KI (" + MIXED + ", " + WHEN + "). Ikke validert. "' in table
     assert '": funnet av et program. Ikke validert."' in table
     assert not [name for name, text in code.items() if name != "tabell.js" and '"kin"' in text]

@@ -139,14 +139,15 @@ console.log(JSON.stringify({ desk: janSplit(c)[0], fact: F.fact(rows) }));""")
 GRANT = _between("kommune.js", "const grantKr = ", "function placeRow")
 ROWS = _between("samme-tid.js", "  /* The state's grant and its change: on the desk", "  const at = new Map(KOM.stid")
 FINDER = _between("tilstand.js", "  wordsIn = (r) => {", "let found = []")
+WORDS = (SRC.parents[1] / "portal" / "src" / "words.js").read_text("utf-8")
 
 
 @pytest.mark.parametrize("q", ["rammetilskudd", "staten"])
 def test_a_search_on_min_kommune_finds_the_grant_with_the_desks_value(q: str):
     got = _run("""
 const nf = (n, d = 0) => n.toFixed(d), krn = (n) => n + " kr", ECON = "Økonomi og gjeld", DATA = { money: { years: [2026, 2027] } }, EN = false, asShown = (t) => t,
-  servicesOf = () => [], c = "4227", M = { g: [303000, 5570, 9000, "https://www.regjeringen.no/h-3"] }, R = [], row = (id, kind, name, o) => R.push({ id, kind, name, ...o });
-""" + GRANT + "{\n" + ROWS + "}\nconst " + FINDER.strip().rstrip(";") + ";\n" + """
+  servicesOf = () => [], lawWords = () => [], c = "4227", M = { g: [303000, 5570, 9000, "https://www.regjeringen.no/h-3"] }, R = [], row = (id, kind, name, o) => R.push({ id, kind, name, ...o });
+""" + WORDS + GRANT + "{\n" + ROWS + "}\nconst " + FINDER.strip().rstrip(";") + ";\n" + """
 console.log(JSON.stringify({ found: R.filter(finder(%s)), desk: [grantKr(M.g), grantChange(M.g)] }));""" % json.dumps(q))
     found, desk = got["found"], got["desk"]
     assert found and found[0]["kind"] == 0 and found[0]["here"] == desk[0] == "303 mill. kr", "kind 0 is «Tall»"

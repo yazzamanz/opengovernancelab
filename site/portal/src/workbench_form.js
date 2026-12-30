@@ -131,7 +131,7 @@ async function formOwnerList(orgnr) {
   const agencies = [...new Map(rows.map(r => [r.owner_organisation_number, r.owner_name])).entries()].filter(([n]) => n).sort((a, b) => a[1].localeCompare(b[1], "nb"));
   const chosen = agencies.find(([n]) => n === (orgnr || keep.get(agencyKey))) || null, pick = el("select", { id: "wb-etat" }, el("option", { value: "" }, "Velg etat"), agencies.map(([n, name]) => el("option", { value: n, selected: chosen && chosen[0] === n ? "" : null }, name)));
   pick.addEventListener("change", () => { keep.set(agencyKey, pick.value); location.hash = "#arbeidsbenk/skjema" + (pick.value ? "/etat-" + pick.value : ""); });
-  const own = chosen ? rows.filter(r => r.owner_organisation_number === chosen[0]).sort((a, b) => a.title.localeCompare(b.title, "nb")) : [], lacks = own.filter(r => r.missing || r.unsure || r.clash), rest = own.filter(r => !r.missing && !r.unsure && !r.clash);
+  const own = chosen ? rows.filter(r => r.owner_organisation_number === chosen[0]).sort((a, b) => a.title.localeCompare(b.title, "nb")) : [], lacks = own.filter(toLookAt), rest = own.filter(r => !toLookAt(r));
   const item = r => el("li", {}, link("arbeidsbenk/skjema/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null, r.missing ? el("div", { class: "soft" }, "Oppgitt hjemmel finnes ikke i dataene: " + r.missing) : null, r.unsure ? el("div", { class: "soft" }, "Vi vet ikke om oppgitt hjemmel finnes i dataene: " + r.unsure) : null,
     r.clash ? el("div", { class: "soft" }, r.clash + ". Ett av dem kan være feil.") : null);
   visit("Arbeidsbenk: skjemaer");

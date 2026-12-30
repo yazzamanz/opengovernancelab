@@ -24,6 +24,7 @@ NOT_SHOWN = {
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
     "/v1/simplification": "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle), which read tvilling/forenkling.json made from the same rows; this test reads only site/portal",
     "/v1/simulator-map": "waits for the pages of SIM Norge on the map, the last parts of issue #1181",
+    "/v1/forms-not-in-packs": "a part of /v1/form-links, for machines; the pages count from /v1/form-links, so that a basis nobody could look up is counted too (issue #1030)",
 }
 
 # Columns of the build that no page names, each with the reason. A new column gets a place on a page, or a line here.

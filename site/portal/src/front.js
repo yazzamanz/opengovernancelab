@@ -19,7 +19,8 @@ const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)
 function linkNote(address) {
   if (!isWebAddress(whole(address))) return { link: false, words: "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke." };
   const row = linksNoted.get(address);
-  if (!row) return null;
+  // One failed connection may be the checker's own network and says nothing of the page, so the reader is told nothing (issue #1030)
+  if (!row || (row.verdict === "error" && !row.http_status)) return null;
   const on = " da vi sjekket den " + day(row.checked_on) + ".", status = row.http_status;
   if (row.verdict === "dead") return { link: false, words: "Lenken svarte " + status + on };
   if (row.verdict === "moved_home") return { link: true, words: "Lenken førte til forsiden av et nettsted" + on };

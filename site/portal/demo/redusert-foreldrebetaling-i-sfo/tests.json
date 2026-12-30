@@ -66,5 +66,8 @@
   {"id": "T65", "title": "Forelderen uten barnets adresse søker", "kind": "event", "given": {"what": "application", "private_school": false, "same_home": false}, "expect": {"goes_to": "person"}},
   {"id": "T66", "title": "Nytt år, og søknaden gjelder fortsatt", "kind": "event", "given": {"what": "new_year", "application_still_holds": true}, "expect": {"new_decision": true, "new_application": false}},
   {"id": "T67", "title": "Nytt år, og søknaden gjaldt bare ett år", "kind": "event", "given": {"what": "new_year", "application_still_holds": false}, "expect": {"new_decision": false, "new_application": true}},
-  {"id": "T68", "title": "Prisen har mat i seg", "kind": "event", "given": {"what": "price_with_food", "price": 3000, "food": 300}, "expect": {"price_used": 2700}}
+  {"id": "T68", "title": "Prisen har mat i seg", "kind": "event", "given": {"what": "price_with_food", "price": 3000, "food": 300}, "expect": {"price_used": 2700}},
+  {"id": "T69", "title": "Søknad lenge etter at det valgte skoleåret er over", "kind": "period", "given": {"applied": "2028-09-20", "year_starts": "2026-08-01"}, "expect": {"from": "2028-10-01", "to": "2029-07-31"}},
+  {"id": "T70", "title": "Søknad i juli to år for sent: neste skoleår", "kind": "period", "given": {"applied": "2028-07-10", "year_starts": "2026-08-01"}, "expect": {"from": "2028-08-01", "to": "2029-07-31"}},
+  {"id": "T71", "title": "Søknad 1. august året etter det valgte skoleåret", "kind": "period", "given": {"applied": "2027-08-01", "year_starts": "2026-08-01"}, "expect": {"from": "2027-08-01", "to": "2028-07-31"}}
 ]}

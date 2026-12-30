@@ -163,6 +163,17 @@ def _outlook_topic(measure: str) -> int:
     return OUTLOOK_TOPIC.get(measure, 12 if measure.startswith("climate") else 14 if measure.startswith("dsb") else 0)
 
 
+def grant_of(own: dict[str, Any]) -> list[Any]:
+    """The state's general grant to one kommune: ``[rammetilskudd, change, per_resident, page_url, changes, annex_url]``, in 1,000 kroner.
+    ``changes`` are the ministry's own changes to the proposal, one for each of ``CHANGES`` and in its order, as ``km.json`` ``gk`` names them (issue #1356).
+    In a build without the annex every place is null, and the page says that it has no figure."""
+    from ..steps.stategrants import CHANGES  # here, since the build's steps import this package through ``privacy``
+
+    grants = own["state_grants"] or {}
+    return [*(grants.get(name) for name in ("rammetilskudd", "change", "per_resident", "page_url")),
+            [grants[name] for name in CHANGES] if grants else None, grants.get("annex_url")]
+
+
 def _one(k: Kommuner, code: str, years: list[str], measures: dict[str, list[Any]]) -> dict[str, Any]:
     source, own, topics = k.source, k.own[code], k.source.read(f"kommune_topics/{code}.json")
     outlook = []
@@ -175,9 +186,9 @@ def _one(k: Kommuner, code: str, years: list[str], measures: dict[str, list[Any]
                                         next(([source.rules[t["document_id"]], t["section_number"]] for t in row["ties"] if t["kind"] == "law" and t["document_id"] in source.rules), None)])
         outlook.append([row["id"], last["value"] if last["text"] is None else last["text"], last["period"], country[1] if country else None, last["url"]])
     place = lambda name: PLACES.index(name) if name in PLACES else -1  # noqa: E731
-    grants, buildings = own["state_grants"] or {}, (own["buildings"] or [None])[-1]
+    buildings = (own["buildings"] or [None])[-1]
     return {"z": topics["size"], "f": {i: [place(f["place"]), place(f["place_before"]), [f["years"].get(year) for year in years], int(bool(f["doubtful"])), f["value"]] for i, f in topics["figures"].items()},
-            "o": outlook, "g": [grants.get(name) for name in ("rammetilskudd", "change", "per_resident", "page_url")], "rb": on_robek(own),
+            "o": outlook, "g": grant_of(own), "rb": on_robek(own),
             "b": [buildings[name] for name in ("year", "owned_m2", "maintenance_per_m2", "maintenance_per_m2_without_oslo")] if buildings else None}
 
 
@@ -197,6 +208,8 @@ def write_work_surface(files: Files, k: Kommuner) -> None:
     counties: dict[str, dict[str, Any]] = defaultdict(dict)
     for code in k.codes:
         counties[code[:2]][code] = _one(k, code, years, measures)
-    files.write("km.json", {"t": topics, "f": figures, "o": measures, "z": content["sizes"]})
+    from ..steps.stategrants import CHANGES  # here, since the build's steps import this package through ``privacy``
+
+    files.write("km.json", {"t": topics, "f": figures, "o": measures, "z": content["sizes"], "gk": list(CHANGES.values())})
     for county, kommuner in counties.items():
         files.write(f"km-{county}.json", kommuner)

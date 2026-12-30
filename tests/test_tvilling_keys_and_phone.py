@@ -158,7 +158,7 @@ def test_on_a_small_window_every_surface_has_a_way_in_and_the_details_come_into_
     style = "".join(_file(f"stil-{name}.css") for name in ("ramme", "flater", "meny", "sprak"))
     row = "".join(f'<button type=button data-u="{n}"{" aria-current=page" if n == "Forvaltningen" else ""}>{n}</button>' for n in names)
     page = tmp_path / "small.html"
-    page.write_text(f"""<!doctype html><meta name=viewport content="width=device-width"><style>{style}</style><body><div id=app class=det>
+    page.write_text(f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>{style}</style><body><div id=app class=det>
 <nav id=top><div class=brand><a class=code href="#"><svg class=kim></svg></a><a class=name href="#">Forvaltningstvilling</a></div><button type=button id=mny popovertarget=navm>Meny</button>{row}<span></span>
 <div class=tr><button id=fbb type=button>i</button><button id=omb type=button>i</button><a class=lang href="#">i</a><button id=dn type=button title="Bytt til mørk visning">i</button></div></nav>
 <aside id=rail style="height:600px"></aside><section id=time style="height:92px"></section><main id=stage></main><aside id=det style="height:700px"><h2>En lov</h2></aside><section id=tab style="height:560px"></section></div>
@@ -184,7 +184,7 @@ def test_the_window_of_hypotheses_can_be_closed_from_where_it_opens(tmp_path):
     if not shutil.which("node") or run_node("require('playwright')", cwd=tmp_path).returncode:
         pytest.skip("Playwright is not here")
     page = tmp_path / "window.html"
-    page.write_text(f"<!doctype html><meta name=viewport content='width=device-width'><style>{_file('stil-ramme.css')}{_file('stil-flater.css')}{_file('stil-meny.css')}</style><body><dialog id=dlg></dialog>", "utf-8")
+    page.write_text(f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>{_file('stil-ramme.css')}{_file('stil-flater.css')}{_file('stil-meny.css')}</style><body><dialog id=dlg></dialog>", "utf-8")
     stubs = """const $ = (id) => document.getElementById(id), el = (t, a, ...k) => { const n = document.createElement(t); for (const x in a) x.startsWith("on") ? (n[x] = a[x]) : n.setAttribute(x, a[x]); n.append(...k.flat(9).filter((c) => c != null)); return n; },
   nf = String, S = { focus: new Set() }, A = {}, isKI = () => false, out = () => "", restsOn = () => null, follow = () => {}, kib = () => el("p", { class: "kiw" }, "Laget av KI. Ikke validert"),
   L = Array.from({ length: 9 }, (_, i) => ({ id: "h" + i, name: () => "Forslag " + i, fact: () => "Et faktum.", read: "Fordi det betyr noe. ".repeat(20) })), acts = () => L, actOf = () => [];

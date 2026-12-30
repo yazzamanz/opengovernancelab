@@ -208,6 +208,14 @@ const inChosen = (c) => MAP.in.filter((p) => p[3] === c && p[4].some((k) => S.la
     const n = LAYERS.filter(([k]) => S.layers.has(k)).map((l) => l[1].toLowerCase());
     return n.length > 1 ? n.slice(0, -1).join(", ") + " eller " + n.at(-1) : n[0] || "";
   };
+/* Where the legend lies: its left, its top, the height of a line and of them all. On a phone it lies over Sweden and Finland, where it hides nothing of Norway: at the edge when it is
+   short, and beside the zoom buttons, with closer lines, when many layers are on (issue #1317). Where the picture is several small maps, a long one lies at the left as before. */
+const legendAt = (n, small, whole) => {
+  const rh = small && n > 8 ? 15 : 18,
+    lh = n * rh + (whole ? 28 : 8);
+  if (small && H * 0.35 + lh < H - 150) return [W - 158, Math.round(H * 0.35), rh, lh];
+  return [small && whole ? W - 202 : 8, H - lh - (small ? 58 : 12), rh, lh];
+};
 /* The few buildings in a zone by name, each with the way to it on the map. Before the kommune's own file has come, only the kind of building is known. */
 function zoneSpots(c) {
   const L = fare[c]
@@ -819,14 +827,14 @@ function glyphs(c, rect, taken, lev) {
           g.stroke();
           a = e;
         });
-      if (lev !== "o" && !byUse() && T && r > 14) {
-        const ih = Math.max(r * 0.5, 12.5);
+      if (lev !== "o" && !byUse() && T && r > 19) {
+        const ih = Math.max(r * 0.5, 14); // room for a share in letters of 12 px, and a smaller pie has none
         g.fillStyle = C.panel;
         g.beginPath();
         g.arc(x, Yy, ih, 0, 7);
         g.fill();
         g.fillStyle = C.ink;
-        g.font = "600 " + (r > 27 ? 12 : 10.5) + "px system-ui,sans-serif";
+        g.font = "600 12px system-ui,sans-serif";
         g.textAlign = "center";
         g.fillText(Math.round((P[3] / T) * 100) + "%", x, Yy + 4);
       }
@@ -1157,11 +1165,7 @@ function drawMap(now) {
     } else if (k === "dep") items.push([C.met, "Metaller"], [C.imi, "Industrimineraler"], [C.nat, "Naturstein"]);
     else if (k === "zone") items.push([C.accent, "Strøm til overs"], [C.svc, "Mangler strøm"]);
     else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
-  const lh = items.length * 18 + (cam && !panels.length ? 28 : 8),
-    // on a phone the box lies over Sweden and Finland, where it hides nothing of Norway, when there is room above the zoom buttons
-    east = small && H * 0.35 + lh < H - 150,
-    lx = east ? W - 158 : 8,
-    ly = east ? Math.round(H * 0.35) : H - lh - (small ? 58 : 12);
+  const [lx, ly, rh, lh] = legendAt(items.length, small, cam && !panels.length);
   g.globalAlpha = 0.92;
   g.fillStyle = C.panel;
   g.beginPath();
@@ -1171,14 +1175,14 @@ function drawMap(now) {
   items.forEach(([c, w], i) => {
     if (c) {
       g.fillStyle = c;
-      g.fillRect(lx + 10, ly + 2 + i * 18, 20, 13);
+      g.fillRect(lx + 10, ly + 2 + i * rh, 20, rh - 5);
     }
-    write(w, lx + (c ? 38 : 10), ly + 13 + i * 18, { b: !c, z: 13, w: (small ? 108 : 152) + (c ? 0 : 28), halo: C.panel });
+    write(w, lx + (c ? 38 : 10), ly + rh - 5 + i * rh, { b: !c, z: rh < 18 ? 12 : 13, w: (small ? 108 : 152) + (c ? 0 : 28), halo: C.panel });
   });
   if (cam && !panels.length) {
     const km = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * 1000 * cam.k < (small ? 80 : 130)).pop() || 1,
       w = km * 1000 * cam.k,
-      y = ly + items.length * 18 + 12;
+      y = ly + items.length * rh + 12;
     g.strokeStyle = C.ink;
     g.lineWidth = 1.5;
     g.beginPath();

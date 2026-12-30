@@ -139,8 +139,9 @@ const coming = (() => {
     const unsaid = e => e.parts.every(p => p.change === "starts_in_part") ? " (Lovdata sier ikke hvilke deler det gjelder)" : "";
     return el("section", { class: "group", id: "k-kommende", tabindex: "-1", "data-in-full": "" }, el("h2", { class: "small" }, "Regelendringer på vei"),
       el("p", {}, number(ahead.length) + " vedtatte endringer berører paragrafer som kan gi kommunen en plikt. De er like for alle kommuner. ", notReviewed()),
-      el("ul", { class: "list" }, dates.slice(0, 2).map(date => { const at = names(date), shown = at.slice(0, 6);
-        return el("li", {}, el("strong", {}, inWords(date) + ": "), shown.map((e, i) => [i ? ", " : "", line(e), unsaid(e)]), at.length > shown.length ? " og " + number(at.length - shown.length) + " til." : "."); }),
+      el("ul", { class: "list" }, dates.slice(0, 2).map(date => { const at = names(date), shown = at.slice(0, 6), times = e => dated.filter(x => x.date === date && x.document_id === e.document_id).length, rest = dated.filter(x => x.date === date).length - shown.reduce((n, e) => n + times(e), 0);
+        // Two acts can change one law on one day: it is named once with how many, and what is left is counted in changes, so that the lines add up to the total (issue #1030)
+        return el("li", {}, el("strong", {}, inWords(date) + ": "), shown.map((e, i) => [i ? ", " : "", line(e), times(e) > 1 ? " (" + number(times(e)) + " endringer)" : "", unsaid(e)]), rest ? " og " + number(rest) + " til." : "."); }),
         dates.length > 2 ? el("li", {}, number(dated.filter(e => !dates.slice(0, 2).includes(e.date)).length) + " endringer på " + number(dates.length - 2) + " senere " + (dates.length === 3 ? "dato" : "datoer") + ".") : null,
         undated ? el("li", {}, number(undated) + " er vedtatt uten dato.") : null),
       el("p", {}, link(ADDRESS, "Se hva som endres, og hva kommunen bør avklare")));

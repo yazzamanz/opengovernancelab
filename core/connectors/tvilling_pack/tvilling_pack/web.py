@@ -23,13 +23,19 @@ from urllib.robotparser import RobotFileParser
 
 from hazard_map import web as asked
 from hazard_map.web import SourceError
+from public_services.http import _asked_to_wait
 from ssb_pxweb import pxweb
 
 from . import __version__
 
 ROBOT = "opengovernancelab-tvilling-pack"
 NAME = {"User-Agent": f"{ROBOT}/{__version__}"}
+SSB_HOSTS = ("data.ssb.no", "www.ssb.no")
 SSB_PAUSE = 2.1  # seconds: SSB lets one address ask 30 questions a minute (https://www.ssb.no/en/api/pxwebapiv2)
+SSB_UNSAID = 60.0  # seconds after a 429 that does not say how long: the minute SSB counts in
+SSB_REFUSALS = 5  # one question is not asked again after this many answers of 429
+SSB_LONGEST = 900.0  # seconds: for all the tries of one question, and the longest the next one stands in line
+SSB_WAITS = (30.0, 60.0, 300.0)  # seconds, when SSB did not answer
 PAGE = 1000  # features in one answer from a map service
 
 __all__ = ["Patience", "SourceError", "Web"]
@@ -64,15 +70,53 @@ def _once(address: str, headers: dict[str, str], seconds: float) -> bytes:
     return b"".join(pieces)
 
 
+class Pacer:
+    """One line for every question to SSB, also one that is asked again: ``gap`` seconds between two, and after a 429 nothing before the time SSB asked for is over."""
+
+    def __init__(self, gap: float) -> None:
+        self.gap, self.free_at = gap, float("-inf")
+
+    def wait(self) -> None:
+        left = self.free_at - time.monotonic()
+        if left > SSB_LONGEST:
+            raise SourceError(f"SSB asks for {left:.0f} more seconds without a question; it is not asked")
+        if left > 0:
+            time.sleep(left)
+        self.free_at = time.monotonic() + self.gap
+
+    def hold(self, seconds: float) -> None:
+        self.free_at = max(self.free_at, time.monotonic() + seconds)
+
+
+SSB = Pacer(SSB_PAUSE)  # one for the program, whichever job or ``Web`` asks
+
+
 def patiently(address: str, headers: dict[str, str], patience: Patience) -> bytes:
     """Ask, and ask again after a while when the source did not answer. A refusal (403) or a page that is not there is an answer, and is not asked for again. Nothing is asked when the time is out."""
     waits = chain(patience.waits, repeat(patience.waits[-1]))
-    while (left := patience.until - time.monotonic()) > 0:
+    ssb = urlsplit(address).netloc in SSB_HOSTS
+    refused, faults_left = 0, int(ssb)  # SSB answers 400 now and then to a request that is right, so it is asked once more (issue #547)
+    while patience.until > time.monotonic():
+        if ssb:
+            SSB.wait()
+        if (left := patience.until - time.monotonic()) <= 0:
+            break
         try:
             return _once(address, headers, min(patience.timeout, left))
         except SourceError as error:
             code, wait = error.__cause__.code if isinstance(error.__cause__, HTTPError) else None, next(waits)
-            if (code is not None and 400 <= code < 500 and code != 429) or time.monotonic() + wait >= patience.until:
+            if code == 400 and faults_left:
+                faults_left -= 1
+            elif code is not None and 400 <= code < 500 and code != 429:
+                raise
+            if ssb and code is not None:
+                asked_for = _asked_to_wait(error.__cause__.headers)
+                if code == 429:
+                    refused, wait = refused + 1, max(asked_for or SSB_UNSAID, SSB_PAUSE)
+                    SSB.hold(wait)  # also when this question is given up: the next one waits too
+                else:
+                    wait = max(wait, asked_for)
+            if refused >= SSB_REFUSALS or time.monotonic() + wait >= patience.until:
                 raise
             print(f"{str(error)[-200:]}. Asked again in {wait:.0f} seconds.", file=sys.stderr, flush=True)
             time.sleep(wait)
@@ -84,7 +128,7 @@ class Web:
         self.cache = cache
         self.editions: dict[str, str] = {}  # the day a source says its own file is from, by the page's file
         self.notes: list[str] = []  # what one source could not give while another could
-        self.pauses: dict[str, float] = {"data.ssb.no": SSB_PAUSE}  # seconds between two questions to a host whose robots.txt or guide asks for it
+        self.pauses: dict[str, float] = {}  # seconds between two questions to a host whose robots.txt asks for it; SSB's are paced by ``SSB``
 
     def bytes(self, address: str, timeout: float = 120.0, headers: dict[str, str] | None = None, patience: Patience | None = None, check: Callable[[bytes], object] | None = None) -> bytes:
         """``check`` raises SourceError when the answer is an error in the form of an answer: it is then asked for again like any other fault, and is not kept."""
@@ -99,6 +143,8 @@ class Web:
             if check:
                 check(body)
             return body
+        if patience is None and urlsplit(address).netloc in SSB_HOSTS:  # not by ``asked.fetch``, which asks again by itself and does not read how long SSB asks for
+            patience = Patience(until=time.monotonic() + SSB_LONGEST, waits=SSB_WAITS)
         if patience is None:
             return asked.kept(self.cache, name, fetch)
         # Not through ``kept``: it asks three times on its own, whatever the answer was, and knows of no time that is out.

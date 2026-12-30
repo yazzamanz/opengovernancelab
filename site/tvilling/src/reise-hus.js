@@ -365,7 +365,7 @@ function square(e) {
       if (x.sy > y0 - 24) x.sx < rW / 2 ? (l = Math.max(l, x.sx + RV.nw / 2 + 14)) : (r = Math.min(r, x.sx - RV.nw / 2 - 14));
   const W = r - l,
     word = W > 880 && y1 - y0 > 90,
-    foot = word ? 38 : 16,
+    foot = word ? 38 : small() ? 6 : 29, // on a phone the row of names at the top has the figures, and there is no room for them here
     gap = word ? 16 : 5,
     F = squareFit(
       G.map((x) => x.length),
@@ -384,7 +384,8 @@ function square(e) {
   rg.globalAlpha = a;
   rg.translate(cx, y0);
   rg.scale(zoom, zoom);
-  let x = -all / 2;
+  let x = -all / 2,
+    said = -Infinity; // where the last figure on the first line ends
   G.forEach((P, k) => {
     const cols = Math.ceil(P.length / R),
       mid = x + w[k] / 2,
@@ -412,10 +413,16 @@ function square(e) {
       rg.fillStyle = "#c4d6ef";
       rg.fillText(SEG[k][0], mid, bottom + 20);
     }
-    rg.font = (word ? "650 14.5px" : W < 380 ? "600 9.5px" : "600 10.5px") + " Inter,Arial,Helvetica,sans-serif";
+    rg.font = (word ? "650 14px" : "600 12px") + " Inter,Arial,Helvetica,sans-serif";
     rg.fillStyle = "#fff";
     const many = segN(k, yNow(), "");
-    rg.fillText(!word && many >= 1e6 ? nf(many / 1e6, 1) + " mill." : about(many), mid, bottom + (word ? 37 : 16)); // a narrow group has room for a short figure
+    if (word || !small()) {
+      const t = !word && many >= 1e6 ? nf(many / 1e6, 1) + " mill." : about(many), // a narrow group has room for a short figure
+        wide = rg.measureText(t).width / 2,
+        low = !word && mid - wide < said + 6; // and where two would meet, the second stands lower
+      rg.fillText(t, mid, bottom + (word ? 37 : low ? 28 : 15));
+      if (!low) said = mid + wide;
+    }
     RV.grp.push([cx + mid * zoom, y0, Math.max(half * 2, w[k]) * zoom, (bottom + foot) * zoom]);
     x += w[k] + gap;
   });

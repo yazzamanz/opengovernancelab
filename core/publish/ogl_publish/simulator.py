@@ -56,8 +56,9 @@ READ_FROM_SSB: dict[str, tuple[str, int, float, str, str]] = {
     **{f"at_work_{ages}": (f"at_work_{ages}", _Y, 1, f"I arbeid fra {ages.replace('-', ' til ')} år", PCT) for ages in ("15-19", "20-24", "25-39", "40-54", "55-66", "67-74")},
 }
 # What a reader calls each part of the budget, by what makes it grow. A part of the pyramid's river is split where two things drive it.
-BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Alderspensjon", "sick": "Sykepenger, uføretrygd og foreldrepenger", "hosp": "Sykehus og helse", "def": "Forsvar og støtte til Ukraina", "edu": "Skole, studier og barnehage",
-                 "road": "Vei og bane", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
+# A name covers what ``budget_group`` sends there; the page lists the chapters under it (issue #1030).
+BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Pensjon", "sick": "Sykdom, uførhet, familie og ledighet", "hosp": "Sykehus og helse", "def": "Forsvar og støtte til Ukraina", "edu": "Skole, studier, barnehage og forskning",
+                 "road": "Vei, bane, fly og post", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
 
 INCOME_TITLES = {group: title for group, title, _ in statebudget.GROUPS}
 # What a single number rests on. The words are the page's: a figure or an estimate that is published and linked, one reckoned from such figures, no change from today,
@@ -99,12 +100,14 @@ def budget_of(budget: Mapping[str, Any] | None) -> dict[str, Any]:
         for n, year in enumerate(("before", "now")):
             held[n] += sign * (line[year] or 0)
 
+    held_by: dict[str, dict[str, list[Any]]] = {}               # what each part of the ordinary expenses is made of: chapter -> its name and the kroner of the later year
     aid, aid_url = 0, None
     for line in budget["spending_lines"]:
         if 150 <= int(line["chapter"]) <= 179 and line["now"]:      # with the capital to Norfund, which the shares of the budget leave out
             aid, aid_url = aid + line["now"], line["source_url"]
         if line["part"] == statebudget.ORDINARY:
-            put(budget_group(line), line)
+            put(group := budget_group(line), line)
+            held_by.setdefault(group, {}).setdefault(line["chapter"], [line["chapter_title"], 0])[1] += line["now"] or 0
         elif line["part"] == statebudget.PETROLEUM:
             put("oil", line, -1)
     for line in budget["income_lines"]:
@@ -116,7 +119,8 @@ def budget_of(budget: Mapping[str, Any] | None) -> dict[str, Any]:
             put("fund", line)
     out = [k for k in BUDGET_GROUPS if k != "oil"]
     left = [sum(v[n] * (-1 if k in out else 1) for k, v in kroner.items() if k != "oil") for n in (0, 1)]
-    return {"groups": {k: [n / 1e9 for n in v] for k, v in kroner.items()}, "left_over_kroner": left, "aid": aid / 1e9, "aid_url": aid_url}
+    return {"groups": {k: [n / 1e9 for n in v] for k, v in kroner.items()}, "left_over_kroner": left,
+            "chapters": {k: [{"chapter": int(c), "title": title, "now": now / 1e9} for c, (title, now) in sorted(v.items(), key=lambda x: (-x[1][1], x[0])) if now] for k, v in held_by.items()}, "aid": aid / 1e9, "aid_url": aid_url}
 
 
 def _links(*records: Mapping[str, Any]) -> list[dict[str, str]]:
@@ -437,9 +441,9 @@ def numbers_in(*texts: Any) -> set[str]:
 
 
 def _figures_not_said(text: Any, passages: list[str]) -> set[str]:
-    """The figures in a text, years left out, that none of the passages has. Norwegian and English writing are one: 300 000 and 300,000, 239,2 and 239.2."""
+    """The figures in a text, years and names such as 1X and DHIS2 left out, that none of the passages has. Norwegian and English writing are one: 300 000 and 300,000, 239,2 and 239.2."""
     plain = re.sub(r"(?<=\d)[ \u00a0](?=\d{3}(?!\d))", "", str(text or ""))
-    figures = {n for n in re.findall(r"\d+(?:,\d+)?", plain) if not re.fullmatch(r"(?:19|20)\d\d|2100", n)}
+    figures = {n for n in re.findall(r"(?<!\w)\d+(?:,\d+)?(?!\w)", plain) if not re.fullmatch(r"(?:19|20)\d\d|2100", n)}
     said = " | ".join(str(p) for p in passages)
 
     def written(figure: str) -> str:
@@ -459,9 +463,9 @@ def _map_words(line: Mapping[str, Any]) -> list[Any]:
             watch.get("averted"), *(law.get("why") for law in line.get("laws", []))]
 
 
-def _linked(link: Mapping[str, Any]) -> bool:
-    """True when a link has words and leads to a page, not to a front page."""
-    return bool(link.get("words") and str(link.get("url")).startswith("https://") and (urlsplit(link["url"]).path.strip("/") or urlsplit(link["url"]).query))
+def _linked(link: Mapping[str, Any], front: bool = False) -> bool:
+    """True when a link has words and leads to a page. A front page will do only where the words quoted from it are given, since they are looked up there."""
+    return bool(link.get("words") and str(link.get("url")).startswith("https://") and (front or urlsplit(link["url"]).path.strip("/") or urlsplit(link["url"]).query))
 
 
 def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int], floor: Container[str] | None) -> list[str]:
@@ -491,8 +495,10 @@ def _measure_faults(line: Mapping[str, Any], ways_of: Mapping[str, int], floor: 
     for v in values:
         if not isinstance(v.get("value"), (int, float)) or not all(v.get(k) for k in ("key", "what", "unit", "how")) or v.get("rests_on") not in RESTS_ON:
             found.append(f"{name}: {v.get('key')} does not say what it is, its unit or what it rests on")
-        elif v["rests_on"] in ("source", "reckoned") and not v.get("links") or not all(_linked(x) for x in v.get("links", [])):
+        elif v["rests_on"] in ("source", "reckoned") and not v.get("links"):
             found.append(f"{name}: {v['key']} is said to be reckoned from a source, and does not link to it")
+        elif not all(_linked(x) for x in v.get("links", [])):
+            found.append(f"{name}: {v['key']} has a link that leads to no page")
     found += [f"{name}: {key} is no effect of a measure" for key in shape.get("effects") or {} if key not in MAP_MEASURE_EFFECTS]
     return found
 
@@ -503,7 +509,8 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
     found = [f"{key} is there twice" for key, n in Counter((line.get("about"), line.get("key")) for line in lines).items() if n > 1]
     challenges = {line.get("key") for line in lines if line.get("about") == "challenge"}
     ways_of = {line.get("key"): len((line.get("shape") or {}).get("ways") or []) for line in lines if line.get("about") == "challenge"}
-    linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x) for x in k["links"]))  # noqa: E731
+    named_here = {line.get("key") for line in lines if line.get("about") in ("measure", "choice")}
+    linked = lambda k: bool(k.get("text") and k.get("links") and all(_linked(x, front=bool(k.get("passages"))) for x in k["links"]))  # noqa: E731
     for line in lines:
         name, about, shape = str(line.get("id")), line.get("about"), line.get("shape") or {}
         if about not in MAP_ABOUT or shape.get("sort") not in MAP_SORTS.get(about, (None,)) or not isinstance(shape.get("order"), int):
@@ -533,6 +540,9 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
                 found += [f"{name}: {key} is no effect of an answer" for key in way.get("effects") or {"none": 0} if key not in MAP_ANSWERS]
                 if not way.get("after"):
                     found.append(f"{name}: {way.get('title')} does not say what follows")
+        gives = [way["gives"].get("measure") for way in shape.get("ways") or [] if way.get("gives")]
+        needed = [*(key for k in ("ready", "needs", "bars", "with") for key in shape.get(k) or []), *gives, *([shape["cheaper"].get("measure")] if shape.get("cheaper") else [])]
+        found += [f"{name}: {key} is no measure or choice in the game" for key in needed if key not in named_here]
         found += [f"{name}: a law without its place, its words or why it matters" for law in line.get("laws", []) if not (all(law.get(k) for k in ("place", "quote", "title", "why")) and str(law.get("document_id")).startswith(("law:", "forskrift:")))]
         said = shape.get("numbers") or []
         found += [f"{name}: {n.get('number')} does not say what it rests on" for n in said if n.get("rests_on") not in RESTS_ON or not n.get("how")]
@@ -569,7 +579,7 @@ def of(rows_of: Callable[[str], list[dict[str, Any]] | None], budget: Mapping[st
         "base_year": BASE, "last_year": LAST,
         "ages": {"start": at(BASE, "residents"), "lives": [at(y, "lives_on")[:-1] for y in years], "moves": [at(y, "moves")[:-1] for y in years], "births": births},
         "weather": {k: list(series[k].values()) for k in ("water", "grain")}, "oil": {"forecast": list(series["oil_forecast"].values())},
-        "fish": {r["stock"]: {k: v for k, v in r.items() if k != "stock"} for r in held(FISH)}, "budget": {"left_over_kroner": parts["left_over_kroner"], "groups": [{"id": k, "title": BUDGET_GROUPS.get(k) or INCOME_TITLES[k], "before": before, "now": now} for k, (before, now) in parts["groups"].items()]}, "earlier": {str(r["year"]): r["residents"] for r in held(EARLIER_PEOPLE)},
+        "fish": {r["stock"]: {k: v for k, v in r.items() if k != "stock"} for r in held(FISH)}, "budget": {"left_over_kroner": parts["left_over_kroner"], "groups": [{"id": k, "title": BUDGET_GROUPS.get(k) or INCOME_TITLES[k], "before": before, "now": now, "chapters": parts["chapters"].get(k)} for k, (before, now) in parts["groups"].items()]}, "earlier": {str(r["year"]): r["residents"] for r in held(EARLIER_PEOPLE)},
         "figures": figures, "assumptions": held(ASSUMPTION), "plans": held(PLAN), "events": held(EVENT), "floor": held(FLOOR),
         "projection": {"residents": sum(at(LAST, "residents")), "without_moves": sum(at(LAST, "without_moves"))},
     }

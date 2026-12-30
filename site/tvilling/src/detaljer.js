@@ -231,11 +231,13 @@ function body2(r, whole, A, A1) {
       r.links[0]?.includes("ssb") ? out(r.links[0], "SSB") : null,
     ),
   );
-  const h = r.hits.filter((d) => d >= ownP().from && d <= ownP().t);
+  const P1 = ownP(),
+    h = r.hits.filter((d) => d >= P1.from && d <= P1.t),
+    all = r.hits.filter((d) => d >= P1.from && d <= P1.to).length;
   if (!A.yearly && !A.only && !r.level && !A.notime && !r.chap && A.id !== "stortinget")
     if (!r.still)
       H.push(
-        el("h3", {}, "Endringer i perioden (" + h.length + ")"),
+        el("h3", {}, "Endringer fra " + say(P1.from) + " til " + say(P1.t) + " (" + h.length + ")"),
         h.length
           ? el(
               "ul",
@@ -245,7 +247,8 @@ function body2(r, whole, A, A1) {
                 .reverse()
                 .map((d) => el("li", {}, say(d))),
             )
-          : el("p", { class: "soft" }, "Ingen i perioden du har valgt."),
+          : el("p", { class: "soft" }, "Ingen mellom disse datoene."),
+        P1.t < P1.to ? el("p", { class: "soft" }, "I hele perioden, fram til " + say(P1.to) + ": " + nf(all) + ".") : null,
       );
   if (r.places && !r.sol) {
     const P2 = [...r.places].map(([k, [no, n]]) => [DATA.kom.rows[k], no, n]),

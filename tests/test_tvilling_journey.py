@@ -328,7 +328,7 @@ def test_on_a_small_window_the_words_and_the_way_out_stay_while_the_prototype_ro
     style = next(text for name, text in served(SRC.parent)[1].items() if name.startswith("parts/reise") and name.endswith(".css"))
     page = next(text for name, text in served(SRC.parent)[1].items() if name.startswith("parts/page-"))
     html = tmp_path / "look.html"
-    html.write_text(f"<!doctype html><meta name=viewport content='width=device-width'><style>{page}</style><style>{style}</style><body><div id=app><div style='height:300px'></div>"
+    html.write_text(f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>{page}</style><style>{style}</style><body><div id=app><div style='height:300px'></div>"
                     "<div id=stage style='height:500px'><div id=views></div><section id=rpro></section></div><div style='height:900px'></div></div>", "utf-8")
     head = _part("liv-proto.js", "  notReal = ", "\nconst PRO = ").strip().rstrip(";")
     draw = """const el = (t, a, ...k) => { const n = document.createElement(t); for (const x in a) x.startsWith("on") ? (n[x] = a[x]) : n.setAttribute(x, a[x]); n.append(...k); return n; };

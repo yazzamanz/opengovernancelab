@@ -1,5 +1,7 @@
 /* ---- Where every surface starts: today, with today's status. Only the front page plays the last ten years. ---- */
 const nowT = () => (A.clk === "life" ? S.from : S.to <= TODAY ? S.to : clamp(TODAY, S.from, S.to)),
+  /* A year the reader has set stays when another picture is chosen, if that picture shows it (issue #1328). A life is told from its start. */
+  keptT = (was) => (A.clk !== "life" && was >= S.from && was <= S.to ? was : nowT()),
   ahead = () => !!A.only && !playing && S.from >= TODAY - 1 && S.t <= TODAY + 1;
 /* ---- The two rows of choices in the left bar: which part, and which question ---- */
 Object.assign(ICO, {

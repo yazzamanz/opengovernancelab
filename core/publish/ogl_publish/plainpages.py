@@ -205,7 +205,7 @@ def link_note(address: str, noted: dict[str, dict[str, Any]]) -> tuple[bool, str
     if not re.fullmatch(r"https?://[^\s/]+\S*", whole(address), re.I):
         return False, "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke."
     row = noted.get(address)
-    if not row:
+    if not row or (row["verdict"] == "error" and not row["http_status"]):  # one failed connection may be the checker's own network (issue #1030)
         return None
     seen, status = f" da vi sjekket den {day(row['checked_on'])}.", row["http_status"] or 0
     of_link = seen.replace("den", "lenken", 1)

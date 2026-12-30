@@ -479,7 +479,7 @@ function drawWeave() {
     g.fill();
     write(r.name.split(" – ")[0], X[2] + 14, y + (sm ? 4 : 1), {
       b: 1,
-      z: sm ? 11 : 13,
+      z: sm ? 12 : 13,
       halo: C.stage,
       w: (wide ? X[3] - 40 : W) - X[2] - 20,
     });

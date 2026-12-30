@@ -71,5 +71,6 @@ def test_every_file_of_data_is_asked_for_that_way():
     start = (SRC / "om.js").read_text("utf-8")
     for name in ("six", "om", "kom", "org", "data"):
         assert f'askFile("{name}.json"' in start
-    assert "lost = true;" in start and "lost ||= !e?.answered" in start and '"Noe av innholdet kom ikke fram. Last siden på nytt."' in start, "and the reader is told"
+    assert "lost = true;" in start and "lost ||= !e?.answered" in start and "if (lost) sayLost();" in start, "and the reader is told"
+    assert '"Noe av innholdet kom ikke fram. Last siden på nytt."' in (SRC / "pyramide.js").read_text("utf-8")
     assert "Promise.race([route().then(() => false)," in start and 'else if (late) toast("Noe er fortsatt på vei. Det vises når det kommer.");' in start, "what is still coming is not called lost"

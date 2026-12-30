@@ -2103,6 +2103,7 @@ def test_the_list_of_law_decisions_says_which_sessions_were_read_and_which_decis
     assert [(r["law_decision_id"], r["case_id"], r["act_id"]) for r in body["data"]] == [
         ("vedtak-201920-140", "storting:case:901", None), (DECISION, "storting:case:900", AMENDING), (DECISION, "storting:case:900", SECOND_ACT),
         (DECISION, "storting:case:901", AMENDING), (DECISION, "storting:case:901", SECOND_ACT)]
+    assert all(r["events"] == case["events"] for r in body["data"] for case in get(api, f"/v1/law-decisions/{r['law_decision_id']}")["data"]["cases"] if case["id"] == r["case_id"])
     assert all(r["case_reference"] == case["reference"] for r in body["data"] for case in get(api, f"/v1/law-decisions/{r['law_decision_id']}")["data"]["cases"] if case["id"] == r["case_id"])
     assert body["page"]["sessions_read"] == ["2019-2020", "2020-2021"] and body["page"]["law_decisions"] == 2
     assert get(api, "/v1/law-decisions/vedtak-201920-140")["data"]["acts"] == []

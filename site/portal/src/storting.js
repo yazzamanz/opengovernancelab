@@ -8,6 +8,13 @@ function stortingRead(body) {
   const read = (body.provenance || []).find(p => p.input === "storting_law_cases" && p.retrieved_at);
   return read ? el("p", { class: "soft" }, "Lest fra Stortinget " + day(read.retrieved_at) + ". Det som er kommet til hos Stortinget etter det, er ikke med.") : null;
 }
+// Stortinget dates some events ahead of time, and a day that has not come is not the last thing that happened (issue #1328).
+// The coming one is told by the name Stortinget gives its step: the codes are not documented, and no meaning is added to them.
+function caseDays(events, today) {
+  const byDay = [...events].sort((a, b) => a.date.localeCompare(b.date));
+  const past = byDay.filter(e => e.date <= today).pop(), coming = byDay.find(e => e.date > today);
+  return (past ? " · siste hendelse i saken " + day(past.date) : "") + (coming ? " · neste dato i saken " + day(coming.date) + (coming.step ? " (" + coming.step + ")" : "") : "");
+}
 async function lawDecisionsView() {
   const movedOn = pageWatch();
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
@@ -16,7 +23,7 @@ async function lawDecisionsView() {
     list.append(...body.data.map(r => el("li", {}, link("law-decision/" + enc(r.law_decision_id), r.act_title || r.case_title),
       el("span", { class: "tag", style: "margin-left:8px" }, decisionWords(r.law_decision_id)),
       el("div", { class: "soft" }, r.act_id ? "Kunngjort som " + actWords(r.act_id.replace(/^law:/, "lov/")) : "Ingen lov i Norsk Lovtidend oppgir dette vedtaket ennå",
-        r.last_event ? " · siste hendelse i saken " + day(r.last_event) : "", " · ", number(r.votes) + (r.votes === 1 ? " votering" : " voteringer")))));
+        caseDays(r.events, osloDay(Date.now())), " · ", number(r.votes) + (r.votes === 1 ? " votering" : " voteringer")))));
     if (button) button.remove();
     const next = more(body, load); if (next) wrap.append(next);
     return body;

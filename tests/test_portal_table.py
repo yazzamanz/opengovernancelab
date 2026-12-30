@@ -105,6 +105,28 @@ def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data
     assert two["clash"] == "Registeret skriver «Lov om matproduksjon og mattrygghet mv. (matloven)», men koden viser til Personopplysningsloven"
 
 
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_the_page_of_the_role_counts_the_forms_to_look_at_as_the_workbench_does(tmp_path: Path):
+    """Issue #1030: a basis that could not be looked up counted on the workbench and not on the page of the role, so one agency had 46 forms on one and 47 on the other."""
+    roles, bench = (SRC / "roles.js").read_text("utf-8"), (SRC / "workbench_form.js").read_text("utf-8")
+    ready = roles[roles.index("skjemaeier: async get =>") + len("skjemaeier: "):roles.index("    // The register's own estimate")].rstrip().rstrip(",")
+    lacks = re.search(r"lacks = own\.filter\((\w+)\)", bench).group(1)
+    of = lambda form, **more: {"id": form, "title": form, "owner_name": "ETAT", "owner_organisation_number": "1", **more}  # noqa: E731
+    forms = [of("missing"), of("unsure"), of("clash"), of("found"), of("none"), of("other", owner_name="ANNEN", owner_organisation_number="2")]
+    links = [{**LINKS[2], "form_id": "missing"}, {**LINKS[3], "form_id": "unsure"}, {**LINKS[5], "form_id": "clash"}, {**LINKS[0], "form_id": "found"}, {**LINKS[0], "form_id": "other"}]
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js", "storting.js"))
+    stand_in = ("const document = { getElementById: () => ({ addEventListener() {}, append() {}, children: [], setAttribute() {} }), createElement: () => ({ setAttribute() {}, append() {}, addEventListener() {} }),"
+                " createTextNode: t => t, querySelector: () => null, documentElement: { dataset: {} } }; const window = {}; const location = { hash: '' }; const localStorage = { getItem: () => null };\n")
+    (tmp_path / "run.js").write_text(stand_in + script + f"\n;\nconst FORMS = {json.dumps(forms)}, LINKS = {json.dumps(links)};\n"
+                                     "((el, row, several) => (" + ready + ")(async path => ({ data: { '/forms': FORMS, '/form-links': LINKS }[path] })))"
+                                     "((tag, at, ...of) => of.flat(9).join(' '), (to, name, under) => name + ': ' + under, (n, one, many) => n + ' ' + (n === 1 ? one : many))"
+                                     f".then(said => process.stdout.write(JSON.stringify([said.lead, said.more, formRows(FORMS, LINKS).filter({lacks}).map(r => r.id)])));\n", "utf-8")
+    done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-2000:]
+    lead, listed, bench_rows = json.loads(done.stdout)
+    assert lead.startswith("1 etat har skjemaer med en hjemmel vi ikke fant") and listed.endswith("ETAT: 3 skjemaer") and bench_rows == ["missing", "unsure", "clash"]
+
+
 def test_the_forms_view_never_says_a_basis_is_repealed_or_missing_in_law():
     view = (SRC / "lists.js").read_text("utf-8")
     forms = view[view.index("async function formsView"):view.index("// ---- duty candidates")]

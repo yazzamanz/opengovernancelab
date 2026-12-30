@@ -990,9 +990,10 @@ function setDay() {
   // A part of the page is a script, and may be left without an answer too, or be long on its way: the page is shown, and says that it waits. What is still coming is not called lost.
   const late = await Promise.race([route().then(() => false), new Promise((r) => setTimeout(() => r(true), 2 * GIVEUP))]);
   $("load").remove();
-  if (lost) toast("Noe av innholdet kom ikke fram. Last siden på nytt.");
+  if (lost) sayLost();
   else if (late) toast("Noe er fortsatt på vei. Det vises når det kommer.");
   addEventListener("hashchange", route);
+  overStart();
   new MutationObserver(() => {
     setDay();
     paint();

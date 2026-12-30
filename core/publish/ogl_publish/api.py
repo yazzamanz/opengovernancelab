@@ -986,7 +986,7 @@ def law_decision_tables(db: sqlite3.Connection) -> tuple[str, ...]:
     return ("storting_case_decision", "storting_case", "storting_vote") + (("storting_hearing",) if _has_table(db, "storting_hearing") else ())
 
 
-LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.reference AS case_reference, c.last_event, c.votes, c.finished, '
+LAW_DECISION_ROW = ('SELECT n.law_decision_id, n.session, n.law_decision_url, n.named_in, n.case_id, c.title AS case_title, c.reference AS case_reference, c.last_event, c.events, c.votes, c.finished, '
                     'n.act_id, o.title AS act_title, o.short_title AS act_short_title, o.in_build AS act_in_build '
                     'FROM "storting_case_decision" AS n JOIN "storting_case" AS c ON c.id = n.case_id LEFT JOIN "act_origin" AS o ON o.act_id = n.act_id')
 LAW_DECISION_ORDER = " ORDER BY n.law_decision_id DESC, n.case_id, n.ordinal"
@@ -999,7 +999,8 @@ def _sessions_read(db: sqlite3.Connection) -> list[str]:
 
 
 def _law_decision_row(row: dict[str, Any]) -> dict[str, Any]:
-    return dict(row, finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
+    return dict(row, events=json.loads(row["events"]),
+                finished=None if row["finished"] is None else bool(row["finished"]), act_in_build=None if row["act_in_build"] is None else bool(row["act_in_build"]))
 
 
 def law_decision_of(db: sqlite3.Connection, key: str) -> dict[str, Any] | None:
@@ -5236,6 +5237,21 @@ NORWEGIAN: dict[str, str] = {
                  "Kapitler listes og gis som spenn på samme måte («kapittel 17 til 20»); romertall leses med store bokstaver, og et spenn av dem gir bare de to endene. Bare en overskrift dokumentet selv kaller et kapittel, regnes som et. "
                  "Ord som lesingen stopper ved, som en lov til, står i unread. "
                  "En paragraf som står for en rekke paragrafer, finnes ikke på ett nummer i rekken."),
+    MINISTRY_ISSUES_ARE: ("KI har valgt problemene, skrevet hvorfor hvert av dem betyr noe og hvordan det kan løses, og knyttet dem til kildene. Ingen har validert det. Rekkefølgen er et programs telling av fem tegn: "
+                          "Riksrevisjonen har funnet problemet, Stortinget har bedt om noe, delene av budsjettet det er knyttet til, er minst 5 prosent av utgiftene, et tall har endret seg minst 5 prosent, eller "
+                          "departementets eget budsjettforslag tar det opp. Har to problemer like mange tegn, kommer det med det største beløpet først. Et tegn sier hvem som har pekt på et problem, ikke hvor viktig "
+                          "det er, og et kapittel i budsjettet betaler for andre ting også. Betaler kapittelet mest for andre ting, teller bare postene KI fant for problemet. Hva som er gjort siden, vet vi ikke her."),
+    MINISTRY_WORK_IS: ("KI har pekt ut arbeidet som automatisering og KI kan lette, og ingen har validert det. Hvor mye arbeid det er i dag, er et tall fra en kilde. Hvor stor del som kan frigjøres, er noe KI har "
+                       "antatt ut fra forsøk med vanlige KI-verktøy, der de fleste bygde på hva deltakerne selv sa. SSBs andel er en beregning av hva som er mulig, ikke et anslag på hva som vil skje. Ingenting av "
+                       "dette er målt i norsk forvaltning. Frigjort tid er ikke spart i et budsjett, og radene kan ikke legges sammen, for det samme arbeidet kan stå i to av dem."),
+    LAB_CASES_ARE: ("KI har skrevet sakene i Lovlab før siden ble laget: hva reglene beskytter i dag, hvilke av dem den ville endret for å nå et mål, de nye ordene og veiene å velge mellom. Sakene er ikke "
+                    "validert, og ingen jurist har lest dem. Ordene i paragrafene er hentet fra lovdataene våre. Ordene fra rapporter ble kopiert den dagen som står ved siden av. Dette er forslag og ikke "
+                    "juridiske råd. Mennesker bestemmer."),
+    SIMULATOR_MAP_IS: ("KI har skrevet utfordringene, det som kan skje, og det som kan gjøres, til et spill, og ingen har validert dem. De er ingen prognose. Det som står som kjent, har lenke til kilden og ordene "
+                       "som står der. Alle virkningene i spillet er KIs gjetning, uten kilde. En hendelse eller et tiltak uten kilder har ingenting under det som er kjent."),
+    STATE_DEMANDS_ARE: ("KI har lest lovene fra 2024, 2025 og 2026 og det forslagene til Stortinget sier om pengene, og gått gjennom alle radene en gang til. Ingen jurist og ingen offentlig etat har kontrollert det. "
+                        "Forskrifter er ikke lest, så listen er ikke alt som er endret. Få og store lover avgjør hvert år, så tre år er ingen trend. Det staten sa om pengene, gjelder ofte hele loven. Beløpene for "
+                        "endringer i rammetilskuddet er regjeringens forslag og ikke hva et krav koster."),
 }
 
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
@@ -5400,6 +5416,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_FOUND_ARE: "At et skjema ikke står her, betyr ikke at kommunen ikke har det, og ikke alle lenkene er sjekket.",
     LOCAL_REGULATIONS_ARE: "Listen viser hva som er kunngjort siden 2001, ikke hva som gjelder i dag.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
+    MINISTRY_ISSUES_ARE: "KI har valgt problemene og skrevet om dem, og ingen har validert det.",
+    MINISTRY_WORK_IS: "KI har pekt ut arbeidet og antatt hvor mye tid som kan frigjøres, og ingenting er validert eller målt.",
+    LAB_CASES_ARE: "KI har skrevet sakene som forslag, og ingen jurist har lest dem.",
+    SIMULATOR_MAP_IS: "KI har skrevet dette til et spill, og det er ikke validert og ingen prognose.",
+    STATE_DEMANDS_ARE: "KI har lest lovene fra 2024 til 2026, og ingen jurist eller offentlig etat har kontrollert det.",
 }
 
 ROUTES: tuple[Route, ...] = (

@@ -1486,6 +1486,7 @@ function rbuild() {
       " år",
     ),
   );
+  overWatch.observe($("rpro"), { attributeFilter: ["hidden"] });
   rg = $("rc").getContext("2d");
   let cool = 0,
     drag = null,

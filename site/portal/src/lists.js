@@ -61,9 +61,11 @@ function repealItem(l) {
 // last check gave no page we could be sure of, the register's name for the form stands under it, so that a reader can search (issue #424).
 const IN_FORMS = { page: "Skjemaet i Oppgaveregisteret", site: "Skjemaets side hos etaten", it: "skjemaet", body: "etaten" };
 const IN_KOR = { page: "Plikten i Kommunalt rapporteringsregister", site: "Pliktens side hos organet", it: "plikten", body: "organet" };
+// Some bodies give only the address of their whole site. That is not a page on the form (issue #1030).
+const siteOnly = address => /^(https?:\/\/)?[^\/?#]+\/*$/i.test(address);
 function formPage(f, words = IN_FORMS) {
   return [el("p", {}, f.register_page ? outside(f.register_page, words.page) : null, f.register_page && f.web_address ? " · " : null,
-      f.web_address ? outside(f.web_address, words.site) : null),
+      f.web_address ? outside(f.web_address, siteOnly(f.web_address) ? "Nettstedet til " + words.body : words.site) : null),
     f.web_address && linkNote(f.web_address) ? el("p", {}, "Registeret kaller " + words.it + " «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || words.body) + ".") : null];
 }
 const dayMonth = d => { const [m, n] = d.split("-").map(Number); return n + ". " + ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][m - 1]; };
@@ -130,6 +132,8 @@ async function everyRow(path, params) {
   for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
+// A form somebody should look at: a stated basis was not found, could not be looked up, or has a name and a code that lead to two acts. The page of the role and the workbench count by it.
+const toLookAt = r => !!(r.missing || r.unsure || r.clash);
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
 // `unsure` is those nobody can look up: the link has no number, or could not be read against a document at all. Nothing is called repealed.
 function formRows(forms, links) {

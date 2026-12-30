@@ -401,3 +401,14 @@ def test_a_share_is_one_figure_of_the_table_divided_by_another_for_the_years_bot
 def test_no_space_is_used_to_say_that_a_kommune_is_not_in_the_register():
     source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
     assert "sto i ROBEK" in source and "ikke i ROBEK" not in source and "page.robek.listed ? page.robek : null" in source
+
+
+def test_no_theme_is_said_to_have_the_most_when_others_have_as_many():
+    """Issue #1030: «Flest gjelder skole og SFO (1), barnehage (1) og eldre og omsorg (1)», with one in each of ten themes."""
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    code = source[source.index("  function mostWords(rows) {"): source.index("  const jumpTo = ")]
+    from node_script import run_node
+    done = run_node("const number = String, lower = w => w.toLowerCase(), listed = w => w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' og ' + w[w.length - 1];\n" + code
+                    + "const at = (...n) => mostWords(n.map((n, i) => ({ t: { label: 'T' + i }, n })));\nconsole.log(JSON.stringify([at(), at(2, 1), at(1, 1, 1, 1), at(3, 2, 1, 1), at(5, 4, 3, 1), at(3, 3, 1, 1, 1)]));")
+    assert done.returncode == 0, done.stderr[-500:]
+    assert json.loads(done.stdout) == ["", "Det gjelder t0 (2) og t1 (1). ", "De er spredt på 4 temaer. ", "Flest gjelder t0 (3) og t1 (2). ", "Flest gjelder t0 (5), t1 (4) og t2 (3). ", "Flest gjelder t0 (3) og t1 (3). "]

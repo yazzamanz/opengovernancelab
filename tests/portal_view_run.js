@@ -36,6 +36,7 @@ const code = [
   "core.js",
   "front.js",
   "spelling.js",
+  "words.js",
   "find.js",
   "ownpages.js",
   "history.js",

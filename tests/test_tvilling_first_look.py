@@ -103,3 +103,48 @@ def test_every_surface_says_in_sight_what_the_page_is():
     assert '$("betam").onclick = () => omOpen();' in _file("om.js")
     css = "".join(p.read_text("utf-8") for p in SRC.glob("*.css"))
     assert not re.search(r"#beta[^{}]*\{[^}]*display:\s*none", css)
+
+
+def test_after_pause_everything_is_counted_to_the_same_day():
+    """Issue #1299: the headline said 204 and the line at the date 290, and the table held the count of the whole period."""
+    start = _file("pyramide.js")
+    press = start[start.index('$("play").onclick = () => {') + len('$("play").onclick = '): start.index("\n};\n", start.index('$("play").onclick = () => {')) + 2]
+    got = _run("""
+let playing = true, held = false, last = 0, sel = null, osel = null, seen = []; const S = { from: 0, to: 9, t: 4, tf: 4.6 }, wake = () => {};
+const narrow = () => seen.push("all to " + S.t), detail = () => seen.push("details");
+""" + _function("tilstand.js", "function settle() {") + "const press = " + press + """;
+const out = []; press(); out.push([playing, held, seen]); seen = []; sel = {}; playing = true; press(); out.push(seen); seen = []; osel = {}; playing = true; press(); out.push(seen);
+seen = []; press(); out.push([playing, held, seen]);
+console.log(JSON.stringify(out));""")
+    assert got == [[False, True, ["all to 4"]], ["all to 4", "details"], ["all to 4"], [True, False, ["all to 4"]]]
+    assert "playing ? tick(now) : settle();" in _file("folk.js"), "and when the play ends by itself"
+
+
+def test_a_file_taken_while_it_plays_holds_what_the_table_shows():
+    code = _function("nedlasting.js", "async function pack() {")
+    first = code[code.index("  if (playing) {"): code.index("  const L = picked()")]
+    got = _run("""
+let playing, held, seen, A; const S = {}, mark = () => {}, settle = () => seen.push(S.t);
+""" + _function("tabell.js", "function playOut() {") + """
+const at = (a, on) => { A = a; playing = on; held = false; seen = []; Object.assign(S, { t: 4, to: 9, tf: 4.6 });
+""" + first + """
+return [playing, held, S.t, S.tf, seen]; };
+console.log(JSON.stringify([at({}, true), at({ yearly: ["2026"] }, true), at({}, false)]));""")
+    assert got[0] == [False, True, 9, None, [9]], "the last day, as the table had it"
+    assert got[1] == [False, True, 4, None, [4]], "a year on the map stays"
+    assert got[2] == [False, False, 4, 4.6, []], "a day the reader stopped at stays"
+
+
+def test_the_details_say_which_days_they_count():
+    """Issue #1299: «Ingen i perioden du har valgt» stood of a law changed last week, when the reader had only pressed Pause."""
+    code = _file("detaljer.js")
+    part = code[code.index("  const P1 = ownP(),"): code.index("  if (r.places && !r.sol) {")]
+    got = _run("""
+const el = (t, a, ...k) => k.flat(3).filter((x) => x != null).join(" | "), say = (d) => "dag " + d, nf = String, whole = false, A = {};
+const at = (hits, t) => { const r = { hits }, H = [], ownP = () => ({ from: 1, to: 9, t });
+""" + part + """
+return H.filter(Boolean); };
+console.log(JSON.stringify([at([0, 3, 7, 8], 5), at([7], 5), at([3, 7], 9)]));""")
+    assert got[0] == ["Endringer fra dag 1 til dag 5 (1)", "dag 3", "I hele perioden, fram til dag 9: 3."]
+    assert got[1] == ["Endringer fra dag 1 til dag 5 (0)", "Ingen mellom disse datoene.", "I hele perioden, fram til dag 9: 1."]
+    assert got[2] == ["Endringer fra dag 1 til dag 9 (2)", "dag 7 | dag 3"], "with the whole period counted there is no second line"
