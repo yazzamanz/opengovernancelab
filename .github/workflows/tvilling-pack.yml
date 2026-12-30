@@ -1,7 +1,10 @@
 name: tvilling-pack
 
-# The monthly reading of what /tvilling/ shows from sources outside the build (issue #1153). It asks SSB, Kartverket, NVE, Fiskeridirektoratet,
+# The reading, each month, of what /tvilling/ shows from sources outside the build (issue #1153). It asks SSB, Kartverket, NVE, Fiskeridirektoratet,
 # Sokkeldirektoratet, NGU, Energy-Charts, KS Digital and others, and keeps one pack. The builds of the portal read what is kept here and ask none of them.
+#
+# The flow of electricity over the borders is another each hour, so it alone is read again every night. That puts a new file on the release and starts
+# no build: the figures go out with the next publish.
 #
 # What is asked, and how, is in core/connectors/tvilling_pack/.
 #
@@ -13,6 +16,7 @@ name: tvilling-pack
 
 on:
   schedule:
+    - cron: "11 1 * * *"  # every night, 01:11 UTC: the electricity flows alone
     - cron: "41 3 3 * *"  # the 3rd of each month, 03:41 UTC
   workflow_dispatch:
 
@@ -42,7 +46,9 @@ jobs:
       - name: Fetch the pack from last time
         run: python -m tvilling_pack read --out before || echo "Starting without it."
       - name: Read the sources
-        run: python -m tvilling_pack make --out out --before before
+        env:
+          REFRESH: ${{ github.event.schedule == '11 1 * * *' && '--refresh cables' || '' }}
+        run: python -m tvilling_pack make --out out --before before $REFRESH
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tvilling-pack
