@@ -744,3 +744,9 @@ Check:
 - When a PR adds `source.read("<file>.json")` to `core/publish/ogl_publish/tvilling/`, grep that file's step for `review_status`, `generated_by` or `checked_by`.
 - If the file has any of these, the PR must add the file to `MARKS` in `tvilling/marks.py`, with a test.
 - Ask for a full gate build of such a PR before merging it into a data round, not only after the freeze.
+
+## 30 Dec 2026: page_side.sh with two arguments checked nothing
+
+QA had called `bash scripts/qa/page_side.sh origin/main <PR>` all day. The script reads only its first argument, so it compared origin/main with itself and printed «page-side» for every PR. A review agent caught it. A re-check from each merge commit (`git diff --name-only M^1 M`) showed that the page PRs really were page-side. #1278 and #1234 were not: they change core/publish and core/connectors. They were merged with skip into a round that is gated in full anyway, so nothing went out unchecked.
+
+**Check:** page_side.sh now refuses anything but one argument (exit 2). Call it as `bash scripts/qa/page_side.sh <PR ref>`. Before naming a PR the carrier of a fast-lane publish, also list its files by hand (`git diff --name-only origin/main...<ref>`) and read the list.
