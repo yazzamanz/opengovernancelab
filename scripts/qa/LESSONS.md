@@ -759,3 +759,7 @@ At the round-seven gate QA ran `scripts/workbench_tasks.mjs` against dist served
 - At the gate, run the workbench script on the new page over https: `python -m ogl_publish page --out DIR/index.html`, then `node scripts/workbench_tasks.mjs https://forvaltningstvilling.no --page DIR`.
 - Before holding a round, run the failing cases on the live site, and the same page over https. Hold only for a failure that shows over https and is not on the live site.
 - The checker itself is to accept the address it was given (the UI builder's follow-up PR after round seven).
+
+## 30 Dec 2026: a page PR broke a test that QA did not run
+#1478 at b332394 changed one line in krav.js. tests/test_krav_kommune.py quoted that line word for word, and GitHub's suite failed there. QA's targeted run had covered only the two test files the PR touched.
+**Check:** for a page PR, grep tests/ for each changed line (and each removed string) and run every test file that names it, not only the files in the diff. Never merge before GitHub's whole suite is green on the head.
