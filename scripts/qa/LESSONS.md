@@ -726,3 +726,12 @@ portal-data on c897f17 was cancelled at 03:48, after seven minutes, when #1369 m
 - A test-only fix of a real flaky test counts, if `scripts/qa/page_side.sh` calls it page-side.
 - Before merging the carrier, check that main has not moved.
 - After merging, poll `/data/build.json` until the gated build id is live (this time: 6 minutes).
+
+## 2026-12-30: QA's own disk filled up while a gated build was waiting
+
+QA's scratch folder held 26 GB of old builds and worktrees. A worktree for a PR review failed with "No space left on device" while the frozen round's gate build was waiting for portal-data. Had the gate build started first, it would have failed halfway, and main would have stayed frozen longer.
+
+Check:
+- Before each freeze, run `df -h /`, and remove old build copies and worktrees under the scratchpad (with `"${S:?}/${d:?}"`).
+- Keep at least 15 GB free for a full `netlify_build.sh`.
+- Keep only the gate worktree, the pack, the hazard folder and the review notes.
