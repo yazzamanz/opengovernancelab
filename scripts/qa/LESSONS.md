@@ -704,3 +704,14 @@ Tell the owner, through the operator, that a merge without `[skip netlify]` publ
 **Check:**
 - A PR that adds a new exported file (a new path under `site/`, or a new `files.put(...)`) is not fast-lane, even when page-side. Run `netlify_build.sh` on the tree, or at least the export and its privacy check, before merging.
 - After every publishing merge, wait for a string unique to that merge to show live. If it is not live within 25 minutes, run the build on main at once; don't merge more on top.
+
+## 2026-12-30: each push to main cancels portal-data, and a data round needs main frozen
+
+portal-data on c897f17 was cancelled at 03:48, after seven minutes, when #1369 merged. The workflow cancels on a new push, so the data round waited another forty minutes for a fresh run.
+
+**Check:**
+- During a data round, merge every PR for the round first, with [skip netlify]. Then tell the sessions that main is frozen.
+- Wait for portal-data to be `success` on that exact SHA, run the gate, and publish through one page-side PR without the skip mark.
+- Say when main is open again.
+
+**Also:** the tvilling pack must be made from a main that already holds every PR whose view reads a new pack part. Tonight's pack was made before #1353, so its occupations part is missing. The page says so openly, and #1353's view stays hidden until the next pack run.
