@@ -202,6 +202,12 @@ const HZKIND = {
   airport: "Flyplass",
 };
 const inZone = (p) => LAYERS.filter(([k]) => p.h[k] === "in").map((l) => l[1].toLowerCase());
+/* The kommune's buildings in a zone of a hazard that is on, counted as the dots are drawn, and the hazards that are on in words */
+const inChosen = (c) => MAP.in.filter((p) => p[3] === c && p[4].some((k) => S.layers.has(k))).length,
+  chosenHaz = () => {
+    const n = LAYERS.filter(([k]) => S.layers.has(k)).map((l) => l[1].toLowerCase());
+    return n.length > 1 ? n.slice(0, -1).join(", ") + " eller " + n.at(-1) : n[0] || "";
+  };
 /* The few buildings in a zone by name, each with the way to it on the map. Before the kommune's own file has come, only the kind of building is known. */
 function zoneSpots(c) {
   const L = fare[c]
@@ -1139,9 +1145,8 @@ function drawMap(now) {
   if (S.over.has("zone") || hazOnly()) items.length = 0;
   const kr = krOn();
   if (kr) items.splice(0, items.length, ...krLegend(kr));
-  // on a phone there is not room for every shade and more than two layers laid on top
+  // every shade the map can have keeps its line, on a phone too
   const small = W < 520;
-  if (small && [...S.over].filter((k) => !KR[k]).length > 2 && items.length === 6) items.splice(1, 4, items[3]);
   if (kr) items.unshift([null, krName(kr)]);
   for (const k of S.over)
     if (KR[k]) continue;
@@ -1185,15 +1190,15 @@ function drawMap(now) {
     write(km + " km", lx + 16 + w, y + 3, { z: 12, soft: 1, halo: C.panel });
   }
   const code = gs() && (gs().level === "b" ? gs().code.slice(0, 4) : gs().code),
-    inZ = code && hz ? MAP.in.filter((p) => p[3] === code).length : 0;
+    inZ = code && hz ? inChosen(code) : 0;
   let txt = "";
   if (hz && !code)
     txt = "Prikkene er skoler, sykehjem og andre viktige bygg i en faresone. Velg en kommune for å se sonene. " + lagRead("flood");
   else if (hz && code && !panels.length)
     txt = MAP.files.has(code)
       ? (inZ
-          ? nf(inZ) + (inZ === 1 ? " viktig bygg i kommunen ligger" : " viktige bygg i kommunen ligger") + " i en faresone."
-          : "Ingen av byggene vi kjenner i kommunen, ligger i en kartlagt sone.") +
+          ? nf(inZ) + (inZ === 1 ? " viktig bygg i kommunen ligger" : " viktige bygg i kommunen ligger") + " i en sone for " + chosenHaz() + "."
+          : "Ingen av byggene vi kjenner i kommunen, ligger i en kartlagt sone for " + chosenHaz() + ".") +
         " Der ingen har kartlagt, er det tomt. Det betyr ikke trygt. " +
         dayRead(fare[code]?.read || MAP.read)
       : "Vi har ikke sonene for denne kommunen nå. Her vises bare byggene og strekningene.";

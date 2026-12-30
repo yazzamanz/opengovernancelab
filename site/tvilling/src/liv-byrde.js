@@ -110,6 +110,59 @@ const chainB = (i, at) =>
       ),
     ),
   );
+/* The real services, for the one it happens to (issue #1397). `realOf` is the address a body itself has for a service, and null when there is none: a list made by others, a form
+   or a register is not the service's own page. NOTREAL are pages on a body's site that do not open the service for the reader: the state administrator's for one county, one court's own
+   pages, what opens only after a login, Lånekassen's for schools, a list of forms, and an office's address. */
+const NOTREAL = [
+  /statsforvalteren\.no\/nb\/[a-z-]+\//,
+  /domstol\.no\/no\/domstoler\//,
+  /\/\/tjenester\.helsenorge\.no\//,
+  /lanekassen\.no\/[\w-]+\/laresteder\//,
+  /info\.altinn\.no\/skjemaoversikt\//,
+  /skatteetaten\.no\/kontakt\//,
+];
+const realOf = (slug) => {
+  const p = WD.tj[RG.slug.get(slug)]?.src.find((x) => x[2] === "own_page" && !NOTREAL.some((q) => q.test(x[1])));
+  return p ? p[1] : null;
+};
+/* `all` in a prototype, which has no list of services to lead on to */
+function realNow(i, all) {
+  const e = LIV[i],
+    name = (s) => DATA.services[RG.slug.get(s)][0],
+    // What most people in this event use stands first
+    L = [...e.s].sort((a, b) => e.us.includes(b) - e.us.includes(a)),
+    top = (n) => (all ? 99 : n),
+    own = L.filter(realOf),
+    kom = L.filter((s) => !s.startsWith("stat-") && !realOf(s));
+  return own.length || kom.length
+    ? el(
+        "div",
+        { class: "realnow" },
+        own.length
+          ? el(
+              "ul",
+              {},
+              own.slice(0, top(5)).map((s) => el("li", {}, out(realOf(s), name(s)), " ", el("small", {}, hostOf(s)))),
+            )
+          : null,
+        own.length > top(5) ? el("p", {}, "Og " + nf(own.length - 5) + " til under «Tjenester man møter».") : null,
+        kom.length ? el("p", {}, "Hos kommunen din:") : null,
+        kom.length
+          ? el(
+              "ul",
+              {},
+              kom.slice(0, top(4)).map((s) => el("li", {}, name(s))),
+              kom.length > top(4) ? el("li", {}, "Og " + nf(kom.length - 4) + " til under «Tjenester man møter».") : null,
+            )
+          : null,
+      )
+    : null;
+}
+const REALH = "Er dette deg nå? Gå til de ekte tjenestene",
+  realBox = (i) => {
+    const L = realNow(i, 1);
+    return L ? [el("h4", {}, REALH), L] : [];
+  };
 const burdenFacts = (i) => {
   const b = burden(i);
   return fact([

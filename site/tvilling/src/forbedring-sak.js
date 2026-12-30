@@ -166,7 +166,7 @@ function caseSurface(r) {
     kpis: () =>
       [
         ["Nr. " + nf(r.place), "av " + nf(all.length) + " når KI veier dem", null, "sol"],
-        r.n ? [about(r.n), "mennesker i året", null, "guide"] : null,
+        r.n ? [about(r.n), cntWords(LIV[r.liv0]), null, "guide"] : null,
         r.hours ? [about(r.hours), "timer med skjemaer i året" + usualOf(r), null, "form"] : null,
         r.err.length ? [nf(r.err.length), r.err.length === 1 ? "mulig feil i reglene" : "mulige feil i reglene", null, "law"] : null,
       ].filter(Boolean),
@@ -489,9 +489,13 @@ async function caseText(r) {
   if (r.fix) add("Forslaget", r.fix);
   add(
     "Tallene",
-    r.n ? "- Mennesker i året: " + about(r.n) + " (SSB" + (caseSsb(r) ? ", " + caseSsb(r)[1] : "") + ")" : null,
+    r.n ? "- Antall i året: " + nf(r.n) + " " + cntWords(LIV[r.liv0]) + " (" + cntOf(LIV[r.liv0])[2] + ")" : null,
     r.hours
-      ? "- Timer med skjemaer i året" + usualOf(r) + ": " + about(r.hours) + ". Tiden er medianen i Oppgaveregisteret, som gjelder bedrifter."
+      ? "- Timer med skjemaer i året" +
+          usualOf(r) +
+          ": " +
+          about(r.hours) +
+          ". Tiden er medianen i Oppgaveregisteret, som gjelder bedrifter."
       : null,
     r.over ? "- Koordinering, gjentakelser og dobbeltsjekk i året, hvis de fleste gjør det KI mener er vanlig: " + about(r.over) : null,
     "- KIs vekting: " +
@@ -567,7 +571,10 @@ const caseData = (r) => ({
   ki: howsOf(r) + " " + kiWords(LDAY, OPUS),
   hva_er_galt: r.wrong,
   forslag: r.fix,
-  mennesker_i_aaret: r.n || null,
+  antall_i_aaret: r.n || null,
+  hva_er_talt: r.n ? cntOf(LIV[r.liv0])[0] : null,
+  talt_i_aar: r.n ? cntOf(LIV[r.liv0])[1] : null,
+  kilde_for_antallet: r.n ? cntOf(LIV[r.liv0])[2] : null,
   timer_i_aaret: r.hours || null,
   kis_vekting: {
     sum: r.w,
@@ -583,47 +590,6 @@ const caseData = (r) => ({
     Object.keys(CASEK).map((g) => [CASEL[g], impRow[g](r).map((o) => ({ navn: o.name, lenke: o.links?.[1] || null }))]),
   ),
 });
-/* Which of Statistics Norway's tables the count of an event is from */
-const SSBOF = {
-    birth: "06990",
-    fodt: "06990",
-    dead: "10325",
-    dod: "10325",
-    gift: "09659",
-    skilt: "09660",
-    skiltbarn: "05703",
-    stud: "08145",
-    student: "08145",
-    ufor: "11742",
-    ufny: "11742",
-    uf: "11828",
-    aap: "13086",
-    foretak: "13702",
-    enk: "13702",
-    bolig: "08948",
-    ledig: "14454",
-    styre: "13826",
-    inn: "09203",
-    ut: "09203",
-    ute: "09203",
-    flytt: "05540",
-    move: "05540",
-    skade: "10914",
-    vold: "11628",
-    adopt: "06683",
-    voksen: "13586",
-    psyk: "14821",
-    syk: "14787",
-    pens: "11730",
-    jobb: "03781",
-    age18: "14740",
-    age67: "14740",
-  },
-  ssbOf = (e) => {
-    const t = SSBOF[e.n] || SSBOF[e.by];
-    return t ? ["https://www.ssb.no/statbank/table/" + t, "tabell " + t] : null;
-  },
-  caseSsb = (r) => (r.liv0 != null ? ssbOf(LIV[r.liv0]) : null);
 /* ---- The picture: how far it reaches. In the middle the improvement; nearest what is changed, then what is used, and outermost the people and those who decide. ---- */
 const RINGS = [
   ["docs", "err"],
@@ -752,12 +718,16 @@ function casePeople(r) {
       N.length ? el("h5", {}, "Så mange blir det, hvis det skjer like ofte som i dag") : null,
       N.length ? bar(N) : null,
       lkSay(LKE[e.id]),
-      ssbOf(e)
+      cntOf(e)
         ? el(
             "p",
             { class: "soft" },
             "Kilde: ",
-            out(ssbOf(e)[0], "SSB, " + ssbOf(e)[1]),
+            cntSay(e),
+            // How it falls on the ages is often another table than the count
+            ages.length > 1 && LIFE.src[e.by] && LIFE.src[e.by][0] !== cntOf(e)[2]
+              ? [" Alder: ", out(LIFE.src[e.by][1], LIFE.src[e.by][0] + ", " + LIFE.src[e.by][2])]
+              : null,
             N.length ? [" og ", out("https://www.ssb.no/statbank/table/14740", "framskrivingen, tabell 14740")] : null,
           )
         : null,

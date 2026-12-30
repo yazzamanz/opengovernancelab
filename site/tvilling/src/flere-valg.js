@@ -4,6 +4,9 @@ const cutTo = (s, w, more) => {
   while (s.length > 1 && g.measureText(s + "…").width > w) s = s.slice(0, -1);
   return s.trimEnd() + "…";
 };
+/* The part of a tile that is changed in the period: s is how much of it, sw what is written in it. It is told by its place, its edge and its words, and not by being light or dark:
+   that turns round with the theme (issue #1318). */
+const changedPart = (L, all) => ({ s: L.length / all.length, sw: L.length ? nf(L.length) + " endret" : "" });
 function drawTree() {
   const one = new Set(vis.filter((r) => moneyOnly() || !r.side).map((r) => r.kind)).size === 1,
     mo = moneyOnly(),
@@ -17,7 +20,7 @@ function drawTree() {
         v: v.length,
         c: A.kinds[k][1],
         w: nf(v.length),
-        s: A.notime || A.yearly ? 0 : v.filter((r) => !r.still && lit(r)).length / v.length,
+        ...changedPart(A.notime || A.yearly ? [] : v.filter((r) => !r.still && lit(r)), v),
       }));
     },
     cut = [...vis].sort((a, b) => (A.alt ? (b.tv || 0) - (a.tv || 0) : b.size - a.size)).slice(0, 70),
@@ -69,9 +72,9 @@ function drawTree() {
             : !A.notime && !A.yearly && vis.some((r) => !r.still)
               ? "Flaten er hvor mye som henger på den. De sterke er endret i perioden."
               : "Flaten er hvor mye som henger på den."
-        : A.notime
+        : A.notime || A.yearly
           ? "Flaten er antall. Trykk på en for å gå inn i den."
-          : "Flaten er antall. Den lyse delen er endret så langt i perioden. Trykk for å gå inn.",
+          : "Flaten er antall. Delen under streken er endret så langt i perioden. Trykk for å gå inn.",
   );
   if (!L.length) {
     write(vis.length ? "Ingen kroner å vise i utvalget." : "Ingen rader passer med valgene.", W / 2, H / 2, { al: "center", soft: 1 });
@@ -138,13 +141,26 @@ function drawTree() {
       g.roundRect(x + 2, y + h - 2 - hh, w - 4, hh, Math.min(8, hh / 2));
       g.fill();
     }
+    const edge = (from) => {
+      if (!b.o.s) return;
+      const ly = y + h - 2 - (h - 4) * b.o.s;
+      g.strokeStyle = C.ink;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(from, ly);
+      g.lineTo(x + w - 2, ly);
+      g.stroke();
+    };
     if (sel === r) {
       g.strokeStyle = C.ink;
       g.lineWidth = 2;
       g.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
     }
     hitsX.push([x, y, w, h, r]);
-    if (w < 56 || h < 30) continue;
+    if (w < 56 || h < 30) {
+      edge(x + 2);
+      continue;
+    }
     g.save();
     g.beginPath();
     g.rect(x, y, w - 4, h);
@@ -167,6 +183,17 @@ function drawTree() {
       // Without room for what is counted, the number stands alone. A number is never cut
       const short = [said, t ? "" : said.replace(/ \p{L}.*$/u, "")].find((q) => g.measureText(q).width <= w - 14);
       if (short) g.fillText(short, x + 8, yy);
+    }
+    // The line begins after the words where it would go through them
+    g.font = "600 " + z + "px system-ui,sans-serif";
+    const at = y + h - 2 - (h - 4) * (b.o.s || 0),
+      wide = Math.max(...N.map((q) => g.measureText(q).width), 0);
+    edge(at < yy + 5 && at > y + 3 ? Math.min(x + 16 + wide, x + w - 26) : x + 2);
+    // Under the line, where there is room for it and it does not stand in the words above
+    if (b.o.s && h * b.o.s > 24 && y + h - 10 - 14 > yy) {
+      g.font = (big ? 14 : 12) + "px system-ui,sans-serif";
+      g.fillStyle = C.ink;
+      g.fillText(b.o.sw, x + 8, y + h - 10);
     }
     g.restore();
   }

@@ -270,7 +270,7 @@ def test_borgerreisen_is_one_table_with_what_two_boards_had():
     """The owner on 29 December 2026: the two boards are one table, on a surface of its own."""
     code = (SRC / "borger.js").read_text("utf-8")
     heads = set(re.findall(r'(?:h: |num\(\s*|many\(\s*)"([^"]+)"', code))
-    assert {"Alder", "I året", "Skjemaer", "Koordineringer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde for én", "Byrde i året", "Timer i året", "Forslaget", "Prototype",
+    assert {"Alder", "I året, siste tall", "Kilde og år", "Skjemaer", "Koordineringer", "Oppgis på nytt", "Sjekkes dobbelt", "Byrde for én", "Byrde i året", "Timer i året", "Forslaget", "Prototype",
             "Takt", "I det nå", "Blir i, år", "Organer", "Overleveringer i året", "Tjenester", "Lover og forskrifter", "Feil funnet av KI", "Om 30 år"} <= heads
     assert '["Borgerreisen", ["borgerreisen"]],' in (SRC / "pyramide.js").read_text("utf-8")
     assert '(r.e.d ? "Digdir" : "KI, ikke validert")' in code, "who chose each event stands in words in its row"
@@ -370,6 +370,21 @@ def test_a_person_is_called_thought_up_and_each_sum_says_which_ages_it_is_for():
     assert 'FP.advice ? el("p", { class: "tip" }, FP.advice)' in (SRC / "liv-full.js").read_text("utf-8") and 'advice: "Snakk med tingretten før dere velger på ordentlig."' in (SRC / "liv-dod.js").read_text("utf-8")
 
 
+def test_a_page_that_does_not_open_the_service_for_the_reader_is_not_called_the_real_one():
+    """QA on #1428 opened all 188 addresses: one was a court's report for 2024, one went straight to a login, and one was written for schools."""
+    code = _part("liv-byrde.js", "const NOTREAL = ", "/* `all` in a prototype")
+    no = ["https://www.statsforvalteren.no/nb/agder/privatperson/skolemiljo", "https://www.domstol.no/no/domstoler/tingrett/romerike-og-glamdal-tingrett/arsrapport/tidligere-arsrapporter/arsrapport-2024/saksavvikling-2024/skifte",
+          "https://tjenester.helsenorge.no/kontaktinformasjon", "https://lanekassen.no/nb-NO/laresteder/veiledning/veilede-om-borteboerstipend", "https://info.altinn.no/skjemaoversikt/statsforvalteren/klage-pa-helsehjelp",
+          "https://www.skatteetaten.no/kontakt/kontor/andre-kontorer/sekretariatet-for-skatteklagenemnda"]
+    yes = ["https://www.statsforvalteren.no/nb/skolemiljo", "https://www.domstol.no/no/dodsfall-arv-og-skifte/forskjellige-former-for-skifte", "https://www.helsenorge.no/refusjon-og-stotteordninger/", "https://lanekassen.no/nb-NO/stipend-og-lan/sykdom",
+           "https://www.altinn.no/", "https://www.skatteetaten.no/person/"]
+    got = _run("const U = " + json.dumps([*no, *yes]) + """, RG = { slug: new Map(U.map((u, i) => [u, i])) }, WD = { tj: U.map((u) => ({ src: [["x", u, "own_page"]] })) };
+""" + code + """
+WD.tj.push({ src: [["x", U[1], "own_page"], ["x", U[7], "own_page"]] }); RG.slug.set("two", U.length);
+console.log(JSON.stringify([...U, "two"].map(realOf)));""")
+    assert got == [None] * len(no) + yes + [yes[1]], "the next address is used when a service has one that opens it"
+
+
 def test_what_takes_time_is_unknown_without_the_register():
     code = _part("liv-byrde.js", "const /* The middle time", "  asks = ") + _part("liv-byrde.js", "  hm = ", "  HOWB =").rstrip().rstrip(",") + ";"
     assert _run("const nf = String, SIX = {};" + code + "console.log(JSON.stringify([formMin(), hm(3)]));") == [None, "ukjent"]
@@ -379,7 +394,7 @@ def test_what_takes_time_is_unknown_without_the_register():
 def test_the_burden_is_ranked_and_said_to_be_ais_counting():
     """The owner on 28 and 29 December 2026: the life events are ranked by what they ask of people, and it goes on the page as it is."""
     code = (SRC / "borger.js").read_text("utf-8")
-    assert "sort: 6," in code and "KIs telling av hva tjenestene ber om, på det meste" in code and "slik KI teller" in code
+    assert "sort: 7," in code and "KIs telling av hva tjenestene ber om, på det meste" in code and "slik KI teller" in code
 
 
 def test_a_prototype_of_an_event_is_found_by_its_place_and_not_by_its_name():
@@ -581,3 +596,70 @@ const el = (t, a, ...k) => ({ t, a, k: k.flat() }), fixAt = () => ["Forslag"], d
     assert 'if ($("rpro")?.hidden === false) protoShut();' in frame[frame.index("function toSurf("):], "whoever goes on to another surface leaves the prototype"
     law = (SRC / "vindu-innhold.js").read_text("utf-8")
     assert law.index("e.style.scrollMarginTop = ") < law.index("e.scrollIntoView({ block"), "the heading is not left behind the search"
+
+
+def test_every_count_of_an_event_says_what_is_counted_in_which_year_and_table():
+    """Issue #1394: the build held it for each event, and the page threw it away. A divorce is no person, and a later year on the timeline is not the year of the count."""
+    source = [55401, "barn født", "2025", "SSB, tabell 06913", "https://data.ssb.no/api/pxwebapi/v2/tables/06913/data", 1]
+    data = _part("liv-data.js", "function readEvents(F) {", "\n}\n") + "\n}\n"
+    code = _part("liv.js", "  USEW = {", "  inTime = ").strip().rstrip(",")
+    say = _part("liv.js", "const cntSay = (e) => {", "const cntRow = ")
+    got = _run("""const LIV = [], LORD = [], KNOWN = {}, ASKS = {}, HOW1 = {}, MOST = new Set(), FIX = {}, EVD = { foedsel: ["fodt", { n: "fodt" }], skolestart: ["skole", { use: "school" }], annet: ["annet", {}] };
+const asShown = (t) => t, nf = String, el = (t, a, ...k) => k.flat().filter((x) => x != null), out = (u, w) => [u, w];
+const FOLK = { s: [{ id: "school", links: [["SSB, tabell 12367", "x"], ["SSB, tabell 11980", "https://www.ssb.no/statbank/table/11980"]] }] };
+const useV = (e) => (e.use ? FOLK.s.find((v) => v.id === e.use) : null), evN = (e) => (e.id === "fodt" ? 55401 : e.id === "skole" ? 60000 : null);
+""" + data + "const " + code + ";\n" + say + """
+const e = (id, n) => ({ id, w: id, k: id, a: 1, b: [], q: "", d: null, n, s: [], p: [{ w: "", t: "", q: [] }] });
+readEvents({ e: [e("foedsel", """ + json.dumps(source) + """), e("skolestart", null), e("annet", null)] });
+console.log(JSON.stringify(LIV.map((x) => [x.n || null, cntOf(x), cntWords(x), cntSay(x)?.flat()])));""")
+    page = "https://www.ssb.no/statbank/table/"
+    assert got[0] == ["fodt", ["barn født", "2025", "SSB, tabell 06913", page + "06913"], "barn født, 2025", ["55401 barn født, 2025. ", page + "06913", "SSB, tabell 06913"]], "the count's own source, and the page a person can read"
+    assert got[1][1] == ["elever i grunnskolen, det største årskullet", None, "SSB, tabell 11980", page + "11980"] and "Året står ikke i dataene våre" in got[1][3][0], "no year is made up"
+    assert got[2][1:] == [None, "", None]
+    built = {e["id"]: e["n"] for e in _run(_events() + "\nconsole.log(JSON.stringify(LIV.map((e) => ({ id: e.id, n: e.cnt }))));")}
+    assert len(built) == 40 and "cnt" in data
+
+
+def test_no_count_of_events_is_called_people_and_the_table_says_it_does_not_follow_the_timeline():
+    code = {name: (SRC / name).read_text("utf-8") for name in ("borger.js", "forbedring.js", "forbedring-sak.js", "liv.js")}
+    assert not re.search(r"[Mm]ennesker i året|mennesker_i_aaret", code["forbedring.js"] + code["forbedring-sak.js"])
+    assert 'h: "Antall i året"' in code["forbedring.js"] and code["forbedring.js"].count("cntWords(LIV[r.liv0])") == 2 and "cntOf(LIV[r.liv0])[0]" in code["forbedring.js"]
+    assert "SSBOF" not in code["forbedring-sak.js"], "one list of tables, the build's: the page's own had another table for home sales"
+    assert "også når tidslinjen står på et senere år" in code["borger.js"] and "Følger ikke tidslinjen." in code["borger.js"]
+    card = code["liv.js"][code["liv.js"].index("function tellLiv("):]
+    assert card.count("cntRow(e)") == 3 and '["Hvor mange", cntSay(r.e)]' in code["borger.js"], "on the card at each level, and in the window"
+
+
+def test_what_grows_most_says_who_is_counted_and_not_the_verb_of_the_event():
+    """Issue #1394: «+88 % flytter på sykehjem» was said of those who live there. Nobody has counted how many move in."""
+    kpi = _part("borger.js", "              (distOf(G.e) ?", '              null,\n              "guide"')
+    say = lambda dist, use: _run('const low = (w) => w[0].toLowerCase() + w.slice(1), inTime = () => 2056, USEW = { nursing_home: "på sykehjem" }, distOf = (e) => e.dist, useV = (e) => ({ id: e.use }),\n'  # noqa: E731
+                                 f'G = {{ name: "Flytter på sykehjem", e: {{ dist: {dist}, use: "{use}" }} }};\nconsole.log(JSON.stringify({kpi.strip().rstrip(",")}));')
+    assert say("null", "nursing_home") == "flere på sykehjem i 2056, hvis det er like vanlig på hver alder som i dag. Det vokser mest"
+    assert say("[]", "x").startswith("flytter på sykehjem, fram til 2056, hvis")
+
+
+def test_the_way_to_the_real_service_stands_in_the_window_and_at_the_end_of_a_prototype():
+    """Issue #1397: the main button of nine events opened SSB's article, and nothing pointed to where one applies."""
+    steps, full, short, table = ((SRC / name).read_text("utf-8") for name in ("liv-byrde.js", "liv-full.js", "liv-proto.js", "borger.js"))
+    code = _part("liv-byrde.js", "const NOTREAL = ", "const burdenFacts = ")
+    got = _run("""const el = (t, a, ...k) => ({ t, k: k.flat(3).filter((x) => x != null) }), out = (u, w) => [w, u], nf = String, hostOf = (s) => (s === "stat-dagpenger" ? "Nav" : "");
+const names = ["Dagpenger", "Meldekort", "Separasjon", "Skjema", "Sosialhjelp", "Kurs", "A", "B", "C", "D"], slugs = ["stat-dagpenger", "stat-meldekort", "stat-separasjon", "stat-skjema", "sosialhjelp", "kurs", "stat-a", "stat-b", "stat-c", "stat-d"];
+const own = (u) => ({ src: [["x", u, "own_page"]] }), nav = (p) => own("https://www.nav.no/" + p);
+const DATA = { services: names.map((n) => [n]) }, RG = { slug: new Map(slugs.map((s, i) => [s, i])) }, WD = { tj: [
+  { src: [["x", "https://example.org/katalog", "catalogue_service"], ["x", "https://www.nav.no/dagpenger", "own_page"]] }, nav("send-meldekort"), own("https://www.statsforvalteren.no/nb/agder/separasjon"),
+  { src: [["x", "https://example.org/skjema", "form"]] }, { src: [["x", "https://example.org/liste", "regelide_kommune"]] }, { src: [] }, nav("a"), nav("b"), nav("c"), nav("d")] };
+const LIV = [{ s: ["stat-meldekort", "stat-separasjon", "stat-skjema", "sosialhjelp", "kurs", "stat-a", "stat-b", "stat-c", "stat-d", "stat-dagpenger"], us: ["stat-dagpenger"] }, { s: ["stat-skjema"], us: [] }];
+""" + code + """
+const flat = (n) => (n && n.k ? n.k.map(flat).flat() : [n]).filter((x) => x !== " " && x !== "");
+console.log(JSON.stringify([slugs.map(realOf), flat(realNow(0)), flat(realNow(0, 1)), realNow(1), realBox(1), realBox(0)[0].k]));""")
+    page = "https://www.nav.no/"
+    assert got[0] == [page + "dagpenger", page + "send-meldekort", None, None, None, None, page + "a", page + "b", page + "c", page + "d"], "only a body's own page, and not one county's"
+    assert got[1][:3] == ["Dagpenger", page + "dagpenger", "Nav"], "what most people use stands first"
+    assert "Og 1 til under «Tjenester man møter»." in got[1] and got[1][-3:] == ["Hos kommunen din:", "Sosialhjelp", "Kurs"]
+    assert page + "d" in got[2] and not [x for x in got[2] if str(x).startswith("Og ")], "a prototype has no list to lead on to, so it shows them all"
+    assert got[3] is None and got[4] == [] and got[5] == ["Er dette deg nå? Gå til de ekte tjenestene"]
+    assert "[REALH, realNow(r.liv)]" in table and "...realBox(i)" in short and "...realBox(PRO.i)" in full and "realOf(r.slug) ?" in full
+    assert "links: [null, null]" in table and 'out(NEGU, "SSB om hvor mange, "' in table and "NEGU : null" not in table, "SSB's article is a source, and no main button"
+    assert "const REALH" in steps
+

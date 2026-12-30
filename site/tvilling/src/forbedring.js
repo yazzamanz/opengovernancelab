@@ -295,13 +295,21 @@ function impSurface() {
       { h: "Modenhet", v: (r) => STEPS[r.step][0], wd: 140 },
       { h: "Forslaget", t: "text", wd: 300, v: (r) => r.fix || r.next },
       {
-        h: "Mennesker i året",
+        h: "Antall i året",
         g: "Demografi",
         n: 1,
         v: (r) => r.n ?? null,
-        f: (r) => (r.n ? about(r.n) : "–"),
-        tip: "Hvor mange det gjelder. SSBs tall.",
-        wd: 146,
+        f: (r) => (r.n ? about(r.n) + " " + cntOf(LIV[r.liv0])[0] : "–"),
+        tip: "Hvor mange det gjelder. Det siste tallet fra SSB.",
+        wd: 270,
+      },
+      {
+        // The spreadsheet takes the number alone, so what it counts stands in a column of its own
+        h: "Kilde og år",
+        g: "Demografi",
+        v: (r) => (r.n ? cntWords(LIV[r.liv0]) + ". " + cntOf(LIV[r.liv0])[2] : null),
+        tip: "Hva SSB har talt, året det gjelder, og tabellen. Noen er mennesker, andre er for eksempel skilsmisser eller boligsalg.",
+        wd: 260,
       },
       {
         h: "Steg i året",
@@ -341,7 +349,7 @@ function impSurface() {
         ["Modenhet", STEPS[r.step][0] + ". " + STEPS[r.step][1]],
         ["Hva KI mener er galt", r.wrong],
         ["Forslaget", r.fix && el("span", { lang: fixLang(r) }, r.fix)],
-        r.n ? ["Gjelder", about(r.n) + " mennesker i året"] : [],
+        r.n ? ["Gjelder", cntSay(LIV[r.liv0])] : [],
         r.year ? ["I dag", "om lag " + about(r.year) + " steg i året, hvis de fleste gjør det KI mener er vanlig"] : [],
         ["Digdir", r.sign],
         ["Neste steg", r.next],
@@ -445,7 +453,7 @@ const impCard = (r) =>
       "span",
       { class: "im" },
       [
-        r.n ? about(r.n) + " i året" : null,
+        r.n ? about(r.n) + " " + cntWords(LIV[r.liv0]) : null,
         r.ev.length && r.imp !== "hendelse" ? times(r.ev.length, "livshendelse", "livshendelser") : null,
         r.svc.length ? times(r.svc.length, "tjeneste", "tjenester") : null,
         r.err.length ? times(r.err.length, "mulig feil", "mulige feil") : null,
@@ -639,7 +647,7 @@ WT2.forb = async (x) => {
     facts: [
       ["Modenhet", STEPS[r.step][0]],
       ["Perspektiv", r.kk.map((k) => IMPK[k][0]).join(", ")],
-      r.n ? ["Gjelder i året", about(r.n) + " mennesker"] : null,
+      r.n ? ["Gjelder", cntSay(LIV[r.liv0])] : null,
       r.deps.length ? ["Departementer", nf(r.deps.length)] : null,
       ["Digdir", r.sign ? "Arbeider med hendelsen" : null],
     ].filter((f) => f?.[1]),
@@ -667,7 +675,11 @@ WT2.forb = async (x) => {
           el("h3", {}, "Hva er det verdt"),
           li(
             [
-              r.year ? "I dag tar det om lag " + about(r.year) + " steg i året, hvis de fleste gjør det KI mener er vanlig. Målet er ett skjema for hver." : null,
+              r.year
+                ? "I dag tar det om lag " +
+                  about(r.year) +
+                  " steg i året, hvis de fleste gjør det KI mener er vanlig. Målet er ett skjema for hver."
+                : null,
               hrs ? "Skjemaene tar om lag " + about(hrs) + " timer i året, hvis de fleste gjør det KI mener er vanlig." : null,
               r.err.length ? "Gjør " + nf(r.err.length) + " mulige feil i reglene rette." : null,
               r.svc.length

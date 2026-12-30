@@ -888,6 +888,6 @@ def test_no_column_on_borgerreisen_shows_what_ai_counted_or_wrote_without_its_ma
     """Issue #1399: a new column made of AI's count is caught here also when nobody writes it in the lists above."""
     made = re.compile(r"\b(?:one|all|yr|burden|handOvers|fixAt)\(|\bev\(r\)")
     cols = _code("borger.js")
-    cols = cols[cols.index(" cols: ["): cols.index(" sort: 6")]
+    cols = cols[cols.index(" cols: ["): cols.index(" sort: 7")]
     found = [(name, said) for name, said in _columns(cols) if made.search(said)]
     assert len(found) >= 14 and [name for name, said in found if not re.search(r"\bki: [12]\b", said)] == []

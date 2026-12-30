@@ -40,7 +40,7 @@ def _drawn(questions: str, event: str, answers: str) -> list[dict[str, object]]:
     return _run(FRAME + _help() + """
 const FP = null, DATA = {services: [["Krisesenter"]]}, RG = {slug: new Map([["a", 0]])}, KNOWN = {P: ["Navn", "Folkeregisteret"]}, MOST = new Set(["a"]), LDAY = "", LIV = [{id: """ + json.dumps(event) + """, w: "Hendelsen", s: ["a"]}];
 const fixAt = () => ["Forslaget", "Hva", """ + questions + """], burden = () => ({forms: 2, co: 1, again: 1, twice: 1, know: ["P"]}), isNew = () => false, evFlow = () => ({err: []}), asks = () => ({how: "s", alt: ""});
-const hostOf = () => "Kommunen", hm = String, chainB = () => null, kib = () => null, nsign = () => null, appealOf = () => [], asShown = (t) => t;
+const hostOf = () => "Kommunen", hm = String, chainB = () => null, realBox = () => [], kib = () => null, nsign = () => null, appealOf = () => [], asShown = (t) => t;
 const B = {hidden: false, replaceChildren(...x) { this.now = el("div", {}, ...x); }, querySelector: () => null}, $ = () => B;
 """ + (SRC / "liv-proto.js").read_text("utf-8") + """
 PRO.i = 0; PRO.ans = """ + answers + """;

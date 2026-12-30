@@ -109,6 +109,7 @@ function fullCard(r) {
             {},
             r.cond.map((c) => el("li", {}, mark3(c.ok), el("span", {}, c.w), parB(c))),
           ),
+          realOf(r.slug) ? el("p", {}, "Den ekte tjenesten: ", out(realOf(r.slug), DATA.services[k][0])) : null,
           st === "avslag" || st === "innvilget"
             ? el(
                 "p",
@@ -189,6 +190,7 @@ function fullMe(R) {
       ),
       el("li", {}, el("small", {}, FP.secret)),
     ),
+    ...realBox(PRO.i),
   ];
 }
 /* The one statement: `ticks` are what it can say, and each answers a condition */

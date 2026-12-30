@@ -91,3 +91,20 @@ drawTree();
 console.log(JSON.stringify([...drawn]));""")
     assert done.returncode == 0, done.stderr[-700:]
     assert {"Lov", "Forskrift"} <= set(json.loads(done.stdout))
+
+
+def test_the_changed_part_of_a_tile_is_told_by_a_line_and_words_and_not_by_being_light_or_dark():
+    """Issue #1318: in the light theme the changed part is the darker one, and the text said the light one, so the picture told the opposite."""
+    code = _file("flere-valg.js")
+    drawn = code[code.index("function drawTree()"): code.index("function drawLines()")]
+    said = re.findall(r'"(Flaten er[^"]*)"', drawn)
+    assert len(said) >= 4 and not [x for x in said if re.search(r"\b(lyse?|mørke?)\b", x)] and "Flaten er antall. Delen under streken er endret så langt i perioden. Trykk for å gå inn." in said
+    assert "A.notime || A.yearly\n          ? \"Flaten er antall. Trykk" in drawn, "no line is spoken of where none is drawn"
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    part = code[code.index("const changedPart = "): code.index("function drawTree()")]
+    done = run_node(f"const nf = String; {part} console.log(JSON.stringify([changedPart(Array(241), Array(369)), changedPart([], Array(4))]));", timeout=30)
+    assert done.returncode == 0, done.stderr[-500:]
+    (some, none) = json.loads(done.stdout)
+    assert some == {"s": 241 / 369, "sw": "241 endret"} and none == {"s": 0, "sw": ""}
+    assert drawn.index("const edge = (from) => {") < drawn.index("edge(x + 2);\n      continue;") < drawn.index("edge(at < yy + 5") < drawn.index("g.fillText(b.o.sw, "), "also a tile too small for words has its line"

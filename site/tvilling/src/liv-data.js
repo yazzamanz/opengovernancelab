@@ -71,7 +71,18 @@ function readEvents(F) {
     if (!EVD[e.id]) continue; // an event the page does not know how to draw
     const [id, more] = EVD[e.id],
       p = e.p[0];
-    LIV.push({ ...e, w: asShown(e.w), k: asShown(e.k), ...more, n: more?.n, at: e.id, id, s: e.s.map((s) => s[0]), us: e.s.filter((s) => s[4]).map((s) => s[0]) });
+    LIV.push({
+      ...e,
+      w: asShown(e.w),
+      k: asShown(e.k),
+      ...more,
+      n: more?.n,
+      cnt: e.n || null,
+      at: e.id,
+      id,
+      s: e.s.map((s) => s[0]),
+      us: e.s.filter((s) => s[4]).map((s) => s[0]),
+    });
     for (const [s, how, alt, L, most] of e.s) {
       ASKS[s] = { how: HOW1[how], alt: alt ? String(alt) : "", know: L.map((c) => know[c]) };
       if (most) MOST.add(s);

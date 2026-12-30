@@ -20,7 +20,7 @@ function lifeSurface() {
     ab = (v) => (r) => (v(r) == null ? "–" : about(v(r))),
     num = (h, g, v, o = {}) => ({ h, g, n: 1, v, f: (r) => (v(r) == null ? "–" : nf(v(r))), ...o }),
     many = (h, g, v, o = {}) => ({ h, g, n: 1, v, f: ab(v), ...o }),
-    most = "Det KI mener de fleste må gjøre, ganget med SSBs tall.";
+    most = "Det KI mener de fleste må gjøre, ganget med det siste tallet fra SSB. Følger ikke tidslinjen.";
   return {
     id: "borgerreisen",
     name: "Borgerreisen",
@@ -56,7 +56,7 @@ function lifeSurface() {
         still: 1,
         size: e.s.length,
         ai: 1,
-        links: [null, LIFE?.neg?.[e.id] ? NEGU : null],
+        links: [null, null], // SSB's article on how many is a source, and stands with the figure: it is not where the reader should go
       };
     }),
     kinds: SEG.map((s, i) => [s[0], PHC[i]]),
@@ -83,7 +83,17 @@ function lifeSurface() {
               "form",
             ]
           : null,
-        G ? [sg(evGrow(G.e)) + " %", low(G.name) + ", fram til " + inTime() + ". Det vokser mest", null, "guide"] : null,
+        G
+          ? [
+              sg(evGrow(G.e)) + " %",
+              // Where it is those who are in it that are counted, and not those who come, the event's own verb would say too much
+              (distOf(G.e) ? low(G.name) + ", fram til " : "flere " + USEW[useV(G.e).id] + " i ") +
+                inTime() +
+                ", hvis det er like vanlig på hver alder som i dag. Det vokser mest",
+              null,
+              "guide",
+            ]
+          : null,
       ].filter(Boolean);
     },
     cols: [
@@ -105,7 +115,17 @@ function lifeSurface() {
         wd: 146,
       },
       { h: "Tema", v: (r) => r.theme, wd: 158 },
-      many("I året", "Demografi", n, { tip: "Hvor mange det gjelder. SSBs tall. Strek betyr at vi ikke har funnet tall.", wd: 104 }),
+      many("I året, siste tall", "Demografi", n, {
+        tip: "Det siste tallet fra SSB, også når tidslinjen står på et senere år. Hva som er talt, og hvilket år, står i «Kilde og år». Strek betyr at vi ikke har funnet tall.",
+        wd: 158,
+      }),
+      {
+        h: "Kilde og år",
+        g: "Demografi",
+        v: (r) => (cntOf(r.e) ? cntWords(r.e) + ". " + cntOf(r.e)[2] : null),
+        tip: "Hva SSB har talt, året det gjelder, og tabellen. Noen er mennesker, andre er for eksempel skilsmisser eller boligsalg.",
+        wd: 260,
+      },
       {
         ...num("Opplevd siste år", "Demografi", (r) => negOf(r.e)?.[0] ?? null),
         f: (r) => (negOf(r.e) ? nf(negOf(r.e)[0]) + " %" : "–"),
@@ -188,7 +208,7 @@ function lifeSurface() {
       num("Lover og forskrifter", "Lover", (r) => ev(r).law.length, { ki: 2, off: 1, wd: 168 }),
       num("Feil funnet av KI", "Lover", (r) => ev(r).err.length, { ki: 1, off: 1, wd: 150 }),
     ],
-    sort: 6, // the burden first: it is what the proposals and the prototypes are for
+    sort: 7, // the burden first: it is what the proposals and the prototypes are for
     views: [
       ...["liv", "pyr", "rom", "sky"].map((k) => [RSTYLE.find((x) => x[0] === k)[1], "reise", "", "life", k]),
       ...(QOL ? [["Livskvalitet", "qol", ""]] : []),
@@ -197,15 +217,20 @@ function lifeSurface() {
     ],
     facts: (r) =>
       [
+        [REALH, realNow(r.liv)],
         ["Det jeg trenger", r.e.b.join(". ")],
+        ["Hvor mange", cntSay(r.e)],
         negOf(r.e)
           ? [
               "Skjedde siste år",
-              NEGA.map((a, i) => (negOf(r.e)[i + 1] == null ? null : a + ": " + nf(negOf(r.e)[i + 1]) + " %"))
-                .filter(Boolean)
-                .join(", ") +
-                ". SSB, " +
-                LIFE.negy,
+              el(
+                "span",
+                {},
+                NEGA.map((a, i) => (negOf(r.e)[i + 1] == null ? null : a + ": " + nf(negOf(r.e)[i + 1]) + " %"))
+                  .filter(Boolean)
+                  .join(", ") + ". ",
+                out(NEGU, "SSB om hvor mange, " + LIFE.negy),
+              ),
             ]
           : [],
         ["Forslaget", fixAt(r.liv)[0] + ". " + fixAt(r.liv)[1]],
@@ -238,9 +263,11 @@ function lifeSurface() {
       },
       {
         id: "vokser",
-        name: (L) => nf(L.length) + " hendelser blir minst 20 % vanligere på 30 år",
+        name: (L) => nf(L.length) + " hendelser gjelder minst 20 % flere om 30 år",
         rows: (r) => evGrow(r.e) >= 20,
-        fact: (L) => L.map((r) => r.name + " (" + sg(evGrow(r.e)) + " %)").join(", ") + ".",
+        fact: (L) =>
+          L.map((r) => r.name + " (" + sg(evGrow(r.e)) + " %" + (distOf(r.e) ? "" : " flere " + USEW[useV(r.e).id]) + ")").join(", ") +
+          ". Regnet som om det er like vanlig på hver alder som i dag.",
         read: "De som skal gi hjelpen, blir nesten ikke flere. Hvert steg som faller bort, teller mer.",
         ask: "Begynn med det personalet gjør to ganger.",
       },

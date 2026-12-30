@@ -141,5 +141,5 @@ function pkNode(id) {
         n = +id.slice(1);
       if (f && ((id[0] === "s" && f.K.includes(n)) || (id[0] === "d" && f.law.includes(n)))) L.add(r);
     }
-  pkSet(nodeN(id), [...L]);
+  pkSet(nodeN(id) + (id[0] === "q" ? ", tenkt person" : ""), [...L]);
 }

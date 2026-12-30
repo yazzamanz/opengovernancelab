@@ -141,6 +141,7 @@ function protoDraw() {
           ? el("p", {}, "I en ekte løsning ville du nå fått " + times(on.length, "tjeneste", "tjenester") + ", og beskjed ett sted.")
           : null,
         el("button", { type: "button", class: "ppg", onclick: go(0) }, "Prøv en gang til"),
+        ...realBox(i),
       ];
     },
     /* First on the first screen, and right under the heading of every other, where the page rolls to: whoever answers in earnest that they are not safe, has the numbers in sight before and after */

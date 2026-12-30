@@ -83,7 +83,9 @@ const popA = (y) => {
   },
   /* Where the deaths of a later year come from, in words */
   deadFrom = () =>
-    LIFE.dodf ? "SSBs framskriving av dødsfall, tabell 14742" + (LIFE.src?.dodf?.[2] ? ", " + LIFE.src.dodf[2] : "") : "KIs utregning fra SSBs folketall",
+    LIFE.dodf
+      ? "SSBs framskriving av dødsfall, tabell 14742" + (LIFE.src?.dodf?.[2] ? ", " + LIFE.src.dodf[2] : "")
+      : "KIs utregning fra SSBs folketall",
   /* How many it happens to in a year. In a later year: as often at each age as today, with SSB's people of that year. Null when nobody has counted it. */
   evN = (e, y = LIFE.y) => {
     const D = distOf(e);
@@ -121,6 +123,29 @@ const popA = (y) => {
   /* Little's law: those who are in, divided by those who come each year, is how many years one stays */
   evStay = (e) =>
     evIn(e) && evN(e) && ["kindergarten", "school", "upper_secondary", "university"].includes(e.use) ? evIn(e) / evN(e) : null,
+  /* What is counted, in which year and in which of SSB's tables: [words, year, table, address]. The build says it for each event with a count of its own (liv.json). Three starts,
+     in kindergarten and at school, are the largest year of age among those who use the service, and the pack does not hold their year (issue #1394). */
+  USEW = {
+    kindergarten: "barn i barnehage",
+    school: "elever i grunnskolen",
+    upper_secondary: "elever i videregående",
+    university: "studenter",
+    child_welfare: "med hjelp fra barnevernet",
+    hospital: "pasienter på sykehus",
+    mental_health: "pasienter i psykisk helsevern",
+    home_care: "med hjelp hjemme",
+    nursing_home: "på sykehjem",
+  },
+  cntOf = (e) => {
+    const page = (t) => "https://www.ssb.no/statbank/table/" + t.match(/\d{5}/)[0],
+      v = useV(e);
+    if (e.cnt) return [asShown(e.cnt[1]), e.cnt[2], asShown(e.cnt[3]), page(e.cnt[3])];
+    return v && evN(e) ? [USEW[v.id] + ", det største årskullet", null, ...v.links[1]] : null;
+  },
+  cntWords = (e) => {
+    const c = cntOf(e);
+    return c ? c[0] + (c[1] ? ", " + c[1] : "") : "";
+  },
   inTime = () => LIFE.y + 30,
   evGrow = (e, y = inTime()) => {
     if (e.by === "dead" && LIFE.dodf) return (projOf("dead", y) - 1) * 100; // SSB's own growth, from this year's projection to that one's
@@ -357,6 +382,19 @@ const negOf = (e) => LIFE.neg?.[e.id], // the part of grown-ups who say it happe
               ? nf(negOf(e)[0]) + " % av voksne siste år"
               : "ingen tall funnet";
   };
+/* The count as SSB gives it, with its year and table, on every card and in the window */
+const cntSay = (e) => {
+  const c = cntOf(e);
+  return c
+    ? el(
+        "span",
+        {},
+        nf(e.cnt ? e.cnt[0] : evN(e)) + " " + cntWords(e) + (c[1] ? "" : ". Året står ikke i dataene våre") + ". ",
+        out(c[3], c[2]),
+      )
+    : null;
+};
+const cntRow = (e) => (cntOf(e) ? el("p", { class: "rl" }, cntSay(e)) : null);
 const evFacts = (i, few) => {
   const e = LIV[i],
     f = evFlow(i),
@@ -397,7 +435,16 @@ function tellLiv(id, lev) {
         e.b.map((w) => el("li", {}, w)),
       );
     if (lev === 1)
-      return [helpNow(e.id), el("small", {}, "Det jeg trenger"), need, chainB(n, "h"), burdenFacts(n), chosenBy(e), kib(HOWB, LDAY)];
+      return [
+        helpNow(e.id),
+        el("small", {}, "Det jeg trenger"),
+        need,
+        cntRow(e),
+        chainB(n, "h"),
+        burdenFacts(n),
+        chosenBy(e),
+        kib(HOWB, LDAY),
+      ];
     if (lev === 2)
       return [
         helpNow(e.id),
@@ -406,6 +453,7 @@ function tellLiv(id, lev) {
         need,
         chainB(n, "h"),
         evFacts(n, 1),
+        cntRow(e),
         negSay(e),
         lkSay(LKE[e.id]),
         el("small", {}, "Dem jeg møter"),
@@ -423,6 +471,7 @@ function tellLiv(id, lev) {
       ];
     return [
       helpNow(e.id),
+      cntRow(e),
       el("h4", {}, "Det det krever"),
       burdenFacts(n),
       ...f.who.map(([w, K]) =>
@@ -708,6 +757,7 @@ function rwalk() {
       "div",
       {},
       el("b", {}, PERS[w.p][0] + ", " + (age ? age + " år" : "nyfødt")),
+      el("small", {}, "Tenkt person"),
       el("small", {}, "Steg " + (w.i + 1) + " av " + LORD.length),
       dots,
     ),

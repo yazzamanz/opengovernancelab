@@ -1573,6 +1573,24 @@
 .scl ul,
 .ssh,
 .slo,
+/* The ways to the real services, in the window of an event and at the end of a prototype */
+.realnow ul {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+.realnow li {
+  padding: 3px 0;
+}
+.realnow p {
+  margin: 4px 0;
+}
+#rpro .ppf h4:has(+ .realnow) {
+  color: #12233f;
+}
+#rpro .ppf :is(.realnow, .sca) a {
+  color: #0a5fd0;
+}
 .snx {
   list-style: none;
   margin: 0;
