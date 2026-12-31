@@ -66,6 +66,14 @@ WRITTEN_CASES: tuple[tuple[str, bool, bool], ...] = (
     ("Hva sier helse- og omsorgstjenesteloven §§ 3-1 og 3-2?", False, False),
     ("Når trer LOV-2025-06-20-81 i kraft?", False, False),
     ("Hvilke regler gjelder for byggetillatelse i strandsonen?", False, False),
+    # Issue #325, written by an AI session on 31 Dec 2026 and read against Lovdata's packs of 29 Dec 2026: words that say which
+    # of two acts with one name is meant, "ikke lenger i bruk", and a bokmål name in nynorsk.
+    ("Hva sier den nye forvaltningsloven § 28 som gjelder i dag?", True, True),
+    ("Hva krever forvaltningsloven 2025 § 10?", True, True),
+    ("Hvorfor er barnehageloven § 10 ikke lenger i bruk?", True, True),
+    ("Hva sier den gamle forvaltningsloven § 28?", False, False),
+    ("Hva sier forvaltningsloven av 1967 § 28?", False, False),
+    ("Hva sier barnehagelova § 10?", False, False),
 )
 
 

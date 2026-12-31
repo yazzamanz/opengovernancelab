@@ -150,6 +150,8 @@ YEARS = {
     "analyse.js": {'"http://www.w3.org/2000/svg"'}, "analyse-regne.js": set(),
     # the years Statistics Norway gives a low and a high alternative for
     "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
+    "analyse-flater.js": set(),
+    "analyse-flater-figur.js": set(),
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -679,6 +681,7 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
+    "analyse-flater.js": 1,   # over every report of what AI made, linked or sorted
     "krav.js": 6,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,

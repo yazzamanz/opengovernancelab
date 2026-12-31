@@ -12,7 +12,7 @@ const ANA = {
   key: "",
   tip: null,
 };
-const isAna = () => A.id === "kommune" && A.views[S.view][1] === "ana",
+const isAna = () => A.views[S.view]?.[1] === "ana",
   sv = (t, a = {}, ...k) => {
     const e = document.createElementNS("http://www.w3.org/2000/svg", t);
     for (const [n, v] of Object.entries(a)) if (v != null && v !== false) typeof v === "function" ? e.addEventListener(n.slice(2), v) : e.setAttribute(n, v);
@@ -258,6 +258,7 @@ function anaFan(c, x) {
 }
 /* ---- What is on the axes now ---- */
 function anaNow() {
+  if (A.id !== "kommune") return fNow();
   const Y = A.measure(),
     lev = Y.level,
     word = ANAX.some((a) => a[0] === S.x) ? S.x : "",
@@ -304,6 +305,7 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   xName = (n) => (n.X ? shortN(n.X) : ANAX.find((a) => a[0] === n.x)[1]),
   /* The name of the analysis, on the page, in a link and on a file */
   anaTitle = (n = anaNow()) => {
+    if (n.fl) return fTitle(n);
     const w = shortN(n.Y);
     return n.x === "tall"
       ? w + " mot " + lower1(shortN(n.X))
@@ -322,7 +324,8 @@ const aval = (r, x, y) => DATA.kom.m[x.id]?.[r.code]?.[y] ?? null,
   /* One kommune chosen in the main menu narrows the rows to those like it, so the report says that the middle kommune is among them */
   anaLike = () => (S.place ? " (" + komName(S.place) + " og de som ligner)" : ""),
   /* What goes with a link: the variables, the year and who is marked, in words, so that the one who gets it knows what it is before it is opened */
-  anaWords = (n = anaNow()) =>
+  anaWords = (n = anaNow()) => (n.fl ? fWords2(n) : kWords(n)),
+  kWords = (n) =>
     [
       "Y-aksen: " + n.Y.name,
       "X-aksen: " + (n.X ? n.X.name : ANAX.find((a) => a[0] === n.x)[1]),
@@ -469,12 +472,13 @@ function anaDraw() {
     ANA.key = "";
     return;
   }
-  if (!ANA.ready && !ANA.failed) anaReady().then(anaCame); // once, or the time asked for would be put on and taken off again
+  if (A.id === "kommune" && !ANA.ready && !ANA.failed) anaReady().then(anaCame); // once, or the time asked for would be put on and taken off again
   const n = anaNow(),
     wide = innerWidth > 760,
-    w0 = B.clientWidth || 600,
+    w0 = B.clientWidth || $("stage").clientWidth || 600,
     w = Math.max(280, Math.floor(w0 - (wide ? 36 : 28))),
-    key = [
+    names = n.fl ? ANAFFIG : ANAFIG,
+    key = (n.fl ? [A.id, n.ym.id, n.xm?.id || n.cat?.id || n.x, n.by?.id, n.fig, n.R.length, n.R[0]?.id, n.sum, S.from, S.t, n.hi.map((r) => r.id).join(), w, B.clientHeight, stamp] : [
       n.Y.id,
       n.x,
       n.X?.id,
@@ -489,7 +493,7 @@ function anaDraw() {
       ANA.loaded,
       ANA.fan[ownC()]?.length,
       stamp,
-    ].join("|"),
+    ]).join("|"),
     now = key + "|" + n.y;
   if (ANA.now === now && ANA.key === key) return;
   const same = ANA.key === key;
@@ -504,7 +508,7 @@ function anaDraw() {
   ANA.step = null;
   const top = B.scrollTop,
     h = clamp((wide ? B.clientHeight : 520) - 226, 270, 620),
-    svg = ANADRAW[n.fig](n, w, h);
+    svg = (n.fl ? FDRAW : ANADRAW)[n.fig](n, w, h);
   B.replaceChildren(
     el(
       "header",
@@ -525,14 +529,14 @@ function anaDraw() {
               type: "button",
               class: "chip",
               "aria-pressed": k === n.fig,
-              title: ANAFIG[k][1],
+              title: names[k][1],
               onclick: () => {
                 S.fig = i ? k : "";
                 ANA.key = "";
                 mark();
               },
             },
-            ANAFIG[k][0],
+            names[k][0],
           ),
         ),
       ),
@@ -586,6 +590,7 @@ function anaTake() {
 }
 /* The words of the report: worked out by the page from the numbers, never by AI */
 function anaWordsIn(n) {
+  if (n.fl) return fWordsIn(n);
   $("anas").textContent =
     anaTime(n) +
     ". " +

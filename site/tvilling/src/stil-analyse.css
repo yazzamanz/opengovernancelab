@@ -33,6 +33,26 @@
   line-height: 1.2;
   margin: 0;
 }
+#anab {
+  gap: 7px;
+  font-weight: 500;
+}
+#anab[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+#anab[hidden] {
+  display: none;
+}
+#stage.ana:has(#anab:not([hidden])) .anh {
+  padding-right: 330px;
+}
+.ank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
 .anh p {
   font-size: var(--t2);
   margin: 3px 0 0;
@@ -258,6 +278,7 @@
 }
 .ans {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 18px;
 }
@@ -317,12 +338,23 @@
   height: 28px;
 }
 @media (max-width: 760px) {
+  /* Room for «Hva nå?», the analysis and the pictures beside each other */
+  #views:has(#anab:not([hidden])) {
+    gap: 5px;
+  }
+  #views:has(#anab:not([hidden])) .btn {
+    padding-inline: 9px;
+  }
+  #anab:not([hidden]) ~ #vb .th {
+    display: none;
+  }
   #ana {
     position: relative;
     inset: auto;
     padding: 14px;
   }
-  .anh {
+  .anh,
+  #stage.ana:has(#anab:not([hidden])) .anh {
     padding: 46px 0 0;
   }
   #stage.ana {

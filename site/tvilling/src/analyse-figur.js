@@ -752,6 +752,7 @@ const ANADRAW = {
 };
 /* What the colours and the lines mean. The words stand beside a mark, so that nobody has to go by the colour alone. */
 function anaLegend(n) {
+  if (n.fl) return fLegend(n);
   const k = (c, w, t) => el("span", { class: "lk" }, el("i", { class: t || "", style: "--c:" + cv(c) }), w),
     one = n.Y.level === "b" ? "En bydel" : "En kommune",
     M2 = n.q.mix && n.Y.mix,
@@ -783,6 +784,7 @@ function anaLegend(n) {
 }
 /* ---- To take along ---- */
 function anaRows(n) {
+  if (n.fl) return fRows(n);
   const { Y, X } = n,
     u = (x) => asShown(x.name) + (x.unit && x.unit !== "år" ? " (" + x.unit + ")" : ""),
     who = (r) => [r.code, r.name, r.fylke],
@@ -864,16 +866,17 @@ async function anaCsv() {
       ["Om filen"],
       ["Analyse", anaTitle(n)],
       ...anaWords(n).map((w) => [w.slice(0, w.indexOf(": ")), w.slice(w.indexOf(": ") + 2)]),
-      ...filterW().map((w) => ["Filter", w]),
+      ...(n.fl ? [] : filterW()).map((w) => ["Filter", w]),
       ["Rapporten på nett", url],
       ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
       ["Kildene ble lest", readOn(A.src).replace(/^Hentet /, "")],
-      ...[n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note]),
+      ...(n.fl ? n.F.src.map((x) => ["Kilde", ...x]) : [n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note])),
+      ...(n.fl && A.mark ? [["Laget av KI", A.mark[1], kiWords(...A.mark.slice(2, 4))]] : []),
       [],
       ["Det tallene viser (regnet ut av siden)"],
-      ...anaSays(n).map((t) => ["", t]),
+      ...(n.fl ? fSays : anaSays)(n).map((t) => ["", t]),
       ["Mer om tallene"],
-      ...anaCare(n).map((t) => ["", t]),
+      ...(n.fl ? fCare : anaCare)(n).map((t) => ["", t]),
       ["Tomme felt", "Kilden har ikke tallet. Det betyr ikke null."],
     ]),
     $("anst"),
@@ -899,7 +902,7 @@ function anaPic() {
     e.removeAttribute("class");
   });
   const words = [...$("anak").querySelectorAll(".lk")].map((e) => e.textContent).join(" · "),
-    foot = [words, "Kilde: " + [...new Set([n.Y, n.X].filter(Boolean).map((x) => x.src[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#kommune"].filter(Boolean),
+    foot = [words, "Kilde: " + [...new Set((n.fl ? n.F.src : [n.Y, n.X].filter(Boolean).map((x) => x.src)).map((x) => x[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#" + A.id, n.fl && A.mark ? A.mark[0] + ". " + kiWords(...A.mark.slice(2, 4)) + "." : ""].filter(Boolean),
     t = (x, y, s, px, b) => sv("text", { x, y, style: "fill:" + ink + ";font-size:" + px + "px;font-weight:" + (b ? 600 : 400) }, cutW(s, (w * 12) / px)),
     all = sv(
       "svg",

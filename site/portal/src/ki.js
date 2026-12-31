@@ -24,6 +24,8 @@ const PROOF = { law: "Står i loven", source: "Står i kilden", ours: "Regnet ut
 // Why a fact in a summary has no proof beside it, in the words of the reader (ogl_publish.factwords, issue #669).
 const NO_PROOF = { refused: "Nettstedet slipper ikke programmet vårt inn, så vi har ikke kunnet hente ordene derfra.", not_read: "Kilden svarte ikke da siden ble laget, så ordene derfra mangler.",
   not_found: "Vi fant ikke igjen ordene i kilden da siden ble laget. Den kan være endret." };
+// Stortinget's page did not answer, and the words were found in Riksrevisjonen's conclusions, advice and graded passages as Stortinget's open data has the same recommendation (issue #1499).
+const FROM_AUDIT = " Stortingets nettside svarte ikke da siden ble laget. Ordene er hentet fra det Riksrevisjonen selv skriver i den samme innstillingen, slik de står i Stortingets åpne data.";
 // The draft may say which day the site was asked and said no; then the sentence says so (issue #1134).
 const noProof = f => f.asked_on ? "Nettstedet slapp ikke programmet vårt inn da vi spurte " + day(f.asked_on) + ", så vi har ikke kunnet hente ordene derfra." : NO_PROOF[f.no_proof];
 const FROM_SSB = ["net", "gross", "own_production", "purchased_production", "transfers", "user_fees", "operating_income", "residents", "users", "value"];   // columns that hold SSB's own figure; the others are worked out from it, and so is a sum of several of SSB's rows
@@ -42,7 +44,7 @@ function kiProof(f, href) {
     : kind === "ours" ? [f.statement, parts.length ? [" Bygger på: ", parts.map((p, i) => [i ? " · " : "", outside(p.url, p.label), ": " + partValue(p)]), "."] : ""]
     : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
     : table ? tableWords(f)
-    : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : parts.length ? [f.statement, " ", outside(parts[0].url, "Se akkurat disse tallene hos SSB"), " (" + parts[0].label + "). Hele tabellen:"] : [f.statement, " " + (noProof(f) || "Vi mangler avsnittet fra kilden her.") + " Åpne kilden og se selv."],
+    : kind === "source" ? [f.passages.map((p, i) => [i ? " " : "", quoted(p)]), (f.audit || []).length ? FROM_AUDIT : ""] : parts.length ? [f.statement, " ", outside(parts[0].url, "Se akkurat disse tallene hos SSB"), " (" + parts[0].label + "). Hele tabellen:"] : [f.statement, " " + (noProof(f) || "Vi mangler avsnittet fra kilden her.") + " Åpne kilden og se selv."],
     f.from === "build" && kind === "source" ? "." : [" ", open, f.applies ? ", " + f.applies : "", f.read_on ? " (lest " + day(f.read_on) + ")" : "", (f.also || []).map(a => [". Se også ", outside(a.url, a.title)]), "."]);
 }
 // A fact whose words stand in several sources gives each source a line of its own (ogl_publish.factwords, issue #1097): the text of a law is never drawn as a

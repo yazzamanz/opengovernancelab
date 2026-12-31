@@ -38,7 +38,7 @@ BRIEF_COLUMNS = (
     Column("patterns", "json", nullable=False, description="title and a statement that rests on at least two sources"),
     Column("decisions", "json", nullable=False, description="title, when, why, and at least two alternatives from different fields, each with gives, costs and facts"),
     Column("unsure", "json", nullable=False, description="what the model says it does not know"),
-    Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on and exact (label, url and value of each part of the figure, where SSB has an address for exactly that), passages (the source's own words), proof (words, ssb, worked_out or null), no_proof (why there is none: refused, not_read or not_found) and also (title and url of the other places the words stand)"),
+    Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on and exact (label, url and value of each part of the figure, where SSB has an address for exactly that), passages (the source's own words), proof (words, ssb, worked_out or null), no_proof (why there is none: refused, not_read or not_found), also (title and url of the other places the words stand) and, for a fact from outside, audit (the ids in ministry_audit whose words stand there when the page did not answer)"),
 )
 KOMMUNE_BRIEF = Table(
     name="kommune_brief", sources=(INPUT, "kommune_service_costs"),
@@ -57,8 +57,8 @@ def words_of(build: Build) -> factwords.Words:
     """Where this build finds the sources' own words: the file of them, when there is one, and the build's own tables."""
     given = {i.name: i for i in build.inputs}
     read = [json.loads(line) for line in Path(given[factwords.INPUT].path).read_text("utf-8").splitlines() if line.strip()] if factwords.INPUT in given else []
-    survey = given.get("kommune_outlook_dsb")
-    return factwords.Words(read, lambda name: build.rows(name) if name in build.tables else [], survey.retrieved_at if survey else None)
+    survey, audits = given.get("kommune_outlook_dsb"), given.get("storting_audits")
+    return factwords.Words(read, lambda name: build.rows(name) if name in build.tables else [], survey.retrieved_at if survey else None, audits.retrieved_at if audits else None)
 
 
 def let_in(build: Build, table: Table, words: str, figures: Any, more: tuple[str, ...] = (), proven: bool = False) -> None:

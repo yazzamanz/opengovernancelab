@@ -69,7 +69,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 
 **B-5 Model answers** (F-10, F-11). Repository and full graph.
 - `pytest -q tests/test_model_text_gate.py`. The gate (`ogl_publish.modeltext`, #256) lets a stored draft into a build only when its citations, its quotes and the premise of its question hold.
-- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. The drawn questions have one form per kind, so they test names and graph, not how people write.
+- `python core/ontology/lab/run_model_text_gate.py questions GRAPH.json --out /tmp/b5`. Report `drawn`, `drawn_wrong` and `written`. On the packs of 19 Dec 2026 the gate finds all 166 drawn false premises (40 of them a ledd the section does not have) and none in 80 controls, and 18 of 21 written ones with none found in 6 true ones. On the packs of 29 Dec 2026, with the cases of issue #325 added (words that say which of two acts with one name is meant, "ikke lenger i bruk", a nynorsk name), it finds 21 of 24 written ones, and none in 9 true ones; the drawn figures are as above. The drawn questions have one form per kind, so they test names and graph, not how people write.
 - `python core/ontology/lab/run_model_text_gate.py score GRAPH.json DRAFTS.jsonl --out /tmp/b5` gives the share a model corrected or declined. BLOCKED until #201 has a model's drafts; no model has been scored.
 - Check that no page shows model text without the AI mark (rule 4).
 

@@ -347,7 +347,7 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
             comes_from[name] = document_of(source["url"])
             if "find" in fact and (factwords.faults(fact) or words.moved_law(fact)):
                 reasons.append(f"{'place_not_read' if factwords.faults(fact) else 'law_in_another_state'}: {name}")
-            seen = words.of(fact, str(fact.get("url", source["url"])), code, source) if factwords.faults(fact) == [] and "find" in fact else {"passages": list(fact.get("passages", [])), "no_proof": fact.get("no_proof"), "also": [], "places": []}
+            seen = words.of(fact, str(fact.get("url", source["url"])), code, source) if factwords.faults(fact) == [] and "find" in fact else {"passages": list(fact.get("passages", [])), "no_proof": fact.get("no_proof"), "also": [], "places": [], "audit": []}
             proof = "words" if seen["passages"] else "ssb" if "ssb" in fact else None
             facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [ssbexact.looked_at(fact["ssb"], str(fact.get("url", source["url"])))] if "ssb" in fact else [], "worked_out": False, "proof": proof, **seen, **({"asked_on": fact["asked_on"]} if "asked_on" in fact else {})})
             continue

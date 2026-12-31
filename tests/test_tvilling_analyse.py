@@ -144,3 +144,72 @@ def test_the_figure_has_the_room_and_one_button_holds_all_that_can_be_taken_alon
     take = CODE["analyse.js"].split("function anaTake()", 1)[1].split("function anaWordsIn", 1)[0]
     assert all(w in take for w in ("share(viewNow()", "anaCsv", "anaPic", "print()"))
     assert "I små kommuner kan" not in CODE["analyse.js"], "the owner took this warning out on 31 December 2026"
+
+
+# ---- The other work surfaces: laws, changes, forms, demands and the rest ----
+FLATER = {name: (SRC / name).read_text("utf-8") for name in ("analyse-flater.js", "analyse-flater-figur.js")}
+
+
+@pytest.mark.parametrize("axes, best", [
+    ('{x: "cat", how: "n", g: 3, n: 700}', "kakef"),              # few parts of a whole
+    ('{x: "cat", how: "n", g: 19, n: 6000}', "stolpef"),
+    ('{x: "cat", how: "n", g: 3, n: 700, by: true}', "stolpef"),
+    ('{x: "cat", how: "med", g: 7, n: 40}', "prikkf"),            # the middle one hides how far apart they are, so each is shown
+    ('{x: "tid", how: "n", g: 10, n: 7000, by: true}', "soyler"),
+    ('{x: "tid", how: "med", g: 10, n: 7000}', "linjef"),
+    ('{x: "tall", how: "sum", g: 0, n: 16}', "punktf"),
+    ('{x: "rad", how: "sum", g: 0, n: 16}', "rangf"),
+])
+def test_the_axes_of_a_surface_choose_the_chart(axes, best):
+    assert _js(f"fFigs({axes})[0]") == best
+
+
+def test_numbers_below_zero_or_a_middle_value_are_never_parts_of_a_whole():
+    for q in ('{x: "cat", how: "sum", g: 3, n: 9, neg: true}', '{x: "cat", how: "med", g: 3, n: 9}', '{x: "cat", how: "sum", g: 3, n: 9, neg: true, by: true}'):
+        assert not {"kakef", "delt", "rute"} & set(_js(f"fFigs({q})"))
+
+
+def test_every_chart_of_a_surface_is_named_and_drawn():
+    can = set(_js('["cat","tid","maned","tall","rad"].flatMap((x) => ["n","sum","med"].flatMap((how) => [false, true].flatMap((by) => [1, 4, 6, 20].flatMap((g) => fFigs({x, how, by, g, n: 50})))))'))
+    assert can == set(_js("Object.keys(ANAFFIG)"))
+    assert all(re.search(rf"^  {name}(\(n|:)", FLATER["analyse-flater-figur.js"], re.M) for name in can)
+
+
+def test_a_scale_by_tens_is_only_for_numbers_that_need_it():
+    assert _js("steep([1, 2, 3, 4, 5, 6, 7, 8, 9])") is False
+    assert _js("steep([1, 2, 3, 4, 5, 6, 7, 8, 9000])") is True
+    assert _js("steep([-1, 2, 3, 4, 5, 6, 7, 8, 9000])") is False
+
+
+def test_each_analysis_to_begin_with_uses_axes_its_surface_has():
+    """A question whose axis is not among the choices would show another analysis than the one it asks for."""
+    if not shutil.which("node"):
+        pytest.skip("node is not here")
+    code = FLATER["analyse-flater.js"].split("  ANAMON = [")[0].rstrip().rstrip(",") + ";"
+    done = run_node("const Y10 = 0, TODAY = 0;\n" + code + "\nconsole.log(JSON.stringify([ANAF, ANAFDEP]));")
+    assert done.returncode == 0, done.stderr
+    surfaces, ministry = json.loads(done.stdout)
+    assert {"lover", "lovendringer", "tjenester", "skjemaer", "krav", "departement"} <= surfaces.keys()
+    for name, s in [*surfaces.items(), ("dep", ministry)]:
+        y = {c[0] for c in s["y"]} | ({"n"} if s.get("count") != 0 else set())
+        x = {c[0] for c in s["x"]} | {c[0] + ":" + c[1] for c in s["x"] if len(c) > 1} | {"rad"}
+        assert 3 <= len(s["try"]) <= 5, name
+        for question, up, along, *more in s["try"]:
+            assert up in y and along in x | {c[0] for c in s["y"]}, (name, question)
+            assert up != "n" or along != "rad", (name, question)
+            assert (more or [{}])[0].get("by") in {None, *s["by"]}, (name, question)
+        assert set(s["by"]) <= {c[0] for c in s["x"]}, name
+        assert all(url.startswith("https://") for _, url in s["src"]) and s["src"], name
+
+
+def test_the_report_of_a_surface_says_what_is_left_out_and_what_ai_made():
+    code = FLATER["analyse-flater.js"]
+    assert "er ikke med i figuren, fordi det ikke står noe om dette for dem." in code
+    assert "A.mark ? el(" in code and "kib(...A.mark.slice(1))" in code
+    assert "Den er ikke en feilmargin." in code
+    assert '["Laget av KI", A.mark[1]' in CODE["analyse-figur.js"]
+
+
+def test_a_link_to_a_surface_carries_the_axes_the_colours_and_the_chart():
+    assert "fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig }" in CODE["tilstand.js"]
+    assert 'for (const f of ["y", "x", "by"])' in FLATER["analyse-flater.js"]

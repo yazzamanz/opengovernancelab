@@ -22,6 +22,10 @@ a fragment that has never fitted its page or file stops the build instead (``Wor
 else stand as «not found» until a reader saw it. One that fitted before stays «not found», since a page someone else edits must not hold the build.
 
 Each source keeps its own words (``places``, issue #1097): the text of a law never stands as the words of a ministry, nor a consultation as the law's.
+
+A page of Stortinget's recommendation on an audit that did not answer is not the end (issue #1499): the build holds Riksrevisjonen's conclusions, advice
+and graded passages from the same recommendation, read from Stortinget's open data (``ministry_audit``). The fragments are looked for there, by the same rules, and the fact names
+the audit in ``audit``, so the page can say where the words were read. A page that answered and no longer has the words stays «not found».
 """
 
 from __future__ import annotations
@@ -39,6 +43,7 @@ REFUSED, NOT_READ, NOT_FOUND = "refused", "not_read", "not_found"
 REASONS = (REFUSED, NOT_READ, NOT_FOUND)
 PROOFS = ("words", "ssb", "worked_out")
 FROM_SOURCE, FROM_LAW, FROM_CONSULTATION = "source", "law", "consultation"   # whose words a place of ``places`` holds
+AUDITS = "ministry_audit"
 _ACT_ID = re.compile(r"(law|forskrift):(\d{4})-(\d\d)-(\d\d)-(\d+)$")
 SHORTEST_KEY, LONGEST_WORDS, ANY_STATE, MOST_LINES = 2, 700, "any", 5
 _NOTE = re.compile(r"((?:[a-zæøå)]|\d{4})\.)\d{1,3}(?=\s+[A-ZÆØÅ]|$)")   # the number of a footnote, set after the full stop
@@ -75,6 +80,16 @@ def is_place(place: Any) -> bool:
     if "until" in place and not (place.get("rows") and "every" not in place and _keys([place["until"]])):
         return False
     return named and set(place) <= {"url", "title", "words", "rows", "every", "until"} and place.get("every", True) is True and _keys(place.get("words", [])) and _keys(place.get("rows", [])) and bool(place.get("words") or place.get("rows"))
+
+
+def _page(url: Any) -> str:
+    """An address without its question and its last slash: the page of a recommendation and the same page whole (``?all=true``) are one."""
+    return str(url).split("#")[0].split("?")[0].rstrip("/")
+
+
+def audit_text(audit: Mapping[str, Any]) -> list[str]:
+    """Riksrevisjonen's conclusions, advice and graded passages in an audit row, a line for each point and each point of its list, as the recommendation renders them."""
+    return [one_line(t) for part in ("conclusions", "advice", "graded_sentences") for point in audit.get(part) or [] for t in (point.get("text"), *(point.get("items") or [])) if isinstance(t, str) and t.strip()]
 
 
 def outside(place: Mapping[str, Any]) -> bool:
@@ -159,30 +174,46 @@ def missing_at(place: Mapping[str, Any], text: Iterable[str], rows: Iterable[str
 class Words:
     """Every place a summary may look in, for one build."""
 
-    def __init__(self, read: Iterable[Mapping[str, Any]] = (), rows: Callable[[str], list[dict[str, Any]]] = lambda _: [], answered_on: str | None = None) -> None:
+    def __init__(self, read: Iterable[Mapping[str, Any]] = (), rows: Callable[[str], list[dict[str, Any]]] = lambda _: [], answered_on: str | None = None,
+                 audits_read_on: str | None = None) -> None:
         self.read = {r["key"]: r for r in read}
-        self.rows, self.answered_on = rows, answered_on
+        self.rows, self.answered_on, self.audits_read_on = rows, answered_on, audits_read_on
 
-    def _one(self, place: Mapping[str, Any], url: str, code: str) -> tuple[list[str] | None, str | None, str | None]:
-        """(the words, the day they were read, why there are none)."""
+    def _one(self, place: Mapping[str, Any], url: str, code: str) -> tuple[list[str] | None, str | None, str | None, str | None]:
+        """(the words, the day they were read, why there are none, the id of the audit row they were found in when the page did not answer)."""
         if outside(place):
             row = self.read.get(key(url, place))
-            return (row["words"], row["read_on"], None if row["words"] else row["why"]) if row else (None, None, NOT_READ)
+            if row and row["words"]:
+                return row["words"], row["read_on"], None, None
+            why = row["why"] if row else NOT_READ
+            if why == NOT_READ and (audit := self.from_audit(place, url)):
+                return audit[0], self.audits_read_on, None, audit[1]
+            return None, None, why, None
         if "answers" in place:
             asked = {m["id"]: m["asked"] for m in self.rows("kommune_outlook_measure")}
             said = {r["measure_id"]: r["text"] for r in self.rows("kommune_outlook_figure") if r["region_code"] == code and r["measure_id"] in place["answers"]}
             if not asked:
-                return None, None, NOT_READ
+                return None, None, NOT_READ, None
             words = [f"{one_line(asked.get(m))} {said[m]}" for m in place["answers"] if said.get(m)]
-            return (words, self.answered_on, None) if len(words) == len(place["answers"]) else (None, None, NOT_FOUND)
+            return (words, self.answered_on, None, None) if len(words) == len(place["answers"]) else (None, None, NOT_FOUND, None)
         if "consultation" in place:
             rows = self.rows("ministry_consultation")
             row = next((r for r in rows if r["id"] == place["consultation"] and r.get("deadline")), None)
-            return ([f"{one_line(row['title'])} Frist: {row['deadline']}"], row.get("list_saved"), None) if row else (None, None, NOT_FOUND if rows else NOT_READ)
+            return ([f"{one_line(row['title'])} Frist: {row['deadline']}"], row.get("list_saved"), None, None) if row else (None, None, NOT_FOUND if rows else NOT_READ, None)
         sections = self.rows("section")
         section = next((s for s in sections if s["id"] == place["section_id"]), None)
         words = words_at(place, [section["text"]]) if section else None
-        return (words, None, None) if words else (None, None, NOT_FOUND if sections else NOT_READ)
+        return (words, None, None, None) if words else (None, None, NOT_FOUND if sections else NOT_READ, None)
+
+    def from_audit(self, place: Mapping[str, Any], url: str) -> tuple[list[str], str] | None:
+        """The words of a place on a recommendation's page, found in the audit row of the same recommendation, and the row's id (issue #1499).
+        None when no row has that page, when the place looks for rows of a table, or when a fragment fits no sentence there or more than one."""
+        if place.get("rows") or not place.get("words"):
+            return None
+        at = _page(place.get("url", url))
+        audit = next((a for a in self.rows(AUDITS) if a.get("recommendation_url") and _page(a["recommendation_url"]) == at), None)
+        words = words_at(place, audit_text(audit)) if audit else None
+        return (words, audit["id"]) if audit and words else None
 
     def unmatched(self, fact: Mapping[str, Any], url: str, new: bool = True) -> list[str]:
         """A line for each page or file outside that was read and has no place for a fragment of the fact: the fragment and the address (issue #1287).
@@ -208,13 +239,13 @@ class Words:
         """``passages``, ``no_proof``, ``also`` (the other places the words stand), ``places`` (the same words, each source's by itself) and, when it is
         known, ``read_on`` for a fact with ``find``. All its places, or no proof. ``source`` is the publisher and the title the fact itself names."""
         found = [self._one(place, url, code) for place in fact["find"]]
-        why = next((w for _, _, w in found if w), None)
+        why = next((w for _, _, w, _ in found if w), None)
         if why:
-            return {"passages": [], "no_proof": why, "also": [], "places": []}
+            return {"passages": [], "no_proof": why, "also": [], "places": [], "audit": []}
         named = {"publisher": (source or {}).get("publisher"), "title": (source or {}).get("title"), "url": url}
         said_read = fact.get("read_on", (source or {}).get("read_on"))   # the day the draft gives, for a place that has none of its own
         passages, also, places, own = [], [], [], None
-        for place, (words, day, _) in zip(fact["find"], found, strict=True):
+        for place, (words, day, _, _) in zip(fact["find"], found, strict=True):
             passages += words
             if "section_id" in place:
                 law = self._law(place)
@@ -234,8 +265,9 @@ class Words:
                     own["also"].append(other)
         if own:
             own["read_on"] = own["read_on"] or said_read
-        days = [d for _, d, _ in found if d]
-        return {"passages": passages, "no_proof": None, "also": also, "places": places, **({"read_on": min(days)} if days else {})}
+        days = [d for _, d, _, _ in found if d]
+        audits = list(dict.fromkeys(a for _, _, _, a in found if a))
+        return {"passages": passages, "no_proof": None, "also": also, "places": places, "audit": audits, **({"read_on": min(days)} if days else {})}
 
     def _consultation(self, place: Mapping[str, Any], named: Mapping[str, Any]) -> dict[str, Any]:
         """The name and address of a consultation: the fact's own where the fact names the same page, else as the ministries' list has them."""

@@ -494,7 +494,14 @@ function useQ(q) {
   (store.qs ||= {})[A.id] = q.id;
   delete store.s[A.id];
   $("app").classList.remove("arr");
+  const at = isAna() && A.id !== "kommune" ? { y: S.y, x: S.x, by: S.by, fig: S.fig } : null;
   open(A.id);
+  // One who is in Analyser stays there: the question changes which rows are analysed
+  if (at) {
+    Object.assign(S, at, { view: A.views.findIndex((v) => v[1] === "ana") });
+    rail();
+    apply();
+  }
   $("rail").scrollTop = 0;
   keep();
 }

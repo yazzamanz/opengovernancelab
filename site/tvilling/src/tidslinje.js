@@ -486,6 +486,14 @@ function mark() {
     $("vb").replaceChildren(thumb(tk), "Visualisering");
   }
   $("vb").setAttribute("aria-label", "Visualisering: " + vn[0]);
+  // The way in to the analysis, beside the pictures. Kommune has it as its first picture already.
+  $("anab").hidden = !A.views.some((v) => v[1] === "ana") || A.id === "kommune";
+  if (!$("anab").firstChild) {
+    $("anab").append(ico("chart", 16), "Analyser");
+    $("anab").onclick = anaToggle;
+  }
+  $("anab").setAttribute("aria-pressed", isAna());
+  $("anab").title = isAna() ? "Tilbake til bildet" : "Velg akser, og få en rapport";
   const vk = A.id + S.view;
   if ($("vp").dataset.k !== vk) {
     $("vp").dataset.k = vk;

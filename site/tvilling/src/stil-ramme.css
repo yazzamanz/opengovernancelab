@@ -727,7 +727,8 @@ details p {
   display: inline-flex;
   align-items: center;
 }
-#views .btn::after {
+#vb::after,
+#lagb::after {
   content: "▾";
   margin-left: 7px;
   color: var(--soft);

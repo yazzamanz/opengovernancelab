@@ -405,6 +405,58 @@ def test_the_ministries_site_and_lovdata_are_never_asked():
             fact_words.text_of(url)
 
 
+# --- the audit's own words when the page of its recommendation does not answer (issue #1499) ----------------------------------
+
+RECOMMENDATION = "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-083s/"
+AUDIT = {"id": "storting:audit:12", "recommendation_url": RECOMMENDATION, "conclusions": [{"text": "Elever og lærere mangler læremidler i skolen. Manglene er størst i grunnskolen.", "items": []}],
+         "advice": [{"kind": "item", "text": "Riksrevisjonen anbefaler at Kunnskapsdepartementet", "items": ["sørger for bedre tilgang på tilpassede læremidler"]}],
+         "graded_sentences": [{"text": "Det er ikke tilfredsstillende at mange skoler mangler bøker.", "items": []}]}
+WHOLE = {"url": RECOMMENDATION + "?all=true", "title": "Hele innstillingen på én side", "words": ["Manglene er størst i grunnskolen", "sørger for bedre tilgang"]}
+
+
+def audited(*read: dict, audits: tuple[dict, ...] = (AUDIT,)) -> Words:
+    return Words(read, rows=lambda name: list(audits) if name == factwords.AUDITS else [], audits_read_on="2026-12-30")
+
+
+def test_when_the_page_does_not_answer_the_words_come_from_the_audit_row_and_the_fact_says_so():
+    seen = audited().of({"find": [WHOLE]}, RECOMMENDATION, "")
+    assert seen["passages"] == ["Manglene er størst i grunnskolen.", "sørger for bedre tilgang på tilpassede læremidler"] and seen["no_proof"] is None
+    assert seen["audit"] == ["storting:audit:12"] and seen["read_on"] == "2026-12-30" and seen["places"][0]["read_on"] == "2026-12-30"
+    graded = {**WHOLE, "words": ["Det er ikke tilfredsstillende at mange skoler"]}
+    assert audited().of({"find": [graded]}, RECOMMENDATION, "")["passages"] == ["Det er ikke tilfredsstillende at mange skoler mangler bøker."], "a graded passage is Riksrevisjonen's own words too"
+    did_not_answer = {"key": key(RECOMMENDATION, WHOLE), "url": WHOLE["url"], "words": None, "read_on": None, "why": "not_read"}
+    assert audited(did_not_answer).of({"find": [WHOLE]}, RECOMMENDATION, "")["audit"] == ["storting:audit:12"]
+
+
+def test_the_page_comes_first_and_a_page_that_lost_the_words_is_not_saved_by_the_audit():
+    answered = {"key": key(RECOMMENDATION, WHOLE), "url": WHOLE["url"], "words": ["Fra siden."], "read_on": "2026-12-31", "why": None}
+    assert (lambda s: (s["passages"], s["audit"], s["read_on"]))(audited(answered).of({"find": [WHOLE]}, RECOMMENDATION, "")) == (["Fra siden."], [], "2026-12-31")
+    gone = {**answered, "words": None, "read_on": None, "why": "not_found"}
+    assert (lambda s: (s["passages"], s["no_proof"], s["audit"]))(audited(gone).of({"find": [WHOLE]}, RECOMMENDATION, "")) == ([], "not_found", [])
+
+
+@pytest.mark.parametrize("place, audits", [
+    ({**WHOLE, "words": ["står ikke i revisjonen"]}, (AUDIT,)),   # a fragment the audit does not have: never a guess
+    ({**WHOLE, "words": ["Manglene er størst i grunnskolen", "står ikke i revisjonen"]}, (AUDIT,)),   # half a proof is none
+    ({**WHOLE, "url": "https://www.stortinget.no/annen/?all=true"}, (AUDIT,)),   # no audit has this page
+    (WHOLE, ({**AUDIT, "recommendation_url": None},)),
+    ({"url": WHOLE["url"], "title": WHOLE["title"], "rows": ["Manglene"]}, (AUDIT,)),   # the lines of a table are not in an audit row
+    ({**WHOLE, "words": ["mangler"]}, ({**AUDIT, "conclusions": [{"text": "Elever mangler bøker.", "items": []}, {"text": "Lærere mangler tid.", "items": []}]},)),   # two places
+])
+def test_a_fact_with_no_tie_to_an_audit_stays_not_read(place: dict, audits: tuple[dict, ...]):
+    seen = audited(audits=audits).of({"find": [place]}, RECOMMENDATION, "")
+    assert (seen["passages"], seen["no_proof"], seen["audit"]) == ([], "not_read", [])
+
+
+def test_a_riksrevisjonen_fact_looks_on_its_recommendation_or_on_the_report_the_committee_has_not_yet_dealt_with():
+    """The tie is by address. A fact that looks in the report itself (``/dokumentserien/``) or its case has no recommendation yet, so no audit row has its words,
+    and it says «not_read» when stortinget.no does not answer. Any other address would miss the audit's words without a reason."""
+    briefs = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines() if '"ministry_brief"' in line]
+    places = [p.get("url", b["sources"][f["source"]]["url"]) for b in briefs for f in b["facts"].values() if b["sources"][f["source"]]["publisher"] == "Riksrevisjonen" for p in f.get("find", [])]
+    tied = [u for u in places if "/Publikasjoner/Innstillinger/" in u]
+    assert tied and [u for u in places if u not in tied and "/dokumentserien/" not in u and "/Saker/Sak/" not in u] == []
+
+
 # --- the page ---------------------------------------------------------------------------------------------------------------
 
 @needs_node
@@ -414,6 +466,8 @@ def test_the_ministries_site_and_lovdata_are_never_asked():
     ({"passages": [], "proof": None, "no_proof": "refused", "asked_on": "2026-12-29", "also": []}, ["slapp ikke programmet vårt inn da vi spurte 29.12.2026", "Åpne kilden og se selv."], "slipper ikke"),
     ({"passages": [], "proof": None, "no_proof": "not_read", "also": []}, ["Ikke vist med kildens ord", "svarte ikke da siden ble laget"], "Står i kilden"),
     ({"passages": [], "proof": None, "no_proof": "not_found", "also": []}, ["Ikke vist med kildens ord", "fant ikke igjen ordene"], "Står i kilden"),
+    ({"passages": [SAID], "proof": "words", "no_proof": None, "also": [], "audit": ["storting:audit:7"]}, ["Står i kilden", f"«{SAID}»", "Stortingets nettside svarte ikke", "det Riksrevisjonen selv skriver i den samme innstillingen"], "Ikke vist"),
+    ({"passages": [SAID], "proof": "words", "no_proof": None, "also": [], "audit": []}, ["Står i kilden"], "Stortingets nettside svarte ikke"),
 ])
 def test_the_page_shows_the_words_or_says_why_it_cannot(fact: dict, said: list[str], not_said: str):
     whole = {"id": "bygg", "statement": "Et bygg er vedtatt.", "from": "source", "publisher": "Prøve kommune", "title": "Budsjett", "url": URL, "read_on": "2026-12-27", "exact": [], "worked_out": False, **fact}

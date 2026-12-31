@@ -164,3 +164,31 @@ const csvOf = (R) =>
       })
       .join(";"),
   ).join("\r\n");
+/* ---- The same for the other work surfaces (analyse-flater.js), where the rows are laws, forms or demands ---- */
+const ANAFFIG = {
+  stolpef: ["Stolper", "Grupper mot hverandre vises best som stolper, med den største øverst."],
+  delt: ["Andeler", "Når alle stolpene er like lange, ser du hvordan hver gruppe er satt sammen."],
+  rute: ["Rutenett", "To inndelinger mot hverandre, med tallet i hver rute."],
+  kakef: ["Kake", "Deler av en helhet vises best som en kake når det er få deler."],
+  soyler: ["Søyler", "År og måneder vises best som søyler, fra venstre mot høyre."],
+  linjef: ["Linje", "En linje viser utviklingen tydeligst."],
+  prikkf: ["Prikker i grupper", "Hver prikk er en rad i tabellen, så du ser hvor ulike de er i samme gruppe."],
+  punktf: ["Punktdiagram", "To tall mot hverandre vises best som punkter."],
+  rangf: ["Rangert", "De høyeste tallene, ett for ett."],
+  spredt: ["Fordeling", "Hvor mange som har høye, vanlige og lave tall."],
+};
+/* The figures that suit, the best one first. ``q`` holds x (cat, tid, maned, tall or rad), how (n for how many, sum, or med for the middle one), by (the colours divide too),
+   g (how many groups), neg (some numbers are below zero, so they are not parts of a whole) and n (how many rows have the numbers). */
+function fFigs(q) {
+  if (q.x === "tall") return ["punktf"];
+  if (q.x === "rad") return q.n >= 12 ? ["rangf", "spredt"] : ["rangf"];
+  if (q.x === "tid" || q.x === "maned") return q.by ? ["soyler", ...(q.neg ? [] : ["delt"])] : q.how === "med" ? ["linjef", "soyler"] : ["soyler", "linjef"];
+  if (q.how === "med") return ["prikkf", "stolpef"];
+  if (q.by) return ["stolpef", ...(q.neg ? [] : ["delt", "rute"])];
+  return q.neg || q.g < 2 || q.g > 6 ? ["stolpef"] : q.g <= 4 ? ["kakef", "stolpef"] : ["stolpef", "kakef"];
+}
+/* A scale by tens is needed when a few numbers are so large that the rest would lie on top of each other. Numbers below zero have none. */
+function steep(V) {
+  const L = sortN(V.filter((v) => v > 0));
+  return L.length > 7 && !V.some((v) => v < 0) && L.at(-1) > 60 * qtl(L, 0.5);
+}

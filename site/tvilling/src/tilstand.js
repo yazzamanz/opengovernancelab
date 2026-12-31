@@ -133,6 +133,8 @@ const fresh = () => ({
   glyph: A.glyph0 || "farge",
   city: "",
   // Analyser: what stands on the horizontal axis, the figure the reader chose (none: the one that suits), its own year, and the kommuner a link marks
+  y: "",
+  by: "",
   x: "rad",
   fig: "",
   xy: "",
@@ -237,7 +239,7 @@ function snapV() {
     mon: S.mon,
     glyph: S.glyph,
     city: S.city,
-    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : {}),
+    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : fOf2() ? { y: S.y, x: S.x, by: S.by, fig: S.fig } : {}),
     focus: [...S.focus],
     cols: (moneyOnly() ? [...S.cols] : shownCols()).map((i) => A.cols[i].h),
     ord: !!S.ord,
@@ -274,6 +276,7 @@ function recall(k) {
     Object.assign(s, sets(s.over));
   }
   if (!k) return s;
+  if (fOf2()) fRecall(s, k);
   if (A.geo || A.measures) {
     if (A.geo) s.gm = A.geo.includes(k.m) ? k.m : A.geo[0];
     s.place = A.geo && KS.rows.some((r) => r.code === k.place) ? k.place : "";
@@ -333,6 +336,7 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  anaView();
   // One the menu knows but that was never made: it is Tvillingen that is shown, and the reader is told why
   if (sayLost.was && A.id !== id && NAV.some((n) => n[1].includes(id))) sayLost();
   impHome();
@@ -558,7 +562,7 @@ function rail() {
       apply();
     };
   $("mapt").replaceChildren(...mapTools);
-  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
+  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : isAna() ? fRail() : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
   $("asp").hidden = !$("asp").children.length;
   $("cats").replaceChildren(...(A.cats ? SIX.cat.map((c) => el("p", {}, out(c[1], c[0]))) : []));
 }

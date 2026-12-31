@@ -242,6 +242,12 @@ def test_a_name_in_the_other_written_standard_or_without_its_hyphen_is_found_whe
     assert only(api, "loven § 29")[0] == only(api, "veglov § 29")[0] == []
 
 
+def test_a_bokmaal_name_cited_in_nynorsk_is_found(both):
+    """Issue #325, point 3, as "barnehagelova" is read: folketrygdloven stands in for barnehageloven, as above for matloven."""
+    api = both[1]
+    assert only(api, "folketrygdlova § 8-1") == only(api, "folketrygdlovas § 8-1") == only(api, "folketrygdloven § 8-1") == ([FTRL], ["8-1"], [])
+
+
 def test_every_answer_says_how_a_citation_is_read(both):
     body = cite(both[1], "folketrygdloven § 8-1")
     assert any("A citation is read as" in c for c in body["caveats"]) and any("En henvisning leses som" in c for c in body["caveats_nb"])
@@ -296,7 +302,7 @@ def test_the_static_reader_reads_a_citation_as_the_api_does(both):
                "ftrl kapittel 8 til § 11-1", "ftrl § 8-1 til kapittel 11", "ftrl kapittel 11–12", "ftrl kapittel 8 og fvl. kapittel VI", "ftrl kapital 8", "ftrl kapittel 1 til 300", "ftrl kapittel 11 i",
                "ftrl. § 8-1 siste ledd", "ftrl. § 8-1 i kapittel 8", "ftrl. § 8-1 i", "ftrl. § 8-1 og fvl. § 28", "ftrl. §§ 8-1, og 8-2, jf.", "ftrl. §§ 8-1 eller 8-2 med mer",
                "SAK10 § 6-2", "SAK 10 § 6-2", "Sak 10 6-2", "jf. SAK10 § 6-2", "og etter SAK10 § 6-2", "jf. SAK10 kapittel. 6", "SAK11 § 6-2", "TEK 17 §12-2", "Endr. i Byggteknisk forskrift (TEK17) § I",
-               "Vegloven § 29", "veglovens § 29", "veglovas § 29", "loven § 29", "Pasient og brukerrettighetsloven § 2-1", "Folketrygdloven-ftrl § 8-1", "Lov om veger § 29",
+               "Vegloven § 29", "veglovens § 29", "veglovas § 29", "loven § 29", "folketrygdlova § 8-1", "folketrygdlovas § 8-1", "Pasient og brukerrettighetsloven § 2-1", "Folketrygdloven-ftrl § 8-1", "Lov om veger § 29",
                "ftrl. 8-1 tredje ledd andre punktum", "ftrl. 8-1 første og andre ledd", "ftrl. 8-1 a", "ftrl. 8-1 i loven", "ftrl. 8-1,bokstav a", "ftrl. 8-1 2. ledd", "ftrl. 8-1 og 8-2", "ftrl. 8-1 og § 8-2",
                "ftrl. 8-1.", "ftrl. 8-1.5", "ftrl 2-3 ganger", "ftrl. 2018-2019", "ftrl. 8-1 siste ledd", "trygd 8-1", "ftrl. 8", "ftrl.8-1", "ftrl. 8-1a", "ftrl. 8-1-2", "ftrl. 8-1 til 8-2",
                "ftrl. § 8.1", "ftrl. § 8.1a", "ftrl. § 8.1.2", "ftrl. § 8.1 ledd", "ftrl. § 8.1. ledd", "ftrl. § 8.1 første ledd", "ftrl. § 8-1femte ledd andre punktum bokstav b", "ftrl. § 8-1femten",

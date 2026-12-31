@@ -698,6 +698,17 @@ def test_the_regulation_builder_reads_a_title_far_into_a_long_header(tmp_path):
     assert json.loads((tmp_path / "out.json").read_text("utf-8")) == record
 
 
+def test_a_bokmaal_name_cited_in_nynorsk_resolves_and_one_two_acts_share_resolves_to_neither():
+    """Issue #325, point 3, on the pinned list of current laws: "barnehagelova" is barnehageloven, and "forvaltningslova"
+    and "barneloven" each fit two acts, so neither is chosen."""
+    for ref in ("barnehagelova § 10", "barnehagelovas § 10", "jf. barnehagelova § 10"):
+        got = resolve_legal_ref(ref)
+        assert (got["status"], got["lov_id"], got["section_number"]) == ("resolved", "2005-06-17-64", "10"), ref
+    for ref, both in (("forvaltningslova § 28", ["1967-02-10", "2025-06-20-81"]), ("barneloven § 30", ["1981-04-08-7", "2025-06-20-40"])):
+        got = resolve_legal_ref(ref)
+        assert (got["status"], got["lov_id"], sorted(got["candidates"])) == ("ambiguous_name", None, both), ref
+
+
 def test_a_chapter_keeps_its_letter_written_with_a_space_or_after_a_roman_number():
     # Issue #323: "kapittel 5 a" is not chapter 5. Laws write such chapters "Kapittel 5 a." and "Kap. II A.".
     assert resolve_legal_ref("folketrygdloven kapittel 11 a")["places"] == [{"chapter": "11a"}]

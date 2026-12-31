@@ -478,6 +478,12 @@
   max-width: none;
   text-align: left;
 }
+/* On a tablet the buttons take the room at the top, so it stands over the ways at the foot */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #reise.whose #rsay {
+    inset: auto 12px 88px;
+  }
+}
 #rhl {
   left: 10px;
   bottom: 54px;
