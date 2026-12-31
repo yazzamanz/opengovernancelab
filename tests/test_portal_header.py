@@ -196,3 +196,15 @@ def test_between_the_two_wide_layouts_the_search_field_is_at_least_320_pixels_an
             assert start["field"] >= 320 and start["sideways"] <= 0 and start["cut"] == [], (font, width, start["field"])
         at_1440 = widths["1440"]
         assert at_1440["header"] <= 117 and at_1440["order"] == [] and at_1440["searchRow"] > 30, (font, at_1440["header"], at_1440["order"])
+
+
+def test_the_front_page_and_every_demo_name_the_icon_and_may_load_it():
+    """The export puts /tvilling/ and demo/<name>/ beside favicon.svg. A demo's own content policy must let the picture through."""
+    site = ROOT / "site"
+    demos = sorted((site / "portal" / "demo").glob("*/index.html"))
+    assert demos
+    for path, address in [(site / "tvilling" / "src" / "page.html", "../favicon.svg"), *((demo, "../../favicon.svg") for demo in demos)]:
+        page = path.read_text("utf-8")
+        assert re.findall(r'<link rel="icon" href="([^"]+)"', page) == [address], path
+        if "Content-Security-Policy" in page:
+            assert "img-src 'self' data:" in page, path

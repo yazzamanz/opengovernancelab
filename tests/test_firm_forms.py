@@ -22,6 +22,7 @@ const joined = w => w.length < 2 ? w.join("") : w.slice(0, -1).join(", ") + " og
 const sectionReport = { filled: t => !!String(t || "").trim(), joined, count: (n, one, many) => n + " " + (n === 1 ? one : many) };
 const workbench = { LABEL: { fact: "Fakta", sum: "Regnestykke", found: "Funnet av et program" } };
 """
+STUBS += (SRC / "words.js").read_text("utf-8")   # the filter reads the list of everyday words for forms (issue #1008)
 POINTER, IN_SOURCE = " (se det registeret skriver om innsendingen, under)", " (se registerets beskrivelse i kilden, under)"
 VAT = "Leveringsfrist for skattemeldingen er en måned og ti dager etter utløpet av hver skattleggingsperiode eller fra tidspunktet for virksomhetens opphør."
 PORTAL, SYSTEM = "service:brreg:XZ", "service:brreg:Y1"
@@ -101,3 +102,36 @@ def test_both_forms_for_the_a_melding_give_a_question_and_one_does_not():
     assert both[0]["says"]["label"] == "Fakta" and "«som skal levere via portal»" in both[0]["says"]["text"] and "«som leverer via systemløsninger»" in both[0]["says"]["text"] and len(both[0]["says"]["refs"]) == 2
     assert [any(ask in line for line in told) for told in lacks] == [False, True]
     assert "4 timer" in time, "the sum is left to the reader"
+
+
+# --- issue #1008: everyday words for a form, in both filters, and said where they gave a row ---
+
+VAT_FORM = form("service:brreg:mva", "Skattemelding for merverdiavgift – alminnelig næring")
+SICK = form("service:brreg:syk", "Inntektsopplysninger for sykmeldt arbeidstaker", "ARBEIDS- OG VELFERDSETATEN")
+
+
+def plain(code: str):
+    done = subprocess.run([NODE, "-"], input=STUBS + HELPERS + PLAN + f"\nconsole.log(JSON.stringify({code}))", capture_output=True, text=True, encoding="utf-8", timeout=30)
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+@pytest.mark.parametrize("typed, kept", [("mva", ["mva"]), ("moms", ["mva"]), ("MVA ", ["mva"]), ("sykemeldt", ["syk"]), ("merverdiavgift", ["mva"]), ("for mva", ["mva"]), ("", ["mva", "syk"]), ("tollavgift", [])])
+def test_the_workbench_keeps_the_vat_form_for_the_everyday_words(typed, kept):
+    """bedrift-1: «mva» and «moms» gave no hit although the VAT return is in the list."""
+    rows = json.dumps([{"f": VAT_FORM}, {"f": SICK}], ensure_ascii=False)
+    assert plain(f"{rows}.filter(r => firmPlan.meets(r, {json.dumps(typed)})).map(r => r.f.id.split(':').pop())") == kept
+
+
+def test_the_workbench_says_that_the_list_was_used_only_when_it_gave_a_row():
+    rows = json.dumps([{"f": VAT_FORM}, {"f": form("x", "Kompensasjon for mva til kommuner")}], ensure_ascii=False)
+    said, own, none = plain(f"[['moms', {rows}], ['merverdiavgift', {rows}], ['mva', {rows}.slice(1)]].map(([q, rows]) => {{ const also = firmPlan.byList(rows, q); return also && formWordsSaid(also); }})")
+    assert said == "Søket leste «moms» som «merverdiavgift», etter en liste over hverdagsord laget av KI (Claude Fable 5.2, 31.12.2026). Ikke validert."
+    assert own is None and none is None   # the word's own letters found the rows: the list gave nothing, and nothing is said of it
+    page = (SRC / "workbench_firm.js").read_text("utf-8")
+    assert '...(also ? [el("p", { class: "soft", role: "status" }, formWordsSaid(also))] : [])' in page
+
+
+def test_the_list_of_everyday_words_for_forms_is_marked_as_an_unreviewed_draft_by_ai():
+    assert plain("[FORM_WORDS.review_status, Boolean(FORM_WORDS.generated_by), FORM_WORDS.written_on, SAME_FORM_WORD, formWords('årsregnskap')]") == [
+        "unreviewed", True, "2026-12-31", {"mva": "merverdiavgift", "moms": "merverdiavgift", "sykemeldt": "sykmeldt"}, None]

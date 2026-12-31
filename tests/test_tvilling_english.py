@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -44,7 +45,7 @@ def test_a_piece_keeps_its_places_and_the_spaces_at_its_ends():
     for no, en in english.read(SITE)["text"].items():
         assert sorted(re.findall(r"\{[^}]*\}", no)) == sorted(re.findall(r"\{[^}]*\}", en)), no
         assert no[-1:].isspace() == en[-1:].isspace(), no
-        assert no[:1].isspace() == en[:1].isspace() or no.startswith((" %", ". dag", ". time", ". minutt")), no
+        assert no[:1].isspace() == en[:1].isspace() or no.startswith((" %", ". dag", ". time", ". minutt", ". år")), no
 
 
 def test_the_english_page_says_so_all_the_time_and_leads_back():
@@ -202,3 +203,15 @@ def test_both_pages_pass_the_privacy_check_of_the_export(tmp_path):
     # Compared before the assert, so that a failure does not print the address in the log.
     shown = own in english_page and '"mailto:" + OMAIL' in english_page and "The address is on the Norwegian page" not in english_page
     assert shown, "the English page has the owner's address in its contact window"
+
+
+def test_each_text_stands_once():
+    """Issue #1536: JSON keeps the last of two, so the first is dead text and nobody is told."""
+    twice: list[str] = []
+
+    def held(pairs):
+        twice.extend(name for name, n in Counter(name for name, _ in pairs).items() if n > 1)
+        return dict(pairs)
+
+    json.loads((SITE / "en" / "words.json").read_text("utf-8"), object_pairs_hook=held)
+    assert not twice, f"these texts stand twice in en/words.json: {twice}"

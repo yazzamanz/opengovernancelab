@@ -19,7 +19,7 @@ function navFill() {
         for (const v of fltV(r, k)) if (v) m.set(v, (m.get(v) || 0) + 1);
       }
       for (const v of o[k] || []) if (!m.has(v)) m.set(v, 0);
-      const L = [...m].sort((a, b) => a[0].localeCompare(b[0], "nb")).filter(([v]) => !fq || v.toLowerCase().includes(fq));
+      const L = [...m].sort((a, b) => a[0].localeCompare(b[0], "nb")).filter(([v]) => !fq || bare(v).includes(fq));
       return L.length
         ? el(
             "fieldset",
@@ -142,9 +142,10 @@ function navFill() {
             id: "nfq",
             "aria-label": kom ? "Finn et fylke eller en kommune" : "Finn et område",
             placeholder: kom ? "Finn et fylke eller en kommune" : "Finn et område",
-            value: fq,
+            value: fqW,
             oninput: (e) => {
-              fq = e.target.value.trim().toLowerCase();
+              fqW = e.target.value; // as it is written, so that a space can be put between two words
+              fq = bare(fqW.trim());
               const c = e.target.selectionStart;
               navFill();
               const i = $("nfq");

@@ -888,6 +888,7 @@ function mini() {
   g2.fill();
 }
 function detail() {
+  if (isAna() && ANA.key) requestAnimationFrame(anaDraw); // what is pressed or let go is shown in the figure too, and the figure fits beside the details
   if ((A.id === "min" || A.alt) && sel && !osel) return;
   $("db").replaceChildren(
     ...(osel

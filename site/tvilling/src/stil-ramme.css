@@ -1194,6 +1194,13 @@ dialog::backdrop {
     transform 0.12s,
     background 0.12s;
 }
+#vp .vg small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  font-size: var(--t1);
+  color: var(--soft);
+}
 #vp .vg .th {
   width: 100%;
   height: auto;

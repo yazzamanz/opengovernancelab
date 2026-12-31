@@ -87,8 +87,9 @@ def test_a_change_is_worked_out_from_the_act(does, new, passes):
 
 
 @pytest.mark.parametrize("line, number, out", [
-    ("§ 5 oppheves.", "5", True), ("§§ 2-4 og 2-5 oppheves.", "2-5", True), ("§§ 2-4, 2-5 a og 2-7 oppheves.", "2-5 a", True), ("I kapittel 2 oppheves § 5.", "5", True),
-    ("§ 5 oppheves.", "6", False), ("§§ 2-4 og 2-5 oppheves.", "2-6", False), ("§ 5 annet ledd oppheves.", "5", False), ("§ 5 skal lyde:", "5", False)])
+    ("§ 5 oppheves.", "5", True), ("§§ 2-4 og 2-5 oppheves.", "2-5", True), ("§§ 2-4, 2-5 a og 2-7 oppheves.", "2-5 a", True), ("I kapittel 2 oppheves § 5.", "5", True), ("§ 5 utgår.", "5", True),
+    ("§ 5 oppheves.", "6", False), ("§§ 2-4 og 2-5 oppheves.", "2-6", False), ("§ 5 annet ledd oppheves.", "5", False), ("§ 5 skal lyde:", "5", False),
+    ("§ 5.", "5", False)])   # a number alone, with no word that takes it out
 def test_a_line_takes_out_the_sections_it_names_and_no_other(line, number, out):
     assert _takes_out(line, number) is out
 
@@ -97,6 +98,34 @@ def test_only_the_lines_about_the_law_are_read():
     other = "I lov 2. februar 2002 nr. 2 om annet gjøres følgende endringer:"
     lines = ["Innledning", other, "§ 1 oppheves.", LAW_LINE, "§ 1 skal lyde:", other, "§ 2 oppheves."]
     assert about(lines, L) == [LAW_LINE, "§ 1 skal lyde:"]
+
+
+@pytest.mark.parametrize("next_law", [
+    "I lov 2. februar 2002 nr. 2 om annet skal § 1 lyde:",                       # begins as a line that names a law
+    "Fra samme tidspunkt gjøres følgende endringer i lov 2. februar 2002 nr. 2:"])   # names the law further out
+def test_each_way_of_naming_another_law_ends_the_part_about_this_one(next_law):
+    assert about([LAW_LINE, "§ 1 oppheves.", next_law, "§ 2 oppheves."], L) == [LAW_LINE, "§ 1 oppheves."]
+
+
+def test_changes_with_no_law_named_stay_in_the_part_about_this_one():
+    lines = [LAW_LINE, "I § 1 gjøres følgende endringer:", "§ 1 annet ledd oppheves."]
+    assert about(lines, L) == lines
+
+
+@pytest.mark.parametrize("end", [
+    "Lov 2. februar 2002 nr. 2 om annet.",                  # a line that names a law
+    "Det gjøres følgende endringer i annet regelverk:",     # changes elsewhere
+    "Kapittel 3 oppheves.",                                 # an order about something that is no section
+    "Vedlegget skal lyde:",                                 # another order that gives words
+    "§ 2. Tilsyn"])                                         # the heading of another section
+def test_the_words_under_a_rule_stop_where_the_act_turns_to_something_else(end):
+    (rule,) = rules(["§ 1 skal lyde:", "Kommunen gir hjelp.", end, "Staten betaler."], "1")
+    assert rule.gives == ["Kommunen gir hjelp."]
+
+
+def test_a_rule_keeps_its_own_heading_and_puts_a_letter_on_one_line_only():
+    (rule,) = rules(["§ 1 skal lyde:", "§ 1. Formål", "a)", "hjelp,", "råd."], "1")
+    assert rule.gives == ["§ 1. Formål", "a) hjelp,", "råd."]
 
 
 def test_a_rule_has_the_words_under_it_and_ends_at_the_next_order():
@@ -113,10 +142,16 @@ def test_what_stands_still_stands_in_the_same_order():
     assert after("Staten betaler.\nKommunen gir hjelp.\nFylket fører tilsyn.\nKongen gir forskrift.") is None
 
 
-@pytest.mark.parametrize("next_line, whole", [("§ 2. Tilsyn", True), ("II", True), ("§ 3 oppheves.", True), (None, True), ("Staten betaler for det.", False)])
+@pytest.mark.parametrize("next_line, whole", [("§ 2. Tilsyn", True), ("II", True), ("§ 3 oppheves.", True), ("Nåværende § 2 blir § 3.", True), ("Lov 2. februar 2002 nr. 2 om annet.", True),
+    ("Det gjøres følgende endringer i annet regelverk:", True), (None, True), ("Staten betaler for det.", False)])
 def test_a_section_printed_whole_ends_where_the_act_goes_on_to_something_else(next_line, whole):
     lines = ["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", *([next_line] if next_line else [])]
     assert _printed_whole(lines, row(SECOND, "2010-07-01", ("Formål", "Kommunen gir hjelp."))) is whole
+
+
+def test_a_section_printed_only_in_part_is_not_printed_whole():
+    lines = ["§ 1 skal lyde:", "§ 1. Formål", "Kommunen gir hjelp.", "§ 2. Tilsyn"]
+    assert not _printed_whole(lines, row(SECOND, "2010-07-01", ("Formål", "Kommunen gir hjelp.\nStaten betaler.")))
 
 
 def test_a_section_an_ai_found_a_fault_in_is_held_back():
@@ -127,6 +162,49 @@ def test_a_section_an_ai_found_a_fault_in_is_held_back():
 def test_a_version_that_begins_on_another_day_than_the_note_says_is_held_back():
     assert [h["why"] for h in checked(note=((SECOND, "2011-01-01", ""),))["held_back"]] == ["another_day_in_the_note"]
     assert not checked(note=((SECOND, "2011-01-01", ""), (SECOND, None, "")))["held_back"]   # the note leaves one of the days open
+
+
+# Issue #1142: an act can say that it takes effect before the day it is dated. Lexifina gives such a version the act's day.
+BACK = "2024-01-12-7"
+BACK_ACT = [LAW_LINE, "§ 1 første ledd skal lyde:", "Kommunen skal gi god hjelp.", "II", "Loven trer i kraft 1. januar 2024."]
+# Skatteforvaltningsloven § 8-8 and lov 22. juni 2018 nr. 71, as Lovdata's packs have them: the note says 1 January 2018, the act says «straks».
+EIGHT = "2018-06-22-71"
+EIGHT_ACT = [LAW_LINE, "III", "I lov 1. januar 2001 nr. 1 om prøve gjer ein følgjande endringar:", "§ 1 første ledd skal lyde:", "Kommunen skal gi god hjelp.",
+             "VI", "Endringane under III tek til å gjelde straks med verknad for inntektsåret 2019.", "Endringa under V tek til å gjelde 1. august 2018."]
+EIGHT_IN_FORCE = "2018-06-22, 2018-08-01, 2019-01-01, regnskapsåret 2018, inntektsåret 2019"
+
+
+def test_a_version_that_the_act_says_took_effect_before_its_day_begins_then():
+    rows = [ROWS[0], row(BACK, "2024-01-12", TWO)]
+    found = check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"})
+    first, then = found["laws"][L]["sections"]["1"]["versions"]
+    assert not found["held_back"] and first["to"] == "2024-01-01" and (then["from"], then["dated"]) == ("2024-01-01", "2024-01-12") and "dated" not in first
+
+
+def test_skatteforvaltningsloven_8_8_keeps_the_day_the_act_gives_and_not_the_note_s():
+    rows = [ROWS[0], row(EIGHT, "2018-06-22", TWO)]
+    note = {L: {"1": [(EIGHT, "2018-01-01", "(ikr. 1 jan 2018 med virkning for inntektsåret 2019)")]}}
+    found = check.check(rows, {**ACTS, EIGHT: EIGHT_ACT}, note, AI, "2026-10-29", {EIGHT: EIGHT_IN_FORCE})
+    first, then = found["laws"][L]["sections"]["1"]["versions"]
+    assert not found["held_back"] and first["to"] == then["from"] == "2018-06-22" and "dated" not in then
+
+
+@pytest.mark.parametrize("day, in_force, lines, back", [
+    ("2024-01-01", "2024-01-01", BACK_ACT, True),
+    ("2024-01-01", None, BACK_ACT, False),                                               # Lovdata's field for the act is not there
+    ("2024-01-01", "2024-01-01, 2024-07-01", BACK_ACT, False),                            # the act took effect on more days than one
+    ("2024-01-01", "2024-01-01", BACK_ACT[:-1], False),                                   # the act does not say it
+    ("2024-01-01", "2024-01-01", [*BACK_ACT[:-1], "Leveringsfristen er 1. januar 2024."], False),   # the day, but not that it takes effect then
+    ("2024-01-15", "2024-01-15", [*BACK_ACT[:-1], "Loven trer i kraft 15. januar 2024."], False),   # after the act's day: nothing back in time
+    ("2023-07-01", "2023-07-01", [*BACK_ACT[:-1], "Lova tek til å gjelde 1. juli 2023."], True)])
+def test_only_an_act_that_says_so_itself_took_effect_back_in_time(day, in_force, lines, back):
+    assert check.back_in_time(BACK, day, in_force, lines) is back
+
+
+def test_a_version_is_not_moved_back_to_or_before_the_one_before_it():
+    rows = [row(FIRST, "2024-01-01", ONE), row(BACK, "2024-01-12", TWO)]
+    found = check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"})
+    assert [(v["from"], "dated" in v) for v in found["laws"][L]["sections"]["1"]["versions"]] == [("2024-01-01", False), ("2024-01-12", False)]
 
 
 def test_a_change_that_was_never_the_law_by_itself_is_no_gap():
@@ -406,6 +484,15 @@ def test_the_page_gives_the_days_the_act_and_both_sources():
     said = shown(checked())
     assert "1 tidligere ordlyd" in said and "1.2.2001 til og med 30.6.2010" in said and "Kommunen skal gi hjelp." in said
     assert "Lexifina" in said and "CC0 1.0" in said and "Lovdata" in said and "ingen offisiell utgave" in said and "Teksten før 1.2.2001" in said
+
+
+@needs_node
+def test_the_page_says_in_words_that_a_change_took_effect_before_the_act_was_given():
+    rows = [ROWS[0], row(BACK, "2024-01-12", TWO)]
+    said = shown(check.check(rows, {**ACTS, BACK: BACK_ACT}, {L: {"1": [(BACK, "2024-01-01", "(i kraft 1 jan 2024)")]}}, AI, "2026-10-29", {BACK: "2024-01-01"}))
+    assert "Dagens ordlyd har stått siden 1.1.2024" in said and "1.2.2001 til og med 31.12.2023" in said
+    assert "Endringen gjelder fra 1.1.2024, altså fra før loven som ga den. Loven er datert 12.1.2024 og sier selv at den trer i kraft 1.1.2024." in said
+    assert "datert" not in shown(checked())
 
 
 @needs_node

@@ -619,6 +619,7 @@ Object.assign(WT2, {
       q = topic(x.k, x.c),
       nm = komName(x.c),
       O = M.o.filter((o) => KMD.o[o[0]][2] === x.k),
+      grants = T.gr.filter((g) => !g[6] || g[6] >= new Date().toISOString().slice(0, 10)),
       fnd = q.sv.filter((s) => s[1]),
       not = q.sv.filter((s) => !s[1]);
     if (!KLINK)
@@ -736,6 +737,35 @@ Object.assign(WT2, {
             ),
           ],
         ],
+        // The words are the publisher's own. A scheme whose day is over is left out by the reader's own day, since the page can be older than that.
+        grants.length
+          ? [
+              "penger",
+              "Penger å søke om",
+              grants.length,
+              [
+                el("h3", {}, "Tilskudd kommunen kan søke om"),
+                el(
+                  "p",
+                  { class: "soft" },
+                  "Teksten er hentet ord for ord fra sidene til dem som gir pengene, " +
+                    say(num(grants[0][7])) +
+                    ". Vi har valgt ut ordningene, og det kan finnes flere. Les vilkårene på siden før dere søker.",
+                ),
+                ...grants.map((g) =>
+                  el(
+                    "section",
+                    { class: "way" },
+                    el("h4", {}, out(g[2], g[0])),
+                    el("p", {}, g[3]),
+                    el("p", {}, g[4].join(" ")),
+                    el("p", {}, el("b", {}, g[5])),
+                    el("p", { class: "soft" }, "Kilde: " + g[1]),
+                  ),
+                ),
+              ],
+            ]
+          : null,
         q.sv.length && read
           ? [
               "tj",

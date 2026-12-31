@@ -38,7 +38,7 @@ needs_chrome = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), r
 # move a part there. Raise the limit only when every visitor needs what is new.
 PAGE_AND_READER = 510
 FIRST_DATA = {"build.json", "hearings.json", "links_noted.json", "pyramid_picture.json"}
-PARTS = {"figures", "lab", "search", "sim", "twin", "workbench"}
+PARTS = {"council", "figures", "lab", "search", "sim", "twin", "workbench"}
 
 
 def _compressed(text: str) -> float:
@@ -167,7 +167,7 @@ async function run() {
   back = head_((n, put) => setTimeout(put, 300)); w.location.hash = "arbeidsbenk/skjema"; await tick(60); w.location.hash = "utforsk"; await tick(60); w.location.hash = "tilgjengelighet"; await wait(() => /^Tilgjengelighet/.test(head()), "the page gone to"); await tick(900); out.wentOn = [head(), twin(), w.eval("typeof workbench + typeof exploreView")]; back();
   // and each opens, from a link and from its own address
   w.location.hash = "utforsk"; await wait(twin, "the Twin"); out.linked = w.getComputedStyle(d.getElementById("xp")).position; w.location.hash = "tilgjengelighet"; await wait(() => !twin(), "the Twin closed");
-  out.direct = {}; for (const hash of ["utforsk", "simnorge", "simnorge/gulvet", "simnorge/ressurser", "produksjon", "lab", "lab/felt", "lab/scenario", "arbeidsbenk/skjema", "arbeidsbenk/paragraf", "arbeidsbenk/motet", "search/alt/skjemaer"]) {
+  out.direct = {}; for (const hash of ["utforsk", "simnorge", "simnorge/gulvet", "simnorge/ressurser", "produksjon", "lab", "lab/felt", "lab/scenario", "arbeidsbenk/skjema", "arbeidsbenk/paragraf", "arbeidsbenk/motet", "folkevalgt", "search/alt/skjemaer"]) {
     await open_(hash); await wait(() => twin() || !/Henter/.test(view().textContent), hash); out.direct[hash] = [twin() ? "Tvillingen" : view().textContent, fetched().filter(p => /^parts/.test(p))]; }
   await open_("search/alt/prøviing");
   const suggestion = () => view().querySelector(".nohits a[href^='#search/']");
@@ -210,7 +210,7 @@ def test_the_front_page_asks_for_no_part_and_only_the_data_it_shows(visited):
 @needs_chrome
 def test_every_part_opens_from_its_own_address_and_only_that_part_is_fetched(visited):
     assert {hash: {_part(p) for p in parts} for hash, (_, parts) in visited["direct"].items()} == {
-        hash: {"figures" if hash in ("simnorge/ressurser", "produksjon") else {"utforsk": "twin", "simnorge": "sim", "lab": "lab", "arbeidsbenk": "workbench", "search": "search"}[hash.split("/")[0]]} for hash in visited["direct"]}
+        hash: {"figures" if hash in ("simnorge/ressurser", "produksjon") else {"utforsk": "twin", "simnorge": "sim", "lab": "lab", "arbeidsbenk": "workbench", "search": "search", "folkevalgt": "council"}[hash.split("/")[0]]} for hash in visited["direct"]}
     assert not [hash for hash, (text, _) in visited["direct"].items() if re.search("is not defined|ikke hentet denne delen", text)]
     assert visited["linked"] == "fixed"   # its style came with it
     assert "Rett til siden" in visited["direct"]["search/alt/skjemaer"][0]

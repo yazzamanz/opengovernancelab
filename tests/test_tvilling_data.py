@@ -133,7 +133,8 @@ def test_a_ministry_names_its_own_decision_and_the_largest_posts_besides_its_own
 
 
 def test_a_budget_line_is_counted_once_for_a_law(tmp_path: Path):
-    assert money.paid_by_law(budget(tmp_path)) == {0: [[0.001, 0.002], [0, 0]]}
+    # two ties to the same post: the sum has the line once, and each tie says what it is made of (issue #1309)
+    assert money.paid_by_law(budget(tmp_path)) == {0: [[0.001, 0.002], [0, 0], [[0, "0600", None, [[1, None]], 1.0, 2.0, None, "", None]] * 2]}
 
 
 def test_the_budget_lines_name_stortingets_decision(tmp_path: Path):

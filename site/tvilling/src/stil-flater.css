@@ -2918,8 +2918,9 @@ th .kim {
 #say:has(.saym) {
   max-width: calc(100% - 210px);
 }
+/* The picture measures these words and begins below them, so no line is cut off. */
 .folk #say {
-  max-height: 72px;
+  max-height: none;
 }
 /* over the pyramid the words stand beside the heading, for the money has its own headings just below */
 @media (min-width: 1101px) {
@@ -2941,6 +2942,13 @@ th .kim {
   }
   #say:has(.saym) > :not(.saym) {
     display: none;
+  }
+}
+/* beside the words stand two buttons, not one */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #say:has(.saym),
+  .folk #say:has(.saym) {
+    max-width: calc(100% - 310px) !important;
   }
 }
 @media (max-width: 760px) {

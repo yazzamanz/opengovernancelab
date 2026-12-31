@@ -1,7 +1,7 @@
 """The portal's layout on a phone and on office screens, measured in a browser (issue #281).
 
 A small build is exported and opened in Chrome without a window. ``tests/portal_layout.html`` loads each view in frames of
-375, 1440, 1920 and 2560 px and writes what it measured.
+320, 375, 1440, 1920 and 2560 px and writes what it measured.
 """
 
 from __future__ import annotations

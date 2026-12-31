@@ -361,7 +361,7 @@ async function kommuneView(asked) {
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbenchWays.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
     const onTheWay = coming.onKommune(comingBody), meetings = whole ? politicalMeetings(chosen.name, whole.data.meetings, whole.data.own_sources) : null;
-    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, hazard = whole ? hazardOf(whole.data.outlook, chosen.name, chosen.code) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
+    const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, hazard = whole ? hazardOf(whole.data.outlook, chosen.name, chosen.code) : null, supply = whole ? supplyOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
     const jumps = el("p", { class: "tabs row" },
       whole ? el("a", { class: "open", href: "#" + workbenchWays.address(chosen.code) }, "Lag en sak") : null,
       el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Farekart"),
@@ -371,6 +371,7 @@ async function kommuneView(asked) {
       economy ? jump("k-okonomi", "Økonomi") : null,
       ready ? jump("k-beredskap", "Beredskap") : null,
       hazard ? jump("k-naturfare", "Naturfare") : null,
+      supply ? jump("k-vann-og-nett", "Vann og nett") : null,
       climate ? jump("k-klima", "Klima") : null,
       health ? jump("k-folkehelse", "Folkehelse") : null,
       onTheWay ? jump("k-kommende", "På vei") : null,
@@ -394,6 +395,7 @@ async function kommuneView(asked) {
       picture || jumps,
       ready,
       hazard,
+      supply,
       climate,
       health,
       onTheWay,

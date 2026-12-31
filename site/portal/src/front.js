@@ -429,6 +429,9 @@ function citationBlock(cite) {
       ", men dataene våre har ", lacks, " der. Treffene under er fra ordsøket."), unread);
   }
   const waits = d => d.in_force_state === "not_in_force" && (d.in_force_decree || {}).state !== "set";  // a decree may have set it in force (issue #283)
+  // The same rule for a hit, which carries its document's state; "står først" is said only when the hits are in both kinds (issue #349).
+  const hitWaits = row => waits({ in_force_state: row.document_in_force_state, in_force_decree: row.document_in_force_decree });
+  const hits = cite.sections.concat(chapters), bothKinds = hits.some(hitWaits) && !hits.every(hitWaits);
   // The note on a number that stands twice is for that, not for the sections of a list: "§§ 11-10 og 11-11" names two.
   const several = new Set(cite.sections.map(s => s.number)).size < cite.sections.length;
   const severalChapters = held.size < chapters.length;
@@ -451,7 +454,7 @@ function citationBlock(cite) {
     // Two laws of one name where one is not in force (the forvaltningslov of 1967 and of 2025): say which is in force (issue #255).
     cite.documents.some(waits) && !cite.documents.every(waits)
       ? el("p", {}, "Av dokumentene med dette navnet er ", cite.documents.filter(waits).map((d, i) => [i ? ", " : "", citeId(d.id)]),
-          " vedtatt, men ikke i kraft ifølge Lovdatas data. Treffet i det som er i kraft, står først.") : null,
+          " vedtatt, men ikke i kraft ifølge Lovdatas data.", bothKinds ? " Treffet i det som er i kraft, står først." : null) : null,
     unread,
     several ? el("p", { class: "soft" }, "Nummeret står mer enn én gang, i en del eller et vedlegg som begynner på nytt eller i flere dokumenter med samme navn. Alle vises.") : null,
     severalChapters ? el("p", { class: "soft" }, "Kapittelnummeret står mer enn én gang, i en del eller et vedlegg med egne kapitler eller i flere dokumenter med samme navn. Alle vises.") : null,
@@ -481,6 +484,18 @@ function nameHits(found, q) {
 const SEARCHED = [["alt", "Alt"], ["document", "Navn på lover og forskrifter"], ["section", "Lovteksten"]];
 const searchKinds = (where, q) => el("nav", { class: "searchkinds", "aria-label": "Hva søket viser" }, el("ul", {}, SEARCHED.map(([key, name]) =>
   el("li", {}, el("a", { href: "#search/" + key + "/" + enc(q), "aria-current": key === where ? "true" : null }, name)))));
+// The search finds words as they are written, so «høringsfrist» misses «høringsfristen». Where few sections hold the words as typed, the
+// sections with words that begin so are asked for too, and stand in a list of their own. Short words are left as typed: too much begins with them.
+const FEW_SECTIONS = 10;
+const otherEndings = q => q.replace(/\p{L}{5,}(?![\p{L}\p{N}_*-])/gu, "$&*");
+const sectionHit = row => el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
+  row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
+  el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))));
+function endingHits(rows) {
+  if (!rows.length) return null;
+  return el("section", { "aria-labelledby": "funn-endinger" }, el("h2", { id: "funn-endinger" }, hitCount(rows) + " med andre endinger"),
+    el("p", { class: "soft" }, "Paragrafer der et ord begynner slik du skrev det, for eksempel i bestemt form eller flertall."), el("ul", { class: "list" }, rows.map(sectionHit)));
+}
 async function search(asked, q) {   // asked: "alt" (everything), "section" (the text) or "document" (the names)
   const movedOn = pageWatch();
   const all = asked !== "section" && asked !== "document", where = asked === "document" ? "document" : "section", shown = all ? "alt" : where;
@@ -517,21 +532,23 @@ async function search(asked, q) {   // asked: "alt" (everything), "section" (the
     const node = notFetched("lovene og forskriftene med disse ordene i navnet", retry(async () => { const now = namesOf(await lookNames()); now ? node.replaceWith(now) : node.remove(); })); return node; };
   const lookingNames = all && !citing ? lookNames() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
+  const wide = otherEndings(q), lookEndings = () => api("/search", { q: wide, in: "section", limit: 50 }).then(more => more.data.filter(row => !body.data.some(b => b.id === row.id))).catch(error => error && error.failed ? { failed: true } : []);
+  const endingsOf = rows => { if (!rows.failed) return endingHits(rows);
+    const node = notFetched("treffene med andre endinger", retry(async () => { const now = endingsOf(await lookEndings()); now ? node.replaceWith(now) : node.remove(); })); return node; };
+  const lookingEndings = where === "section" && !citing && wide !== q && body.data.length < FEW_SECTIONS ? lookEndings() : [];
   const cited = citing ? block(await citing) : null;
-  const own = await lookingPages, found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), forms = formsOf(await lookingForms), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
+  const own = await lookingPages, found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), forms = formsOf(await lookingForms), apart = await lookingOutside, aside = asideOf(apart), endings = endingsOf(await lookingEndings), many = apart && apart.data ? apart.data.length : 0;
   if (movedOn()) return;
   const items = body.data.map(row => where === "section"
-    ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
-         row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
-         el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
+    ? sectionHit(row)
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = own || near || names || forms || many;
+  const count = body.data.length ? hitCount(body.data) : where === "section" && (many || endings) ? "Ingen treff" : "0 treff", split = own || near || names || forms || many || endings;
   show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), own, named && named.named ? [names, near] : [near, names], forms,   // the law that is called what was asked for stands first
     split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
     many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
     !own && !near && found && body.data.length && found.types.length ? nothingBeside() : null,
     own || near || names || forms ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], own || near || names || forms, where === "section" && !(apart && apart.data)), aside, caveats(body));
+    body.data.length ? el("ul", { class: "list" }, items) : many || endings ? null : noHits(shown, q, (found && found.areas) || [], own || near || names || forms, where === "section" && !(apart && apart.data)), endings, aside, caveats(body));
   foot(body, apart && apart.data ? apart : null);
 }
 

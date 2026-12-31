@@ -183,9 +183,9 @@ def test_a_hazard_stands_under_preparedness_and_a_missing_figure_says_why():
         return {"id": name, "topic": topic, "label": name, "basis": "modelled", "country": [["2026", 28101]], "ties": [], "figures": [{"period": period, "value": None, "text": None, "mark": None, "url": None, **given}]}
 
     outlook = [measure("nve-flood-warning-days", "hazard", "2021-01-01/2025-12-31", value=0), measure("ssb-flood-zone-buildings", "hazard", "2026", mark="Kanskje ikke kartlagt"),
-               measure("climate-temperature", "climate", "2071-2100", value=3.0), measure("dsb-ku-plan", "preparedness", "2026", text="Ja")]
+               measure("climate-temperature", "climate", "2071-2100", value=3.0), measure("dsb-ku-plan", "preparedness", "2026", text="Ja"), measure("fhi-water-steady", "supply", "2025", value=95), measure("nkom-mobile-area", "supply", "2025", value=80)]
     source = SimpleNamespace(rules={}, read=lambda path: {"size": 0, "figures": {}})
     measures: dict[str, list[Any]] = {}
     one = _one(SimpleNamespace(source=source, own={"4032": {"outlook": outlook, "state_grants": None, "buildings": None, "robek": None}}), "4032", [], measures)
-    assert [(name, measures[name][2]) for name in measures] == [("nve-flood-warning-days", 14), ("ssb-flood-zone-buildings", 14), ("climate-temperature", 12), ("dsb-ku-plan", 14)]
-    assert [row[1:3] for row in one["o"]] == [[0, "2021–2025"], ["Kanskje ikke kartlagt", "2026"], [3.0, "2071–2100"], ["Ja", "2026"]]
+    assert [(name, measures[name][2]) for name in measures] == [("nve-flood-warning-days", 14), ("ssb-flood-zone-buildings", 14), ("climate-temperature", 12), ("dsb-ku-plan", 14), ("fhi-water-steady", 11), ("nkom-mobile-area", 14)]
+    assert [row[1:3] for row in one["o"]] == [[0, "2021–2025"], ["Kanskje ikke kartlagt", "2026"], [3.0, "2071–2100"], ["Ja", "2026"], [95, "2025"], [80, "2025"]]

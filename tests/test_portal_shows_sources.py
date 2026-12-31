@@ -32,6 +32,7 @@ _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
+    ("kommune_grant", "topic_id"): "the scheme stands on the page of its topic",
     **{(table, name): "shown on the front page, under Kommune, from tvilling/krav.json (issues #1356 and #1270)" for table, names in {
         "state_demand": ("act_year", "act_url", "words_stand", "falls_on", "force_from", "label_nb", "money_says", "money_quote", "money_source", "money_url", "objection_nb",),
         "state_grant_change": ("source_title",),

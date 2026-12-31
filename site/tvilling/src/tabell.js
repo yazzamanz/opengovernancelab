@@ -187,6 +187,33 @@ const elsewhereLine = () =>
         ),
       ]
     : [];
+/* The kommune or fylke the search names, with a button that opens it: the rows here are laws, demands or services, not kommuner */
+const placeLine = () => {
+  const P2 = S.q && !A.sim ? placesIn(S.q).filter((x) => A.id !== "kommune" || (x.code && !vis.some((r) => r.code === x.code))) : [],
+    L = P2.slice(0, 3);
+  return L.length
+    ? [
+        el(
+          "span",
+          { class: "wleft" },
+          P2.length > 3 ? nf(P2.length) + " kommuner passer med søket. De største: " : L.length > 1 ? "Steder som passer med søket: " : L[0].fylke ? "Leter du etter fylket? " : "Leter du etter kommunen? ",
+          L.flatMap((x, i) => [
+            i ? ", " : "",
+            el(
+              "button",
+              { type: "button", class: "lnk2", onclick: () => (x.fylke ? toFylke(x.fylke) : lockTo(x.code)) },
+              x.fylke ? "Kommunene i " + x.fylke : "Åpne " + x.name,
+            ),
+          ]),
+        ),
+      ]
+    : [];
+};
+async function toFylke(f) {
+  setPick(["f:" + f]);
+  await pickQ;
+  if (A.id !== "kommune") location.hash = "kommune";
+}
 async function toServices(q) {
   await new Promise((r) => {
     addEventListener("hashchange", () => setTimeout(r, 0), { once: true });
@@ -212,8 +239,9 @@ function bar() {
               id: "q",
               type: "search",
               "aria-label": "Søk i tabellen og bildet",
-              placeholder: A.measures ? "Søk etter en kommune" : "Søk",
+              placeholder: A.measures ? "Søk kommune" : "Søk",
               value: S.q,
+              onfocus: () => setTimeout(searchUp, 0),
               oninput: (e) => {
                 playOut();
                 S.q = e.target.value.trim();
@@ -318,6 +346,7 @@ function pills() {
     ...fltPills(),
     ...whoPills(),
     ...whoLeftLine(),
+    ...placeLine(),
     ...elsewhereLine(),
     ...(pkNow()?.ids
       ? [
@@ -807,7 +836,7 @@ function table() {
                         narrow();
                       },
                     },
-                    nf(n) + " treff uten filtrene. Vis dem",
+                    nf(n) + " treff uten filtrene. " + (n === 1 ? "Vis det" : "Vis dem"),
                   ),
                 )
               : []),

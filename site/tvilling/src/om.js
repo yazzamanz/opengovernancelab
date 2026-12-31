@@ -124,11 +124,15 @@ function omBody(t) {
           b("Netlify måler farten. "),
           "Et skript fra Netlify sender nettleser, operativsystem, type enhet, skjermstørrelse, adressen, tidspunktet og hvor raskt siden ble lastet. Det bruker ikke informasjonskapsler.",
         ],
-        [
-          b("Du åpner et verktøy eller en av de tidligere sidene. "),
-          "Der teller vi hvor mange ganger hver type side åpnes, hvilken kommune siden handler om, og om besøket kommer fra en kommunes nettverk. Da bruker vi IP-adressen til ett oppslag, men lagrer den ikke. Du kan si nei på siden om personvern. Sidene du er på nå, telles ikke.",
-        ],
       ]),
+      h("Når vi teller sider"),
+      p(
+        "Vi teller hvilke sider som åpnes, ikke hvem som åpner dem. Her på de nye flatene teller vi bare hvilken flate det er, ikke hvilken kommune du har valgt. På verktøyene og de tidligere sidene teller vi også hvilken kommune siden handler om.",
+      ),
+      p(
+        "Vi teller også besøk fra nettverk med en kommunes navn. Da bruker vi IP-adressen til ett oppslag i internettets navnetjeneste, men lagrer den ikke. I en liten kommune kan tallet handle om få personer, så det er bare den ansvarlige for nettstedet som ser det.",
+      ),
+      omCount(),
       h("Hvor innholdet kommer fra"),
       p(
         "Lover, tall og tjenester kommer fra åpne kilder, ikke fra dem som bruker nettstedet. ",
@@ -1038,6 +1042,7 @@ function setDay() {
     el(
       "div",
       { class: "tr" },
+      el("button", { type: "button", id: "topq", title: "Søk", "aria-label": "Søk", onclick: toSearch }, ico("find", 18)),
       el(
         "button",
         { type: "button", id: "fbb", title: "Meld fra om feil eller forslag", onclick: () => feedback() },

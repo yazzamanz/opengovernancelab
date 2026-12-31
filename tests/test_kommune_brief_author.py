@@ -293,7 +293,8 @@ def test_what_the_state_wrote_about_money_is_shown_as_its_quote_with_the_link():
     assert '"«" + r.mq + "» ", r.ms[1] ? out(r.ms[1], r.ms[0])' in (ROOT / "site" / "tvilling" / "src" / "krav.js").read_text("utf-8")
 
 
-@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Kommunen kaller det «innsparing».", 0),
+@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Det viktigste nå er om den neste sparepakken gir virkning i 2027.", 1), ("Den andre sparepakken skal virke", 1), ("Spar i administrasjonen", 1), ("Spar strøm i bygg vi allerede har", 0), ("En sparebank og en aksjesparekonto", 0),
+                                             ("Planen dekker ikke hele sparebehovet.", 1), ("Lavangen har et stort sparefond og oppsparte midler.", 0), ("Kommunen kaller det «innsparing».", 0),
                                              ("Sparepengene er snart brukt opp.", 0), ("Budsjettet kutter fire millioner i 2027.", 0)])
 def test_the_words_for_a_saving_are_found_outside_a_quote(text, words):
     assert len(brief.called_saving(text)) == words

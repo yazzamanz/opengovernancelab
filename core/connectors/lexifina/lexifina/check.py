@@ -9,6 +9,9 @@
    (``gap``): the time from that day is then said to be a gap. An act that is not in the file holds the section back.
    The day a version begins must be one the note gives for that act, where it gives any (or the day of the act, when it says it is in force from a day
    before it was made, or the first day of the law).
+3. An act can take effect before the day it is dated (issue #1142). Lexifina gives such a version the day of the act. Where the note gives an earlier
+   day, and the act says so itself (``back_in_time``), the version begins on that day and ``dated`` keeps the day of the act. Where the act does not
+   say so, the version keeps the day of the act, and nothing is said of an earlier one.
 
 Whether the newest version is what the law says today is asked when the site is written (ogl_publish.earlierlaw), for only then is today's text there.
 """
@@ -33,6 +36,8 @@ from .wording import about, found_in, named_as, renumbered, rules, run, sentence
 READ = Path(__file__).parent / "read_by_ai.json"
 REWRITTEN = 0.5  # less than half the words are the same: the number may have been given to another rule, and no difference between the two is shown
 _BLOCKS = {"article", "li", "ul", "ol", "h2", "h3", "h4", "p", "section", "br", "tr"}
+_MONTH_NAMES = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
+_TAKES_EFFECT = re.compile(r"i kraft|til å gjelde", re.IGNORECASE)
 _MONTHS = ("jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des")
 _DATE = r"\d{1,2}\.? [a-z]+\.? \d{4}"
 _ACT_IN_NOTE = re.compile(rf"({_DATE}) nr\. (\d+)\b\s*(\((?:[^()]|\([^()]*\))*\))?")
@@ -45,6 +50,16 @@ def checksum(text: str | None) -> str:
 def day_of(text: str) -> str:
     day, month, year = text.replace(".", " ").split()
     return f"{year}-{_MONTHS.index(month[:3]) + 1:02d}-{int(day):02d}"
+
+
+def back_in_time(act: str, day: str, in_force: str | None, lines: list[str] | None) -> bool:
+    """Whether the act says itself that it took effect on ``day``, which is before the day it is dated: Lovdata's field for the act gives that day
+    and no other, and a sentence of the act says it comes into force then («Loven trer i kraft 1. januar 2024.»)."""
+    if not day < act[:10] or (in_force or "").strip() != day:
+        return False
+    year, month, date = day.split("-")
+    said = f"{int(date)}. {_MONTH_NAMES[int(month) - 1]} {year}"
+    return any(_TAKES_EFFECT.search(line) and said in line for line in lines or ())
 
 
 # --- the announcements --------------------------------------------------------------------------------------------------------
@@ -115,8 +130,8 @@ def read_lines(path: Path = READ) -> dict[str, Any]:
 
 
 def check(rows: list[dict[str, Any]], acts: Mapping[str, list[str]], named: Mapping[str, Mapping[str, list[tuple[str, str | None, str]]]],
-          by_ai: Mapping[str, Any], as_of: str) -> dict[str, Any]:
-    """``laws``: for each law ``since`` and ``sections``; ``held_back`` with the reason; and the counts."""
+          by_ai: Mapping[str, Any], as_of: str, in_force: Mapping[str, str] | None = None) -> dict[str, Any]:
+    """``laws``: for each law ``since`` and ``sections``; ``held_back`` with the reason; and the counts. ``in_force`` is Lovdata's field «I kraft fra» of each act."""
     read = {(r["law"], number_key(r["number"]), r["day"], r["act"]): r for r in by_ai["versions"]}
     silent = {(r["law"], number_key(r["number"]), r["act"]): r for r in by_ai["no_new_wording"]}
     gaps = {(r["law"], number_key(r["number"]), r["act"]): r for r in by_ai["gaps"]}
@@ -146,6 +161,11 @@ def check(rows: list[dict[str, Any]], acts: Mapping[str, list[str]], named: Mapp
         out = {}
         for key, versions in sections.items():
             have, missing, formerly, same_wording = {v["act"] for v in versions}, [], [], []
+            for v, earlier in zip(versions, [None, *versions[:-1]]):
+                days = {day for act, day, _ in named[law].get(key, []) if act == v["act"]}
+                day = next(iter(days)) if len(days) == 1 else None
+                if v["day"] == v["act"][:10] and day and (not earlier or earlier["day"] < day) and back_in_time(v["act"], day, (in_force or {}).get(v["act"]), acts.get(v["act"])):
+                    v["day"], v["dated"] = day, v["day"]
             ruled = {}  # the day and the number the section had before, for each time an act gave it this one
             for v in versions:
                 for old in renumbered(about(acts.get(v["act"]) or [], law), v["number"]):
@@ -187,6 +207,8 @@ def check(rows: list[dict[str, Any]], acts: Mapping[str, list[str]], named: Mapp
                     same = None  # taken out and put in again the same day: the act that put it in made the wording
                 by_day[v["day"]] = {"from": v["day"], "acts": [*(same["acts"] if same else []), v["act"]], "title": v["title"], "text": v["text"],
                                     "found": "read" if same and "read" in (same["found"], v["found"]) else v["found"]}
+                if "dated" in v:
+                    by_day[v["day"]]["dated"] = v["dated"]
             ordered = [by_day[d] for d in sorted(by_day)]
             for v, after in zip(ordered, [*ordered[1:], None]):
                 v["to"] = after["from"] if after else None

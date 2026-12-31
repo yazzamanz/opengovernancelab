@@ -28,7 +28,11 @@ const firmPlan = (() => {
     for (const key of ["named", "unsaid", "others"]) out[key].sort((a, b) => most(a.f, b.f));
     return out;
   }
-  const meets = (r, words) => { const q = words.trim().toLowerCase(); return !q || (r.f.title + " " + r.f.owner_name).toLowerCase().includes(q); };
+  // A form meets the words by its title or its owner, also when the list of everyday words for forms (words.js) reads «mva» as «merverdiavgift» (issue #1008).
+  const holds = (r, q) => (r.f.title + " " + r.f.owner_name).toLowerCase().includes(q);
+  const meets = (r, words) => { const q = words.trim().toLowerCase(), also = formWords(q); return !q || holds(r, q) || Boolean(also && holds(r, also.text)); };
+  // The reading the list gave, when a row among these is there only because of it; null otherwise, so that the page says it only when it is so.
+  const byList = (rows, words) => { const q = words.trim().toLowerCase(), also = formWords(q); return also && rows.some(r => !holds(r, q) && holds(r, also.text)) ? also : null; };
   const hiddenHits = (all, words) => words.trim() ? all.others.filter(r => meets(r, words)) : [];
   // Why the others are not shown. A form for those with staff leaves nobody out when the reader has said that they have some.
   const othersWords = s => "bare andre foretaksformer eller næringer" + (s.staff === "no" ? ", eller bare dem som har ansatte" : "") + ".";
@@ -106,7 +110,7 @@ const firmPlan = (() => {
     p("Tillatelser, kommunens krav og plikter uten skjema er ikke med. Opplysninger kan mangle eller være endret. Åpne kildene for å kontrollere dem.");
     return list();
   }
-  return { WAYS, SAME_FOR_ALL, ASKED, PLAN, GROUPS, groupOf, known, fitOf, fits, meets, hiddenHits, othersWords, twoWaysOf, factsOf, whenOf, chosenOf, timeOf, sameOf, pairs, empty, alternativesOf, missingOf, textOf };
+  return { WAYS, SAME_FOR_ALL, ASKED, PLAN, GROUPS, groupOf, known, fitOf, fits, meets, byList, hiddenHits, othersWords, twoWaysOf, factsOf, whenOf, chosenOf, timeOf, sameOf, pairs, empty, alternativesOf, missingOf, textOf };
 })();
 
 const FIRM_RULE = ["section:1997-06-06-35:paragraf-5", "Offentlige organer plikter der det er praktisk mulig å samordne oppgaveplikter når oppgavepliktene egner seg for samordning.", "Lov om Oppgaveregisteret § 5 sier: "];
@@ -133,7 +137,7 @@ async function firmBench() {
   const SHOWN = 8;
   function drawFound(ui) {
     if (!P.known(ui.s)) { foundBox.replaceChildren(el("p", {}, "Fyll ut de tre feltene under «Saken» først.")); return; }
-    const all = P.fits(m, ui.s), hidden = P.hiddenHits(all, words);
+    const all = P.fits(m, ui.s), hidden = P.hiddenHits(all, words), also = P.byList([...all.named, ...all.unsaid, ...all.others], words);
     const says = (f, x) => el("details", {}, el("summary", {}, "Se hva registeret sier"), el("ul", { class: "wb-facts" }, [x.who, x.often, x.note, x.time, x.law].filter(Boolean).map(s => ui.statement(s))), formPage(f));
     const row = ({ f, parts }) => { const node = el("input", { type: "checkbox" }), x = P.factsOf(m, f, parts); node.checked = ui.s.forms.includes(f.id);
       node.addEventListener("change", () => { ui.s.forms = node.checked ? [...ui.s.forms, f.id] : ui.s.forms.filter(i => i !== f.id); drawChosen(ui); ui.changed("f-" + f.id); });
@@ -149,7 +153,7 @@ async function firmBench() {
         hidden.length > SHOWN ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(hidden.length - SHOWN) + " til"), hidden.slice(SHOWN).map(other)) : null) : null,
       el("p", { class: "soft" }, sectionReport.count(all.others.length, "skjema nevner ", "skjemaer nevner ") + P.othersWords(ui.s) + " ", link("forms", "Se alle skjemaene")));
     input.oninput = () => { words = input.value; drawFound(ui); };
-    foundBox.replaceChildren(el("p", { class: "wb-p" }, el("label", { for: "wb-skjemasok" }, "Søk i skjemaene"), input), lists); if (typing) input.focus();
+    foundBox.replaceChildren(el("p", { class: "wb-p" }, el("label", { for: "wb-skjemasok" }, "Søk i skjemaene"), input), ...(also ? [el("p", { class: "soft", role: "status" }, formWordsSaid(also))] : []), lists); if (typing) input.focus();
   }
   const parts = ui => {
     const { field, ownPart } = ui, picker = (id, label, first, options, key) => { const node = el("select", { id }, el("option", { value: "" }, first), options.map(([value, text]) => el("option", { value }, text)));

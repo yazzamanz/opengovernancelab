@@ -1,0 +1,286 @@
+{
+ "exactly on the limit gives a right (R03)": [
+  "given[\"km\"] > limit(basis, given)",
+  "given[\"km\"] >= limit(basis, given)"
+ ],
+ "second grade gets the limit of the first (R03)": [
+  "if given[\"grade\"] == 1 else",
+  "if given[\"grade\"] <= 2 else"
+ ],
+ "adults get the limit of upper secondary (R17)": [
+  "\"limit_adult\" if level == \"adult_preparatory\"",
+  "\"limit_adult\" if level == \"nobody\""
+ ],
+ "the nearest door is used (R04)": [
+  "\"km\": max(lengths)",
+  "\"km\": min(lengths)"
+ ],
+ "a closed path is counted (R04)": [
+  "if route[\"passable\"]]",
+  "]"
+ ],
+ "a door pupils cannot use is counted (R04)": [
+  "if not door[\"usable\"]:",
+  "if False:"
+ ],
+ "a dangerous road counts in upper secondary (R05)": [
+  "if primary else \"no\",",
+  "if True else \"no\","
+ ],
+ "a boat counts for adults in preparatory education (R07)": [
+  "if given.get(\"needs_boat\") and given[\"level\"] != \"adult_preparatory\" else",
+  "if given.get(\"needs_boat\") else"
+ ],
+ "land transport always comes with the boat (R07)": [
+  "\"land_too\": far(basis, given) or judged",
+  "\"land_too\": True"
+ ],
+ "the system says yes on health (R08)": [
+  "may_say_yes = \"distance\" in holds",
+  "may_say_yes = \"health\" in holds or \"distance\" in holds"
+ ],
+ "homework help is covered (R09)": [
+  "given[\"trip\"] == \"homework_help\" or given[\"school_holiday\"]",
+  "given[\"school_holiday\"]"
+ ],
+ "holidays are covered (R09)": [
+  "or given[\"school_holiday\"]:",
+  "or False:"
+ ],
+ "everybody gets transport to after-school care (R09)": [
+  "or (given[\"ground\"] == \"health\" and",
+  "or (True and"
+ ],
+ "a visit now and then is a home (R10)": [
+  "if h[\"stay\"] == \"regular\"]",
+  "if h[\"stay\"] != \"unclear\"]"
+ ],
+ "a private arrangement gives a right (R11)": [
+  "if not given[\"public_decision\"]:",
+  "if False:"
+ ],
+ "child welfare pays for a lasting home (R11)": [
+  "== \"child_welfare\" and given[\"short_stay\"]",
+  "== \"child_welfare\""
+ ],
+ "the kommune goes first when there are two grounds (R12)": [
+  "if first == [\"dangerous_road\"]",
+  "if \"dangerous_road\" in first"
+ ],
+ "an application to the wrong body is refused (R13)": [
+  "\"refused\": False,",
+  "\"refused\": True,"
+ ],
+ "the fylkeskommune pays for the chosen school (R14)": [
+  "min(given[\"cost_to_local\"], given[\"cost_to_new\"])",
+  "given[\"cost_to_new\"]"
+ ],
+ "a short way to the new school gives transport (R14)": [
+  "if not given[\"far_to_new\"]:",
+  "if False:"
+ ],
+ "a condition can be added later (R15)": [
+  "\"allowed\": given[\"condition_in_decision\"] and not",
+  "\"allowed\": not"
+ ],
+ "a condition holds when the change secures a right (R15)": [
+  "given[\"condition_in_decision\"] and not given[\"secures_right\"]}",
+  "given[\"condition_in_decision\"]}"
+ ],
+ "the right crosses the border of the kommune (R16)": [
+  "(\"home_kommune\",) if",
+  "(\"home_kommune\", \"home_county\") if"
+ ],
+ "schools under the education act are included (R16)": [
+  "given[\"approved_under\"] != \"private_school_act\" or",
+  "False or"
+ ],
+ "an apprentice has a right (R01)": [
+  "given[\"pupil_group\"] in MAY_HAVE_A_RIGHT",
+  "True"
+ ],
+ "a 14-year-old may apply alone (R02)": [
+  "given[\"age\"] >= 15}",
+  "given[\"age\"] >= 14}"
+ ],
+ "a parent applies for an adult (R02)": [
+  "and given[\"age\"] < 18:",
+  ":"
+ ],
+ "adults one year too old are included (R17)": [
+  "given[\"age_that_year\"] <= rate",
+  "given[\"age_that_year\"] - 1 <= rate"
+ ],
+ "only the morning is compared with the guide (R18)": [
+  "max(morning, afternoon) > guide",
+  "morning > guide"
+ ],
+ "exactly on the guide is over it (R18)": [
+  "afternoon) > guide",
+  "afternoon) >= guide"
+ ],
+ "a pupil may walk as far as the limit (R20)": [
+  "given[\"walk_km\"] >= limit(basis, given)",
+  "given[\"walk_km\"] > limit(basis, given)"
+ ],
+ "transport for half the way is enough (R20)": [
+  "* 2 >= _exact",
+  "* 2 > _exact"
+ ],
+ "transport is paid without an agreement (R23)": [
+  "given[\"family_agreed\"] and given[\"body_agreed\"]",
+  "given[\"family_agreed\"]"
+ ],
+ "passengers are not counted (R24)": [
+  "given[\"passengers_with_right\"] * _exact",
+  "0 * _exact"
+ ],
+ "expenses are not counted (R24)": [
+  " + _exact(given[\"documented_extra\"])",
+  ""
+ ],
+ "exactly half the price is allowed (R25)": [
+  "* 100 < _exact",
+  "* 100 <= _exact"
+ ],
+ "the scheme may last longer than a year (R25)": [
+  "< _year_after(date.fromisoformat(given[\"from\"]))",
+  "<= _year_after(date.fromisoformat(given[\"from\"]))"
+ ],
+ "the card need not cover leisure (R25)": [
+  "and given[\"covers_leisure\"]",
+  ""
+ ],
+ "payment follows use (R26)": [
+  "* given[\"days_with_right\"])",
+  "* given[\"days_used\"])"
+ ],
+ "one seat too few is enough (R27)": [
+  "given[\"seats_with_belt\"] >=",
+  "given[\"seats_with_belt\"] + 1 >="
+ ],
+ "a decision without asking the pupil (R28)": [
+  "\"may_decide\": given[\"pupil_was_asked\"]",
+  "\"may_decide\": True"
+ ],
+ "a missing item is not noticed (R29)": [
+  "\"complete\": not missing,",
+  "\"complete\": True,"
+ ],
+ "transport is taken away without time to answer (R30)": [
+  "given[\"warned\"] and given[\"time_to_answer\"]",
+  "given[\"warned\"]"
+ ],
+ "the interim reply runs past the end of the month (R31)": [
+  "min(day.day, last.day)",
+  "1"
+ ],
+ "the system may refuse (R32)": [
+  "given[\"answer\"] == \"yes\" and not",
+  "not"
+ ],
+ "a pupil of 15 is not told (R34)": [
+  "if given[\"age\"] >= 15 else [\"parents\"]",
+  "if given[\"age\"] >= 16 else [\"parents\"]"
+ ],
+ "the deadline may end on a day off (R35)": [
+  "while _day_off(day):",
+  "while False:"
+ ],
+ "two weeks to complain (R35)": [
+  "timedelta(weeks=3)",
+  "timedelta(weeks=2)"
+ ],
+ "a late complaint is always turned away (R36)": [
+  "\"not_as_a_complaint\" if too_old else \"person\"",
+  "\"not_as_a_complaint\""
+ ],
+ "exactly a year is too old (R36)": [
+  "date.fromisoformat(given[\"sent\"]) > _year",
+  "date.fromisoformat(given[\"sent\"]) >= _year"
+ ],
+ "a partly upheld complaint is closed (R37)": [
+  "\"closed\" if given[\"full_agreement\"] else",
+  "\"closed\" if True else"
+ ],
+ "there is no deadline for costs (R39)": [
+  "(\"complaint\", \"claim_for_costs\")",
+  "(\"complaint\",)"
+ ],
+ "nobody asks about the road when the grade changes (R40)": [
+  "\"ask_about_the_road\": before and not after",
+  "\"ask_about_the_road\": False"
+ ],
+ "a valid yes may be taken back (R40)": [
+  "not given[\"harms_family\"] or",
+  "True or"
+ ],
+ "a door that cannot be reached is passed over (R04)": [
+  "return {\"goes_to\": \"person\"}   # the door",
+  "continue   # the door"
+ ],
+ "the fylkeskommune refuses a dangerous road (R12)": [
+  "(refused if primary else [])",
+  "[]"
+ ],
+ "one body refuses for both (R12)": [
+  "body = \"both\"",
+  "body = \"fylkeskommune\""
+ ],
+ "the boat is free for adults in preparatory education (R07)": [
+  "given[\"needs_boat\"] and given[\"level\"] != \"adult_preparatory\",",
+  "given[\"needs_boat\"],"
+ ],
+ "another ground gives no transport on land (R07)": [
+  "far(basis, given) or judged",
+  "far(basis, given)"
+ ],
+ "upper secondary gets transport to after-school care (R09)": [
+  "and given.get(\"level\", \"primary\") == \"primary\")",
+  "and True)"
+ ],
+ "a crisis centre needs a decision (R11)": [
+  "given[\"decided_by\"] == \"crisis_centre\"",
+  "False"
+ ],
+ "nobody checks the cost for adults (R24)": [
+  "in (\"primary\", \"adult_preparatory\")}",
+  "in (\"primary\",)}"
+ ],
+ "half an øre is dropped (R24)": [
+  "+ Fraction(1, 2)",
+  "+ 0"
+ ],
+ "the card replaces transport for health reasons (R25)": [
+  "given.get(\"ground\") == \"health\"",
+  "False"
+ ],
+ "a lawyer must show an authority (R02)": [
+  "given[\"applicant\"] == \"lawyer\" or",
+  "False or"
+ ],
+ "the school may always apply (R02)": [
+  "and given.get(\"agreed_locally\")",
+  ""
+ ],
+ "the system answers without consent (R32)": [
+  "and given.get(\"consent\") else",
+  "else"
+ ],
+ "parents get the decision of an adult (R34)": [
+  "[\"pupil\"] if given[\"age\"] >= 18 else",
+  ""
+ ],
+ "an invalid decision stands (R40)": [
+  "or given[\"decision_invalid\"]",
+  ""
+ ],
+ "a decision nobody has been told of stands (R40)": [
+  "or not given[\"family_was_told\"]",
+  ""
+ ],
+ "a city bus needs belts (R27)": [
+  "given[\"city_bus\"] or",
+  "False or"
+ ]
+}

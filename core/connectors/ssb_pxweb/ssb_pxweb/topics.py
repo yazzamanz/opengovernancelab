@@ -32,6 +32,7 @@ TABLES: dict[str, list[str]] = {
     "06445": ["Sysselsatte"],
     "08764": ["EUskala60"],
     "10824": ["DeltakereProg1"],
+    "11616": ["Bosatt", "Utpendlere"],
     "11789": ["KOSAVLOPFornysis0000", "KOSAVLOPtilknikk0003", "KOSaarsgebyravlo0000"],
     "11791": ["KOSVREGLekkVann0000", "KOSVREGfornyetle0001", "KOSaarsgebyrvann0000"],
     "11816": ["KOSandelntodrutg0000", "KOSntodrutgveikm0000", "KOSandelgsavalle0000"],
@@ -52,6 +53,7 @@ TABLES: dict[str, list[str]] = {
     "12269": ["KOSintromottaker0003"],
     "12279": ["KOSndubvinnbygge0000"],
     "12280": ["KOSbehandlingsti0001", "KOSbvbarnmelding0002", "KOSbvbarntiltakp0001", "KOSbarnmtiltuspa0000"],
+    "12282": ["KOSandlarergrsk0000"],
     "12293": ["KOSinnbbolig80aa0000"],
     "12303": ["KOSgebrebebolig0000"],
     "13135": ["KOSbesokbiblinnb0000", "KOSmusikkandelba0000"],
@@ -67,8 +69,10 @@ TABLES: dict[str, list[str]] = {
 SELECT: dict[str, dict[str, list[str]]] = {
     "06445": {"Alder": ["15-74"], "Kjonn": ["0"]},
     "10824": {"Arbeidsmarkedsstatus": ["1"], "IntroAvbrudd": ["01"], "Kjonn": ["0"]},   # at work or in education, a year after the programme
+    "11616": {"Alder": ["15-74"]},   # without the sex, SSB adds the two
     "11918": {"KOKfunksjon0000": ["FG2", "FGK1"], "KOKkostraomfang0000": ["A"]},
     "12143": {"KOKartkap0000": ["AGD23", "56", "KG31"]},   # in per cent of gross operating income
+    "12282": {"KOKaldgrsk0000": ["04"], "KOKkjoenn0000": ["0"]},   # 60 years and older
     "13472": {"NACE2007": ["00-99"], "Sektor": ["ALLE", "A+B+D+E.0-1+9"]},   # every sector, and private
     "13701": {"Alder": ["000"], "ForetakVer": ["akt"], "Overleving": ["00"]},   # new this year, with activity
 }

@@ -4,7 +4,9 @@ The words are Lovdata's own: statistikkloven § 22 as it stands today, and the a
 
 from __future__ import annotations
 
+import io
 import json
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -35,10 +37,22 @@ def repeal(document: str, act: str, words: str, how: str = "sentence", begins: s
     return {"type": "repeal", "document": document, "act": act, "act_title": title, "how": how, "words": words, "date_in_force_raw": begins}
 
 
-def made(tmp_path: Path, repeals: list[dict], stated: list[str], state: str = "in_force", begins: str = "2019-11-01, 2020-01-01, 2021-01-01", text: str = SECTION_22) -> Build:
+def pack(path: Path, files: dict[str, str]) -> str:
+    """A pack of current law with each file's markup under <main>, as Lovdata's files have it."""
+    with tarfile.open(path, "w:bz2") as archive:
+        for name, main in files.items():
+            body = f"<html><header></header><main>{main}</main></html>".encode()
+            info = tarfile.TarInfo(name)
+            info.size = len(body)
+            archive.addfile(info, io.BytesIO(body))
+    return str(path)
+
+
+def made(tmp_path: Path, repeals: list[dict], stated: list[str], state: str = "in_force", begins: str = "2019-11-01, 2020-01-01, 2021-01-01", text: str = SECTION_22, markup: str = "") -> Build:
     path = tmp_path / "repeals.jsonl"
     path.write_text("".join(json.dumps(r) + "\n" for r in repeals), "utf-8")
-    build = Build([Input(name=name, path=str(path), **LOVTIDEND) for name in step.FORM_BASIS_REPEAL.sources])
+    packs = {"laws_pack": pack(tmp_path / "laws.tar.bz2", {"nl/nl-20190621-032.xml": markup} if markup else {}), "regulations_pack": pack(tmp_path / "regulations.tar.bz2", {})}
+    build = Build([Input(name=name, path=packs.get(name, str(path)), **LOVTIDEND) for name in step.FORM_BASIS_REPEAL.sources])
     build.add(DOCUMENT, [{"id": NEW, "title": TITLE, "short_title": "Statistikkloven", "date_in_force_raw": begins, "in_force_state": state}])
     build.add(SECTION, [{"id": "section:2019-06-21-32:kapittel-6-paragraf-2", "document_id": NEW, "number": "22", "text": text, "lovdata_url": "https://lovdata.no/lov/2019-06-21-32/§22"}])
     build.add(LINK, [{"id": f"link:{n}", "form_id": f"service:brreg:{n}", "to_document_id": d, "in_build": d == NEW} for n, d in enumerate(stated)])
@@ -55,6 +69,22 @@ def test_the_words_are_those_of_the_section_as_it_stands_today(tmp_path):
     assert row["act_in_force_on"] is None   # the header names three days, and which of them the repeal has is not known
     assert row["review_status"] == "unreviewed"
     assert {k: v for k, v in build.notes["form_basis_repeals"].items() if k != "is"} == {"documents_outside_the_packs": 2, "with_an_act_that_repeals_them": 1, "with_the_words_in_current_law": 1, "forms": 2}
+
+
+@pytest.mark.parametrize("name", ['<a href="lov/1989-06-16-54">{}</a>.', "<i>{}</i>.", '{}<sup class="footnotereference">1</sup>.'])
+def test_a_space_that_the_joining_of_the_markup_made_is_gone(tmp_path, name):
+    """The law graph joins the pieces of a section's text with a space; the act's file has none before the full stop (issue #1513)."""
+    cited = "lov 16. juni 1989 nr. 54 om offisiell statistikk"
+    markup = f'<article class="legalP">Fra samme tid oppheves {name.format(cited)}</article>'
+    [row] = made(tmp_path, [repeal(OLD, NEW, ANNOUNCED)], [OLD], text=f"Fra samme tid oppheves {cited} .", markup=markup).rows("form_basis_repeal")
+    assert (row["words"], row["section_id"] is not None) == (f"Fra samme tid oppheves {cited}.", True)
+
+
+def test_a_space_the_act_itself_has_is_kept():
+    words = "Lov A oppheves , og lov B ; og lov C ."
+    assert step.as_the_act_has_it(words, "Lov A oppheves , og lov B; og lov C .") == "Lov A oppheves , og lov B; og lov C ."
+    assert step.as_the_act_has_it(words, "Noe helt annet.") == words   # the place is not found: nothing is changed
+    assert step.as_the_act_has_it("… oppheves lov C .", "Fra nå oppheves lov C.") == "… oppheves lov C."
 
 
 def test_words_that_no_longer_stand_in_the_act_are_read_from_lovtidend(tmp_path):

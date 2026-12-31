@@ -210,4 +210,4 @@ def test_the_workflow_keeps_the_days_answers_outside_the_repository_and_asks_aga
     assert all(line.startswith("${{ runner.temp }}/store/") for line in save["with"]["path"].split("\n") if line)
     assert night["if"] == "github.event_name == 'schedule'" and 'OGL_STORE_DIR="$RUNNER_TEMP/store"' in make["run"]
     assert save["continue-on-error"] is True
-    assert {line.rsplit("/", 1)[1] for line in save["with"]["path"].split("\n") if line} == {"today", "ssb", "helsedirektoratet", "kartverket"}  # kartverket: in OGL_KEPT_DIR (issue #1071)
+    assert {line.rsplit("/", 1)[1] for line in save["with"]["path"].split("\n") if line} == {"today", "ssb", "helsedirektoratet", "kartverket", "kommune_outlook"}  # the last two: in OGL_KEPT_DIR (issue #1071, PR 1520)

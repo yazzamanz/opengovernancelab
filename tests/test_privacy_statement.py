@@ -100,9 +100,8 @@ def test_the_part_in_the_window_about_the_project_says_what_the_code_at_tvilling
     told = about[about.index('if (t === "personvern")'):about.index('if (t === "verktoy")')]
     assert '["personvern", "Personvern"]' in NEW["tvilling/rader.js"] and "forvaltningstvilling.no/#personvern" in told
     assert "ingen informasjonskapsler" in told and "lokale lagring" in told and "Ingen jurist har kontrollert den" in told
-    # What leaves the browser is told, and the pages there are not counted
-    assert all(words in told for words in ("offentlig sak på GitHub", "kommunen du har låst til", "Du deler en lenke", "IP-adressen", "telles ikke"))
-    assert "/api/teller" not in "".join(NEW.values())
+    # What leaves the browser is told, and so is the counting, with the reader's own no
+    assert all(words in told for words in ("offentlig sak på GitHub", "kommunen du har låst til", "Du deler en lenke", "IP-adressen", "Vi teller hvilke sider som åpnes", "ikke hvilken kommune du har valgt", "omCount()"))
     # The speed measurement is told only when its script is there
     assert '$("netlify-rum-container") &&' in told
     # «Slett alt» takes everything under the site's own names, stops the page from keeping it anew, and loads it again

@@ -169,12 +169,23 @@ def _named(values: list[Any], *names: str) -> list[str]:
     return [v if isinstance(v, str) else next((v[name] for name in names if v.get(name)), "") for v in values]
 
 
+def _form_basis(link: dict[str, Any]) -> list[Any]:
+    """A legal basis a form states, as ``_basis`` writes one. Where the document is not in the build (issue #1306), the name is the register's own, and a
+    seventh item follows: ``[address at Lovdata, repeal]``, the repeal being ``[act, act id, section number, words, in force on, address]`` or None."""
+    named = link["to_document_short_title"] or link["to_document_title"]
+    row = [key(link["to_document_id"]), link["section_number"], None, tail(link["to_id"]) if link["to_kind"] == "section" else None, named or link.get("title_as_written"), None]
+    if not named:
+        said = link.get("repeal")
+        row.append([link.get("target_url"), said and [said.get("act_short_title") or said.get("act_title"), said["act_id"], said.get("section_number") if said.get("section_id") else None,
+                                                      said["words"], said.get("act_in_force_on"), said.get("lovdata_url") if said.get("section_id") else None]])
+    return row
+
+
 def _forms(source: Source, drawn_of: dict[str, int]) -> list[dict[str, Any]]:
     links = defaultdict(list)
     for link in source.read("form_links.json"):
         if link["to_document_id"]:
-            links[link["form_id"]].append([key(link["to_document_id"]), link["section_number"], None, tail(link["to_id"]) if link["to_kind"] == "section" else None,
-                                           link["to_document_short_title"] or link["to_document_title"], None])
+            links[link["form_id"]].append(_form_basis(link))
     return [{"id": f["id"].split(":")[-1], "no": f["number"], "ask": f["asks_for"], "askw": f["asks_for_as_written"], "att": f["attachments"], "attw": f["attachments_as_written"],
              "who": f["audience_note"], "org": f["organisation_forms"], "ind": _named(f["industries"], "title"), "lang": f["languages"], "mp": f["minutes_paper"],
              "occ": [[o["kind"], o["application"] or o["event"], o["note"], o["gives"], o["times_per_year"], _named(o["deadlines"], "text", "name")] for o in f["occasions"]],

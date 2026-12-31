@@ -52,7 +52,7 @@ def run_check(versions: Path, laws: Path, packs: list[Path], out: Path) -> int:
     announced = printed.acts_in(packs)
     acts = {act: a.lines for act, a in announced.items()}
     by_ai = check.read_lines()
-    found = check.check(rows, acts, named, by_ai, about["as_of"])
+    found = check.check(rows, acts, named, by_ai, about["as_of"], {act: a.in_force for act, a in announced.items()})
     sections = sum(len(x["sections"]) for x in found["laws"].values())
     print(f"[lexifina] {len(rows)} changes: " + ", ".join(f"{k} {n}" for k, n in found["changes"].items()) + f"; {sections} sections pass, {len(found['held_back'])} reasons to hold one back")
     for h in found["held_back"]:

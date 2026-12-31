@@ -35,17 +35,19 @@ function readAs(services, q) {
   const said = tellingWords(q).filter(w => { const labels = services.map(t => t.label.toLowerCase()); return (ALSO_WRITTEN[w] || lineOf(w)) && labels.some(l => nameMeets(w, l)) && !labels.every(l => wordsIn(l).some(x => meets(w, x))); });
   return said.length ? el("p", { class: "soft" }, "Vi har selv koblet " + said.map(w => "«" + w + "»").join(" og ") + " til tjenester som heter noe annet. Koblingen er et utkast fra KI. ", notReviewed()) : null;
 }
-// A kommune is found by its whole name, or by the beginning of it from four letters on. SSB writes "Oslo - Oslove": each
+// A kommune is found by its number, by its whole name, or by the beginning of it from four letters on. SSB writes "Oslo - Oslove": each
 // part is a name. Inside a longer search only a name with a capital letter counts, for "time" and "hole" are words too.
 function kommunerFor(kommuner, q) {
-  const names = k => k.name.toLowerCase().split(" - ");
-  const whole = q.toLowerCase().replace(/(^|\s)kommune(n)?(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+  // Without the Norwegian letters too: «tromso», «alesund» and «aalesund»
+  const bare = w => w.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/aa/g, "a").normalize("NFD").replace(/\p{M}/gu, "");
+  const names = k => bare(k.name).split(" - ");
+  const whole = bare(q).replace(/(^|\s)kommune(n)?(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
   if (!whole) return [];
-  const exact = kommuner.filter(k => names(k).includes(whole));
+  const exact = kommuner.filter(k => k.code === whole || names(k).includes(whole));
   if (exact.length) return exact;
   const starts = whole.length >= 4 ? kommuner.filter(k => names(k).some(n => n.startsWith(whole))) : [];
   if (starts.length) return starts.slice(0, 5);
-  const capital = (q.match(/\p{Lu}[\p{L}-]+/gu) || []).map(w => w.toLowerCase());
+  const capital = (q.match(/\p{Lu}[\p{L}-]+/gu) || []).map(bare);
   return whole.includes(" ") ? kommuner.filter(k => names(k).some(n => capital.includes(n))) : [];
 }
 async function allKommuner(areas) {

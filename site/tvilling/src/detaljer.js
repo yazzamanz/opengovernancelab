@@ -134,6 +134,7 @@ function body2(r, whole, A, A1) {
       A.facts(r).map(([a, b]) => el("li", {}, el("span", { class: "soft" }, asShown(a) + ": "), b)),
     ),
   );
+  if (r.pay?.[2]?.length) H.push(payBox(r, whole));
   const why = whyOf(r);
   if (why.length)
     H.push(

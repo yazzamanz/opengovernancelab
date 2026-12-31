@@ -226,7 +226,7 @@ def test_the_quoted_rules_and_coming_wordings_stand_in_the_pinned_pack():
             coming.extend((section_id, words) for words in rest)
     quotes = coming_quotes()
     # Pinned, so that a rule the reader above misses, or one that is taken away, is seen. Change the numbers with the rules.
-    assert (len(current), len(coming), len(quotes)) == (26, 2, 4)
+    assert (len(current), len(coming), len(quotes)) == (30, 2, 4)
     # The amending act is read for § 21-12 only: a coming wording for another section needs its own act read here.
     assert {section_id for section_id, _ in coming} == {SECTION_21_12}
     assert {(document, section) for document, section, _ in quotes} == {(f"LOV-{FOLKETRYGDLOVEN}", "21-12")}
@@ -370,3 +370,42 @@ def test_the_workbench_says_that_asking_for_reasons_stops_the_deadline_for_a_pla
     rules = run("CITIZEN_OWN_RULES['service_type:barnehageplass'].rules")
     (stop,) = [r for r in rules if "avbryter fristen" in r[1]]
     assert stop[0] == "section:2005-12-16-1477:paragraf-10" and stop[1].endswith("Ny frist løper fra det tidspunkt søkeren har mottatt begrunnelsen.") and stop[2].startswith("Ber du om begrunnelse, stopper fristen.")
+
+
+# --- one who writes for another person (issue #997) ---------------------------------------------------------------------------
+
+def letter(state: str, rights=()) -> str:
+    return run(f"L.textOf(m, {{ ...s('2026-12-03'), want: 'Plass', because: 'Behovet', {state} }}, '2026-12-10').map(b => (b.label ? b.label + ': ' : '') + b.text).join('\\n')", rights)
+
+
+def test_a_letter_written_for_another_person_is_in_the_representatives_voice():
+    """The letter says whom it is for, has the fullmakt, and never the line of one who only has a helper."""
+    said = letter("forOther: true, helper: true", [SOCIAL])
+    assert "Jeg klager på vegne av [navn på den saken gjelder] på vedtaket om «Prøvetjeneste»." in said
+    assert "Jeg har fullmakt fra [navn på den saken gjelder]. Fullmakten ligger ved." in said
+    assert "Jeg har en som hjelper meg" not in said and "Jeg klager på vedtaket om" not in said and "når jeg fikk vedtaket" not in said
+    assert "«Fullmektig som ikke er advokat, skal legge frem skriftlig fullmakt.»" in said and "«være undertegnet av klageren eller hans fullmektig»" in said
+    assert "skriv under med ditt eget navn. Legg ved skriftlig fullmakt hvis du ikke er advokat." in said
+    plain = letter("helper: true", [SOCIAL])   # without the choice the letter is as before
+    assert "Jeg har en som hjelper meg i saken." in plain and "Jeg klager på vedtaket om «Prøvetjeneste»." in plain and "på vegne av" not in plain and "§ 32" not in plain
+
+
+def test_a_health_service_has_the_third_paragraph_of_7_2_word_for_word_and_nothing_on_who_may_decide():
+    quote = ("«Pasientens eller brukerens representant etter første ledd er den som har fullmakt til å klage på pasientens eller brukerens vegne, "
+             "eller som har beslutningskompetanse på pasientens eller brukerens vegne etter kapittel 4»")
+    said = letter("forOther: true", [HEALTH])
+    assert "pasient- og brukerrettighetsloven § 7-2 tredje ledd: " + quote in said
+    assert said.count("beslutningskompetanse") == 1 and "pårørende" not in said.lower()   # only the law's own words
+    assert "Den sier ikke hvem som kan klage for en annen uten fullmakt." in said
+    assert "§ 7-2 tredje ledd" not in letter("forOther: true", [SOCIAL]) and "§ 7-2 tredje ledd" not in letter("helper: true", [HEALTH])
+
+
+@pytest.mark.parametrize(("way", "words"), [("ask", "Jeg ber på vegne av [navn på den saken gjelder] om veiledning"), ("when", "Jeg skriver på vegne av [navn på den saken gjelder], som venter på svar"),
+                                           ("reasons", "Jeg ber på vegne av [navn på den saken gjelder] om å få begrunnelsen"), ("access", "Jeg ber på vegne av [navn på den saken gjelder] om å få se dokumentene")])
+def test_every_kind_of_letter_can_be_written_for_another_person(way: str, words: str):
+    said = letter(f"forOther: true, choice: {json.dumps(way)}", [SOCIAL])
+    assert words in said and "saken min" not in said and "Fullmakten ligger ved." in said and "§ 32" not in said
+
+
+def test_the_page_offers_the_choice_and_keeps_it_with_the_rest_of_what_the_reader_filled_in():
+    assert 'tick("Jeg skriver for en annen og har fullmakt. Skriv teksten slik", () => ui.s.forOther' in PAGE and "forOther: false" in PAGE

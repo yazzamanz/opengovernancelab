@@ -66,7 +66,29 @@ const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(
     /^(lov|forskrift)\/(200[1-9]|20[1-9]\d)-/.test(actKey(h)) && !["forskrift/2020-06-22-2122", "forskrift/2013-10-15-1214"].includes(h)
       ? "https://lovdata.no/dokument/LTI/" + actKey(h)
       : null,
-  dn = (s) => (/^\d{4}-\d\d-\d\d$/.test(s || "") ? say(num(s)) : s || "");
+  dn = (s) => (/^\d{4}-\d\d-\d\d$/.test(s || "") ? say(num(s)) : s || ""),
+  // A deadline as Oppgaveregisteret writes it is month and day: "03-01" is 1. mars (issue #1306). Anything else stands as it is written.
+  dayMonth = (s) => {
+    const m = /^(\d\d)-(\d\d)$/.exec(s || "");
+    return m && M[m[1] - 1] ? +m[2] + (EN ? " " : ". ") + M[m[1] - 1] : s;
+  },
+  // Less than once a year is said in years, as the old page does (timesWords in site/portal/src/lists.js): 0.2 is «omtrent hvert 5. år».
+  timesAYear = (t) => (t === 1 ? "én gang i året" : t > 1 ? nf(t) + " ganger i året" : "omtrent hvert " + Math.round(1 / t) + ". år"), // 1 / t is over 1 here, so the rounding never makes nought of it
+  // What an act says in its own words of a stated basis it repeals, as the old page says it (repealSaid in site/portal/src/lists.js).
+  // rp is [act, act id, section number, words, in force on, address]; the day is the act's own, and is told only when the build knows it.
+  goneSaid = ([name, act, sec, words, on]) => {
+    const law = actKey(act).startsWith("lov/"),
+      a = (name || "").replace(/(\p{L}{5})\.$/u, "$1") + " (" + act2(act).replace(/^./, (c) => c.toLowerCase()) + ")";
+    return (
+      (sec ? parN(sec) + " i " + a : a + " i Norsk Lovtidend") +
+      " sier: «" +
+      words +
+      "»" +
+      (/[.!?]$/.test(words) ? " " : ". ") +
+      (on ? (law ? "Loven " : "Forskriften ") + (num(on) > TODAY ? "trer" : "trådte") + " i kraft " + dn(on) + "." : "Vi vet ikke når opphevingen gjelder fra.")
+    );
+  },
+  goneUrl = ([, act, sec, , , url]) => (sec && url) || ltUrl(actKey(act)) || "https://lovdata.no/" + actKey(act);
 const linesOf = (t) => (t || "").split("\n").filter(Boolean),
   marked = (t, q) => {
     const s = (q || "").trim(),
@@ -104,6 +126,23 @@ function parBox(L, s, q, h = "h4") {
           s[6].map((n) => el("p", { class: "soft", lang: langOf(n) }, n)),
         )
       : null,
+  );
+}
+/* A legal basis a form states whose document is not in our data (issue #1306): the name as the register writes it, the address the register's
+   code gives at Lovdata, and what an act says of a repeal. A program found the repeal, and nobody has reviewed it; the words say so where they stand. */
+function goneBox(ref, start) {
+  const [, n, , , nm, , [url, rp]] = ref;
+  return el(
+    "details",
+    { class: "ref", open: start ? "" : null },
+    el("summary", {}, el("b", {}, [nm, parN(n)].filter(Boolean).join(" ")), el("span", { class: "soft" }, " ikke i dataene våre")),
+    el(
+      "div",
+      {},
+      el("p", { class: "soft" }, "Teksten er ikke i dataene våre. Navnet er det Oppgaveregisteret skriver."),
+      rp ? el("p", {}, el("b", {}, "Funnet av et program. Ikke validert. "), goneSaid(rp), " ", out(goneUrl(rp), "Les hos Lovdata")) : null,
+      url ? el("p", {}, out(url, "Åpne adressen hos Lovdata")) : null,
+    ),
   );
 }
 /* A reference to a section: open it, and the words are there. */

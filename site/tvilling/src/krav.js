@@ -52,7 +52,7 @@ function kravRows() {
   const D = DATA.docs,
     dep = (i) => (i == null ? -1 : D[i][2]),
     law = (i) => (i == null ? null : lawN2(D[i][0])),
-    row = (x) => ({ hits: [], changed: null, size: 1, still: 1, places: null, ...x, base2: x.l == null ? [] : [x.l], dep: x.dep ?? dep(x.l), color: KRK[x.kind][1] }),
+    row = (x) => ({ hits: [], changed: null, size: 1, still: 1, places: null, ...x, base: x.l == null ? [] : [x.l], dep: x.dep ?? dep(x.l), color: KRK[x.kind][1] }),
     // The section at Lovdata, as the law's own window links to it
     url = (i, s) => (i == null ? null : hrefs(D[i])[1] + (s && /^\d/.test(s) ? "/%C2%A7" + encodeURIComponent(s) : ""));
   return [
@@ -283,7 +283,7 @@ function kravSurface() {
         ["Funnet av", r.prog ? "et program. Ikke validert" : null],
         ["Vedtatt i", r.act && out(r.act[2], r.act[1])],
       ].filter((f) => f[1]),
-    lists: (r) => [["Loven", r.base2.map((i) => surf("tvillingen").rows[i])]],
+    lists: (r) => [["Loven", r.base.map((i) => surf("tvillingen").rows[i])]],
     mark: ["KI har skrevet kravene med egne ord", "KI har lest lovene, lovforslagene og rundskrivene og skrevet hva som kreves. Sitatene og lenkene er kildenes egne.", ...krMark("d")],
     actions: [
       {

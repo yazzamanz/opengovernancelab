@@ -9,7 +9,7 @@ workflow for its ``--before``: it fetches the file the workflow keeps, checks th
 than ``OLD_DAYS``, and asks no site for anything.
 
 LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
-address but Lovdata's with the places that carry it. That file names the parts the list is in (issue #1049). They are read from the folder
+address but those the project made at Lovdata, with the places that carry it. That file names the parts the list is in (issue #1049). They are read from the folder
 ``outside_links`` beside it, and when there is none, from the site in ``--site`` or in the environment's ``SITE``, which the workflow
 sets. A part that is missing or is another than the file names stops the check. Each address is asked once, and two files are written in FOLDER:
 
@@ -32,8 +32,10 @@ five seconds and has thousands. So no new address is asked after ``--minutes``. 
 addresses it does not have are asked first, then those asked longest ago, and an address that is not reached keeps its record
 from before, with its own day. One that has never been reached has no record.
 
-**What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there; the list does
-not have its addresses. regjeringen.no is not asked either: rule 2 leaves it to the connector.
+**What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there. The list has the addresses
+at Lovdata that a form, a register or a text gives, but not those the project makes for each section (issue #505); each is only
+held against the forms Lovdata uses and against the documents in the export, and ``why`` says what it found. regjeringen.no is
+not asked either: rule 2 leaves it to the connector.
 
 **The verdicts** (the same words as QA's checker):
 
@@ -85,7 +87,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core" / "publish"))
 
-from ogl_publish.outsidelinks import Link, host_of, is_under, read  # noqa: E402
+from ogl_publish.outsidelinks import Link, has_lovdata_form, host_of, is_under, read  # noqa: E402
 
 AGENT = "opengovernancelab-linkcheck"
 USER_AGENT = f"{AGENT}/1.0 (+https://github.com/yazzamanz/opengovernancelab)"
@@ -121,7 +123,7 @@ def why_never(url: str) -> str | None:
     if parts.scheme.lower() not in ("http", "https") or not host:
         return "not a web address"
     if is_under(host, "lovdata.no"):
-        return "lovdata.no is not asked by a program"
+        return "lovdata.no is not asked by a program; the address " + ("has a form Lovdata uses" if has_lovdata_form(url) else "does not have a form Lovdata uses")
     if is_under(host, "regjeringen.no"):
         return "regjeringen.no is not asked by this program"
     try:
@@ -398,7 +400,8 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
                 "names_the_form": names_a_form(link.forms, f"{title} {text}") if link.forms and text is not None and verdict == "ok" else None, "why": why}
 
     if never := why_never(whole(link.url)):
-        return found("skipped", never)
+        document = {None: "", True: "; the document it names is in the data", False: "; the document it names is not in the data, which does not say that the address is wrong"}
+        return found("skipped", never + document[link.in_data])
     try:
         steps = 0
         while True:

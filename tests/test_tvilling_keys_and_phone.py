@@ -160,12 +160,12 @@ def test_on_a_small_window_every_surface_has_a_way_in_and_the_details_come_into_
     page = tmp_path / "small.html"
     page.write_text(f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>{style}</style><body><div id=app class=det>
 <nav id=top><div class=brand><a class=code href="#"><svg class=kim></svg></a><a class=name href="#">Forvaltningstvilling</a></div><button type=button id=mny popovertarget=navm>Meny</button>{row}<span></span>
-<div class=tr><button id=fbb type=button>i</button><button id=omb type=button>i</button><a class=lang href="#">i</a><button id=dn type=button title="Bytt til mørk visning">i</button></div></nav>
+<div class=tr><button id=topq type=button>i</button><button id=fbb type=button>i</button><button id=omb type=button>i</button><a class=lang href="#">i</a><button id=dn type=button title="Bytt til mørk visning">i</button></div></nav>
 <aside id=rail style="height:600px"></aside><section id=time style="height:92px"></section><main id=stage></main><aside id=det style="height:700px"><h2>En lov</h2></aside><section id=tab style="height:560px"></section></div>
 <nav id=navm popover></nav>""", "utf-8")
     code = """window.$ = (id) => document.getElementById(id); window.clamp = (v, a, b) => Math.min(b, Math.max(a, v)); window.NAV = NAMES.map((n) => [n, [n.toLowerCase()]]); window.navGo = (w) => (window.went = w);
 window.el = (t, a, ...k) => { const n = document.createElement(t); for (const x in a) x.startsWith("on") ? (n[x] = a[x]) : n.setAttribute(x, a[x]); n.append(...k); return n; };
-""".replace("NAMES", json.dumps(names)) + _part_of("samme-tid.js", "function navFit() {", 'let fq = "";') + _part_of("detaljer.js", "function seeDet() {", "\nfunction body(") + """
+""".replace("NAMES", json.dumps(names)) + _part_of("samme-tid.js", "function navFit() {", 'let fq = "",') + _part_of("detaljer.js", "function seeDet() {", "\nfunction body(") + """
 Object.assign(window, { navFit, menuFill, menuPlace, seeDet });""" + _part_of("om.js", '  $("navm").onbeforetoggle', "  // A press outside")
     said = _run("const PAGE = " + json.dumps(page.as_uri()) + ", NAMES = " + json.dumps(names) + ", CODE = " + json.dumps(code) + ";" + SMALL)
     for width in ("320", "390", "768"):

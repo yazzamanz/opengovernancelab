@@ -248,3 +248,57 @@ def test_the_line_about_services_elsewhere_opens_tjenester_with_the_search():
     assert '" under Tjenester, ikke i denne tabellen. "' in line and "toServices(S.q)" in line
     assert 'location.hash = "tjenester"' in line and line.index("clearAll();") < line.index("S.q = q;"), "no filter there hides them"
     assert "...elsewhereLine()," in table
+
+
+# krav.js: a demand keeps the number of its law as l, and the documents it rests on as base, as every other row does
+DEMANDS = [{"id": "krd0", "kind": 0, "name": "Kontrollere langvarige vedtak", "l": 0, "base": [0], "law": "Barnehageloven", "area3": "Barnevern", "words": "Nemnda skal kontrollere"},
+           {"id": "krr0", "kind": 4, "name": "Planbehandling", "l": None, "base": [], "by": "Statistisk sentralbyrå"}]
+
+
+def _names(q: str, rows: list[Any]) -> list[str]:
+    then = f"console.log(JSON.stringify({{ n: {json.dumps(rows)}.filter(finder(S.q)).map((r) => r.name) }})); process.exit(0);"
+    return _search(q, then=then)["n"]
+
+
+@pytest.mark.parametrize("q, found", [("barnevern", ["Kontrollere langvarige vedtak"]), ("bhl", ["Kontrollere langvarige vedtak"]),
+                                      ("nemnda", ["Kontrollere langvarige vedtak"]), ("sentralbyrå", ["Planbehandling"]), ("Bergen", [])])
+def test_a_demand_from_the_state_is_found_and_the_search_does_not_stop(q: str, found: list[str]):
+    # On 31 December 2026 every search on «Statens krav» stopped: the rows said base2, which is services, and held the numbers of documents
+    assert _names(q, DEMANDS) == found
+
+
+def test_the_demands_name_their_law_as_documents_and_not_as_services():
+    code = (SRC / "krav.js").read_text("utf-8")
+    assert "base2" not in code and "base: x.l == null ? [] : [x.l]" in code
+
+
+KOMMUNER = [["0301", "Oslo - Oslove", "Oslo", 728714, 0], ["4601", "Bergen", "Vestland", 294860, 0], ["3322", "Nesbyen", "Buskerud", 3200, 0],
+            ["3320", "Flesberg", "Buskerud", 2790, 0], ["5501", "Tromsø", "Troms", 79943, 0], ["1121", "Time", "Rogaland", 20000, 0],
+            ["1507", "Ålesund", "Møre og Romsdal", 58000, 0], ["1515", "Herøy (Møre og Romsdal)", "Møre og Romsdal", 9000, 0], ["1818", "Herøy (Nordland)", "Nordland", 1900, 0]]
+
+
+def _places(q: str) -> list[str]:
+    then = f"DATA.kom = {{ rows: {json.dumps(KOMMUNER)} }}; console.log(JSON.stringify({{ n: placesIn(S.q).map((p) => p.code || p.fylke) }})); process.exit(0);"
+    return _search(q, then=then)["n"]
+
+
+@pytest.mark.parametrize("q, places", [
+    ("Bergen", ["4601"]), ("bergen kommune", ["4601"]), ("4601", ["4601"]), ("berg", ["4601"]), ("barnehage i Bergen", ["4601"]), ("Oslo", ["0301"]),
+    ("tromso", ["5501"]), ("aalesund", ["1507"]), ("Herøy", ["1515", "1818"]), ("vestland", ["Vestland"]), ("time", ["1121"]), ("sykehjem i Time", ["1121"]),
+    ("en time i uken", []), ("barnehage", []), ("kommune", []), ("os", []), ("", []),
+])
+def test_a_search_that_names_a_kommune_or_a_fylke_offers_it(q: str, places: list[str]):
+    assert _places(q) == places
+
+
+def test_the_kommune_whose_name_begins_with_the_search_comes_first():
+    rows = [{"level": "k", "code": c, "name": n, "fylke": f} for c, n, f, *_ in KOMMUNER]
+    then = f"const K = {json.dumps(rows)}.filter(finder(S.q)), rk = ranker(S.q); console.log(JSON.stringify({{ n: K.sort((a, b) => rk(a) - rk(b)).map((r) => r.name) }})); process.exit(0);"
+    assert _search("berg", then=then)["n"] == ["Bergen", "Flesberg"]
+    assert _search("4601", then=then)["n"] == _search("bergen kommune", then=then)["n"] == ["Bergen"]
+    assert _search("tromso", then=then)["n"] == ["Tromsø"]
+
+
+def test_the_line_with_the_place_stands_first_beside_the_search():
+    table = (SRC / "tabell.js").read_text("utf-8")
+    assert table.index("...placeLine(),") < table.index("...elsewhereLine(),") and "lockTo(x.code)" in table and "toFylke(x.fylke)" in table

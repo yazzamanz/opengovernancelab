@@ -151,7 +151,11 @@ YEARS = {
     # the years Statistics Norway gives a low and a high alternative for
     "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
     "analyse-flater.js": set(),
+    # the classes of the year a rule was made, and the first and last of the three years of Statistics Norway's occupations
+    "analyse-variabler.js": {'"Før 1980"', '"1980–1999"', '"2000–2009"', '"2010–2019"', '"2020 eller senere"', '"Endring i lønnskostnad fra 2023 til 2025"'},
     "analyse-flater-figur.js": set(),
+    "analyse-velg.js": set(),
+    "analyse-kommune.js": {'"2040"'},   # the year ahead the divisions and the questions look to
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -167,7 +171,7 @@ YEARS = {
     "liv-hjelp.js": {f'"{law}"' for law in ("f1997-04-15-318", "f1997-04-15-320", "f1997-04-15-322", "f1997-04-18-337", "f2011-12-16-1256", "f2014-05-16-648", "f2014-06-25-865", "f2016-03-18-264")},
     "liv-sykt.js": {f'"{law}"' for law in ("l1997-02-28-19", "l2011-06-24-30", "l1999-07-02-63", "l1999-07-02-64", "f2015-06-25-793", "f2011-12-16-1256", "f2003-03-07-290")},
  "liv.js": {'"http://www.w3.org/2000/svg"'},
-    "verktoy.js": set(),
+    "verktoy.js": set(), "telling.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
@@ -191,7 +195,7 @@ YEARS = {
         '"18–66 år i 2040"', '"28. desember 2026"', '"30. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
-NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
+NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"], "analyse-variabler.js": ["1979", "1999", "2009", "2019", "1999", "2023", "2025"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
 BY = 'const bY = (text) => text .replaceAll("{Y}", DATA.money.years.at(-1)) .replaceAll("{Y-1}", DATA.money.years.at(-1) - 1) .replaceAll("{EU}", () => euFrom()) .replaceAll("{ROBEK}", () => (rbOn() ? "ROBEK per " + rbOn() : "ROBEK"));'
 
@@ -703,7 +707,7 @@ SAID = {
     "roller.js": 4,
     "samme-tid.js": 3,
     "tilstand.js": 1,
-    "trykk.js": 2,
+    "trykk.js": 3,  # and the box of the budget posts tied to a law (issue #1309)
     "vindu-innhold.js": 7,
     "vindu-ramme.js": 2,
 }

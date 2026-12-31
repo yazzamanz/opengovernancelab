@@ -40,16 +40,43 @@ async function lawDecisionsView() {
   foot(body);
   hearingsNow(answer, false).catch(error => { if (!error || !error.failed) throw error; });   // the menu still leads there
 }
+// What one act changes, under the act on the page of its law decision (issue #1002): the sections Lovdata's notes say it will change, with the day, and the
+// sections whose note names it as the last act that changed them. `coming` is the entries of /coming-changes for the act, `changed` the rows of /changed-sections.
+// Both are read from Lovdata's notes, so a section the act changes without a note under it is not here, and the page says so.
+function actChanges(coming, changed) {
+  const DOES = { change: "endres", add: "er ny", repeal: "oppheves", heading: "får ny overskrift", starts: "begynner å gjelde", starts_in_part: "får flere deler som begynner å gjelde", ends: "slutter å gjelde" };
+  const and = list => list.flatMap((x, i) => [i ? (i === list.length - 1 ? " og " : ", ") : "", x]), name = p => p.number ? sectionName(p.number) : p.part || "hele dokumentet";
+  const ahead = coming.map(e => ({ e, parts: e.parts.filter(p => DOES[p.change]) })).filter(x => x.parts.length).sort((x, y) => (x.e.date || "9999").localeCompare(y.e.date || "9999"));
+  const when = (e, parts) => !e.date ? (parts.some(p => p.timing === "not_decided") ? ". Datoen er ikke bestemt" : ". Lovdata oppgir ikke når") : (parts.every(p => p.timing === "effect") ? " med virkning fra " : " fra ") + day(e.date);
+  // A section that stands in the first list is not said twice: its note names the act already, though the change does not apply yet.
+  const said = new Set(ahead.flatMap(x => x.parts.map(p => p.section_id)));
+  const byDocument = new Map(); for (const r of changed) if (!said.has(r.section_id)) byDocument.set(r.document_id, [...(byDocument.get(r.document_id) || []), r]);
+  if (!ahead.length && !byDocument.size) return null;
+  const SHOWN = 12;
+  return el("div", { class: "act-changes" },
+    ahead.length ? [el("p", {}, el("strong", {}, "Endringer som ikke gjelder ennå")), el("ul", {}, ahead.map(({ e, parts }) => el("li", {}, link("document/" + enc(e.document_id), docName(e.title, e.short_title)), ": ",
+      Object.keys(DOES).filter(c => parts.some(p => p.change === c)).flatMap((c, i) => [i ? ", " : "", and(parts.filter(p => p.change === c).map(p => p.section_id ? link("section/" + enc(p.section_id), name(p)) : name(p))), " " + DOES[c]]),
+      when(e, parts), ". ", link("kommende-endringer/alle/" + enc(e.document_id) + "/" + enc(e.date || ""), "Se hva som endres"), ".")))] : null,
+    byDocument.size ? [el("p", {}, el("strong", {}, "Paragrafer der Lovdatas note nevner loven som siste endring")), el("ul", {}, [...byDocument.values()].map(rows => el("li", {}, link("document/" + enc(rows[0].document_id), docName(rows[0].title, rows[0].short_title)), ": ",
+      and(rows.slice(0, SHOWN).map(r => link("section/" + enc(r.section_id), sectionName(r.number)))), rows.length > SHOWN ? " og " + number(rows.length - SHOWN) + " til" : "", ".")))] : null,
+    el("p", { class: "soft" }, "Lest fra Lovdatas noter under paragrafene. En paragraf uten note om loven er ikke med."));
+}
 async function lawDecisionView(id) {
   const movedOn = pageWatch();
   const body = await api("/law-decisions/" + enc(id));
+  if (movedOn()) return;
+  // Both lists come in pages and have no question by act, so they are read whole. A list that is not in the build leaves the acts as they were.
+  const whole = async (path, params) => { const rows = []; for (let after = null, first = true; first || after; first = false) { const b = await api(path, { ...params, limit: 200, after }); rows.push(...b.data); after = b.page.next_after; } return rows; };
+  const ids = body.data.acts.map(a => a.act_id);
+  const [comingRows, changedRows] = ids.length ? await Promise.all([whole("/coming-changes", {}).catch(notThere), whole("/changed-sections", { kind: "law" }).catch(notThere)]) : [null, null];
   if (movedOn()) return;
   const d = body.data, words = decisionWords(d.law_decision_id);
   visit(words);
   const act = a => el("li", {}, a.in_build ? link("document/" + enc(a.act_id), a.title || actWords(a.act_id.replace(/^law:/, "lov/"))) : (a.title || actWords(a.act_id.replace(/^law:/, "lov/"))),
     el("span", { class: "tag", style: "margin-left:8px" }, actWords(a.act_id.replace(/^law:/, "lov/"))),
     el("div", { class: "soft" }, a.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]), a.proposed_by ? " · fremmet av " + a.proposed_by : "",
-      a.in_build ? "" : " · loven er ikke blant gjeldende lover i dataene (en endringslov står ikke der)"));
+      a.in_build ? "" : " · loven er ikke blant gjeldende lover i dataene (en endringslov står ikke der)"),
+    actChanges((comingRows || []).filter(e => e.act_id === a.act_id), (changedRows || []).filter(r => r.act_id === a.act_id)));
   const vote = v => el("li", {}, v.topic || "Votering uten oppgitt tema",
     el("span", { class: "tag" + (v.adopted ? " ok" : ""), style: "margin-left:8px" }, v.adopted === null ? "utfall ikke oppgitt" : v.adopted ? "vedtatt" : "ikke vedtatt"),
     el("div", { class: "soft" }, v.votes_for === null || v.votes_against === null ? "Stortinget oppgir ingen tall for denne voteringen."
@@ -126,7 +153,7 @@ async function changesView() {
       link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), ". ", link("kommende-endringer/alle", "Se det som er vedtatt, men ennå ikke gjelder"), "."),
     feeds.length ? el("p", {}, el("strong", {}, "Følg med: "), "listen finnes som feed (Atom) du kan abonnere på i et feed-program: ",
       feeds.map((f, i) => [i ? " · " : "", el("a", { href: f, type: "application/atom+xml" }, feedWords[f] || f)]),
-      ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på.") : null,
+      ". Feeden oppdateres når et nytt bygg legges ut, og sier ikke hva en endring gikk ut på. Endringer som er vedtatt, men ennå ikke gjelder, er ikke med i feeden.") : null,
     wrap, caveats(body));
   foot(body);
 }

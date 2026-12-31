@@ -4,6 +4,9 @@ const ANAX = [
     ["tid", "Tid"],
     ["fylke", "Fylke"],
     ["str", "Størrelse på kommunen"],
+    ["vekst", "Folketallet framover"],
+    ["robek", "ROBEK"],
+    ["del", "Landsdel"],
     ["rad", "Alle kommunene på rad"],
     ["sted", "Sted på kartet"],
   ],
@@ -14,6 +17,8 @@ const ANAX = [
     [50000, "20 000–49 999"],
     [Infinity, "50 000 og flere"],
   ],
+  /* Of the ways to divide, those that put the kommuner in groups */
+  ANAGRP = ["fylke", "str", "vekst", "robek", "del"],
   /* What each figure is called, and why it is the one that suits */
   ANAFIG = {
     punkt: ["Punktdiagram", "To tall mot hverandre vises best som punkter, ett for hver kommune."],
@@ -35,12 +40,12 @@ function figsFor(q) {
   if (q.x === "sted") return ["kart"];
   if (q.mix) {
     if (q.x === "tid") return q.years > 1 ? ["areal", "kake"] : ["kake", ...(q.money && q.one ? ["trapp"] : [])];
-    if (q.x === "fylke" || q.x === "str") return ["stabel"];
+    if (ANAGRP.includes(q.x)) return ["stabel"];
     if (q.x === "rad") return ["kake", ...(q.money && q.one ? ["trapp"] : [])];
     return ["punkt"];
   }
   if (q.x === "tid") return q.years > 1 ? (q.date ? ["linje"] : ["linje", "stolper"]) : q.date ? ["fordeling", "rang"] : ["rang", "fordeling"];
-  if (q.x === "fylke" || q.x === "str") return q.date ? ["prikker"] : ["stolper", "prikker"];
+  if (ANAGRP.includes(q.x)) return q.date ? ["prikker"] : ["stolper", "prikker"];
   if (q.x === "rad") return q.date ? ["fordeling"] : q.unsure || q.n <= RANKMAX ? ["rang", "fordeling"] : ["fordeling", "rang"];
   return q.date ? ["punkt"] : ["punkt", "stolper"];
 }

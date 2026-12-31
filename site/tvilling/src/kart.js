@@ -462,9 +462,10 @@ function readBase(B) {
 }
 function goTo(w) {
   if (!MAP?.names || !w) return;
-  const q = w.trim().toLowerCase(),
-    n = MAP.names.find((n) => n[0].toLowerCase() === q) || MAP.names.find((n) => n[0].toLowerCase().startsWith(q));
-  if (!n) return;
+  const q = bare(w.trim()),
+    n = MAP.names.find((n) => bare(n[0]) === q) || MAP.names.find((n) => bare(n[0]).startsWith(q));
+  if (!q) return;
+  if (!n) return toast("Vi fant ikke «" + w.trim() + "» på kartet.");
   if (!cam) {
     S.city = "";
     setMeasure("old");

@@ -761,9 +761,10 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "kommune-spending") {  // each kommune's net expenditure on some KOSTRA functions together
     const all = await file("kommune_spending.json").catch(missing("Dette bygget har ikke hver kommunes utgifter")), functions = [...new Set(String(params.functions || "").split(",").filter(Boolean))];
-    const unknown = functions.filter(f => !all.functions[f]);
+    const held = { ...all.functions, ...(all.beside || {}) };   // `beside` has the functions no service names, such as administration (issue #1507)
+    const unknown = functions.filter(f => !held[f]);
     if (!functions.length || unknown.length) throw new Error("Vi har ikke tall for funksjonen " + unknown.join(", "));
-    const rows = all.kommuner.map(([region_code, region_name, residents], i) => { const figures = functions.map(f => all.functions[f][i]), has = figures.filter(f => f !== null);
+    const rows = all.kommuner.map(([region_code, region_name, residents], i) => { const figures = functions.map(f => held[f][i]), has = figures.filter(f => f !== null);
       return { region_code, region_name, residents, net: has.length ? has.reduce((a, b) => a + b, 0) : null, without: figures.length - has.length }; });
     return envelope(rows, "kommune_spending", { functions, year: all.year, residents_year: all.residents_year, unit: all.unit });
   }

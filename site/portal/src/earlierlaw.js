@@ -26,10 +26,12 @@ function earlierLaw(kept) {
   const versions = kept.versions, newest = versions[versions.length - 1], times = earlierTimes(versions, kept.gaps), first = versions[0], known = times.filter(t => t.version).length;
   const moved = kept.formerly.map(f => f.day), another = t => moved.some(d => t.to <= d);   // the rule that has the number now came to it on that day: what stood there before is another rule
   const span = t => day(t.from) + " til og med " + day(dayBefore(t.to));
-  const made = v => v.acts.length === 1 && v.acts[0] === kept.document_id.slice(4) ? ["Slik sto den i loven da den begynte å gjelde (", actLink(v.acts[0]), ")."] : ["Kom med ", v.acts.map((a, i) => [i ? i === v.acts.length - 1 ? " og " : ", " : "", actLink(a)]), "."];
+  // An act that took effect before the day it is dated says so itself, and Lovdata's note gives the same day (issue #1142).
+  const backInTime = v => v.dated ? " Endringen gjelder fra " + day(v.from) + ", altså fra før loven som ga den. Loven er datert " + day(v.dated) + " og sier selv at den trer i kraft " + day(v.from) + "." : "";
+  const made = v => [...(v.acts.length === 1 && v.acts[0] === kept.document_id.slice(4) ? ["Slik sto den i loven da den begynte å gjelde (", actLink(v.acts[0]), ")."] : ["Kom med ", v.acts.map((a, i) => [i ? i === v.acts.length - 1 ? " og " : ", " : "", actLink(a)]), "."]), backInTime(v)];
   const now = !kept.newest_is_today ? ["Den siste ordlyden " + (ours ? "vi har her" : "Lexifina har") + ", gjaldt fra " + day(newest.from) + ". Den er endret etter det, se «Hva som er endret i teksten»."]
     : !kept.in_force ? ["Paragrafen gikk ut " + day(newest.from) + "."]
-    : versions.length === 1 ? ["Ordlyden har vært den samme siden " + day(newest.from) + "."] : ["Dagens ordlyd har stått siden " + day(newest.from) + ". ", made(newest)];
+    : versions.length === 1 ? ["Ordlyden har vært den samme siden " + day(newest.from) + "." + backInTime(newest)] : ["Dagens ordlyd har stått siden " + day(newest.from) + ". ", made(newest)];
   now.push(byAiToo({ ...newest, gone: !kept.in_force }, kept.read_by));
   const someByAi = kept.no_new_wording.length || versions.some(v => v.found === "read");
   return el("details", { class: "lawtext earlierlaw" }, el("summary", {}, times.length ? "Hva paragrafen sa før (" + number(known) + " " + (known === 1 ? "tidligere ordlyd" : "tidligere ordlyder") + ")" : "Ordlyden er den samme siden " + day(newest.from)),

@@ -565,7 +565,8 @@ function livTies(id, add) {
   if (!hasLife()) return;
   const n = +id.slice(1),
     order = LIV.map((_, i) => i).sort((a, b) => LIV[a].a - LIV[b].a),
-    near = (a) => SEG.findIndex((s) => a >= s[2] && a <= s[3]);
+    // The phase an age is in. Some events have an age with a half year (5,5), between the last whole year of one phase and the first of the next
+    near = (a) => SEG.findLastIndex((s) => a >= s[2]);
   if (id[0] === "h") {
     const e = LIV[n],
       f = evFlow(n),

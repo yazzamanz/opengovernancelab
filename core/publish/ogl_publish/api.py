@@ -2237,13 +2237,13 @@ def consequence_caveats() -> tuple[str, ...]:
 
 
 def kommune_spending(request: Request) -> Answer:
-    """What each kommune spent on some KOSTRA functions together."""
+    """What each kommune spent on some KOSTRA functions together: those a service names, or administration (``consequence.BESIDE``)."""
     from . import consequence
     spending = consequence.spending_of(request.db)
     if spending is None:
         raise ApiError(404, "this build has no spending per function and kommune")
     functions = list(dict.fromkeys(f for f in (request.get("functions") or "").split(",") if f))
-    if unknown := [f for f in functions if f not in spending["functions"]]:
+    if unknown := [f for f in functions if f not in consequence.held(spending)]:
         raise ApiError(404, f"no figures for the function {', '.join(unknown)} in this build")
     return Answer(consequence.kommuner_of(spending, functions), KOMMUNE_SPENDING_TABLES, statements=ASSERTED, caveats=(KOMMUNE_SPENDING_IS,),
                   page={"functions": functions, **{k: spending[k] for k in ("year", "residents_year", "unit")}})
@@ -3452,7 +3452,7 @@ def scenario_laws(request: Request) -> Answer:
 
 
 TOPIC_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables on topics this project has defined; the texts are a language model's, carry their own mark and are unreviewed"}
-TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document")
+TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document", "kommune_grant")
 
 
 def has_topics(db: sqlite3.Connection) -> bool:
@@ -3506,6 +3506,10 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
                 ways.append({"id": kind, **{part: parts[part]["claims"] for part in TOPIC_WAY_PARTS}, **texts[f"way-{t['id']}-{kind}-what"]["marked"]})
         out.append({**{k: t[k] for k in ("id", "label", "covers", "service_area_id")}, "functions": functions[t["id"]], "laws": [laws[law] for law in json.loads(t["laws"]) if law in laws],
                     "figures": figures.get(t["id"], []), "decides": text(f"decides-{t['id']}"), "ways": ways})
+    if _has_table(db, "kommune_grant"):
+        for t in out:
+            t["grants"] = [{**{k: r[k] for k in ("id", "title", "publisher", "url", "says", "deadline", "ends_on", "yearly", "read_on", "link_class", "review_status")}, "money": json.loads(r["money"])}
+                           for r in db.execute('SELECT * FROM "kommune_grant" WHERE topic_id = ? ORDER BY ordinal', (t["id"],))]
     people = _topic_residents(db)
     return {"topics": out, "sizes": [words for _, words in country.SIZES], "residents_year": max((y for _, _, y in people.values()), default=None)}
 

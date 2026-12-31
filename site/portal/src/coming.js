@@ -10,6 +10,16 @@ const coming = (() => {
   const nameOf = e => docName(e.title, e.short_title), idOf = e => "ke-" + [e.document_id, e.act_id || "hode", e.date || "uten-dato"].join("-").replace(/[^A-Za-z0-9-]/g, "-");
   const hrefOf = id => String(id).replace(/^law:/, "lov/").replace(/^forskrift:/, "forskrift/"), act = e => announced(hrefOf(e.act_id), changeWords(e.kind, hrefOf(e.act_id)));
   const scopeOf = on => SCOPES[on] ? on : "kommune", titled = p => p.number ? sectionName(p.number) : p.part || "Dokumentet";
+  // What a reader's words are held against in this view: the name of the law or regulation (issue #1003). Every word must be there, in any order,
+  // also as part of a longer word, so that «alkohol» finds alkoholforskriften.
+  const wordsOf = q => String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+  const named = (e, q) => { const name = [e.title, e.short_title].filter(Boolean).join("\n").toLowerCase(); return wordsOf(q).every(w => name.includes(w)); };
+  // Hides the cards the words do not leave, and a day with no card left. Returns how many cards are shown.
+  function narrow(cards, q) {
+    for (const c of cards) c.node.hidden = !named(c.e, q);
+    for (const box of new Set(cards.map(c => c.box))) box.hidden = !cards.some(c => c.box === box && !c.node.hidden);
+    return cards.filter(c => !c.node.hidden).length;
+  }
   const touches = (p, scope) => Boolean(p.duty) && (scope === "alle" || p.duty_levels.includes(scope));
 
   function partLine(p) {
@@ -91,18 +101,22 @@ const coming = (() => {
   async function view(asked, focusId, focusDate) {
     const movedOn = pageWatch();
     const scope = scopeOf(asked), on = scope === "alle" ? {} : { on: scope }, list = el("div", {}), rows = [];
-    let chosen = [], last;
-    const load = async (after, button) => {
-      const body = await api("/coming-changes", { limit: scope === "alle" ? 60 : 200, after, ...on }), found = byWeight(body.data, scope);
+    let chosen = [], last, pending = null, inFlight = null;
+    const cards = [], field = el("input", { type: "search", id: "ke-sok", autocomplete: "off" }), says = el("p", { class: "soft", role: "status" });
+    const load = (after, button) => (inFlight = fetched(after, button).finally(() => { inFlight = null; }));
+    const fetched = async (after, button) => {
+      const asked = pending; pending = null;
+      const body = await api("/coming-changes", { limit: scope === "alle" ? 60 : 200, after, ...on }).catch(error => { pending = asked; throw error; }), found = byWeight(body.data, scope);
       if (!rows.length) { const made = scope === "kommune" ? overview(found, body.page.patterns) : { node: null, chosen: [] }; chosen = made.chosen; load.node = made.node; }
       for (const e of found) {
         if (!last || last.date !== e.date) { last = { date: e.date, box: el("section", { class: "group" }, el("h2", { class: "small" }, e.date ? inWords(e.date) : "Vedtatt, men uten dato"),
           e.date ? null : el("p", {}, "Det er ikke bestemt når disse begynner å gjelde. Som regel er det Kongen, det vil si regjeringen, som bestemmer datoen.")) }; list.append(last.box); }
-        last.box.append(card(e, scope, chosen));
+        const node = card(e, scope, chosen); last.box.append(node); cards.push({ e, node, box: last.box });
       }
       rows.push(...found);
       if (button) button.remove();
-      const next = more(body, load); if (next) list.append(next);
+      const next = more(body, load); if (next) { list.append(next); pending = { after: body.page.next_after, button: next }; }
+      if (wordsOf(field.value).length) narrow(cards, field.value);
       return body;
     };
     const body = await load(null, null);
@@ -114,6 +128,17 @@ const coming = (() => {
     const perDay = new Map(); for (const e of rows) if (e.date && e.date > today()) perDay.set(e.date, (perDay.get(e.date) || 0) + 1);
     const [busiest, onBusiest] = [...perDay].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] || [];
     const choice = key => { const words = SCOPES[key] + " (" + number(key === "alle" ? t.changes : t["on_" + key]) + ")"; return key === scope ? el("strong", {}, words) : link(ADDRESS + "/" + key, words); };
+    // The search is on the whole list, so the pages not yet shown are fetched before the cards are narrowed.
+    const find = async () => {
+      const q = field.value, typed = wordsOf(q).length > 0;
+      try { while (typed && (inFlight || pending)) { says.textContent = "Henter resten av listen …"; if (inFlight) await inFlight; else await load(pending.after, pending.button); } }
+      catch (error) { if (!error || !error.failed) throw error; }
+      if (movedOn() || q !== field.value) return;
+      const shown = narrow(cards, q);
+      says.textContent = !typed ? "" : "Viser " + number(shown) + " av " + number(cards.length) + (cards.length === 1 ? " endring" : " endringer") + ". Søket gjelder navnet på loven eller forskriften."
+        + (pending ? " Resten av listen ble ikke hentet, så søket gjelder bare det som står på siden." : "");
+    };
+    field.addEventListener("input", find);
     visit("Kommende endringer");
     show(trailBar(), el("p", { class: "overline" }, link("lovendringer", "Lovendringer"), " · vedtatt, gjelder ikke ennå"),
       el("h1", { class: "small" }, scope === "alle" ? "Alt som er vedtatt og ennå ikke gjelder" : "Regelendringer " + (scope === "kommune" ? "kommunen" : "fylkeskommunen") + " bør forberede seg på"),
@@ -122,6 +147,7 @@ const coming = (() => {
           + (busiest ? number(onBusiest) + " av dem har datoen " + inWords(busiest) + ". " : "") + (n - dated ? number(n - dated) + " er vedtatt uten dato. " : ""), notReviewed()),
       load.node,
       el("p", { id: "ke-vis" }, el("strong", {}, "Vis: "), Object.keys(SCOPES).map((k, i) => [i ? " · " : "", choice(k)])),
+      el("div", { class: "le-search not-in-note" }, el("label", { for: "ke-sok" }, "Søk etter en lov eller forskrift"), field, says),
       el("p", { class: "soft" }, "Én endring her er det én lov eller forskrift endrer i en annen fra én dato. Ikke med: endringer Stortinget har vedtatt, men som Lovdata ennå ikke har skrevet note om, forslag som ikke er vedtatt, lokale forskrifter og rundskriv. " + (scope === "alle" ? "" : "Under hver dato står de med flest berørte paragrafer først. "),
         link("changes", "Se det som nylig er endret"), "."),
       list, caveats(body));
@@ -195,5 +221,5 @@ const coming = (() => {
       return { label, text, refs: [...refs, list], days: [text], rows: new Map(), address: addressOf(e), of: new Map(hit.map(p => [p.section_id, text])) };
     }).filter(Boolean);
   }
-  return { view, card, overview, onKommune, sectionNotice, documentNotice, facts, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
+  return { view, card, overview, wordsOf, named, narrow, onKommune, sectionNotice, documentNotice, facts, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
 })();

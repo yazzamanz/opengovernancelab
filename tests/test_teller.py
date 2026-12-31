@@ -11,10 +11,13 @@ from pathlib import Path
 
 import pytest
 
+from node_script import run_node
 from ogl_publish.privacy import SMALLEST_CELL
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
+NEW = ROOT / "site" / "tvilling" / "src"
+COUNTER, SURFACES = (SRC / "counter.js").read_text("utf-8"), (NEW / "telling.js").read_text("utf-8")   # the rules both pages share, and what the page at /tvilling/ tells
 PAGE, ROUTER = (SRC / "teller.js").read_text("utf-8"), (SRC / "share.js").read_text("utf-8")
 LIB, FUNCTION = ((ROOT / "netlify" / part / "teller.mjs").read_text("utf-8") for part in ("lib", "functions"))
 STATEMENT = (SRC / "privacy.js").read_text("utf-8")
@@ -84,18 +87,20 @@ def test_the_list_of_pages_is_the_routers_and_every_page_has_its_words(tmp_path)
     roles = set(re.findall(r'^  ([a-z]+): \{ group:', (SRC / "front.js").read_text("utf-8"), re.M))
     benches = set(re.findall(r'if \(code === "([a-z]+)"\)', (SRC / "workbench.js").read_text("utf-8")))
     assert roles and benches and len(pages) == len(set(pages))
-    assert set(pages) == known | {"for/" + r for r in roles} | {"arbeidsbenk/" + b for b in benches}
+    surfaces = {p for p in pages if p.startswith("ny/")}
+    assert set(pages) - surfaces == known | {"for/" + r for r in roles} | {"arbeidsbenk/" + b for b in benches}
     words = PAGE[PAGE.index("const PAGE_WORDS = {"):PAGE.index("const pageWords")]
-    assert {a or b for a, b in re.findall(r'(?:"([a-z/-]+)"|\b([a-z]+)): "', words)} == known | {"arbeidsbenk/" + b for b in benches}
+    assert {a or b for a, b in re.findall(r'(?:"([a-z/-]+)"|\b([a-z]+)): "', words)} == known | {"arbeidsbenk/" + b for b in benches} | surfaces
     assert set(re.findall(r'"([a-z]+)"', re.search(r"arbeidsbenk: \[(.*?)\]", PAGE).group(1))) == benches
 
 
 def test_the_page_says_no_more_than_the_statement_tells():
-    body = re.search(r"JSON\.stringify\(view\)", PAGE) and re.search(r"return \{ page: part, \.\.\.\(kommune \? \{ kommune \} : \{\}\) \};", PAGE)
-    assert body and PAGE.count("fetch(") == 2 and PAGE.count('fetch("/api/teller"') == 2
-    for sign in ("navigator.webdriver", "navigator.doNotTrack", "navigator.globalPrivacyControl", "keep.get(NO_COUNT)", "location.hostname !== LIVE_SITE", "event.isTrusted"):
-        assert sign in PAGE, sign
-    assert not re.search(r"mineKommune|referrer|userAgent|screen\.|\blanguage\b", PAGE)   # what the reader has chosen, or what they use, is not read
+    assert re.search(r"return \{ page: part, \.\.\.\(kommune \? \{ kommune \} : \{\}\) \};", PAGE) and "tell(this.view(name, args));" in PAGE and "viewCounter(() => keep.get(NO_COUNT))" in PAGE
+    assert COUNTER.count("fetch(") == 1 and 'fetch("/api/teller", { method: "POST"' in COUNTER and "body: JSON.stringify(view)" in COUNTER
+    assert PAGE.count("fetch(") == 1 and 'fetch("/api/teller").then' in PAGE   # the portal reads the counts, and sends nothing past the counter
+    for sign in ("navigator.webdriver", "navigator.doNotTrack", "navigator.globalPrivacyControl", "saidNo()", "location.hostname !== LIVE_SITE", "event.isTrusted"):
+        assert sign in COUNTER, sign
+    assert not re.search(r"mineKommune|referrer|userAgent|screen\.|\blanguage\b", PAGE + COUNTER + SURFACES)   # what the reader has chosen, or what they use, is not read
     for told in ("bruker vi IP-adressen din til ett oppslag", "IP-adressen og resten av navnet lagrer vi ikke", "få personer", "Vi teller hvilke sider som åpnes", "sayNoToCounting()", "berettiget interesse"):
         assert told in STATEMENT, told
     assert "ikke noe verktøy som måler" not in STATEMENT and "ingen verktøy fra andre" not in STATEMENT
@@ -105,3 +110,20 @@ def test_the_page_says_no_more_than_the_statement_tells():
 
 def test_the_function_keeps_no_address_and_writes_no_log():
     assert "console." not in LIB + FUNCTION and 'region: "eu-central-1"' in FUNCTION and "fetch(" not in LIB + FUNCTION
+
+
+def test_the_surfaces_at_tvilling_are_counted_by_name_only(tmp_path):
+    """The owner on 31 December 2026: the same counting on the new surfaces. Only the name goes: the kommune there is the reader's own choice."""
+    [pages] = run(tmp_path, {"pages": True})
+    code = SURFACES[SURFACES.index("const SURFACE_NAMES"):SURFACES.index("/* The reader's own no")]
+    ids = ["tvillingen", "departement", "dep-energi", "sak-lov-3", "alt-tj", "min", "kommune", "ukjent"]
+    script = f"const sent = [], viewCounter = () => (v) => sent.push(v), localStorage = {{ getItem: () => null }};\n{code}\nfor (const id of {json.dumps(ids)}) tellSurface(id); console.log(JSON.stringify([SURFACE_NAMES, sent]));"
+    counted, sent = json.loads(run_node(script, check=True).stdout)
+    assert {"ny/" + c for c in counted} == {p for p in pages if p.startswith("ny/")}
+    assert sent == [{"page": "ny/" + p} for p in ("tvillingen", "forvaltningen", "departement", "forbedring-sak", "utvalg", "min", "kommune")]
+    menu = (NEW / "pyramide.js").read_text("utf-8")
+    menu = menu[menu.index("const NAV = ["):menu.index("  PART = {")]
+    assert set(re.findall(r'"([a-z-]+)"', menu)) - {"departement"} <= set(counted)
+    assert "  open.at = A.id;\n  tellSurface(A.id);" in (NEW / "tilstand.js").read_text("utf-8")
+    page = (NEW / "page.html").read_text("utf-8")
+    assert page.index("portal/counter.js") < page.index("telling.js") < page.index("tilstand.js")
