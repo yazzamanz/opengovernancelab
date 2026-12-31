@@ -158,7 +158,12 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
     "@depenkel": { name: "Mulige forenklinger", ki: 1, lazy: 1, v: (r) => (fHas("forenkling") ? fDep("forenkling", (x) => 1).get(r.dep) || 0 : null), tip: "Funnet av et program og KI. Ikke validert." },
     "@depsiste": { name: "Endringer siste år", v: (r) => fDep("lovendringer", (x) => +(x.kind < 2 && x.changed != null && x.changed <= TODAY && x.changed > TODAY - FYEAR), "s").get(r.dep) || 0 },
     "@depneste": { name: "Vedtatte endringer på vei", v: (r) => fDep("lovendringer", (x) => +(x.kind < 2 && x.changed != null && x.changed > TODAY), "n").get(r.dep) || 0, tip: "Endringer i lover og forskrifter som er vedtatt og har en dag foran oss." },
-    "@deptimer": { name: "Tid bedriftene bruker på skjemaene", v: (r) => (fDep("skjemaer", (x) => +x.hours || 0).get(r.dep) || 0) / 1000, tip: "Skjemaer fra departementet og etatene under det, i Oppgaveregisteret." },
+    /* A ministry with no form that has a time is left out, and not drawn as 0 (issue #1556) */
+    "@deptimer": {
+      name: "Tid bedriftene bruker på skjemaene",
+      v: (r) => ((h) => (h == null ? null : h / 1000))(fDep("skjemaer", (x) => +x.hours, "t", (x) => +x.hours > 0).get(r.dep)),
+      tip: "Skjemaer fra departementet og etatene under det, i Oppgaveregisteret. Departementer der vi ikke har funnet noe skjema med tid, er ikke med.",
+    },
     /* Simplifications and improvements */
     "@varsom": { name: "Hvorfor det krever varsomhet", many: 1, v: (r) => (r.guards?.length ? r.guards.map((g) => GUARD[g]?.[0] || g) : ["Ingen grunn funnet"]) },
     "@syn": { name: "Hvem det angår", many: 1, v: (r) => String(fColV("Perspektiv", r) || "").split(", ").filter(Boolean) },
@@ -178,12 +183,13 @@ const FAGE = ["Siste år", "1–5 år siden", "5–10 år siden", "Mer enn 10 å
     },
   };
 /* What the rows of another surface come to for each ministry */
-function fDep(id, f, k = "") {
+/* With «only», a row counts only where it has the figure, so a ministry with none has no value */
+function fDep(id, f, k = "", only = () => true) {
   const at = id + k + fHas(id),
     M = (fDep.m ||= new Map());
   if (!M.has(at)) {
     const D = new Map();
-    for (const r of surf(id)?.rows || []) if (r.dep >= 0) D.set(r.dep, (D.get(r.dep) || 0) + f(r));
+    for (const r of surf(id)?.rows || []) if (r.dep >= 0 && only(r)) D.set(r.dep, (D.get(r.dep) || 0) + f(r));
     M.set(at, D);
   }
   return M.get(at);

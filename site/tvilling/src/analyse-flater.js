@@ -806,6 +806,8 @@ function fCare(n) {
   if (y.how === "med" && n.cat) L.push("Den midterste er tallet der halvparten har mer og halvparten har mindre. Streken viser den midterste halvdelen. Den er ikke en feilmargin.");
   if (A.id === "lover" && n.cat && ["Forskrifter", "Veiledere", "Tjenester", "Skjemaer"].includes(y.h)) L.push("Den samme forskriften, tjenesten, veilederen eller det samme skjemaet kan høre til flere regler, og er da talt for hver av dem.");
   if (n.cat?.many) L.push("En rad kan stå i flere grupper, så gruppene kan til sammen bli mer enn alt.");
+  if (y.h === "Minutter per rapport" && n.has.some((r) => r.hand))
+    L.push("For " + nf(n.has.filter((r) => r.hand).length) + " av rapportene har registeret ingen tid for å sende elektronisk. For dem er tiden registerets anslag for å gjøre det for hånd.");
   if (n.x === "tall") L.push("Andre forhold kan ligge bak begge tallene.");
   if (n.lg) L.push("Aksen øker ti ganger for hvert hovedsteg, fordi noen få tall er mye større enn resten." + (n.zero ? " De som har null, står helt ved kanten." : ""));
   for (const c of [y, n.xm, n.cat, fHueW(n), n.sz]) {

@@ -14,8 +14,8 @@ a date and no number, since several acts can have that date. An act that is itse
 **What a row does not say.** Which day the repeal took effect. ``act_in_force_on`` is the act's own day and stands only when its
 header names one day and nothing else; an act that begins in parts, or when the King decides, has none.
 
-**The spaces before a full stop** (issue #1513). The law graph puts a space between the pieces of a section's text, so an act's
-``<a>lov …</a>.`` becomes "lov … ." there. A quote from a section is therefore held against the act's own file in the pack of
+**The spaces before a full stop** (issue #1513). The law graph put a space between the pieces of a section's text until issue #1530, so an act's
+``<a>lov …</a>.`` became "lov … ." there. A quote from a section is therefore held against the act's own file in the pack of
 current law, and a space before ``.``, ``,``, ``;`` or ``:`` is taken away where the file has none. Where the file has one, or
 the place is not found in it, the space stays.
 

@@ -118,7 +118,8 @@ function kravRows() {
         links: [null, u || KRAV.cs[c][3]],
       }),
     ),
-    ...KRAV.r.map(([n, by, times, min, , bases, what, u, on], k) =>
+    /* The register gives 0 minutes electronically for a report that goes on paper alone; then its minutes by hand are the time (issue #1556). Neither is no time, not 0. */
+    ...KRAV.r.map(([n, by, times, min, , bases, what, u, on, hand], k) =>
       row({
         id: "krr" + k,
         kind: 4,
@@ -127,7 +128,8 @@ function kravRows() {
         by: by === by.toUpperCase() ? up1(by.toLowerCase()) : by,
         room: KRR[bases ? 1 : 0],
         times,
-        min,
+        min: +min || +hand || null,
+        hand: !+min && +hand > 0,
         words: what,
         on,
         links: [null, u],
@@ -232,7 +234,7 @@ function kravSurface() {
         off: 1,
         wd: 150,
         g: "Forenkling",
-        tip: "Registerets anslag for én innsending.",
+        tip: "Registerets anslag for én innsending, sendt elektronisk. Der registeret ikke har tid for å sende elektronisk, er det anslaget for å gjøre det for hånd.",
         v: (r) => r.min ?? null,
         f: (r) => (r.min == null ? "–" : nf(r.min)),
       },
@@ -279,7 +281,7 @@ function kravSurface() {
         ["Dokument", r.doc && out(r.links[1], r.doc)],
         ["Hvem ber om det", r.by],
         ["Ganger i året", r.times == null ? null : nf(r.times)],
-        ["Minutter per rapport", r.min == null ? null : nf(r.min) + ", etter registerets anslag"],
+        ["Minutter per rapport", r.min == null ? null : nf(r.min) + (r.hand ? " for hånd" : "") + ", etter registerets anslag"],
         ["Funnet av", r.prog ? "et program. Ikke validert" : null],
         ["Vedtatt i", r.act && out(r.act[2], r.act[1])],
       ].filter((f) => f[1]),

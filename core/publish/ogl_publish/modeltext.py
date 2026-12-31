@@ -176,6 +176,15 @@ def _spaces(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def closed_up(text: str | None) -> str:
+    """One space between words and none before a mark: what a quote and a section are compared as.
+
+    A section's text had "§ 13-7 , har" where a link ended before the comma (issue #1530). Quotes written then are the same
+    words as the text has now, and the other way round. Only for comparing: nothing shown is changed by it.
+    """
+    return re.sub(r" (?=[,.;:)])", "", " ".join((text or "").split()))
+
+
 @dataclass(frozen=True)
 class Mention:
     """A law, or a section of one, named in running text. ``documents`` is empty when no document of the build has the name."""
@@ -540,7 +549,7 @@ def quotes_in(text: str) -> list[str] | None:
 
 
 def _stands_in(quote: Any, sections: Iterable[Mapping[str, Any]]) -> bool:
-    return isinstance(quote, str) and bool(re.search(r"\w", quote)) and any(_spaces(quote) in _spaces(s["text"] or "") for s in sections)
+    return isinstance(quote, str) and bool(re.search(r"\w", quote)) and any(closed_up(quote) in closed_up(s["text"]) for s in sections)
 
 
 def text_faults(text: str, cited: Mapping[str, Mapping[str, Any]], sources: Sources, outside: bool = False) -> list[str]:

@@ -67,9 +67,11 @@ def _circulars(source: Source) -> tuple[list[list[Any]], list[list[Any]], list[A
 
 
 def _reports(source: Source) -> list[list[Any]]:
-    """[name, who asks, how often a year, minutes for one, how many are sent in a year, how many legal bases the register names, what for, address, day it was approved]"""
+    """[name, who asks, how often a year, minutes for one sent electronically, how many are sent in a year, how many legal bases the register names, what for, address, day it was approved,
+    minutes for one done by hand]. The register gives 0 electronic minutes for a report that goes on paper alone; the page then takes the minutes by hand (issue #1556)."""
     rows = source.read("kor_duties.json") if source.has("kor_duties.json") else []
-    return [[r["title"], r["owner_name"], r["times_per_year"], r["minutes_electronic"], r["submissions_per_year"], r["legal_bases"], r["purpose"], r["register_page"], r["approved_on"]] for r in rows]
+    return [[r["title"], r["owner_name"], r["times_per_year"], r["minutes_electronic"], r["submissions_per_year"], r["legal_bases"], r["purpose"], r["register_page"], r["approved_on"], r["minutes_paper"]]
+            for r in rows]
 
 
 def _tie(source: Source, tie: dict[str, Any] | None) -> list[Any] | None:

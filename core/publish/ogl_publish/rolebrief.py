@@ -22,7 +22,7 @@ from typing import Any
 
 from .kommunebrief import Figures
 from .kommunebrief import check as check_brief
-from .modeltext import Sources
+from .modeltext import Sources, closed_up
 
 KIND = "role_brief"
 ROLES = ("bedrift", "innbygger", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier")   # the keys of ROLES in site/portal/src/front.js; the kommuneleder has the kommune's own page
@@ -60,8 +60,8 @@ def check(brief: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | 
         if section is None:
             reasons.append(f"section_not_in_build: {name}")
             continue
-        text = _one_line(section["text"])
-        reasons += [f"quote_not_in_law: {name}" for q in quotes if _one_line(q) not in text]
+        text = closed_up(section["text"])
+        reasons += [f"quote_not_in_law: {name}" for q in quotes if closed_up(q) not in text]
         state = sources.documents[section["document_id"]].get("in_force_state")
         if state != fact.get("in_force_state", state) or (state == "not_in_force" and "in_force_state" not in fact) or section.get("status") not in (None, "in_force"):
             reasons.append(f"law_in_another_state: {name}")

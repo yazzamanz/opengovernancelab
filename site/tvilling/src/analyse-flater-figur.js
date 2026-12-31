@@ -410,7 +410,10 @@ const FDRAW = {
     if (!V.length) return FNONE(w);
     const no = (r) => 1 + S2.findIndex((z) => y.val(z) === y.val(r)),
       L = Math.min(w * 0.46, Math.max(...T.filter(Boolean).map((r) => textW(no(r) + ". " + rowN(r), 13))) + 12),
-      H2 = 28 + rh * T.length + 24 + (few || neg ? 0 : 20),
+      /* The line under the bars: where it is too wide from the bars to the edge, as at 375 px, it starts at the left and takes two lines (issue #1556) */
+      more = ["De " + FMAX + " høyeste av " + nf(S2.length) + ".", "Alle er i tabellen under."],
+      wide = textW(more.join(" "), 13) > w - L - 4,
+      H2 = 28 + rh * T.length + 24 + (few || neg ? 0 : wide ? 38 : 20),
       x = scaleOf(V, L + (neg ? 46 : 0), w - 66, { zero: 1, n: w < 480 ? 3 : 6 });
     return frame(
       w,
@@ -433,7 +436,7 @@ const FDRAW = {
         );
       }),
       sv("line", { x1: x(0), x2: x(0), y1: 24, y2: 28 + rh * T.length, class: "ax0" }),
-      few || neg ? null : tx(L, H2 - 6, "De " + FMAX + " høyeste av " + nf(S2.length) + ". Alle er i tabellen under.", { class: "nn" }),
+      few || neg ? null : wide ? more.map((t, i) => tx(0, H2 - 24 + i * 18, t, { class: "nn" })) : tx(L, H2 - 6, more.join(" "), { class: "nn" }),
     );
   },
   /* How many have a high, a common and a low number */

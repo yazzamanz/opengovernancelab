@@ -73,7 +73,7 @@ def test_a_sentence_that_is_not_in_tonights_law_is_left_out_and_named(served):
 
 
 def test_a_space_lovdata_leaves_before_a_comma_does_not_part_a_sentence_from_the_law():
-    assert step._words("bokstav a og § 28-1, samt") in step._words("bestemt i\nbokstav a og § 28-1 , samt ved")
+    assert step.closed_up("bokstav a og § 28-1, samt") in step.closed_up("bestemt i\nbokstav a og § 28-1 , samt ved")
 
 
 def test_a_row_with_two_answers_and_a_file_that_failed_stop_the_build(tmp_path: Path):

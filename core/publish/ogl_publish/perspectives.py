@@ -23,8 +23,8 @@ import sqlite3
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from .groups import mark, plain
-from .modeltext import REVIEW_STATUS
+from .groups import mark
+from .modeltext import REVIEW_STATUS, closed_up
 
 TIE, BRIEF, FIGURE = "perspective_tie", "perspective_brief", "perspective_figure"
 TIE_FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "about", "theme", "section_id", "quote"}
@@ -150,7 +150,7 @@ def check_tie(tie: Mapping[str, Any], laws: Mapping[str, Any], sections: Mapping
         reasons.append("section_not_in_the_law")
     elif section["status"] == "repealed":
         reasons.append("section_repealed")
-    elif tie["quote"] not in plain(section["text"] or ""):
+    elif closed_up(tie["quote"]) not in closed_up(section["text"]):
         reasons.append("words_not_there")
     return reasons
 

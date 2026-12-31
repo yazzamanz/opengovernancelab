@@ -39,6 +39,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from .modeltext import closed_up
+
 FORMAT = 1
 FLAG = "has_section_history"  # in data/build.json
 CHECKSUM = "section_history_sha256"  # there too: of the very file FILE is in that build
@@ -91,7 +93,8 @@ def fetcher(address: str, waits: Iterable[float] = WAITS, opener: Callable[..., 
 # --- what tonight's build holds ------------------------------------------------------------------------------------------
 
 def _said(text: str | None) -> str:
-    return " ".join((text or "").split())
+    """The words. Spaces, line breaks and a space before a mark do not count: our own reader put one there until issue #1530."""
+    return closed_up(text)
 
 
 def _checksum(data: bytes) -> str:
@@ -99,7 +102,7 @@ def _checksum(data: bytes) -> str:
 
 
 def text_checksum(sections: Iterable[Mapping[str, Any]]) -> str:
-    """Of the sections' ids, titles and words, in whatever order they come. Spaces and line breaks do not count."""
+    """Of the sections' ids, titles and words, in whatever order they come. Spaces, line breaks and a space before a mark do not count."""
     return _checksum("\n".join(sorted(f"{s['id']}\t{_said(s['title'])}\t{_said(s['text'])}" for s in sections)).encode("utf-8"))
 
 

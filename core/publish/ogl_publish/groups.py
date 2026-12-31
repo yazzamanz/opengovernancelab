@@ -26,7 +26,7 @@ import sqlite3
 from collections.abc import Mapping
 from typing import Any
 
-from .modeltext import REVIEW_STATUS
+from .modeltext import REVIEW_STATUS, closed_up
 
 KIND = "group_tie"
 REGULATED, RECEIVES = ROLES = ("regulated", "receives")
@@ -89,7 +89,7 @@ def check(tie: Mapping[str, Any], laws: Mapping[str, Any], sections: Mapping[str
     if tie["about"] in recipients:
         if tie["section_id"] is not None:
             reasons.append("a_service_has_no_section")
-        if tie["quote"] not in plain(recipients[tie["about"]] or ""):
+        if closed_up(tie["quote"]) not in closed_up(recipients[tie["about"]] or ""):
             reasons.append("words_not_there")
     elif tie["about"] in laws:
         section = sections.get(tie["section_id"])
@@ -97,7 +97,7 @@ def check(tie: Mapping[str, Any], laws: Mapping[str, Any], sections: Mapping[str
             reasons.append("section_not_in_the_law")
         elif section["status"] == "repealed":
             reasons.append("section_repealed")
-        elif tie["quote"] not in plain(section["text"] or ""):
+        elif closed_up(tie["quote"]) not in closed_up(section["text"]):
             reasons.append("words_not_there")
     else:
         reasons.append("not_in_build")

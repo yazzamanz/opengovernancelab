@@ -452,7 +452,8 @@ function sixSurfaces() {
       { h: "Eier", v: (r) => r.owner },
       { h: "Timer i året", n: 1, v: (r) => r.hours },
       { h: "Innsendinger i året", n: 1, v: (r) => (r.subs == null ? null : +r.subs), f: (r) => (r.subs == null ? "–" : nf(+r.subs)) },
-      { h: "Minutter på nett", n: 1, v: (r) => (r.min == null ? null : +r.min), f: (r) => (r.min == null ? "–" : nf(+r.min)) },
+      /* 0 is no time on the net, as for a form sent only on paper: it has no value, so a figure leaves it out and counts it (issue #1556) */
+      { h: "Minutter på nett", n: 1, tip: "Registerets anslag for én innsending på nett. Skjemaer uten tid på nett, som de som bare sendes på papir, har ikke tall her.", v: (r) => +r.min || null, f: (r) => (r.min == null ? "–" : nf(+r.min)) },
       { h: "Sendes inn", v: (r) => r.med || "–" },
       { h: "Godkjent", n: 1, off: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
       SOURCE,
