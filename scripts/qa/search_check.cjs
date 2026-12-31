@@ -37,7 +37,7 @@ const { chromium } = require("playwright");
       }
     }
     seen.opened = opened;
-    const isKommune = KOMMUNER.includes(t), ok = !isKommune || seen.asKommune || /#kommune/.test(seen.url) || (opened && /kommune/.test(opened.url) && opened.named);
+    const isKommune = KOMMUNER.includes(t), ok = !isKommune || seen.asKommune || /#kommune/.test(seen.url) || (opened && /^#(kommune|min)/.test(opened.url) && opened.named);
     if (!ok) bad++;
     console.log((ok ? "ok   " : "FAIL ") + JSON.stringify({ t, ...seen, errors: errors.slice(0, 2) }));
     if (errors.length) bad++;
