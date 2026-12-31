@@ -783,3 +783,11 @@ In the gate for publish 4, WB-K2 gave «not judged: Cannot read properties of nu
 ## 31 Dec 2026: publish 4 went out with 20,668 of 25,666 kommune figures missing
 The data in publish 4 (made 11:46 UTC) had lost climate, hazard warnings, public health and meetings for every kommune. One source's answer broke off, and that ended the whole reading. The gate passed: `check_export` judges each file on its own and does not compare with what is live. Operations found it from the data.
 **Check:** before every data publish, run `scripts/qa/row_drop.py --dist <gate dist> --base https://forvaltningstvilling.no`. It holds every table and a sample of each folder of parts against the live site, counting every value. A table or folder that is more than a tenth smaller holds the publish until someone has looked. QA tried it on a copy with half of `documents.json` cut (−50 %) and on kommune files without their climate parts (−32 %), and both were caught. It takes about 3½ minutes.
+
+## 2026-12-31 — the owner's demo: a kommune could not be found by search on the first page (#1540)
+
+**What happened.** In a demo the owner searched for kommuner on forvaltningstvilling.no and found nothing. The site opens /tvilling/. There, «Bergen» in the table's search gives 13 regulations with Bergen in the name and no kommune. The table has no kind for kommuner, and Enter goes nowhere. The Kommune tab's own search works.
+
+**Why QA missed it.** The gate opens every page and runs the ready-made analyses, but it never typed in a search box on the first page as a reader would. `open_every_page` and the looks checked that things draw, not that a first search finds what a reader asks for.
+
+**The check.** `scripts/qa/search_check.cjs <base> [width]` searches six kommune names (with Kárášjohka and Ålesund) and two other terms on /tvilling/. It fails unless each kommune name leads to the kommune: the page goes to #kommune, or a row, link or choice in view is the kommune itself. A regulation that only names the kommune doesn't count; the first version of the check was fooled that way by Oslo and Ålesund. On live (31 Dec, 17:25 UTC) it fails 6 of 6. It runs in every gate from now on, and a fix for #1540 must make it pass.
