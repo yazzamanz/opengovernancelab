@@ -763,3 +763,7 @@ At the round-seven gate QA ran `scripts/workbench_tasks.mjs` against dist served
 ## 30 Dec 2026: a page PR broke a test that QA did not run
 #1478 at b332394 changed one line in krav.js. tests/test_krav_kommune.py quoted that line word for word, and GitHub's suite failed there. QA's targeted run had covered only the two test files the PR touched.
 **Check:** for a page PR, grep tests/ for each changed line (and each removed string) and run every test file that names it, not only the files in the diff. Never merge before GitHub's whole suite is green on the head.
+
+## 31 Dec 2026: live_check runs from the QA checkout, not the gate worktree
+After the first publish on 31 Dec, the live check was started in $S/wtG10. That worktree is main, and main has no scripts/qa/. The check did not run, and the shell printed only "can't open file".
+**Check:** run `scripts/qa/live_check.py` from /home/user/opengovernancelab (the QA branch), with `--export $S/wtG10/dist`, and read its last line ("LIVE <id> ok") before reopening main.
