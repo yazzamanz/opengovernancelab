@@ -26,11 +26,41 @@ const { chromium } = require("playwright");
         (x.tagName === "TR" && [...x.querySelectorAll("td")].some((td) => td.innerText.trim() === "Kommune")));
       return { url: url.replace(/^https?:\/\/[^/]+/, ""), asKommune, count: (text.match(/(\d[\d ]*) av [\d ]+ rader/) || [""])[0] };
     }, t);
-    const isKommune = KOMMUNER.includes(t), ok = !isKommune || seen.asKommune || /#kommune/.test(seen.url);
+    // An offer to open the kommune («Åpne Bergen», #1541) counts only when pressing it lands on the kommune page with the kommune chosen.
+    let opened = null;
+    if (KOMMUNER.includes(t) && !seen.asKommune && !/#kommune/.test(seen.url)) {
+      const offer = p.locator("button:visible", { hasText: new RegExp("^(Åpne|Gå til) " + t) }).first();
+      if (await offer.count()) {
+        await offer.click();
+        await p.waitForTimeout(2500);
+        opened = await p.evaluate((name) => ({ url: location.hash, named: document.body.innerText.includes(name) }), t);
+      }
+    }
+    seen.opened = opened;
+    const isKommune = KOMMUNER.includes(t), ok = !isKommune || seen.asKommune || /#kommune/.test(seen.url) || (opened && /kommune/.test(opened.url) && opened.named);
     if (!ok) bad++;
     console.log((ok ? "ok   " : "FAIL ") + JSON.stringify({ t, ...seen, errors: errors.slice(0, 2) }));
     if (errors.length) bad++;
     await p.close();
+  }
+  // A search on each surface must not stop with a page error (#1541: every search on «Statens krav» did).
+  for (const id of ["krav", "kommune", "lover", "tjenester", "skjemaer", "departement"]) {
+    for (const q of ["Bergen", "plan"]) {
+      const p = await (await b.newContext({ viewport: { width: +w0 || 1920, height: 1080 } })).newPage(), errors = [];
+      p.on("pageerror", (x) => errors.push(x.message));
+      await p.goto(base + "/tvilling/#" + id, { waitUntil: "networkidle" });
+      await p.waitForTimeout(1500);
+      const box = p.locator("input[type=search]:visible").first();
+      if (!(await box.count())) { console.log("FAIL " + JSON.stringify({ surface: id, q, why: "no search box" })); bad++; await p.close(); continue; }
+      await box.fill(q);
+      await p.waitForTimeout(1500);
+      await box.press("Enter");
+      await p.waitForTimeout(1500);
+      const rows = await p.evaluate(() => (document.body.innerText.match(/(\d[\d ]*) av [\d ]+ rader/) || [""])[0]);
+      if (errors.length) bad++;
+      console.log((errors.length ? "FAIL " : "ok   ") + JSON.stringify({ surface: id, q, rows, errors: errors.slice(0, 2) }));
+      await p.close();
+    }
   }
   await b.close();
   console.log(bad ? `search_check: ${bad} problem(s)` : "search_check: ok");
