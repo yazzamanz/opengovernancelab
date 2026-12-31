@@ -767,3 +767,7 @@ At the round-seven gate QA ran `scripts/workbench_tasks.mjs` against dist served
 ## 31 Dec 2026: live_check runs from the QA checkout, not the gate worktree
 After the first publish on 31 Dec, the live check was started in $S/wtG10. That worktree is main, and main has no scripts/qa/. The check did not run, and the shell printed only "can't open file".
 **Check:** run `scripts/qa/live_check.py` from /home/user/opengovernancelab (the QA branch), with `--export $S/wtG10/dist`, and read its last line ("LIVE <id> ok") before reopening main.
+
+## 31 Dec 2026: a [skip netlify] merge soon after a publish merge
+Publish 2 of 31 Dec (#1495, 42e881d, no skip) did not go live within 35 minutes. 20 minutes after it, QA merged #1497 with [skip netlify]. If Netlify builds only the newest commit once a build has waited, that later skip commit may have dropped the publish. QA cannot see Netlify to tell.
+**Check:** after a merge that is meant to publish, merge nothing else, with skip or without, until /data/build.json shows the new build id. The watcher for #1497 waited on `pgrep -f <task id>`, which never matches a task id, so it did not wait at all. Wait on the live build id instead.
