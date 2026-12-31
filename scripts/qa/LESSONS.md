@@ -775,3 +775,7 @@ Publish 2 of 31 Dec (#1495, 42e881d, carrying #1493 and #1494) was live within m
 ## 31 Dec 2026: live_check failed on connection resets, not on content
 After publish 3 of 31 Dec (build b19b9da471a6b3b89), live_check gave «FAIL 4 of 62» and then «3 of 62». Every bad path was `Connection reset by peer`. The same paths, fetched again with `curl --retry 3`, gave 200 and the gate's bytes.
 **Check:** a FAIL that is only connection resets is not a failed publish. Fetch each bad path again with retries, compare it with the gate's file, and reopen main only when each one is 200 and the same. A FAIL on content (a different hash, a 404, a wrong build id) still holds main.
+
+## 31 Dec 2026: a «not judged» in the workbench was the test script, not the page
+In the gate for publish 4, WB-K2 gave «not judged: Cannot read properties of null (reading 'sort')». QA ran the case on f22df18 and bcb8437, and the break was #1504. That PR put the AI-found duties in a folded group «Funnet av KI (26)». The case reads the last `.wb-duty`, which is now hidden, so its `innerText` is "". On the page every duty was there and marked.
+**Check:** a «not judged» is never waved through, and never held as a page fault without a look. Find the commit with the same run on main before and after. Open the page at that step and see whether the element the script reads is visible. If the page is right and the script is wrong, publish, and give the script a fix with a test of its own.
