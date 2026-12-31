@@ -117,3 +117,34 @@ dialog.sg {
   flex: 1;
   min-width: 0;
 }
+/* The step before «Meny»: the tools by their signs alone, and no filters on the surfaces the reader is not on (navFit) */
+#top.snug .tr span,
+#top.snug [data-u]:not([aria-current]) .nf {
+  display: none;
+}
+#top.snug [aria-current] .nf {
+  max-width: 150px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* The way to the search on a phone, where the search is far down. «Om» is in the words on every surface there («Om siden»). */
+#top #topq {
+  display: none;
+}
+@media (max-width: 760px) {
+  #top #topq {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    min-height: 34px;
+    padding: 0;
+    color: #dbe6f5;
+  }
+  #top #omb {
+    display: none;
+  }
+  /* What is chosen says more than the name of the surface */
+  #top.few [aria-current]:has(.nf) .nw {
+    display: none;
+  }
+}

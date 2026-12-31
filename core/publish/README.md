@@ -147,7 +147,7 @@ What it is not: consultations from directorates; the text of a consultation pape
 
 `steps/forms.py` adds two tables when the build is given `--forms` and `--form-links`: `form`, one row per reporting form in Brønnøysund's Oppgaveregisteret (the forms state bodies use to collect information from businesses), and `form_link`, one row per legal basis a form states, looked up in the two packs by the resolver the project already has (`core/ontology/lab/run_asserted.py`). On the register as read on 19 December 2026 and the pinned packs: 908 forms from 53 bodies, 2,202 stated bases, 603 sections and 359 documents with at least one form, and 219 forms with a basis that is not in the packs.
 
-`steps/formrepeals.py` adds `form_basis_repeal` when the build also has `--repeals` (issue #1014): for a stated basis that is not in the packs, the act that says in its own words that it repeals it, with those words. A basis without such words is not called repealed.
+`steps/formrepeals.py` adds `form_basis_repeal` when the build also has `--repeals` (issue #1014): for a stated basis that is not in the packs, the act that says in its own words that it repeals it, with those words. A basis without such words is not called repealed. A quote from a section is held against the act's own file in the law packs, so that a space before a full stop or a comma is not shown as the act's when the act has none (issues #1513, #1530).
 
 Routes: `/v1/sections/{id}/forms` and `/v1/documents/{id}/forms` (the forms that state the section, or the document or a section of it, as legal basis), `/v1/forms`, `/v1/forms/{id}` (a form with every basis it states and where each one landed) and `/v1/forms-not-in-packs`. `/v1/changes` says how many forms rest on each changed document, and then names the register as a source. The page shows forms in a section's and a document's explorer, has a view per form and two lists, and counts forms in "Sist endrede lover og forskrifter".
 
@@ -294,3 +294,5 @@ What it is not: a score, a ranking of its own, or a proposal. The order is the o
 ## Reports from readers (issue #131)
 
 Each view of the portal ends with a form. `netlify/functions/feedback.mjs` turns a report into an issue with the label `feedback`. It needs the environment variable `GITHUB_FEEDBACK_TOKEN` on the host: a fine-grained GitHub token for this repository with "Issues: read and write" and nothing else. Without it the page offers a link to GitHub instead. The design, and the rule that a reader's text is never an instruction, are in [docs/design/2026-12-20-feedback-from-the-portal.md](../../docs/design/2026-12-20-feedback-from-the-portal.md).
+
+`scripts/rehash_drafts.py` records the drafts' hashes anew after a change of our own reader that only took spaces out before a mark (issue #1530). It needs a build made by `main` and one made by the branch, from the same inputs; its head says what it changes and on what terms.

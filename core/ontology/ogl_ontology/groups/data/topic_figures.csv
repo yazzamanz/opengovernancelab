@@ -6,6 +6,7 @@ gruppestorrelse,skole,12255:KOSgrstr20000,Elever per lærer i vanlig undervisnin
 tilrettelagt,skole,12255:KOSandelevspesu0000,Elever som får individuelt tilrettelagt opplæring,prosent,1,0,100,yes,,
 fravaer,skole,12232:KOSfdagergj0000,Fravær per elev i snitt,dager,1,0,190,yes,,
 sfo,skole,11975:KOSandsfo69kp0000,Barn 6 til 9 år som går i SFO,prosent,1,0,100,yes,,
+larere-60,skole,12282:KOSandlarergrsk0000:KOKaldgrsk0000=04:KOKkjoenn0000=0,Lærere i grunnskolen som er 60 år eller eldre,prosent,1,0,100,,,
 skolekroner,skole,12255:KOSregnind20000,Kommunens netto utgifter til skole og SFO per innbygger 6 til 15 år,kroner,0,0,,yes,,
 barnehagedekning,barnehage,13502:KOSandel150000,Barn 1 til 5 år som går i barnehage,prosent,1,0,,yes,,
 barn-per-ansatt,barnehage,13502:KOSbarnaav0000,"Barn per årsverk i grunnbemanningen, regnet om etter alder",barn,1,0,60,yes,,
@@ -69,6 +70,7 @@ etter-introprogram,integrering,10824:DeltakereProg1:Arbeidsmarkedsstatus=1:Intro
 introkroner,integrering,12268:KOSnettodriftsut0004,Kommunens netto utgifter til introduksjonsordningen per mottaker,tusen kroner,0,,,yes,,
 sysselsatte,naering,06445:Sysselsatte:Alder=15-74:Kjonn=0,Innbyggere 15 til 74 år som er i arbeid,prosent,1,0,100,yes,,
 arbeidsplasser,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE,Arbeidsplasser i kommunen for hver 100 innbyggere som er i arbeid,arbeidsplasser,0,0,,yes,,13472:SysselEtterBoste:NACE2007=00-99:Sektor=ALLE
+pendling,naering,11616:Utpendlere:Alder=15-74,Innbyggere i arbeid som reiser til en annen kommune for å jobbe,prosent,1,0,100,yes,,11616:Bosatt:Alder=15-74
 privat-sektor,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=A+B+D+E.0-1+9,Arbeidsplassene i kommunen som er i privat sektor,prosent,1,0,100,yes,,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE
 nye-foretak,naering,13701:Foretak:Alder=000:ForetakVer=akt:Overleving=00,Nye foretak med aktivitet per 1 000 innbyggere,foretak,1,0,,yes,1000,
 dyrka-jord,klima-og-natur,11950:KOSomdispdaland0000,Dyrka jord som kommunen tillot brukt til annet enn landbruk,dekar,1,0,,no,,

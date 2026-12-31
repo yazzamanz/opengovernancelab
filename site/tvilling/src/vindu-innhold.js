@@ -619,8 +619,8 @@ const WT2 = {
             ulist(f.occ, (o) => [
               el("b", {}, [o[0], o[1]].filter(Boolean).join(": ")),
               o[2] ? " " + o[2] : "",
-              o[4] ? " " + nf(o[4]) + " ganger i året." : "",
-              o[5].length ? " Frist: " + o[5].join(", ") : "",
+              o[4] ? " " + timesAYear(o[4]) + "." : "",
+              o[5].length ? " Frist: " + o[5].map(dayMonth).join(", ") : "",
             ]),
             f.org.length ? [el("h3", {}, "Hvem det gjelder"), el("p", {}, f.org.join(", "))] : null,
             f.ind.length ? el("p", {}, "Næringer: " + f.ind.join(", ")) : null,
@@ -632,7 +632,7 @@ const WT2 = {
           f.law.length,
           [
             el("p", { class: "soft" }, "Skjemaet oppgir selv disse reglene i Oppgaveregisteret."),
-            ...f.law.map((l, i) => refBox(l, null, i < 1)),
+            ...f.law.map((l, i) => (l[6] ? goneBox(l, i < 1) : refBox(l, null, i < 1))),
             f.law.length ? null : el("p", { class: "soft" }, "Vi fant ingen av reglene i dataene våre."),
           ],
         ],

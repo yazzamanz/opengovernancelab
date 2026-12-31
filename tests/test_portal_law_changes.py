@@ -181,3 +181,96 @@ def test_every_older_address_is_still_an_address():
     assert all(re.search(rf'"?{name}"?\s*:', routes) or f'"{name}"' in routes for name in ("horinger", "kommende-endringer", "changes", "changed-sections"))
     page = (SRC / "lawchanges.js").read_text("utf-8")
     assert "#horinger" in page and "Si din mening" in page
+
+
+# --- issue #1002: a law decision names the sections its act changes, and the days ---
+
+def test_a_law_decision_lists_the_sections_its_act_changes_and_from_when():
+    """storting-3: Lovvedtak 30 named no section and no day, though the build has §§ 7-3 and 9-5 from 1.1.2027 and § 8-50 from 1.4.2027."""
+    doc = {"document_id": "law:1997-02-28-19", "title": "Lov om folketrygd", "short_title": "Folketrygdloven", "act_id": "law:2026-12-21-93"}
+    sec = lambda n, i: part(id=f"p{i}", number=n, part="§ " + n, section_id=f"section:1997-02-28-19:paragraf-{i}", duty=None, duty_levels=[])
+    coming = [entry(**doc, date="2027-04-01", parts=[sec("8-50", 3)]), entry(**doc, date="2027-01-01", parts=[sec("7-3", 1), sec("9-5", 2)]), entry(**doc, date=None, parts=[sec("1-1", 4) | {"change": "repeal", "timing": "not_decided"}])]
+    changed = [{"document_id": "law:1997-02-28-19", "title": "Lov om folketrygd", "short_title": "Folketrygdloven", "section_id": f"section:1997-02-28-19:paragraf-{i}", "number": f"3-{i}", "act_id": "law:2026-12-21-93"} for i in [1, *range(20, 34)]]   # § 7-3 stands in both lists and is said once
+    node = render("actChanges", {"__args": [coming, changed]})
+    lines = [" ".join(text(li).split()) for li in find(node, "li")]
+    assert lines == ["Folketrygdloven: § 7-3 og § 9-5 endres fra 1.1.2027. Se hva som endres.", "Folketrygdloven: § 8-50 endres fra 1.4.2027. Se hva som endres.", "Folketrygdloven: § 1-1 oppheves. Datoen er ikke bestemt. Se hva som endres.",
+                     "Folketrygdloven: " + ", ".join(f"§ 3-{i}" for i in range(20, 31)) + " og § 3-31 og 2 til."]
+    hrefs = [a["attrs"]["href"] for a in find(node, "a")]
+    assert "#kommende-endringer/alle/law%3A1997-02-28-19/2027-01-01" in hrefs and "#section/section%3A1997-02-28-19%3Aparagraf-1" in hrefs and "#section/section%3A1997-02-28-19%3Aparagraf-20" in hrefs
+    assert "Lest fra Lovdatas noter under paragrafene." in text(node)
+    assert render("actChanges", {"__args": [[], []]}) is None   # an act with nothing in either list says nothing, not "ingen endringer"
+    page = (SRC / "storting.js").read_text("utf-8")
+    assert "actChanges((comingRows || []).filter(e => e.act_id === a.act_id), (changedRows || []).filter(r => r.act_id === a.act_id))" in page
+# --- issue #1003: a text field, the count in the last fold, the way in for businesses and what the feeds leave out ---
+
+BOOKS = {"document_id": "law:2004-11-19-73", "title": "Lov om bokføring", "short_title": "Bokføringsloven"}
+
+
+def test_the_readers_words_leave_the_laws_named_so_and_the_sections_headed_so():
+    rows = [entry(**BOOKS), entry(document_id="law:2001-01-01-2", short_title="Annen lov", title="Lov om annet", parts=[part(section_title="Krav til bokføring")]), entry()]
+    code = "(a => el('p', {}, JSON.stringify(lawChanges.narrowed(a.rows, a.q).map(e => e.short_title))))"
+    left = lambda q: json.loads(text(render(code, {"rows": rows, "q": q})))
+    assert left("bokføring") == ["Bokføringsloven", "Annen lov"] and left("BOKFØRINGSLOVEN") == ["Bokføringsloven"] and left("krav bokføring") == ["Annen lov"]
+    assert left("") == left("  ") == ["Bokføringsloven", "Annen lov", "Prøveloven"] and left("finnes ikke") == []
+
+
+def searched(words: str | None, coming: list[dict]) -> str:
+    body = {"data": {}, "caveats": [], "page": {}, "provenance": []}
+    given = {"coming": coming, "bills": [bill("c:1", title="Endringer i bokføringsloven")], "hearings": {"storting_hearings": [], "ministry_consultations": []}, "areas": [AREA], "types": [], "eu": None}
+    code = """(a => { let page; show = (...nodes) => { page = el("div", {}, nodes); }; visit = () => {}; foot = () => {}; lawChanges.draw(a); return page; })"""
+    return " ".join(text(render(code, {"given": given, "bodies": [body, body, body, body, None], "scope": "alle", "area": None, "chosen": None, "kommuner": [], "own": {}, "now": NOW, "unknown": None, "text": words})).split())
+
+
+def test_the_page_has_a_field_that_leaves_only_the_rows_with_the_words():
+    """naering-5: the page could only be narrowed to kommuner and their services."""
+    coming = [entry(**BOOKS), entry(), entry(document_id="law:2001-01-01-3", short_title="Datoløs lov", date=None)]
+    everything, narrowed, nothing = searched(None, coming), searched("bokføring", coming), searched("finnes ikke", coming)
+    assert "Søk i vedtatte endringer" in everything and "Trer i kraft (2)" in everything and "Vedtatt uten dato (1)" in everything and "Viser" not in everything
+    assert "Trer i kraft (1 av 2)" in narrowed and "Vedtatt uten dato (0 av 1)" in narrowed and "Viser 1 av 3 vedtatte endringer." in narrowed
+    assert "Bokføringsloven" in narrowed and "Prøveloven" not in narrowed and "Datoløs lov" not in narrowed
+    # the steps the field does not search are still whole, and the page says so
+    assert "Lovforslag, høringer og EU-regler lenger ned er ikke med i søket." in narrowed and "I Stortinget (1)" in narrowed and "Endringer i bokføringsloven" in narrowed
+    assert "Trer i kraft (0 av 2)" in nothing and "Ingen endringer med dato har disse ordene i navnet eller i overskriften på en paragraf som endres." in nothing
+
+
+@pytest.mark.parametrize("per_day", [(2, 1, 3, 4, 1), (1, 1, 1, 1), (1, 2, 3), (5,)])
+def test_the_counts_under_the_step_add_up_to_the_count_in_its_heading(per_day):
+    """horingsinstans-8: the last fold counted dates while the groups above it counted changes, so 586 changes read as 473."""
+    rows = [entry(document_id=f"law:2001-01-01-{d}{i}", date=f"2999-0{d + 1}-01") for d, n in enumerate(per_day) for i in range(n)]
+    node = render("(a => el('div', {}, lawChanges.dates(a.rows, a.now).nodes))", {"rows": rows, "now": NOW})
+    shown = [int(re.match(r"(\d+) endring", text(t)).group(1)) for t in find(node, "span") if re.match(r"\d+ endring", text(t))]
+    folds = [text(s) for d in find(node, "details") for s in find(d, "summary") if "dato" in text(s) and "Vis " not in text(s)]
+    fold = [int(re.match(r"(\d+) endring", f).group(1)) for f in folds]
+    assert sum(shown) + sum(fold) == len(rows), (shown, folds)
+    later = len(per_day) - 3
+    assert folds == ([] if later < 1 else [f"{fold[0]} endring{'' if fold[0] == 1 else 'er'} på " + ("én annen dato" if later == 1 else f"{later} andre datoer")])
+    # each date in the fold still says its own count, and they add up to the fold's
+    if later > 0:
+        assert sum(int(re.search(r"\((\d+)\)$", text(h)).group(1)) for h in find(node, "h4")) == fold[0]
+
+
+def test_a_document_is_found_by_its_name_in_the_view_of_all_coming_changes():
+    """bedrift-3: the view of everything had no search; 'alkohol' leaves alkoholforskriften."""
+    rows = [entry(document_id="forskrift:2005-06-08-538", kind="forskrift", title="Forskrift om omsetning av alkoholholdig drikk mv.", short_title="Alkoholforskriften", date="2999-01-01"),
+            entry(date="2999-01-01"), entry(document_id="law:2001-01-01-9", short_title="Tredje lov", date="2999-02-01")]
+    code = """(a => { const first = el("section", {}), second = el("section", {}), cards = a.rows.map((e, i) => ({ e, node: coming.card(e, "alle", []), box: i < 2 ? first : second }));
+      const shown = coming.narrow(cards, a.q);
+      return el("p", {}, JSON.stringify({ shown, left: cards.filter(c => !c.node.hidden).map(c => c.e.short_title), days: [first, second].map(b => !b.hidden) })); })"""
+    left = lambda q: json.loads(text(render(code, {"rows": rows, "q": q})))
+    assert left("alkohol") == {"shown": 1, "left": ["Alkoholforskriften"], "days": [True, False]}
+    assert left("lov") == {"shown": 2, "left": ["Prøveloven", "Tredje lov"], "days": [True, True]}
+    assert left("") == {"shown": 3, "left": ["Alkoholforskriften", "Prøveloven", "Tredje lov"], "days": [True, True]}
+    page = (SRC / "coming.js").read_text("utf-8")
+    assert 'el("label", { for: "ke-sok" }, "Søk etter en lov eller forskrift"), field' in page and 'field.addEventListener("input", find)' in page
+
+
+def test_the_page_for_businesses_opens_all_coming_changes_and_not_the_kommunes():
+    """bedrift-3: without a scope the address falls back to the view for kommuner."""
+    page = (SRC / "roles.js").read_text("utf-8")
+    assert 'link("kommende-endringer/alle", "Se lovendringer som er vedtatt og ennå ikke gjelder")' in page and 'link("kommende-endringer",' not in page
+
+
+def test_the_line_by_the_feeds_says_that_coming_changes_are_not_in_them():
+    """naering-6: the link just above the feeds leads to what is adopted and not yet in force, and the feeds do not hold it."""
+    page = (SRC / "storting.js").read_text("utf-8")
+    assert "og sier ikke hva en endring gikk ut på. Endringer som er vedtatt, men ennå ikke gjelder, er ikke med i feeden." in page

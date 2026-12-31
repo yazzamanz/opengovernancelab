@@ -888,6 +888,7 @@ function mini() {
   g2.fill();
 }
 function detail() {
+  if (isAna() && ANA.key) requestAnimationFrame(anaDraw); // what is pressed or let go is shown in the figure too, and the figure fits beside the details
   if ((A.id === "min" || A.alt) && sel && !osel) return;
   $("db").replaceChildren(
     ...(osel
@@ -1055,6 +1056,7 @@ const pack64 = async (o) => {
      A fresh browser has none of them yet (issue #1391). */
   viewGate = async (o) => {
     if (o.i === EASY) await readyEasy();
+    if (o.i === LAND) await readyLand();
     if (o.i === "borgerreisen") await lifeGate();
     if (isImp(o.i)) await impGate(o.i);
     if (!(kOk(o) || surf(o.i))) throw 0;
@@ -1103,7 +1105,7 @@ function viewNow(only) {
   } else o.f = 1;
   if (A.id === "min" && minAt) o.k = minAt.split(",");
   // A report names the kommuner that stand out in it, so that the receiver sees the same ones (analyse.js)
-  if (!only && isAna()) {
+  if (!only && isAna() && A.id === "kommune") {
     const L = anaNow().hi.map((r) => r.id);
     if (L.length) o.s.hl = L;
     o.s.th = qOf().id;
@@ -1318,6 +1320,7 @@ async function route() {
     toast("Velg en kommune, så ser du det som gjelder den.");
   } else {
     if (h === EASY) await readyEasy();
+    if (h === LAND) await readyLand();
     if (h === "borgerreisen") await lifeGate();
     if (isImp(h) && !(await impGate(h))) return void (location.hash = h.startsWith("sak-") && IMPROVE ? "forbedring" : "tvillingen");
     open(h);
@@ -1466,16 +1469,18 @@ function shareMenu() {
     n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
     isAna()
-      ? b("link", "Del rapporten", "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet", () => share(viewNow(), anaTitle(), anaWords(), null))
+      ? b("link", "Del rapporten", A.id === "kommune" ? "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet" : "Y-aksen, X-aksen, fargene, figuren og filtrene", () => share(viewNow(), anaTitle(), anaWords(), null))
       : b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
     b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
-    gone
-      ? el(
-          "p",
-          { class: "soft pad" },
-          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
-        )
-      : null,
+    ...(gone
+      ? [
+          el(
+            "p",
+            { class: "soft pad" },
+            "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+          ),
+        ]
+      : []),
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }
@@ -2106,7 +2111,7 @@ const fit = new ResizeObserver((E) => {
 /* ---- The surfaces: Tvillingen, Borgerreisen, Lovverk, Tjenester, Departement, Kommune and SIM Norge. A surface may have parts. Every part is a surface to the
    frame, so each keeps its own choices. ---- */
 const NAV = [
-    ["Tvillingen", ["tvillingen"]],
+    ["Tvillingen", ["tvillingen", "landet"]],
     ["Borgerreisen", ["borgerreisen"]],
     ["Lovverk", ["lover", "lovendringer", "stortinget", "forbedring", "feil", "forenkling", "prototyper", "lovlab"]],
     ["Tjenester", ["tjenester", "skjemaer", "losninger"]],

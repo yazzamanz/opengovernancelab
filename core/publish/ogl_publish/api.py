@@ -2237,13 +2237,13 @@ def consequence_caveats() -> tuple[str, ...]:
 
 
 def kommune_spending(request: Request) -> Answer:
-    """What each kommune spent on some KOSTRA functions together."""
+    """What each kommune spent on some KOSTRA functions together: those a service names, or administration (``consequence.BESIDE``)."""
     from . import consequence
     spending = consequence.spending_of(request.db)
     if spending is None:
         raise ApiError(404, "this build has no spending per function and kommune")
     functions = list(dict.fromkeys(f for f in (request.get("functions") or "").split(",") if f))
-    if unknown := [f for f in functions if f not in spending["functions"]]:
+    if unknown := [f for f in functions if f not in consequence.held(spending)]:
         raise ApiError(404, f"no figures for the function {', '.join(unknown)} in this build")
     return Answer(consequence.kommuner_of(spending, functions), KOMMUNE_SPENDING_TABLES, statements=ASSERTED, caveats=(KOMMUNE_SPENDING_IS,),
                   page={"functions": functions, **{k: spending[k] for k in ("year", "residents_year", "unit")}})
@@ -3143,17 +3143,20 @@ def service_prototypes_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
             for r in map(dict, db.execute('SELECT p.*, t.label AS service_type_label FROM "service_prototype" AS p JOIN "service_type" AS t ON t.id = p.service_type_id ORDER BY t.label, p.id'))]
 
 
-STATE_DEMAND_TABLES = ("state_demand", "state_grant_change")
+STATE_DEMAND_TABLES = ("state_demand", "state_grant_change", "state_grant_change_tie")
 STATE_DEMANDS_ARE = ("A language model read the acts of 2024, 2025 and 2026 and what the propositions say about the money, and another reading went through every row. No lawyer and no public body has checked it. Regulations are not read, so the "
                      "list is not all that changed. Few and large acts decide each year, so three years are no trend. What the state said about the money is often said of the whole act. The amounts in grant_changes are the government's "
-                     "proposal and not what a demand costs.")
-STATE_DEMAND_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "changes in what a kommune must do, read out of acts and propositions by a language model; the grant changes are the ministry's own words and amounts"}
+                     "proposal and not what a demand costs, and Stortinget may have changed them. What a grant change is tied to, a section, an act or a law, is a language model's reading of the row's own words, and nobody has checked it.")
+STATE_DEMAND_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "changes in what a kommune must do, read out of acts and propositions by a language model; the grant changes are the ministry's own words and amounts, and what each is tied to is a language model's"}
 
 
 def state_demands_of(db: sqlite3.Connection) -> dict[str, Any]:
-    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order. ``grant_changes`` is null in a build without the table."""
+    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order. ``grant_changes`` is null in a build without the table.
+    Each grant change has ``tie``, what a model tied it to, or null in a build without the ties."""
     rows = [dict(r, words_stand=bool(r["words_stand"]), generated_by=json.loads(r["generated_by"]), checked_by=json.loads(r["checked_by"])) for r in map(dict, db.execute('SELECT * FROM "state_demand" ORDER BY act_id, id'))]
-    changes = [dict(r) for r in db.execute('SELECT * FROM "state_grant_change" ORDER BY year, ordinal')] if _has_table(db, "state_grant_change") else None
+    ties = {(r["year"], r["ordinal"]): {k: v for k, v in r.items() if k not in ("year", "ordinal")} | {"words_stand": bool(r["words_stand"]), "demand_ids": json.loads(r["demand_ids"]), "generated_by": json.loads(r["generated_by"])}
+            for r in map(dict, db.execute('SELECT * FROM "state_grant_change_tie"'))} if _has_table(db, "state_grant_change_tie") else {}
+    changes = [dict(r, tie=ties.get((r["year"], r["ordinal"]))) for r in map(dict, db.execute('SELECT * FROM "state_grant_change" ORDER BY year, ordinal'))] if _has_table(db, "state_grant_change") else None
     return {"demands": rows, "grant_changes": changes}
 
 
@@ -3445,7 +3448,7 @@ def scenario_laws(request: Request) -> Answer:
 
 
 TOPIC_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables on topics this project has defined; the texts are a language model's, carry their own mark and are unreviewed"}
-TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document")
+TOPIC_TABLES = ("topic", "topic_figure", "topic_figure_size", "topic_figure_kommune", "kommune_earlier_number", "kommune_population", "model_text", "section", "document", "kommune_grant", "kommune_ahead")
 
 
 def has_topics(db: sqlite3.Connection) -> bool:
@@ -3499,6 +3502,14 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
                 ways.append({"id": kind, **{part: parts[part]["claims"] for part in TOPIC_WAY_PARTS}, **texts[f"way-{t['id']}-{kind}-what"]["marked"]})
         out.append({**{k: t[k] for k in ("id", "label", "covers", "service_area_id")}, "functions": functions[t["id"]], "laws": [laws[law] for law in json.loads(t["laws"]) if law in laws],
                     "figures": figures.get(t["id"], []), "decides": text(f"decides-{t['id']}"), "ways": ways})
+    if _has_table(db, "kommune_grant"):
+        for t in out:
+            t["grants"] = [{**{k: r[k] for k in ("id", "title", "publisher", "url", "says", "deadline", "ends_on", "yearly", "read_on", "link_class", "review_status")}, "money": json.loads(r["money"])}
+                           for r in db.execute('SELECT * FROM "kommune_grant" WHERE topic_id = ? ORDER BY ordinal', (t["id"],))]
+    if _has_table(db, "kommune_ahead"):
+        for t in out:
+            t["ahead"] = [{**{k: r[k] for k in ("id", "title", "publisher", "url", "said_on", "read_again", "read_on", "link_class", "review_status")}, "says": json.loads(r["says"])}
+                          for r in db.execute('SELECT * FROM "kommune_ahead" WHERE topic_id = ? ORDER BY ordinal', (t["id"],))]
     people = _topic_residents(db)
     return {"topics": out, "sizes": [words for _, words in country.SIZES], "residents_year": max((y for _, _, y in people.values()), default=None)}
 

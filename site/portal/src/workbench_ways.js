@@ -11,6 +11,26 @@ const workbenchWays = (() => {
 const caseAt = code => "arbeidsbenk/motet" + (code ? "/" + enc(code) : "");
 const lowerFirst = text => text.charAt(0).toLowerCase() + text.slice(1);
 
+// The numbered points of an instruction ("punkt 2-1" in utredningsinstruksen) are sections in the data with "kap" before the number.
+const pointAsSection = q => q.replace(/(?<![\p{L}\p{N}_])(?:punkt|pkt\.?|avsnitt|kapittel|kap\.?)\s*(?=\d+-\d)/giu, "§ ");
+async function citedSections(q) {
+  const { sections, documents, numbers } = (await api("/cite", { q: pointAsSection(q) })).data;
+  if (sections.length || !numbers.length) return { sections, documents };
+  const points = await Promise.all(documents.map(async d => (await everyRow("/documents/" + enc(d.id) + "/sections")).data.filter(s => numbers.some(n => s.number === "kap" + n))
+    .map(s => ({ ...s, document_id: d.id, document_title: d.title, document_short_title: d.short_title, document_in_force_state: d.in_force_state, document_in_force_next: d.in_force_next, document_in_force_decree: d.in_force_decree }))));
+  return { sections: points.flat(), documents };
+}
+// No section: what was understood, and the way on from there.
+async function sectionNotFound(q, documents) {
+  const open = rows => el("ul", { class: "list" }, rows.map(d => el("li", {}, link("document/" + enc(d.id), "Åpne " + docName(d.title, d.short_title)))));
+  const text = el("p", {}, "Eller ", link("search/section/" + enc(q), "søk i lovteksten"), ".");
+  if (documents.length) return [el("p", {}, "Vi fant loven eller forskriften, men ingen paragraf med det nummeret. Åpne den for å se paragrafene:"), open(documents), text];
+  if (!/\p{L}{3}/u.test(q)) return [el("p", {}, "Skriv også navnet på loven, for eksempel «kommuneloven § 5-5»."), text];
+  const named = /\d/.test(q) ? [] : (await lawNames(q, 5)).data;
+  if (named.length) return [el("p", {}, "Skriv også nummeret på paragrafen, eller åpne loven eller forskriften for å finne det:"), open(named), text];
+  return [el("p", {}, "Vi fant ikke paragrafen ut fra det du skrev. Skriv både navnet på loven og nummeret på paragrafen, eller ", link("search/section/" + enc(q), "søk i lovteksten"), ".")];
+}
+
 // The field that finds a section by its citation, for every workbench that starts from one. `at` is the start of the address the section is opened at.
 function sectionFinder(question, at) {
   const field = el("input", { type: "search", id: "wb-paragraf", class: "wb-field", autocomplete: "off" }), out = el("div", { role: "status" });
@@ -19,11 +39,12 @@ function sectionFinder(question, at) {
   form.addEventListener("submit", async event => {
     const movedOn = pageWatch();
     event.preventDefault(); const q = field.value.trim(); if (!q) { out.textContent = "Skriv lov og paragraf først."; return; }
-    let found; try { found = (await api("/cite", { q })).data.sections; } catch (error) { if (error && error.failed) { out.replaceChildren(el("p", {}, "Vi fikk ikke søkt. Prøv igjen.")); return; } found = []; }
+    let found, said = null;
+    try { const { sections, documents } = await citedSections(q); found = sections; if (!found.length) said = await sectionNotFound(q, documents); }
+    catch (error) { if (error && error.failed) { out.replaceChildren(el("p", {}, "Vi fikk ikke søkt. Prøv igjen.")); return; } found = []; said = await sectionNotFound(q, []).catch(() => [el("p", {}, "Vi fikk ikke søkt. Prøv igjen.")]); }
     if (movedOn()) return;
     if (found.length === 1) { location.hash = at + enc(found[0].id); return; }
-    out.replaceChildren(found.length ? el("div", {}, el("p", {}, "Flere paragrafer passer. Velg én:"), el("ul", { class: "list" }, found.map(s => el("li", {}, link(at + enc(s.id), docName(s.document_title, s.document_short_title) + " " + sectionLabel(s.number, s.title)), madeOn(s), inForceTag(s.document_in_force_state, s.document_in_force_next, String(s.document_id).split(":")[0], s.document_in_force_decree)))))
-      : el("p", {}, "Vi fant ikke paragrafen ut fra det du skrev. Skriv både navnet på loven og nummeret på paragrafen, eller ", link("search/section/" + enc(q), "søk i lovteksten"), ".")); });
+    out.replaceChildren(...(found.length ? [el("div", {}, el("p", {}, "Flere paragrafer passer. Velg én:"), el("ul", { class: "list" }, found.map(s => el("li", {}, link(at + enc(s.id), docName(s.document_title, s.document_short_title) + " " + sectionLabel(s.number, s.title)), madeOn(s), inForceTag(s.document_in_force_state, s.document_in_force_next, String(s.document_id).split(":")[0], s.document_in_force_decree)))))] : said)); });
   return [form, out];
 }
 

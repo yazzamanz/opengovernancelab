@@ -54,6 +54,17 @@ FIGURES: dict[str, dict[str, Any]] = {
     "eksport": {"table": "07336", "contents": "Lpriser", "select": {"Produkter": ["nrtot"]}},
     "eksport-olje": {"table": "07336", "contents": "Lpriser", "select": {"Produkter": ["puboljegs"]}},
     "import": {"table": "09189", "contents": "Priser", "select": {"Makrost": ["imp.nrtot"]}},
+    # What people notice in their own lives, for "Landet nå og framover" on the front page (the owner, 31 December 2026)
+    "fruktbarhet": {"table": "04232", "contents": "SamlFruktbarhets", "select": LAND},
+    "sykefravaer": {"table": "12441", "contents": "Sykdom", "select": {"Kjonn": ["0"], "NACE2007": ["00-99"], "Sykefraver2": ["Alt"]}},
+    "reallonn": {"table": "14858", "contents": "ReallonnEndring", "select": {}},
+    "priser": {"table": "14709", "contents": "KpiIndMnd", "select": {"Maaned": ["90"]}},
+    "boligpris": {"table": "07230", "contents": "BruktBlindex", "select": {"Region": ["TOTAL"], "Boligtype": ["00"]}},
+    "strompris": {"table": "09007", "contents": "KraftOgNettIAUStrSt", "select": {}},
+    "formue-topp": {"table": "10318", "contents": "Nettoformue", "select": {"Desiler": ["10"]}},
+    "ensomhet": {"table": "14597", "contents": "Ensomhet01", "select": {"Kjonn": ["0"], "Alder": ["18+"]}},
+    "valgdeltakelse": {"table": "11590", "contents": "Deltakelse", "select": {"Kjonn": ["0"]}},
+    "elbiler": {"table": "07849", "contents": "Personbil1", "select": {**LAND, "KjoringensArt": "*", "DrivstoffType": ["5"]}, "adds": "KjoringensArt"},
     "forskning": {"table": "11010", "contents": "UtgIaltFast", "select": {"Sektor": ["0"]}},
 }
 

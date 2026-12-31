@@ -1346,31 +1346,53 @@ def _is_list(tag: Tag) -> bool:
     return tag.name in {"ol", "ul"} or _has_class(tag, "listArticle") or _has_class(tag, "defaultList")
 
 
-def _strings_of(tag: Tag) -> Iterable[NavigableString]:
-    """The strings under ``tag``, without those in a footnote mark or a note, however deep it stands (issue #501)."""
+def _spaced_words(strings: Iterable[str | None]) -> str:
+    """The strings of the file as one text with a space between them; None stands where a block begins or ends.
+
+    Where the next string opens with ``. , ; :`` and the file has no space and no block before it, none is put there (issue #1530):
+    "<a>lov …</a>." is "lov ….", and a space the file does have is kept.
+    """
+    found: list[str] = []
+    apart = True  # whether the file itself parts the next word from the one before
+    for string in strings:
+        if string is None:
+            apart = True
+            continue
+        word = string.strip()
+        if not word:
+            apart = apart or bool(string)
+            continue
+        if found and (apart or string[0].isspace() or word[0] not in ".,;:"):
+            found.append(" ")
+        found.append(word)
+        apart = string[-1].isspace()
+    return _norm_space("".join(found))
+
+
+def _strings_and_blocks(tag: Tag) -> Iterable[str | None]:
+    """The strings under ``tag``, without those in a footnote mark or a note, however deep it stands (issue #501); None where a block or a line begins or ends."""
+    edge = tag.name in _BLOCK_TAGS or tag.name in {"br", "th", "blockquote"}
+    if edge:
+        yield None
     for child in tag.children:
         if isinstance(child, Tag):
             if not _is_skipped(child):
-                yield from _strings_of(child)
+                yield from _strings_and_blocks(child)
         elif type(child) is NavigableString:
-            yield child
+            yield str(child)
+    if edge:
+        yield None
 
 
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
-    parts: list[str] = []
+    strings: list[str | None] = []
     for child in legal_p.children:
         if isinstance(child, NavigableString):
-            piece = str(child).strip()
-            if piece:
-                parts.append(piece)
-            continue
-        if not isinstance(child, Tag):
-            continue
-        if _is_list(child) or _is_skipped(child):
-            continue
-        parts.extend(piece for text in _strings_of(child) if (piece := text.strip()))
-    return _norm_space(" ".join(parts))
+            strings.append(str(child))
+        elif isinstance(child, Tag) and not _is_skipped(child):
+            strings.extend([None] if _is_list(child) else _strings_and_blocks(child))
+    return _spaced_words(strings)
 
 
 def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
@@ -1379,10 +1401,10 @@ def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
     Each ledd inside a point is a piece of its own, and so is a heading (issue #500); the cells of a table are not. With ``spaced`` the words are joined as ``_ledd_own_text`` joins them.
     """
     pieces: list[str | Tag] = []
-    words: list[str] = []
+    words: list[str | None] = []  # None: a block begins or ends; only kept apart from the words when spaced
 
     def flush() -> None:
-        text = _norm_space("".join(words))
+        text = _spaced_words(words) if spaced else _norm_space("".join(words))
         words.clear()
         if text:
             pieces.append(text)
@@ -1390,19 +1412,20 @@ def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
     def walk(tag: Tag, in_table: bool = False) -> None:
         for child in tag.children:
             if isinstance(child, NavigableString):
-                words.append(f" {str(child).strip()} " if spaced else str(child))
+                words.append(str(child))
             elif isinstance(child, Tag) and not _is_skipped(child):
                 if child.name in {"ol", "ul"}:
                     flush()
                     pieces.append(child)
                     continue
-                edge = " " if child.name in _BLOCK_TAGS or child.name in {"br", "th", "blockquote"} else ""
+                edge = child.name in _BLOCK_TAGS or child.name in {"br", "th", "blockquote"}
+                between = (None if spaced else " ") if edge else ""
                 ledd = not spaced and not in_table and bool(set(child.get("class") or []) & _LINES_IN_A_POINT)
                 if ledd:
                     flush()
-                words.append(edge)
+                words.append(between)
                 walk(child, in_table or child.name == "table")
-                words.append(edge)
+                words.append(between)
                 if ledd or (_has_class(child, "miscHeadline") and not spaced):
                     flush()
 

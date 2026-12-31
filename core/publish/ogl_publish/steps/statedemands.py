@@ -10,6 +10,9 @@ The other input is the ministry's own table of what is added to and taken from t
 ``core/publish/sources/state_grant_changes.json``, as the ministry wrote it, and has to add up to the ministry's own sums. It is the government's proposal.
 
 A section that is gone, or not in force yet, is no fault: the row is kept without the section, and says whether the quoted words stand in the law today.
+
+Lines of kind ``grant_change_tie`` (``core/publish/drafts/grant_change_ties.jsonl``, a file of its own) tie a row of the ministry's table to the section, the act or the law it is about. A language model made
+them, only where the row's own words name the duty or the law; every other row has a line that says why it is not tied. A line holds the row's words and no amount: the amounts are the ministry's, from the table.
 """
 
 from __future__ import annotations
@@ -75,7 +78,26 @@ STATE_GRANT_CHANGE = Table(
         Column("year", "integer", nullable=False), Column("ordinal", "integer", nullable=False), Column("words", nullable=False), Column("kommuner", "integer", description="empty when the change is not for kommuner"),
         Column("fylkeskommuner", "integer"), Column("source_title", nullable=False), Column("pages", nullable=False), Column("url", nullable=False), Column("read_on", nullable=False),
     ))
-TABLES = (STATE_DEMAND, STATE_GRANT_CHANGE)
+TIE = "grant_change_tie"
+TIE_MARKING = "state grant change ties: every tie says which model made it and when, and is unreviewed"
+TIES = ("section", "act", "law", "none")
+TIE_FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "year", "ordinal", "words", "tie", "document_id", "law", "section", "act", "named_nb", "quote", "why_nb"}
+STATE_GRANT_CHANGE_TIE = Table(
+    name="state_grant_change_tie", sources=(INPUT, CHANGES, "law_graph"),
+    description="What a row of the ministry's table of changes in the general grant is about: a section, an act or a law, or nothing, with why. Made by a language model from the row's own words; reviewed by nobody.",
+    key=("year", "ordinal"),
+    columns=(
+        Column("year", "integer", nullable=False), Column("ordinal", "integer", nullable=False, description="the row of state_grant_change"), Column("tie", nullable=False, description=", ".join(TIES)),
+        Column("document_id", description="the law, when the row is tied"), Column("law"), Column("section_number"), Column("section_id", description="the section in today's law, when the build has it"),
+        Column("act_id", description="the date and number of the act, for a tie to an act"), Column("demand_ids", "json", nullable=False, description="the rows of state_demand for the same act or section"),
+        Column("named_nb", description="the row's own words that name the duty or the law"), Column("quote", description="the section's own words, for a tie to a section"),
+        Column("words_stand", "boolean", nullable=False, description="whether the quoted words stand in the law of this build"),
+        Column("why_nb", nullable=False, description="why it is tied, or why not, written by a model"),
+        Column("written_on", nullable=False), Column("generated_by", "json", nullable=False, description="model and version"),
+        Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+        Column("mark", nullable=False, description="the words that stand beside it wherever it is shown"),
+    ))
+TABLES = (STATE_DEMAND, STATE_GRANT_CHANGE, STATE_GRANT_CHANGE_TIE)
 
 
 # The number first, without the sign, which the page puts there; then in Norwegian what part of the section it is
@@ -85,6 +107,50 @@ OLD = "i den gamle loven"   # a section of the law that this one took the place 
 
 def mark(line: Mapping[str, Any]) -> str:
     return f"Lest av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {day_nb(line['written_on'])}). Ikke validert."
+
+
+def tie_mark(line: Mapping[str, Any]) -> str:
+    return f"Koblet av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {day_nb(line['written_on'])}). Ikke validert."
+
+
+def tie_faults(line: Mapping[str, Any], rows: Mapping[tuple[int, int], str]) -> list[str]:
+    """What is wrong with a tie: its fields, its kind of tie, and the row it is for, whose words it must give as the ministry wrote them. ``rows`` has the words by (year, row)."""
+    if extra := set(line) ^ TIE_FIELDS:
+        return ["fields: " + ", ".join(sorted(extra))]
+    said = lambda value: isinstance(value, str) and bool(value.strip())  # noqa: E731
+    tie, named = line["tie"], line["named_nb"]
+    wants = {"section": ("document_id", "law", "section", "quote"), "act": ("document_id", "law", "act"), "law": ("document_id", "law"), "none": ()}.get(tie)
+    if wants is None:
+        return ["tie"]
+    good = {
+        "row": rows.get((line["year"], line["ordinal"])) == line["words"],
+        "why_nb": said(line["why_nb"]) and "spar" not in line["why_nb"].lower(),   # a lower amount is never called a saving (rule 5)
+        "named_nb": (named is None) if tie == "none" else (said(named) and named in line["words"]),
+        "fields": all(said(line[k]) == (k in wants) for k in ("document_id", "law", "section", "act", "quote")),
+        "document_id": line["document_id"] is None or str(line["document_id"]).startswith("law:"),
+        "section": line["section"] is None or bool(SECTION.match(str(line["section"]))),
+        "act": line["act"] is None or bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d+", str(line["act"]))),
+    }
+    return [name for name, ok in good.items() if not ok]
+
+
+def _ties(build: Build, lines: list[Mapping[str, Any]], demands: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    laws = {line["document_id"] for line in lines if line["tie"] == "section"}
+    sections: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
+    for s in build.rows("section"):
+        if s["document_id"] in laws and s["number"]:
+            sections.setdefault((s["document_id"], place_key(s["number"])), []).append(s)
+    rows = []
+    for line in lines:
+        key = place_key(SECTION.match(line["section"])[1]) if line["tie"] == "section" else None
+        found = sections.get((line["document_id"], key), []) if key else []
+        standing = [s for s in found if stands_in(line["quote"], f"{s['title'] or ''}\n{s['text'] or ''}")]
+        same = [d["id"] for d in demands if (line["tie"] == "act" and d["act_id"] == line["act"])
+                or (key and d["document_id"] == line["document_id"] and place_key(SECTION.match(d["section_number"])[1]) == key)]
+        rows.append({"year": line["year"], "ordinal": line["ordinal"], "tie": line["tie"], "document_id": line["document_id"], "law": line["law"], "section_number": line["section"],
+                     "section_id": next((s["id"] for s in [*standing, *found]), None), "act_id": line["act"], "demand_ids": sorted(same), "named_nb": line["named_nb"], "quote": line["quote"],
+                     "words_stand": bool(standing), "why_nb": line["why_nb"], "written_on": line["written_on"], "generated_by": line["generated_by"], "review_status": line["review_status"], "mark": tie_mark(line)})
+    return sorted(rows, key=lambda r: (r["year"], r["ordinal"]))
 
 
 def shape_faults(line: Mapping[str, Any]) -> list[str]:
@@ -155,3 +221,22 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             about = source["about"]
             build.add(STATE_GRANT_CHANGE, [{"year": about["year"], "ordinal": n, "words": w, "kommuner": k, "fylkeskommuner": f, "source_title": about["title"], "pages": about["pages"], "url": about["url"], "read_on": about["read_on"]}
                                            for n, (w, k, f) in enumerate(source["rows"], 1)])
+            _tie_grants(build, {(about["year"], n): w for n, (w, _, _) in enumerate(source["rows"], 1)}, rows)
+
+
+def _tie_grants(build: Build, words: Mapping[tuple[int, int], str], demands: list[Mapping[str, Any]]) -> None:
+    """The ties from the rows of the ministry's table, when the drafts have them. Every row needs one line, tied or not, and no row has two."""
+    lines = drafts_of(build, TIE)
+    if not lines:
+        return
+    build.check_none(TIE_MARKING, [line.get("id") for line in lines if marking_faults(line)])
+    wrong = [(line.get("id"), faults) for line in lines if (faults := tie_faults(line, words))]
+    build.check_none("state grant change ties: every line has the fields of the contract and gives its row's words as the ministry wrote them", wrong)
+    held = Counter((line.get("year"), line.get("ordinal")) for line in lines)
+    build.check_none("state grant change ties: every row of the table has one line, tied or not", [*(k for k, n in held.items() if n > 1), *(k for k in words if k not in held)])
+    if any(marking_faults(line) for line in lines) or wrong or any(n > 1 for n in held.values()):
+        return
+    rows = _ties(build, lines, demands)
+    build.add(replace(STATE_GRANT_CHANGE_TIE, sources=sources_of(build, STATE_GRANT_CHANGE_TIE, TIE)), rows)
+    build.notes["state_grant_change_ties"] = {"rows": len(rows), "by_tie": dict(Counter(r["tie"] for r in rows)), "words_not_in_the_law_today": sum(r["tie"] == "section" and not r["words_stand"] for r in rows),
+                                              "reviewed": sum(r["review_status"] != REVIEW_STATUS for r in rows)}

@@ -422,7 +422,7 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     return line, faults
 
 
-_SAVING = re.compile(r"\b(?:\w*innspar\w*|\w*bespar\w*|spar(?:e|er|es|te|t|ing|inga|ingen|inger|ingene)\b|spar(?:e|ings)(?=tiltak|krav|mål|plan|forslag|kutt)\w*)", re.IGNORECASE)
+_SAVING = re.compile(r"\b(?:\w*innspar\w*|\w*bespar\w*|spar(?:er|es|te|t|ing|inga|ingen|inger|ingene)\b|spar\b(?! strøm)|spare(?!peng|fond|bank|konto)\w*|sparings\w*)", re.IGNORECASE)   # each word made with «spare», but «sparepenger» and «sparefond» name the reserve, a «sparebank» is a bank, and «spar strøm» is about power
 
 
 def called_saving(text: str) -> list[str]:

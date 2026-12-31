@@ -1,0 +1,310 @@
+{
+ "a missing wish list is not seen": [
+  "\"home\", \"wishes\", \"wanted_start\")",
+  "\"home\", \"wanted_start\")"
+ ],
+ "a missing assessment stops the whole application": [
+  "{\"in_admission\": not missing,",
+  "{\"in_admission\": not missing and all(papers[claim] in has for claim in given[\"claims\"]),"
+ ],
+ "school age is forgotten": [
+  ">= SCHOOL_YEAR + (1 if given.get(\"school_start_put_off\") else 0)",
+  ">= 99"
+ ],
+ "a put off school start is forgotten": [
+  "(1 if given.get(\"school_start_put_off\") else 0)",
+  "0"
+ ],
+ "september counts as august": [
+  "born.month > rate(basis, \"last_month_from_august\", given[\"deadline\"])",
+  "born.month > 9"
+ ],
+ "august counts as autumn": [
+  "born.month > rate(basis, \"last_month_from_august\", given[\"deadline\"])",
+  "born.month > 7"
+ ],
+ "december has a right": [
+  "born.month > rate(basis, \"last_month_in_birth_month\", given[\"deadline\"])",
+  "born.month > 12"
+ ],
+ "november has no right": [
+  "born.month > rate(basis, \"last_month_in_birth_month\", given[\"deadline\"])",
+  "born.month > 10"
+ ],
+ "a child born this year has a right": [
+  "born.year >= year or",
+  "born.year > year or"
+ ],
+ "an older child born in december waits": [
+  "born.year == year - 1 and born.month",
+  "born.month"
+ ],
+ "an unclear home is no": [
+  "return {**no, \"right\": None, \"why\": \"home_unclear\"}",
+  "return {**no, \"why\": \"home_unclear\"}"
+ ],
+ "a family that moves here is refused": [
+  "(\"here\", \"moves_here_before_start\", ",
+  "(\"here\", "
+ ],
+ "everyone lives here": [
+  "if given[\"home\"] not in RESIDENT:",
+  "if False:"
+ ],
+ "a late application is in time": [
+  "if date.fromisoformat(given[\"applied\"]) > final:",
+  "if False:"
+ ],
+ "the last day is too late": [
+  "if date.fromisoformat(given[\"applied\"]) > final:",
+  "if date.fromisoformat(given[\"applied\"]) >= final:"
+ ],
+ "the year is the day of applying": [
+  "year = final.year",
+  "year = int(given[\"applied\"][:4])"
+ ],
+ "autumn children wait for the last day of the year": [
+  "born.month if autumn else 8, 1), 1)",
+  "12 if autumn else 8, 1), 1)"
+ ],
+ "the system judges a disability": [
+  "return {\"priority\": None, \"handled_by\": \"person\"}",
+  "return {\"priority\": False, \"handled_by\": \"system\"}"
+ ],
+ "every care order gives priority": [
+  "\"5-1d\", \"3-1\"",
+  "\"5-1d\", \"5-1e\", \"3-1\""
+ ],
+ "every imposed measure gives priority": [
+  "\"3-4b\")",
+  "\"3-4b\", \"3-4c\")"
+ ],
+ "voluntary help gives no priority": [
+  "\"3-1\", \"3-4b\"",
+  "\"3-4b\""
+ ],
+ "priority reaches outside the catchment": [
+  "if not given[\"in_catchment\"]:   # R12",
+  "if False:"
+ ],
+ "old practice is a criterion": [
+  "if name not in given[\"in_statutes\"]]",
+  "if False]"
+ ],
+ "the law may stand second": [
+  "given[\"in_statutes\"][:1] == [\"paragraph_18\"]",
+  "\"paragraph_18\" in given[\"in_statutes\"]"
+ ],
+ "priority by law is not first": [
+  "return (0,)",
+  "return (4,)"
+ ],
+ "an upheld complaint gives nothing": [
+  "if child.get(\"complaint_upheld\"):",
+  "if False:"
+ ],
+ "the waiting list is forgotten": [
+  "group = 3 if later and",
+  "group = 3 if False and"
+ ],
+ "the waiting list counts at the deadline": [
+  "group = 3 if later and",
+  "group = 3 if"
+ ],
+ "the youngest goes first or nobody knows": [
+  "child[\"born\"] if tie == \"oldest_first\" else \"\"",
+  "\"\""
+ ],
+ "the system picks between equals": [
+  "if 0 < places < len(queue) and key(queue[places - 1]) == key(queue[places]):",
+  "if False:"
+ ],
+ "equals stop even when there is room": [
+  "if 0 < places < len(queue) and key(queue[places - 1]) == key(queue[places]):",
+  "if tie is None:"
+ ],
+ "children outside the catchment are ranked": [
+  "if child[\"in_catchment\"]), key=key)",
+  "if True), key=key)"
+ ],
+ "first come first served between nurseries": [
+  "ranked = sorted([*held[nursery], child], key=order[nursery].index)",
+  "ranked = [*held[nursery], child]"
+ ],
+ "nobody sees the child without a place": [
+  "if child in given[\"with_right\"] and child not in offers]",
+  "if False]"
+ ],
+ "children without a right are owed a place": [
+  "if child in given[\"with_right\"] and child not in offers]",
+  "if child not in offers]"
+ ],
+ "the waiting list to the first wish is empty": [
+  "if first:",
+  "if False:"
+ ],
+ "a late yes is accepted": [
+  "if given[\"answer\"] is not None and today > last:",
+  "if False:"
+ ],
+ "no ends everything": [
+  "step = \"ask_about_waiting_list\"",
+  "step = \"close_offer\""
+ ],
+ "no reminder is sent": [
+  "elif not given[\"reminded_on\"]:",
+  "elif False:"
+ ],
+ "silence ends a right": [
+  "step = \"person\" if given[\"has_right\"] else \"close_offer\"",
+  "step = \"close_offer\""
+ ],
+ "the last day to answer is a day early": [
+  "elif today <= last:",
+  "elif today < last:"
+ ],
+ "the second wish gives a complaint": [
+  "got > rate(basis, \"wishes_without_complaint\", given[\"day\"])",
+  "got > 1"
+ ],
+ "the third wish gives no complaint": [
+  "got > rate(basis, \"wishes_without_complaint\", given[\"day\"])",
+  "got > 3"
+ ],
+ "late applicants may complain": [
+  "told = bool(given[\"in_time\"])",
+  "told = True"
+ ],
+ "priority gives no notice later in the year": [
+  "bool(given[\"paragraph_18\"]) and got != 1",
+  "False"
+ ],
+ "the first wish is on the waiting list": [
+  "\"may_be_on_waiting_list\": got != 1}",
+  "\"may_be_on_waiting_list\": True}"
+ ],
+ "the deadline may end on a day off": [
+  "while _day_off(day):   # V3",
+  "while False:"
+ ],
+ "asking for reasons changes nothing": [
+  "return {\"last_day\": _iso(_complaint_ends(basis, given[\"reasons_arrived\"]))}",
+  "return {\"last_day\": _iso(last)}"
+ ],
+ "reasons asked for too late give new time": [
+  "or date.fromisoformat(given[\"reasons_asked\"]) > last:",
+  "or False:"
+ ],
+ "the clock runs while the reasons are written": [
+  "return {\"last_day\": None}",
+  "return {\"last_day\": _iso(last)}"
+ ],
+ "the system throws out a late complaint": [
+  "if given[\"hear_it_anyway\"] is None:\n            return {\"next\": \"person\"}",
+  "if given[\"hear_it_anyway\"] is None:\n            return {\"next\": \"send_to_appeal_body\"}"
+ ],
+ "a late complaint never reaches the appeal body": [
+  "if given[\"hear_it_anyway\"] is False:\n            return {\"next\": \"send_to_appeal_body\"}",
+  "if given[\"hear_it_anyway\"] is False:\n            return {\"next\": \"close\"}"
+ ],
+ "the owner is not asked": [
+  "if not given[\"owner_heard\"]:",
+  "if False:"
+ ],
+ "the kommune keeps the complaint": [
+  "if not given[\"kommune_agrees\"]:\n        return {\"next\": \"send_to_appeal_body\"}",
+  "if not given[\"kommune_agrees\"]:\n        return {\"next\": \"close\"}"
+ ],
+ "an upheld complaint goes before priority by law": [
+  "given[\"free_places\"] > given[\"paragraph_18_waiting\"]",
+  "given[\"free_places\"] > 0"
+ ],
+ "the interim reply takes two months": [
+  "int(rate(basis, \"interim_reply_months\", given[\"received\"]))",
+  "2"
+ ],
+ "any parent may write the declaration": [
+  "(by == \"parents\" and given[\"been_to_checks\"])",
+  "by == \"parents\""
+ ],
+ "a november child pays from august": [
+  "max(given[\"wanted_start\"], given[\"place_from\"])",
+  "given[\"place_from\"]"
+ ],
+ "a family pays before there is a place": [
+  "max(given[\"wanted_start\"], given[\"place_from\"])",
+  "given[\"wanted_start\"]"
+ ],
+ "every start is paid by the rule for the autumn": [
+  "or given[\"wanted_start\"] > given[\"right_by\"]:",
+  "or False:"
+ ],
+ "the kommune may refuse for debt": [
+  "given[\"who\"] == \"one_nursery\" and ",
+  ""
+ ],
+ "debt goes before priority by law": [
+  " and not given[\"paragraph_18\"]}",
+  "}"
+ ],
+ "debt need not stand in the statutes": [
+  "and given[\"in_statutes\"] and not",
+  "and not"
+ ],
+ "a mistake loses the place": [
+  "\"place_stands\" if given[\"knowingly\"] is False or ",
+  "\"place_stands\" if "
+ ],
+ "a detail loses the place": [
+  " or given[\"decisive\"] is False else",
+  " else"
+ ],
+ "the home kommune is not told": [
+  "[\"nursery_kommune\", \"home_kommune\"] if",
+  "[\"nursery_kommune\"] if"
+ ],
+ "a closed nursery is nobody's problem": [
+  "{\"must_find_place\": given[\"has_right\"]}",
+  "{\"must_find_place\": False}"
+ ],
+ "others' health is shown": [
+  "{\"access\": given[\"about\"] != \"others_personal_matters\"}",
+  "{\"access\": True}"
+ ],
+ "the statsforvalter gets the complaint": [
+  "\"kommune_appeal_body\" if given[\"matter\"] == \"admission\" else \"statsforvalter\"",
+  "\"statsforvalter\""
+ ],
+ "no answer later in the year": [
+  "{\"written_answer\": True}",
+  "{\"written_answer\": False}"
+ ],
+ "a late start ends the right": [
+  "if what == \"wants_start_after_right\":   # R08, C6\n        return {\"next\": \"person\"}",
+  "if what == \"wants_start_after_right\":   # R08, C6\n        return {\"next\": \"close_offer\"}"
+ ],
+ "priority gives a late applicant a complaint at the deadline": [
+  "told = bool(given[\"in_time\"])",
+  "told = bool(given[\"in_time\"] or given[\"paragraph_18\"])"
+ ],
+ "the reminder gives no new days": [
+  "if given[\"reminded_on\"]:   # the",
+  "if False:   # the"
+ ],
+ "the system picks between two upheld complaints": [
+  "return (1,)",
+  "return (1, child[\"criterion\"])"
+ ],
+ "a day that has passed is promised": [
+  "if final > end_of_month:",
+  "if False:"
+ ],
+ "the last day of the month has passed too early": [
+  "if final > end_of_month:",
+  "if final >= end_of_month:"
+ ],
+ "a late no is taken without a person": [
+  "if given[\"answer\"] is not None and today > last:",
+  "if given[\"answer\"] == \"yes\" and today > last:"
+ ]
+}

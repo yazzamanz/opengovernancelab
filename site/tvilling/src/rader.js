@@ -861,6 +861,7 @@ const SRC2 = [
 const OMT = [
   ["prosjekt", "Prosjektet"],
   ["data", "Dataene"],
+  ["personvern", "Personvern"],
   ["verktoy", "Verktøy"],
   ["bidra", "Bidra"],
   ["kontakt", "Kontakt"],

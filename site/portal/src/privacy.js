@@ -2,7 +2,7 @@
 // What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
 // storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
 // is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
-const PRIVACY = { written: "2026-12-28", model: "Claude Opus 5.6" };
+const PRIVACY = { written: "2026-12-31", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
   [["rolle"], "området du har valgt under «Område»"],
@@ -84,7 +84,7 @@ async function privacyView() {
     part("Når vi teller sider",
       el("p", {}, "Vi vil vite hvilke sider som er nyttige, og hvilke kommuner som bruker portalen. Derfor sender siden en liten melding til oss når du åpner en side. Vi teller bare meldinger fra Norge, og lagrer bare hvor mange ganger"),
       items(["hver type side er åpnet i løpet av en uke, for eksempel «En kommunes side» eller «Søk»",
-        "det er åpnet en side om hver kommune i løpet av en måned",
+        "det er åpnet en side om hver kommune i løpet av en måned. På de nye flatene (/tvilling/) teller vi ikke hvilken kommune det gjelder",
         "det er åpnet en side fra et nettverk som har en kommunes navn, i løpet av en måned"]),
       el("p", {}, "For å finne nettverket bruker vi IP-adressen din til ett oppslag i internettets navnetjeneste (DNS). Den som driver nettverket, kan da se at noen har spurt om adressen. Slutter navnet på for eksempel kommune.no, legger vi én til på tallet for den kommunen. IP-adressen og resten av navnet lagrer vi ikke. Jobber du i en liten kommune, kan tallet i praksis handle om få personer. Derfor er det bare den ansvarlige for nettstedet som ser det, og det står ikke noe om hvilke sider som ble åpnet."),
       el("p", {}, "Vi lagrer ikke hva du søker etter, hvilken paragraf du leser, eller hvilken kommune du har valgt som din. Tellingen lagrer ingenting i nettleseren din. Tallene ligger hos Netlify i Frankfurt og har ingen slettefrist. ", el("a", { href: "#lesertall" }, "Se hva som leses mest"), "."),

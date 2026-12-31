@@ -29,6 +29,13 @@ def test_the_exact_name_and_the_exact_number_give_the_form_first(form: dict):
 
 
 @needs_node
+def test_an_exact_name_or_number_comes_before_a_name_that_begins_so():
+    """QA on #1476: with the rule for the exact name taken out, no test failed, for an exact name also begins with what is typed."""
+    forms = [{"id": f"form:{n}", "title": title, "number": number, "owner_name": "ETAT"} for n, (title, number) in enumerate([("A02 kort", None), ("Melding om noe som har et langt navn", "A02")])]
+    assert found("a02", forms) == ["Melding om noe som har et langt navn", "A02 kort"]
+
+
+@needs_node
 @pytest.mark.parametrize("q, count", [("a-melding", 4), ("lakselus", 1), ("0787", 1), ("rapportering av lus", 0), ("lakselus buss", 0), ("av", 0), ("kommune", 0), ("2027", 0), ("", 0), ("næringsspesifikasjonen", 1)])
 def test_every_word_that_says_something_must_be_met(q: str, count: int):
     assert len(found(q)) == count

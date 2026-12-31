@@ -52,4 +52,4 @@ This says how good the program is on 29 laws. It is no proof for the other 243.
 | Two changes took effect on the same day | 146 |
 | The newest announced wording is not today's text | 48 |
 
-The earlier note said that at least 3,660 more sections could get an earlier wording. That was a count of announcements, before the days were checked. The unknown days are the largest group that can still be helped: many of them stand in the decrees that set an act in force, which are in the same packs.
+[The earlier note](2026-12-28-lexifina-whole-corpus.md) counted 3,803 sections for which an announcement prints an earlier wording whole (3,660 in its first count). That is before the days are checked. The unknown days are the largest group that can still be helped: many of them stand in the decrees that set an act in force, which are in the same packs.

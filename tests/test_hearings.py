@@ -632,15 +632,21 @@ def test_the_functions_of_the_draft_service_types_tie_each_word_to_one_topic_at_
 @pytest.mark.parametrize(("topic", "title"), [
     ("omsorg", "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende"),
     ("lege-og-forebygging", "Representantforslag om tid og omsorg til barselkvinnene"),
-    ("barnevern", "Representantforslag om trygge barneboliger"),
     ("sosial-og-bolig", "Høring av ekspertpanelets rapport om ivaretakelse av barn og unge med rusmiddelproblemer"),
     ("sosial-og-bolig", "Høring – NOU 2026: 16 En mer treffsikker bostøtte"),
     ("integrering", "Representantforslag om å sikre at integrering fører til arbeid, ikke stønadsavhengighet"),
     ("plan-og-byggesak", "Høring – forslag til endringer i plan- og bygningslovgivningen om regulering av korttidsutleie"),
     ("vann-og-avfall", "Representantforslag om at staten må bidra i spleiselaget for å sikre nitrogenrensing av norsk avløpsvann")])
-def test_the_eight_open_hearings_of_the_issue_lead_to_their_topic_by_function(topic, title):
+def test_the_open_hearings_of_the_issue_lead_to_their_topic_by_function(topic, title):
     codes = {f["code"] for s in BY_FUNCTION.read(title)["service_words"] for f in s["kostra_functions"]}
     assert [t for t, own in TOPICS.items() if codes & set(own)] == [topic]
+
+
+def test_a_hearing_on_barneboliger_is_not_on_barnevern_and_on_no_topic():
+    """Issue #1259: Dokument 8:68 S (2026–2027) is a case about care services, and no service type of the draft list is a barnebolig."""
+    read = BY_FUNCTION.read("Representantforslag om trygge barneboliger")
+    assert read["service_words"] == [] and not read["may_concern_kommuner"]
+    assert BY_FUNCTION.read("Tiltak i barnevernet")["service_words"][0]["service_type_id"] == "service_type:barnevernstiltak"
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")

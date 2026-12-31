@@ -663,3 +663,22 @@ console.log(JSON.stringify([slugs.map(realOf), flat(realNow(0)), flat(realNow(0,
     assert "links: [null, null]" in table and 'out(NEGU, "SSB om hvor mange, "' in table and "NEGU : null" not in table, "SSB's article is a source, and no main button"
     assert "const REALH" in steps
 
+
+
+def test_every_event_has_the_way_into_its_prototype_and_every_card_a_way_out():
+    """The owner, 31 December 2026: the button for the prototype stood on some cards only, and nothing said how one gets out of an event."""
+    life, steps, rooms = ((SRC / name).read_text("utf-8") for name in ("liv.js", "liv-byrde.js", "reise-rom.js"))
+    event = life[life.index("function tellLiv("): life.index("const [name, a, txt] = PERS[n]")]
+    cards = event.split("return [")[2:]  # the first is what is said when the figures did not come
+    assert len(cards) == 3 and all(c.count("protoBtn(n)") == 1 for c in cards), "at each of the three steps of the wheel"
+    assert all(c.index("protoBtn(n)") < c.index(first) for c, first in zip(cards, ("need,", "need,", "burdenFacts(n)"))), "before what must be scrolled to"
+    fix = steps[steps.index("function tellFix("): steps.index("function fixTies(")]
+    assert fix.count("protoBtn(i),") == 2 and "? protoBtn" not in fix
+    head = rooms[rooms.index("function rcardNow("): rooms.index("const box = ", rooms.index("function rcardNow("))]
+    assert 'class: "rshut", onclick: shutCard }, "Lukk")' in head
+    program = """const said = [], RV = { id: "h3", trail: ["h1", "d2"] }, outside = () => { said.push("outside"); RV.id = null; }, R0 = () => ({ focus: () => said.push("focus") }), RKEY = {};
+""" + _part("reise-rom.js", "const shutCard = ", "const goBack = ") + """
+const press = (e) => { """ + _part("reise-rom.js", 'const f = e.key === "Escape"', "e.preventDefault();") + """ f(); };
+press({ key: "Escape" }); press({ key: "Escape" });
+console.log(JSON.stringify(said));"""
+    assert _run(program) == ["outside", "focus"], "Escape closes the card, and is left to the page when no card is open"

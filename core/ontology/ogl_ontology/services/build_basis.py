@@ -277,6 +277,9 @@ def _check_parts_to_build_from(name: str, basis: Mapping[str, Any], rules: set[s
     for s in basis["statements"]:
         if not isinstance(s.get("required"), bool) or not (s.get("who") and s.get("when") and s.get("deadline") and s.get("asks_about")):
             raise ValueError(f"{name}: statement {s['id']} says who is heard, about what, when and by what deadline, and whether the law requires it")
+    for x in basis["lookups"]:
+        if not x.get("label") or not isinstance(x.get("text"), str) or not _DATE.match(x.get("as_of", "")) or not x.get("groups") or not all(g.get("value") and g.get("label") for g in x["groups"]):
+            raise ValueError(f"{name}: lookup {x['id']} has a label, a text (it may be empty), the day it holds for, and groups, each with a value and a label")
     statuses = {s["id"] for s in basis["statuses"]}
     reached = {n for s in basis["statuses"] for n in s["next"]} | {basis["statuses"][0]["id"]}
     if reached != statuses:

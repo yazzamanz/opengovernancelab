@@ -1518,8 +1518,8 @@ function stedTree(p) {
   const T = [...FY.k]
     .sort((a, b) => a[0].localeCompare(b[0], "nb"))
     .map(([f, K]) => {
-      const fh = !fq || f.toLowerCase().includes(fq),
-        hit = fh ? K : K.filter((r) => r.name.toLowerCase().includes(fq));
+      const fh = !fq || bare(f).includes(fq),
+        hit = fh ? K : K.filter((r) => bare(r.name).includes(fq));
       if (!hit.length) return null;
       const all = L.has("f:" + f),
         n = all ? K.length : K.filter((r) => L.has("k:" + r.code)).length,
@@ -1645,7 +1645,7 @@ function navMark() {
         d1 = w === "Forvaltningen" ? depOne() : null;
       b.replaceChildren(
         ...[
-          w,
+          el("span", { class: "nw" }, w),
           lk ? el("span", { class: "nf" }, ico("lock", 13), komName(lk)) : null,
           d1
             ? el("span", { class: "nf" }, d1.name.replace(/departementet$/, "").replace(/(?<!inan|enrik)s$/, ""))
@@ -1681,7 +1681,9 @@ function navFit() {
   const t = $("top"),
     m = $("mny");
   if (!m) return;
-  t.classList.remove("few");
+  t.classList.remove("few", "snug");
+  // First the words of the tools and the filters of the other surfaces give way, so that a kommune or a ministry chosen on a laptop does not take the menu away
+  t.classList.toggle("snug", t.scrollWidth > t.clientWidth + 1);
   t.classList.toggle("few", t.scrollWidth > t.clientWidth + 1);
   if (!t.classList.contains("few") && $("navm").matches(":popover-open")) $("navm").hidePopover();
 }
@@ -1720,6 +1722,25 @@ function menuFill() {
     ),
   );
 }
+/* The search stands above the table, on a phone three screens down. This leads there, from a surface without a table search to Tvillingen's. */
+async function toSearch() {
+  if (!$("q")) {
+    await new Promise((r) => {
+      addEventListener("hashchange", () => setTimeout(r, 0), { once: true });
+      location.hash = "tvillingen";
+    });
+    playOut();
+  }
+  $("q")?.focus({ preventScroll: true });
+  searchUp();
+}
+/* On a phone the search is put at the top when it is used, under the line of time that stays there, so that the answers have room above the keyboard */
+function searchUp() {
+  if (innerWidth > 760 || !$("q")) return;
+  const time = $("time"),
+    stays = time?.getClientRects().length && getComputedStyle(time).position === "sticky" ? time.offsetHeight : 0;
+  scrollBy({ top: $("q").getBoundingClientRect().top - stays - 12, behavior: "instant" });
+}
 function menuPlace() {
   const p = $("navm"),
     r = $("mny").getBoundingClientRect();
@@ -1727,11 +1748,12 @@ function menuPlace() {
   p.style.top = r.bottom + 8 + "px";
   (p.querySelector("[aria-current]") || p.firstChild).focus();
 }
-let fq = "";
+let fq = "",
+  fqW = "";
 function navPop(b) {
   const p = $("navp");
   if (p.matches(":popover-open")) return p.hidePopover();
-  fq = "";
+  fq = fqW = "";
   // A county where some are chosen stands open
   if (navN() === "Kommune") for (const v of pickL()) if (v[0] === "k") treeO.add(fyOf(v.slice(2)));
   p.replaceChildren();

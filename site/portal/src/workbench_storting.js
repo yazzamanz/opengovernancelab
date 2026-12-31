@@ -67,11 +67,18 @@ const backgroundReport = (() => {
     const vote = v => fact("Votering" + (v.time ? " " + day(v.time) : "") + ", " + (v.topic ? v.topic.replace(/\.$/, "") : "uten oppgitt tema") + ": " + (v.adopted === null ? "utfallet er ikke oppgitt" : v.adopted ? "vedtatt" : "ikke vedtatt") + ". " + (v.votes_for === null || v.votes_against === null ? "Stortinget oppgir ingen tall." : "For " + number(v.votes_for) + ", mot " + number(v.votes_against) + "."), refs);
     return { stands: fact("Saken «" + c.title + "» er " + (c.finished === true ? "ferdig behandlet" : c.finished === false ? "ikke ferdig behandlet" : "hos Stortinget, som ikke oppgir om den er ferdig behandlet") + (last ? ". Siste hendelse var " + day(last.date) + (last.step ? ", «" + last.step + "»" : "") : "") + ".", refs), votes: c.vote_list.map(vote) };
   }
+  // A bill Stortinget has not finished, which a program has found to name the law (issue #1002). `b` is { title, reference, url, step, read }: the title without the names of
+  // the members who put it forward. Nothing in the data says which sections a bill is about, and the note says so with each.
+  function billOf(b, isLaw) {
+    const refs = [{ publisher: "Stortinget", title: "Saken «" + b.title + "»", url: b.url, date: b.read ? "Lest " + day(b.read) : "Vi vet ikke hvilken dag saken ble lest" }];
+    return fact("Til behandling i Stortinget: «" + b.title + "»" + (b.reference ? " (" + b.reference + ")" : "") + "." + (b.step ? " Stortinget oppgir trinnet «" + b.step + "»." : "")
+      + " Et program har funnet at saken nevner " + (isLaw ? "loven" : "forskriften") + ". Det er ikke validert. Vi vet ikke om forslaget gjelder denne paragrafen.", refs);
+  }
   // `d`: the changes (null when they are not in the build), the decisions that were read, the sessions, the day Stortinget was read, the ministries, whether it is a law, and the words on what the list of changes lacks.
   function matterOf(base, d) {
     const today = d.today || new Date().toLocaleDateString("sv-SE"), coming = d.coming || [], only = !d.changes && coming.some(p => p.act_id);   // a regulation: only the coming changes are in the data
     const layer = id => base.layers.find(l => l.id === id), changes = d.changes || only ? changesOf(d.changes || [], base.here, today, coming, d.isLaw ? "law" : "forskrift") : null, newest = changes && changes[0], cases = (d.decisions || []).flatMap(x => x.cases.map(c => caseOf(c, d.read))), votes = cases.flatMap(c => c.votes);
-    const sessions = joined((d.sessions || []).map(sessionWords));
+    const sessions = joined((d.sessions || []).map(sessionWords)), pending = (d.bills || []).map(b => billOf(b, d.isLaw));
     const votings = { id: "voteringer", title: "voteringer i sakene bak endringene", one: "votering i saken bak endringen", n: d.sessions ? votes.length : null, rows: [], says: votes, short: [], named: "", note: "Voteringene gjelder hele saken i Stortinget, ikke bare denne paragrafen. Hvem som stemte hva, er ikke med.",
       none: d.sessions ? "Vi har ingen voteringer i sakene bak endringene. Vi har bare lest sesjonene " + sessions + "." : "Vi har ikke data om voteringene nå." };
     const ministry = d.ministries.length ? [fact("Lovdata oppgir at " + (d.isLaw ? "loven" : "forskriften") + " hører til " + joined(d.ministries) + ".", [base.here])] : [], last = newest ? [newest.statement] : [], cost = layer("kostnad"), spread = base.ground.money, rules = layer("forskrifter"), duties = layer("plikter"), guidance = layer("veiledning");
@@ -83,7 +90,7 @@ const backgroundReport = (() => {
       rules.n ? { id: "rules", says: rules.short, text: "Vi har ikke vurdert hva forskriftene legger til." } : null,
       guidance.n === 0 ? { id: "guidance", says: [], text: "Vi fant ingen rundskriv eller veiledning om paragrafen. Vi har ikke alle." } : null].filter(Boolean);
     const texts = d.texts || { ways: [], questions: [] };
-    return { ...base, facts: [...base.facts, ...(d.isLaw ? [] : [fact("Paragrafen står i en forskrift, ikke i en lov.", [base.here])])], lacking: d.isLaw ? "Vi har ikke data om endringene nå." : "Endringer av paragrafer i forskrifter er ikke med her.", partial: only ? "For paragrafer i forskrifter har vi bare endringer som ikke gjelder ennå." : "", title: "Bakgrunn om " + lowerFirst(base.name), changes, limits: d.limits, cases, sessions, layers: [votings, ...base.layers], ministry, texts: texts.ways,
+    return { ...base, facts: [...base.facts, ...(d.isLaw ? [] : [fact("Paragrafen står i en forskrift, ikke i en lov.", [base.here])])], lacking: d.isLaw ? "Vi har ikke data om endringene nå." : "Endringer av paragrafer i forskrifter er ikke med her.", partial: only ? "For paragrafer i forskrifter har vi bare endringer som ikke gjelder ennå." : "", title: "Bakgrunn om " + lowerFirst(base.name), changes, limits: d.limits, cases, pending, sessions, layers: [votings, ...base.layers], ministry, texts: texts.ways,
       questions: gaps.map(g => ({ ...g, asks: texts.questions.find(q => q.id === g.id) || null })), ground: { ask: ministry, assess: base.ground.same, propose: base.ground.change, keep: last } };
   }
   const NO_GROUND = { ask: "Dataene sier ikke hvilket departement paragrafen hører til.", assess: "Vi har ikke tall for hva kommunene bruker på dette i dag.", propose: "Vi fant ingen forskrifter, henvisninger eller skjemaer som bygger på paragrafen.", keep: "Vi har ingen endringer av paragrafen i dataene." };
@@ -110,6 +117,7 @@ const backgroundReport = (() => {
       for (const c of m.cases) say(c.stands, "endringer");
       p((left ? "Dette er de nyeste. " + capital(count(left, "eldre endring", "eldre endringer")) + " er ikke tatt med her. " : "") + [unsaid(shown), m.partial, "Listen kan mangle endringer."].filter(Boolean).join(" "), "endringer");
     }
+    for (const b of m.pending) say(b, "endringer");
     head("3. HVA HENGER SAMMEN MED PARAGRAFEN?", "bygger");
     let any = false;
     for (const l of LAYERS.map(id => m.layers.find(x => x.id === id))) {
@@ -127,7 +135,7 @@ const backgroundReport = (() => {
     if (chosen) blocks.push({ kind: "p", label: LABEL.own, text: "Vi foreslår «" + chosen.title + "».", at: "valg" }); else open("hva dere foreslår", "valg");
     if (chosen || filled(s.why)) mine(", begrunnelse", s.why, "valg");
     head("DETTE ER IKKE I DATAENE");
-    p("Hele teksten i proposisjonene, og hva hvert parti stemte. Om det ligger et forslag om paragrafen i Stortinget nå." + (m.sessions ? " Saker i Stortinget fra andre sesjoner enn " + m.sessions + "." : ""));
+    p("Hele teksten i proposisjonene, og hva hvert parti stemte. " + (m.pending.length ? "Om lovforslaget i Stortinget gjelder denne paragrafen." : "Om det ligger et forslag om paragrafen i Stortinget nå.") + (m.sessions ? " Saker i Stortinget fra andre sesjoner enn " + m.sessions + "." : ""));
     head("USIKKERHET");
     if (makers.size) { p("Det som er merket «fra KI», er ikke validert av en fagperson."); blocks.splice(ai, 0, { kind: "p", text: "Tekst merket «fra KI» er skrevet av " + [...makers].join("; ") + ". Ingen fagperson har validert den." }); }
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før notatet brukes.");
@@ -152,14 +160,17 @@ async function backgroundHome(says) {
 async function backgroundBench(id) {
   const movedOn = pageWatch();
   if (!id) return backgroundHome();
-  const path = "/sections/" + enc(id), [found, history, list] = await Promise.all([sectionMatter(id, "/background-texts"), api(path + "/changes").catch(notThere), api("/law-decisions", { limit: 1 }).catch(notThere)]);
+  const path = "/sections/" + enc(id), [found, history, list, billsBody] = await Promise.all([sectionMatter(id, "/background-texts"), api(path + "/changes").catch(notThere), api("/law-decisions", { limit: 1 }).catch(notThere), api("/pending-bills").catch(notThere)]);
   if (movedOn()) return;
   if (!found) return backgroundHome("Vi fant ikke paragrafen i adressen. Den kan ha fått et nytt nummer, eller adressen er feil.");
   const { body } = found, d = body.data.document, rows = history && d.kind === "law" ? history.data : null, named = [...new Set((rows || []).filter(r => r.origin && r.origin.has_case).map(r => r.origin.law_decision_id))];
   const [coming, ...asked] = await Promise.all([api("/documents/" + enc(d.id) + "/coming-changes").catch(notThere), ...named.map(x => api("/law-decisions/" + enc(x)).catch(notThere))]), decisions = asked.filter(Boolean), read = [list, ...decisions].filter(Boolean).flatMap(b => b.provenance).find(p => p.input === "storting_law_cases" && p.retrieved_at);
   if (movedOn()) return;
+  // The bills Stortinget has not finished that name this law. The names of the members who put a bill forward are not part of the matter.
+  const bills = billsBody ? billsBody.data.bills.filter(b => b.state === "in_storting" && b.laws.some(l => l.document_id === d.id)).map(b => ({ title: lawChanges.matter(b.title), reference: b.reference, url: b.url, step: (b.events.filter(e => e.date <= new Date().toLocaleDateString("sv-SE")).pop() || {}).step || null,
+    read: ((billsBody.provenance || []).find(p => p.retrieved_at) || {}).retrieved_at || null })) : null;
   const written = found.written, from = history && history.page ? history.page.every_act_marked_from : undefined;
-  const m = backgroundReport.matterOf(found.m, { changes: rows, decisions: decisions.map(b => b.data), sessions: list ? list.page.sessions_read : null, read: read ? read.retrieved_at : null, ministries: d.ministries || [], isLaw: d.kind === "law", coming: coming ? backgroundReport.comingOn(coming.data, id) : [], today: new Date().toLocaleDateString("sv-SE"), limits: d.kind !== "law" ? "" : from === undefined ? notComplete : checkedAgainstActs(from),   // the check against the acts is of laws only
+  const m = backgroundReport.matterOf(found.m, { changes: rows, decisions: decisions.map(b => b.data), sessions: list ? list.page.sessions_read : null, read: read ? read.retrieved_at : null, bills, ministries: d.ministries || [], isLaw: d.kind === "law", coming: coming ? backgroundReport.comingOn(coming.data, id) : [], today: new Date().toLocaleDateString("sv-SE"), limits: d.kind !== "law" ? "" : from === undefined ? notComplete : checkedAgainstActs(from),   // the check against the acts is of laws only
     texts: written ? { ways: written.ways.filter(kiMarked), questions: written.questions.filter(kiMarked) } : null });
   const R = backgroundReport, ways = R.WAYS.map(w => w[0]), choice = sectionChoice(R.alternativesOf, "Hva foreslår dere?", "Notatet har færre enn to handlemåter i tillegg til å beholde regelen. Den som skal bestemme, bør ha noe å velge mellom.");
   const affected = consequence.block({ sections: [id], name: "paragrafen" }, {});   // made once: the workbench draws its parts again as the reader writes
@@ -171,7 +182,7 @@ async function backgroundBench(id) {
     const question = q => el("article", { class: "wb-alt" }, el("h4", {}, "Dette sier ikke dataene"), q.says.length ? facts(q.says) : null, el("p", {}, q.text),
       q.asks ? [kiBlock("proposal", q.asks, { about: "til et spørsmål", short: q.asks.text }, el("p", {}, q.asks.text, workbench.sourcesOf(sectionReport.claimRefs(q.asks, m)))), tick("Ta med spørsmålet", has("ask", q.id), put("ask", q.id), "q-" + q.id, "Ta med spørsmålet: " + q.asks.text)] : null);
     return [
-      [facts([...m.facts, ...m.ministry, ...(m.changes && m.changes.length ? [m.changes[0].statement] : []), ...m.cases.slice(0, 1).map(c => c.stands)]), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, ownPart("saken", own("Hva gjelder saken, og hvorfor tar dere den opp?", "matter", "saken"))],
+      [facts([...m.facts, ...m.ministry, ...(m.changes && m.changes.length ? [m.changes[0].statement] : []), ...m.cases.slice(0, 1).map(c => c.stands), ...m.pending]), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, ownPart("saken", own("Hva gjelder saken, og hvorfor tar dere den opp?", "matter", "saken"))],
       [el("h3", {}, "Dette har endret paragrafen, nyeste først"),
         !m.changes ? el("p", {}, m.lacking) : m.changes.length ? [timeline(m.changes.slice(0, R.NEWEST)), older.length ? [el("details", { class: "more" }, el("summary", {}, "Vis " + sectionReport.count(older.length, "eldre endring", "eldre endringer")), timeline(older)), tick("Ta med alle endringene i notatet", () => ui.s.all, on => { ui.s.all = on; }, "endringer")] : null, el("p", { class: "soft" }, [R.unsaid(m.changes), m.partial].filter(Boolean).join(" ") + " ", m.limits)] : el("p", {}, "Vi har ingen endringer av paragrafen i dataene. Det betyr ikke at den aldri er endret."),
         affected, el("h3", {}, "Dette henger sammen med paragrafen"), sectionReport.twoSums(m), el("p", {}, "Notatet har bare antallene, så det blir kort. Kryss av for det du vil ha med i sin helhet."), R.LAYERS.map(x => layer(m.layers.find(l => l.id === x)))],
@@ -182,6 +193,6 @@ async function backgroundBench(id) {
   };
   return workbench.bench({ key: "stortinget." + id, m, areas: [], first: R.empty, parts, textOf: R.textOf, missingOf: R.missingOf, into: "tekstbehandleren eller skjemaet for spørsmål", pick: "", words: true, nameOf: () => m.title,
     tidy: s => { s.out = s.out.filter(x => ways.includes(x)); s.take = s.take.filter(x => R.LAYERS.includes(x)); if (s.choice && !R.alternativesOf(s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
-    redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) choice.draw(ui); }, filled: ui => { choice.clear(); choice.draw(ui); }, visited: "Bakgrunn: " + short(m.name, 24), bodies: [...found.bodies, history, coming, ...(decisions.length ? decisions : [list])].filter(Boolean),
+    redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) choice.draw(ui); }, filled: ui => { choice.clear(); choice.draw(ui); }, visited: "Bakgrunn: " + short(m.name, 24), bodies: [...found.bodies, history, coming, ...(decisions.length ? decisions : [list]), bills && bills.length ? billsBody : null].filter(Boolean),
     heads: () => [el("p", {}, link("arbeidsbenk/stortinget", "Velg en annen paragraf"), " · ", link("section/" + enc(id), "Paragrafen i Forvaltningstvilling Norge")), el("p", { class: "overline" }, "Arbeidsbenk · Stortingspolitikk"), el("h1", { class: "small" }, "Hva vil dere spørre om, foreslå eller støtte?"), el("p", { class: "lead" }, m.name + (m.own ? ": " + m.own : ""))] });
 }

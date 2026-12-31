@@ -5,7 +5,7 @@ const givenOf = m => m.figures[m.figures.length - 1];
 const speaksTo = m => givenOf(m).text === null ? null : m.ties.find(t => t.answers.includes(givenOf(m).text)) || null;
 const sentenceOf = t => t.kind === "law"
   ? [link("section/" + enc(t.section_id), sectionHead(t.section_number) + " i " + docName(t.document_title, t.document_short_title)), " sier: «" + t.quote + "»"]
-  : [outside(t.url, t.url.includes("nve.no/") ? "NVE" : "DSB"), " skriver: «" + t.quote + "»"];
+  : [outside(t.url, t.url.includes("nve.no/") ? "NVE" : t.url.includes("nkom.no/") ? "Nkom" : "DSB"), " skriver: «" + t.quote + "»"];
 // How many kommuner gave the same answer, of those that answered. A count, not a place in a row.
 function sameAnswer(m) {
   const given = givenOf(m).text, all = Object.values(m.answers).reduce((n, v) => n + v, 0);

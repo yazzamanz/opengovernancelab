@@ -109,6 +109,10 @@ SOURCE_PAGES = [
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("nve-ssb-naturfare", "NVE og SSB, naturfare", "https://www.varsom.no/flom-og-jordskred/varsling/"),
+    ("changes-ahead", "Stortinget, DSB og Nkom, endringer på vei for kommunene", "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/"),
+    ("grants-for-kommuner", "NVE og Miljødirektoratet, tilskudd kommuner kan søke om", "https://www.nve.no/naturfare/oekonomiske-stoetteordninger-til-kartlegging-og-sikring-mot-naturfare/"),
+    ("nve-dsb-hendelser", "NVE og DSB, skred og oppdrag for brannvesenet", "https://brannstatistikk.no/search"),
+    ("vann-og-nett", "Helsedirektoratet og Nkom, vann og nett", "https://nkom.no/statistikk/nedlasting-av-datasett"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("norskpetroleum", "Norskpetroleum.no", "https://www.norskpetroleum.no/"),
     ("nve-kraftmarkedsanalyse", "NVE, langsiktig kraftmarkedsanalyse", "https://www.nve.no/energi/analyser-og-statistikk/langsiktig-kraftmarkedsanalyse/"),
@@ -761,8 +765,9 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
 
 
 def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
-    """NVE's warnings, which are not events, and SSB's buildings on exposed ground, where "not mapped" is not safe (issue #636)."""
-    asked = [m for m in outlook if m["topic"] == "hazard"]
+    """NVE's warnings, which are not events, SSB's buildings on exposed ground, where "not mapped" is not safe, and what was registered as having happened (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "hazard" and m["basis"] != "registered"]
+    happened = [m for m in outlook if m["topic"] == "hazard" and m["basis"] == "registered"]
     if not asked:
         return []
     said = lambda f, unit: escape(f["mark"].rstrip(".")) if f["value"] is None else f"<strong>{number(f['value'])}</strong> {escape(unit)}"  # noqa: E731
@@ -771,7 +776,21 @@ def _hazard(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) 
                                     f"Vi har talt dagene i {a('https://api.nve.no/doc/flomvarsling/', 'NVEs åpne liste over varsler')}. "
                                     "At noe ikke er kartlagt, betyr ikke at det er trygt."),
             ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: {said(m['figures'][-1], m['unit'])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
-            p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
+            *([p("Dette har noen registrert at har skjedd. Null betyr at ingen har registrert noe, ikke at ingenting har skjedd."),
+               ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])} ({escape(m['publisher'])}): {said(m['figures'][-1], m['unit'])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in happened)] if happened else []),
+            p(f"Dette sier loven og NVE om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in [*asked, *happened] for t in m["ties"])]
+
+
+def _supply(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """How drinking water, mobile networks and broadband reach the residents (issue #636). Coverage says nothing of a power cut."""
+    asked = [m for m in outlook if m["topic"] == "supply"]
+    if not asked:
+        return []
+    said = lambda f: escape(f["mark"].rstrip(".")) if f["value"] is None else f"<strong>{number(f['value'])} prosent</strong>"  # noqa: E731
+    told = lambda t: f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" if t["kind"] == "law" else f"{a(t['url'], 'Nkom')} skriver: «{escape(t['quote'])}»"  # noqa: E731
+    return ["<h2>Vann, mobil og internett</h2>", p(f"Hvordan drikkevannet og nettet når fram i {escape(name)}. Tallene om vann bygger på det vannverkene har meldt inn. Tallene om dekning er regnet ut, og de sier ikke om nettet virker når strømmen går."),
+            ul(f"{a(m['page'], m['label'])} ({escape(m['figures'][-1]['period'])}, {escape(m['publisher'])}): {said(m['figures'][-1])}" + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette sier forskriften og Nkom om det. KI har valgt ut setningene {DRAFT}."), ul(told(t) for m in asked for t in m["ties"])]
 
 
 def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
@@ -951,6 +970,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
             *_hazard(pages, here, whole.get("outlook") or [], names[code]),
+            *_supply(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *_health(whole.get("outlook") or [], names[code]),
             *_local(pages, here, code, names[code]),

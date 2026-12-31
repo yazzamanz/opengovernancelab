@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any
 
 from ..build import Build
-from ..modeltext import marking_faults
+from ..modeltext import closed_up, marking_faults
 from ..tables import Column, Table
 
 KIND = "circular_requirement"
@@ -220,13 +220,9 @@ TABLES = (CIRCULAR_REQUIREMENT,)
 MARKING = "circular requirements: every row has the document's own words and its place, both models' names, and is unreviewed"  # steps/modeltext.py asks for this check by name
 
 
-def _plain(text: str) -> str:
-    return re.sub(r"\s+", " ", text or "").strip()
-
-
 def _says(law: str, quote: str) -> bool:
     """Whether the section has these words, with or without the numbers and letters its lists have at the start of a line."""
-    return any(_plain(quote) in _plain(text) for text in (law, re.sub(r"(?m)^\s*(?:\d{1,2}|[a-zæøå])[.)]\s+", "", law or "")))
+    return any(closed_up(quote) in closed_up(text) for text in (law, re.sub(r"(?m)^\s*(?:\d{1,2}|[a-zæøå])[.)]\s+", "", law or "")))
 
 
 def holds(path: str | Path) -> bool:

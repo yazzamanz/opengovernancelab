@@ -157,6 +157,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("demo/*/tests.json", "personal_income"): _INVENTED,
     ("demo/*/tests.json", "named_by_person"): _INVENTED,
     ("tvilling/data.json", "names"): "groups of services that a kommune spends money on",
+    ("tvilling/landet.json", "name"): "a figure about the whole country, a theme, or one of the three ways to see it",
     ("tvilling/lag-kabel.json", "name"): "a power link between Norway and another country",
     ("tvilling/lag-ref.json", "name"): "a series of figures, such as the electricity made each year",
     **{("tvilling/life.json", field): _HOW_MANY for field in ("birth", "born", "fodt")},

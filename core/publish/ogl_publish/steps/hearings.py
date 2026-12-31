@@ -67,7 +67,9 @@ SUBJECTS: tuple[tuple[str, str], ...] = (
     (r"legevakt\w*", "service_type:legevakt-og-oyeblikkelig-hjelp"),
     (r"helsestasjon\w*|skolehelsetjeneste\w*|barsel\w*", "service_type:helsestasjon-og-skolehelsetjeneste"),
     (r"tannhelse\w*", "service_type:tannhelsetjeneste"),
-    (r"barnevern\w*|barnebolig\w*", "service_type:barnevernstiltak"),
+    # Not «barnebolig» (issue #1259): it is a health and care service, not a barnevern one (Dokument 8:68 S (2026–2027) sets
+    # «barne- og avlastningsboliger» against «barnevernsinstitusjoner»), and no service type of the draft list is it.
+    (r"barnevern\w*", "service_type:barnevernstiltak"),
     (r"krisesenter\w*|krisesentre\w*", "service_type:krisesenter"),
     (r"rusmiddel\w*|rusmidler", "service_type:tjenester-til-personer-med-rusmiddelproblemer"),
     (r"bostøtte\w*", "service_type:bistand-til-bolig"),

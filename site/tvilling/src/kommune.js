@@ -289,6 +289,7 @@ function standOut(M) {
 }
 function deskDraw() {
   if (isEasy()) return easyDraw();
+  if (isLand()) return landDraw();
   $("stage").classList.remove("ez");
   $("app").classList.remove("ez");
   const B = $("desk"),
@@ -619,6 +620,8 @@ Object.assign(WT2, {
       q = topic(x.k, x.c),
       nm = komName(x.c),
       O = M.o.filter((o) => KMD.o[o[0]][2] === x.k),
+      ahead = T.ah.filter((g) => g[5] >= new Date().toISOString().slice(0, 10)),
+      grants = T.gr.filter((g) => !g[6] || g[6] >= new Date().toISOString().slice(0, 10)),
       fnd = q.sv.filter((s) => s[1]),
       not = q.sv.filter((s) => !s[1]);
     if (!KLINK)
@@ -736,6 +739,35 @@ Object.assign(WT2, {
             ),
           ],
         ],
+        // The words are the publisher's own. A scheme whose day is over is left out by the reader's own day, since the page can be older than that.
+        grants.length
+          ? [
+              "penger",
+              "Penger å søke om",
+              grants.length,
+              [
+                el("h3", {}, "Tilskudd kommunen kan søke om"),
+                el(
+                  "p",
+                  { class: "soft" },
+                  "Teksten er hentet ord for ord fra sidene til dem som gir pengene, " +
+                    say(num(grants[0][7])) +
+                    ". Vi har valgt ut ordningene, og det kan finnes flere. Les vilkårene på siden før dere søker.",
+                ),
+                ...grants.map((g) =>
+                  el(
+                    "section",
+                    { class: "way" },
+                    el("h4", {}, out(g[2], g[0])),
+                    el("p", {}, g[3]),
+                    el("p", {}, g[4].join(" ")),
+                    el("p", {}, el("b", {}, g[5])),
+                    el("p", { class: "soft" }, "Kilde: " + g[1]),
+                  ),
+                ),
+              ],
+            ]
+          : null,
         q.sv.length && read
           ? [
               "tj",
@@ -794,12 +826,27 @@ Object.assign(WT2, {
             ),
           ],
         ],
-        q.com.length
+        q.com.length || ahead.length
           ? [
               "kommer",
               "Det som kommer",
-              q.com.length,
+              q.com.length + ahead.length,
               [
+                // Not decided yet. The sentences are the publisher's own, and an item nobody has read again in time is left out.
+                ahead.length ? el("h3", {}, "Ikke vedtatt ennå") : null,
+                ahead.length
+                  ? el("p", { class: "soft" }, "Vi har valgt ut sakene. Teksten er ord for ord fra kildene. Det kan finnes flere.")
+                  : null,
+                ...ahead.map((g) =>
+                  el(
+                    "section",
+                    { class: "way" },
+                    el("h4", {}, out(g[2], g[0])),
+                    el("p", {}, g[3].map((s) => "«" + s + "»").join(" ")),
+                    el("p", { class: "soft" }, "Kilde: " + g[1] + ", " + say(num(g[4]))),
+                  ),
+                ),
+                ahead.length && q.com.length ? el("h3", {}, "Vedtatte endringer") : null,
                 ulist(
                   q.com,
                   (d) => [

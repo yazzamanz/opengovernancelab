@@ -331,7 +331,8 @@
   .startsearch .bar { height: 52px; } .startsearch .bar button { height: 50px; width: 52px; border-radius: 0 25px 25px 0; } .startsearch .bar .clear { right: 53px; width: 40px; border-radius: 25px; }
   .startsearch .bar input[type=search], .startsearch .bar input:focus-visible { border-radius: 26px; } .startsearch .bar input[type=search] { font-size: 1.1rem; padding-right: 54px; } .startsearch .bar input[type=search]:not(:placeholder-shown) { padding-right: 96px; }
   .examples { margin: 0 0 8px; }
-  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
+  /* min(100%, …): a column is never wider than the page, so nothing scrolls sideways at 320 px (WCAG 1.4.10, issue #705) */
+  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
   @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
   /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
   .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
@@ -339,7 +340,7 @@
   .groups .group h3 { margin: 0 0 4px; font-size: 1.25rem; } .groups .group h3 a { color: var(--ink); }
   .groups + p { margin-top: 20px; }
   .groups .group ul, ul.tasks { list-style: none; margin: 0; padding: 0; }
-  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 32px; margin-top: 8px; }
+  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 32px; margin-top: 8px; }
   .task { padding: 12px 0; border-top: 1px solid var(--line); } .groups .group .task:first-child { border-top: 0; }
   .task :is(h3, h4) { margin: 0 0 4px; font-size: 1.02rem; font-weight: 500; color: inherit; line-height: inherit; letter-spacing: normal; } .task :is(h3, h4) .tag { margin: 0 0 0 4px; vertical-align: 1px; }
   .task p { margin: 0; max-width: none; } .task .go { font-weight: 500; } .task .limits { font-size: .86rem; color: var(--soft); margin-top: 4px; }
@@ -506,13 +507,13 @@
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
   .impact-name { display: inline-block; max-width: 100%; overflow-wrap: break-word; }   /* "§ 3-2" stays together; a long chapter heading wraps (issue #1125) */
   .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
-  .layers li { display:grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .layers li { display:grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 12px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
   .figure { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
   .layers.around { gap: 0; margin-bottom: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
-  .layers.around li { grid-template-columns: 3rem 1fr; align-items: start; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 14px; }
-  .layers.around li:first-child { border-top: 0; } .layers.around li.wide { grid-template-columns: 1fr; gap: 2px; }
+  .layers.around li { grid-template-columns: 3rem minmax(0, 1fr); align-items: start; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 14px; }
+  .layers.around li:first-child { border-top: 0; } .layers.around li.wide { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .layers.around .figure { font-size: 1.25rem; line-height: 1.5rem; }
-  .layers button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 24px; }
+  .layers button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 24px; max-width: 100%; overflow-wrap: break-word; }
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
@@ -745,6 +746,7 @@
   .ls-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px 24px;list-style:none;margin:18px 0 10px;padding:0} .ls-facts li{border-top:2px solid var(--line);padding-top:8px} .ls-facts strong{display:block;font-size:1.3rem;line-height:1.25;font-weight:600} .ls-facts span{color:var(--soft);font-size:.95rem} .ls-words summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500} .ls-words details ul{margin:0 0 10px;padding-left:20px;max-width:46rem}
   @media (max-width:52rem){.ls-counts{position:static;width:auto;border-width:0 0 1px;border-radius:8px 8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 10px} .ls-counts>div{display:block;padding:0} .ls-counts>div+div{border:0} .ls-counts b{font-size:1.05rem} .ls-counts span{font-size:.75rem;white-space:normal} .ls-counts svg{height:34px;margin-top:4px} .ls-stage canvas{height:500px} .ls-tip{position:static;width:auto;border-width:1px 0 0;border-radius:0}}
   .le-choices{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin:12px 0 24px} .le-choices>div{flex:1 1 14rem;max-width:24rem} .le-choices label{display:block;font-weight:500;margin-bottom:4px} .le-choices :is(input,select){width:100%;height:50px;margin:0;box-sizing:border-box} .le-choices button{height:50px;margin:0} .le-choices p{flex-basis:100%;margin:0}
+  .le-adopted{display:contents} .le-search{margin:12px 0 24px;max-width:32rem} .le-search label{display:block;font-weight:500;margin-bottom:4px} .le-search input{width:100%;height:50px;margin:0;box-sizing:border-box} .le-search p{margin:6px 0 0}
   .le-step{border-top:2px solid var(--line);padding-top:18px} .le-step h3{margin:18px 0 4px} .le-more .list+details>summary,.le-step details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
   .coming{border:1px solid var(--line);border-radius:8px;padding:14px 20px 6px;margin:0 0 14px;overflow-wrap:anywhere} .coming h3{font-size:1.15rem;margin:0 0 2px} .coming h4{font-size:1.02rem;margin:14px 0 4px}
   .coming-parts{padding-left:20px;margin:6px 0 10px} .coming-parts li{padding:3px 0} .coming>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}

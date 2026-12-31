@@ -462,9 +462,10 @@ function readBase(B) {
 }
 function goTo(w) {
   if (!MAP?.names || !w) return;
-  const q = w.trim().toLowerCase(),
-    n = MAP.names.find((n) => n[0].toLowerCase() === q) || MAP.names.find((n) => n[0].toLowerCase().startsWith(q));
-  if (!n) return;
+  const q = bare(w.trim()),
+    n = MAP.names.find((n) => bare(n[0]) === q) || MAP.names.find((n) => bare(n[0]).startsWith(q));
+  if (!q) return;
+  if (!n) return toast("Vi fant ikke «" + w.trim() + "» på kartet.");
   if (!cam) {
     S.city = "";
     setMeasure("old");
@@ -1223,7 +1224,7 @@ function drawMap(now) {
   else if (!colour && lev === "k" && cam && cam.k * 1000 < 1.45)
     txt =
       "Hver figur er et fylke" +
-      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen over 80 år i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
+      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen 80 år og eldre i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
       ". Zoom inn for å se kommunene.";
   // drawn again only when it says something new, or a press on a button in it would be lost
   const spots = inZ && MAP.files.has(code) ? code + !!fare[code] : "";

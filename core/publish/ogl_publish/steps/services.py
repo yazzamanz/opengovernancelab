@@ -60,7 +60,7 @@ from ogl_ontology.services import LEFT_OUT_REASONS, REASONING_ID, basis_document
 
 from .. import privacy
 from ..build import Build, BuildFailed
-from ..modeltext import REVIEW_STATUS, Sources, marking_faults
+from ..modeltext import REVIEW_STATUS, Sources, closed_up, marking_faults
 from ..quoting import may_be_quoted
 from ..tables import Column, Table
 from . import kommunepages, servicesources, stateservices
@@ -308,13 +308,13 @@ def section_ties(lines: list[Mapping[str, Any]], sections: list[Mapping[str, Any
 
 
 def _words(text: str) -> str:
-    return " ".join(text.split())
+    return closed_up(text)
 
 
 def quoted(text: str | None, quotes: list[str]) -> str | None:
     """The quotes as one text, when each stands in ``text`` as whole sentences or lines, in this order; otherwise None.
 
-    Only the white space may differ. " […] " stands where words of the section are left out between two quotes, and "[…]" before the first or
+    Only the white space, and a space before a mark, may differ. " […] " stands where words of the section are left out between two quotes, and "[…]" before the first or
     after the last one when that breaks into a list or a sentence, so that a part of a rule is never read as the whole.
     """
     lines = [_words(line) for line in (text or "").splitlines()]

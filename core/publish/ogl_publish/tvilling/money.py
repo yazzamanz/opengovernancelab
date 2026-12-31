@@ -15,11 +15,22 @@ SPENDING = {"pension": "pension", "sick": "sick", "families": "families", "joble
             "farming": "business", "associations": "associations", "lenders": "associations", "others": "associations"}
 
 
+def _model(row: dict[str, Any]) -> str:
+    by = row.get("generated_by") or {}
+    return " ".join(str(by[k]) for k in ("model", "version") if by.get(k))
+
+
+def _note(group: dict[str, Any], year: int | None) -> list[Any] | None:
+    """What an AI wrote on why a group's amount moves: ``[text, [[address, words]], model, written on, the budget year it is about]`` (issue #1309)."""
+    note = group.get("note")
+    return note and [note["text"], [[link["url"], link["words"]] for link in note.get("links") or []], _model(note), note.get("written_on"), year]
+
+
 def flows(source: Source) -> dict[str, Any]:
-    """Billions of kroner, one decimal, for every year the build has."""
+    """Billions of kroner, one decimal, for every year the build has. A group of income has its note as a fourth item, or None."""
     budget, over = source.state_budget, source.read("twin_time.json")["budgets"]
     billions = lambda rows: {row["id"]: [round(amount / 1e9, 1) for amount in row["amounts"]] for row in rows}  # noqa: E731
-    return {"years": over["years"], "in": [[g["id"], g["title"], g["what"]] for g in budget["income"]], "out": [[g["id"], g["title"], g["what"]] for g in budget["receivers"]],
+    return {"years": over["years"], "in": [[g["id"], g["title"], g["what"], _note(g, budget.get("year"))] for g in budget["income"]], "out": [[g["id"], g["title"], g["what"]] for g in budget["receivers"]],
             "ain": billions(over["income"]), "aout": billions(over["receivers"])}
 
 
@@ -53,17 +64,28 @@ def _tied(tie: dict[str, Any], line: dict[str, Any]) -> bool:
     return line["chapter"].zfill(4) == tie["budget_chapter"] and (not tie["posts"] or line["post"] in {post["post"] for post in tie["posts"]})
 
 
-def paid_by_law(source: Source) -> dict[int, list[list[float]]]:
-    """``{law: [[spending before, now], [income before, now]]}`` in billions, by the ties an AI proposed. A budget line is counted once for a law."""
+def paid_by_law(source: Source) -> dict[int, list[list[Any]]]:
+    """``{law: [[spending before, now], [income before, now], ties]}`` in billions, by the ties an AI proposed. A budget line is counted once for a law.
+
+    ``ties`` says what the sums are made of (issue #1309), the largest first: ``[side (0 spending, 1 income), chapter, chapter title, posts, before, now, why, model, written on]``.
+    ``posts`` is ``[[post, title]]`` as the tie names them, and empty when the tie is the whole chapter; the amounts are millions of kroner. ``why`` is
+    the tie's own words, written by the model named, on that day. A line that two ties of a law share is in both of them, and once in the sums."""
     lines = {"spending": source.state_budget["spending_lines"], "income": source.state_budget["income_lines"]}
     found: dict[int, dict[str, dict[tuple[Any, ...], tuple[int, int]]]] = {}
+    ties: dict[int, list[list[Any]]] = defaultdict(list)
     for tie in source.read("budget_ties.json"):
         if tie["document_id"] in source.rules:
-            of = found.setdefault(source.rules[tie["document_id"]], {"spending": {}, "income": {}})[tie["side"]]
+            law = source.rules[tie["document_id"]]
+            of = found.setdefault(law, {"spending": {}, "income": {}})[tie["side"]]
+            own = [(line["before"] or 0, line["now"] or 0) for line in lines[tie["side"]] if _tied(tie, line)]
             for line in lines[tie["side"]]:
                 if _tied(tie, line):
                     of[line["chapter"], line["post"], line["post_title"]] = (line["before"] or 0, line["now"] or 0)
-    return {law: [[round(sum(pair[i] for pair in sides[side].values()) / 1e9, 3) for i in (0, 1)] for side in ("spending", "income")] for law, sides in found.items() if any(sides.values())}
+            if own:
+                ties[law].append([int(tie["side"] == "income"), tie["budget_chapter"], tie.get("chapter_title"), [[post["post"], post.get("title")] for post in tie["posts"] or []],
+                                  *(round(sum(pair[i] for pair in own) / 1e6, 1) for i in (0, 1)), tie.get("why"), _model(tie), tie.get("written_on")])
+    return {law: [*([round(sum(pair[i] for pair in sides[side].values()) / 1e9, 3) for i in (0, 1)] for side in ("spending", "income")), sorted(ties[law], key=lambda tie: -tie[5])]
+            for law, sides in found.items() if any(sides.values())}
 
 
 def write_lines(files: Files, source: Source) -> None:

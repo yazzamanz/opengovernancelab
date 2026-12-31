@@ -80,5 +80,47 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-28-earlier-wordings-from-lovtidend.md](lab/2026-12-28-earlier-wordings-from-lovtidend.md) | lab | proposed | 2026-12-28 | issue #578 |
 | [docs/lab/2026-12-28-lexifina-whole-corpus.md](lab/2026-12-28-lexifina-whole-corpus.md) | lab | proposed | 2026-12-28 | issues #466, #501, #556, #578 |
 | [docs/lab/2026-12-29-simplification-signals.md](lab/2026-12-29-simplification-signals.md) | lab | proposed | 2026-12-29 | issues #202 |
+| [docs/lab/2026-12-31-axe-places-by-rule-and-view.md](lab/2026-12-31-axe-places-by-rule-and-view.md) | lab | proposed | 2026-12-31 | issues #390, #257, #705 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1001-1100.md](lab/2026-12-31-kommune-duties-rows-1001-1100.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-101-200.md](lab/2026-12-31-kommune-duties-rows-101-200.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1101-1200.md](lab/2026-12-31-kommune-duties-rows-1101-1200.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1201-1300.md](lab/2026-12-31-kommune-duties-rows-1201-1300.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1301-1400.md](lab/2026-12-31-kommune-duties-rows-1301-1400.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1401-1500.md](lab/2026-12-31-kommune-duties-rows-1401-1500.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1501-1600.md](lab/2026-12-31-kommune-duties-rows-1501-1600.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1601-1700.md](lab/2026-12-31-kommune-duties-rows-1601-1700.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1701-1800.md](lab/2026-12-31-kommune-duties-rows-1701-1800.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-1801-1839.md](lab/2026-12-31-kommune-duties-rows-1801-1839.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-201-300.md](lab/2026-12-31-kommune-duties-rows-201-300.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-301-400.md](lab/2026-12-31-kommune-duties-rows-301-400.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-401-500.md](lab/2026-12-31-kommune-duties-rows-401-500.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-501-600.md](lab/2026-12-31-kommune-duties-rows-501-600.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-601-700.md](lab/2026-12-31-kommune-duties-rows-601-700.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-701-800.md](lab/2026-12-31-kommune-duties-rows-701-800.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-801-900.md](lab/2026-12-31-kommune-duties-rows-801-900.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-kommune-duties-rows-901-1000.md](lab/2026-12-31-kommune-duties-rows-901-1000.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-sample-of-100-kommune-duties.md](lab/2026-12-31-sample-of-100-kommune-duties.md) | lab | proposed | 2026-12-31 | issue #745 |
+| [docs/lab/2026-12-31-ready-made-analyses-read.md](lab/2026-12-31-ready-made-analyses-read.md) | lab | proposed | 2026-12-31 | issues #1538, #1521, #1556 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-1-50.md](lab/2026-12-31-third-reading-faults-rows-1-50.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-101-150.md](lab/2026-12-31-third-reading-faults-rows-101-150.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-151-200.md](lab/2026-12-31-third-reading-faults-rows-151-200.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-201-250.md](lab/2026-12-31-third-reading-faults-rows-201-250.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-251-300.md](lab/2026-12-31-third-reading-faults-rows-251-300.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-301-350.md](lab/2026-12-31-third-reading-faults-rows-301-350.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-351-400.md](lab/2026-12-31-third-reading-faults-rows-351-400.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-401-450.md](lab/2026-12-31-third-reading-faults-rows-401-450.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-451-500.md](lab/2026-12-31-third-reading-faults-rows-451-500.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-501-550.md](lab/2026-12-31-third-reading-faults-rows-501-550.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-51-100.md](lab/2026-12-31-third-reading-faults-rows-51-100.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-551-600.md](lab/2026-12-31-third-reading-faults-rows-551-600.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-601-650.md](lab/2026-12-31-third-reading-faults-rows-601-650.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-651-700.md](lab/2026-12-31-third-reading-faults-rows-651-700.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-701-750.md](lab/2026-12-31-third-reading-faults-rows-701-750.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-751-800.md](lab/2026-12-31-third-reading-faults-rows-751-800.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-801-850.md](lab/2026-12-31-third-reading-faults-rows-801-850.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-851-900.md](lab/2026-12-31-third-reading-faults-rows-851-900.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-901-950.md](lab/2026-12-31-third-reading-faults-rows-901-950.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-faults-rows-951-999.md](lab/2026-12-31-third-reading-faults-rows-951-999.md) | lab | proposed | 2026-12-31 | issue #744 |
+| [docs/lab/2026-12-31-third-reading-kommune-faults.md](lab/2026-12-31-third-reading-kommune-faults.md) | lab | proposed | 2026-12-31 | issue #744 |
 | [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271; PR #444 |
 | [docs/notes/2026-12-28-rebuilding-the-workbenches.md](notes/2026-12-28-rebuilding-the-workbenches.md) | notes | draft | 2026-12-28 | issues #160, #161, #162, #163, #166, #647, #753, #756, #851, #913; PRs #475, #929, #948, #991 |

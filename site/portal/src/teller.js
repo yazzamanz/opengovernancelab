@@ -3,20 +3,12 @@
 // kommune, that kommune's number go to /api/teller on this site's own address. What was searched for, which section or law was
 // read, and which kommune the reader has chosen as their own are never sent. netlify/lib/teller.mjs says what is kept,
 // and how a view from a kommune's own network is known.
-// Nothing is sent before the reader has moved the mouse, scrolled, touched the screen or pressed a key: a robot seldom does.
-// Nor from any other address than the live site, from a browser a program drives, from one that asks not to be tracked, or
-// from one where the reader has said no on the page "Personvern".
-const NO_COUNT = "ikke-tell", LIVE_SITE = "forvaltningstvilling.no";
+// When nothing is sent stands in counter.js, which the page at /tvilling/ uses too.
+const NO_COUNT = "ikke-tell";
 const KOMMUNE_PAGES = ["arbeidsbenk", "farekart", "folkevalgt", "kommune", "krav", "lovendringer", "produksjon", "service-area-kommune"];   // those whose address can hold a kommune's number
 const COUNTED_PARTS = { "for": Object.keys(ROLES), arbeidsbenk: ["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist", "departement", "bedrift", "innbygger"] };
 const teller = (() => {
-  const told = new Set();   // each page once while the site is open, so that going back and forth is not many views
-  let waiting = [], used = false;
-  const silent = () => location.hostname !== LIVE_SITE || navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || keep.get(NO_COUNT);
-  const send = view => { if (!silent()) fetch("/api/teller", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(view), keepalive: true, credentials: "omit" }).catch(() => { /* a view that is not counted is no loss */ }); };
-  const SIGNS = ["pointermove", "pointerdown", "wheel", "touchstart", "keydown"];
-  const begin = event => { if (!event.isTrusted) return; used = true; for (const sign of SIGNS) window.removeEventListener(sign, begin, true); waiting.forEach(send); waiting = []; };
-  for (const sign of SIGNS) window.addEventListener(sign, begin, { capture: true, passive: true });
+  const tell = viewCounter(() => keep.get(NO_COUNT));
   return {
     // What is told of a page: its kind and, on some, the kommune. The rest of the address stays here.
     view(name, args) {
@@ -25,10 +17,7 @@ const teller = (() => {
       return { page: part, ...(kommune ? { kommune } : {}) };
     },
     opened(name, args) {
-      const view = this.view(name, args), key = JSON.stringify(view);
-      if (told.has(key)) return;
-      told.add(key);
-      if (used) send(view); else waiting.push(view);
+      tell(this.view(name, args));
     },
   };
 })();
@@ -55,6 +44,11 @@ const PAGE_WORDS = {
   "arbeidsbenk/horing": "Arbeidsbenken for høringer", "arbeidsbenk/skjema": "Arbeidsbenken for skjemaer", "arbeidsbenk/paragraf": "Arbeidsbenken for en paragraf", "arbeidsbenk/stortinget": "Arbeidsbenken for stortingspolitikk",
   "arbeidsbenk/naering": "Arbeidsbenken for næringsrådgivning", "arbeidsbenk/motet": "Arbeidsbenken for kommunalpolitikk", "arbeidsbenk/jurist": "Arbeidsbenken for juss og internkontroll", "arbeidsbenk/departement": "Arbeidsbenken for statlig styring",
   "arbeidsbenk/bedrift": "Arbeidsbenken for bedriftsledelse", "arbeidsbenk/innbygger": "Arbeidsbenken for rettigheter og tjenester",
+  // The surfaces at /tvilling/, as telling.js there names them
+  "ny/tvillingen": "Ny flate: Tvillingen", "ny/borgerreisen": "Ny flate: Borgerreisen", "ny/lover": "Ny flate: Lover og forskrifter", "ny/lovendringer": "Ny flate: Endringer i lovverket", "ny/stortinget": "Ny flate: I Stortinget",
+  "ny/feil": "Ny flate: Feil i lovverket", "ny/landet": "Ny flate: Landet", "ny/forenkling": "Ny flate: Forenkle", "ny/forbedring": "Ny flate: Alle forbedringer", "ny/forbedring-sak": "Ny flate: En forbedring", "ny/prototyper": "Ny flate: Prototyper", "ny/lovlab": "Ny flate: Lovlab",
+  "ny/tjenester": "Ny flate: Tjenester", "ny/skjemaer": "Ny flate: Skjemaer", "ny/losninger": "Ny flate: Løsninger", "ny/forvaltningen": "Ny flate: Forvaltningen", "ny/departement": "Ny flate: Et departement", "ny/administrasjon": "Ny flate: Administrasjon",
+  "ny/kommune": "Ny flate: Kommunene", "ny/krav": "Ny flate: Krav fra staten", "ny/min": "Ny flate: Min kommune", "ny/utvalg": "Ny flate: Et utvalg", "ny/simnorge": "Ny flate: SIM Norge",
 };
 const pageWords = page => page.startsWith("for/") && ROLES[page.slice(4)] ? "Startsiden for " + ROLES[page.slice(4)].name.toLowerCase() : PAGE_WORDS[page] || page;
 const weekWords = period => "uke " + Number(period.slice(6)) + " i " + period.slice(0, 4);
@@ -85,6 +79,7 @@ async function readersView() {
       "Åpner du samme side flere ganger mens nettstedet er åpent, telles den én gang.",
       "Tall under 10 vises ikke, og en uke eller måned vises først når den er over. Da kan ingen se et enkelt besøk.",
       "Vi teller også hvor mange sider som åpnes fra nettverk med en kommunes navn. De tallene kan komme fra én person i en liten kommune, så de vises ikke her.",
+      "De nye flatene telles fra 31. desember 2026. For dem teller vi bare hvilken flate som åpnes, ikke hvilken kommune det gjelder.",
       "De enkle sidene for KI-er og demoene telles ikke.",
       "Den første uken og den første måneden er ikke hele, fordi tellingen startet underveis.",
       ].map(line => el("li", {}, line))), el("p", {}, el("a", { href: "#personvern" }, "Hva som lagres, og hvordan du sier nei"), ".")));

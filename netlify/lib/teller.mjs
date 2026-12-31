@@ -24,7 +24,10 @@ export const PAGES = ["front", "accuracy", "arbeidsbenk", "assistant", "bidra", 
   "screening", "screening-doc", "screening-forskrift", "screening-law", "search", "section", "service-area", "service-area-kommune", "service-areas",
   "service-type", "service-types", "simnorge", "slik-er-det-bygget", "supervision", "tilgjengelighet", "utforsk",
   ...["kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier", "bedrift", "innbygger"].map(role => "for/" + role),
-  ...["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist", "departement", "bedrift", "innbygger"].map(bench => "arbeidsbenk/" + bench)];
+  ...["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist", "departement", "bedrift", "innbygger"].map(bench => "arbeidsbenk/" + bench),
+  // the surfaces at /tvilling/, as site/tvilling/src/telling.js names them
+  ...["tvillingen", "landet", "borgerreisen", "lover", "lovendringer", "stortinget", "feil", "forenkling", "forbedring", "forbedring-sak", "prototyper", "lovlab", "tjenester", "skjemaer",
+    "losninger", "forvaltningen", "departement", "administrasjon", "kommune", "krav", "min", "utvalg", "simnorge"].map(surface => "ny/" + surface)];
 export const SMALLEST_CELL = 10;   // the contract's smallest count of readers (core/publish/ogl_publish/privacy.py)
 export const WEEKS = 12, MONTHS = 12;   // how many finished periods are shown
 const COUNTRIES = ["NO", "SJ"];

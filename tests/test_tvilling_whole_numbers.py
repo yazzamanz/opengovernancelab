@@ -25,5 +25,7 @@ def test_the_space_inside_a_number_does_not_break_and_other_spaces_do(text: str 
     assert json.loads(done.stdout) == (shown and shown.replace("~", "\u00a0"))
 
 
-def test_the_figures_beside_the_picture_use_it():
+def test_the_figures_beside_the_picture_and_the_headings_of_the_table_use_it():
+    assert "c.hw() : unbroken(name))" in (SRC / "tabell.js").read_text("utf-8")   # «Netto innflytting per 1 000»
+    assert "unbroken(nf(circ.length))" in (SRC / "krav.js").read_text("utf-8")
     assert 'el("strong", {}, unbroken(v)), el("span", {}, unbroken(w))' in (SRC / "tilstand.js").read_text("utf-8")

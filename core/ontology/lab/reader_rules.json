@@ -177,7 +177,13 @@
     },
     {
      "method_version": 5,
-     "rules": "da613c65c8d94c91cc6dd6b2373ceeeb2b68bdc8785803978ef174339fac7144"
+     "rules": "da613c65c8d94c91cc6dd6b2373ceeeb2b68bdc8785803978ef174339fac7144",
+     "same_answers": [
+      {
+       "rules": "1300d76e3946b0f886668f8d6a1796d9d946f456cccc0d63e16b9d7761601412",
+       "checked": "Issue #325: Sources.mentions gained an option, qualifiers, that is False unless the model-text gate asks; with it False no qualifier is read, the names and documents are those of before, and Mention gets one more field with an empty default. tests/test_citedin.py and the rest of pytest pass unchanged."
+      }
+     ]
     }
    ]
   },

@@ -102,3 +102,17 @@ const sessionsRead = () => "", stortingRead = () => null, caveats = () => null, 
   console.log(JSON.stringify(out));
 })();""")
     assert got == [" · siste hendelse i saken 2026-12-14 · neste dato i saken 2027-04-01 (Lov)", " · siste hendelse i saken 2027-04-01"]
+
+
+def test_the_picture_of_a_thousand_begins_below_the_words_above_it():
+    """The words take two lines more in a narrow window, and the heading «Tusen mennesker» lay under them."""
+    fit = _cut(_file("tvilling/src/folk.js"), "function fitRooms(P, said = 0) {", "\n}\n")
+    script = """const add = (l, f = x => x) => l.reduce((n, x) => n + f(x), 0), clamp = (n, a, b) => Math.max(a, Math.min(b, n)), LAGS = [0, 1, 2, 3, 4], ROOM = LAGS.map(k => [k, "Rom"]), g = { measureText: () => ({ width: 30 }) };
+      let W = 966, H = 536; const five = [1, 1, 1, 1, 1], P = [{ tax: five, cost: five, pen: five, fig: [50, 119, 610, 162, 59] }];
+      """ + fit + """
+      const tops = [0, 60, 81, 115].map(said => { const f = fitRooms(P, said); return [said, f.top0, f.band[4].y]; }); W = 380; process.stdout.write(JSON.stringify([tops, fitRooms(P, 0).top0, fitRooms(P, 90).top0]));"""
+    tops, small, small_words = _run(script)
+    assert tops == [[0, 98, 98], [60, 98, 98], [81, 113, 113], [115, 147, 147]] and (small, small_words) == (92, 122)
+    folk = _file("tvilling/src/folk.js")
+    assert "top = Math.max(sm ? 96 : 84, saidTo() + 26)," in _cut(folk, "function drawLand(f) {", "\n}\n"), "the picture of what each age costs begins below them too"
+    assert '$("say").offsetTop + $("say").offsetHeight' in folk and "FK.said !== said" in folk, "the picture is laid out anew when the words take another height"

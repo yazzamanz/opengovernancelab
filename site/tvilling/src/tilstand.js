@@ -133,6 +133,8 @@ const fresh = () => ({
   glyph: A.glyph0 || "farge",
   city: "",
   // Analyser: what stands on the horizontal axis, the figure the reader chose (none: the one that suits), its own year, and the kommuner a link marks
+  y: "",
+  by: "",
   x: "rad",
   fig: "",
   xy: "",
@@ -237,7 +239,7 @@ function snapV() {
     mon: S.mon,
     glyph: S.glyph,
     city: S.city,
-    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : {}),
+    ...(A.id === "kommune" ? { x: S.x, by: S.by, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : fOf2() ? { y: S.y, x: S.x, by: S.by, sz: S.sz, fig: S.fig } : {}),
     focus: [...S.focus],
     cols: (moneyOnly() ? [...S.cols] : shownCols()).map((i) => A.cols[i].h),
     ord: !!S.ord,
@@ -274,6 +276,7 @@ function recall(k) {
     Object.assign(s, sets(s.over));
   }
   if (!k) return s;
+  if (fOf2()) fRecall(s, k);
   if (A.geo || A.measures) {
     if (A.geo) s.gm = A.geo.includes(k.m) ? k.m : A.geo[0];
     s.place = A.geo && KS.rows.some((r) => r.code === k.place) ? k.place : "";
@@ -333,6 +336,7 @@ function open(id, clean) {
   }
   if (A?.clk) setClock(null);
   A = U.find((u) => u.id === id) || U.find((u) => u.id === "tvillingen");
+  anaView();
   // One the menu knows but that was never made: it is Tvillingen that is shown, and the reader is told why
   if (sayLost.was && A.id !== id && NAV.some((n) => n[1].includes(id))) sayLost();
   impHome();
@@ -358,6 +362,7 @@ function open(id, clean) {
   const was = store.s[A.id],
     lands = !clean && open.seen && open.at !== A.id && !putView.hold && !open.keep;
   open.at = A.id;
+  tellSurface(A.id);
   open.keep = 0;
   let k = clean || lands ? null : was;
   if (lands && A.id === "tvillingen") k = { desc: true, money: true, sort: "*" };
@@ -374,6 +379,12 @@ function open(id, clean) {
       S.ord = I;
     }
     if (q0.focus?.length) S.focus = new Set(q0.focus);
+  }
+  if (anaGo.to) {
+    const i = anaGo.to === A.id ? A.views.findIndex((v) => v[1] === "ana") : -1;
+    if (i >= 0) S.view = i;
+    anaGo.to = "";
+    vis = []; // the rows of the surface one came from have none of the columns of this one
   }
   carry();
   if (lands && was) Object.assign(S, { loop: !!was.loop, speed: was.speed || 1 });
@@ -401,23 +412,25 @@ function open(id, clean) {
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
       restsOn(A.leadOn),
-      A.dept?.m
-        ? el(
-            "button",
-            {
-              type: "button",
-              class: "lnk2",
-              onclick: () => {
-                sel = null;
-                $("app").classList.remove("nodet");
-                $("app").classList.add("det");
-                detail();
-                if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+      ...(A.dept?.m
+        ? [
+            el(
+              "button",
+              {
+                type: "button",
+                class: "lnk2",
+                onclick: () => {
+                  sel = null;
+                  $("app").classList.remove("nodet");
+                  $("app").classList.add("det");
+                  detail();
+                  if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+                },
               },
-            },
-            "Riksrevisjonen, roller og hva pengene går til",
-          )
-        : null,
+              "Riksrevisjonen, roller og hva pengene går til",
+            ),
+          ]
+        : []),
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);
@@ -444,6 +457,7 @@ function open(id, clean) {
     ease2.clear();
     narrow();
   }
+  if (isAna() && A.id !== "kommune") rail(); // the axes are chosen from the rows, which are first there now
   autoplay.go = 0;
   if (!open.shared) autoplay();
   open.shared = 0;
@@ -556,7 +570,7 @@ function rail() {
       apply();
     };
   $("mapt").replaceChildren(...mapTools);
-  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
+  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : isAna() ? fRail() : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
   $("asp").hidden = !$("asp").children.length;
   $("cats").replaceChildren(...(A.cats ? SIX.cat.map((c) => el("p", {}, out(c[1], c[0]))) : []));
 }
@@ -627,15 +641,19 @@ const TITLES = { of: null, asked: 0 },
     return r.e.s.map((s) => bySlug.get(s));
   },
   lawWords = (r) => {
-    const d = DATA.docs[r.i ?? r.doc];
+    const d = DATA.docs[r.i ?? r.doc ?? r.l];
     if (!d || d[1] > 1) return [];
     if (!TITLES.of) titles();
     return [d[4], (d[1] ? "for-" : "lov-") + d[4], TITLES.of?.get((d[1] ? "forskrift:" : "law:") + d[4])];
   },
   wordsIn = (r) => {
-    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...servicesOf(r), ...lawWords(r)].filter(Boolean);
+    const L = [r.name, r.nb, r.area, r.who, r.komite, r.e?.k, r.slug, ...demandWords(r), ...placeWords(r), ...servicesOf(r), ...lawWords(r)].filter(Boolean);
     return (EN ? [...L, ...L.map(asShown)] : L).join("\n").toLowerCase();
   },
+  // A demand from the state is also found by its law, its field, who asks for it and the source's own words
+  demandWords = (r) => (r.kind != null && r.l !== undefined ? [r.law, r.area3, r.by, r.words] : []),
+  // A kommune is also found by its number, its fylke and its name with the word kommune after it (bergen kommune, 4601, vestland)
+  placeWords = (r) => (r.level === "k" ? [r.name + " kommune", r.code, r.fylke, bare(r.name) + " kommune"] : []),
   /* A word is met by its letters; by a word of the row with an ending the portal's search knows (ENDING in portal/words.js), where an ending that is a word of its
      own must stand in the row too (sykehjemsplass is sykehjem and plass, so "Plass i sykehjem"); or as a nynorsk law's name in bokmål (barnehagelova). Those
      are the program's own rules. The portal's lists (portal/words.js) are a draft by AI: a nynorsk word in bokmål (sjukeheim, skule), met by a whole word of
@@ -675,7 +693,7 @@ const TITLES = { of: null, asked: 0 },
 /* How near a row is to what was searched for, so that the best comes first (issue #1302): 0 when the whole search is the row's name (also without what stands
    in brackets, or that alone: "pbl", "SAK 10", "sosialhjelp"), its number (2005-06-17-64, with LOV- or FOR- too), its abbreviation, its whole title or its own
    id; 1 when the name holds the search or a word of the name begins with it; 2 for the rest, found in other words of the row. The order the reader chose is kept
-   inside each step. */
+   inside each step. A kommune has 1 only when its name begins with the search. */
 const exactOf = (r) => {
     const n = (r.name || "").toLowerCase(),
       d = r.i != null || r.doc != null ? DATA.docs[r.i ?? r.doc] : null,
@@ -694,6 +712,13 @@ const exactOf = (r) => {
     if (!w) return () => 0;
     return (r) => {
       const n = (r.name || "").toLowerCase();
+      if (r.level === "k") {
+        // «berg» is Bergen before Flesberg
+        const at = bare(w).replace(/ kommune$/, ""),
+          N = placeNames(r.name);
+        if (N.includes(at) || r.code === at) return 0;
+        return N.some((x) => x.startsWith(at)) ? 1 : 2;
+      }
       const E = exactOf(r);
       if (E.has(w) || E.has(b)) return 0;
       if (n.includes(w) || n.includes(b)) return 1;
@@ -709,6 +734,22 @@ const elsewhere = (has) => {
   const here = new Set(DATA.docs.filter((d) => d[1] === 3).map((d) => d[4]));
   return (U.find((u) => u.id === "tjenester")?.rows || []).filter((r) => !here.has("service_type:" + r.slug) && has(r)).length;
 };
+/* A kommune or a fylke named in the search. Only «Analyser» under Kommune has the kommuner as rows, so on every other surface the page offers the place itself
+   above the table. A name is met whole («Bergen», «bergen kommune», «barnehage i Bergen», «4601»), or by how it begins from the fourth letter; without the
+   Norwegian letters too («tromso»). A short name that is a word as well (Time, Vik, Nes) counts in a longer search only after «i». */
+const bare = (w) => w.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/aa/g, "a").normalize("NFD").replace(/\p{M}/gu, ""),
+  placeNames = (name) => [name, ...name.replace(/\s*\([^)]*\)/, "").split(" - ")].map(bare),
+  placesIn = (q) => {
+    const w = bare(q).replace(/[\s,.]+/g, " ").trim(),
+      core = w.replace(/ ?\b(fylkes)?kommunen?$/, "");
+    if (!core) return [];
+    const K = DATA.kom.rows,
+      whole = (n) => n === core || (" " + core + " ").includes((n.length > 4 ? " " : " i ") + n + " "),
+      F = [...new Set(K.map((r) => r[2]))].filter((f) => f !== "Oslo" && whole(bare(f))).map((f) => ({ fylke: f })),
+      E = K.filter((r) => r[0] === core || placeNames(r[1]).some(whole)),
+      near = E.length || F.length || core.length < 4 ? [] : K.filter((r) => placeNames(r[1]).some((n) => n.startsWith(core)));
+    return [...E, ...near.sort((a, b) => b[3] - a[3])].map((r) => ({ code: r[0], name: r[1] })).concat(F);
+  };
 let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,

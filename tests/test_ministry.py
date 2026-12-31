@@ -331,6 +331,17 @@ def test_a_fact_without_proof_stops_the_build_and_one_that_says_why_does_not(tmp
     assert failed(said) == [] and said.notes["ministry_brief"]["proof"] == {"facts": 2, "words": 0, "ssb": 0, "worked_out": 1, "without": [f"{HOD} rapport: refused"]}
 
 
+def test_a_riksrevisjonen_fact_has_the_audits_words_when_stortinget_does_not_answer(tmp_path: Path):
+    """Issue #1499: the build has no words from stortinget.no, and the fact finds them in Riksrevisjonen's conclusions and advice as the audit row has them."""
+    whole = {"url": "https://data.stortinget.no/7?all=true", "title": "Hele innstillingen på én side"}
+    build = built(tmp_path / "a", facts={"rapport": {"source": "rr", "statement": "Ventetiden er for lang.", "find": [{**whole, "words": ["Ventetiden er for lang", "følge med på ventetiden"]}]}})
+    fact = next(f for f in build.rows("ministry_brief")[0]["facts"] if f["id"] == "rapport")
+    assert failed(build) == [] and (fact["proof"], fact["passages"], fact["audit"]) == ("words", ["Ventetiden er for lang.", "følge med på ventetiden"], ["storting:audit:7"])
+    elsewhere = built(tmp_path / "b", facts={"rapport": {"source": "rr", "statement": "Ventetiden er for lang.", "find": [{**whole, "words": ["Ventetiden er kort"]}]}})
+    fact = next(f for f in elsewhere.rows("ministry_brief")[0]["facts"] if f["id"] == "rapport")
+    assert (fact["proof"], fact["no_proof"], fact["audit"]) == (None, "not_read", []), "a fragment the audit does not have is never a guess"
+
+
 def test_what_a_fact_is_looked_up_with_is_not_read_as_the_briefs_own_words():
     """The fragment is never shown, so a grade in it is not a grade AI has given (issue #709)."""
     row = brief()

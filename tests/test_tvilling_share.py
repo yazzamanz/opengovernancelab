@@ -42,10 +42,10 @@ let PK = null, PKW = null, A = null, S = { only: "" }, U = [], minAt = "", store
 const pkNow = () => PK, surf = (id) => U.find((u) => u.id === id), surfN = (id) => PART[id] || id, ctx0 = () => (store.lock ? { place: store.lock } : {}),
   snapV = () => JSON.parse(JSON.stringify(snap)), keep = {}, places = () => [], readyMin = async () => made.push("ready"), minName = () => {},
   putMin = async (c) => { made.push(c); U = U.filter((u) => u.id !== "min"); if (c) U.push({ id: "min" }); minAt = c; },
-  putMany = async (C) => { made.push(C.join()); minAt = C.join(); }, EASY = "forenkling", IMPROVE = 0,
+  putMany = async (C) => { made.push(C.join()); minAt = C.join(); }, EASY = "forenkling", LAND = "landet", IMPROVE = 0,
   // The surfaces loaded late come only when their gate has run, as in a fresh browser (issue #1391)
   gated = [], late = (...ids) => { for (const id of ids) if (!surf(id)) U.push({ id, kinds: [] }); },
-  lifeGate = async () => { gated.push("life"); late("borgerreisen"); }, readyEasy = async () => { gated.push("easy"); late(EASY); return true; },
+  lifeGate = async () => { gated.push("life"); late("borgerreisen"); }, readyEasy = async () => { gated.push("easy"); late(EASY); return true; }, readyLand = async () => { gated.push("land"); late(LAND); return true; },
   isImp = (id) => /^(forbedring$|prototyper$|sak-)/.test(id), impGate = async (id) => { gated.push("imp"); late("forbedring", "prototyper"); return !id.startsWith("sak-"); },
   open = (id) => { opened.push(id); A = surf(id) || { id: "tvillingen" }; }, location = { hash: "" }, history = { replaceState: (a, b, h) => (location.hash = h) },
   copy = async (text, done) => { copied.push(text); toast(done); };
@@ -183,7 +183,7 @@ console.log(JSON.stringify(viewNow().s.ticked.length));
     ("borgerreisen", "life"),
     ("forbedring", "imp"),
     ("prototyper", "imp"),
-    ("forenkling", "easy"),
+    ("forenkling", "easy"), ("landet", "land"),
 ])
 def test_a_link_from_a_surface_loaded_late_opens_it_in_a_fresh_browser(sid: str, gate: str):
     got = _run("""

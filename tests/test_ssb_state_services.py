@@ -15,7 +15,7 @@ from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
 AGES = [f"{n:03}" for n in range(105)] + ["105+"]
-EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"], "SITC": ["-", "0", "03", "33"], "Region": ["0", "31"]}
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "KjoringensArt": ["1", "2"], "Tid": ["2026", "2027"], "SITC": ["-", "0", "03", "33"], "Region": ["0", "31"]}
 YEARS = {"top(1)": ["2025"], "top(9)": ["2024", "2025"], "top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1970, 1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
 
 

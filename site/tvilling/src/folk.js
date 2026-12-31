@@ -201,7 +201,8 @@ function folkLayout() {
     folkMark(),
   );
   if (rooms) {
-    if (!FK || FK.P !== P || FK.W !== W || FK.H !== H) FK = { P, W, H, ...fitRooms(P) };
+    const said = saidTo();
+    if (!FK || FK.P !== P || FK.W !== W || FK.H !== H || FK.said !== said) FK = { P, W, H, said, ...fitRooms(P, said) };
     const left = now.fig.slice(),
       loose = [];
     men = men.filter((m) => {
@@ -235,7 +236,9 @@ const penBy = (b) => {
   },
   costBy = (p, k) => add(p.rows, (x) => x.by[k] * x.v.one),
   each2 = (n, m) => (m > 0 ? krn(n / m) + " hver" : "");
-function fitRooms(P) {
+// Where the words above the picture end. They take more lines in a narrow window, and the headings of the picture begin below them. Hidden words take no room.
+const saidTo = () => $("say").offsetTop + $("say").offsetHeight;
+function fitRooms(P, said = 0) {
   P.forEach((p) => {
     p.tax ||= taxBy(p.b);
     p.cost ||= LAGS.map((_, k) => costBy(p, k));
@@ -244,7 +247,7 @@ function fitRooms(P) {
   // With the panel open there is less room: the money gets less of it, so that the people of every age fit
   const sm = W < (H < 700 ? 700 : 720),
     tight = !sm && W < 930,
-    top0 = sm ? 92 : tight ? 114 : 98,
+    top0 = Math.max(sm ? 92 : tight ? 114 : 98, said + 32),
     gap = sm || tight ? 10 : 18,
     lw = sm ? 8 : tight ? 130 : 158,
     mT = Math.max(...P.flatMap((p) => p.tax)),
@@ -592,7 +595,7 @@ function drawLand(f) {
     { s: SV, lay, N } = FOLK,
     sm = W < 640,
     foot = H - 76,
-    top = sm ? 96 : 84,
+    top = Math.max(sm ? 96 : 84, saidTo() + 26),
     gap = sm ? 5 : 14,
     widest = LAGS.map((_, k) => Math.max(...P.map((p) => p.layers[k]))),
     u = (W - 20 - gap * 4) / add(widest),

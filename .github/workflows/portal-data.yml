@@ -66,7 +66,8 @@ jobs:
       # What SSB, Stortinget and DFØ answered earlier the same day in UTC is used again (scripts/same_day.py, issue #951), and the last good figures of
       # SSB and comments of Helsedirektoratet are there for a run in which one of them cannot be read, by the same rules as on Netlify. Only runs on main
       # can write what this restores. The nightly run asks everyone again.
-      # store/files/kartverket has the kommune boundaries as last read (0.5 MB), for a run in which Kartverket cannot be read (issue #1071). The rest of
+      # store/files/kartverket has the kommune boundaries as last read (0.5 MB), for a run in which Kartverket cannot be read (issue #1071), and
+      # store/files/kommune_outlook what each source on the kommuner answered last, with its date (PR 1520; the owner said yes on 31 December 2026). The rest of
       # store/files (OGL_KEPT_DIR) is not kept here: what the readers found in Lovdata's packs is over 70 MB, and every run saves a new copy.
       # The folder is outside the repository: a new file in the repository would give the data another key.
       - name: What the sources answered in earlier runs
@@ -77,6 +78,7 @@ jobs:
             ${{ runner.temp }}/store/ssb
             ${{ runner.temp }}/store/helsedirektoratet
             ${{ runner.temp }}/store/files/kartverket
+            ${{ runner.temp }}/store/files/kommune_outlook
           key: portal-data-answers-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: portal-data-answers-
       - name: Ask everyone again at night
@@ -94,6 +96,7 @@ jobs:
             ${{ runner.temp }}/store/ssb
             ${{ runner.temp }}/store/helsedirektoratet
             ${{ runner.temp }}/store/files/kartverket
+            ${{ runner.temp }}/store/files/kommune_outlook
           key: portal-data-answers-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

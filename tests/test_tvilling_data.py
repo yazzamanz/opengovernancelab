@@ -133,7 +133,8 @@ def test_a_ministry_names_its_own_decision_and_the_largest_posts_besides_its_own
 
 
 def test_a_budget_line_is_counted_once_for_a_law(tmp_path: Path):
-    assert money.paid_by_law(budget(tmp_path)) == {0: [[0.001, 0.002], [0, 0]]}
+    # two ties to the same post: the sum has the line once, and each tie says what it is made of (issue #1309)
+    assert money.paid_by_law(budget(tmp_path)) == {0: [[0.001, 0.002], [0, 0], [[0, "0600", None, [[1, None]], 1.0, 2.0, None, "", None]] * 2]}
 
 
 def test_the_budget_lines_name_stortingets_decision(tmp_path: Path):
@@ -553,3 +554,14 @@ def test_the_first_list_of_duties_has_its_place(tmp_path: Path):
     said = {"ai": marks.of(source), "read": sorted(source.seen)}
     assert marks.faults(tmp_path / "data", said) == []
     assert [(r["file"], r["part"], r["generated_by"]) for r in said["ai"] if r["from"] == "data/duties.json[]"] == [("krav.json", "p", [marks.PROGRAM])]
+
+
+def test_the_ties_of_the_grant_changes_have_their_place(tmp_path: Path):
+    """Issue #1269: a tie in data/state_demands.json carries the model that made it, and krav.json g.r takes its words."""
+    tie = {"tie": "none", "why_nb": "Ordene nevner ingen plikt.", "generated_by": {"model": "Claude Opus", "version": "5.5"}, "review_status": "unreviewed", "written_on": "2026-12-31"}
+    put(tmp_path / "data", "state_demands.json", {"demands": [], "grant_changes": [{"year": 2027, "ordinal": 1, "words": "Noe", "kommuner": 1, "tie": tie}]})
+    source = Source(tmp_path)
+    source.read("state_demands.json")
+    said = {"ai": marks.of(source), "read": sorted(source.seen)}
+    assert marks.faults(tmp_path / "data", said) == []
+    assert [(r["file"], r["part"]) for r in said["ai"] if r["from"] == "data/state_demands.json/grant_changes[]/tie"] == [("krav.json", "g.r")]

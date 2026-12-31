@@ -67,6 +67,33 @@ const dutyList = (() => {
           : (one.length === 1 && own[0].applies_from ? when(own[0]) + " " : "") + "Lovdatas merknader sier ikke at den endret noen av paragrafene på listen.") };
     });
   }
+  // Every act whose change to a section of the list began to apply in the last twelve months (issue #1001), the newest first, each with how many sections of the
+  // list it changed. `notes` has the rows of /v1/sections/{id}/changes for each section; the day is the one the note under the section gives for the act
+  // (`standing`), and an act the note gives no day for is told only when the act itself is from these months. `told` has the acts the statements above already
+  // name: they are in the text here too, so that the list is whole, and not in `days` and `of`, so that nothing is said twice.
+  function lastYearOf(rows, notes, today, refs, standing, told = new Set()) {
+    const from = (Number(today.slice(0, 4)) - 1) + today.slice(4), join = list => list.length > 1 ? list.slice(0, -1).join(", ") + " og " + list[list.length - 1] : list.join(""), few = list => join(list.length > 5 ? [...list.slice(0, 5), number(list.length - 5) + " til"] : list);
+    const acts = new Map();
+    for (const r of rows) for (const c of notes.get(r.id) || []) {
+      if (c.role !== "amending_act" || !c.act_href) continue;
+      const found = standing(c.note, c.act_href), within = found.days.filter(d => d >= from && d <= today).sort().reverse();
+      const dayOf = within.length ? within[0] : !found.days.length && !found.open && c.act_date >= from && c.act_date <= today ? "" : null;
+      if (dayOf === null) continue;
+      const act = acts.get(c.act_id) || { id: c.act_id, href: c.act_href, date: c.act_date || "", hit: new Map() };
+      if (!act.hit.has(r.id)) act.hit.set(r.id, { number: r.number, day: dayOf });
+      acts.set(c.act_id, act);
+    }
+    const list = [...acts.values()].map(a => ({ ...a, last: [...a.hit.values()].map(h => h.day).sort().pop() || a.date })).sort((a, b) => b.last.localeCompare(a.last) || b.date.localeCompare(a.date));
+    if (!list.length) return [];
+    const since = h => h.day ? "Endringen gjelder fra " + day(h.day) + "." : "Lovdatas merknad sier ikke fra hvilken dag.", name = a => changeWords("law", a.href), groups = a => [...new Set([...a.hit.values()].map(h => h.day))].sort().reverse().map(d => [d, [...a.hit.values()].filter(h => h.day === d)]);
+    const told1 = a => name(a).charAt(0).toUpperCase() + name(a).slice(1) + " endret " + count(a.hit.size, "paragraf", "paragrafer") + " på listen: "
+      + groups(a).map(([d, hits]) => few(hits.map(h => h.number)) + (d ? " fra " + day(d) : ", og merknaden sier ikke fra hvilken dag")).join("; ") + ".";
+    const fresh = list.filter(a => !told.has(a.id));
+    return [{ label: LABEL.fact, refs, rows: new Map(), acts: list.map(a => ({ id: a.id, sections: a.hit.size })),
+      days: fresh.flatMap(a => groups(a).map(([d, hits]) => "For " + few(hits.map(h => h.number)) + (d ? " gjelder endringen fra " + day(d) : " sier merknaden ikke fra hvilken dag endringen gjelder") + " (" + name(a) + ").")),
+      of: new Map(fresh.flatMap(a => [...a.hit].map(([id, h]) => [id, "Endret ved " + name(a) + ". " + since(h)]))),
+      text: "Siden " + day(from) + " har endringer fra " + count(list.length, "lov", "lover") + " begynt å gjelde for paragrafer på listen. " + list.map(told1).join(" ") + " Dagene står i Lovdatas merknad under hver paragraf." }];
+  }
   // What the program found, with the fylkeskommune's own sections counted apart; `whom` is who a list of rows can put a duty on.
   const whom = rows => rows.some(forCounty) ? "kommunen eller fylkeskommunen" : "kommunen";
   function foundWords(rows, ai = []) {
@@ -112,7 +139,7 @@ const dutyList = (() => {
     if (!m.hasMore) p("Flere mulige plikter, funnet med flere ordregler og av KI, er ikke med. Vi har ikke data om dem nå.");
     return list();
   }
-  return { VERDICTS, FOLLOW, FOUND_IN_TEST, WITH_MORE_WORDS, IN_REGISTER, LACKS, foundWords, candidateWords, whom, rowsOf, unlisted, markOf, marksOf, followOf, put, changed, changesOf, whenOf, tally, measured, checked, empty, missingOf, textOf };
+  return { VERDICTS, FOLLOW, FOUND_IN_TEST, WITH_MORE_WORDS, IN_REGISTER, LACKS, foundWords, candidateWords, whom, rowsOf, unlisted, markOf, marksOf, followOf, put, changed, changesOf, lastYearOf, whenOf, tally, measured, checked, empty, missingOf, textOf };
 })();
 
 async function dutyHome(says) {
@@ -148,7 +175,12 @@ async function dutyBench(id) {
   const at = r => !r.number.startsWith("§") ? own.get(r.id) || d.eli || "https://api.lovdata.no/" : d.eli ? "https://lovdata.no/" + (kind === "law" ? "lov/" : "forskrift/") + id.split(":")[1] + "/" + r.number.replace(/\s/g, "") : "https://api.lovdata.no/";
   // What is adopted and has not begun yet stands first (issue #999), then the last change.
   const listed = [...rows.program, ...rows.ai].sort((a, b) => a.order - b.order), ahead = soon ? coming.facts(soon.data, listed, [whole], workbench.LABEL.fact) : [];
-  const news = [...ahead, ...(changes ? D.changesOf(listed, changes.data, [whole]) : [])], changeOf = r => news.filter(c => c.of.has(r.id)).map(c => c.of.get(r.id)).join(" ");
+  // Every act of the last twelve months, from the notes under the listed sections (issue #1001): the header's last act alone can leave out a larger change.
+  const noted = kind === "law" ? await Promise.all(listed.map(r => api("/sections/" + enc(r.id) + "/changes").catch(notThere))) : [];
+  if (movedOn()) return;
+  const last = changes ? D.changesOf(listed, changes.data, [whole]) : [], saidOf = new Set((changes ? changes.data : []).filter(c => last.some(l => l.rows.has(c.section_id))).map(c => c.act_id));
+  const year = D.lastYearOf(listed, new Map(listed.map((r, i) => [r.id, noted[i] ? noted[i].data : []])), new Date().toLocaleDateString("sv-SE"), [whole], backgroundReport.standingOf, saidOf);
+  const news = [...ahead, ...last, ...year], changeOf = r => news.filter(c => c.of.has(r.id)).map(c => c.of.get(r.id)).join(" ");
   const m = { changes: changes ? news : null, name, title: "Plikter i " + lowerFirst(name), kind, rows, hasMore: !!more, address: at, code: "", areas: [], figures: null, duties: null, lawSource: {},
     facts: [{ label: workbench.LABEL.fact, text: name + " har " + sectionReport.count(d.sections, "paragraf", "paragrafer") + " i dataene.", refs: [whole] }, ...news] };
   const quotes = ["ha nødvendige rutiner og prosedyrer", "avdekke og følge opp avvik og risiko for avvik"], rule = control && quotes.every(q => control.data.text.includes(q)) ? { label: workbench.LABEL.fact, text: "Kommunedirektøren skal etter kommuneloven § 25-1 blant annet «" + quotes[0] + "» og «" + quotes[1] + "».", refs: [{ publisher: "Lovdata", title: "Kommuneloven § 25-1", url: control.data.lovdata_url || "https://api.lovdata.no/", date: stands }] } : null;

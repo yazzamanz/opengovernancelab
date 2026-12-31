@@ -32,7 +32,7 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("duties.json", "[]"): ("krav.json p",),
     ("eu_changes.json", "/acts[]"): ("data.json eu",),
     ("eu_changes.json", "/acts[]/norwegian_title"): ("data.json eu",),  # the Norwegian working title, AI's (issue #1366)
-    ("form_links.json", "[]/repeal"): NOT_COPIED,
+    ("form_links.json", "[]/repeal"): ("win.json forms.law",),  # what an act says of a stated basis it repeals, found by a program (issue #1306)
     ("kommune/", "/brief"): NOT_COPIED,
     ("kommune/", "/outlook[]/ties[]"): ("km.json o",),
     ("kommune/", "/own_sources[]"): NOT_COPIED,
@@ -65,8 +65,8 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("pyramid.json", "/budget/receivers_by"): NOT_COPIED,
     ("pyramid.json", "/groups"): NOT_COPIED,
     ("pyramid.json", "/nodes[]"): ("data.json docs",),
-    ("pyramid.json", "/perspectives"): NOT_COPIED,
-    ("pyramid.json", "/perspectives/list[]/brief"): NOT_COPIED,
+    ("pyramid.json", "/perspectives"): ("landet.json laws",),  # which laws carry a theme
+    ("pyramid.json", "/perspectives/list[]/brief"): ("landet.json p.brief",),
     ("rule_faults.json", "[]"): ("six.json feil", "win.json feil"),
     ("rule_faults.json", "[]/harm"): ("win.json feil",),
     ("section_services.json", "/services/*"): ("kom.json cost",),
@@ -92,13 +92,16 @@ PLACES: dict[tuple[str, str], tuple[str, ...]] = {
     ("simulator.json", "/floor[]"): NOT_COPIED,
     ("simulator.json", "/plans[]"): ("six.json sim.plans",),
     ("state_demands.json", "/demands[]"): ("krav.json d",),
-    ("state_budget.json", "/income[]/note"): NOT_COPIED,
+    ("state_demands.json", "/grant_changes[]/tie"): ("krav.json g.r",),   # what a model tied each change in the general grant to (issue #1269)
+    ("state_budget.json", "/income[]/note"): ("data.json money.in",),  # why a group of income moves, AI's words (issue #1309)
     ("state_budget.json", "/receivers[]"): ("data.json money.out",),
     ("state_budget.json", "/receivers_by"): ("data.json money.aout",),
     ("state_budget.json", "/spending_lines[]/receiver_by"): ("budsjett.json g",),
+    ("topics.json", "/topics[]/ahead[]"): ("km.json t.ah",),   # which changes on their way stand under a topic; the words are the publisher's (issue #636)
     ("topics.json", "/topics[]/decides"): ("km.json t.dec",),
     ("topics.json", "/topics[]/figures[]/ask/high"): ("km.json f.h",),
     ("topics.json", "/topics[]/figures[]/ask/low"): ("km.json f.l",),
+    ("topics.json", "/topics[]/grants[]"): ("km.json t.gr",),   # which schemes stand under a topic; the words are the publisher's (issue #636)
     ("topics.json", "/topics[]/ways[]"): ("km.json t.ways",),
     ("twin_time.json", "/budgets/receivers_by"): ("data.json money.aout",),
 }

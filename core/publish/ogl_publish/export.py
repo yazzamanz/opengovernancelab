@@ -81,7 +81,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/link_status.json      the parts of that list, each with its number of links, size and checksum (issue #1056)
     data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
-    data/kommune_spending.json  what each kommune spent on each KOSTRA function a service names (SSB), and its residents
+    data/kommune_spending.json  what each kommune spent on each KOSTRA function a service names (SSB), and its residents; administration stands beside them
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/hearings.json         the hearings of Stortinget's committees and the ministries' newest consultations
     data/past_year_changes.json  what changed in the last twelve months, rule by rule, and where each change came from
@@ -90,7 +90,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/eu_changes.json       EU acts on their way to Norway, with the Norwegian laws and regulations they touch (unreviewed ties)
     data/pending_bills.json    the bills Stortinget has not finished, and those it has passed that no announced act names yet
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
-    data/outside_links/<n>.json  every outside address in the files but Lovdata's, with where it stands: what the link check asks for
+    data/outside_links/<n>.json  every outside address in the files but those the project made at Lovdata, with where it stands: what the link check asks for
+    data/lovdata_addresses.json  what the addresses at Lovdata in that list were held against, without asking lovdata.no, and those that do not fit (issue #505)
     data/outside_links.json    the parts of that list, each with its number of links, size and checksum (issue #1049)
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
@@ -149,6 +150,10 @@ from . import (  # one to a line, in alphabetical order (issue #620)
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
+# Said in data/lovdata_addresses.json (issue #505, AGENTS.md rules 2 and 5).
+LOVDATA_ADDRESSES_ARE = ("Ingen adresse hos lovdata.no er spurt. Adressene er bare holdt mot det vi har: om de har en form Lovdata bruker, og om loven eller "
+                         "forskriften de nevner, er i dataene våre. Dataene har loven som gjelder, fra Lovdatas pakker. En adresse som nevner et dokument "
+                         "vi ikke har, er ikke dermed feil, og dokumentet er ikke dermed opphevet. Paragrafenes egne adresser, som prosjektet lager, er ikke med.")
 MAX_FILES = 30_000  # about 17,800 on 26 Dec 2026, and some 360 more for each kind of file per kommune; past 20,000 Cloudflare Pages' free plan is no longer a way out
 SECTIONS_PER_FILE = 2_000
 SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
@@ -1266,11 +1271,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     if site is not None:  # what a tool looks for first, in the sitemap too (issue #1330)
         plainpages.add_to_sitemap(out, [name for name, there in (("llms.txt", (out / "llms.txt").is_file()), (f"{tvilling.FOLDER}/", "files" in new_surfaces.get(tvilling.FOLDER, {}))) if there])
-    links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
+    collected = outsidelinks.collect(out)  # after the site's own files, whose links count too
+    links = outsidelinks.rows(collected)
     parts, texts = outsidelinks.in_parts(links)
     for name, text in texts.items():
         writer.write_text(name, text)
     writer.write(outsidelinks.FILE, parts)
+    at_lovdata, misfits = outsidelinks.lovdata_check(collected)
+    writer.write(outsidelinks.LOVDATA_FILE, {"counts": at_lovdata, "do_not_fit": misfits, "about": LOVDATA_ADDRESSES_ARE})
+    about = json.loads((out / "data" / "build.json").read_text("utf-8"))  # written before the folder was whole: the counts go in its notes now
+    about["notes"] = {**about["notes"], "lovdata_addresses": at_lovdata}
+    (out / "data" / "build.json").write_text(json.dumps(about, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
     large = [f"{p.relative_to(out).as_posix()} is {p.stat().st_size} bytes" for p in sorted(out.rglob("*")) if p.is_file() and p.stat().st_size > MAX_FILE_BYTES]
     if large:  # the site's own files and the feeds too, which the writer has not seen
         raise ExportError(f"the limit is {MAX_FILE_BYTES} bytes for a file: " + "; ".join(large))

@@ -233,17 +233,68 @@ def test_the_climate_is_told_in_words_and_only_which_way_the_figure_points(monke
     assert not any(ch.isdigit() for r in told.values() for ch in r["statement"].replace("2100", ""))
 
 
-STILL_SAY_SAVING = set("1508 1520 3212 3336 4014 4020 4032 4613 4647 5001 5026 5605 5610".split())   # live before the rule was settled; issue #1445 rewords them, and takes them out of here
-
-
 def test_no_summary_calls_a_lower_figure_a_saving():
     """AGENTS.md rule 5, as settled on #1438: the model says «kutt» or «lavere ramme». The source's own word may stand in «»."""
     briefs = [d for line in brief.LINES.read_text("utf-8").splitlines() if line.strip() and (d := json.loads(line))["kind"] == "kommune_brief"]
     said = {d["region_code"]: [w for text in [*(t for _, _, t, _ in brief.sentences(d)), *(f["statement"] for f in d["facts"].values())] for w in brief.called_saving(text)] for d in briefs}
-    assert {code: words for code, words in said.items() if words and code not in STILL_SAY_SAVING} == {}
+    assert {code: words for code, words in said.items() if words} == {}
 
 
-@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Kommunen kaller det «innsparing».", 0),
+SUMMARIES = ("ministry_brief", "ministry_issues", "ministry_work", "role_brief", "country_brief", "perspective_brief")
+QUOTED = ("passages", "sources", "findings", "url", "quote", "key", "english")   # the source's own words, addresses, keys in the data and EU titles in English
+
+
+def model_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, inner in value.items():
+            if key not in QUOTED:
+                yield from model_text(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from model_text(inner)
+
+
+def test_no_ministry_role_or_country_summary_calls_a_lower_figure_a_saving():
+    """Rule 5 as for the kommuner, for the other summaries (issue #1486), and for the project's own words beside an issue's figures."""
+    drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
+    assert {d["kind"] for d in drafts} >= set(SUMMARIES)
+    assert {d["id"]: words for d in drafts if d["kind"] in SUMMARIES and (words := [w for text in model_text(d) for w in brief.called_saving(text)])} == {}
+    facts = [json.loads(line) for line in (ROOT / "core" / "publish" / "sources" / "issue_facts.jsonl").read_text("utf-8").splitlines() if line.strip()]
+    assert [f["id"] for f in facts if brief.called_saving(f["what"]) or brief.called_saving(f.get("note") or "")] == []
+
+
+# The rows of model_drafts.jsonl that still use one of the words (issue #1491). The file was being changed by #1483, so they are reworded after it. Take a row out when it is.
+LEFT_FOR_LATER = """build-basis-plass-i-sykehjem-choices build-basis-plass-i-sykehjem-insights build-basis-plass-i-sykehjem-terms build-basis-skjenkebevilling-insights lab-case-ferdige-boenheter
+    lab-case-ferdige-boenheter-pbl27-1 omsorg-2040-4032 service-idea-barnehagebetaling service-idea-fakturakontroll service-idea-felles-laerer-pa-skjerm service-idea-felles-responssenter
+    service-idea-klart-sprak service-idea-medisindispenser service-idea-svar-til-innbyggere service-prototype-sosialhjelp simulator-apen-kildekode simulator-dagens-kurs
+    simulator-gulvet-prosjekt-pod-old simulator-gulvet-prosjekt-village simulator-hendelse-priser simulator-kart-hendelse-droner simulator-kart-hendelse-kontorfolk simulator-kart-hendelse-torke
+    simulator-kart-tiltak-aitax simulator-kart-tiltak-carehours simulator-kart-tiltak-healthai simulator-kart-tiltak-office simulator-kart-tiltak-sameprice simulator-kart-tiltak-save10
+    simulator-kart-tiltak-school simulator-kart-tiltak-wind simulator-kart-utfordring-ror simulator-kart-utfordring-strom simulator-ki-i-omsorg simulator-kontorarbeid simulator-norsk-ki
+    simulator-plan-05-omsorg-ki simulator-plan-09-budsjett-olje simulator-plan-10-budsjett-kontor simulator-plan-13-klima-olje topic-ask-helsestasjon-low topic-way-omsorg-anew-what
+    topic-way-skole-anew-against topic-way-skole-offer-against""".split()
+
+
+def test_no_other_model_text_calls_a_lower_figure_a_saving():
+    """Rule 5 for the simulator, state demands, service ideas, build basis, proposals, decision sheets and the other model text (issue #1491). No new row may use the words."""
+    drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
+    said = {d["id"] for d in drafts if d["kind"] != "kommune_brief" and any(brief.called_saving(text) for text in model_text(d))}
+    assert said - set(LEFT_FOR_LATER) == set()
+    more = [json.loads(line) for line in brief.LINES.with_name("service_types.jsonl").read_text("utf-8").splitlines() if line.strip()]
+    saved = {d["id"] for d in more if any(brief.called_saving(text) for text in model_text(d))}
+    assert saved == {"state-more-sammenligning-av-banktjenester"}   # «sparing» there is money put aside in a bank, not a lower figure
+    figures = json.loads((ROOT / "core" / "publish" / "sources" / "simulator_figures.json").read_text("utf-8"))
+    assert [text for text in model_text(figures) if brief.called_saving(text)] == []
+
+
+def test_what_the_state_wrote_about_money_is_shown_as_its_quote_with_the_link():
+    """Its «innsparing» is the bill's own word, so it stands in «» beside the address."""
+    assert '"«" + r.mq + "» ", r.ms[1] ? out(r.ms[1], r.ms[0])' in (ROOT / "site" / "tvilling" / "src" / "krav.js").read_text("utf-8")
+
+
+@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Det viktigste nå er om den neste sparepakken gir virkning i 2027.", 1), ("Den andre sparepakken skal virke", 1), ("Spar i administrasjonen", 1), ("Spar strøm i bygg vi allerede har", 0), ("En sparebank og en aksjesparekonto", 0),
+                                             ("Planen dekker ikke hele sparebehovet.", 1), ("Lavangen har et stort sparefond og oppsparte midler.", 0), ("Kommunen kaller det «innsparing».", 0),
                                              ("Sparepengene er snart brukt opp.", 0), ("Budsjettet kutter fire millioner i 2027.", 0)])
 def test_the_words_for_a_saving_are_found_outside_a_quote(text, words):
     assert len(brief.called_saving(text)) == words

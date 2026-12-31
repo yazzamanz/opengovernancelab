@@ -1,0 +1,258 @@
+{
+ "R01 a refugee may complain on the place to settle": [
+  "(\"place_to_settle\", \"programme_given_to_another\"",
+  "(\"programme_given_to_another\""
+ ],
+ "R02 dissatisfaction is handled as a complaint": [
+  "if given[\"about\"] != \"decision\":",
+  "if given[\"about\"] == \"unclear\":"
+ ],
+ "R04 a complaint sent to the wrong place stays there": [
+  "\"send_to\": None if given[\"received_by\"] == right else right",
+  "\"send_to\": None"
+ ],
+ "R04 an emergency decision goes to the child welfare service": [
+  "right = \"welfare_board\" if direct else \"decision_maker\"",
+  "right = \"decision_maker\""
+ ],
+ "R05 a neighbour is let through without a look": [
+  "\"handle\" if given[\"who\"] == \"party\" else \"person\"}",
+  "\"handle\"}"
+ ],
+ "R06 a lawyer must show an authority": [
+  "if given[\"kind_of_helper\"] != \"lawyer\" and not",
+  "if not"
+ ],
+ "R06 an employee in the same field may help": [
+  "given[\"employee_in_same_field\"] or given[\"kind_of_helper\"] == \"person\"",
+  "given[\"kind_of_helper\"] == \"person\""
+ ],
+ "R06 membership is not asked for": [
+  "if given[\"kind_of_helper\"] == \"organisation\" and not given[\"is_member\"]:",
+  "if False:"
+ ],
+ "R06 the choice of letters is ignored": [
+  "asked.get(given.get(\"wants_letters\"),",
+  "asked.get(None,"
+ ],
+ "R07 a youth of 15 gets no letter": [
+  "given[\"age\"] >= 15",
+  "given[\"age\"] > 15"
+ ],
+ "R07 guardian for someone who is 18": [
+  "if given[\"age\"] < 18:",
+  "if given[\"age\"] <= 18:"
+ ],
+ "R08 the child is not heard": [
+  "if given.get(\"child_is_party\"):",
+  "if False:"
+ ],
+ "R10 the wanted change is not asked for": [
+  "[\"decision\", \"change\", \"signature\"])",
+  "[\"decision\", \"signature\"])"
+ ],
+ "R10 reasons are demanded": [
+  "[\"decision\", \"change\", \"signature\"])",
+  "[\"decision\", \"change\", \"signature\", \"reasons\"])"
+ ],
+ "R10 login is not a signature": [
+  "{\"signature\"} if given.get(\"logged_in\") else set()",
+  "set()"
+ ],
+ "R10 no deadline to mend": [
+  "\"person\" if given.get(\"deadline_to_mend_passed\") else \"set_deadline\"",
+  "\"person\""
+ ],
+ "R11 every decision has the general limit": [
+  "parameter = next(p for p in basis[\"parameters\"] if p[\"id\"] == group[\"time_limit\"])",
+  "parameter = next(p for p in basis[\"parameters\"] if p[\"id\"] == \"complaint_general\")"
+ ],
+ "R12 the day of publication does not count": [
+  "given.get(\"arrived_on\") or given.get(\"announced_on\") or",
+  "given.get(\"arrived_on\") or"
+ ],
+ "R12 asking for reasons does not stop the limit": [
+  "if asked and date.fromisoformat(asked) <= last:",
+  "if False:"
+ ],
+ "R12 asking for reasons too late gives a new limit": [
+  "if asked and date.fromisoformat(asked) <= last:",
+  "if asked:"
+ ],
+ "R13 a day off does not move the deadline": [
+  "    while _day_off(day):\n        day",
+  "    while False:\n        day"
+ ],
+ "R13 months end on the wrong day": [
+  "min(day.day, monthrange(year, month + 1)[1])",
+  "min(day.day, 28)"
+ ],
+ "R14 no last limit for others": [
+  "if given.get(\"gives_someone_else_a_right\"):",
+  "if False:"
+ ],
+ "R14 the last limit always applies": [
+  "last = min(last, _next",
+  "last = max(last, _next"
+ ],
+ "R15 the last day is too late": [
+  "if last is None or sent <= last:",
+  "if last is None or sent < last:"
+ ],
+ "R16 the week for sending again is two": [
+  "timedelta(weeks=int(rate(basis, \"send_again\"",
+  "timedelta(weeks=2 * int(rate(basis, \"send_again\""
+ ],
+ "R17 a late complaint is let in without a look": [
+  "return {\"in_time\": False, \"next\": \"reversal_review\" if sent > a_year else \"person\"}",
+  "return {\"in_time\": False, \"next\": \"reversal_review\" if sent > a_year else \"handle\"}"
+ ],
+ "R18 exactly one year is too much": [
+  "\"next\": \"reversal_review\" if sent > a_year",
+  "\"next\": \"reversal_review\" if sent >= a_year"
+ ],
+ "R19 the wish to wait is not answered": [
+  "if given.get(\"asks_to_wait\"):",
+  "if False:"
+ ],
+ "R20 interim reply after two months": [
+  "_months(day, of(\"interim_reply\"))",
+  "_months(day, 2 * of(\"interim_reply\"))"
+ ],
+ "R21 the same limit when the decision waits": [
+  "\"building_decide_waiting\" if given.get(\"decision_waits\") else \"building_decide\"",
+  "\"building_decide\""
+ ],
+ "R21 eight weeks do not move": [
+  "_next_working_day(day + timedelta(weeks=of(\"building_send_on\")))",
+  "day + timedelta(weeks=of(\"building_send_on\"))"
+ ],
+ "R22 the other party is not waited for": [
+  "[\"other_party_told\", \"other_party_deadline_passed\"]",
+  "[\"other_party_told\"]"
+ ],
+ "R23 new facts are not shown": [
+  "if given.get(\"new_facts_from_others\"):",
+  "if False:"
+ ],
+ "R25 partly right closes the case": [
+  "\"send_on\": False, \"ask_complainant\": True}",
+  "\"send_on\": False, \"ask_complainant\": False}"
+ ],
+ "R26 a rejection is no decision": [
+  "\"rejects\": {\"new_decision\": True",
+  "\"rejects\": {\"new_decision\": False"
+ ],
+ "R27 the state body in the table is ignored": [
+  "if group[\"decided_by\"] != \"own_board\":",
+  "if False:"
+ ],
+ "R27 the council's decision goes to its own board": [
+  "\"council\": group.get(\"when_council_decided\", \"ministry\")",
+  "\"council\": \"own_board\""
+ ],
+ "R27 the host municipality decides itself": [
+  "\"host_municipality\": \"board_of_delegating_municipality\"",
+  "\"host_municipality\": \"own_board\""
+ ],
+ "R28 the case is not sent on": [
+  "\"keeps_decision\": {\"new_decision\": False, \"send_on\": True",
+  "\"keeps_decision\": {\"new_decision\": False, \"send_on\": False"
+ ],
+ "R29 those under a manager who took part may prepare": [
+  "(given[\"worked_on_decision\"] or given[\"boss_worked_on_decision\"])",
+  "(given[\"worked_on_decision\"])"
+ ],
+ "R29 nobody may look twice": [
+  "if given[\"stage\"] == \"second_look\":",
+  "if False:"
+ ],
+ "R33 message of a worse result is late": [
+  "_months(day, of(\"worse_result\"))",
+  "_next_working_day(_months(day, of(\"worse_result\")))"
+ ],
+ "R35 every rejection is final": [
+  "given[\"result\"] != \"rejected\" or",
+  "given[\"result\"] or"
+ ],
+ "R35 a double rejection can be appealed": [
+  "given[\"first_also_rejected\"] or",
+  "False or"
+ ],
+ "R35 the ombud has two years": [
+  "12 * of(\"ombud\")",
+  "24 * of(\"ombud\")"
+ ],
+ "R36 the right to claim costs is not told": [
+  "return {\"tell_about_right\": True",
+  "return {\"tell_about_right\": False"
+ ],
+ "R37 a claim on the last day is late": [
+  "date.fromisoformat(claimed) <= by if",
+  "date.fromisoformat(claimed) < by if"
+ ],
+ "R37 the appeal body decides every claim": [
+  "\"decision_maker\" if given[\"changed_by\"] == \"decision_maker\" else \"appeal_body\"",
+  "\"appeal_body\""
+ ],
+ "R38 no second notice after a week": [
+  "day + timedelta(weeks=of(\"digital_reminder\"))",
+  "day + timedelta(weeks=2 * of(\"digital_reminder\"))"
+ ],
+ "R40 weekends count": [
+  "left -= not _day_off(day)",
+  "left -= 1"
+ ],
+ "R01 the municipal plan can be appealed": [
+  "\"help_given_to_another\", \"municipal_plan\", \"plan_stopped\",",
+  "\"help_given_to_another\", \"plan_stopped\","
+ ],
+ "R04 every complaint that ends with the board is sent there": [
+  ".get(\"sent_straight_to_body\", False)",
+  "[\"decided_by\"] == \"welfare_board\""
+ ],
+ "R06 a parent must show an authority": [
+  "if given[\"kind_of_helper\"] == \"legal_representative\":",
+  "if False:"
+ ],
+ "R07 a youth's health matter goes to the parents": [
+  "12 <= given[\"age\"] < 18",
+  "False"
+ ],
+ "R10 a kindergarten complaint needs no reasons": [
+  "_special(basis, given).get(\"must_have\", [\"decision\", \"change\", \"signature\"])",
+  "[\"decision\", \"change\", \"signature\"]"
+ ],
+ "R12 health: the letter always starts the limit": [
+  "start = given.get(\"learned_on\") or start",
+  "start = start or given.get(\"learned_on\")"
+ ],
+ "R14 others get a limit without the day of the decision": [
+  "        if given.get(\"decided_on\") is None:\n            return None, \"person\"\n        made",
+  "        if given.get(\"decided_on\") is None:\n            return last, \"system\"\n        made"
+ ],
+ "R15 a complaint without a day is late": [
+  "if by == \"person\" or given.get(\"sent_on\") is None:\n        return {\"in_time\": None",
+  "if by == \"person\" or given.get(\"sent_on\") is None:\n        return {\"in_time\": False"
+ ],
+ "R17 the longer time limit is ignored": [
+  "if given.get(\"extended_to\"):",
+  "if False:"
+ ],
+ "R22 the owner of the kindergarten is not asked": [
+  ".get(\"ask_owner\")",
+  ".get(\"nothing\")"
+ ],
+ "R25 a refused kindergarten complaint stops": [
+  ".get(\"rejected_goes_on\")",
+  ".get(\"nothing\")"
+ ],
+ "R27 the top body of a company has its own board": [
+  "\"company_top_body\": \"ministry\"",
+  "\"company_top_body\": \"company_board\""
+ ],
+ "R35 a ministry's rejection can be appealed": [
+  "if given[\"decided_by\"] == \"ministry\":",
+  "if False:"
+ ]
+}

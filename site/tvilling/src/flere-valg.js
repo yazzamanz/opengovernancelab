@@ -537,37 +537,55 @@ function subRail() {
     B2 = $("sub"),
     has = hasJourney(),
     imp = has && IMPS.includes(partOf(A.id)),
-    btn = (id, on, go, [w, sign]) =>
+    btn = (id, on, go, [w, sign], more) =>
       el(
         "button",
-        { type: "button", "aria-pressed": on, "aria-label": PART[id], title: PART[id], onclick: go },
-        ico(sign, 20),
+        { type: "button", "aria-pressed": on, "aria-label": PART[id], title: PART[id], onclick: go, ...more },
+        sign ? ico(sign, 20) : null,
         el("span", {}, w),
       ),
     to = (id) => () => {
       location.hash = id;
     },
     L = (n?.[1] || []).filter((x) => (!IMPS.includes(x) || (!has && !!surf(x))) && (!x.startsWith("alt-") || x === A.id)),
-    can2 = has && IMPHOMES.includes(n?.[0]);
+    can2 = has && IMPHOMES.includes(n?.[0]),
+    AN = anaIn(n?.[0]), // Kommune has its analysis among its surfaces, so there it is no tab of its own
+    ana = anaMenuOn() && AN.length > 0, // the map and the dots of Kommune stand under the same tab
+    tab = AN.length > 0 && !L.includes("kommune"),
+    // Which surfaces stand over the tabs for what one does with them, when all of them have no room in one row
+    two = tab && can2 && L.length > 1 && L.length < 4,
+    wide = two ? { style: "grid-column:span " + 6 / L.length } : {},
+    low = two ? { class: "do" } : {};
   B2.replaceChildren(
-    ...(n && (L.length > 1 || can2)
+    ...(n && (L.length > 1 || can2 || tab)
       ? [
           el(
             "div",
-            { class: "seg", role: "group", "aria-label": n[0] },
+            { class: two ? "seg two" : "seg", role: "group", "aria-label": n[0] },
             L.map((id) =>
               btn(
                 id,
-                !imp && (A.id === id || partOf(A.id) === id),
-                to(imp && impGo.from && partOf(impGo.from) === id ? impGo.from : id),
+                id === "kommune" && ana ? true : !imp && !ana && (A.id === id || partOf(A.id) === id),
+                id === A.id && ana && id !== "kommune" ? anaToggle : to(imp && impGo.from && partOf(impGo.from) === id ? impGo.from : id),
                 PARTI[id],
+                wide,
               ),
             ),
-            can2 ? btn("forbedring", imp, () => imp || impGo(), ["Forbedre", "up"]) : null,
+            tab ? btn("ana", ana, () => ana || anaTab(), ["Analyser", "chart"], { ...low, "aria-label": null, title: "Velg akser, og få en rapport" }) : null,
+            can2 ? btn("forbedring", imp && !ana, () => (imp ? ana && anaToggle() : impGo()), ["Forbedre", "up"], low) : null,
           ),
         ]
       : []),
-    ...(imp
+    ...(ana && AN.length > 1
+      ? [
+          el(
+            "div",
+            { class: "seg in an", role: "group", "aria-label": "Hva vil du analysere?" },
+            AN.map((id) => btn(id, partOf(A.id) === id, () => anaGo(id), [{ kommune: "Kommuner", forbedring: "Forbedringer" }[id] || PARTI[id][0]], id === "kommune" ? { "aria-label": null } : {})),
+          ),
+        ]
+      : []),
+    ...(imp && !ana
       ? [
           el(
             "div",

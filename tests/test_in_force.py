@@ -204,6 +204,18 @@ def test_a_citation_marks_the_law_not_in_force_and_says_which_is(both):
 
 
 @needs_node
+@pytest.mark.parametrize("q", ["forvaltningsloven kapittel 4", "forvaltningsloven § 99"])
+def test_a_citation_does_not_say_the_hit_in_force_stands_first_when_no_hit_is_in_force(both, q):
+    # Issue #349: the act of 1967 has Roman chapter numbers and no § 99, so every hit is in the act of 2025, which is not in force.
+    cite = get(both[1], "/cite", q=q)["data"]
+    hits = cite["sections"] + cite.get("chapters", [])
+    assert hits and {row["document_id"] for row in hits} == {NEW} and len(cite["documents"]) == 2
+    words = text(view("citationBlock", cite))
+    assert "Av dokumentene med dette navnet er LOV-2025-06-20-81 vedtatt, men ikke i kraft ifølge Lovdatas data." in words   # still true, and still said
+    assert "står først" not in words
+
+
+@needs_node
 def test_a_dated_and_a_partial_state_are_said_with_their_dates():
     regulation = {"kind": "forskrift", "date_in_force_raw": "2027-01-01, 2027-08-01", "in_force_as_of": PACK_DAY, "in_force_state": "not_in_force",
                   "in_force_next": "2027-01-01"}   # FOR-2026-10-26-2162, the new fagskoleforskrift

@@ -396,7 +396,7 @@ const THUMB = {
     t.setAttribute("aria-hidden", "true");
     t.innerHTML =
       THUMB[k] ||
-      (k === "desk" || k === "easy"
+      (k === "desk" || k === "easy" || k === "nasjon"
         ? '<g fill="var(--accent)"><rect x="8" y="8" width="20" height="11" rx="2"/><rect x="32" y="8" width="20" height="11" rx="2" opacity=".55"/><rect x="8" y="22" width="20" height="11" rx="2" opacity=".55"/><rect x="32" y="22" width="20" height="11" rx="2" opacity=".3"/></g>'
         : THUMB.groups);
     return t;
@@ -412,6 +412,62 @@ const wholeAhead = () => {
 };
 /* Bills and rules from the EU wait for something: their days are not days the clock has passed, so there is nothing to play */
 const waiting = () => vis.length > 0 && vis.every((r) => r.wait);
+/* One picture of the surface, in the menu «Visualisering» */
+const viewBtn = (v, i) =>
+  el(
+    "button",
+    {
+      type: "button",
+      "aria-pressed": i === S.view,
+      onclick: () => {
+        $("vp").hidePopover();
+        const was = S.t;
+        S.view = i;
+        setClock(clockOf());
+        if (/^(folk|qol)$/.test(osel?.k)) {
+          osel = null;
+          $("app").classList.toggle("nodet", !sel);
+          $("app").classList.toggle("det", !!sel);
+          detail();
+        }
+        if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
+        if (A.id !== "tvillingen" && !A.sim) {
+          S.t = keptT(was);
+          S.tf = null;
+        }
+        autoplay();
+        rail();
+        apply();
+        wake();
+        $("vb").focus();
+      },
+    },
+    thumb(thumbK(v)),
+    el("span", {}, v[0]),
+  );
+/* All of them, in their parts. ``ok`` says which ones to have with */
+const viewParts = (ok) =>
+  [
+    ["Reisen", (v) => v[1] === "reise"],
+    [
+      "Det du har valgt",
+      (v) => !["reise", "rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1]),
+    ],
+    ["Folk, tjenester og arbeid", (v) => ["rooms", "land", "weave", "calc", "cross", "work"].includes(v[1])],
+    ["Veien videre", (v) => ["ills", "lines", "money", "goals"].includes(v[1])],
+  ].flatMap(([h, f]) => {
+    const L = A.views.map((v, i) => [v, i]).filter(([v]) => f(v) && ok(v));
+    return L.length
+      ? [
+          el("b", {}, h),
+          el(
+            "div",
+            { class: "vg" },
+            L.map(([v, i]) => viewBtn(v, i)),
+          ),
+        ]
+      : [];
+  });
 function mark() {
   keep();
   anaDraw();
@@ -480,69 +536,17 @@ function mark() {
   $("zoom").hidden = $("lagb").hidden = A.views[S.view][1] !== "map";
   if (A.views[S.view][1] !== "map") $("note").hidden = true;
   const vn = A.views[S.view];
-  const tk = thumbK(vn);
+  const ak = isAna() ? anaNow().fig : "", // in Analyser the button shows the figure, not the picture of the surface
+    tk = ak ? figThumb(ak) : thumbK(vn);
   if ($("vb").dataset.k !== tk) {
     $("vb").dataset.k = tk;
     $("vb").replaceChildren(thumb(tk), "Visualisering");
   }
-  $("vb").setAttribute("aria-label", "Visualisering: " + vn[0]);
+  $("vb").setAttribute("aria-label", "Visualisering: " + (ak ? (ANAFFIG[ak] || ANAFIG[ak])[0] : vn[0]));
   const vk = A.id + S.view;
-  if ($("vp").dataset.k !== vk) {
+  if (anaMenuOn()) $("vp").dataset.k = ""; // filled when it opens (analyse-velg.js)
+  else if ($("vp").dataset.k !== vk) {
     $("vp").dataset.k = vk;
-    const vbt = (v, i) =>
-      el(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": i === S.view,
-          onclick: () => {
-            $("vp").hidePopover();
-            const was = S.t;
-            S.view = i;
-            setClock(clockOf());
-            if (/^(folk|qol)$/.test(osel?.k)) {
-              osel = null;
-              $("app").classList.toggle("nodet", !sel);
-              $("app").classList.toggle("det", !!sel);
-              detail();
-            }
-            if ((isFolk() || isFM()) && !A.sim && !A.yearly.includes("2050")) setMeasure("old");
-            if (A.id !== "tvillingen" && !A.sim) {
-              S.t = keptT(was);
-              S.tf = null;
-            }
-            autoplay();
-            rail();
-            apply();
-            wake();
-            $("vb").focus();
-          },
-        },
-        thumb(thumbK(v)),
-        el("span", {}, v[0]),
-      );
-    $("vp").replaceChildren(
-      ...[
-        ["Reisen", (v) => v[1] === "reise"],
-        [
-          "Det du har valgt",
-          (v) => !["reise", "rooms", "land", "weave", "calc", "cross", "work", "ills", "lines", "money", "goals"].includes(v[1]),
-        ],
-        ["Folk, tjenester og arbeid", (v) => ["rooms", "land", "weave", "calc", "cross", "work"].includes(v[1])],
-        ["Veien videre", (v) => ["ills", "lines", "money", "goals"].includes(v[1])],
-      ].flatMap(([h, f]) => {
-        const L = A.views.map((v, i) => [v, i]).filter(([v]) => f(v));
-        return L.length
-          ? [
-              el("b", {}, h),
-              el(
-                "div",
-                { class: "vg" },
-                L.map(([v, i]) => vbt(v, i)),
-              ),
-            ]
-          : [];
-      }),
-    );
+    $("vp").replaceChildren(...viewParts((v) => !(v[1] === "ana" && anaIn(navN()).length))); // the tab at left leads to Analyser
   }
 }

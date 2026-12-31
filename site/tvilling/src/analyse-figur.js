@@ -65,6 +65,11 @@ const unitW = (x) => (x.unit && x.unit !== "år" ? " (" + x.unit + ")" : ""),
     x.ticks.map((t) => sv("line", { x1: x(t), x2: x(t), y1: y0, y2: y1, class: "gr" })),
     anaRoomy(x.ticks, x, X).map((t) => tx(x(t), y1 + 18, axN(t, X), { class: "tk", "text-anchor": "middle" })),
   ],
+  /* The one that is pressed, in the table or in the figure: a ring that swells once, and thin lines to the axes where there are two */
+  ringAt = (x, y, r, foot) => [
+    foot ? sv("path", { class: "gd", d: "M" + foot[0] + " " + y + "H" + (x - r - 4) + "M" + x + " " + (y + r + 4) + "V" + foot[1] }) : null,
+    sv("circle", { class: "pk", cx: x, cy: y, r: r + 4 }),
+  ],
   /* Text that must be read over points */
   halo = (x, y, t, o = {}) => tx(x, y, t, { ...o, class: "ha " + (o.class || "") }),
   /* The words by the mark the pointer is at, or the finger */
@@ -131,18 +136,21 @@ const ANADRAW = {
       dots = new Map(
         R.map((r) => [
           r,
-          sv("circle", {
-            r: size(r),
-            class: "pt" + (hot.has(r) ? " hot" : set.has(r) ? "" : " dim"),
-            style: hot.has(r) ? "fill:" + cv(anaColOf(n, r)) : null,
-          }),
+          n.pb && (set.has(r) || hot.has(r))
+            ? fDot(n, r, 0, 0, size(r), hot.has(r))
+            : sv("circle", {
+                r: size(r),
+                class: "pt" + (hot.has(r) ? " hot" : set.has(r) ? "" : " dim"),
+                style: hot.has(r) ? "fill:" + cv(anaColOf(n, r)) : null,
+              }),
         ]),
       ),
       fit2 = sv("g"),
       names = sv("g"),
       step = (m) => {
         const far4 = $("far4"),
-          at = new Map();
+          at = new Map(),
+          first = step.y === undefined || step.y === m.y;
         for (const [r, c] of dots) {
           const a = aval(r, X, m.xy),
             b = aval(r, Y, m.y),
@@ -158,11 +166,19 @@ const ANADRAW = {
         }
         if (far4) far4.hidden = ![...at.values()].some((p) => p[4]);
         const B2 = pairs(m).map(bent(m)),
-          f = lineFit(B2);
+          f = lineFit(B2),
+          cr = kCorner(m);
         fit2.replaceChildren();
+        // The corner the question is about, with how many there are in it
+        if (cr) {
+          const [a, b] = cr.hi[0] ? [clamp(x(cr.x), L, w - 16), w - 16] : [L, clamp(x(cr.x), L, w - 16)],
+            [c, d] = cr.hi[1] ? [26, clamp(y(cr.y), 26, h - 44)] : [clamp(y(cr.y), 26, h - 44), h - 44];
+          fit2.append(sv("rect", { class: "cr", x: a, y: c, width: Math.max(0, b - a), height: Math.max(0, d - c), rx: 6 }), halo(cr.hi[0] ? b - 6 : a + 6, cr.hi[1] ? c + 14 : d - 7, "Begge deler: " + nf(cr.R.length), { class: "nh", "text-anchor": cr.hi[0] ? "end" : "start" }));
+        }
         if (f && B2.length >= 8) {
-          const a = Math.min(...B2.map((p) => p[0])),
-            b = Math.max(...B2.map((p) => p[0])),
+          const e = (v) => (X.log ? Math.log10(v) : v), // the line stays within the axis, also when one kommune lies far outside it
+            a = Math.max(e(x.lo), Math.min(...B2.map((p) => p[0]))),
+            b = Math.min(e(x.hi), Math.max(...B2.map((p) => p[0]))),
             N = 32,
             U2 = (v) => (Y.log ? 10 ** v : v),
             cy = (v) => clamp(y(U2(v)), 26, h - 44),
@@ -182,14 +198,18 @@ const ANADRAW = {
                 .map((p) => p[1])
             : [],
           took = [];
+        const on = at.get(m.pick);
+        names.classList.toggle("still", !first); // the ring swells when one is chosen, not for each year
         names.replaceChildren(
+          ...(on ? ringAt(on[0], on[1], size(m.pick), [L, h - 44]) : []),
           ...[...new Set([...m.hi, ...R.filter((r) => at.get(r)?.[4]).slice(0, 6), ...far2])].flatMap((r) => {
             const p = at.get(r);
             if (!p) return [];
             const nm = r.name + (p[4] ? " (" + labN(y(p[3]) < 26 || y(p[3]) > h - 44 ? p[3] : p[2], y(p[3]) < 26 || y(p[3]) > h - 44 ? Y : X) + ")" : ""),
               tw = textW(nm, hot.has(r) ? 13 : 12),
-              right = p[0] + size(r) + 6 + tw < w,
-              bx = right ? p[0] + size(r) + 5 : p[0] - size(r) - 5 - tw,
+              off = size(r) + (r === m.pick ? 10 : 5), // clear of the ring
+              right = p[0] + off + 1 + tw < w,
+              bx = right ? p[0] + off : p[0] - off - tw,
               by = p[1] + 4;
             if (took.some((q) => Math.abs(q[1] - by) < 14 && bx < q[0] + q[2] && q[0] < bx + tw)) return [];
             took.push([bx, by, tw]);
@@ -197,6 +217,7 @@ const ANADRAW = {
           }),
         );
         step.at = at;
+        step.y = m.y;
       };
     step(n);
     ANA.step = step;
@@ -233,7 +254,7 @@ const ANADRAW = {
           const r = near3(e),
             p = r && step.at.get(r);
           e.currentTarget.style.cursor = r ? "pointer" : "";
-          r ? tipAt(e, el("b", {}, r.name), row2(shortN(Y), fm(p[3], Y)), row2(shortN(X), fm(p[2], X)), row2("Innbyggere", nf(r.people))) : tipAt(e);
+          r ? tipAt(e, el("b", {}, r.name), row2(shortN(Y), fm(p[3], Y)), row2(shortN(X), fm(p[2], X)), row2("Innbyggere", nf(r.people)), fToneW(n, r)) : tipAt(e);
         },
         onpointerleave: (e) => tipAt(e),
         onclick: (e) => {
@@ -245,6 +266,7 @@ const ANADRAW = {
   },
   /* A figure over time: the middle kommune with the span the middle half lies within, the marked ones, and the years ahead with how unsure they are */
   linje(n, w, h) {
+    if (n.pb) return kLines(n, w, h);
     const { Y } = n,
       M2 = medSerie(n),
       t1 = trend(M2.map((q) => [q.x, q.q2]), Y),
@@ -290,10 +312,11 @@ const ANADRAW = {
       tick2 = sv("g"),
       step = (m) => {
         const X2 = x(+m.y),
-          dot = (v, c) => (v == null ? null : sv("circle", { cx: X2, cy: y(v), r: 4.5, class: "ed", style: "fill:" + cv(c) }));
+          dot = (v, c) => (v == null ? null : sv("circle", { cx: X2, cy: y(v), r: 4.5, class: "ed", style: "fill:" + cv(c) })),
+          on = m.pick && aval(m.pick, Y, m.y);
         tick2.replaceChildren(
           sv("line", { x1: X2, x2: X2, y1: 26, y2: h - 34, class: "nowl" }),
-          ...[dot(M2.find((q) => q.x === +m.y)?.q2, "law"), ...ls.map((l) => dot(aval(l.r, Y, m.y), l.c))].filter(Boolean),
+          ...[dot(M2.find((q) => q.x === +m.y)?.q2, "law"), ...ls.map((l) => dot(aval(l.r, Y, m.y), l.c)), ...(on != null ? ringAt(X2, y(on), 4) : [])].filter(Boolean),
         );
       },
       allT = new Map(t1.map((q) => [q.x, q]));
@@ -405,6 +428,7 @@ const ANADRAW = {
             sv("path", { class: "br", d: barH(x(0), x(q.m.q2), m - b / 2, b) }),
             q.m.n > 3 ? whiskH(m, x(q.m.q1), x(q.m.q3)) : null,
             q.own != null ? sv("circle", { cx: x(q.own), cy: m, r: 5, class: "ed", style: "fill:" + cv("svc") }) : null,
+            q.own != null && n.pick ? ringAt(x(q.own), m, 5) : null,
             tx(Math.max(x(q.m.q2), x(q.m.n > 3 ? q.m.q3 : q.m.q2), q.own != null ? x(q.own) : 0, x(0)) + 9, m + 4, labN(q.m.q2, Y), { class: "nh" }),
           );
         }),
@@ -434,6 +458,7 @@ const ANADRAW = {
           sv("path", { class: "br" + (n.x === "tid" && !q.on ? " pale" : ""), d: barD(cx - b / 2, a, b, Math.max(1, z - a), q.m.q2 >= 0) }),
           q.m.n > 3 ? whiskV(cx, y(q.m.q1), y(q.m.q3)) : null,
           q.own != null ? sv("circle", { cx: cx, cy: y(q.own), r: 5, class: "ed", style: "fill:" + cv("svc") }) : null,
+          q.own != null && n.pick && (n.x !== "tid" || q.on) ? ringAt(cx, y(q.own), 5) : null,
           G2.length < 12 ? halo(cx, Math.max(24, t - 8), labN(q.m.q2, Y), { class: "nh", "text-anchor": "middle" }) : null,
           G2.length < 12 || i % 5 === 0 ? tx(cx, h - (n.x === "tall" ? 32 : 14), cutW(q.name, bw - 4), { class: "tk", "text-anchor": "middle" }) : null,
         );
@@ -446,7 +471,7 @@ const ANADRAW = {
       G2 = groupsOf(n)
         .map((g2) => ({ ...g2, m: midOf(g2.R.map((r) => aval(r, Y, n.y))) }))
         .filter((q) => q.m.n)
-        .sort((a, b) => (n.x === "str" ? 0 : b.m.q2 - a.m.q2)),
+        .sort((a, b) => (n.x === "str" || KDIV[n.x]?.L ? 0 : b.m.q2 - a.m.q2)),
       V = G2.flatMap((q) => q.R.map((r) => aval(r, Y, n.y))).filter((v) => v != null),
       L = Math.min(w * 0.36, Math.max(60, ...G2.map((q) => textW(q.name))) + 12),
       rh = clamp((h - 56) / G2.length, 26, 74),
@@ -469,9 +494,11 @@ const ANADRAW = {
             .sort((a, b) => hot.has(a) - hot.has(b))
             .map((r) => {
               const v = aval(r, Y, n.y);
+              if (v != null && n.pb) return fDot(n, r, x(v), m + jit(r), hot.has(r) ? 6 : 4, hot.has(r), { click: 1, at: { onclick: () => choose(r), ...tipOn(el("b", {}, r.name), row2(shortN(Y), fm(v, Y)), fToneW(n, r)) } });
               return v == null ? null : sv("circle", { cx: x(v), cy: m + jit(r), r: hot.has(r) ? 6 : 4, class: "pt" + (hot.has(r) ? " hot" : ""), style: "cursor:pointer" + (hot.has(r) ? ";fill:" + cv(anaColOf(n, r)) : ""), onclick: () => choose(r), ...tipOn(el("b", {}, r.name), row2(shortN(Y), fm(v, Y))) });
             }),
           sv("line", { x1: x(q.m.q2), x2: x(q.m.q2), y1: m - rh / 2 + 4, y2: m + rh / 2 - 4, class: "mdl" }),
+          n.pick && q.R.includes(n.pick) && aval(n.pick, Y, n.y) != null ? ringAt(x(aval(n.pick, Y, n.y)), m + jit(n.pick), 6) : null,
           n.own && q.R.includes(n.own) && aval(n.own, Y, n.y) != null ? halo(Math.min(x(aval(n.own, Y, n.y)) + 9, w - 14 - textW(n.own.name, 13)), m + jit(n.own) + 4, n.own.name, { class: "nh" }) : null,
         ];
       }),
@@ -495,10 +522,25 @@ const ANADRAW = {
       marks = apart(
         [
           { v: m, t: "Den midterste: " + fm(m, Y), c: "ink", y: 26 },
-          ...n.hi.slice(0, 3).map((r) => ({ v: aval(r, Y, n.y), t: r.name + ": " + fm(aval(r, Y, n.y), Y), c: anaColOf(n, r), y: 26 })),
+          ...n.hi.slice(0, 3).map((r) => ({ v: aval(r, Y, n.y), t: r.name + ": " + fm(aval(r, Y, n.y), Y), c: anaColOf(n, r), y: 26, k: r === n.pick })),
         ].filter((q) => q.v != null && !(Y.log && q.v <= 0)),
         15,
-      );
+      ),
+      // With a colour each column is divided, in the order of the colours
+      cut = (d, a, b, end) => {
+        const R = n.G.filter((r) => {
+          const v = aval(r, Y, n.y);
+          return v != null && !(Y.log && v <= 0) && lg2(v) >= d.a - 1e-9 && (end || lg2(v) < d.b - 1e-9);
+        });
+        let at = 0;
+        return [...n.dots.L.map(asShown), "Andre"].map((l) => {
+          const T = R.filter((r) => fTone(n, r).h === l);
+          if (!T.length) return null;
+          const y0 = y(at),
+            y1 = y((at += T.length));
+          return sv("rect", { class: "bp", "data-h": l, style: "fill:" + cv(fTone(n, T[0]).c), x: a, y: y1, width: Math.max(1, b - a), height: Math.max(0.5, y0 - y1 - (y0 - y1 > 4 ? 1 : 0)), ...tipOn(el("b", {}, l), row2(Y.level === "b" ? "Bydeler" : "Kommuner", nf(T.length))) });
+        });
+      };
     return frame(
       w,
       h,
@@ -507,21 +549,21 @@ const ANADRAW = {
       tx(0, 13, "↑ " + (Y.level === "b" ? "Bydeler" : "Kommuner"), { class: "an" }),
       tx(w - 14, h - 6, cutW(shortN(Y) + unitW(Y) + " →", w - 30), { class: "an", "text-anchor": "end" }),
       anaRoomy(T, (t) => X2(lg2(t)), Y).map((t) => tx(X2(lg2(t)), h - 28, axN(t, Y), { class: "tk", "text-anchor": "middle" })),
-      D.map((d) => {
+      D.map((d, i) => {
         const a = X2(d.a) + 1,
           b = X2(d.b) - 1;
         return sv(
           "g",
           tipOn(el("b", {}, Y.unit === "år" ? String(d.a + 0.5) : fm(back(d.a), Y) + " til " + fm(back(d.b), Y)), row2(Y.level === "b" ? "Bydeler" : "Kommuner", nf(d.n))),
           sv("rect", { x: a, y: 44, width: Math.max(1, b - a), height: h - 92, class: "hit" }),
-          d.n ? sv("path", { class: "br", d: barD(a, y(d.n), Math.max(1, b - a), y(0) - y(d.n), true, 3) }) : null,
+          !d.n ? null : n.pb ? cut(d, a, b, i === D.length - 1) : sv("path", { class: "br", d: barD(a, y(d.n), Math.max(1, b - a), y(0) - y(d.n), true, 3) }),
         );
       }),
       marks.map((q) => {
         const px = X2(lg2(q.v)),
           tw = textW(q.t, 13),
           r = px + tw + 8 < w;
-        return [sv("line", { x1: px, x2: px, y1: q.y + 2, y2: y(0), class: "mk", style: "stroke:" + cv(q.c) }), halo(r ? px + 5 : px - 5, q.y + 6, q.t, { class: "nh", "text-anchor": r ? "start" : "end" })];
+        return [sv("line", { x1: px, x2: px, y1: q.y + 2, y2: y(0), class: "mk" + (q.k ? " pk" : ""), style: "stroke:" + cv(q.c) }), halo(r ? px + 5 : px - 5, q.y + 6, q.t, { class: "nh", "text-anchor": r ? "start" : "end" })];
       }),
     );
   },
@@ -574,7 +616,7 @@ const ANADRAW = {
           },
           sv("rect", { x: 0, y, width: w, height: rh, class: "hit" }),
           tx(L - 8, m + 4, cutW(q.no + ". " + q.r.name, L - 10), { class: on ? "nh" : "nn", "text-anchor": "end" }),
-          sv("path", { class: "br" + (n.hi.length && !on ? " pale" : ""), style: on ? "fill:" + cv(anaColOf(n, q.r)) : null, d: barH(x(0), x(q.v), m - 7, 14) }),
+          sv("path", { class: "br" + (n.hi.length && !on && !n.pb ? " pale" : "") + (q.r === n.pick ? " pk" : ""), "data-h": fTone(n, q.r).h, style: n.pb ? "fill:" + cv(fTone(n, q.r).c) : on ? "fill:" + cv(anaColOf(n, q.r)) : null, d: barH(x(0), x(q.v), m - 7, 14) }),
           u ? whiskH(m, x(u[0]), x(u[1])) : null,
           tx(Math.max(x(q.v), u ? x(u[1]) : 0, x(0)) + 7, m + 4, labN(q.v, Y), { class: on ? "nh" : "nn" }),
         );
@@ -752,12 +794,23 @@ const ANADRAW = {
 };
 /* What the colours and the lines mean. The words stand beside a mark, so that nobody has to go by the colour alone. */
 function anaLegend(n) {
+  if (n.fl) return fLegend(n);
   const k = (c, w, t) => el("span", { class: "lk" }, el("i", { class: t || "", style: "--c:" + cv(c) }), w),
     one = n.Y.level === "b" ? "En bydel" : "En kommune",
     M2 = n.q.mix && n.Y.mix,
     own = n.own && aval(n.own, n.Y, n.y) != null;
   if (n.fig === "trapp") return [k("form", "Høyere enn snittet"), k("law", "Lavere enn snittet")];
   if (M2) return M2.names.map((t, i) => k(M2.cols[i], t));
+  if (kHueW(n))
+    return [
+      ...fLegend(n), // the same buttons as on the other surfaces
+      n.fig === "punkt" ? el("span", { class: "lk soft" }, "Jo større punkt, jo flere innbyggere") : null,
+      n.fig === "punkt" ? k("ink", "Linjen som passer best, og hvor sikker den er", "lin") : n.fig === "prikker" ? k("ink", "Den midterste i gruppen", "lin") : null,
+      n.fig === "linje" && own ? k("ink", n.own.name, "lin") : n.hi.length && n.fig !== "fordeling" && n.fig !== "rang" ? k("ink", "Den du har valgt", "dot ring2") : null,
+      n.fig === "rang" ? k("ink", ANA.span[n.Y.id] ? "Spennet kilden oppgir" : "Fra laveste til høyeste år", "wis") : null,
+      n.part && n.fig === "punkt" ? k("mute", "Utenfor utvalget", "dot") : null,
+      n.fig === "punkt" ? el("span", { class: "lk", id: "far4", hidden: "" }, el("i", { class: "dot ring" }), "Så langt fra de andre at punktet er flyttet inn til kanten. Tallet står i parentes") : null,
+    ].filter(Boolean);
   if (n.fig === "punkt")
     return [
       k("law", one + ". Jo større punkt, jo flere innbyggere", "dot"),
@@ -783,6 +836,7 @@ function anaLegend(n) {
 }
 /* ---- To take along ---- */
 function anaRows(n) {
+  if (n.fl) return fRows(n);
   const { Y, X } = n,
     u = (x) => asShown(x.name) + (x.unit && x.unit !== "år" ? " (" + x.unit + ")" : ""),
     who = (r) => [r.code, r.name, r.fylke],
@@ -834,6 +888,7 @@ function anaRows(n) {
       ...(Y.level === "k" ? ["Størrelse"] : []),
       u(Y) + ", " + n.y,
       ...(X ? [u(X) + ", " + n.xy] : []),
+      ...(n.pb ? [asShown(n.pb.name)] : []),
       ...(sp ? ["Spennet hos kilden fra", "Spennet hos kilden til"] : []),
       "Uthevet",
       ...ys.map((y) => shortN(Y) + ", " + y),
@@ -846,6 +901,7 @@ function anaRows(n) {
         ...(Y.level === "k" ? [ANASIZE.find(([k]) => r.people < k)[1]] : []),
         aval(r, Y, n.y),
         ...(X ? [aval(r, X, n.xy)] : []),
+        ...(n.pb ? [asShown(n.pb.val(r) || "")] : []),
         ...(sp ? sp[r.code] || [null, null] : []),
         hot(r),
         ...ys.map((y) => aval(r, Y, y)),
@@ -864,16 +920,17 @@ async function anaCsv() {
       ["Om filen"],
       ["Analyse", anaTitle(n)],
       ...anaWords(n).map((w) => [w.slice(0, w.indexOf(": ")), w.slice(w.indexOf(": ") + 2)]),
-      ...filterW().map((w) => ["Filter", w]),
+      ...(n.fl ? [] : filterW()).map((w) => ["Filter", w]),
       ["Rapporten på nett", url],
       ["Lastet ned", say(num(new Date().toISOString().slice(0, 10)))],
       ["Kildene ble lest", readOn(A.src).replace(/^Hentet /, "")],
-      ...[n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note]),
+      ...(n.fl ? [...fSrcOf(n).src.map((x) => ["Kilde", ...x]), ...fSrcOf(n).notes.map((t) => ["Om kildene", t])] : [n.Y, n.X].filter(Boolean).map((x) => ["Kilde for " + lower1(shortN(x)), x.src[0], x.src[1], x.note])),
+      ...(n.fl && A.mark ? [["Laget av KI", A.mark[1], kiWords(...A.mark.slice(2, 4))]] : []),
       [],
       ["Det tallene viser (regnet ut av siden)"],
-      ...anaSays(n).map((t) => ["", t]),
-      ["Vær varsom med"],
-      ...anaCare(n).map((t) => ["", t]),
+      ...(n.fl ? fSays : anaSays)(n).map((t) => ["", t]),
+      ["Mer om tallene"],
+      ...(n.fl ? fCare : anaCare)(n).map((t) => ["", t]),
       ["Tomme felt", "Kilden har ikke tallet. Det betyr ikke null."],
     ]),
     $("anst"),
@@ -899,7 +956,7 @@ function anaPic() {
     e.removeAttribute("class");
   });
   const words = [...$("anak").querySelectorAll(".lk")].map((e) => e.textContent).join(" · "),
-    foot = [words, "Kilde: " + [...new Set([n.Y, n.X].filter(Boolean).map((x) => x.src[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#kommune"].filter(Boolean),
+    foot = [words, "Kilde: " + [...new Set((n.fl ? fSrcOf(n).src : [n.Y, n.X].filter(Boolean).map((x) => x.src)).map((x) => x[0]))].join(" og ") + ". Forvaltningstvilling, " + HOMEURL.replace(/^https?:\/\//, "") + "#" + A.id, n.fl && A.mark ? A.mark[0] + ". " + kiWords(...A.mark.slice(2, 4)) + "." : ""].filter(Boolean),
     t = (x, y, s, px, b) => sv("text", { x, y, style: "fill:" + ink + ";font-size:" + px + "px;font-weight:" + (b ? 600 : 400) }, cutW(s, (w * 12) / px)),
     all = sv(
       "svg",

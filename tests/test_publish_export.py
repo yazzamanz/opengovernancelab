@@ -196,7 +196,15 @@ def test_the_folder_lists_the_outside_links_it_carries_and_nothing_was_asked(exp
     assert summary["outside_links"] == len(links) and list(links) == sorted(links)
     form = links["https://www.brreg.no/skjema"]
     assert form["carried_by"][0]["file"] == "data/forms.json" and form["carried_by"][0]["page"].startswith("#form/") and form["forms"]
-    assert not any("lovdata.no" in url for url in links)   # never asked, and one for nearly every section
+    # A section's own address at Lovdata is not in it (one for nearly every section); what a source outside gives there is (issue #505).
+    at_lovdata = {url: row for url, row in links.items() if outsidelinks.is_lovdata(url)}
+    assert at_lovdata and not any(place["field"] == "lovdata_url" for row in at_lovdata.values() for place in row["carried_by"])
+    assert all(row["carried_by"] for row in at_lovdata.values()) and any(place["file"] == "data/regelide_services.json" for row in at_lovdata.values() for place in row["carried_by"])
+    # What they were held against stands in a file of its own and in the build notes; nothing was asked.
+    checked = read(folder, "lovdata_addresses.json")
+    assert checked["counts"] == read(folder, "build.json")["notes"]["lovdata_addresses"] and checked["counts"]["asked"] == 0
+    assert checked["counts"]["addresses"] == len(at_lovdata) and checked["counts"]["do_not_fit"] == len(checked["do_not_fit"])
+    assert "ikke dermed feil" in checked["about"] and "ikke dermed opphevet" in checked["about"]
 
 
 def test_a_build_whose_links_pass_the_limit_of_one_file_is_exported(tmp_path: Path, monkeypatch):

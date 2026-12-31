@@ -520,7 +520,7 @@ function kommuneSurface() {
         {
           id: "eldre",
           m: "old",
-          name: (L) => nf(L.length) + " kommuner får minst 12 % over 80 år i 2040",
+          name: (L) => nf(L.length) + " kommuner får minst 12 % på 80 år og eldre i 2040",
           rows: old40,
           fact: (L) =>
             "I " +

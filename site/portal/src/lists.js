@@ -225,7 +225,7 @@ async function formsView(outside, narrowed) {
     { head: "Oppgitt hjemmel vi ikke fant i dataene", value: r => [r.missing, r.unsure ? "Vi vet ikke om denne er i dataene: " + r.unsure : ""].filter(Boolean).join(". ") },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
     { head: "Timer i året", number: true, value: r => r.hours_per_year, cell: r => r.hours_per_year === null || r.hours_per_year === undefined ? "–" : r.hours_per_year > 0 && r.hours_per_year < 1 ? "under 1" : number(Math.round(r.hours_per_year)) },
-  ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
+  ], rows, { id: "skjema", also: formWords, alsoSaid: formWordsSaid, label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
     of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!asks.value || r.asks_for.includes(asks.value)) && (!only.checked || r.missing !== "" || r.unsure !== ""),
     extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel vi ikke fant i dataene")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });

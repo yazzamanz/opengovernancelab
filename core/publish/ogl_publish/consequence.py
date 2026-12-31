@@ -202,8 +202,16 @@ def places_of(db: sqlite3.Connection, sections: list[str]) -> set[str]:
     return found
 
 
+# Functions no service names, that a page still tells for one kommune: administration, under the table of spending for elected members (issue #1507).
+# They are kept apart from ``functions``, so that whoever adds up the functions a service names gets the same sums as before.
+BESIDE = ("120",)
+
+
 def spending_of(db: sqlite3.Connection) -> dict[str, Any] | None:
-    """What each kommune spent on each KOSTRA function a service names, in one table of numbers: the kommuner once, and for each function the net figures in their order."""
+    """What each kommune spent on each KOSTRA function a service names, in one table of numbers: the kommuner once, and for each function the net figures in their order.
+
+    ``beside`` has the same for the functions in ``BESIDE``, when SSB's figures for them are of the same year. A kommune SSB has no figure for has null, never 0.
+    """
     if not (_has(db, "kommune_function_spending") and _has(db, "kommune_population") and _has(db, "service_type")):
         return None
     wanted = {str(code) for (codes,) in db.execute('SELECT kostra_functions FROM "service_type"') for code in json.loads(codes)}
@@ -211,21 +219,31 @@ def spending_of(db: sqlite3.Connection) -> dict[str, Any] | None:
     kommuner = [tuple(r) for r in db.execute("SELECT region_code, region_name, residents FROM \"kommune_population\" WHERE series = 'registered' AND group_id = ? AND year = ? ORDER BY region_code", (WHOLE, newest))]
     place = {code: i for i, (code, _, _) in enumerate(kommuner)}
     functions: dict[str, list[int | None]] = {}
-    years = set()
+    beside: dict[str, list[int | None]] = {}
+    years, beside_years = set(), set()
     for code, function, year, net in db.execute('SELECT region_code, function, year, net FROM "kommune_function_spending" ORDER BY function, region_code'):
         if function in wanted and code in place:
             functions.setdefault(function, [None] * len(kommuner))[place[code]] = net
             years.add(year)
+        elif function in BESIDE and code in place:
+            beside.setdefault(function, [None] * len(kommuner))[place[code]] = net
+            beside_years.add(year)
     if not functions or len(years) != 1:   # figures of two years are never put side by side
         return None
-    return {"year": years.pop(), "residents_year": newest, "unit": "1000 kr", "kommuner": [list(k) for k in kommuner], "functions": functions}
+    return {"year": (year := years.pop()), "residents_year": newest, "unit": "1000 kr", "kommuner": [list(k) for k in kommuner], "functions": functions,
+            "beside": beside if beside_years == {year} else {}}
+
+
+def held(spending: Mapping[str, Any]) -> dict[str, list[int | None]]:
+    """Every function the table has figures on: those a service names, and those beside them."""
+    return {**spending["functions"], **spending.get("beside", {})}
 
 
 def kommuner_of(spending: Mapping[str, Any], functions: list[str]) -> list[dict[str, Any]]:
     """Each kommune with its net expenditure on these functions together. Null where SSB gives no figure for any of them; ``without`` counts those it lacks."""
-    rows = []
+    rows, has = [], held(spending)
     for i, (code, name, residents) in enumerate(spending["kommuner"]):
-        figures = [spending["functions"][f][i] for f in functions if f in spending["functions"]]
-        held = [f for f in figures if f is not None]
-        rows.append({"region_code": code, "region_name": name, "residents": residents, "net": sum(held) if held else None, "without": len(figures) - len(held)})
+        figures = [has[f][i] for f in functions if f in has]
+        given = [f for f in figures if f is not None]
+        rows.append({"region_code": code, "region_name": name, "residents": residents, "net": sum(given) if given else None, "without": len(figures) - len(given)})
     return rows

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import http.client
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -149,3 +150,56 @@ def test_the_figures_are_kept_for_seven_days_and_used_with_their_date_when_the_s
     monkeypatch.delenv("OGL_KEPT_DIR")
     command.run("climate", out)
     assert len(asked) == 3
+
+
+def test_an_answer_that_breaks_off_half_way_does_not_take_the_sources_after_it_along(tmp_path, monkeypatch, capsys):
+    """31 December 2026: the build's log named no source after dsb, and climate, hazard, public health and meetings were gone for every kommune."""
+    from kommune_outlook import __main__ as command
+
+    def broken():
+        raise http.client.IncompleteRead(b"{")
+
+    monkeypatch.delenv("OGL_KEPT_DIR", raising=False)
+    monkeypatch.setattr(common, "failures", lambda found: [])
+    monkeypatch.setattr(command, "SOURCES", ("hazard", "climate"))
+    monkeypatch.setattr("kommune_outlook.hazard.read", broken)
+    monkeypatch.setattr(climate, "read", lambda found=read(): found)
+    assert command.main(["all", "--out", str(tmp_path)]) == 1
+    assert "[outlook] hazard could not be read: IncompleteRead" in capsys.readouterr().out and [f.name for f in tmp_path.iterdir()] == ["outlook_climate.json"]
+
+
+def test_an_answer_that_breaks_off_half_way_is_asked_for_again(monkeypatch):
+    class Answer:
+        def __enter__(self): return self
+        def __exit__(self, *_): return False
+        def read(self): return next(answers)()
+
+    def half():
+        raise http.client.IncompleteRead(b"{")
+
+    monkeypatch.setattr(common.time, "sleep", lambda _: None)
+    monkeypatch.setattr(common.urllib.request, "urlopen", lambda *_, **__: Answer())
+    answers = iter([half, lambda: b'{"a": 1}'])
+    assert common.http_json("https://example.org/") == {"a": 1}
+    answers = iter([half] * common.TRIES)
+    with pytest.raises(common.SourceError, match="IncompleteRead"):
+        common.http_json("https://example.org/")
+
+
+def test_a_source_that_is_asked_every_time_keeps_its_last_answer_too(tmp_path, monkeypatch, capsys):
+    from kommune_outlook import __main__ as command
+
+    asked, answer = [], read()
+    answer.source = "dsb"
+    monkeypatch.setattr(common, "failures", lambda found: [])
+    monkeypatch.setenv("OGL_KEPT_DIR", str(tmp_path / "kept"))
+    monkeypatch.setattr("kommune_outlook.dsb.read", lambda: asked.append(1) or answer)
+    command.run("dsb", tmp_path / "out", "2026-12-30T10:00:00Z")
+    command.run("dsb", tmp_path / "out", "2026-12-31T10:00:00Z")
+    assert len(asked) == 2
+
+    def down():
+        raise http.client.RemoteDisconnected("gone")
+
+    monkeypatch.setattr("kommune_outlook.dsb.read", down)
+    assert command.run("dsb", tmp_path / "out")["retrieved_at"] == "2026-12-31T10:00:00Z" and "the figures fetched 2026-12-31 are used" in capsys.readouterr().out

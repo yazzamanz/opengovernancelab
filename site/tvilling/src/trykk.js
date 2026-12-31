@@ -51,6 +51,54 @@ const moneySrc = (r) =>
       ),
     ),
   );
+/* The amounts on a law are the posts of the state budget that AI has tied to it, not what the law costs (issue #1309). The columns say so in their tip,
+   and the law's panel names each tie: the posts, the amounts, and the tie's own words on why, under the sign with the model and the day the ties carry in the data. */
+const PAYTIP = "Penger i statsbudsjettet som KI har koblet til loven. Det er ikke alt loven koster. Det kommunene betaler selv, er ikke med.",
+  krWords = (m) => (m >= 1000 ? nf(m / 1000, 1) + " milliarder kroner" : nf(m, m < 10 ? 1 : 0) + " millioner kroner"),
+  paySaid = ([side, ch, title, posts, before, now]) =>
+    bY("Statsbudsjettet {Y}: ") +
+    krWords(now) +
+    (side ? " inn fra " : " til ") +
+    (posts.length === 1
+      ? "én post, " + (posts[0][1] || "post " + posts[0][0])
+      : posts.length
+        ? nf(posts.length) + " poster: " + posts.map((p) => p[1] || "post " + p[0]).join(", ")
+        : "hele kapitlet") +
+    " (kapittel " +
+    +ch +
+    (title ? " " + title : "") +
+    (posts.length ? ", post " + posts.map((p) => p[0]).join(", ") : "") +
+    "). " +
+    (before ? bY("I {Y-1}: ") + krWords(before) + "." : bY("Ingenting i {Y-1}.")),
+  payTied = (t) => (t[3].length === 1 ? "KI har koblet posten til loven." : t[3].length ? "KI har koblet postene til loven." : "KI har koblet kapitlet til loven.");
+function payBox(r, whole) {
+  const T = r.pay[2],
+    L = whole ? T : T.slice(0, 3),
+    last = T.reduce((a, t) => ((t[8] || "") > (a[8] || "") ? t : a)); // the mark has the day of the newest tie
+  return el(
+    "div",
+    { class: "aib in" },
+    el("div", { class: "aih" }, kib(null, last[8] ? dn(last[8]) : undefined, last[7] || undefined), el("h3", {}, "Penger i statsbudsjettet")),
+    el("p", {}, PAYTIP),
+    el(
+      "ul",
+      {},
+      L.map((t) => el("li", {}, paySaid(t), " ", payTied(t), t[6] ? " " + t[6] : "")),
+    ),
+    T.length > L.length ? el("p", { class: "soft" }, "Og " + nf(T.length - L.length) + " koblinger til.") : null,
+  );
+}
+/* What AI has written on why a stream of money moves (issue #1309), shown only where the page tells the budget year the note is about against the year before:
+   under the chapters in the panel and in the window. A row joins groups, so the note names its own. */
+const moneyNotes = (r, year) => (r.notes || []).filter((n) => n[5] === year),
+  noteBox = ([title, text, links, model, on]) =>
+    el(
+      "div",
+      { class: "aib in" },
+      el("p", {}, el("b", {}, title + ": "), text),
+      links.length ? el("p", {}, ...links.flatMap(([u, w], i) => [i ? " · " : "", out(u, w)])) : null,
+      el("p", { class: "soft" }, "Skrevet av KI" + (model || on ? " (" + [model, dn(on)].filter(Boolean).join(", ") + ")" : "") + ". Ikke validert."),
+    );
 /* What the panel shows for one stream of money: the largest chapters, the laws behind, and where the figures are from */
 function moneyMore(r) {
   const box = el("div", {});
@@ -61,6 +109,7 @@ function moneyMore(r) {
       ...[
         el("h3", {}, "Hva pengene består av (" + nf(g[0].length) + (g[0].length === 1 ? " kapittel)" : " kapitler)")),
         ulist(g[0].slice(0, 6), chapRow),
+        ...moneyNotes(r, DATA.money.years.at(-1)).map(noteBox), // the chapters above are told for the last year against the one before, whatever year the timeline stands on
         g[1].length ? el("h3", {}, "Lover bak pengene") : null,
         g[1].length
           ? ulist(g[1].slice(0, 5), ([i, n]) => [
@@ -139,6 +188,7 @@ Object.assign(WT2, {
           g[0].length,
           [
             el("p", {}, r.what),
+            ...moneyNotes(r, y[n]).map(noteBox),
             el("p", { class: "soft" }, "De største først. Åpne et kapittel for å se postene. «Vedtaket» går til Stortingets egen side."),
             ...g[0].map((c) =>
               el(

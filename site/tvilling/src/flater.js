@@ -428,6 +428,7 @@ function surfaces() {
           id: q + ids[0],
           side: q,
           name: n,
+          notes: F.filter((f) => f[3]).map((f) => [f[1], ...f[3]]),
           what:
             F.map((f) => f.length && (F.length > 1 ? f[1] + ": " : "") + f[2]).join(" ") +
             (ids[0] === "tax_people" || ids[0] === "tax_companies"
@@ -524,6 +525,7 @@ function surfaces() {
           wd: 156,
           mo: 1,
           ki: 1,
+          tip: PAYTIP,
           u: "mrd. kr",
           uw: ["Inn eller ut", (r) => (r.a ? (r.side === "in" ? "inn" : "ut") : r.pay[0][1] ? "ut" : "inn")],
           v: (r) => kr(r) || null,
@@ -535,6 +537,7 @@ function surfaces() {
           n: 1,
           wd: 112,
           mo: 1,
+          tip: PAYTIP,
           u: "%",
           v: (r) => (kr(r) && kr0(r) ? (kr(r) / kr0(r) - 1) * 100 : null),
           f: (r) => (kr(r) && kr0(r) ? (kr(r) >= kr0(r) ? "+" : "−") + nf(Math.abs(kr(r) / kr0(r) - 1) * 100, 1) + " %" : "–"),

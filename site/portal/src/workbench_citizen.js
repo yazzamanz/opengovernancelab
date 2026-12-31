@@ -19,6 +19,11 @@ const citizenLetter = (() => {
     access: [["section:1967-02-10-0:kapittel-4-paragraf-3", "En part har rett til å gjøre seg kjent med sakens dokumenter, for så vidt ikke annet følger av reglene i §§ 18 til 19", "Forvaltningsloven § 18 sier: "]],
     complain: [["section:1967-02-10-0:kapittel-6-paragraf-6", "Underinstansen skal foreta de undersøkelser klagen gir grunn til.", "Underinstansen er den som traff vedtaket. Forvaltningsloven § 33 sier: "]],
     help: [["section:1967-02-10-0:kapittel-3-paragraf-7", "En part har rett til å la seg bistå av advokat eller annen fullmektig på alle trinn av saksbehandlingen.", "Forvaltningsloven § 12 sier: "]],
+    // For one who writes on another person's behalf (issue #997). The page quotes who the law calls a representative and never says who has beslutningskompetanse.
+    proxy: [["section:1967-02-10-0:kapittel-3-paragraf-7", "Fullmektig som ikke er advokat, skal legge frem skriftlig fullmakt.", "Den samme paragrafen sier: "]],
+    signed: [["section:1967-02-10-0:kapittel-6-paragraf-5", "være undertegnet av klageren eller hans fullmektig", "Forvaltningsloven § 32 sier at en klage skal "]],
+    proxyHealth: [["section:1999-07-02-63:kapittel-8-paragraf-2", "Pasientens eller brukerens representant etter første ledd er den som har fullmakt til å klage på pasientens eller brukerens vegne, eller som har beslutningskompetanse på pasientens eller brukerens vegne etter kapittel 4", "For helse- og omsorgstjenester sier pasient- og brukerrettighetsloven § 7-2 tredje ledd: "],
+      ["section:1999-07-02-63:kapittel-8-paragraf-2", "Fullmektig som ikke er advokat, skal legge frem skriftlig fullmakt.", "Den samme paragrafen sier: "]],
     told: [["section:1967-02-10-0:kapittel-5-paragraf-5", "I underretningen skal videre gis opplysning om klageadgang, klagefrist, klageinstans og den nærmere fremgangsmåte ved klage", "Brevet du fikk, skal si hvordan du kan klage. Forvaltningsloven § 27 sier: "]],
     weeks3: [["section:1967-02-10-0:kapittel-6-paragraf-2", "Fristen for å klage er 3 uker fra det tidspunkt underretning om vedtaket er kommet frem til vedkommende part.", "Forvaltningsloven § 29 sier: "]],
     weeks4: [["section:1999-07-02-63:kapittel-8-paragraf-6", "Fristen for klage etter § 7-2 er fire uker etter at vedkommende fikk eller burde ha fått tilstrekkelig kunnskap til å fremme en klage.", "Pasient- og brukerrettighetsloven § 7-5 sier: "]],
@@ -98,7 +103,7 @@ const citizenLetter = (() => {
     const [y, mo, d] = s.sent.split("-").map(Number), days = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), after = new Date(Date.UTC(y, mo, Math.min(d, days))).toISOString().slice(0, 10);
     return { label: LABEL.sum, text: "Kom søknaden eller spørsmålet fram " + day(s.sent) + ", er en måned gått " + day(after) + ".", refs: rule.refs };
   }
-  const empty = () => ({ v: 1, what: "", stand: "", law: "", got: "", sent: "", want: "", because: "", asks: "", postpone: false, helper: false, own: { title: "" }, choice: "" });
+  const empty = () => ({ v: 1, what: "", stand: "", law: "", got: "", sent: "", want: "", because: "", asks: "", postpone: false, helper: false, forOther: false, own: { title: "" }, choice: "" });
   const alternativesOf = s => [...WAYS.filter(([id]) => id !== "help").map(([id, title]) => ({ id, title, on: true })), { id: "own", title: s.own.title.trim(), on: !!s.own.title.trim() }];
   const about = (m, s) => m.service ? "«" + m.service.label + "»" : filled(s.what) ? s.what.trim() : "[skriv hva saken gjelder]";
   const need = what => "Må fylles ut av deg: " + what + ".";
@@ -112,12 +117,17 @@ const citizenLetter = (() => {
   function textOf(m, s, today) {
     const w = workbench.writer({ ...m, name: "Utkast" }), { blocks, head, p, say, mine, made, list } = w, way = s.choice === "own" ? "own" : s.choice || "ask", of = about(m, s), rules = key => { for (const r of rulesOf(m, s, key)) say(r, key); };
     const open = (key, more, what, at) => filled(s[key]) ? mine(more, s[key], at) : p(need(what), at), complain = way === "complain";
+    // Written and signed by one who has fullmakt (issue #997): the letter says whom it is for, and the line of one who only has a helper is left out.
+    const other = !!s.forOther, WHO = "[navn på den saken gjelder]", healthRule = other && complain && limitsOf(m, s).some(l => l.kind === "health") ? m.rules.proxyHealth || [] : [];
     blocks.push({ kind: "kind", text: KIND[way] || KIND.ask }, { kind: "title", text: way === "own" ? s.own.title.trim() : HEAD[way] + of + (way === "when" ? "?" : ""), at: "saken" });
     made(today);
     p("Til: " + (complain && spoken(m, s) ? "den enheten som står i brevet du fikk." : complain || way === "reasons" ? "den som traff vedtaket." : "kommunen eller fylkeskommunen som har ansvar for tjenesten."), "saken");
     head("SAKEN", "saken");
-    p({ ask: "Jeg ber om veiledning om " + of + ".", when: "Jeg venter på svar i saken min om " + of + ".", reasons: "Jeg ber om å få begrunnelsen for vedtaket om " + of + ".", access: "Jeg ber om å få se dokumentene i saken min om " + of + ".", complain: "Jeg klager på vedtaket om " + of + ".", own: "Saken gjelder " + of + "." }[way], "saken");
-    if (DAY.test(s.got) && ["reasons", "complain", "access", "own"].includes(way)) mine(", når jeg fikk vedtaket", day(s.got), "got"); else if (complain || way === "reasons") p(need("når du fikk vedtaket"), "got");
+    p(other ? { ask: "Jeg ber på vegne av " + WHO + " om veiledning om " + of + ".", when: "Jeg skriver på vegne av " + WHO + ", som venter på svar i saken sin om " + of + ".", reasons: "Jeg ber på vegne av " + WHO + " om å få begrunnelsen for vedtaket om " + of + ".",
+      access: "Jeg ber på vegne av " + WHO + " om å få se dokumentene i saken om " + of + ".", complain: "Jeg klager på vegne av " + WHO + " på vedtaket om " + of + ".", own: "Saken gjelder " + of + ". Jeg skriver på vegne av " + WHO + "." }[way]
+      : { ask: "Jeg ber om veiledning om " + of + ".", when: "Jeg venter på svar i saken min om " + of + ".", reasons: "Jeg ber om å få begrunnelsen for vedtaket om " + of + ".", access: "Jeg ber om å få se dokumentene i saken min om " + of + ".", complain: "Jeg klager på vedtaket om " + of + ".", own: "Saken gjelder " + of + "." }[way], "saken");
+    if (other) p("Jeg har fullmakt fra " + WHO + ". Fullmakten ligger ved.", "help");
+    if (DAY.test(s.got) && ["reasons", "complain", "access", "own"].includes(way)) mine(other ? ", når vedtaket kom fram" : ", når jeg fikk vedtaket", day(s.got), "got"); else if (complain || way === "reasons") p(need("når du fikk vedtaket"), "got");
     if (way === "when") { if (DAY.test(s.sent)) mine(", når jeg søkte eller spurte", day(s.sent), "sent"); else p(need("når du søkte eller spurte"), "sent"); }
     if (m.right) say(m.right, "saken");
     if (complain) {
@@ -131,11 +141,13 @@ const citizenLetter = (() => {
       if (way === "access") p("Jeg ber om en liste over dokumentene. Hvis noe er unntatt, ber jeg om å få vite hvilken regel det bygger på.", "asks");
       if (["ask", "own"].includes(way)) open("asks", ", spørsmål", way === "own" ? "hva du vil skrive" : "hva du lurer på", "asks"); else if (filled(s.asks)) mine(", spørsmål", s.asks, "asks");
     }
-    if (s.helper) p("Jeg har en som hjelper meg i saken. Skriftlig fullmakt ligger ved hvis hjelperen ikke er advokat.", "help");
+    if (s.helper && !other) p("Jeg har en som hjelper meg i saken. Skriftlig fullmakt ligger ved hvis hjelperen ikke er advokat.", "help");
     const law = way === "own" ? "" : way;
-    if (rulesOf(m, s, law).length || complain || s.helper) { head("REGLENE JEG VISER TIL", law || "help"); if (law) rules(law); if (way === "when" && monthOf(m, s, today)) say(monthOf(m, s, today), "sent"); if (s.helper) rules("help"); if (complain) { const limit = limitOf(m, s, today); for (const x of [...limit.rules, ...limit.moved, ...limit.sums]) say(x, "got"); } }
+    if (rulesOf(m, s, law).length || complain || s.helper || other) { head("REGLENE JEG VISER TIL", law || "help"); if (law) rules(law); if (way === "when" && monthOf(m, s, today)) say(monthOf(m, s, today), "sent"); if (s.helper || other) rules("help");
+      if (other) { rules("proxy"); if (complain && !spoken(m, s)) rules("signed"); for (const x of healthRule) say(x, "help"); } if (complain) { const limit = limitOf(m, s, today); for (const x of [...limit.rules, ...limit.moved, ...limit.sums]) say(x, "got"); } }
     head("FØR DU SENDER (TA BORT DENNE DELEN)");
     p("Skriv navn, adresse og saksnummer først når du sender. Send teksten i skjemaet eller postkassen den som har saken, oppgir.");
+    if (other) p("Du skriver for en annen. Sett inn navnet på den saken gjelder, og skriv under med ditt eget navn. Legg ved skriftlig fullmakt hvis du ikke er advokat. Teksten bygger på at du har fullmakt. Den sier ikke hvem som kan klage for en annen uten fullmakt.");
     if (["reasons", "access"].includes(way)) for (const x of exceptOf(m, s)) say(x, way);
     if (complain && unsettled(m)) p(UNSETTLED);
     if (complain && changed(m, s)) p(CHANGED);
@@ -235,7 +247,7 @@ async function citizenBench(id) {
       el("p", { class: "soft" }, "Private opplysninger, for eksempel om helse, kan du heller skrive inn når du sender klagen."), tick("Be om at vedtaket ikke settes i verk før klagen er avgjort", () => ui.s.postpone, on => { ui.s.postpone = on; }, "postpone"));
     const pickedBox = el("div", {}, choice.box(ui, null)); for (const does of ["change", "click"]) pickedBox.addEventListener(does, () => showFor(ui));
     for (const [key, title] of L.WAYS) sides[key] = [el("div", {}, sectionSides(m, title, sectionReport.textFor(m, key))), el("p", { hidden: true }, "Reglene om begrunnelse og innsyn i forvaltningsloven gjelder ikke for alle helsetjenester. Du kan spørre likevel. KI har ikke skrevet hva som taler for og mot her.")];
-    for (const [key, title] of L.WAYS) nodes[key] = el("article", { class: "wb-alt" }, el("h3", {}, title), sides[key], key === "help" ? tick("Jeg har en som hjelper meg. Ta det med i teksten", () => ui.s.helper, on => { ui.s.helper = on; }, "help") : null);
+    for (const [key, title] of L.WAYS) nodes[key] = el("article", { class: "wb-alt" }, el("h3", {}, title), sides[key], key === "help" ? [tick("Jeg har en som hjelper meg. Ta det med i teksten", () => ui.s.helper, on => { ui.s.helper = on; }, "help"), tick("Jeg skriver for en annen og har fullmakt. Skriv teksten slik", () => ui.s.forOther, on => { ui.s.forOther = on; }, "help")] : null);
     return [
       [service ? null : ownPart("hva saken gjelder", field("Hva gjelder saken?", () => ui.s.what, v => { ui.s.what = v; }, "saken")), service ? null : el("p", { class: "soft" }, "Noen tjenester har egne regler for klage: ", Object.entries(CITIZEN_OWN_RULES).map(([own, { name }], i) => [i ? " og " : null, link("arbeidsbenk/innbygger/" + enc(own), name)]), "."), stand, nodes.law, nodes.got, nodes.sent, el("p", { class: "soft" }, "Vi spør ikke om navn, helse eller hvorfor du søker."), dayBox],
       [service ? [el("h3", {}, "Paragrafen tjenesten bygger på"), sections.filter(Boolean).map((x, i) => [i ? null : facts(ui, [m.right]), el("details", {}, el("summary", {}, "Les " + sectionHead(x.data.number) + " i " + docName(x.data.document.title, x.data.document.short_title)), el("p", { style: "white-space:pre-line" }, x.data.text))]), el("p", {}, link("service-type/" + enc(service.id), "Mer om tjenesten"))] : null, el("h3", {}, "Hva loven sier om saken din nå"), ruleBox],

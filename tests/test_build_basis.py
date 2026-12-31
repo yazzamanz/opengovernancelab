@@ -272,6 +272,11 @@ LICENCE_FAULTS = {
     "every deadline moves past days off": ('while what == "complain" and _day_off(ends):', "while _day_off(ends):"),
 }
 EVERY_FAULT = {FIRST["service_type"]: FAULTS, SFO["service_type"]: SFO_FAULTS, CARE_HOME["service_type"]: CARE_HOME_FAULTS, HOME_HELP["service_type"]: HOME_HELP_FAULTS, LICENCE["service_type"]: LICENCE_FAULTS}
+EVERY_FAULT |= {f"service_type:{p.stem}": json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "tests/basis_faults").glob("*.json"))}   # the later services, a file each
+
+
+def test_every_basis_has_faults_that_must_be_caught():
+    assert set(EVERY_FAULT) == set(SHIPPED)
 
 
 @pytest.mark.parametrize(("basis", "name"), [(SHIPPED[service], n) for service, faults in EVERY_FAULT.items() for n in faults], ids=lambda v: v if isinstance(v, str) else v["service_type"][-3:])
@@ -285,7 +290,7 @@ def test_a_fault_in_a_rule_is_caught_by_a_test_case(basis: dict, name: str):
     def right_answer(test: dict) -> bool:
         try:
             return broken["answer"](basis, test) == test["expect"]
-        except (KeyError, TypeError, ValueError):   # a crash is caught too
+        except (LookupError, TypeError, ValueError):   # a crash is caught too
             return False
     assert not all(map(right_answer, basis["tests"])), name
 
@@ -329,6 +334,8 @@ def _changed(change) -> dict:
     (lambda b: b["local_settings"][0].update(rules=[]), "names the rules it belongs to"),
     (lambda b: b["local_settings"][0].update(basis=[]), "has no source"),
     (lambda b: b["statements"][0].pop("deadline"), "by what deadline"),
+    (lambda b: b["lookups"][0].pop("as_of"), "the day it holds for"),
+    (lambda b: b["lookups"][0]["groups"][0].pop("label"), "each with a value and a label"),
     (lambda b: b["rules"][0].pop("control"), "has a control"),
     (lambda b: b["tests"][0].pop("rules"), "names the rules it tries"),
     (lambda b: b["tests"][0].update(rules=["R99"]), "names the rules it tries"),
@@ -468,6 +475,25 @@ def test_the_exported_brief_holds_the_whole_basis_and_says_it_is_a_draft(folder:
     for words in ("## Oppdraget", "R01", "Loven skal sikre prøving.", "T01", "Pris for voksne.", "Prøvingssystemet", "Uklar alder", "syntetiske personer", "Regn alder ved årets slutt.", "Hvilket barn", "SYNTETISK-1", "Hva som er bestemt.", "Prøvingsrådet", "Fikk barnet prøving?", "Rådet skal møtes hvert år.", "«Rådet møtes årlig.»", "## Samsvarsloggen", "Til kommunen har bestemt: Ingen pris."):
         assert words in text, words
     assert json.loads((folder / "build_basis" / "proving.json").read_text("utf-8"))["brief"].strip() == text.strip()
+
+
+@pytest.mark.parametrize("basis", SHIPPED.values(), ids=SHIPPED)
+def test_the_brief_of_every_service_holds_each_table_and_each_word_of_the_tests(basis: dict):
+    """Who builds from the Markdown file has only what stands in it, so every column of a table must be there, not just its names."""
+    text = "\n".join(read._basis_text({"id": basis["service_type"], "basis": basis, "basis_version": "x", "sections": [], "quotes_not_found": [], "requirements_not_placed": []}))
+    for table in basis["lookups"]:
+        assert table["text"] in text
+        for group in table["groups"]:
+            assert any(f"`{group['value']}`" in line and read._cell(group["label"]) in line and all(k in ("value", "label") or all(read._cell(x if isinstance(x, str) else json.dumps(x)) in line for x in (v if isinstance(v, list) else [v])) for k, v in group.items())
+                       for line in text.split("\n")), (table["id"], group["value"])
+    for word in basis.get("test_words", []):
+        assert f"- `{word['word']}`: {word['says']}" in text
+
+
+def test_a_table_with_more_than_names_becomes_a_table_and_an_empty_text_no_line():
+    rows = read._lookup_rows([{"value": "a", "label": "A | B", "weeks": 3, "who": ["x", "y"]}, {"value": "b", "label": "B", "weeks": None}])
+    assert rows == ["| `value` | Navn | `weeks` | `who` |", "|---|---|---|---|", '| `a` | A \\| B | 3 | ["x", "y"] |', "| `b` | B | null |  |"]
+    assert read._lookup_rows([{"value": "a", "label": "A", "codes": ["0301"]}, {"value": "b", "label": "B"}]) == ["- `a`: A (1). Kommunenummer: 0301", "- `b`: B"]
 
 
 def test_a_service_without_rules_asks_for_the_rules_and_not_for_code(folder: Path):

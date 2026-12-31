@@ -413,8 +413,81 @@ def test_the_list_does_not_grow_with_the_sections_of_the_laws(dist):
     """Every section has its address at Lovdata: with those in it the list was 31.5 MB and no build could be deployed."""
     before = outsidelinks.rows(outsidelinks.collect(dist))
     sections = [{"id": f"section:{n}", "lovdata_url": f"https://lovdata.no/lov/2001-01-01-1/§{n}"} for n in range(2000)]
-    (dist / "data" / "doc" / "law-2002-01-01-1.json").write_text(json.dumps({"document": {"id": "law:2002-01-01-1"}, "sections": sections}), "utf-8")
+    (dist / "data" / "doc" / "law-2002-01-01-1.json").write_text(json.dumps({"document": {"id": "law:2002-01-01-1", "eli": "https://lovdata.no/eli/lov/2002/01/01/1"},
+                                                                             "sections": sections}), "utf-8")
+    # The project's own files repeat them, and /tvilling/ too (issue #505): still not one more row.
+    (dist / "data" / "topics.json").write_text(json.dumps([{"id": s["id"], "url": s["lovdata_url"], "eli": "https://lovdata.no/eli/lov/2002/01/01/1"} for s in sections]), "utf-8")
+    (dist / "tvilling").mkdir()
+    (dist / "tvilling" / "pack.json").write_text(json.dumps([{"url": s["lovdata_url"]} for s in sections]), "utf-8")
     assert outsidelinks.rows(outsidelinks.collect(dist)) == before
+
+
+SECTION = "https://lovdata.no/lov/2001-01-01-1/§1"   # the address the connector makes for the section in the fixture's law
+
+
+def with_lovdata(dist: Path) -> Path:
+    """Issue #505: a form, a register and the project's own files give addresses at Lovdata."""
+    doc = dist / "data" / "doc" / "law-2001-01-01-1.json"
+    content = json.loads(doc.read_text("utf-8"))
+    content["sections"][0]["lovdata_url"] = SECTION
+    doc.write_text(json.dumps(content), "utf-8")
+    files = {
+        "data/documents.json": [["law:2001-01-01-1", "law", "2001-01-01-1", "Lov om noe"], ["forskrift:2003-02-03-4", "forskrift", "2003-02-03-4", "Forskrift om noe"]],
+        "data/form_links.json": [{"id": "link:1", "target_url": "https://lovdata.no/forskrift/2003-02-03-4/§2"},
+                                 {"id": "link:2", "target_url": SECTION},                                     # a form that names the section itself
+                                 {"id": "link:3", "target_url": "https://lovdata.no/dokument/NL/lov/1990-01-01-9"},  # a law the data does not have
+                                 {"id": "link:4", "reference_as_written": "https://lovdata.no/SF/forskrift/2003-02-03-4"}],  # not a form Lovdata uses
+        "data/kor_duties.json": [{"id": "kor:1", "target_url": "https://lovdata.no/dokument/SF/forskrift/2003-02-03-4"}],
+        "data/pyramid.json": [{"id": "law:2001-01-01-1", "eli": "https://lovdata.no/eli/lov/2001/01/01/1"}, {"id": "s", "url": SECTION}],  # the project's own, repeated
+    }
+    for name, value in files.items():
+        (dist / name).write_text(json.dumps(value), "utf-8")
+    (dist / "app.js").write_text('const L = "https://lovdata.no/dokument/";', "utf-8")
+    return dist
+
+
+def test_an_address_at_lovdata_from_a_form_or_a_register_is_listed_and_a_sections_own_is_not(dist):
+    links = outsidelinks.collect(with_lovdata(dist))
+    at_lovdata = {url: link for url, link in links.items() if outsidelinks.is_lovdata(url)}
+    assert set(at_lovdata) == {SECTION, "https://lovdata.no/forskrift/2003-02-03-4/§2", "https://lovdata.no/dokument/NL/lov/1990-01-01-9",
+                               "https://lovdata.no/SF/forskrift/2003-02-03-4", "https://lovdata.no/dokument/SF/forskrift/2003-02-03-4"}
+    # The section's own address stands in the list only by the form that gives it, and the document's own eli not at all.
+    assert at_lovdata[SECTION].places == 1 and at_lovdata[SECTION].carried_by == [{"file": "data/form_links.json", "field": "target_url", "id": "link:2", "page": None}]
+    assert "https://lovdata.no/eli/lov/2001/01/01/1" not in links and "https://lovdata.no/dokument/" not in links
+    assert at_lovdata["https://lovdata.no/dokument/SF/forskrift/2003-02-03-4"].carried_by[0]["file"] == "data/kor_duties.json"
+    assert {url: link.in_data for url, link in at_lovdata.items()} == {
+        SECTION: True, "https://lovdata.no/forskrift/2003-02-03-4/§2": True, "https://lovdata.no/dokument/NL/lov/1990-01-01-9": False,
+        "https://lovdata.no/SF/forskrift/2003-02-03-4": True, "https://lovdata.no/dokument/SF/forskrift/2003-02-03-4": True}
+    assert all(link.in_data is None for url, link in links.items() if not outsidelinks.is_lovdata(url))
+
+
+def test_what_the_addresses_at_lovdata_were_held_against_is_counted_and_the_misfits_listed(dist):
+    counts, misfits = outsidelinks.lovdata_check(outsidelinks.collect(with_lovdata(dist)))
+    assert counts == {"addresses": 5, "has_lovdata_form": 4, "without_lovdata_form": 1, "names_a_document": 5, "document_in_data": 4,
+                      "document_not_in_data": 1, "do_not_fit": 2, "asked": 0}
+    assert [(m["url"], m["has_lovdata_form"], m["in_data"]) for m in misfits] == [
+        ("https://lovdata.no/SF/forskrift/2003-02-03-4", False, True), ("https://lovdata.no/dokument/NL/lov/1990-01-01-9", True, False)]
+    assert misfits[1]["carried_by"][0]["id"] == "link:3"
+
+
+@pytest.mark.parametrize("url, form", [("https://lovdata.no/dokument/NL/lov/2005-06-17-62/§2", True), ("https://lovdata.no/eli/lov/2001/01/01/1", True),
+                                       ("https://lovdata.no/forskrift/1990-02-13-105/§2-2", True), ("https://lovdata.no/nav/rundskriv/r35-00#KAPITTEL_5-1", True),
+                                       ("https://lovdata.no/pro/NL/lov/1999-01-15-2/§2-2", False), ("https://lovdata.no/SF/forskrift/1992-07-30-592", False),
+                                       ("https://www.lovdata.no", False), ("https://lovdata.no/sok?q=lov", False)])
+def test_the_forms_lovdata_uses(url, form):
+    assert outsidelinks.has_lovdata_form(url) is form
+
+
+def test_the_check_asks_lovdata_for_nothing_and_says_what_the_address_was_held_against(dist, tmp_path, monkeypatch):
+    with_lovdata(dist)
+    code, web = run(dist, tmp_path / "out", monkeypatch, {url: page("Skjema") for url in outsidelinks.collect(dist)})
+    assert code == 0 and not any("lovdata" in url for _, url in web.asked)
+    records = {r["url"]: r for r in map(json.loads, (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines())}
+    missing = records["https://lovdata.no/dokument/NL/lov/1990-01-01-9"]
+    assert missing["verdict"] == "skipped" and missing["why"] == ("lovdata.no is not asked by a program; the address has a form Lovdata uses; "
+                                                                  "the document it names is not in the data, which does not say that the address is wrong")
+    assert records["https://lovdata.no/SF/forskrift/2003-02-03-4"]["why"].endswith("does not have a form Lovdata uses; the document it names is in the data")
+    assert not any("opphev" in r["why"] or "repeal" in r["why"] for r in records.values() if r["why"])
 
 
 @pytest.mark.parametrize("words, named", [("Skjema LDIR-910 for skogeiere", True), ("Søk om SKOGFOND her", True), ("Om skogbruk", False), ("LDIR-9101", False)])

@@ -132,6 +132,8 @@ def test_a_source_without_https_is_taken_only_when_it_is_the_address_under_test(
 
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 OWN_PARTS = "a folder with parts of its own"
+FOLDED = "a folded group comes last"   # the duties AI has found stand under the program's, folded: here copies of the program's own, for the small build has none (issue #1514)
+FOLDED_AI = ("m.aiDuties = m.duties ? aiRows(more, found, m.code) : [];", 'm.aiDuties = (m.duties || []).map(d => ({ ...d, section_id: d.section_id + "-ai", mark: "Prøve" }));')
 FAULTS = {
     "an idea in the text that the reader has not taken in": ('ideasFor(m, s).filter(i => s.ideas.includes(i.id))', 'ideasFor(m, s)', "WB-K6", "W-04 none is in the text"),
     "an idea for one service in a case about another": ('all.filter(i => i.areas.some(a => near.includes(a)))', 'all.filter(i => !i.areas.includes("all"))', "WB-K6", "a case with no area chosen"),
@@ -353,7 +355,7 @@ def runs(tmp_path_factory) -> dict:
         folder = tmp / re.sub(r"\W+", "-", name)
         folder.mkdir()
         shutil.copy(tmp / "dist" / "reader.js", folder)
-        old, new, only, _ = FAULTS.get(name, ("", "", "WB-K1" if name == OWN_PARTS else None, None))
+        old, new, only, _ = FAULTS.get(name, (*FOLDED_AI, "WB-K2", None) if name == FOLDED else ("", "", "WB-K1" if name == OWN_PARTS else None, None))
         assert not old or page.count(old) == 1, name
         (folder / "index.html").write_text(page.replace(old, new) if old else page, "utf-8")
         if name == OWN_PARTS:   # as `export` writes it, from a source where a workbench has changed: the address has no part of that name
@@ -371,7 +373,7 @@ def runs(tmp_path_factory) -> dict:
         assert (folder / "out.json").exists(), done.stdout[-1500:] + done.stderr[-1500:]
         return done.returncode, done.stdout, json.loads((folder / "out.json").read_text("utf-8"))
 
-    names = ["as it is", OWN_PARTS, *FAULTS]
+    names = ["as it is", OWN_PARTS, FOLDED, *FAULTS]
     try:
         with ThreadPoolExecutor(2) as pool:
             return dict(zip(names, pool.map(run, names)))
@@ -391,6 +393,12 @@ def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict)
 def test_a_page_whose_parts_are_not_at_the_address_is_read_from_its_folder(runs: dict):
     code, said, out = runs[OWN_PARTS]
     assert code == 0 and [(r["id"], r["verdict"]) for r in out["results"]] == [("WB-K1", "ok")], said
+
+
+@needs_browser
+def test_the_case_on_duties_reads_one_the_reader_sees_when_a_folded_group_comes_last(runs: dict):
+    code, said, out = runs[FOLDED]
+    assert code == 0 and [(r["id"], r["verdict"]) for r in out["results"]] == [("WB-K2", "ok")], said
 
 
 @pytest.mark.parametrize("name", ["workbench_tasks", "persona_tasks", "accessibility_check", "source_links"])
@@ -715,15 +723,15 @@ def care_lines() -> list[dict]:
             for net, first, last in [(14831, 3389, 12455), (86535, 19772, 72669), (78659, 17973, 66055)]]
 
 
-def kommune_texts(area: dict, lines: list[dict], name: str = "Tynset", *, omit_same: bool = False) -> list[str]:
+def kommune_texts(area: dict, lines: list[dict], name: str = "Tynset", *, omit_same: bool = False, read: str = "") -> list[str]:
     """The two texts as copied from the workbench, with the same area selected."""
     meeting = (ROOT / "site/portal/src/workbench_case.js").read_text("utf-8")
-    node = render("((area, lines, name, out) => {" + PAGE + meeting + """
-      const m = { name, title: area.label, areas: [area], options: [], steps: [], figures: workbench.figuresOf(area, lines, name) };
+    node = render("((area, lines, name, out, read) => {" + PAGE + meeting + """
+      const m = { name, title: area.label, areas: [area], options: [], steps: [], figures: workbench.figuresOf(area, lines, name, read) };
       const paper = { area: area.id, title: "", when: "", out, ideas: [], same: {}, own: { title: "" } };
       const check = { ...caseCheck.empty(), area: area.id };
       return [workbench.textOf(m, paper, "2026-12-27"), caseCheck.textOf(m, check, "2026-12-27")].map(workbench.plainOf);
-    })""", {"__args": [area, lines, name, ["same"] if omit_same else []]})
+    })""", {"__args": [area, lines, name, ["same"] if omit_same else [], read]})
     assert len(node["children"]) == 2
     return node["children"]
 
@@ -947,6 +955,18 @@ def test_the_cost_of_the_shared_answer_stands_in_the_list_where_no_service_area_
 
 
 @needs_node
+def test_the_section_bench_gives_the_day_ssbs_figures_were_fetched_where_the_answer_has_it():
+    """Issue #1506: the source list always said «Vi vet ikke hvilken dag tallet ble hentet», though the answer's own sources give the day."""
+    line = {"id": "c", "label": "Prøving", "net": 5, "year": "2025", "kommuner": 3, "users": 7, "users_table": "ssb:11933", "users_label": "Brukere", "users_year": "2025", "group_id": None}
+    areas, dates = [{"id": "a", "label": "Prøving", "cost_lines": [line]}], "[...layer('kostnad').says, ...m.ground.agreement].flatMap(b => b.refs).map(r => r.date)"   # the sum, SSB's count of users, and the count of kommuner beside «Avtale»
+    spread = {"c": [{"net_kroner_per_resident": 100}]}
+    known, unknown = section_report(dates, areas=areas, spread=spread, read="30.12.2026"), section_report(dates, areas=areas, spread=spread)
+    assert len(known) == 3 and set(known) == {"Tall for 2025. Hentet fra SSB 30.12.2026"}
+    assert len(unknown) == 3 and set(unknown) == {"Tall for 2025. Vi vet ikke hvilken dag tallet ble hentet"}
+    assert "read: ssbDays(areas && areas.provenance)" in (ROOT / "site/portal/src/workbench_section.js").read_text("utf-8")
+
+
+@needs_node
 def test_without_ais_text_each_alternative_asks_the_reader_for_the_reasons_until_they_are_written():
     told = section_report("said()")
     assert told.count("Må fylles ut av dere: hva som taler for og mot.") == 6 and not any("det samme for alle paragrafer" in line for line in told)
@@ -957,7 +977,7 @@ def test_two_laws_with_one_name_are_told_apart_by_their_date_and_whether_they_ar
     """QA on PR #566: «forvaltningsloven § 28» gave two rows a reader could not tell apart."""
     code = (ROOT / "site" / "portal" / "src" / "workbench_ways.js").read_text("utf-8")
     row = code[code.index("Flere paragrafer passer"):]
-    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index("Vi fant ikke paragrafen")]
+    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index(": said)")]
 
 
 # --- the workbench for an adviser at Stortinget, on the plain functions --------------------------------------------------
@@ -1588,3 +1608,156 @@ def test_the_laws_and_the_regulations_are_two_sources_each_with_the_day_of_its_o
     assert sources({"laws": "2026-12-24T01:30:00Z", "regulations": "2026-12-27T01:30:00Z"}) == [
         ["Gjeldende lover: Slik tekstene sto 24.12.2026", "Gjeldende sentrale forskrifter: Slik tekstene sto 27.12.2026"], [1, 2]]
     assert sources({"laws": "2026-12-24T01:30:00Z"})[0][1] == "Gjeldende sentrale forskrifter: Vi vet ikke hvilken dag tekstene ble hentet"
+
+
+def noted(act: str, note: str, role: str = "amending_act") -> dict:
+    """A row of /v1/sections/{id}/changes: an act named in the note under a section, with the note's own words."""
+    return {"act_id": "law:" + act, "act_href": "lov/" + act, "act_date": act[:10], "role": role, "note": note}
+
+
+def last_year(notes: dict[int, list[dict]], then: str = "year.map(c => c.text).join(' | ')", told: tuple[str, ...] = ()):
+    standing = re.search(r"const MONTHS = .+?(?=\n  // Whether the change applies yet)", (ROOT / "site/portal/src/workbench_storting.js").read_text("utf-8"), re.S).group(0)
+    by_section = {f"section:x:{n}": rows for n, rows in notes.items()}
+    return duties(f"""(() => {{ {standing}
+      const year = D.lastYearOf([...d.rows.program], new Map(Object.entries({json.dumps(by_section)})), "2026-12-28", [], standingOf, new Set({json.dumps(list(told))})); return {then}; }})()""",
+                  first=[possible(n, "Kommunen skal prøve.") for n in range(1, 9)])
+
+
+@needs_node
+def test_a_small_newest_act_and_a_larger_one_from_five_months_ago_are_both_named():
+    """Issue #1001, barnehageloven on 27 Dec 2026: the header's last act changed one listed section, and an act in force since 1 August changed many more."""
+    small = noted("2026-12-21-97", "Tilføyd ved lov 21 des 2026 nr. 97.")
+    large = noted("2025-06-20-100", "Endret ved lover 14 juni 2024 nr. 35 (i kraft 1 jan 2025), 20 juni 2025 nr. 100 (i kraft 1 aug 2026 iflg. res. 20 juni 2025 nr. 1123).")
+    old = noted("2024-06-14-35", large["note"])
+    said = last_year({1: [small], **{n: [large, old] for n in range(2, 8)}, 8: [old]})
+    assert said == ("Siden 28.12.2025 har endringer fra 2 lover begynt å gjelde for paragrafer på listen. Lov/2026-12-21-97 endret 1 paragraf på listen: § 1, og merknaden sier ikke fra hvilken dag. "
+                    "Lov/2025-06-20-100 endret 6 paragrafer på listen: § 2, § 3, § 4, § 5, § 6 og 1 til fra 1.8.2026. Dagene står i Lovdatas merknad under hver paragraf.")
+    assert last_year({1: [small], 2: [large]}, then="year[0].acts") == [{"id": "law:2026-12-21-97", "sections": 1}, {"id": "law:2025-06-20-100", "sections": 1}]   # the newest first
+
+
+@needs_node
+def test_an_act_the_page_has_told_already_is_in_the_list_and_not_said_again_under_when_or_on_the_card():
+    small = noted("2026-12-21-97", "Tilføyd ved lov 21 des 2026 nr. 97.")
+    large = noted("2025-06-20-100", "Endret ved lov 20 juni 2025 nr. 100 (i kraft 1 aug 2026).")
+    notes = {1: [small], 2: [large], 3: [large]}
+    assert last_year(notes, then="[year[0].days, [...year[0].of]]", told=("law:2026-12-21-97",)) == [
+        ["For § 2 og § 3 gjelder endringen fra 1.8.2026 (lov/2025-06-20-100)."], [[f"section:x:{n}", "Endret ved lov/2025-06-20-100. Endringen gjelder fra 1.8.2026."] for n in (2, 3)]]
+    assert "Lov/2026-12-21-97 endret 1 paragraf" in last_year(notes, told=("law:2026-12-21-97",))
+
+
+@needs_node
+def test_only_changes_that_began_to_apply_in_the_last_twelve_months_are_listed():
+    """An act that is not in force yet, one whose day the King sets, one in force more than a year ago, and an act that only sets a day or is referred to, are left out."""
+    ahead = noted("2026-06-19-59", "Endret ved lov 19 juni 2026 nr. 59 (i kraft 1 jan 2027).")
+    open_day = noted("2026-06-12-22", "Endret ved lov 12 juni 2026 nr. 22 (i kraft fra den tid Kongen bestemmer).")
+    before = noted("2025-06-20-39", "Endret ved lov 20 juni 2025 nr. 39 (i kraft 1 juli 2025).")
+    other_role = noted("2026-06-19-60", "Endret ved lov 19 juni 2026 nr. 60 (i kraft 1 juli 2026).", role="commencement")
+    assert last_year({1: [ahead], 2: [open_day], 3: [before], 4: [other_role]}, then="year") == []
+    assert "D.lastYearOf(listed" in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
+# --- issue #1012: the amounts the source gives, and the day SSB's figures were fetched -------------------------------------------
+
+PLAN_FACT = {"id": "o-inndekning", "from": "source", "publisher": "Prøve kommune", "title": "Budsjett og økonomiplan", "url": "https://example.no/plan", "read_on": "2026-12-25",
+             "statement": "Forslaget setter av penger til det i 2028, mer i 2029 og mest i 2030.", "passages": ["Økonomiplan 2027 2028 2029 2030", "Dekning av tidl. års meirforbruk 21 109 0 15 000 30 000 41 400"]}
+SSB_FACT = {"id": "key:free_reserve:2025", "from": "build", "publisher": "SSB", "title": "Tabell 12143", "url": "https://www.ssb.no/statbank/table/12143", "read_on": None,
+            "statement": "Disposisjonsfond i 2025: 0,5 prosent av brutto driftsinntekter.", "passages": []}
+
+
+def case_text(read: str | None) -> str:
+    """The copied text of a case from a brief, with one fact from the kommune's own plan and one figure of SSB's."""
+    node = render("((facts, read) => {" + PAGE + """
+      const why = { kind: "analyse", text: "Prøveanalyse.", facts: facts.map(f => f.id) };
+      const m = { name: "Prøve", title: "Hvordan skal dere sikre inndekningen?", decision: true, when: "", why, options: [], facts, areas: [], figures: null, duties: null, lawSource: {}, read };
+      return workbench.plainOf(workbench.textOf(m, { v: 1, title: "", when: "", area: "", ai: true, out: [], ideas: [], duties: [], same: { gives: "", costs: "" }, own: { title: "", gives: "", costs: "" }, choice: "", why: "" }, "2026-12-27"));
+    })""", {"__args": [[PLAN_FACT, SSB_FACT], read]})
+    return text(node) if isinstance(node, dict) else node
+
+
+@needs_node
+def test_a_fact_of_the_brief_has_the_sources_own_words_with_the_amounts():
+    """Ørsta on 27 Dec 2026: the case retold the plan without one amount, though the brief held the line with them."""
+    said = case_text(None)
+    assert "mest i 2030. Kilden sier: «Økonomiplan 2027 2028 2029 2030» «Dekning av tidl. års meirforbruk 21 109 0 15 000 30 000 41 400»" in said
+    assert "0,5 prosent av brutto driftsinntekter. Kilden sier" not in said   # SSB's figure is the statement itself
+
+
+@needs_node
+def test_the_day_ssbs_figures_were_fetched_is_in_the_source_list_and_only_without_one_is_it_called_unknown():
+    assert "Hentet fra SSB 30.12.2026" in case_text("30.12.2026") and "Vi vet ikke hvilken dag tallet ble hentet" not in case_text("30.12.2026")
+    assert "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag tallet ble hentet" in case_text("") and "Hentet fra SSB" not in case_text("")
+    assert "Lest 25.12.2026" in case_text("30.12.2026")   # the kommune's own page keeps the day it was read
+
+
+@needs_node
+def test_the_case_and_the_meeting_text_say_the_day_the_areas_figures_were_fetched():
+    """Issue #1012, points 2 and 3: the page head gave the day while both texts said that it is unknown."""
+    lines = [service_line("1-5", 294, 77863, ("MMMM", "2030", 343, 12977), ("MMMM", "2040", 299, 1324))]
+    for words in kommune_texts(NURSERY, lines, read="27.12.2026"):
+        assert "Tall for 2025. Hentet fra SSB 27.12.2026" in words and "Vi vet ikke hvilken dag tallet ble hentet" not in words
+    for words in kommune_texts(NURSERY, lines):
+        assert "Tall for 2025. Vi vet ikke hvilken dag tallet ble hentet" in words and "Hentet fra SSB" not in words
+    days = re.search(r"const ssbDays = .+?\n", (ROOT / "site/portal/src/core.js").read_text("utf-8")).group(0)
+    said = section_report(f"""(() => {{ const day = d => d.split("-").reverse().map(Number).join("."); {days}
+      return [ssbDays([{{ source: "ssb-kostra", retrieved_at: "2026-12-27T03:00:00Z" }}, {{ source: "lovdata", retrieved_at: "2026-12-24" }}]), ssbDays([{{ source: "ssb-kostra", retrieved_at: null }}]), ssbDays(undefined)]; }})()""")
+    assert said == ["27.12.2026", "", ""]
+    assert "read: ssbDays(r.provenance)" in PAGE and "figuresOf(area, figures.lines, m.kommune, figures.read)" in PAGE and "read: ssbDays((sheet ? sheets : whole).provenance)" in PAGE
+
+
+# From data/more_duties.json on the portal on 31 Dec 2026 (issue #1012, point 4): barnehageloven § 16, which AI has found and the program has not.
+PLACE_16 = {"id": "more_duty:2005-06-17-64:kapittel-4-paragraf-6", "section_id": "section:2005-06-17-64:kapittel-4-paragraf-6", "section_number": "16", "section_title": "Rett til plass i barnehage",
+            "document_id": "law:2005-06-17-64", "document_title": "Lov om barnehager (barnehageloven)", "document_short_title": "Barnehageloven", "found_by": ["model"], "levels": "kommune", "statements": [],
+            "quote": "Barnet har rett til plass i barnehage i den kommunen der det er bosatt", "review_status": "unreviewed", "written_on": "2026-12-22", "generated_by": {"model": "Claude Opus", "version": "5.6"},
+            "mark": "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske."}
+
+
+def ai_duty_text(more: list[dict], program: list[dict], ticked: list[str], code: str = "3427") -> str:
+    node = render("((more, program, ticked, code, area) => {" + PAGE + """
+      const m = { name: "Prøve", title: area.label, areas: [area], options: [], facts: [], figures: workbench.figuresOf(area, [], "Prøve"), lawSource: {}, code, ...workbench.split(program, code), aiDuties: workbench.aiRows(more, program, code) };
+      return workbench.plainOf(workbench.textOf(m, { v: 1, title: "", when: "", area: area.id, ai: true, out: [], ideas: [], duties: ticked, same: { gives: "", costs: "" }, own: { title: "", gives: "", costs: "" }, choice: "", why: "" }, "2026-12-31"));
+    })""", {"__args": [more, program, ticked, code, NURSERY]})
+    return text(node) if isinstance(node, dict) else node
+
+
+@needs_node
+def test_a_section_ai_has_found_can_be_ticked_and_carries_ais_mark_in_the_text():
+    """Barnehageloven § 16 was not offered: the case asked only for the program's list."""
+    said = ai_duty_text([PLACE_16], [], [PLACE_16["section_id"]])
+    assert ("Mulig plikt, ikke validert: Barnehageloven § 16 Rett til plass i barnehage. «Barnet har rett til plass i barnehage i den kommunen der det er bosatt» "
+            "Funnet av KI: Claude Opus 5.6, 22.12.2026. Claude Fable 5.2 leste paragrafen for seg og er enig. Ikke validert av et menneske.") in said
+    assert "KI har funnet 1 til. 1 av dem er valgt." in said
+    assert "KI har funnet 1 til. Ingen av dem er valgt." in ai_duty_text([PLACE_16], [], []) and "Funnet av KI: Claude" not in ai_duty_text([PLACE_16], [], [])
+
+
+@needs_node
+def test_only_rows_with_ais_mark_that_the_program_lacks_are_offered_as_ais():
+    by_words = {**PLACE_16, "section_id": "section:x:1", "found_by": ["words"]}
+    unmarked = {**PLACE_16, "section_id": "section:x:2", "mark": None}
+    county = {**PLACE_16, "section_id": "section:x:3", "levels": "fylkeskommune"}
+    known = {**PLACE_16, "statements": [{"sentence": "Kommunen skal tilby plass."}]}
+    kept = section_report("(() => {" + PAGE + f" return [workbench.aiRows({json.dumps([PLACE_16, by_words, unmarked, county])}, [], '3427'), workbench.aiRows({json.dumps([PLACE_16])}, {json.dumps([known])}, '3427')].map(r => r.map(d => d.section_id)); }})()")
+    assert kept == [[PLACE_16["section_id"]], []]
+    assert 'everyRowOf("/duties"), everyRowOf("/more-duties")' in PAGE and 'el("summary", {}, "Funnet av KI ("' in PAGE and "aiSaid(d) + \"» \" : null, d.mark)" in PAGE
+# --- issue #1002: a bill before Stortinget that names the law is told of, and never as being about the section ---
+
+PENDING = {"title": "Endringer i prøveloven (tidsfrister)", "reference": "Prop. 35 L (2026–2027)", "url": "https://www.stortinget.no/sak/1", "step": "Komitebehandling", "read": "2026-12-27T04:00:00Z"}
+
+
+@needs_node
+def test_a_bill_that_names_the_law_is_told_of_and_the_note_says_it_may_not_be_about_the_section():
+    told, note = background("[n.pending.map(f => [f.text, f.refs[0].url, f.refs[0].date]), note()]", [act(1)], bills=[PENDING])
+    assert told == [["Til behandling i Stortinget: «Endringer i prøveloven (tidsfrister)» (Prop. 35 L (2026–2027)). Stortinget oppgir trinnet «Komitebehandling». Et program har funnet at saken nevner loven. "
+                     "Det er ikke validert. Vi vet ikke om forslaget gjelder denne paragrafen.", "https://www.stortinget.no/sak/1", "Lest 27.12.2026"]]
+    at = next(i for i, line in enumerate(note) if "Til behandling i Stortinget: «Endringer i prøveloven" in line)
+    assert note.index("2. HVA HAR ENDRET PARAGRAFEN?") < at < note.index("3. HVA HENGER SAMMEN MED PARAGRAFEN?")
+    assert any("Om lovforslaget i Stortinget gjelder denne paragrafen." in line for line in note) and not any("Om det ligger et forslag om paragrafen i Stortinget nå." in line for line in note)
+
+
+@needs_node
+@pytest.mark.parametrize("more", [{"bills": []}, {"bills": None}, {}])
+def test_a_law_no_bill_names_keeps_the_sentence_that_the_data_does_not_say(more):
+    pending, note = background("[n.pending, note()]", [act(1)], **more)
+    assert pending == [] and any("Om det ligger et forslag om paragrafen i Stortinget nå." in line for line in note) and not any("Til behandling i Stortinget" in line for line in note)
+
+
+def test_the_workbench_reads_the_bills_before_stortinget_that_name_the_law_without_the_members_names():
+    code = (ROOT / "site" / "portal" / "src" / "workbench_storting.js").read_text("utf-8")
+    assert 'api("/pending-bills").catch(notThere)' in code and 'b.state === "in_storting" && b.laws.some(l => l.document_id === d.id)' in code and "title: lawChanges.matter(b.title)" in code

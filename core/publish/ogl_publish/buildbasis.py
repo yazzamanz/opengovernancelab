@@ -146,6 +146,18 @@ def _task(data: Mapping[str, Any]) -> list[str]:
         "8. La en fagperson lese grunnlaget før noe bygges.", ""]
 
 
+def _lookup_rows(groups: list[Mapping[str, Any]]) -> list[str]:
+    """A plain list of values, or a table with one column for each thing the rows say beyond their name. An empty cell means that the row does not say."""
+    columns = list(dict.fromkeys(k for g in groups for k in g if k not in ("value", "label", "codes")))
+    if not columns:
+        return [f"- `{g['value']}`: {g['label']}" + (f" ({len(g['codes'])}). Kommunenummer: {', '.join(g['codes'])}" if g.get("codes") else "") for g in groups]
+    if any(g.get("codes") for g in groups):
+        columns.append("codes")
+    told = lambda g, k: "" if k not in g else g[k] if isinstance(g[k], str) else json.dumps(g[k], ensure_ascii=False)   # noqa: E731
+    return ["| `value` | Navn | " + " | ".join(f"`{k}`" for k in columns) + " |", "|---" * (len(columns) + 2) + "|"] + [
+        "| " + " | ".join(_cell(c) for c in (f"`{g['value']}`", g["label"], *(told(g, k) for k in columns))) + " |" for g in groups]
+
+
 def _basis_text(data: Mapping[str, Any]) -> list[str]:
     b = data["basis"]
     lost = {(q["source"], q["quote"]) for q in data["quotes_not_found"]}
@@ -192,13 +204,14 @@ def _basis_text(data: Mapping[str, Any]) -> list[str]:
     titles = {s["id"]: s["title"] for s in b["sources"]}
     out += ["", "## Oppslag", ""] if b["lookups"] else [""]
     for x in b["lookups"]:
-        out += [f"### {x['label']} (`{x['id']}`, per {x['as_of']})", "", x["text"], ""]
-        out += [f"- `{g['value']}`: {g['label']}" + (f" ({len(g['codes'])}). Kommunenummer: {', '.join(g['codes'])}" if g["codes"] else "") for g in x["groups"]] + ["", f"Kilde: {src(x)}", ""]
+        out += [f"### {x['label']} (`{x['id']}`, per {x['as_of']})", ""] + ([x["text"], ""] if x["text"] else []) + _lookup_rows(x["groups"]) + ["", f"Kilde: {src(x)}", ""]
     out += ["## Eksempeldata", "", "Alt er oppdiktet. Bruk disse svarene i stedet for ekte registre.", ""]
     for x in b["sample_data"]:
         whose = "Formatet følger utgiverens spesifikasjon." if x["format"] == "official" else ""
         out += [f"### {x['system']}: {x['case']}", "", f"{x['means']} {whose}".strip(), "", "```json", json.dumps({"request": x["request"], "response": x["response"]}, ensure_ascii=False), "```", "", f"Kilde: {src(x)}", ""]
     out += ["## Feltene i testene", ""] + [f"- `{x['field']}`: {x['means']}" for x in b["test_format"]]
+    if b.get("test_words"):
+        out += ["", "## Ordene i testene", "", "Feltene og verdiene i testene, på norsk.", ""] + [f"- `{w['word']}`: {w['says']}" for w in b["test_words"]]
     out += ["", "## Testtilfeller", "", "`kind` sier hvilken regel testen prøver, og hvilke felt den har.", "", "| Id | Test | `kind` | Gitt | Forventet | Fasit | Regler |", "|---|---|---|---|---|---|---|"]
     for t in b["tests"]:
         origin = ORIGIN_NB[t["origin"]].format(source=titles.get(t.get("source")))

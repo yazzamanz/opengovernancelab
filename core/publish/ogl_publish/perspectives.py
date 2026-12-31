@@ -23,8 +23,8 @@ import sqlite3
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from .groups import mark, plain
-from .modeltext import REVIEW_STATUS
+from .groups import mark
+from .modeltext import REVIEW_STATUS, closed_up
 
 TIE, BRIEF, FIGURE = "perspective_tie", "perspective_brief", "perspective_figure"
 TIE_FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "about", "theme", "section_id", "quote"}
@@ -32,7 +32,7 @@ BRIEF_FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "pe
 SSB_RECORD = "country_figure"
 AGES = "ages"
 STATBANK = "https://www.ssb.no/statbank/table/"
-WORKING, OLDEST = (20, 66), (80, None)
+WORKING, OLDEST, YOUNG = (20, 66), (80, None), (0, 17)
 
 
 def _figure(key: str, title: str, unit: str, *, factor: float = 1, decimals: int = 0, note: str | None = None, ages: str | None = None) -> dict[str, Any]:
@@ -49,31 +49,40 @@ PERSPECTIVES: tuple[dict[str, Any], ...] = (
         _theme("folk", "Folk", "innbyggere", _figure("innbyggere", "Innbyggere", "millioner", factor=1e-6, decimals=2, ages="residents"), _figure("sysselsatte", "Folk i arbeid", "millioner", factor=1e-3, decimals=2)),
         _theme("penger", "Penger", "spart, minus gjeld", _figure("offentlig-formue", "Det stat og kommuner eier i penger og verdipapirer, etter at gjelden er trukket fra", "mrd. kr", factor=1e-3, note="Oljefondet er med. Prisstigningen er ikke trukket fra. Bygg, veier og annen eiendom er ikke med."),
                _figure("offentlige-utgifter", "Det stat og kommuner bruker på et år", "mrd. kr", factor=1e-3)),
-        _theme("energi", "Energi", "strøm laget", _figure("kraft-laget", "Strøm laget i Norge", "TWh", factor=1e-3), _figure("kraft-brukt", "Strøm brukt i Norge", "TWh", factor=1e-3, note="Tap i nettet er ikke med.")),
+        _theme("energi", "Energi", "strøm laget", _figure("kraft-laget", "Strøm laget i Norge", "TWh", factor=1e-3), _figure("kraft-brukt", "Strøm brukt i Norge", "TWh", factor=1e-3, note="Tap i nettet er ikke med."),
+               _figure("strompris", "Strøm og nettleie for husholdninger", "øre per kWh", decimals=0, note="Med avgifter, etter at strømstøtten er trukket fra. Snitt for året.")),
         _theme("mat", "Mat", "korn høstet", _figure("korn", "Korn høstet i Norge", "tusen tonn"), _figure("jordbruksareal", "Jord i bruk", "millioner dekar", factor=1e-6, decimals=2),
                gap="SSB har ikke tall på hvor stor del av maten vi lager selv."),
         _theme("boliger", "Boliger", "boliger", _figure("boliger", "Boliger, også de som står tomme", "millioner", factor=1e-6, decimals=2), _figure("boliger-fullfoert", "Nye boliger på et år", "tusen", factor=1e-3, decimals=1),
                _figure("trangbodd", "Folk som bor trangt", "%", decimals=1)),
         _theme("kunnskap", "Kunnskap", "har høyere utdanning", _figure("hoeyere-utdanning", "Voksne med høyere utdanning", "%", decimals=1, note="Folk på 16 år og over."), _figure("utdanning-utgifter", "Det stat og kommuner bruker på utdanning", "mrd. kr", factor=1e-3)),
-        _theme("natur", "Natur og klima", "klimagasser", _figure("klimagasser", "Utslipp av klimagasser", "mill. tonn", factor=1e-3, decimals=1), _figure("vernet-areal", "Vernet natur på land", "tusen km²", factor=1e-3, decimals=1)),
+        _theme("natur", "Natur og klima", "klimagasser", _figure("klimagasser", "Utslipp av klimagasser", "mill. tonn", factor=1e-3, decimals=1), _figure("vernet-areal", "Vernet natur på land", "tusen km²", factor=1e-3, decimals=1),
+               _figure("elbiler", "Elbiler på veiene", "tusen", factor=1e-3)),
     )},
     {"id": "helse", "name": "Helsen og tryggheten vår", "short": "Helse og trygghet", "asks": "Hvordan folk har det, hvilke tjenester hver innbygger er garantert, om de faktisk får dem, og om det vi ikke kan være uten, som strøm og vann, tåler en krise.", "themes": (
-        _theme("livet", "Liv og helse", "forventet levealder", _figure("levealder", "Forventet levealder", "år", decimals=1), _figure("helse-utgifter", "Det stat og kommuner bruker på helse", "mrd. kr", factor=1e-3)),
+        _theme("livet", "Liv og helse", "forventet levealder", _figure("levealder", "Forventet levealder", "år", decimals=1), _figure("helse-utgifter", "Det stat og kommuner bruker på helse", "mrd. kr", factor=1e-3),
+               _figure("ensomhet", "Voksne som er mye plaget av ensomhet", "%", decimals=1, note="Folk på 18 år og over som sier de er ganske eller veldig mye plaget.")),
         _theme("tjenester", "Tjenester vi har rett til", "på liste uten fastlege", _figure("uten-fastlege", "Folk på en fastlegeliste uten lege", "tusen", factor=1e-3), _figure("tannlege-udekket", "Trengte tannlege, men tok ikke kontakt", "%"),
                gap="Vi har ikke ett tall på hvor mange som får alt de har krav på. Det måles ikke samlet."),
-        _theme("inntekt", "En inntekt å leve av", "har lenge lav inntekt", _figure("lavinntekt", "Folk med lav inntekt i flere år", "%", decimals=1, note="Under 60 prosent av midterste inntekt, regnet over tre år."), _figure("lavinntekt-barn", "Barn i familier med lav inntekt i flere år", "%", decimals=1)),
+        _theme("inntekt", "En inntekt å leve av", "har lenge lav inntekt", _figure("lavinntekt", "Folk med lav inntekt i flere år", "%", decimals=1, note="Under 60 prosent av midterste inntekt, regnet over tre år."), _figure("lavinntekt-barn", "Barn i familier med lav inntekt i flere år", "%", decimals=1),
+               _figure("reallonn", "Så mye steg lønnen mer enn prisene", "%", decimals=1, note="Endring fra året før. Under null betyr at folk fikk råd til mindre."), _figure("priser", "Prisene på det vi kjøper", "", decimals=0, note="Konsumprisindeksen, snitt for året. 2025 er satt til 100."),
+               _figure("boligpris", "Prisene på brukte boliger", "", decimals=0, note="SSBs indeks. 2015 er satt til 100. Prisstigningen ellers er ikke trukket fra."),
+               _figure("formue-topp", "Det de ti prosentene med mest formue eier av alt", "%", decimals=1, note="Beregnet formue i husholdningene, etter at gjelden er trukket fra.")),
         _theme("infrastruktur", "Vann, strøm og nett", "av vannverkene øvde", _figure("vann-oevelse", "Kommunale vannverk som øvde på en krise", "%", decimals=1), _figure("vann-avbrudd", "Timer uten vann i året, i snitt", "timer", decimals=1), _figure("vann-lekkasje", "Vann som lekker ut på veien", "%", decimals=1),
                gap="Tallene gjelder kommunalt vann. For strøm, nett og veier har vi ikke hentet samme slags tall ennå."),
         _theme("forsvar", "Forsvar og beredskap", "til forsvar", _figure("forsvar-utgifter", "Det stat og kommuner bruker på forsvar", "mrd. kr", factor=1e-3)),
         _theme("hverdag", "Trygg i hverdagen", "anmeldt vold per 1000", _figure("vold", "Anmeldt vold og mishandling per 1000 innbyggere", "", decimals=1, note="Tallet viser det som er anmeldt. Det kan stige fordi flere anmelder."), _figure("trafikkdrepte", "Drept i trafikken", "")),
-        _theme("rettsstat", "Rettssikkerhet og tillit", "har høy tillit til rettsvesenet", _figure("tillit-rettsvesen", "Har høy tillit til rettsvesenet", "%", decimals=1), _figure("tillit-politisk", "Har høy tillit til det politiske systemet", "%", decimals=1)),
+        _theme("rettsstat", "Rettssikkerhet og tillit", "har høy tillit til rettsvesenet", _figure("tillit-rettsvesen", "Har høy tillit til rettsvesenet", "%", decimals=1), _figure("tillit-politisk", "Har høy tillit til det politiske systemet", "%", decimals=1),
+               _figure("valgdeltakelse", "Stemte ved stortingsvalget", "%", decimals=1, note="Av dem som hadde stemmerett.")),
     )},
     {"id": "verdier", "name": "Evnen vår til å skape verdier", "short": "Verdiskaping", "asks": "Hva vi lever av i dag og i morgen, sammen med andre land, og hva som skal til for å holde løftene også for dem som kommer etter oss.", "themes": (
         _theme("naeringer", "Det vi lever av i dag", "skapt på fastlandet", _figure("bnp-fastland", "Verdiskaping i Fastlands-Norge", "mrd. kr", factor=1e-3, note="BNP uten olje, gass og utenriks sjøfart, i faste 2023-priser.")),
-        _theme("arbeid", "Arbeid og deltakelse", "unge utenfor", _figure("neet", "Unge utenfor jobb og skole", "%", decimals=1, note="Folk fra 15 til 29 år som ikke er i arbeid, utdanning eller arbeidsmarkedstiltak.")),
-        _theme("handel", "Handel med andre land", "solgt til utlandet", _figure("eksport", "Varer og tjenester solgt til utlandet", "mrd. kr", factor=1e-3), _figure("eksport-olje", "Av dette olje og gass", "mrd. kr", factor=1e-3), _figure("import", "Varer og tjenester kjøpt fra utlandet", "mrd. kr", factor=1e-3)),
+        _theme("arbeid", "Arbeid og deltakelse", "unge utenfor", _figure("neet", "Unge utenfor jobb og skole", "%", decimals=1, note="Folk fra 15 til 29 år som ikke er i arbeid, utdanning eller arbeidsmarkedstiltak."), _figure("sykefravaer", "Sykefravær", "%", decimals=1, note="Egenmeldt og legemeldt, av alle avtalte dagsverk.")),
+        _theme("handel", "Handel med andre land", "solgt til utlandet", _figure("eksport", "Varer og tjenester solgt til utlandet", "mrd. kr", factor=1e-3), _figure("eksport-olje", "Olje og gass solgt til utlandet", "mrd. kr", factor=1e-3), _figure("import", "Varer og tjenester kjøpt fra utlandet", "mrd. kr", factor=1e-3)),
         _theme("morgendagen", "Det vi skal leve av", "til forskning", _figure("forskning", "Forskning og utvikling", "mrd. kr", factor=1e-3, decimals=1, note="I faste 2015-priser, både bedrifter og det offentlige. Siste år er foreløpig.")),
-        _theme("etter-oss", "De som kommer etter oss", "i arbeidsalder per 80+", _figure("yrkesaktive", "Folk fra 20 til 66 år for hver som er 80 eller eldre", "", decimals=1, ages="ratio", note="Tallene etter i år er SSBs framskriving.")),
+        _theme("etter-oss", "De som kommer etter oss", "i arbeidsalder per 80+", _figure("yrkesaktive", "Folk fra 20 til 66 år for hver som er 80 eller eldre", "", decimals=1, ages="ratio", note="Tallene etter i år er SSBs framskriving."),
+               _figure("eldre", "Folk som er 80 år eller eldre", "tusen", factor=1e-3, ages="oldest", note="Tallene etter i år er SSBs framskriving."), _figure("barn", "Barn og unge under 18 år", "tusen", factor=1e-3, ages="young", note="Tallene etter i år er SSBs framskriving."),
+               _figure("fruktbarhet", "Barn hver kvinne får i snitt", "", decimals=2, note="Samlet fruktbarhetstall. Rundt 2,1 holder folketallet oppe uten innvandring.")),
     )},
 )
 THEMES = {t["id"]: (p["id"], t) for p in PERSPECTIVES for t in p["themes"]}
@@ -108,7 +117,7 @@ def figure_rows(ssb: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _residents(ages: list[Mapping[str, Any]], what: str) -> tuple[dict[str, float], list[str]] | None:
-    """The residents on 1 January, or those of working age for each of the oldest. The second also for the years SSB projects, in its main alternative."""
+    """The residents on 1 January, those of some ages, or those of working age for each of the oldest. All but the first also for the years SSB projects, in its main alternative."""
     def count(status: str, low: int = 0, high: int | None = None) -> dict[str, int]:
         found: dict[str, int] = {}
         for r in ages:
@@ -121,7 +130,10 @@ def _residents(ages: list[Mapping[str, Any]], what: str) -> tuple[dict[str, floa
         return None
     if what == "residents":
         return dict(sorted(registered.items())), []
-    share = lambda status: {y: n / old for y, n in count(status, *WORKING).items() if (old := count(status, *OLDEST).get(y))}  # noqa: E731
+    if what == "ratio":
+        share = lambda status: {y: n / old for y, n in count(status, *WORKING).items() if (old := count(status, *OLDEST).get(y))}  # noqa: E731
+    else:
+        share = lambda status: count(status, *{"oldest": OLDEST, "young": YOUNG}[what])  # noqa: E731
     now = share("registered")
     ahead = {y: v for y, v in share("projected").items() if y > max(now)}
     return dict(sorted({**now, **ahead}.items())), sorted(ahead)
@@ -150,7 +162,7 @@ def check_tie(tie: Mapping[str, Any], laws: Mapping[str, Any], sections: Mapping
         reasons.append("section_not_in_the_law")
     elif section["status"] == "repealed":
         reasons.append("section_repealed")
-    elif tie["quote"] not in plain(section["text"] or ""):
+    elif closed_up(tie["quote"]) not in closed_up(section["text"]):
         reasons.append("words_not_there")
     return reasons
 

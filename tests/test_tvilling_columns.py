@@ -33,6 +33,7 @@ OWN = {
     "forbedring.js": {'"Steg i året"': 1, '"Vekt"': 1},
     "forbedring-sak.js": {'"Hvordan den henger sammen"': 1},
     "strommer.js": {'"Hva saken er"': 1},
+    "landet.js": {'"Bedre eller dårligere"': 1},
 }
 FOUND = {"flater.js": {'"Departement"': 1}, "strommer.js": {'"Kan angå kommuner"': 1}, "temaer.js": {'"Mulige plikter for kommuner"': 2}, "samme-tid.js": {'"Mulige plikter"': 1},
          "rader.js": {'"Endrer"': 1, '"Kan angå kommuner"': 1}, "hvem-hvor.js": {'"Brukergrupper"': 1}, "forenkling.js": {'"Hva er funnet"': 1, '"Tegn på samme regel"': 1}}
@@ -106,8 +107,9 @@ YEARS = {
         'ganger på sykehus. KI har koblet lovene til tjenestene."',
     },
     "krav.js": {
-        # the acts are read from this year on (docs/contract), the day AI wrote the rows, and the editions of the ministry's table that could not be fetched
+        # the acts are read from this year on (docs/contract), the days AI wrote the rows and the ties of the grant changes, and the editions of the ministry's table that could not be fetched
         '"30. desember 2026"',
+        '"31. desember 2026"',
         '"Krav i lov, forskrift og rundskriv, rapportering til staten, og det som er endret siden 2024."',
         '"Tabellen viser alle krav Stortinget har endret siden 2024, de nyeste først. Trykk på en stolpe i bildet for å se kravene bak den."',
         '"Tabellene for 2025 og 2026 er ikke med, fordi vi ikke har fått hentet dem."',
@@ -142,13 +144,19 @@ YEARS = {
     "kart-lag.js": {'"http://www.w3.org/2000/svg"'},
     # Statistics Norway's projection for 2040, and the population the column is named after
     "olje.js": {
-        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % over 80 år i 2040"',
+        '"2040"', '"Innbyggere 2026"', '"80 år og eldre i 2040"', '" kommuner får minst 12 % på 80 år og eldre i 2040"',
         '" kommuner blir minst 12 prosent av innbyggerne 80 år eller eldre i 2040, i SSBs hovedalternativ. I dag gjelder det "',
     },
     "rader.js": set(),
     "analyse.js": {'"http://www.w3.org/2000/svg"'}, "analyse-regne.js": set(),
     # the years Statistics Norway gives a low and a high alternative for
     "analyse-figur.js": {'"http://www.w3.org/2000/svg"', '", for 2030, 2040 og 2050. Vi har trukket rette linjer mellom dem"'},
+    "analyse-flater.js": set(),
+    # the classes of the year a rule was made, and the first and last of the three years of Statistics Norway's occupations
+    "analyse-variabler.js": {'"Før 1980"', '"1980–1999"', '"2000–2009"', '"2010–2019"', '"2020 eller senere"', '"Endring i lønnskostnad fra 2023 til 2025"'},
+    "analyse-flater-figur.js": set(),
+    "analyse-velg.js": set(),
+    "analyse-kommune.js": {'"2040"'},   # the year ahead the divisions and the questions look to
     "trykk.js": set(),
     "hvem-hvor.js": set(),
     "vindu-ramme.js": set(), "tilbake.js": set(),
@@ -164,16 +172,16 @@ YEARS = {
     "liv-hjelp.js": {f'"{law}"' for law in ("f1997-04-15-318", "f1997-04-15-320", "f1997-04-15-322", "f1997-04-18-337", "f2011-12-16-1256", "f2014-05-16-648", "f2014-06-25-865", "f2016-03-18-264")},
     "liv-sykt.js": {f'"{law}"' for law in ("l1997-02-28-19", "l2011-06-24-30", "l1999-07-02-63", "l1999-07-02-64", "f2015-06-25-793", "f2011-12-16-1256", "f2003-03-07-290")},
  "liv.js": {'"http://www.w3.org/2000/svg"'},
-    "verktoy.js": set(),
+    "verktoy.js": set(), "telling.js": set(),
     # when AI tied the services to the pages and rules and found the faults, and the year of the projection the kommuner plan for
     "kommune.js": {'"http://www.w3.org/2000/svg"', '"27. desember 2026"', '"2040"', '" % til 2040"', '"er 80 år eller eldre i 2040, "'},
     "samme-tid.js": {'"http://www.w3.org/2000/svg"'},
     # the month of KS Digital's own list, and the day AI wrote the bases to build from, said until om.json is read (issue #1421)
     "vindu-innhold.js": {'"27. desember 2026"', '"22. desember 2026"',
                          '". Kilden er KS Digitals oversikt fra august 2026. Der står hva kommunen har oppgitt for opplysninger fra Skatteetaten, ikke alle systemene den har."'},
-    # what the owner has said of the project's plan, and the name of a document
+    # what the owner has said of the project's plan, the name of a document, and when AI wrote the part about privacy
     "om.js": {
-        '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
+        '"31. desember 2026"', '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
         '"Dette er en betaversjon. Ingen jurist har kontrollert innholdet, og løsningen er ikke prøvd ut med kommuner og departementer ennå. En ferdig versjon er planlagt til andre halvår 2027."',
     },
     "lovstabel.js": {'"http://www.w3.org/2000/svg"'},
@@ -182,13 +190,15 @@ YEARS = {
         "2005-06-17-64", "2023-06-09-30", "2003-07-04-84", "2024-03-08-9", "2021-06-18-97", "2011-06-24-30", "1999-07-02-63", "1999-07-02-61", "1999-07-02-62")},
     "kart-filter.js": set(),
     "forenkling.js": {'"29. desember 2026"'},   # when AI wrote the proposals
+    # when AI wrote what the figures mean, the last year Statistics Norway projects, and the years of the pandemic, which are said to be unusual
+    "landet.js": {'"31. desember 2026"', '"http://www.w3.org/2000/svg"', '"Hvem skal gjøre jobben i 2040?"', '"2020"', '"2021"', '"Noen av tallene måles fra 2020 eller 2021. Da var det korona, og mye var uvanlig."'},
     "sprak.js": {'" (Claude Opus 5.6, December 2026). Not validated, and some texts are still in Norwegian. The Norwegian text applies."'},   # when AI translated the page
     # the same column names, and the day AI wrote the questions
     "sporsmal.js": {
         '"18–66 år i 2040"', '"28. desember 2026"', '"30. desember 2026"', '"80+ i 2026"', '"80+ i 2040"', '"Brukere til 2040"', '"Folketall til 2040"', '"Innbyggere 2026"', '"Under 18 år i 2026"', '"Under 18 år i 2040"',
     },
 }
-NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
+NUMBERS = {"pyramide.js": ["2023"], "flere-bilder.js": ["2030", "2035", "2050"], "flater.js": ["2023", "2025", "2019", "2019"], "temaer.js": ["2026", "2040"], "olje.js": ["1996"], "grunn.js": ["2014"], "analyse-variabler.js": ["1979", "1999", "2009", "2019", "1999", "2023", "2025"]}   # the year the money for Ukraine became a group of its own, the years of the goals in the climate act, the number of the petroleum law and where days are counted from
 STRING = r"\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"
 BY = 'const bY = (text) => text .replaceAll("{Y}", DATA.money.years.at(-1)) .replaceAll("{Y-1}", DATA.money.years.at(-1) - 1) .replaceAll("{EU}", () => euFrom()) .replaceAll("{ROBEK}", () => (rbOn() ? "ROBEK per " + rbOn() : "ROBEK"));'
 
@@ -607,7 +617,7 @@ def test_the_marks_get_their_models_and_dates_from_the_data():
     read, years, surfaces = (start.index(what) for what in ('[WHEN, MIXED] = madeBy("data.json services", WHEN, MIXED);', "[QS, GMAP, ASET, ASRT].forEach(fillYears);", "U = surfaces()"))
     assert start.index("ABOUT = await aboutFile; if (ABOUT?.law_read_to) setToday(ABOUT.law_read_to);") < read < years < surfaces, "the day, the marks and the years are there before the first surface"
     asked = {part for path in SRC.glob("*.js") for part in re.findall(r'madeBy\( ?"([^"]+)"', _code(path.name))}
-    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "forenkling.json proposals", "forenkling.json signs"}
+    assert asked == {"data.json services", "six.json feil", "six.json lab.laws", "six.json sim.assumptions", "six.json sol", "win.json tj.app", "win.json tj.bb", "lag-kabel.json links", "kom.json duty", "data.json occupations", "krav.json ", "krav.json g.r", "forenkling.json proposals", "forenkling.json signs"}
     if not shutil.which("node"):
         pytest.skip("no node")
     source = (SRC / "forslag.js").read_text("utf-8")
@@ -678,13 +688,15 @@ def test_a_file_that_did_not_come_is_said():
 
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
-    "krav.js": 3,
+    "analyse-flater.js": 1,   # over every report of what AI made, linked or sorted
+    "krav.js": 4,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
     "flere-valg.js": 3,
     "forenkling.js": 1,   # one function that makes the mark over the analysis and over the proposal
     "forslag.js": 4,
+    "landet.js": 1,
     "kommune.js": 12,
     "om.js": 3,
     "pyramide.js": 1,
@@ -699,7 +711,7 @@ SAID = {
     "roller.js": 4,
     "samme-tid.js": 3,
     "tilstand.js": 1,
-    "trykk.js": 2,
+    "trykk.js": 3,  # and the box of the budget posts tied to a law (issue #1309)
     "vindu-innhold.js": 7,
     "vindu-ramme.js": 2,
 }

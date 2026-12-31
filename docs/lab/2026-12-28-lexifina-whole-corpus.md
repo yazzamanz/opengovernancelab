@@ -14,7 +14,7 @@ The owner asked on 28 December 2026 why the portal used Lexifina for three laws 
 
 1. **Earlier wordings:** 29 laws instead of three. 4,114 sections can say what they said before, against 629. Eleven sections fail the check against the announcements and are held back, and eleven more because Lexifina's newest text is not today's.
 2. **Today's text:** 4,066 laws and regulations were compared section by section. No difference is a fault in our text.
-3. **The other laws:** their history can be built in part from the announcements since 2001. At least 3,660 more sections can get one earlier wording or more.
+3. **The other laws:** their history can be built in part from the announcements since 2001. For 3,803 more sections an announcement prints an earlier wording whole, before the days are checked (counted again on 31 December 2026).
 
 Programs made the comparisons. An AI (Claude Opus 5.6) read what they could not settle. No lawyer has checked it.
 
@@ -56,6 +56,10 @@ Grunnloven is in Lexifina's history and is not used. Its amendments are not anno
 
 ## 2. Today's text, section by section
 
+**The figures in this part cannot yet be remade.** The scripts that made them were not kept. The `lexifina` connector fetches 29 laws, not the whole corpus, and the rules that sorted the differences into the rows below are not in the repository. The figures are as measured on 28 December 2026.
+
+How they were made: a program held the sections with the same number in Lexifina's text (commit 3abe2340) against the text in Lovdata's packs fetched 26 December 2026. A second reader, sharing no code with the parser, held our text against Lovdata's file.
+
 Both texts come from Lovdata, so that they agree is no independent proof. A difference is still worth reading: it can be a fault in how one of us read the file. So each differing section was also held against Lovdata's own file.
 
 79,467 sections have the same words in both. 932 sections with the same number differ:
@@ -87,19 +91,23 @@ The five last ones: in markedsføringsloven § 39 and skatteforvaltningsloven §
 
 In part. The open packs start in 2001. A section can get an earlier wording only when an announcement since then printed the whole of it, either in the law's first text or in a later change.
 
+These figures are made by [`scripts/count_printed_wordings.py`](../../scripts/count_printed_wordings.py), which says what each of them counts. It was run on 31 December 2026 on Lovdata's open packs: laws in force and Norsk Lovtidend 2001-2025 as last changed 24 December 2026, and Norsk Lovtidend 2026 as last changed 31 December 2026.
+
 | Sections in force in the other laws | |
 | --- | ---: |
-| All | 22,316 |
-| Changed since 2001, by Lovdata's note | 10,244 |
-| At least one earlier wording is printed whole | 3,660 |
-| Laws with at least one such section | 346 |
+| All that have words today, without tables or pictures | 22,722 |
+| Changed by an act from 2001 or later, by Lovdata's note | 10,292 |
+| At least one earlier wording is printed whole | 3,803 |
+| Laws with at least one such section | 304 |
 
-3,660 is a floor. The program found no order it could read for 6,985 of the 21,948 changes. Many of those are acts that print a whole chapter, or change one word in a long list of sections.
+The count is made before the days are checked, so it is not what a page can show: with the days checked, 1,884 sections had an earlier wording ([the note on that](2026-12-28-earlier-wordings-from-lovtidend.md), 28 December 2026). The program found no order it could read for 3,938 of the 21,702 changes. Another 251 changes are by acts that are not in the packs read.
+
+The first count, on 28 December 2026, gave 22,316, 10,244, 3,660 and 346, and no order read for 6,985 of 21,948 changes. Its script was not kept, so why the two differ cannot be said.
 
 | Way | For | Against |
 | --- | --- | --- |
-| **First only the wordings an act prints whole (recommended)** | No text is made up of parts. 4,272 earlier wordings at least. The day comes from Lovdata's note. | Gaps in time, which the page must name |
-| Also work out the wordings between them | 6,449 at least | Applying a change is harder than checking one, and nobody has a key to hold it against outside the 29 laws |
+| **First only the wordings an act prints whole (recommended)** | No text is made up of parts. 4,361 earlier wordings printed whole, before the days are checked. The day comes from Lovdata's note. | Gaps in time, which the page must name |
+| Also work out the wordings between them | 6,449 in the first count, which cannot be remade | Applying a change is harder than checking one, and nobody has a key to hold it against outside the 29 laws |
 | Ask Lexifina to do more laws | They know the work | We would depend on a small project, and nobody has asked them |
 
 The 29 laws are the test for the first way: what the program builds for them must be the same as Lexifina's checked versions. The sections of laws in force before 2001 that have changed once, in parts, cannot get their old wording from these packs at all.
@@ -110,4 +118,4 @@ Regulations were not counted. This is the next step in issue #578.
 
 - The check says that a wording follows from the act. It does not say that the act's day is right where Lovdata's note gives no day (664 changes).
 - The 89 changes an AI read are marked on the page and in the data.
-- The scripts for the comparison in part 2 and the count in part 3 were made for this note and are not in the repository.
+- The scripts for the comparison in part 2 are not in the repository, and its figures cannot yet be remade. The count in part 3 can, but for the 6,449 in the table of ways.

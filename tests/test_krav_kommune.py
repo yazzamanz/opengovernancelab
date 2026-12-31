@@ -178,7 +178,7 @@ def test_figures_that_did_not_come_are_said_not_to_have_come():
 
 def test_the_block_stands_only_with_one_kommune_and_says_no_saving():
     code = _krav()
-    assert "    lk ? kravKom(lk, up, ownN) : null," in code
+    assert "    ...(lk ? [kravKom(lk, up, ownN)] : [])," in code
     block = code[code.index("const KRKNO"): code.index("/* The same sum in short")]
     assert "spare" not in block.lower() and "besparelse" not in block.lower()
     assert "krn(Math.abs(v) * 1000)" in block, "amounts are the annex's own, in 1,000 kroner"

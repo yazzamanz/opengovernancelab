@@ -26,7 +26,7 @@ from typing import Any
 from ogl_ontology.services.build_basis import BASIS, PLACES, SOLUTION, bases_of, check_basis, check_solutions, duty_sentences, quotes, solutions_of
 
 from ..build import Build
-from ..modeltext import says_model_and_day
+from ..modeltext import closed_up, says_model_and_day
 from ..tables import Column, Table
 from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of, sources_of
 
@@ -120,14 +120,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         for q in cited:
             places = by_number.get((q["document_id"], q["section"].replace(" ", "").lower()), [])
             # The number may stand more than once in a document (an annex starts again); the quote says which one is meant.
-            at = next((p for p in places if q["quote"] in texts[p]), None)
+            at = next((p for p in places if closed_up(q["quote"]) in closed_up(texts[p])), None)
             if at is None:
                 lost.append(q)
                 continue
-            quoted.setdefault(at, []).append(" ".join(q["quote"].split()))
+            quoted.setdefault(at, []).append(closed_up(q["quote"]))
             if at not in sections:
                 sections.append(at)
-        not_placed = [{"section_id": at, "sentence": s} for at, held in quoted.items() for s in duty_sentences(texts[at]) if not any(h in s or s in h for h in held)]
+        not_placed = [{"section_id": at, "sentence": s} for at, held in quoted.items() for s in duty_sentences(texts[at]) if not any(h in closed_up(s) or closed_up(s) in h for h in held)]
         regulations = sorted({d for s in own for d in issued.get(s, ())} | {stands_in[s] for s in own if stands_in[s].startswith("forskrift:")})
         functions = [{"code": c, "label": figures[c]["label"], "year": figures[c]["year"], "net_operating_expenditure": figures[c]["net_operating_expenditure"], "source_url": figures[c]["source_url"]}
                      for c in service["kostra_functions"] if c in figures and figures[c]["net_operating_expenditure"] is not None]

@@ -1,0 +1,398 @@
+{
+ "a shed someone lives in is exempt": [
+  "(\"dwelling_use\", \"is\", False), (\"area\", \"max\", \"exempt_shed_area\")",
+  "(\"area\", \"max\", \"exempt_shed_area\")"
+ ],
+ "a size on the limit is too big": [
+  "(size > limit) if how == \"max\"",
+  "(size >= limit) if how == \"max\""
+ ],
+ "a distance on the limit is too short": [
+  "else (size < limit)",
+  "else (size <= limit)"
+ ],
+ "a wall on the border may be ten metres": [
+  "(\"length\", \"max\", \"screen_short\")",
+  "(\"length\", \"max\", \"screen_long\")"
+ ],
+ "solar panels in a town may be fifty square metres": [
+  "\"spread\": \"solar_ground_spread\", \"dense\": \"solar_ground_dense\"",
+  "\"spread\": \"solar_ground_spread\", \"dense\": \"solar_ground_spread\""
+ ],
+ "the plan is not looked at when no application is needed": [
+  "given[\"plan\"] == \"not_in_line\"",
+  "given[\"plan\"] == \"not_in_line\" and way != \"exempt\""
+ ],
+ "an unclear plan is answered by the system": [
+  "way == \"person\" or needs is None else",
+  "way == \"person\" else"
+ ],
+ "a finished extension is not reported": [
+  "REPORTED = (\"shed\", \"extension\", \"farm_building\")",
+  "REPORTED = (\"shed\", \"farm_building\")"
+ ],
+ "the owner may build a small house with a chimney": [
+  "\n                        (\"chimney\", \"is\", False)",
+  ""
+ ],
+ "a new house needs no firms": [
+  "FIRMS = (\"new_dwelling\", \"chimney\", \"structural_change\")",
+  "FIRMS = (\"chimney\", \"structural_change\")"
+ ],
+ "a tent may stand for two years unasked": [
+  "int(_number(basis, \"temporary_exempt_months\"))",
+  "12 * int(_number(basis, \"temporary_alone_years\"))"
+ ],
+ "other small works go straight to firms": [
+  "way, unknown = \"person\", []",
+  "way, unknown = \"firms\", []"
+ ],
+ "the conference has no shorter deadline after a fire": [
+  "_days(basis, \"conference_fire_days\")",
+  "_days(basis, \"conference_days\")"
+ ],
+ "neighbours are told about work inside": [
+  "not (given[\"only_inside\"] or ",
+  "not ("
+ ],
+ "a plan that is not detailed replaces the notice": [
+  "given[\"told_with_plan\"] is not None and given[\"plan_is_detailed\"] and",
+  "given[\"told_with_plan\"] is not None and"
+ ],
+ "the neighbours' time runs before the drawings are ready": [
+  "max(sent, ready) + _weeks",
+  "sent + _weeks"
+ ],
+ "the application may go on the neighbours' last day": [
+  "\"must_wait\": applied <= reply_by",
+  "\"must_wait\": applied < reply_by"
+ ],
+ "an old notice is good enough": [
+  "applied > _months(sent, 12 *",
+  "applied > _months(sent, 24 *"
+ ],
+ "remarks from neighbours need no answer": [
+  "needed += [\"answer_to_remarks\"]",
+  "needed += []"
+ ],
+ "nobody tells those with a mortgage": [
+  "needed += [\"creditors_told\"]",
+  "needed += []"
+ ],
+ "the clock starts without a site plan": [
+  "FUNDAMENTAL = (\"site_plan\", \"drawings\"",
+  "FUNDAMENTAL = (\"drawings\""
+ ],
+ "a small defect stops the clock from starting": [
+  "\"does_not_start\" if set(missing) & set(FUNDAMENTAL) else \"starts_and_pauses\"",
+  "\"does_not_start\""
+ ],
+ "the interim reply is due a month too late": [
+  "_months(day, int(_number(basis, \"interim_months\")))",
+  "_months(day, 1 + int(_number(basis, \"interim_months\")))"
+ ],
+ "remarks count when the owner applies alone": [
+  "given[\"by_firms\"] and given[\"remarks\"]",
+  "given[\"remarks\"]"
+ ],
+ "a frame permit has three weeks": [
+  "asked in (\"frame\", \"dispensation_only\")",
+  "asked in (\"dispensation_only\",)"
+ ],
+ "another authority does not matter for the deadline": [
+  "given[\"in_line\"] is False or given[\"other_authority\"] or remarks_count",
+  "given[\"in_line\"] is False or remarks_count"
+ ],
+ "a late final certificate counts as given": [
+  "\"if_late\": \"may_use\"",
+  "\"if_late\": \"permit_counts_as_given\""
+ ],
+ "days are counted twice": [
+  "ends - max(begins, counted_to)",
+  "ends - begins"
+ ],
+ "every hearing stops the clock": [
+  "stop[\"why\"] == \"authorities\" and not given[\"plan_dispensation\"]",
+  "False"
+ ],
+ "a question after the deadline gives more time": [
+  "if begins > _working_day(due):",
+  "if False:"
+ ],
+ "a message after the deadline extends it": [
+  "_day(longer[\"told_on\"]) <= due and _day(longer[\"to\"]) > due",
+  "_day(longer[\"to\"]) > due"
+ ],
+ "a week begun does not count": [
+  "-(-late // 7)",
+  "late // 7"
+ ],
+ "more than the fee is paid back": [
+  "min(_number(basis, \"refund_percent\") * weeks, Fraction(100))",
+  "_number(basis, \"refund_percent\") * weeks"
+ ],
+ "a late three-week case gives money back": [
+  " and given[\"if_late\"] == \"fee_back\" else 0",
+  " else 0"
+ ],
+ "silence counts as consent": [
+  "(not given[\"consent_needed\"] and _day(given[\"day\"]) > answer_by)",
+  "_day(given[\"day\"]) > answer_by"
+ ],
+ "an authority gets more time after its deadline": [
+  "if longer and _day(longer[\"told_on\"]) <= answer_by:",
+  "if longer:"
+ ],
+ "a house from 1850 is sent to heritage": [
+  "given[\"built\"] < _number(basis, \"old_building_year\")",
+  "given[\"built\"] <= _number(basis, \"old_building_year\")"
+ ],
+ "an application is turned away while the land court has the case": [
+  " and not given[\"before_land_court\"]",
+  ""
+ ],
+ "a late kommune may use the new plan": [
+  "held = late and",
+  "held = False and"
+ ],
+ "a state plan is held back too": [
+  " and not given[\"state_or_regional_plan\"]",
+  ""
+ ],
+ "an old private plan is not looked through": [
+  "old = given[\"private_plan_adopted\"] is not None",
+  "old = False"
+ ],
+ "the line in the plan is not used by the sea": [
+  "_number(basis, \"shore_metres\") if given[\"plan_line\"] is None else Fraction(str(given[\"plan_line\"]))",
+  "_number(basis, \"shore_metres\")"
+ ],
+ "half the height is forgotten": [
+  "max(half, _number(basis, \"distance_minimum\"))",
+  "_number(basis, \"distance_minimum\")"
+ ],
+ "any garage may stand on the border": [
+  "given[\"garage_or_shed\"] and Fraction(str(given[\"area\"])) <= _number(basis, \"near_border_area\")",
+  "given[\"garage_or_shed\"]"
+ ],
+ "consent sets the plan aside": [
+  "elif given[\"plan_distance\"] is not None:",
+  "elif False:"
+ ],
+ "one height over the limit is enough": [
+  "\"needs_plan\" if all(high)",
+  "\"needs_plan\" if any(high)"
+ ],
+ "rules on procedure can be set aside": [
+  "(\"procedure\", \"chapter_17\", \"chapter_12a\")",
+  "(\"chapter_17\", \"chapter_12a\")"
+ ],
+ "the authorities are not heard about the shore": [
+  "(\"plan\", \"plan_duty\", \"shore\")",
+  "(\"plan\", \"plan_duty\")"
+ ],
+ "gains alone are enough for a dispensation": [
+  "judged == (False, True)",
+  "judged[1]"
+ ],
+ "a dispensation nobody has judged is refused": [
+  "if missing or None in judged:",
+  "if missing:"
+ ],
+ "a ban works without a warning": [
+  "return {\"stops_the_application\": warned and ",
+  "return {\"stops_the_application\": "
+ ],
+ "the letter forgets the neighbours' remarks": [
+  "needed += [\"view_on_remarks\"]",
+  "needed += []"
+ ],
+ "work starts with an open condition": [
+  "needed = (\"frame_conditions_met\", ",
+  "needed = ("
+ ],
+ "a permit lives on though the work began too late": [
+  "if begun is None or _day(begun) > begin_by:",
+  "if begun is None:"
+ ],
+ "a long stop does not matter": [
+  "\"valid\": _day(given[\"day\"]) <= pause_to",
+  "\"valid\": True"
+ ],
+ "buildings from before 1998 get a certificate": [
+  "given[\"permit_applied\"] < \"1998-01-01\"",
+  "given[\"permit_applied\"] < \"1997-01-01\""
+ ],
+ "the climate account is asked for before the new year": [
+  " and given[\"day\"] >= \"2027-01-01\"",
+  ""
+ ],
+ "the old rules may be chosen for ever": [
+  " and given[\"permit_applied\"] < \"2027-07-01\"",
+  ""
+ ],
+ "tearing down has the same waste limit as building": [
+  "\"waste_new_area\" if given[\"work\"] == \"new\" else \"waste_change_area\"",
+  "\"waste_new_area\""
+ ],
+ "much waste from a small job needs no plan": [
+  " or Fraction(str(given[\"tonnes\"])) > _number(basis, \"waste_tonnes\")",
+  ""
+ ],
+ "the system says yes to use before all is done": [
+  "\"system\" if missing else \"person\"",
+  "\"system\""
+ ],
+ "a building may be unsafe for a long time": [
+  " or _day(given[\"safe_on\"]) > _day(given[\"applied\"]) + _days(basis, \"safety_days\")",
+  ""
+ ],
+ "a deadline to complain ends on a day off": [
+  "last = _working_day(last)",
+  "last = last"
+ ],
+ "the three months count after a no too": [
+  "given[\"who\"] == \"other\" and given[\"outcome\"] == \"yes\"",
+  "given[\"who\"] == \"other\""
+ ],
+ "a very late complaint goes to a person": [
+  "\"reject\" if sent > _months(decided, 12) else \"person\"",
+  "\"person\""
+ ],
+ "a case on hold has the usual deadline": [
+  "_weeks(basis, \"appeal_hold_weeks\")",
+  "_weeks(basis, \"appeal_weeks\")"
+ ],
+ "a firm gets one week to answer": [
+  "day + _weeks(basis, \"firm_answer_weeks\")",
+  "day + timedelta(weeks=1)"
+ ],
+ "the kommune gets twelve weeks for a complaint": [
+  "_weeks(basis, \"complaint_prepare_weeks\")",
+  "_weeks(basis, \"appeal_weeks\")"
+ ],
+ "the kommune's deadline ends on a day off": [
+  "counted_to = max(counted_to, ends)\n    return _working_day(due)",
+  "counted_to = max(counted_to, ends)\n    return due"
+ ],
+ "a question sent on the day off saves nothing": [
+  "if begins > _working_day(due):   #",
+  "if begins > due:   #"
+ ],
+ "a question sent on the day off counts from the old day": [
+  "                due = _working_day(due)\n",
+  "                pass\n"
+ ],
+ "an authority's deadline ends on a day off": [
+  "answer_by = _working_day(_day(given[\"sent\"]) + _weeks(basis, \"authority_weeks\"))",
+  "answer_by = _day(given[\"sent\"]) + _weeks(basis, \"authority_weeks\")"
+ ],
+ "an authority's longer deadline ends on a day off": [
+  "max(answer_by, _working_day(_day(longer[\"to\"])))",
+  "max(answer_by, _day(longer[\"to\"]))"
+ ],
+ "an authority's longer deadline may be shorter": [
+  "max(answer_by, _working_day(_day(longer[\"to\"])))",
+  "_working_day(_day(longer[\"to\"]))"
+ ],
+ "the conference must be held on a day off": [
+  "_working_day(day + _days(basis, \"conference_days\"))",
+  "day + _days(basis, \"conference_days\")"
+ ],
+ "the conference after a fire must be held on a day off": [
+  "_working_day(day + _days(basis, \"conference_fire_days\"))",
+  "day + _days(basis, \"conference_fire_days\")"
+ ],
+ "a complaint must be sent on on a day off": [
+  "_working_day(day + _weeks(basis, \"complaint_prepare_weeks\"))",
+  "day + _weeks(basis, \"complaint_prepare_weeks\")"
+ ],
+ "a complaint must be decided on a day off": [
+  "_working_day(day + _weeks(basis, \"appeal_weeks\"))",
+  "day + _weeks(basis, \"appeal_weeks\")"
+ ],
+ "a complaint on hold must be decided on a day off": [
+  "_working_day(day + _weeks(basis, \"appeal_hold_weeks\"))",
+  "day + _weeks(basis, \"appeal_hold_weeks\")"
+ ],
+ "the owner's deadline to report is moved": [
+  "\"report_exempt_building\": lambda: day + _weeks(basis, \"report_weeks\")",
+  "\"report_exempt_building\": lambda: _working_day(day + _weeks(basis, \"report_weeks\"))"
+ ],
+ "the firm's deadline to answer is moved": [
+  "lambda: day + _weeks(basis, \"firm_answer_weeks\")",
+  "lambda: _working_day(day + _weeks(basis, \"firm_answer_weeks\"))"
+ ],
+ "an agreed day is moved": [
+  "return {\"due\": agreed, \"state\": \"agreed\"}",
+  "return {\"due\": _working_day(_day(agreed)).isoformat(), \"state\": \"agreed\"}"
+ ],
+ "an agreement can give less time": [
+  "if agreed and (due is None or _day(agreed) > due):",
+  "if agreed:"
+ ],
+ "a new deadline can be shorter": [
+  " and _day(longer[\"to\"]) > due:",
+  ":"
+ ],
+ "days used after an extension are lost": [
+  "if told_on is None or begins > told_on:",
+  "if told_on is None:"
+ ],
+ "days used before an extension are added to it": [
+  "if told_on is None or begins > told_on:",
+  "if True:"
+ ],
+ "a case in line with nothing sure waits for a person though another authority decides": [
+  "if given[\"in_line\"] is False or given[\"other_authority\"] or remarks_count:",
+  "if given[\"in_line\"] is False or (given[\"in_line\"] and (given[\"other_authority\"] or remarks_count)):"
+ ],
+ "a low terrace on the ground must be applied for": [
+  "(\"height\", \"max\", \"terrace_ground_height\"), (\"roofed\", \"is\", False)",
+  "(\"height\", \"max\", \"terrace_ground_height\"), (\"attached\", \"is\", True), (\"roofed\", \"is\", False)"
+ ],
+ "a low terrace may have a roof": [
+  "(\"height\", \"max\", \"terrace_ground_height\"), (\"roofed\", \"is\", False)",
+  "(\"height\", \"max\", \"terrace_ground_height\"),"
+ ],
+ "solar panels on any roof are exempt": [
+  "(((\"small_house\", \"is\", True), (\"follows_roof\"",
+  "(((\"follows_roof\""
+ ],
+ "solar panels on any wall are exempt": [
+  "(((\"small_house\", \"is\", True), (\"area\"",
+  "(((\"area\""
+ ],
+ "any building may be insulated": [
+  "(((\"small_house\", \"is\", True), (\"centimetres\"",
+  "(((\"centimetres\""
+ ],
+ "solar panels on a roof may break a fire wall": [
+  "(\"follows_roof\", \"is\", True), (\"breaks_fire_wall\", \"is\", False)",
+  "(\"follows_roof\", \"is\", True)"
+ ],
+ "solar panels on a wall may break a fire wall": [
+  "(\"flat_on_wall\", \"is\", True), (\"breaks_fire_wall\", \"is\", False)",
+  "(\"flat_on_wall\", \"is\", True)"
+ ],
+ "moving solar panels are exempt": [
+  "(\"built_property\", \"is\", True), (\"fixed\", \"is\", True)",
+  "(\"built_property\", \"is\", True)"
+ ],
+ "a low fill over a large area is exempt": [
+  "(\"border\", \"min\", \"exempt_near_border\"), (\"large_terrain_change\", \"is\", False)),\n    \"solar",
+  "(\"border\", \"min\", \"exempt_near_border\")),\n    \"solar"
+ ],
+ "a solid fence by the road is exempt": [
+  "(\"height\", \"max\", \"road_fence_height\"), (\"solid\", \"is\", False)",
+  "(\"height\", \"max\", \"road_fence_height\"),"
+ ],
+ "screens in a row are exempt": [
+  "(\"several\", \"is\", False))),\n    \"road",
+  ")),\n    \"road"
+ ],
+ "the kind of area need not be known": [
+  "            if value is None:",
+  "            if value is None and how != \"known\":"
+ ]
+}
