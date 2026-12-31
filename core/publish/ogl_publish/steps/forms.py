@@ -92,6 +92,8 @@ FORM_LINK = Table(
                "null when there is nothing to compare. It marks and decides nothing: the register may have the wrong code or the wrong title, or only a misspelt one"),
         Column("may_be_a_span", "boolean", nullable=False, description="the reference is or may be a span of sections, which is not expanded"),
         Column("target_url", description="the address on lovdata.no the register writes or that follows from its date code; for a person to open"),
+        Column("date_code_as_written", description="the register's date code for the law or regulation (LOV-…, FOR-…), as written; null where it gives none"),
+        Column("regulation_with_the_same_number", description="where the code says law and no current law has its number: the central regulation that has it. The link still follows the code"),
     ))
 
 TABLES = (FORM, FORM_LINK)
@@ -178,6 +180,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "reference_as_written": link.get("reference_as_written"), "title_as_written": link.get("title_as_written"),
             "title_names_another_document": link.get("title_as_written_names_another_document"),
             "may_be_a_span": bool(link.get("reference_may_be_a_span")), "target_url": link.get("target_url"),
+            "date_code_as_written": link.get("date_code_as_written"), "regulation_with_the_same_number": (link.get("regulation_with_the_same_number") or {}).get("id"),
         })
     stated, landing = Counter(r["form_id"] for r in rows), Counter(r["form_id"] for r in rows if r["to_id"])
     build.add(FORM, ({

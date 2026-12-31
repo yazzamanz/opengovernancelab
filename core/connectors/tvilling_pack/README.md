@@ -20,7 +20,7 @@ Give the folder (not committed) to `python -m ogl_publish export … --tvilling-
 | SSB 10826, 05854 | The bydeler of the four largest cities: residents by age since 2016; median income, debt and wealth. |
 | SSB 04362 and Kartverket, grunnkretser | The smallest areas SSB counts people in, with their borders. |
 | SSB Klass 112, 131, 103 | The KOSTRA groups, earlier names of kommuner, and which bydel a grunnkrets is in. |
-| SSB 08307, 14489, 14092, 14093, 07326 | Electricity made and used, by year and by price area; farmed salmon until the series stops in 2019. |
+| SSB 08307, 14489, 14091, 14092, 14093, 07326 | Electricity made and used, by year and by price area, and what is lost in the grid in the whole country; farmed salmon until the series stops in 2019. |
 | SSB 14740, 06913, 07902, 10325, 06990, 09203, 05540, 03781, 08145, 11828, 13086, 11742, 11730, 14787, 14070, 13826, 06071, 05854, 10914, 11628, 14821, 05742, 13702, 06726, 14454, 09659, 09660, 05703, 06683, 13586 | A life by age, and how many each life event happens to in a year (`life.json`, `folk30.json`). |
 | SSB, table 1 of «Negative livshendelser: hvem rammes mest?» | How many say that something hard happened to them in the last twelve months, in 2020 and 2021. |
 | SSB 13762, 13790, 14597, 13765, 13793, 14616, 13768, 13796, 14619, 13767, 13795, 14618, 13766, 13794, 14617 | The quality of life since 2020, by side of life and group (`qol.json`). |

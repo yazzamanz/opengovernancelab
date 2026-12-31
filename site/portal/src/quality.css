@@ -1,0 +1,6 @@
+  /* How people have it (issue #1276): SSB's figure says "Fakta fra SSB" with a solid border, our reckoning "Regnet ut av oss" with a dashed one, and AI's proposal stands in its KI box. Words first, never colour alone. */
+  .q-part .q-tag { background: none; color: var(--ink); border: 1px solid var(--ink); } .q-part .q-ours { border-style: dashed; border-color: var(--soft); }
+  .q-summary { border-left: 4px solid var(--accent); padding: 4px 16px; margin: 12px 0 20px; } .q-summary ul { margin: 6px 0; padding-left: 20px; } .q-summary li + li { margin-top: 6px; }
+  .q-wrap { overflow-x: auto; margin: 8px 0; } .q-table caption { overflow-wrap: anywhere; }
+  @media (min-width: 46rem) { .q-table { min-width: 34rem; } .q-table td { white-space: nowrap; } .q-table th[scope="row"] { min-width: 12rem; } }
+  .q-groups { padding-left: 20px; } .q-groups li + li { margin-top: 8px; } .q-years { margin: 6px 0; } .q-tie { margin: 18px 0 26px; } .q-limits { margin-top: 20px; }

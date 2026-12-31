@@ -141,7 +141,7 @@ WORDS = _between(_text("pyramide.js"), "/* A choice in the picture that a link",
 
 def _menu(steps: str) -> dict:
     got = _run(ROWS.replace("const $ = () =>", "let $ = () =>") + PICTURE + """
-const nf = (n) => String(n), fltOn = () => [], fOf = () => null, focus = () => [], FN = {}, ico = () => "i",
+const nf = (n) => String(n), isAna = () => false, fltOn = () => [], fOf = () => null, focus = () => [], FN = {}, ico = () => "i",
   el = (t, o, ...k) => ({ t, o, k: k.flat() }), p = { replaceChildren: (...k) => (p.k = k.filter(Boolean)), hidePopover: () => {} },
   sent = [], share = (o, name, words, n) => sent.push({ o, words, n }), viewNow = (only) => ({ i: A.id, s: {}, ...(PK?.how ? { p: PK.how } : {}) });
 $ = () => p;

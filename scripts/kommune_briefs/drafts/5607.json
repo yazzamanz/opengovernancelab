@@ -36,7 +36,7 @@
   },
   {
    "kind": "analyse",
-   "text": "SSB venter både flere over 80 år og flere små barn fram til 2030. Dere møter dette nesten uten sparepenger.",
+   "text": "SSB venter både flere på 80 år og eldre og flere små barn fram til 2030. Dere møter dette nesten uten sparepenger.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -141,7 +141,7 @@
   {
    "title": "Flere får hjelp hjemme, færre årsverk har helsefag",
    "kind": "analyse",
-   "text": "En større andel over 80 år bruker hjemmetjenester enn i landet, og en mindre andel bor på institusjon. En mindre del av årsverkene har helsefaglig utdanning. Revisjonen fikk høre at mangel på sykepleiere ga mer overtid og dyr innleie.",
+   "text": "En større andel på 80 år og eldre bruker hjemmetjenester enn i landet, og en mindre andel bor på institusjon. En mindre del av årsverkene har helsefaglig utdanning. Revisjonen fikk høre at mangel på sykepleiere ga mer overtid og dyr innleie.",
    "facts": [
     "hjemme",
     "inst",
@@ -152,7 +152,7 @@
   {
    "title": "Flere eldre ventes, og bufferen er nesten tom",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Etter vår utregning blir omsorgen da {omsorg:add:2030} dyrere, hvis SSB får rett og hver eldre koster det samme som i dag.",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Etter vår utregning blir omsorgen da {omsorg:add:2030} dyrere, hvis SSB får rett og hver eldre koster det samme som i dag.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -210,7 +210,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år. SSB venter {per80:2030} i 2030 og {per80:2040} i 2040. Tallet på folk i arbeid ventes å falle mye mer enn kommunens behov for ansatte.",
+    "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. SSB venter {per80:2030} i 2030 og {per80:2040} i 2040. Tallet på folk i arbeid ventes å falle mye mer enn kommunens behov for ansatte.",
     "facts": [
      "per80:2026",
      "per80:2030",

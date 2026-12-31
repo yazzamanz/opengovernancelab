@@ -41,15 +41,15 @@ def test_each_row_ends_with_the_title_of_the_act_and_the_parts_in_lovdatas_words
         row("law:2026-06-19-41", None, [part("§ 43", title="§ 43"), part("II. Felles regler", stands_under="chapter", title="Ikke en paragraf")]),
     ]))
     assert got[0] == [day("2027-01-01"), 0, "law:2026-06-19-40", ["add", "change"], "2027-01-01", ACT,
-                      [["§ 5-4", "Virksomhet i filial", ["change"]], ["§ 14-2", "Beregningsgrunnlag", ["add", "change"]]]]
+                      [["§ 5-4", "Virksomhet i filial", ["change"]], ["§ 14-2", "Beregningsgrunnlag", ["add", "change"]]], []]
     assert got[0][:5] == [day("2027-01-01"), 0, "law:2026-06-19-40", ["add", "change"], "2027-01-01"], "the first five fields are as before, so the page reads them as before"
-    assert got[1][5:] == ["", [["§ 43", None, ["change"]], ["II. Felles regler", None, ["change"]]]], "no title is made up: a section named by its number alone, and a chapter, have none"
+    assert got[1][5:] == ["", [["§ 43", None, ["change"]], ["II. Felles regler", None, ["change"]]], []], "no title is made up: a section named by its number alone, and a chapter, have none"
     assert got[0][6] != got[1][6]
 
 
 def test_a_header_that_names_no_part_has_an_empty_list_and_nothing_guessed(tmp_path: Path):
     got = rules.coming(build(tmp_path, [row(None, None, [part(None, stands_under="header", change="starts")], document_id="forskrift:2026-12-18-3110")]))
-    assert got == [[day("2027-01-01"), 1, "", ["starts"], "2027-01-01", "", []]]
+    assert got == [[day("2027-01-01"), 1, "", ["starts"], "2027-01-01", "", [], []]]
 
 
 def _run(script: str) -> Any:
@@ -80,3 +80,46 @@ console.log(JSON.stringify([secsShort(many), secsLong(many), secsShort(none), se
             '["Paragrafer", secsLong(r)]') in code, "an act without a title is one the packs do not hold; Lovdata's note is not said to leave it out"
     assert "Ikke oppgitt i Lovdatas notat" not in code
     assert '"Paragrafer"' in _between("sporsmal.js", 't: "Hva begynner å gjelde 1. januar?"', "act: [")
+
+
+def test_a_row_says_how_lovdata_writes_of_the_day(tmp_path: Path):
+    got = rules.coming(build(tmp_path, [row("forskrift:2026-12-21-3194", None, [{**part("§ 5-3-2"), "timing": "effect"}, {**part("§ 8-10-1"), "timing": "effect"}])]))
+    assert got[0][7] == ["effect"]
+
+
+NEXT = _between("vindu.js", "  // An act as Lovdata writes it", "  dn = (s)").strip().rstrip(",") + ";\n"
+
+
+def test_the_day_of_the_next_change_says_what_changes_and_where_lovdata_has_it():
+    """The owner on 30 December 2026: a column of days alone was read as the days we changed something here."""
+    got = _run("const nf = String, M = ['januar'], lawN2 = (n) => n, hrefs = (d) => [null, 'https://lovdata.no/dokument/NL/lov/' + d[4]];\nlet DATA;\nconst " + NEXT.split("\n", 1)[1]
+               + _between("kommune.js", "function nextOf(", "const nextSay = ") + """
+const docs = [["Domstolloven", 0, 0, 0, "1915-08-13-5"], ["Fiskeforskriften", 1, 0, 0, "2025-12-08-2458"], ["Veglova", 0, 0, 0, "1963-06-21-23"]],
+  act = "law:2026-06-19-48", one = (doc, kinds, parts, how = ["in_force"], by = act) => [9, doc, by, kinds, "2027-01-01", by && "Lov om endringer", parts.map((p) => [p, null]), how],
+  say = (coming, L, own, only) => { DATA = { docs, coming }; const w = nextOf(L, 9, own, only); return w && [w.name, w.what, w.url, w.from]; };
+console.log(JSON.stringify([
+  say([one(0, ["change"], ["Kapittel 3", "§ 70", "§ 71"])], [0], 1),
+  say([one(1, ["ends"], [], ["in_force"], "")], [1], 1),
+  say([one(0, ["repeal"], ["§ 70"]), one(2, ["change"], ["§ 52"])], [0, 2]),
+  say([one(0, ["add", "change"], ["§ 70"], ["effect"])], [0], 1),
+  say([one(0, ["change"], ["§ 1"]), one(0, ["add"], ["§ 2"], ["in_force"], "law:2026-06-19-41")], [0], 1, "law:2026-06-19-41"),
+  say([one(0, ["ends"], ["§ 9"])], [0], 1),
+  say([one(0, ["change"], ["§ 1"])], [2], 1),
+]));
+""")
+    lti = "https://lovdata.no/dokument/LTI/lov/2026-06-19-48"
+    assert got == [
+        ["", "§ 70, § 71 og 1 til endres", lti, "Lov om endringer"],
+        ["", "Siste dag den gjelder", "https://lovdata.no/dokument/NL/lov/2025-12-08-2458", ""],
+        ["Domstolloven", "§ 70 oppheves, og 1 regel til", lti, "Lov om endringer"],
+        ["", "§ 70 får virkning", lti, "Lov om endringer"],
+        ["", "§ 2 kommer til", "https://lovdata.no/dokument/LTI/lov/2026-06-19-41", "Lov om endringer"],
+        ["", "Siste dag for § 9", lti, "Lov om endringer"],
+        None,
+    ]
+
+
+def test_both_tables_show_what_changes_under_the_day():
+    for name in ("rader.js", "samme-tid.js"):
+        code = (SRC / name).read_text("utf-8")
+        assert "tip: NEXTTIP," in code and "nextWhat: (r) => r.nextWhat?.()," in code and code.count("return nextOf(") == 3, name

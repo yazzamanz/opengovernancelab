@@ -149,7 +149,7 @@ const lkOld = (g) =>
       ? el(
           "p",
           {},
-          "Få over 80 år svarer, og de som bor på sykehjem, blir ikke spurt. SSB sier at tallet ikke gjelder for alle eldre. ",
+          "Få på 80 år og eldre svarer, og de som bor på sykehjem, blir ikke spurt. SSB sier at tallet ikke gjelder for alle eldre. ",
           out(LKA, "SSB forklarer"),
         )
       : null,

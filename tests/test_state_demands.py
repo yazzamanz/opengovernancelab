@@ -199,3 +199,70 @@ def test_a_duty_a_program_found_says_so_where_it_stands():
     assert "prog: !ai," in code[code.index("...KRAV.p.map("): code.index("...KRAV.c.map(")]
     assert '["Funnet av", r.prog ? "et program. Ikke validert" : null]' in code
     assert "Paragrafer der et program eller KI har funnet en mulig plikt for kommunen. Ikke validert." in code
+
+
+# What a row of the ministry's table is about (issue #1269): a model's ties, one line for every row, in a file of their own.
+TIES = [json.loads(line) for line in (ROOT / "core/publish/drafts/grant_change_ties.jsonl").read_text("utf-8").splitlines()]
+WORDS = {(CHANGES["about"]["year"], n): r[0] for n, r in enumerate(CHANGES["rows"], 1)}
+
+
+def test_every_row_of_the_table_has_one_tie_line_marked_and_without_an_amount():
+    assert {(t["year"], t["ordinal"]) for t in TIES} == set(WORDS) and len(TIES) == len(WORDS) == len({t["id"] for t in TIES})
+    assert {t["id"]: f for t in TIES if (f := statedemands.tie_faults(t, WORDS))} == {}
+    assert {t["review_status"] for t in TIES} == {"unreviewed"} and all(t["generated_by"]["model"] and t["generated_by"]["version"] for t in TIES)
+    assert Counter(t["tie"] for t in TIES) == {"none": 20, "section": 5, "act": 1, "law": 1}
+    assert not any("kommuner" in t or "fylkeskommuner" in t or re.search(r"kroner|million|\d+ ?000", t["why_nb"]) for t in TIES), "the amounts come from the ministry's table, never from a draft"
+
+
+@pytest.mark.parametrize(("change", "says"), [({"words": "Plikt til å dele personopplysningar ved skulebytte"}, "row"), ({"ordinal": 99}, "row"), ({"tie": "maybe"}, "tie"), ({"quote": None}, "fields"), ({"act": "2026-06-19-59"}, "fields"),
+                                              ({"named_nb": "står ikke i raden"}, "named_nb"), ({"why_nb": "En innsparing for kommunene."}, "why_nb"), ({"section": "§ 25-1"}, "section")])
+def test_a_tie_that_says_more_than_its_row_is_named(change: dict, says: str):
+    section = next(t for t in TIES if t["tie"] == "section")
+    assert statedemands.tie_faults({**section, **change}, WORDS) == [says]
+    assert statedemands.tie_faults({**section, "kommuner": 3028}, WORDS) == ["fields: kommuner"]
+
+
+def test_a_row_with_no_words_for_a_duty_has_no_tie_and_says_why():
+    untied = [t for t in TIES if t["tie"] == "none"]
+    assert untied and all(t["why_nb"].strip() and t["document_id"] is t["named_nb"] is t["quote"] is None for t in untied)
+    assert statedemands.tie_faults({**untied[0], "named_nb": untied[0]["words"]}, WORDS) == ["named_nb"]
+
+
+def test_the_ties_are_built_beside_the_table_and_find_the_section_and_the_demand(tmp_path: Path):
+    tie = {**next(t for t in TIES if t["ordinal"] == 3), "document_id": LAW, "law": "Testloven", "section": "1", "quote": "Loven skal sikre prøving."}
+    demand = {**COMMITTED[0], "document_id": LAW, "section": "1 første ledd"}
+    build = built(tmp_path, demand, *[tie if t["ordinal"] == 3 else t for t in TIES])
+    assert failed(build) == []
+    rows = {r["ordinal"]: r for r in build.rows("state_grant_change_tie")}
+    assert len(rows) == len(TIES) and rows[3]["section_id"] and rows[3]["words_stand"] is True and rows[3]["demand_ids"] == [demand["id"]]
+    assert all(r["mark"].startswith("Koblet av KI (Claude Opus") and r["mark"].endswith("Ikke validert.") for r in rows.values())
+    assert rows[1]["tie"] == "none" and rows[1]["section_id"] is None
+    modeltext.guard(build, {})
+    assert failed(build) == []
+
+
+@pytest.mark.parametrize("lines", [TIES[1:], [*TIES, {**TIES[0], "id": "grant-change-tie-again"}]])
+def test_a_row_without_a_tie_or_with_two_stops_the_build(tmp_path: Path, lines: list):
+    build = built(tmp_path, COMMITTED[0], *lines)
+    assert "state grant change ties: every row of the table has one line, tied or not" in failed(build)
+
+
+def test_a_tie_nobody_marked_as_unreviewed_stops_the_build(tmp_path: Path):
+    build = built(tmp_path, COMMITTED[0], {**TIES[0], "review_status": "reviewed"}, *TIES[1:])
+    assert statedemands.TIE_MARKING in failed(build) and "state_grant_change_tie" not in build.tables
+
+
+def test_the_route_gives_each_grant_change_its_tie_with_the_mark(tmp_path: Path):
+    body = get(Api(load(built(tmp_path, COMMITTED[0], *TIES).write(tmp_path / "builds"), tmp_path / "served")), "/v1/state-demands")
+    changes = body["data"]["grant_changes"]
+    assert [c["ordinal"] for c in changes] == list(range(1, len(TIES) + 1)) and all(c["tie"]["review_status"] == "unreviewed" and "Ikke validert" in c["tie"]["mark"] for c in changes)
+    third = changes[2]
+    assert third["kommuner"] == 3028 and third["tie"]["tie"] == "section" and third["tie"]["section_number"] == "25-1" and "kommuner" not in third["tie"]
+    assert "Stortinget may have changed them" in json.dumps(body, ensure_ascii=False)
+
+
+def test_the_page_says_the_amounts_are_a_proposal_and_the_ties_are_ais():
+    code = _krav()
+    for words in ("Stortinget kan ha endret beløpene da budsjettet ble vedtatt.", "Et beløp er ikke det et krav koster.", '"KI: ikke koblet. "', '"KI kobler til: "', 'madeBy("krav.json g.r"'):
+        assert words in code, words
+    assert "grant = ([w, v, t])" in code

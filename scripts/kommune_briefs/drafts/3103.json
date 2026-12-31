@@ -8,7 +8,7 @@
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",
-  "text": "SSB venter nær en firedel flere over 80 år i 2030. Først da er nytt sykehjem foreslått bygget",
+  "text": "SSB venter nær en firedel flere på 80 år og eldre i 2030. Først da er nytt sykehjem foreslått bygget",
   "facts": [
    "pop:80+:2026",
    "pop:80+:2030",
@@ -18,7 +18,7 @@
  "summary": [
   {
    "kind": "fakta",
-   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunedirektøren foreslo byggepenger til første trinn av et nytt sykehjem fra 2030 til 2032.",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunedirektøren foreslo byggepenger til første trinn av et nytt sykehjem fra 2030 til 2032.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2030",
@@ -144,7 +144,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter {diff:80+:2026:2030} flere over 80 år fram til 2030. Kommunens egen framskriving gir enda flere. Flertallspartiene vil ha nye plasser raskere enn planen.",
+    "text": "SSB venter {diff:80+:2026:2030} flere på 80 år og eldre fram til 2030. Kommunens egen framskriving gir enda flere. Flertallspartiene vil ha nye plasser raskere enn planen.",
     "facts": [
      "diff:80+:2026:2030",
      "m-folketall",

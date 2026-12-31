@@ -2,7 +2,7 @@
 // The AI summary stands first, in its box, with the decisions, the alternatives and the ideas. Under it are the figures and the findings it rests on, each with its
 // source (ogl_publish.ministry). Riksrevisjonen's words are quoted from the committee's rendering; which counts speak to a ministry is our choice, and the page says so. The laws come last.
 const ministry = (() => {
-const PLACES = ["saker", "enklere", "riksrevisjonen", "horinger", "tjenester", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
+const PLACES = ["saker", "enklere", "riksrevisjonen", "horinger", "tjenester", "livskvalitet", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
 const GROUP = { operations: "Drift", investment: "Investeringer", transfers_within_state: "Overføringer til andre deler av staten", transfers_to_kommuner: "Overføringer til kommuner og fylkeskommuner", transfers_to_others: "Overføringer til personer, foretak, organisasjoner og andre" };
 const heading = (id, words) => el("h2", { id: "d-" + id, tabindex: "-1" }, words), kr = amount => kroner(amount / 1000), source = (...parts) => el("p", { class: "soft source" }, "Kilde: ", parts);
 const percent = (now, before) => before ? Math.round((now - before) / before * 1000) / 10 : null;
@@ -125,9 +125,9 @@ function hearingsPart(name, documents, body, now = Date.now()) {
     rows.length > SHOWN ? folded("Vis " + number(rows.length - SHOWN) + " til", el("ul", { class: "list" }, rows.slice(SHOWN).map(h => hearingItem(h, now)))) : null] : null;
   return el("section", {}, heading("horinger", "Høringer med åpen frist"),
     dated ? [el("h3", {}, "Sendt ut av departementet"), el("p", {}, own.length ? "Departementet har " + hearingCount(own.length) + " som " + (own.length === 1 ? "er åpen" : "er åpne") + " for svar. Den første fristen er " + day(hearingEnd(own[0])) + " (" + daysLeft(hearingEnd(own[0]), now) + ")." : "Vi fant ingen høringer fra dette departementet med åpen frist."), list(own)] : null,
-    el("h3", {}, dated ? "Andre høringer som nevner en lov under departementet" : "Høringer som nevner en lov under departementet"),
-    el("p", {}, others.length || fed.length ? [dated ? "Fra Stortinget eller andre departementer. " : null, "Lovdata oppgir dette departementet for loven. Et program har funnet lovens navn i tittelen eller omtalen. Det kan ta feil. ", notReviewed()]
-      : "Vi fant ingen åpne høringer " + (dated ? "fra Stortinget eller andre departementer" : "i Stortinget") + " som nevner en lov der Lovdata oppgir dette departementet."),
+    el("h3", {}, dated ? "Andre høringer som nevner en lov eller forskrift under departementet" : "Høringer som nevner en lov eller forskrift under departementet"),
+    el("p", {}, others.length || fed.length ? [dated ? "Fra Stortinget eller andre departementer. " : null, "Lovdata oppgir dette departementet for loven eller forskriften. Et program har funnet navnet i tittelen eller omtalen. Det kan ta feil. ", notReviewed()]
+      : "Vi fant ingen åpne høringer " + (dated ? "fra Stortinget eller andre departementer" : "i Stortinget") + " som nevner en lov eller forskrift der Lovdata oppgir dette departementet."),
     list(others), undatedFold(fed, now), readNotes(body), el("p", { class: "go" }, link("horinger", "Se alle høringene")));
 }
 // Set in after the page is drawn, so that the page does not wait for the list or fall with it.
@@ -153,16 +153,17 @@ async function openMinistry(...args) {
   const movedOn = pageWatch();
   const place = args.length > 1 && PLACES.includes(args.at(-1)) ? args.pop() : null, name = args.join("/");
   const body = await api("/ministries/" + enc(name)), m = body.data, held = [m.budget, m.staff, m.lines, m.audits].some(Boolean);
+  const told = m.quality ? await fetchPart("figures").then(() => quality.ministryPart(m.quality, heading), () => false) : null;   // how people have it: a part that comes when it is needed (issue #1072); false when it could not be fetched
   if (movedOn()) return;
   visit(short(name, 30));
   const issues = held ? ministryIssues.draw(name, m) : null, work = held ? ministryWork.draw(name, m) : null;
-  const parts = !held ? [] : [issues ? ["saker", "Saker å se på først"] : null, work ? ["enklere", "Enklere med KI"] : null, ["riksrevisjonen", "Riksrevisjonen"], m.own_page ? ["horinger", "Høringer"] : null, m.services ? ["tjenester", "Tjenester"] : null, !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
+  const parts = !held ? [] : [issues ? ["saker", "Saker å se på først"] : null, work ? ["enklere", "Enklere med KI"] : null, ["riksrevisjonen", "Riksrevisjonen"], m.own_page ? ["horinger", "Høringer"] : null, m.services ? ["tjenester", "Tjenester"] : null, told ? ["livskvalitet", "Hvordan folk har det"] : null, !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
   const heard = m.own_page ? el("div", {}, el("section", {}, heading("horinger", "Høringer med åpen frist"), el("p", { class: "soft" }, "Henter høringene."))) : null;
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, m.own_page ? "Departement" : "Lover og forskrifter"), el("h1", { class: "small" }, name),
     held ? glance(name, m) : null, issues,
     m.brief ? brief.draw(m.brief, name, null, null, [], { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m), work,
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
-    held ? auditsPart(name, m.audits) : null, heard, ministryServices(name, m.services), held ? [linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
+    held ? auditsPart(name, m.audits) : null, heard, ministryServices(name, m.services), told === false ? el("p", { class: "note" }, "Vi fikk ikke hentet delen som viser hvordan folk har det. Last siden på nytt.") : told, held ? [linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
     el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name), ministryAsks(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
   foot(body);
   const jump = () => setTimeout(() => { const target = document.getElementById("d-" + place); if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); } }, 0);   // after the route has put the reader at the top

@@ -118,6 +118,18 @@ def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: 
     assert (not failed) if fault is None else failed and all(f.startswith(fault) for f in failed)
 
 
+@needs_node
+@pytest.mark.parametrize(("source", "own", "fails"), [
+    ("http://127.0.0.1:8961/index.html#kommende-endringer", "http://127.0.0.1:8961", False),   # the build under test is served on this machine and links to itself
+    ("http://127.0.0.1:8961/index.html#kommende-endringer", "https://portal.example", True), ("http://example.no/b", "http://127.0.0.1:8961", True), ("http://127.0.0.1:89610/b", "http://127.0.0.1:8961", True)])
+def test_a_source_without_https_is_taken_only_when_it_is_the_address_under_test(source: str, own: str, fails: bool):
+    """QA's gate on 30 December 2026: the page passed on the live site and failed on a local build, and nothing was wrong with it."""
+    text = GOOD.replace("https://example.no/b", source)
+    done = run_node(f"import {{ judge }} from {json.dumps(SCRIPT.as_uri())}; console.log(JSON.stringify(judge({json.dumps(text)}, {json.dumps(own)}).checks))", "--input-type=module", timeout=30)
+    assert done.returncode == 0, done.stderr
+    assert any(c["verdict"] == "FAIL" and c["name"].startswith("W-06 every number") for c in json.loads(done.stdout)) is fails
+
+
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 OWN_PARTS = "a folder with parts of its own"
 FAULTS = {

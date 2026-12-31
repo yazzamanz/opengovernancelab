@@ -42,14 +42,14 @@ sys.path[:0] = [str(ROOT / "core" / "publish"), str(ROOT / "core" / "ontology"),
 import asking  # noqa: E402
 import framsikt  # noqa: E402
 from ogl_publish.decisionsheet import LONGEST_PASSAGE, PASSAGES, SHORTEST_PASSAGE, are_passages  # noqa: E402
-from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # noqa: E402
+from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint, proof_faults  # noqa: E402
 
 SITE = os.environ.get("OGL_SITE", "https://forvaltningstvilling.no")
 WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune-briefs")
 DRAFTS, LINES = HERE / "drafts", ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
 PARTS = ("headline", "summary", "changes", "patterns", "decisions", "unsure")
 RESTS = {"council": "the kommunestyre's own decision on the budget for 2027", "proposal": "a proposal or a recommendation for 2027", "older": "an older plan", "none": "no budget could be read"}
-WORDS = (330, 820)
+WORDS = (330, 850)
 
 # SSB's KOSTRA figures that are told in words: name -> (table, SSB's code, what it is).
 KOSTRA = {
@@ -302,7 +302,10 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
         base = url.split("#")[0].rstrip("/")
         name = re.sub(r"\W+", "-", base.split("/")[-1])[:40]
         chapters = framsikt.dump(base, out / name)
-        return f"{chapters} chapters in {out / name} (see INDEX.txt)" if chapters else "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong."
+        if chapters:
+            return f"{chapters} chapters in {out / name} (see INDEX.txt)"
+        if not (drawn and "/polsim/" in url):   # a party's own budget there has no chapters, only a page drawn by a script
+            return "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong. Is the address a party's own budget (/polsim/)? Try --js."
     time.sleep(1)
     try:
         body = asking.get(url)   # also before a browser draws the page: a redirect to a closed site ends here
@@ -419,6 +422,14 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     return line, faults
 
 
+_SAVING = re.compile(r"\b(?:\w*innspar\w*|\w*bespar\w*|spar(?:e|er|es|te|t|ing|inga|ingen|inger|ingene)\b|spar(?:e|ings)(?=tiltak|krav|mål|plan|forslag|kutt)\w*)", re.IGNORECASE)
+
+
+def called_saving(text: str) -> list[str]:
+    """The words that call a lower figure a saving, outside the source's own words in «» (AGENTS.md rule 5). A reserve may still be called «sparepenger»."""
+    return _SAVING.findall(re.sub(r"«[^»]*»", "«»", text))
+
+
 def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     """What an author must mend, and what a reader must look at."""
     faults, look = [], []
@@ -430,6 +441,8 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             faults.append(f"{where}: a word or sign we do not use, «{m[0]}»: {text[:80]}")
         if (_AHEAD.search(text) or (_WILL.search(text) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", text)))) and not _WHOSE.search(text):
             faults.append(f"{where}: a projection told as fact. Say whose it is («SSB venter»): {text[:110]}")
+        if words_used := called_saving(text):
+            faults.append(f"{where}: a lower figure is never called a saving, «{words_used[0]}». Say «kutt», «reduksjon» or «lavere ramme»: {text[:110]}")
         if m := _LOOK.search(text):
             look.append(f"{where}: does the source carry «{m[0]}»? {text[:110]}")
         if _GRANT.search(text):
@@ -438,6 +451,9 @@ def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[l
             look.append(f"{where}: SSB counts those who are 80 as well. Say «80 år og eldre»: {text[:110]}")
         if where.endswith("gives") and not re.search(r"\bkan\b", text, re.IGNORECASE):
             look.append(f"{where}: a possible effect told as certain? {text[:110]}")
+    faults += [f"{name}: a lower figure is never called a saving, «{w[0]}»: {f['statement'][:110]}" for name, f in draft["own_facts"].items() if (w := called_saving(f["statement"]))]
+    if not any(o["field"] == "Teknologi" for d in draft["decisions"] for o in d["options"]):
+        faults.append("no alternative with the field «Teknologi»: one of the decisions must offer a way with technology")
     if not WORDS[0] <= words <= WORDS[1]:
         faults.append(f"{words} words; keep between {WORDS[0]} and {WORDS[1]}")
     if len(draft["headline"]["text"]) > 95:
@@ -469,7 +485,7 @@ def judge(code: str, figures: Figures, everything: Mapping[str, Any]) -> tuple[d
     line, faults = line_of(draft, code, figures, everything)
     more, look = author_faults(draft, live(code).get("robek") or {})
     _, reasons = check(line, figures)
-    return line, faults + more + reasons, look
+    return line, faults + more + reasons + [r for r in proof_faults(line) if r not in reasons], look
 
 
 def neighbours_in(draft: Mapping[str, Any]) -> list[str]:

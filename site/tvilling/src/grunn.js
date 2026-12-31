@@ -103,6 +103,9 @@ const $ = (i) => document.getElementById(i),
     const w = n.toLocaleString(LOC, { maximumFractionDigits: d });
     return (Math.abs(n) > 1e-12 && !/[1-9]/.test(w) ? n.toLocaleString(LOC, { maximumSignificantDigits: 1 }) : w).replace(/\u00a0/g, " ");
   },
+  /* The space inside a number does not break, so «9 491» never stands with 9 on one line and 491 on the next. A year before a number («2027 200») is left alone. */
+  unbroken = (s) =>
+    typeof s === "string" ? s.replace(/(?<!\d)(\d{1,3})((?: \d{3})+)(?!\d)/g, (_, a, b) => a + b.replace(/ /g, "\u00a0")) : s,
   calm = matchMedia("(prefers-reduced-motion:reduce)").matches,
   clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const T0 = Date.UTC(2014, 0, 1),

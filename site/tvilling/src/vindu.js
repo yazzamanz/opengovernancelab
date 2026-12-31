@@ -54,15 +54,17 @@ const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(
         : /^kap/.test(n)
           ? "Punkt " + n.replace(/^kap/, "")
           : String(n),
+  // An act as Lovdata writes it, lov/2026-06-19-48. The build writes law:2026-06-19-48.
+  actKey = (h) => (h || "").replace(":", "/").replace(/^law\//, "lov/"),
   act2 = (h) => {
-    const m = /^(lov|forskrift)\/(\d+)-(\d+)-(\d+)-(.+)$/.exec(h || "");
+    const m = /^(lov|forskrift)\/(\d+)-(\d+)-(\d+)-(.+)$/.exec(actKey(h));
     return m
       ? (m[1] === "lov" ? "Lov " : "Forskrift ") + +m[4] + ". " + M[m[3] - 1] + " " + m[2] + (m[5] === "0" ? "" : " nr. " + m[5])
       : h || "";
   },
   ltUrl = (h) =>
-    /^(lov|forskrift)\/(200[1-9]|20[1-9]\d)-/.test(h || "") && !["forskrift/2020-06-22-2122", "forskrift/2013-10-15-1214"].includes(h)
-      ? "https://lovdata.no/dokument/LTI/" + h
+    /^(lov|forskrift)\/(200[1-9]|20[1-9]\d)-/.test(actKey(h)) && !["forskrift/2020-06-22-2122", "forskrift/2013-10-15-1214"].includes(h)
+      ? "https://lovdata.no/dokument/LTI/" + actKey(h)
       : null,
   dn = (s) => (/^\d{4}-\d\d-\d\d$/.test(s || "") ? say(num(s)) : s || "");
 const linesOf = (t) => (t || "").split("\n").filter(Boolean),

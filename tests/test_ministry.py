@@ -685,7 +685,7 @@ def test_a_ministrys_page_shows_its_own_open_hearings_and_apart_from_them_those_
     def said(sent, storting=IN_STORTINGET):
         return view(tmp_path, HEARD, HOD, [{"id": "law:1"}], {"data": {"storting_hearings": storting, "ministry_consultations": sent}}, TODAY)
     words = said(BY_HOD)
-    own, others = words.split("Andre høringer som nevner en lov under departementet")
+    own, others = words.split("Andre høringer som nevner en lov eller forskrift under departementet")
     assert "Departementet har 2 høringer som er åpne for svar. Den første fristen er 5.1.2027 (om 2 dager)." in own and own.index("Endret avgift") < own.index("Ny ordning")
     assert "Utløpt sak" not in words and "Skattesaken" not in words and "En annen sak" not in words
     assert others.index("Representantforslag om loven") < others.index("Fra naboen om loven") and "Det kan ta feil. Ikke validert" in others and "lagret 25.12.2026" in others

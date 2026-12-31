@@ -437,7 +437,7 @@ function headCell(c, i) {
             onclick: () => sortBy(i, on ? !S.desc : !!n),
           },
           c?.ki ? kim() : null,
-          el("span", {}, c?.hw ? c.hw() : name),
+          el("span", {}, c?.hw ? c.hw() : unbroken(name)),
           on ? ico(S.desc ? "down" : "up", 15) : el("i", {}, ico("sort", 15)),
         ),
         c
@@ -577,7 +577,23 @@ function cell(c, r, top) {
   if (v == null || v === "–" || v === "") return el("td", { class: c.t === "num" || c.t === "day" ? "num none" : "none" }, "–");
   if (u) return el("td", {}, out(u, v));
   if (c.go) return el("td", {}, el("button", { type: "button", class: "lnk", onclick: () => c.go(r) }, v));
-  if (c.t === "day") return el("td", { class: "num" }, DATEW.test(v) ? v.replace(/^(\d+\. \S{3})\S*/, "$1") : v);
+  if (c.t === "day") {
+    const w = c.nextWhat?.(r);
+    return el(
+      "td",
+      { class: "num" },
+      DATEW.test(v) ? v.replace(/^(\d+\. \S{3})\S*/, "$1") : v,
+      w
+        ? el(
+            "a",
+            { class: "why", href: w.url, target: "_blank", rel: "noopener", title: (w.name ? w.name + ": " : "") + w.what + ". " + (w.from ? "Vedtatt ved: " + w.from + ". " : "") + "Kilde: Lovdata" },
+            w.name ? [el("span", {}, w.name), ": "] : null,
+            el("span", {}, w.what),
+            " ↗",
+          )
+        : null,
+    );
+  }
   if (c.t === "num") {
     const n = c.v(r);
     return el(

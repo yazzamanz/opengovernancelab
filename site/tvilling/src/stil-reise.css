@@ -147,6 +147,21 @@
   gap: 13px;
   align-items: center;
 }
+#rcard .rshut {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+  min-height: 34px;
+  padding: 4px 14px;
+  border-radius: 9px;
+  border: 1px solid #5a7bab;
+  background: rgb(255 255 255 / 0.07);
+  font-size: var(--t2);
+}
+#rcard .rshut:is(:hover, :focus-visible) {
+  border-color: #8fd0ff;
+  outline: none;
+}
 #rcard header small {
   color: var(--c);
   font-size: var(--t2);

@@ -90,12 +90,62 @@ function omBody(t) {
         "Hver kilde har egne vilkår for bruk. Koden har lisensen Apache 2.0.",
         "Privatpersoner navngis ikke. Representanter på Stortinget står bare med navn når det er en del av tittelen på en sak.",
       ]),
-      h("Personvern"),
-      p(
-        "Siden har ingen innlogging. Valgene dine lagres bare i din egen nettleser. ",
-        out("https://forvaltningstvilling.no/#personvern", "Les alt om personvern"),
-      ),
       el("div", { class: "acts" }, fb("Meld fra om en feil i dataene")),
+    ];
+  if (t === "personvern")
+    return [
+      p("Du kan bruke Forvaltningstvilling Norge uten å si hvem du er. Her står det viktigste om hva som lagres, og hva som sendes."),
+      ul([
+        [b("Ingen innlogging og ingen informasjonskapsler. "), "Vi viser ingen annonser."],
+        [b("Valgene dine ligger i din egen nettleser. "), "De sendes ikke til oss og deles ikke med noen, med mindre du selv sender en tilbakemelding eller deler en lenke."],
+        [b("Ingen KI kjører mens du leser. "), "Nettstedet sender ikke det du velger eller skriver her, til en KI."],
+      ]),
+      h("Lagret i nettleseren din"),
+      p(
+        "Nettstedet bruker nettleserens lokale lagring til å huske hvor du var: flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, visninger du har lagret, størrelsen på rutene, veien din i SIM Norge og utkast i Lovlab. Verktøyene husker også utkastene du skriver der. Alt ligger der til du sletter det.",
+      ),
+      omForget(),
+      h("Når noe forlater nettleseren"),
+      ul([
+        [
+          b("Du sender en tilbakemelding. "),
+          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate du sto på, det du hadde åpnet der, og kommunen du har låst til. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
+        ],
+        [
+          b("Du deler en lenke. "),
+          "Lenken inneholder visningen, for eksempel filtre, søk, kommune og rader du har valgt. Alle som får lenken, ser det samme.",
+        ],
+        [
+          b("Du åpner en side. "),
+          "Nettstedet ligger hos Netlify, et amerikansk selskap. Netlify får IP-adressen din og hvilke filer nettleseren henter, og logger IP-adresser for å finne feil og stoppe angrep.",
+        ],
+        // Netlify puts this script in the page while the owner has its speed measurement on. It is told when it is there, as in portal/src/privacy.js.
+        $("netlify-rum-container") && [
+          b("Netlify måler farten. "),
+          "Et skript fra Netlify sender nettleser, operativsystem, type enhet, skjermstørrelse, adressen, tidspunktet og hvor raskt siden ble lastet. Det bruker ikke informasjonskapsler.",
+        ],
+        [
+          b("Du åpner et verktøy eller en av de tidligere sidene. "),
+          "Der teller vi hvor mange ganger hver type side åpnes, hvilken kommune siden handler om, og om besøket kommer fra en kommunes nettverk. Da bruker vi IP-adressen til ett oppslag, men lagrer den ikke. Du kan si nei på siden om personvern. Sidene du er på nå, telles ikke.",
+        ],
+      ]),
+      h("Hvor innholdet kommer fra"),
+      p(
+        "Lover, tall og tjenester kommer fra åpne kilder, ikke fra dem som bruker nettstedet. ",
+        el("button", { type: "button", class: "lnk", onclick: () => omGo("data") }, "Se kildene"),
+      ),
+      h("Ansvar og rettigheter"),
+      p(
+        "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Du kan be om å få se, rette eller slette opplysninger om deg. ",
+        el("button", { type: "button", class: "lnk", onclick: () => omGo("kontakt") }, "Ta kontakt"),
+      ),
+      p("Teksten er skrevet av KI ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
+      el(
+        "div",
+        { class: "acts" },
+        out("https://forvaltningstvilling.no/#personvern", "Les alt om personvern"),
+        out(REPO2 + "/blob/main/site/tvilling/src/tilstand.js", "Koden som lagrer valgene"),
+      ),
     ];
   if (t === "verktoy")
     return [
@@ -177,6 +227,44 @@ function omBody(t) {
     p("Gjelder det en feil eller et forslag, er ", fb("tilbakemeldingsskjemaet"), " raskest. Da kan saken følges."),
   ];
 }
+/* Another part of the window, with the focus on its button */
+function omGo(t) {
+  omOpen(t);
+  $("omd").querySelector("[data-o=" + t + "]").focus();
+}
+/* Deletes what every page of this site has kept in the browser, as «Slett alt» in portal/src/privacy.js does. The page is loaded again, for it
+   holds the choices itself and would keep them anew. Asked twice, since a draft is gone for good. */
+function omForget() {
+  const says = el("p", { role: "status" }),
+    first = el("button", { type: "button", class: "btn", onclick: () => open2(true) }, "Slett alt som er lagret i denne nettleseren"),
+    sure = el("button", { type: "button", class: "btn", onclick: () => wipe() }, "Ja, slett"),
+    ask = el(
+      "div",
+      { hidden: true },
+      el("p", {}, "Utkast og visninger du har lagret, blir også borte og kan ikke hentes tilbake. Har du bedt om ikke å bli telt, må du velge det på nytt."),
+      el("div", { class: "acts" }, sure, el("button", { type: "button", class: "btn", onclick: () => open2(false) }, "Avbryt")),
+    ),
+    open2 = (on) => {
+      ask.hidden = !on;
+      first.hidden = on;
+      (on ? sure : first).focus();
+    },
+    wipe = () => {
+      clearTimeout(keep.t);
+      keep.p = 1; // nothing more is kept before the page is loaded again
+      try {
+        for (const s of [localStorage, sessionStorage]) for (const k of Object.keys(s)) if (k.startsWith("lovgraf")) s.removeItem(k);
+      } catch {
+        keep.p = 0;
+        says.textContent = "Nettleseren lot oss ikke slette. Du kan slette nettstedsdata i innstillingene i nettleseren.";
+        return;
+      }
+      ask.hidden = true;
+      says.textContent = "Alt er slettet fra denne nettleseren. Siden lastes på nytt.";
+      setTimeout(() => location.reload(), 1500);
+    };
+  return el("div", {}, first, ask, says);
+}
 function omOpen(t = "prosjekt") {
   const D = $("omd"),
     box = el("div", { class: "omb" }, ...omBody(t));
@@ -197,17 +285,14 @@ function omOpen(t = "prosjekt") {
             type: "button",
             "aria-pressed": k === t,
             "data-o": k,
-            onclick: () => {
-              omOpen(k);
-              D.querySelector("[data-o=" + k + "]").focus();
-            },
+            onclick: () => omGo(k),
           },
           w,
         ),
       ),
     ),
     box,
-    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.")),
+    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.", t === "personvern" ? "31. desember 2026" : undefined)),
   );
   D.setAttribute("aria-labelledby", "omh");
   if (!D.open) D.showModal();
@@ -396,6 +481,13 @@ const KAP = () => LAG.kabel?.links || [],
       .toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
       .replace(" kl. ", " kl. ");
   },
+  // Beside each figure on the map: the hour it was measured, and the day too when that was not today
+  kAt = () => {
+    const d = new Date(LAG.kabel.t),
+      of = (x, o) => x.toLocaleString(LOC, { timeZone: "Europe/Oslo", ...o }),
+      day = { day: "numeric", month: "short" };
+    return (of(d, day) === of(new Date(), day) ? "" : of(d, day) + " ") + "kl. " + of(d, { hour: "2-digit", minute: "2-digit" });
+  },
   kDir = (v) => (Math.abs(v) < 1 ? "står stille" : v > 0 ? "ut av Norge" : "inn til Norge"),
   kCol = (v) => (Math.abs(v) < 1 ? C.mute : v > 0 ? C.accent : C.svc),
   kY0 = () => +LAG.kabel.m0.slice(0, 4), // the year the months begin with
@@ -550,6 +642,7 @@ function drawKabel(c, rect, now, taken) {
       g.fill();
     }
   }
+  const put = [];
   for (const l of KAP()) {
     const z = kVal(l),
       many2 = l.pts.length > 1,
@@ -567,15 +660,19 @@ function drawKabel(c, rect, now, taken) {
           ? clamp(x, rect[0] + tw, rect[0] + rect[2])
           : clamp(x, rect[0] + tw / 2, rect[0] + rect[2] - tw / 2);
     y = clamp(y, rect[1] + 96, rect[1] + rect[3] - 70);
-    taken.push([x + sd * 46, y + 6, 56, 20]);
+    // Two cables that both end below the picture would have their figures in the same place
+    for (const [a, b, s] of put) if (s === sd && Math.abs(a - x) < 84 && Math.abs(b - y) < 46) x = a + (sd < 0 ? -84 : 84);
+    put.push([x, y, sd]);
+    taken.push([x + sd * 46, y + 12, 56, 28]);
     write(l.land, x, y, { al, z: 13, b: 1, halo: C.stage });
-    write(z ? z.w : "Ikke i drift", x, y + 16, {
+    write(z ? z.w : "Ingen tall", x, y + 16, {
       al,
       z: 12,
       b: 1,
       halo: C.stage,
       c: z && Math.abs(v) >= 1 ? (v > 0 ? "accent" : "svc") : undefined,
     });
+    if (z && kNow()) write(kAt(), x, y + 31, { al, z: 12, halo: C.stage });
   }
   g.restore();
   kabMoves = !calm;
@@ -629,7 +726,7 @@ function kBody(l) {
     pc = Math.round((Math.abs(l.now) / l.cap[l.now > 0 ? 0 : 1]) * 100),
     leg = () => el("p", { class: "klg" }, el("i", { class: "ut" }), "Ut av Norge", el("i", { class: "inn" }), "Inn til Norge");
   return [
-    el("p", { class: "soft" }, "Strøm til og fra " + l.land),
+    el("p", { class: "soft" }, "Strøm til og fra " + asShown(l.land)),
     el("h2", {}, l.name),
     el(
       "p",
@@ -828,7 +925,7 @@ const kLeg = () => {
       ? ""
       : kNow()
         ? d.toLocaleString(LOC, { timeZone: "Europe/Oslo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
-        : ((m) => M[m % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
+        : ((m) => M[(m + 1200) % 12] + " " + (kY0() + Math.floor(m / 12)))(kMon());
   return [
     [C.accent, "Strøm ut, " + w],
     [C.svc, "Strøm inn"],
@@ -873,7 +970,7 @@ function setDay() {
   U = surfaces().filter((u) => u.id !== "administrasjon" || u.rows.length);
   if (U.some((u) => u.id === "administrasjon")) {
     NAV.find((n) => n[0] === "Forvaltningen")[1].push("administrasjon");
-    PARTI.administrasjon = ["Administrasjon", "form"];
+    PARTI.administrasjon = ["Administrasjon", "sheet"];
     PART.administrasjon = "Administrasjon";
   }
   U.push(kommuneSurface());
@@ -908,6 +1005,7 @@ function setDay() {
       b2 = await getF("bydel2.json");
     } catch {}
     moreMeas(b2);
+    anaMeas();
     await addKrav();
     addBills();
     addWho();

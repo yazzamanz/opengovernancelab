@@ -33,6 +33,7 @@ from ogl_publish.steps import (  # one to a line, in alphabetical order (issue #
     duties,
     euacts,
     euchanges,
+    formcauses,
     forms,
     hearings,
     kommunesources,
@@ -670,6 +671,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     comingchanges.run(build, {})
     rulepower.run(build, {})
     localregulations.run(build, {"fewest_local_regulations": 1})
+    formcauses.run(build, {})
     changedsections.run(build, {})
     pastyear.run(build, {})
     screening.run(build, {})
@@ -2358,6 +2360,14 @@ def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_r
     assert "repealed" not in json.dumps(outside["data"]) and "opphevet" not in json.dumps(outside["data"])
     unresolved = [r for r in get(api, f"/v1/forms/{FORM2}")["data"]["legal_basis"] if r["target_status"] == "unresolved"]
     assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
+
+
+def test_a_basis_not_in_the_data_says_why_and_one_in_the_data_says_nothing(api: Api):
+    """Issue #1273: the cause stands on every answer with rows of form_link; a basis that lands has none."""
+    causes = {r["id"][-1]: (r["not_found"] or {}).get("cause") for r in get(api, "/v1/form-links")["data"]}
+    assert causes == {"1": None, "2": None, "3": "unknown", "4": None, "5": None, "6": "citation_not_read"}
+    body = get(api, "/v1/forms-not-in-packs")
+    assert any("Nothing is guessed" in c for c in body["caveats"])
 
 
 def test_a_basis_whose_title_and_code_name_two_acts_keeps_the_mark_through_the_build(api: Api):

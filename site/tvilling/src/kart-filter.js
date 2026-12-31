@@ -662,7 +662,8 @@ async function buildMany(C) {
     B = P[0],
     R = [],
     both = new Map(),
-    names = C.map(komName);
+    // Saved Kommune filters match these values exactly.
+    names = C.map((c) => firstKommuneName(komName(c)));
   P.forEach((p, k) =>
     p.rows.forEach((r) => {
       if (r.kind !== 1 && r.kind !== 3 && !r.bill) {

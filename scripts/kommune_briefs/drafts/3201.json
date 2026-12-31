@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "I 2025 tok dere bort mange heldøgnsplasser i omsorgen. Fram til 2040 venter SSB {diff:80+:2026:2040} flere innbyggere over 80 år. Bruk tiden til å avgjøre hvor de skal få hjelp.",
+   "text": "I 2025 tok dere bort mange heldøgnsplasser i omsorgen. Fram til 2040 venter SSB {diff:80+:2026:2040} flere innbyggere på 80 år og eldre. Bruk tiden til å avgjøre hvor de skal få hjelp.",
    "facts": [
     "b-plass",
     "diff:80+:2026:2040",
@@ -162,7 +162,7 @@
    "when": "2027",
    "why": {
     "kind": "analyse",
-    "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Kommunen skriver at kapasiteten vil bli utfordret.",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Kommunen skriver at kapasiteten vil bli utfordret.",
     "facts": [
      "pop:80+:2026",
      "pop:80+:2030",

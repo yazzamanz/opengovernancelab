@@ -1138,6 +1138,10 @@ td .kib {
 #rail #qs.qn.odd {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+/* Six themes: three in a row where the words have room, two in a narrow rail (a tablet, or a rail drawn in) */
+#rail #qs.qn.odd:where(:has(> :nth-child(6))) {
+  grid-template-columns: repeat(auto-fill, minmax(max(78px, 30%), 1fr));
+}
 #rail #qs.qn[hidden] {
   display: none;
 }

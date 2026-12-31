@@ -70,7 +70,7 @@ CLAY_ZONES = ("05_kvikkleire_hf", "06_kvikkleire_mf", "07_kvikkleire_lf")
 COLUMNS = {"Bygninger": "Bygninger", "Veger": "Veger (km)", "IgangTillatelser": "Igangsettingstillatelser for bygninger siste 4 år"}
 _WIDE = "Grovt kart som dekker hele landet. Det viser hvor faren bør undersøkes, ikke at bygningene er utsatt. Alle bygninger er med, også garasjer og uthus."
 _ZONE = "Bare noen områder er kartlagt i detalj, så utenfor sonene er det ikke nødvendigvis trygt. Alle bygninger er med, også garasjer og uthus."
-_NO_ZONE = "SSB har verken bygninger eller veger i kartlagte {} i kommunen. Det kan bety at det ikke er kartlagt, og ikke at det er trygt."
+_NO_ZONE = "Kanskje ikke kartlagt: SSB har verken bygninger eller veger i kartlagte {} i kommunen. Det kan bety at det ikke er kartlagt, og ikke at det er trygt."
 
 
 def _query(table: str, form: str, choices: list[tuple[str, str]]) -> str:

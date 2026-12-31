@@ -656,11 +656,29 @@ function kravDraw(B) {
     gmax = Math.max(...G.map((x) => Math.abs(x[1]))),
     mark = (p, what) => kib(what, ...krMark(p)),
     ownN = lk ? new Set(D.filter((r) => krOwn(r)).map((r) => r.l)).size : 0,
-    grant = ([w, v]) =>
+    // What KI tied the row to, in words where it stands (issue #1269): the section, the act or the law, or why none. The amount beside it is the ministry's own.
+    tied = (t) =>
+      !t
+        ? null
+        : el(
+            "small",
+            { class: "krtie soft", lang: "nb" },
+            t[0] === "none"
+              ? "KI: ikke koblet. " + t[6]
+              : [
+                  "KI kobler til: ",
+                  t[1] == null
+                    ? t[2] + (t[3] ? " § " + t[3] : "")
+                    : out(hrefs(DATA.docs[t[1]])[1] + (t[0] === "section" && /^\d/.test(t[3]) ? "/%C2%A7" + encodeURIComponent(t[3]) : ""), t[2] + (t[0] === "section" ? " § " + t[3] : "")),
+                  t[0] === "act" ? [", ", out("https://lovdata.no/dokument/LTI/lov/" + t[5], "endringsloven")] : null,
+                  ". " + t[6],
+                ],
+          ),
+    grant = ([w, v, t]) =>
       el(
         "div",
         { class: "kr2 krg" },
-        el("span", { class: "krn", lang: "nn" }, w),
+        el("span", { class: "krn" }, el("span", { lang: "nn" }, w), tied(t)),
         el("span", { class: "krs l" }, v < 0 ? [el("b", {}, "−" + nf(-v / 1000, 1)), el("i", { style: "width:" + (72 * -v) / gmax + "%;background:var(--in)" })] : null),
         el("span", { class: "krs r" }, v > 0 ? [el("b", {}, "+" + nf(v / 1000, 1)), el("i", { style: "width:" + (72 * v) / gmax + "%;background:var(--guide)" })] : null),
       ),
@@ -694,7 +712,7 @@ function kravDraw(B) {
       ),
       mark("d", "KI har lest lovene og lovforslagene og talt kravene. Ingen har kontrollert det."),
     ),
-    lk ? kravKom(lk, up, ownN) : null,
+    ...(lk ? [kravKom(lk, up, ownN)] : []),
     el(
       "div",
       { class: "dk3 kr3" },
@@ -726,7 +744,13 @@ function kravDraw(B) {
         g
           ? [
               el("h3", {}, "Rammetilskuddet i " + g.y + ", millioner kroner"),
-              el("p", { class: "soft" }, "Regjeringens forslag: hva kommunene samlet får mer eller mindre for. ", out(g.u, g.t + ", side " + g.s)),
+              el(
+                "p",
+                { class: "soft" },
+                "Regjeringens forslag: hva kommunene samlet får mer eller mindre for. Stortinget kan ha endret beløpene da budsjettet ble vedtatt. Et beløp er ikke det et krav koster. ",
+                out(g.u, g.t + ", side " + g.s),
+              ),
+              g.r.some((x) => x[2]) ? kib("KI har lest ordene i hver rad og koblet den til paragrafen, loven eller lovendringen ordene nevner. Der ordene ikke nevner en plikt eller en lov, står raden uten kobling, med hvorfor. Beløpene er departementets egne.", ...madeBy("krav.json g.r", "31. desember 2026", "Claude Opus 5.5")) : null,
               krKey(["in", "mindre"], ["guide", "mer"]),
               el("div", { class: "krl" }, G.slice(0, 6).map(grant)),
               el(
@@ -743,7 +767,7 @@ function kravDraw(B) {
         "section",
         { class: "dkc" },
         el("h3", {}, "Handlingsrommet"),
-        el("p", { class: "soft" }, "Rundskriv og veiledere er statens råd om loven. Dette er " + nf(circ.length) + " krav i " + nf(KRAV.cs.length) + " av dem, holdt opp mot loven."),
+        el("p", { class: "soft" }, "Rundskriv og veiledere er statens råd om loven. Dette er " + unbroken(nf(circ.length)) + " krav i " + nf(KRAV.cs.length) + " av dem, holdt opp mot loven."),
         el("div", { class: "krl" }, KRS.map((w, i) => krBar(w, cu.get(w) || 0, Math.max(...cu.values()), i === 0 ? "law" : i === 3 ? "mute" : "guide", "rom", { "Hvor fast er kravet?": [w] }))),
         mark("cs", "KI har lest rundskrivene og holdt kravene opp mot loven. Et krav kan følge av en annen lov enn den KI så på."),
         el("h3", {}, "Rapportene som tar lengst tid"),

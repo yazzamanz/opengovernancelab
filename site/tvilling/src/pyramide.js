@@ -1102,6 +1102,12 @@ function viewNow(only) {
     o.s.money = s.money;
   } else o.f = 1;
   if (A.id === "min" && minAt) o.k = minAt.split(",");
+  // A report names the kommuner that stand out in it, so that the receiver sees the same ones (analyse.js)
+  if (!only && isAna()) {
+    const L = anaNow().hi.map((r) => r.id);
+    if (L.length) o.s.hl = L;
+    o.s.th = qOf().id;
+  }
   /* The life event chosen in the picture of Borgerreisen (issue #1391). The part of the journey gives viewNow.ev when it comes (reise-rom.js). */
   const e = !only && A.id === "borgerreisen" && viewNow.ev?.now();
   if (e) o.e = e;
@@ -1130,7 +1136,7 @@ const filterW = (noPk) =>
     const w = filterW()
       .map((x) => x.replace(/^[^:]+: /, ""))
       .join(", ");
-    return (w || A.views[S.view][0]).slice(0, 60);
+    return (isAna() ? anaTitle() : w || A.views[S.view][0]).slice(0, 60);
   };
 function toast(...n) {
   let t = $("toast");
@@ -1459,15 +1465,19 @@ function shareMenu() {
   const gone = pkGone(),
     n = gone ? vis.length : tabRows().length;
   p.replaceChildren(
-    b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
+    isAna()
+      ? b("link", "Del rapporten", "Y-aksen, X-aksen, året, figuren og kommunene som er uthevet", () => share(viewNow(), anaTitle(), anaWords(), null))
+      : b("link", "Del visningen", "Filtre, kolonner, bilde og periode", () => share(viewNow(), "", filterW(gone), n)),
     b("filter", "Del bare filtrene", "Mottakeren beholder sine egne kolonner", () => share(viewNow(1), "", filterW(gone), S.only === "checked" ? null : n)),
-    gone
-      ? el(
-          "p",
-          { class: "soft pad" },
-          "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
-        )
-      : null,
+    ...(gone
+      ? [
+          el(
+            "p",
+            { class: "soft pad" },
+            "Det du valgte i bildet («" + PK.w + "») følger ikke med lenken. Mottakeren ser alle " + nf(vis.length) + " radene som passer med filtrene.",
+          ),
+        ]
+      : []),
     el("p", { class: "soft pad" }, "Lenken blir kopiert. Lim den inn i Teams, Slack eller en e-post."),
   );
 }
@@ -2125,8 +2135,8 @@ const NAV = [
     [
       "Kommune",
       [
-        ["Kommunalledelse", "kommune", "omsorg"],
-        ["Kommunalpolitikk", "kommune", "barn"],
+        ["Kommunalledelse", "kommune", "befolkning"],
+        ["Kommunalpolitikk", "kommune", "tjenester"],
         ["Juss og internkontroll", "lover", "plikt"],
       ],
     ],

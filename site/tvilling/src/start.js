@@ -55,11 +55,12 @@ const PARTI = {
   },
   QI = {
     kommune: {
-      omsorg: ["Eldre", "cane"],
+      befolkning: ["Folk", "aud"],
       okonomi: ["Økonomi", "coin"],
-      barn: ["Barn", "child"],
+      tjenester: ["Tjenester", "home"],
+      verdiskaping: ["Verdier", "up"],
       regler: ["Regler", "book"],
-      beredskap: ["Vær", "cloud"],
+      klima: ["Klima", "cloud"],
     },
     tjenester: { levere: ["Kommunen", "home"], klage: ["Klage", "scale"], nytt: ["Nye regler", "cal"], kost: ["Kostnad", "coin"] },
     lover: { berort: ["Berørte", "aud"], plikt: ["Plikter", "check"], penger: ["Penger", "coin"] },

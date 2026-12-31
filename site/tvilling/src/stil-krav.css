@@ -56,6 +56,10 @@
 .krg > .krn {
   grid-column: 1 / -1;
 }
+.krtie {
+  display: block;
+  margin-top: 1px;
+}
 .krg > .krs {
   min-height: 18px;
 }

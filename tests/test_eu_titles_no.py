@@ -123,7 +123,7 @@ def test_the_page_finds_an_act_by_its_norwegian_title_and_shows_the_mark_where_i
 
 def test_every_line_in_the_repository_is_marked_translates_an_act_once_and_keeps_its_numbers():
     lines = [d for d in map(json.loads, FILE.read_text("utf-8").splitlines()) if d.get("kind") == eutitles.KIND]
-    assert len(lines) >= 90 and [d["id"] for d in lines if eutitles.made_wrong(d)] == []
+    assert len(lines) >= 430 and [d["id"] for d in lines if eutitles.made_wrong(d)] == []
     assert len({d["celex"] for d in lines}) == len({d["id"] for d in lines}) == len(lines)
     number = re.compile(r"\d+/\d+")
     assert [d["celex"] for d in lines if sorted(number.findall(d["english"])) != sorted(number.findall(d["norwegian"]))] == [], "every act the title names is named in the Norwegian too"

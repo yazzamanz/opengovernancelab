@@ -119,7 +119,7 @@ def kom(k: Kommuner, pack: dict[str, Any]) -> dict[str, Any]:
         named = [k.per_resident(code, functions) or 0 for _, functions in USES]
         rest = tuple(f for f in k.spending if f != ADMINISTRATION and not any(f in functions for _, functions in USES))
         uses["k" + code] = [*named, k.per_resident(code, rest) or 0]
-    return {"rows": [[code, k.names[code][0], COUNTIES[code[:2]], k.people[code], listed if (listed := on_robek(k.own[code])) is None else int(listed)] for code in k.codes],
+    return {"rows": [[code, " - ".join(k.names[code]), COUNTIES[code[:2]], k.people[code], listed if (listed := on_robek(k.own[code])) is None else int(listed)] for code in k.codes],
             **robek_of(k.own[k.codes[0]]), "bydel": bydeler["rows"], "m": {**measures, **bydeler["measures"]}, "age": {**ages, **bydeler["ages"]},
             "use": {"names": [name for name, _ in USES] + ["Teknisk, kultur og annet"], "k": uses}}
 

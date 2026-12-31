@@ -23,7 +23,7 @@ def a_draft(**changed):
              "changes": [{"title": "Ny skole", "when": "2027", "status": "vedtatt", "until": None, "fact": {**said, "kind": "fakta"}, "here": dict(said)}] * 2,
              "patterns": [{**said, "title": "Lite å gå på"}] * 2,
              "decisions": [{"title": "Hva skal bygges?", "when": "2027", "why": dict(said),
-                            "options": [{"field": f, "title": "Vent", "gives": "Kan gi tid.", "costs": "Bygget blir eldre.", "facts": ["x"]} for f in ("Bygg", "Økonomi")]}] * 2,
+                            "options": [{"field": f, "title": "Vent", "gives": "Kan gi tid.", "costs": "Bygget blir eldre.", "facts": ["x"]} for f in ("Teknologi", "Økonomi")]}] * 2,
              "unsure": ["Vi har ikke lest vedtaket."], "own_facts": {}, "own_sources": {}}
     return {**draft, **changed}
 
@@ -62,6 +62,15 @@ def test_the_reader_is_shown_words_that_often_go_further_than_the_source():
     look = said_of("Planen går opp bare hvis alle kutt virker.")[1]
     assert "«bare»" in look and "money from the state" not in look
     assert "money from the state" in said_of("Rammetilskuddet er lavere enn ventet.")[1]
+
+
+def test_a_draft_without_an_alternative_with_technology_has_a_fault():
+    """The repository's test of the published lines asks for one, so the author hears of it before the draft is added."""
+    draft = a_draft()
+    assert not any("Teknologi" in f for f in brief.author_faults(draft, robek={})[0])
+    for decision in draft["decisions"]:
+        decision["options"] = [{**o, "field": "Bygg"} for o in decision["options"]]
+    assert any("Teknologi" in f for f in brief.author_faults(draft, robek={})[0])
 
 
 READ = {"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}
@@ -154,6 +163,15 @@ def test_the_facts_per_kommune_say_what_the_sources_numbers_say():
                                                              "Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Ja.")
 
 
+def test_a_fact_without_a_proof_is_a_fault_before_the_draft_is_added(monkeypatch):
+    """The build stops on such a fact (issue #669), so the author hears of it first. The climate facts are given without one today."""
+    monkeypatch.setattr(brief, "draft_of", lambda code: a_draft())
+    monkeypatch.setattr(brief, "line_of", lambda *a: ({"facts": {"climate-temperature": {"source": "s", "statement": "Det blir varmere."}}}, []))
+    monkeypatch.setattr(brief, "live", lambda code: {})
+    monkeypatch.setattr(brief, "check", lambda *a: (None, []))
+    assert "fact_without_proof: climate-temperature" in brief.judge("1151", None, {})[1]
+
+
 def test_a_summary_no_third_reader_has_seen_is_not_added(monkeypatch, capsys):
     monkeypatch.setattr(brief, "draft_of", lambda code: a_draft())
     monkeypatch.setattr(brief, "judge", lambda *a: ({}, [], []))
@@ -177,6 +195,21 @@ def test_a_pdf_is_kept_as_it_lies_and_column_by_column_so_that_a_quote_from_a_pa
     assert len(texts) == 2 and brief.find("Kommunen skal spare penger.", texts) and brief.find("Kommunen skal Andre ord", texts)
 
 
+def test_a_partys_own_budget_on_framsikt_is_read_in_a_browser(monkeypatch, tmp_path):
+    """It has no chapters: the leader of a council's majority often puts its proposal there, and the page is drawn by a script."""
+    monkeypatch.setattr(brief, "WORK", tmp_path)
+    monkeypatch.setattr(brief.asking, "refusal", lambda url: None)
+    monkeypatch.setattr(brief.asking, "get", lambda url: b"<html></html>")
+    monkeypatch.setattr(brief.framsikt, "dump", lambda base, out: 0)
+    monkeypatch.setattr(brief.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(brief.subprocess, "run", lambda how, **_: type("Ran", (), {"stdout": "Vi setter av mer til skolene."})())
+    party, other = "https://pub.framsikt.net/2027/x/ps-2027-forslag#/polsim/politicalsimulation/1", "https://pub.framsikt.net/2027/x/bm-2027-feil"
+    assert "--js" in brief.fetch("1106", party) and brief.pages("1106") == {}
+    assert not brief.fetch("1106", party, drawn=True).startswith("NOT READ")
+    assert brief.find("Vi setter av mer til skolene.", [t for texts in brief.pages("1106").values() for t in texts])
+    assert brief.fetch("1106", other, drawn=True).startswith("NOT READ")
+
+
 def test_what_the_kommune_answered_is_told_as_its_answer_and_a_question_without_one_is_left_out(monkeypatch):   # issue #733
     def asked(name: str, **figure: str | None) -> dict:
         return {"id": name, "asked": "Har kommunen øvd?", "basis": "self_reported", "publisher": "Direktoratet for samfunnssikkerhet og beredskap (DSB)", "figures": [{"period": "2026", "text": None, "mark": None, **figure}], "ties": []}
@@ -198,3 +231,69 @@ def test_the_climate_is_told_in_words_and_only_which_way_the_figure_points(monke
     assert "ikke stiger" in told["climate-sea-level"]["statement"] and told["climate-sea-level"]["behind"] == "2100: -3 centimeter"
     assert "flere døgn" in told["climate-heavy-rain-days"]["statement"] and told["climate-heavy-rain-days"]["behind"].startswith("1991-2020: 6")
     assert not any(ch.isdigit() for r in told.values() for ch in r["statement"].replace("2100", ""))
+
+
+def test_no_summary_calls_a_lower_figure_a_saving():
+    """AGENTS.md rule 5, as settled on #1438: the model says «kutt» or «lavere ramme». The source's own word may stand in «»."""
+    briefs = [d for line in brief.LINES.read_text("utf-8").splitlines() if line.strip() and (d := json.loads(line))["kind"] == "kommune_brief"]
+    said = {d["region_code"]: [w for text in [*(t for _, _, t, _ in brief.sentences(d)), *(f["statement"] for f in d["facts"].values())] for w in brief.called_saving(text)] for d in briefs}
+    assert {code: words for code, words in said.items() if words} == {}
+
+
+SUMMARIES = ("ministry_brief", "ministry_issues", "ministry_work", "role_brief", "country_brief", "perspective_brief")
+QUOTED = ("passages", "sources", "findings", "url", "quote", "key", "english")   # the source's own words, addresses, keys in the data and EU titles in English
+
+
+def model_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, inner in value.items():
+            if key not in QUOTED:
+                yield from model_text(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from model_text(inner)
+
+
+def test_no_ministry_role_or_country_summary_calls_a_lower_figure_a_saving():
+    """Rule 5 as for the kommuner, for the other summaries (issue #1486), and for the project's own words beside an issue's figures."""
+    drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
+    assert {d["kind"] for d in drafts} >= set(SUMMARIES)
+    assert {d["id"]: words for d in drafts if d["kind"] in SUMMARIES and (words := [w for text in model_text(d) for w in brief.called_saving(text)])} == {}
+    facts = [json.loads(line) for line in (ROOT / "core" / "publish" / "sources" / "issue_facts.jsonl").read_text("utf-8").splitlines() if line.strip()]
+    assert [f["id"] for f in facts if brief.called_saving(f["what"]) or brief.called_saving(f.get("note") or "")] == []
+
+
+# The rows of model_drafts.jsonl that still use one of the words (issue #1491). The file was being changed by #1483, so they are reworded after it. Take a row out when it is.
+LEFT_FOR_LATER = """build-basis-plass-i-sykehjem-choices build-basis-plass-i-sykehjem-insights build-basis-plass-i-sykehjem-terms build-basis-skjenkebevilling-insights lab-case-ferdige-boenheter
+    lab-case-ferdige-boenheter-pbl27-1 omsorg-2040-4032 service-idea-barnehagebetaling service-idea-fakturakontroll service-idea-felles-laerer-pa-skjerm service-idea-felles-responssenter
+    service-idea-klart-sprak service-idea-medisindispenser service-idea-svar-til-innbyggere service-prototype-sosialhjelp simulator-apen-kildekode simulator-dagens-kurs
+    simulator-gulvet-prosjekt-pod-old simulator-gulvet-prosjekt-village simulator-hendelse-priser simulator-kart-hendelse-droner simulator-kart-hendelse-kontorfolk simulator-kart-hendelse-torke
+    simulator-kart-tiltak-aitax simulator-kart-tiltak-carehours simulator-kart-tiltak-healthai simulator-kart-tiltak-office simulator-kart-tiltak-sameprice simulator-kart-tiltak-save10
+    simulator-kart-tiltak-school simulator-kart-tiltak-wind simulator-kart-utfordring-ror simulator-kart-utfordring-strom simulator-ki-i-omsorg simulator-kontorarbeid simulator-norsk-ki
+    simulator-plan-05-omsorg-ki simulator-plan-09-budsjett-olje simulator-plan-10-budsjett-kontor simulator-plan-13-klima-olje topic-ask-helsestasjon-low topic-way-omsorg-anew-what
+    topic-way-skole-anew-against topic-way-skole-offer-against""".split()
+
+
+def test_no_other_model_text_calls_a_lower_figure_a_saving():
+    """Rule 5 for the simulator, state demands, service ideas, build basis, proposals, decision sheets and the other model text (issue #1491). No new row may use the words."""
+    drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
+    said = {d["id"] for d in drafts if d["kind"] != "kommune_brief" and any(brief.called_saving(text) for text in model_text(d))}
+    assert said - set(LEFT_FOR_LATER) == set()
+    more = [json.loads(line) for line in brief.LINES.with_name("service_types.jsonl").read_text("utf-8").splitlines() if line.strip()]
+    saved = {d["id"] for d in more if any(brief.called_saving(text) for text in model_text(d))}
+    assert saved == {"state-more-sammenligning-av-banktjenester"}   # «sparing» there is money put aside in a bank, not a lower figure
+    figures = json.loads((ROOT / "core" / "publish" / "sources" / "simulator_figures.json").read_text("utf-8"))
+    assert [text for text in model_text(figures) if brief.called_saving(text)] == []
+
+
+def test_what_the_state_wrote_about_money_is_shown_as_its_quote_with_the_link():
+    """Its «innsparing» is the bill's own word, so it stands in «» beside the address."""
+    assert '"«" + r.mq + "» ", r.ms[1] ? out(r.ms[1], r.ms[0])' in (ROOT / "site" / "tvilling" / "src" / "krav.js").read_text("utf-8")
+
+
+@pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Kommunen kaller det «innsparing».", 0),
+                                             ("Sparepengene er snart brukt opp.", 0), ("Budsjettet kutter fire millioner i 2027.", 0)])
+def test_the_words_for_a_saving_are_found_outside_a_quote(text, words):
+    assert len(brief.called_saving(text)) == words

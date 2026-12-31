@@ -49,6 +49,9 @@ function addAlts() {
       tv: o.kind === 4 ? f?.hours || 0 : o.size,
       tw: o.kind === 4 ? (f ? nf(f.hours) + " timer" : "") : o.size ? nf(o.size) + " bygger på den" : "",
       next: o.kind < 2 ? nxt([o.i]) : null,
+      nextWhat() {
+        return nextOf([o.i], this.next, 1);
+      },
       say3:
         o.kind < 2
           ? o.size
@@ -68,6 +71,9 @@ function addAlts() {
   V.rows.forEach((o) =>
     put(o, "tjenester", 3, {
       next: nxt(o.base),
+      nextWhat() {
+        return nextOf(o.base, this.next);
+      },
       svc: o,
       tv: o.base.length,
       tw: o.base.length ? sum(o.base.length, "regel", "regler") : "",
@@ -91,6 +97,9 @@ function addAlts() {
     if (o.wait || o.changed > TODAY)
       put(o, "lovendringer", 8, {
         next: o.changed,
+        nextWhat() {
+          return nextOf([o.doc], this.next, 1, o.act);
+        },
         say3: o.bill
           ? o.what + (o.due != null ? ". " + (EV[o.bill.next[0]] || "Neste steg") + " " + say(o.due) : "")
           : o.what + (o.changed != null ? " " + say(o.changed) : ""),
@@ -156,8 +165,9 @@ function addAlts() {
         sv: 1,
         t: "day",
         star: 1,
-        wd: 140,
-        tip: "Den første vedtatte endringen i regelen, eller i en av reglene tjenesten bygger på.",
+        wd: 270,
+        tip: NEXTTIP,
+        nextWhat: (r) => r.nextWhat?.(),
         v: (r) => r.next ?? null,
         f: (r) => (r.next == null ? "–" : say(r.next)),
       },
@@ -851,6 +861,7 @@ const SRC2 = [
 const OMT = [
   ["prosjekt", "Prosjektet"],
   ["data", "Dataene"],
+  ["personvern", "Personvern"],
   ["verktoy", "Verktøy"],
   ["bidra", "Bidra"],
   ["kontakt", "Kontakt"],

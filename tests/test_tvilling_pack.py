@@ -666,3 +666,20 @@ def test_the_workflow_reads_other_sites_without_a_token_that_can_write():
     assert "default_branch" in make["if"] and keep["needs"] == "make" and not any("actions/checkout" in s.get("uses", "") for s in keep["steps"])
     assert all(re.search(r"@[0-9a-f]{40}$", s["uses"]) for s in make["steps"] + keep["steps"] if "uses" in s)
     assert keep["env"]["TAG"] == "tvilling-pack" and program.STORED.endswith(f"/tvilling-pack/{program.FILE}") and flow[True]["schedule"] == [{"cron": "41 3 3 * *"}]
+
+
+def test_the_price_areas_say_which_months_and_what_is_lost_in_the_grid(monkeypatch):
+    """What an area makes and uses leaves out what is lost in the grid. SSB has that for the whole country, and the file carries it beside the areas."""
+    months, loss = ["2025M12"] + [f"2026M{m:02}" for m in range(1, 12)], 600_000
+    asked = {"14093": lambda s: {(a, "ProdTotal", m): 2_000_000 for a in s["Prisomraade"] for m in months},
+             "14092": lambda s: {(a, c, "ForbrukTotal", m): None if c == "2.1" else 1_500_000 for a in s["Prisomraade"] for c in s["Forbrukargruppe"] for m in months},
+             "14091": lambda s: {(c, "Kraft", m): loss for c in s["Produk2"] for m in months}}
+    web = Answers({})
+    monkeypatch.setattr(web, "ssb", lambda table, **selection: asked[table](selection))
+    square = {"attributes": {"budomr": "NO 1"}, "geometry": {"rings": [[[0, 0], [0, 90_000], [90_000, 90_000], [90_000, 0], [0, 0]]]}}
+    said = statistics.power_areas(web, [square])
+    assert (said["to"], said["loss"]) == ("2026-11", 7.2)
+    assert said["area"][0][:3] == ["Sørøst-Norge", 24.0, 18.0] and said["area"][0][3][-1][1] is None
+    asked["14091"] = lambda s: {("6", "Kraft", m): loss for m in ["2025M11", *months[:-1]]}
+    with pytest.raises(SourceError, match="14091"):
+        statistics.power_areas(web, [square])

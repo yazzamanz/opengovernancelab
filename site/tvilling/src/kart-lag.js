@@ -35,9 +35,13 @@ const OVER = [
       [
         "zone",
         "Overskudd og underskudd av strøm",
-        ["SSB, tabell 14092 og 14093. Områdene: NVE", "https://www.ssb.no/statbank/table/14093"],
+        ["SSB, tabell 14091, 14092 og 14093. Områdene: NVE", "https://www.ssb.no/statbank/table/14093"],
         () =>
-          "Hva hvert område laget og brukte de siste tolv månedene SSB har tall for. Blått lager mer enn det bruker. Oransje bruker mer.",
+          "Hva hvert område laget og brukte " +
+          (zTo() ? "i de tolv månedene til og med " + zTo() : "de siste tolv månedene SSB har tall for") +
+          ". Blått lager mer enn det bruker. Oransje bruker mer. Strøm som går tapt i nettet, er ikke trukket fra" +
+          (LAG.zone?.loss ? ". I hele landet var det " + nf(LAG.zone.loss, 1) + " TWh" : "") +
+          ".",
         [],
       ],
     ],
@@ -245,14 +249,16 @@ async function getLag(k) {
       });
     }
     if (k === "zone")
-      L = raw.map((q) =>
+      L = (raw.area || raw).map((q) =>
         shape(q[4], {
           name: q[0],
           net: q[1] - q[2],
           facts: [
             ["Laget", nf(q[1], 1) + " TWh"],
             ["Brukt", nf(q[2], 1) + " TWh"],
-            [q[1] > q[2] ? "Til overs" : "Mangler", nf(Math.abs(q[1] - q[2]), 1) + " TWh"],
+            [q[1] > q[2] ? "Laget mer enn brukt" : "Brukt mer enn laget", nf(Math.abs(q[1] - q[2]), 1) + " TWh"],
+            raw.to ? ["Tolv måneder til og med", zTo(raw.to)] : null,
+            ["Tap i nettet", "Ikke med. SSB har bare tall for hele landet" + (raw.loss ? ": " + nf(raw.loss, 1) + " TWh" : "")],
             ...q[3].map(([a, b]) => [
               a === "Tertiærnæringer"
                 ? "Brukt i tjenester"
@@ -263,7 +269,7 @@ async function getLag(k) {
                     : "Brukt i gruver, olje og gass",
               b == null ? "SSB kan ikke oppgi det" : nf(b, 1) + " TWh",
             ]),
-          ],
+          ].filter(Boolean),
         }),
       );
     if (k === "grid")
@@ -275,6 +281,7 @@ async function getLag(k) {
     LAG[k] = {
       L,
       total: raw.total,
+      ...(k === "zone" ? { to: raw.to, loss: raw.loss } : {}),
       extra,
       all: L[0]?.p && k !== "gear" && k !== "zone" ? L.reduce((a, o) => (a.addPath(o.p), a), new Path2D()) : null,
     };
@@ -443,15 +450,19 @@ function lagLoad() {
 const MON = () => (S.mon === "" ? null : +S.mon),
   inMon = (f, t, m) => (f < 0 || t < 0 ? false : f <= t ? m >= f && m <= t : m >= f || m <= t),
   lagOrder = ["zone", "gear", "right", "fish", "spawn", "grid", "min", "dep", "farm", "wind", "hydro"];
+// Where the name of a price area stands. East and west grow away from each other, or their figures meet on a map of the whole country.
 const ZAT = {
-  "Sørøst-Norge": [345000, 6745000],
-  "Sørvest-Norge": [60000, 6560000],
-  "Midt-Norge": [250000, 7010000],
-  "Nord-Norge": [560000, 7560000],
-  "Vest-Norge": [-20000, 6800000],
+  "Sørøst-Norge": [235000, 6745000, "left"],
+  "Sørvest-Norge": [60000, 6560000, "center"],
+  "Midt-Norge": [250000, 7010000, "center"],
+  "Nord-Norge": [560000, 7560000, "center"],
+  "Vest-Norge": [120000, 6830000, "right"],
 };
+// The last of the twelve months the areas are counted for, in words
+const zTo = (m = LAG.zone?.to) => (m ? M[+m.slice(5) - 1] + " " + m.slice(0, 4) : "");
 function lagPaint(c, rect, key, s, taken) {
-  const X = (x) => c.x + c.k * x,
+  const names = [],
+    X = (x) => c.x + c.k * x,
     Y = (y) => c.y - c.k * y,
     on = lagOrder.filter((k) => S.over.has(k) && LAG[k] && !LAG[k].wait);
   for (const k in KR) if (S.over.has(k)) krPaint(c, rect, k);
@@ -496,10 +507,13 @@ function lagPaint(c, rect, key, s, taken) {
           x = X(a[0]),
           y = Y(a[1]);
         if (x < rect[0] || x > rect[0] + rect[2]) continue;
-        const w = (o.net > 0 ? "+" : "−") + nf(Math.abs(o.net), 1) + " TWh";
-        taken.push([x, y, w.length * 4.5, 22]);
-        write(o.name, x, y - 6, { al: "center", z: 13, b: 1 });
-        write(w, x, y + 12, { al: "center", z: 14, b: 1 });
+        const w = (o.net > 0 ? "+" : "−") + nf(Math.abs(o.net), 1) + " TWh",
+          al = a[2];
+        taken.push([x + (al === "left" ? 50 : al === "right" ? -50 : 0), y, w.length * 4.5, 22]);
+        names.push(() => {
+          write(o.name, x, y - 6, { al, z: 13, b: 1 });
+          write(w, x, y + 12, { al, z: 14, b: 1 });
+        });
       }
       continue;
     }
@@ -591,6 +605,8 @@ function lagPaint(c, rect, key, s, taken) {
         g.arc(X(z.pt[1]), Y(z.pt[2]), 9, 0, 7);
         g.stroke();
       }
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  names.forEach((f) => f()); // over the lines and dots of the other layers, or the figures cannot be read
   if (osel && osel.x != null && S.over.has(osel.k)) {
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     g.strokeStyle = C.ink;

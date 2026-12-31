@@ -33,7 +33,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
-from . import ministrybrief, ministryissue, ministrywork, referenceseries, serviceuse, simulator, statebudget
+from . import ministrybrief, ministryissue, ministrywork, qualityoflife, referenceseries, serviceuse, simulator, statebudget
 from .rulefaults import STATES as RULE_FAULT_STATES, stands_in
 from .rulepower import passes_on
 from .steps import lawstack, stategrants
@@ -310,11 +310,48 @@ _MINISTRY_SAID = ((MINISTRY_BUDGET_IS, "ministry_budget"), (MINISTRY_LINES_ARE, 
 
 
 def ministry_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), *(words for words, table in _MINISTRY_SAID if _has_table(db, table)), CURRENT_LAW_ONLY)
+    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), *(words for words, table in _MINISTRY_SAID if _has_table(db, table)),
+            *(words for words, table in ((QUALITY_IS, qualityoflife.TABLE), (QUALITY_TIES_ARE, qualityoflife.TIE)) if _has_table(db, qualityoflife.TABLE) and _has_table(db, table)), CURRENT_LAW_ONLY)
 
 
 def ministry_tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", *(t for t in ("duty_candidate", "more_duty", *ministry_figures.TABLES, ministrybrief.KIND, ministryissue.TABLE, ministrywork.TABLE, "service_type_state", "state_service_more") if _has_table(db, t)))
+    return ("document", *(t for t in ("duty_candidate", "more_duty", *ministry_figures.TABLES, ministrybrief.KIND, ministryissue.TABLE, ministrywork.TABLE, "service_type_state", "state_service_more", *QUALITY_TABLES) if _has_table(db, t)))
+
+
+QUALITY_TABLES = (qualityoflife.TABLE, qualityoflife.TIE)
+QUALITY_IS = ("How people say they are doing is SSB's survey of the quality of life: people of 18 and over who do not live in an institution, every year since 2020, with no table per kommune. "
+              "Each figure is SSB's own, with the number who answered and the table it is from. The margins, and whether a change or a difference is larger than chance, are this project's rough "
+              "reckoning, as if the people asked were drawn at random; SSB weights the answers, so the true margins are somewhat wider. A difference between groups does not say what caused it.")
+QUALITY_TIES_ARE = ("Which measure of the quality of life lies near a ministry's field, and which groups to look at, is a language model's proposal, marked with its model and day, and nobody has reviewed it. "
+                    "The figures beside it are SSB's own.")
+
+
+QUALITY_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "every share, mean and number who answered is SSB's own; the names of the measures and groups on the page, and the margins, are this project's"}
+
+
+def quality_of_life_of(db: sqlite3.Connection) -> dict[str, Any] | None:
+    """The shared table: one row per measure, group and year, with SSB's figures, the table and its address, and the words a page uses for each measure and group."""
+    rows = quality_rows(db)
+    if not rows:
+        return None
+    asked = {r["table"]: {"table": r["table"], "url": r["url"], "data_url": r["data_url"], "read_on": r["read_on"]} for r in rows}   # once for each table: the address SSB was asked is long
+    return {"rows": [{k: r[k] for k in ("measure", "division", "group", "year", "low", "mean", "answered", "marks", "table", "url")} for r in rows], "tables": sorted(asked.values(), key=lambda t: t["table"]),
+            "measures": [{"id": m, **words} for m, words in qualityoflife.MEASURES.items()],   # ids as values: a group's id can be a word the privacy check reads as a trait in a field's name
+            "divisions": [{"id": d, "title": title, "groups": [{"id": g, "title": words, "note": qualityoflife.GROUP_NOTES.get(g)} for g, words in groups.items()]} for d, (title, groups) in qualityoflife.DIVISIONS.items()],
+            "marks": [{"id": m, "words": words} for m, words in qualityoflife.MARKS.items()], "about": qualityoflife.ABOUT}
+
+
+def quality_rows(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The rows of SSB's survey of the quality of life, or none when the build has not read it."""
+    if not _has_table(db, qualityoflife.TABLE):
+        return []
+    return [{**dict(r), "marks": json.loads(r["marks"])} for r in db.execute(f'SELECT * FROM "{qualityoflife.TABLE}"')]
+
+
+def quality_ties(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    if not _has_table(db, qualityoflife.TIE):
+        return []
+    return [{**dict(r), "groups": json.loads(r["groups"]), "generated_by": json.loads(r["generated_by"])} for r in db.execute(f'SELECT * FROM "{qualityoflife.TIE}" ORDER BY ministry, id')]
 
 
 MINISTRY_PARTS = ("budget", "staff", "lines", "audits", "brief", "issues", "work")
@@ -342,8 +379,9 @@ def ministry_pages(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     briefs = {r["ministry"]: {f: r[f] if f in _BRIEF_AS_IT_IS else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)}
               for r in db.execute(f'SELECT * FROM "{ministrybrief.KIND}"')} if _has_table(db, ministrybrief.KIND) else {}
     held, issues, work = {name: rows(name) for name in ministry_figures.TABLES}, _issues(db), _work(db)   # read once for all sixteen
-    services = ministry_services(db)
-    return {m: {**ministry_figures.landing_of(held.get, m), "brief": briefs.get(m), "issues": issues.get(m), "work": work.get(m), "services": services and services.get(m, [])} for m in ministry_figures.MINISTRIES}
+    services, quality, ties = ministry_services(db), quality_rows(db), quality_ties(db)
+    return {m: {**ministry_figures.landing_of(held.get, m), "brief": briefs.get(m), "issues": issues.get(m), "work": work.get(m), "services": services and services.get(m, []),
+                "quality": qualityoflife.ministry(quality, ties, m)} for m in ministry_figures.MINISTRIES}
 
 
 def ministry_services(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]] | None:
@@ -399,7 +437,7 @@ def ministry(request: Request) -> Answer:
                  for d in request.rows('SELECT * FROM "document" WHERE EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)', (name,))]
     documents.sort(key=lambda d: (d["kind"] != "law", -(d["duty_candidates"] or 0), d["id"]))
     tables, said = _decrees_said(any(d["in_force_decree"] for d in documents))
-    page = ministry_pages(request.db).get(name) or dict.fromkeys((*MINISTRY_PARTS, "services"))   # own_page says it: Stortinget and Statsministerens kontor stand in the headers of a few regulations and have no page of figures
+    page = ministry_pages(request.db).get(name) or dict.fromkeys((*MINISTRY_PARTS, "services", "quality"))   # own_page says it: Stortinget and Statsministerens kontor stand in the headers of a few regulations and have no page of figures
     return Answer({**row, **page, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
 
 
@@ -1647,12 +1685,12 @@ COUNTRY_STATEMENTS = {"link_class": "derived", "review_status": None,
 
 
 def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return tuple(t for t in (*country.TABLES, countrybrief.KIND) if _has_table(db, t))
+    return tuple(t for t in (*country.TABLES, countrybrief.KIND, qualityoflife.TABLE) if _has_table(db, t))
 
 
 def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
     said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (ROBEK_IS, "robek_register"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
-            (COUNTRY_BRIEF_IS, countrybrief.KIND))
+            (COUNTRY_BRIEF_IS, countrybrief.KIND), (QUALITY_IS, qualityoflife.TABLE))
     return tuple(words for words, table in said if _has_table(db, table))
 
 
@@ -1661,7 +1699,7 @@ def country_of(db: sqlite3.Connection) -> dict[str, Any]:
     row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
     brief = {f: row[f] if f in _BRIEF_AS_IT_IS else json.loads(row[f]) for f in _BRIEF} if row else None
     refused = (manifest_of(db)["notes"].get(countrybrief.KIND) or {}).get("refused")
-    return {"brief": brief, "brief_left_out": bool(refused) and brief is None, **country.country_of(country.rows_of(db))}
+    return {"brief": brief, "brief_left_out": bool(refused) and brief is None, **country.country_of(country.rows_of(db)), "quality": qualityoflife.country(quality_rows(db))}
 
 
 def whole_country(request: Request) -> Answer:
@@ -3104,20 +3142,22 @@ def service_prototypes_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
             for r in map(dict, db.execute('SELECT p.*, t.label AS service_type_label FROM "service_prototype" AS p JOIN "service_type" AS t ON t.id = p.service_type_id ORDER BY t.label, p.id'))]
 
 
-STATE_DEMAND_TABLES = ("state_demand", "state_grant_change", "coming_demand", "coming_alternative")
+STATE_DEMAND_TABLES = ("state_demand", "state_grant_change", "state_grant_change_tie", "coming_demand", "coming_alternative")
 STATE_DEMANDS_ARE = ("A language model read the acts of 2024, 2025 and 2026 and what the propositions say about the money, and another reading went through every row. No lawyer and no public body has checked it. Regulations are not read, so the "
                      "list is not all that changed. Few and large acts decide each year, so three years are no trend. What the state said about the money is often said of the whole act. The amounts in grant_changes are the government's "
-                     "proposal and not what a demand costs.")
+                     "proposal and not what a demand costs, and Stortinget may have changed them. What a grant change is tied to, a section, an act or a law, is a language model's reading of the row's own words, and nobody has checked it.")
 COMING_DEMANDS_ARE = ("A language model read consultation papers, bills, the budget proposal and decisions of Stortinget for seven services, on 29 December 2026. The rows in coming are not rules in force: stage says how far each had come that "
                       "day, and it can be changed or dropped. Other services are not read, so the list is not all that is coming. A row with effect not_read says only that a paper is there. The alternatives are the model's proposals.")
-STATE_DEMAND_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "changes in what a kommune must do, read out of acts and propositions by a language model; the grant changes are the ministry's own words and amounts"}
+STATE_DEMAND_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "changes in what a kommune must do, read out of acts and propositions by a language model; the grant changes are the ministry's own words and amounts, and what each is tied to is a language model's"}
 
 
 def state_demands_of(db: sqlite3.Connection) -> dict[str, Any]:
-    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order; then what is coming, and what can be answered.
-    ``grant_changes``, ``coming`` and ``coming_alternatives`` are null in a build without their table."""
+    """Every change by the act that made it, and the ministry's table of changes in the general grant, in its own order. ``grant_changes`` is null in a build without the table.
+    Each grant change has ``tie``, what a model tied it to, or null in a build without the ties. Then what is coming, and what can be answered: ``coming`` and ``coming_alternatives`` are null in a build without their table."""
     rows = [dict(r, words_stand=bool(r["words_stand"]), generated_by=json.loads(r["generated_by"]), checked_by=json.loads(r["checked_by"])) for r in map(dict, db.execute('SELECT * FROM "state_demand" ORDER BY act_id, id'))]
-    changes = [dict(r) for r in db.execute('SELECT * FROM "state_grant_change" ORDER BY year, ordinal')] if _has_table(db, "state_grant_change") else None
+    ties = {(r["year"], r["ordinal"]): {k: v for k, v in r.items() if k not in ("year", "ordinal")} | {"words_stand": bool(r["words_stand"]), "demand_ids": json.loads(r["demand_ids"]), "generated_by": json.loads(r["generated_by"])}
+            for r in map(dict, db.execute('SELECT * FROM "state_grant_change_tie"'))} if _has_table(db, "state_grant_change_tie") else {}
+    changes = [dict(r, tie=ties.get((r["year"], r["ordinal"]))) for r in map(dict, db.execute('SELECT * FROM "state_grant_change" ORDER BY year, ordinal'))] if _has_table(db, "state_grant_change") else None
     marked = lambda r: {**r, "generated_by": json.loads(r["generated_by"]), "checked_by": r["checked_by"] and json.loads(r["checked_by"])}  # noqa: E731
     coming = [marked(dict(r)) for r in db.execute('SELECT * FROM "coming_demand" ORDER BY id')] if _has_table(db, "coming_demand") else None
     ways = [dict(marked(dict(r)), rests_on=json.loads(r["rests_on"])) for r in db.execute('SELECT * FROM "coming_alternative" ORDER BY area, ordinal')] if _has_table(db, "coming_alternative") else None
@@ -3685,6 +3725,10 @@ FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: 
 FORMS_REPEALS = ("repeal is the act that says in its own words that it repeals the document the form states, with those words: from the section of the act as it stands today, or else "
                  "from Norsk Lovtidend. A program found the sentence and no person has checked it. It does not say which day the repeal took effect, or that the form has no legal basis: a newer "
                  "act may give it one. Null means that no such sentence was found, and never that the document is repealed. Norsk Lovtidend is read from 2001.")
+FORMS_CAUSES = ("not_found is null for a basis that lands on a document of this build. Else its cause is the first of a fixed list that the sources show: no_rule_named, citation_not_read, "
+                "code_without_number, code_says_law_and_a_regulation_has_this_number, an_act_says_it_repeals_it, amending_act, local_regulation, announced_not_in_the_packs and unknown. "
+                "act_id and act_title name the document that shows it. Nothing is guessed: which document the register meant is not chosen, and no cause says the document is repealed. "
+                "Norsk Lovtidend is read from 2001.")
 FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
                "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
                "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
@@ -3704,10 +3748,18 @@ def form_repeals(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
                                 'LEFT JOIN "document" AS d ON d.id = r.act_id LEFT JOIN "section" AS s ON s.id = r.section_id')}
 
 
+def form_causes(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Why each stated basis that lands on nothing is not found (issue #1273), by link id; empty for a build without the table."""
+    if not _has_table(db, "form_link_cause"):
+        return {}
+    return {r["link_id"]: {"cause": r["cause"], "act_id": r["act_id"], "act_title": r["act_title"], "changes": json.loads(r["changes"]) if r["changes"] else None}
+            for r in db.execute('SELECT * FROM "form_link_cause"')}
+
+
 def with_repeals(db: sqlite3.Connection, rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Rows of ``FORM_LINK_ROW`` as they are answered: each with what repeals its document, or null."""
-    found = form_repeals(db)
-    return [dict(r, repeal=found.get(r["to_document_id"]), **_title_flag(r)) for r in rows]
+    """Rows of ``FORM_LINK_ROW`` as they are answered: each with what repeals its document, or null, and why it is not found, or null."""
+    found, causes = form_repeals(db), form_causes(db)
+    return [dict(r, repeal=found.get(r["to_document_id"]), not_found=causes.get(r["id"]), **_title_flag(r)) for r in rows]
 
 
 def _title_flag(row: Mapping[str, Any]) -> dict[str, Any]:
@@ -3720,8 +3772,9 @@ def _title_flag(row: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def form_basis_says(db: sqlite3.Connection) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """The table and the caveat an answer about stated bases has besides its own, when the build knows what repeals them."""
-    return (("form_basis_repeal",), (FORMS_REPEALS,)) if _has_table(db, "form_basis_repeal") else ((), ())
+    """The tables and the caveats an answer about stated bases has besides its own, when the build knows what repeals them and why they are not found."""
+    said = [(t, c) for t, c in (("form_basis_repeal", FORMS_REPEALS), ("form_link_cause", FORMS_CAUSES)) if _has_table(db, t)]
+    return tuple(t for t, _ in said), tuple(c for _, c in said)
 
 
 FORM_JSON = ("purposes", "asks_for", "attachments", "reuses", "occasions", "languages", "industries", "organisation_forms")
@@ -4833,6 +4886,10 @@ NORWEGIAN: dict[str, str] = {
     PERSPECTIVES_ARE: ("De tre måtene å se landet på har temaer som vi har valgt. Tallene er SSBs for hele landet, og tabellen står ved hvert tall. Der vi har lagt sammen eller delt SSBs tall, står det. Tall for årene som kommer, er SSBs framskriving. "
                        "KI har valgt hvilke lover som hører til et tema, og skrevet hva som skiller seg ut og hva som kan gjøres. Det er skrevet før siden ble bygd, og ingen har validert det. Et program har sjekket at ordene står i loven, og satt inn tallene. "
                        "Det kan ikke se om en annen lov betyr mer, eller om analysen er riktig. Lovene er eksempler, og listen er ikke komplett."),
+    QUALITY_IS: ("Tallene om hvordan folk har det, er fra SSBs undersøkelse om livskvalitet: folk som er 18 år eller eldre og ikke bor på institusjon, hvert år siden 2020. SSB har ingen tabell for hver kommune. "
+                 "Hvert tall er SSBs eget, med hvor mange som svarte og tabellen det står i. Usikkerheten, og om en endring eller en forskjell er større enn tilfeldig, har vi regnet grovt, som om de som svarte, var trukket helt tilfeldig. "
+                 "SSB vekter svarene, så den virkelige usikkerheten er noe større. En forskjell mellom grupper viser ikke hva som er årsaken."),
+    QUALITY_TIES_ARE: "Hvilke områder av livskvaliteten som ligger nær et departement, og hvilke grupper det er verdt å se på, er et forslag fra en KI-modell, merket med modell og dato, og ingen har validert det. Tallene ved siden av er SSBs.",
     REFERENCE_IS: ("Hvert tall er utgiverens eget og gjelder ett år. Et anslag er det utgiveren selv venter, aldri vårt eller en KI-modells. Der vi har lagt sammen utgiverens tall, står det ved tallene. "
                    "Utgiverne teller ikke likt, så to av dem kan ha ulike tall for det samme. Beløp i priser fra ulike år kan ikke settes rett ved siden av hverandre."),
     SERVICE_USE_IS: ("Brukerne av hver tjeneste etter alder og timene med arbeid er SSBs tall. Hva én bruker koster, har vi regnet ut: SSBs sum for tjenesten delt på SSBs antall brukere samme år. Det er et gjennomsnitt, så de med små og de med store behov er lagt "
@@ -5215,6 +5272,10 @@ NORWEGIAN: dict[str, str] = {
     FORMS_REPEALS: ("Feltet repeal er loven eller forskriften som med egne ord sier at den opphever det skjemaet oppgir, med ordene: fra paragrafen slik den står i dag, eller fra "
                     "Norsk Lovtidend. Et program har funnet setningen, og ingen person har kontrollert den. Den sier ikke hvilken dag opphevingen begynte å gjelde, eller at skjemaet er uten "
                     "hjemmel: en nyere lov eller forskrift kan gi den. Er feltet tomt, er ingen slik setning funnet. Det betyr ikke at noe er opphevet. Norsk Lovtidend er lest fra 2001."),
+    FORMS_CAUSES: ("For en hjemmel som ikke er i dataene, står det hvorfor vi ikke fant den: den første grunnen i en fast liste som kildene viser. "
+                   "Listen er: registeret oppgir ingen lov eller forskrift, vi klarte ikke å lese henvisningen, koden mangler nummer, koden sier lov men nummeret er en forskrifts, "
+                   "en lov eller forskrift sier at den opphever dokumentet, en endringslov, en lokal forskrift, kunngjort i Norsk Lovtidend men ikke blant gjeldende regler, og vi vet ikke hvorfor. "
+                   "Ingenting er gjettet: vi velger ikke hvilket dokument registeret mente, og ingen grunn sier at dokumentet er opphevet. Norsk Lovtidend er lest fra 2001."),
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i raden. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
@@ -5307,6 +5368,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember, uten inntekter, lån og overføringen til oljefondet.",
+    QUALITY_IS: "Tallene er fra en spørreundersøkelse, så de er usikre, og de viser ikke hva som er årsaken.",
+    QUALITY_TIES_ARE: "Hvilke områder som hører til departementet, er et forslag fra KI og ikke validert.",
     REFERENCE_IS: "Et anslag er det utgiveren selv venter, og utgiverne teller ikke likt.",
     SERVICE_USE_IS: "Hva én bruker koster, er et gjennomsnitt vi har regnet ut av SSBs tall.",
     SIMULATOR_IS: "En modell for å prøve valg, ikke en prognose, og antakelsene i den er skrevet av KI og ikke validert.",
@@ -5356,6 +5419,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
     FORMS_REPEALS: "Et program har funnet setningene som opphever en hjemmel, og ingen har kontrollert dem.",
+    FORMS_CAUSES: "Grunnen er den første i en fast liste som kildene viser, og ingenting er gjettet.",
     FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
@@ -5454,9 +5518,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/link-status", "What each outside link on the portal answered when it was last asked, and where it stands (issue #424)", link_status,
           (Param("verdict", "one of " + ", ".join(LINK_VERDICTS) + ", or noted for those the portal says something of: dead, moved_home, unclear and error"), *PAGING), ("link_status",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
-    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form", "form_basis_repeal")),
-    Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form", "form_basis_repeal")),
-    Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link", "form_basis_repeal")),
+    Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form", "form_basis_repeal", "form_link_cause")),
+    Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form", "form_basis_repeal", "form_link_cause")),
+    Route("/v1/forms/{id}", "One form with the legal bases it states", form, (), ("form", "form_link", "form_basis_repeal", "form_link_cause")),
     Route("/v1/documents/{id}/forms", "The forms that state a document, or a section of it, as legal basis", document_forms, PAGING, ("form_link", "form")),
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
     Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,

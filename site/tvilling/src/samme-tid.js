@@ -8,6 +8,12 @@ const sinceOf = (w, share) => {
   if (a == null || b == null) return null;
   return share ? b - a : a > 0 ? (b / a - 1) * 100 : null;
 };
+// Local regulations use the Norwegian suffix even on the English page.
+function localRegulationTitle(title, name) {
+  const place = ", " + firstKommuneName(name),
+    at = title.lastIndexOf(place);
+  return at >= 0 && title.startsWith(" kommune", at + place.length) ? title.slice(0, at) : title;
+}
 async function buildMin(c) {
   const M = await getKm(c);
   if (!KLINK)
@@ -113,6 +119,9 @@ async function buildMin(c) {
       svc: r,
       here: n != null && pg.has(n) ? "Har nettside" : n != null && fm.has(n) ? "Har skjema" : none ? "Ikke lest" : "Ikke funnet",
       next: nxt(r.base),
+      nextWhat() {
+        return nextOf(r.base, this.next);
+      },
       chg: r.changed,
       links: [null, u || r.links[1]],
       spec: { t: "svc", k: j },
@@ -122,12 +131,15 @@ async function buildMin(c) {
   L.forEach((l, j) => {
     const ds = l[3].map((b) => docOf(b[0])).filter((d) => d != null),
       tm = [...new Set(ds.flatMap((d) => byD.get(d) || []))];
-    row("a-l-" + l[2], 2, l[0].replace(new RegExp(", " + nm + " kommune.*$"), ""), {
+    row("a-l-" + l[2], 2, localRegulationTitle(l[0], nm), {
       temas: tm.length ? tm : ["Annet"],
       day: num(l[1]),
       on: [...new Set(l[3].map((b) => b[2]))].join(", ") || "–",
       here: dn(l[1]),
       next: nxt(ds),
+      nextWhat() {
+        return nextOf(ds, this.next);
+      },
       links: [null, "https://lovdata.no/dokument/" + l[2]],
       spec: { t: "lok", l, c },
     });
@@ -144,6 +156,9 @@ async function buildMin(c) {
       own: n || null,
       here: n ? nf(n) + (n === 1 ? " egen forskrift" : " egne forskrifter") : "Gjelder alle",
       next: nxt([j]),
+      nextWhat() {
+        return nextOf([j], this.next, 1);
+      },
       chg: r.changed,
       links: r.links,
       dep: r.dep,
@@ -316,7 +331,9 @@ async function buildMin(c) {
         },
       ),
       dy("Endres neste gang", (r) => r.next ?? null, {
-        tip: "Den første vedtatte endringen i regelen, eller i en av reglene tjenesten bygger på.",
+        tip: NEXTTIP,
+        wd: 270,
+        nextWhat: (r) => r.nextWhat?.(),
       }),
       dy("Sist endret", (r) => r.chg ?? null, off),
       dy("Kunngjort", (r) => r.day ?? null, off),
@@ -406,9 +423,11 @@ async function buildMin(c) {
     .filter((r) => r.level === "k" && r.code !== c)
     .sort((a, b) => g.has(b.code) - g.has(a.code) || a.name.localeCompare(b.name, "nb"))
     .forEach((r) => {
+      // Saved columns, filters and sort order use the heading as a key.
       const j = komAt(r.code),
-        h = seen.has(r.name) || has(r.name) ? r.name + " (" + r.fylke + ")" : r.name;
-      seen.add(r.name);
+        name = firstKommuneName(r.name),
+        h = seen.has(name) || has(name) ? name + " (" + r.fylke + ")" : name;
+      seen.add(name);
       cols.push(
         n2(h, (q) => (q.fid ? (KOM.v[KOM.fig.findIndex((f) => f[0] === q.fid)]?.[j] ?? null) : null), fv, {
           g: "Sammenlign med",
@@ -530,7 +549,7 @@ async function buildMin(c) {
   };
 }
 /* The surface comes and goes with the lock, beside the one with all kommuner */
-Object.assign(PARTI, { min: ["Min kommune", "home"], kommune: ["Sammenlign", "place"] });
+Object.assign(PARTI, { min: ["Min kommune", "home"], kommune: ["Analyser", "chart"] });
 let minAt = "";
 async function putMin(c) {
   const n = NAV.find((n) => n[0] === "Kommune")[1];
@@ -791,7 +810,7 @@ function card(r, M, c, mode, kc, pick) {
         "Bygger på " +
           nf(r.svc.base.length) +
           (r.svc.base.length === 1 ? " regel" : " regler") +
-          (r.next != null ? ". Neste endring " + say(r.next) : "") +
+          (r.next != null ? ". Neste endring " + nextSay(r) : "") +
           ".",
       ),
       r.links[1] ? out(r.links[1], r.here.startsWith("Har") ? "Åpne hos kommunen" : "Kilden") : null,
@@ -799,7 +818,7 @@ function card(r, M, c, mode, kc, pick) {
   else if (r.kind === 2)
     out2.push(
       el("p", { class: "mid2" }, "Kunngjort " + r.here),
-      el("p", { class: "soft" }, "Bygger på " + r.on + (r.next != null ? ". Regelen bak endres " + say(r.next) : "") + "."),
+      el("p", { class: "soft" }, "Bygger på " + r.on + (r.next != null ? ". Neste endring i regelen bak " + nextSay(r) : "") + "."),
       out(r.links[1], "Les hos Lovdata"),
     );
   else if (r.kind === 3)
@@ -809,7 +828,7 @@ function card(r, M, c, mode, kc, pick) {
         "p",
         { class: "soft" },
         [
-          r.next != null ? "Endres " + say(r.next) : null,
+          r.next != null ? "Neste endring " + nextSay(r) : null,
           r.chg != null ? "Sist endret " + say(r.chg) : null,
           KOM.duty[r.di] ? nf(KOM.duty[r.di]) + (KOM.duty[r.di] === 1 ? " mulig plikt" : " mulige plikter") : null,
         ]
@@ -1215,6 +1234,7 @@ Object.assign(WT2, {
                 self_reported: "Kommunen har svart selv.",
                 registered: "Fra et register.",
                 survey: "Fra en spørreundersøkelse.",
+                warnings: "Varsler som er sendt ut. De sier ikke at noe skjedde.",
               }[d[1]] || "",
             ),
             d[7]
@@ -1315,7 +1335,7 @@ QI.min = {
   beredskap: ["Vær", "cloud"],
 };
 PART.min = "Min kommune";
-PART.kommune = "Alle kommuner";
+PART.kommune = "Analyser";
 ASP.unshift("Kommunen", "Sammenlign med");
 Object.assign(ASPI, { Kommunen: "accent", "Sammenlign med": "in" });
 /* ---- The filter on a whole part of the site. A second press on the open part in the top bar shows what it can be narrowed to. It counts for every page in that part, is kept in this browser, and goes with a saved view. ---- */

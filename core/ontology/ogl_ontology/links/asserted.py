@@ -213,6 +213,15 @@ def link_id(source_link_id: str) -> str:
     return f"link:{digest[:20]}"
 
 
+# An address in Lovdata Pro names the document as the open address does: https://lovdata.no/pro/NL/lov/1999-01-15-2/§2-2 is
+# https://lovdata.no/dokument/NL/lov/1999-01-15-2/§2-2 (issue #1273). It is read so; target_url keeps what the source wrote.
+_PRO_RE = re.compile(r"^(https?://(?:www\.)?lovdata\.no/)pro/(?=[A-Z]{2,5}/(?:lov|forskrift)/)")
+
+
+def _readable(target_url: str | None) -> str:
+    return _PRO_RE.sub(r"\1dokument/", target_url or "")
+
+
 def resolve_asserted_link(
     source_link: Mapping[str, Any],
     index: SectionIndex,
@@ -225,7 +234,7 @@ def resolve_asserted_link(
     as before.
     """
     target_url = source_link.get("target_url")
-    ref = resolve_legal_ref(target_url or "", laws)
+    ref = resolve_legal_ref(_readable(target_url), laws)
     lettered, letter_note = source_link.get("section_with_the_letter_after_a_space"), None
     if lettered:
         pack = regulations if ref["kind"] == "forskrift" else index if ref["in_current_laws"] else None
@@ -235,7 +244,7 @@ def resolve_asserted_link(
         elif lettered in in_pack:
             letter_note = "letter_after_a_space_read_as_a_part_of_the_number"
             target_url = f"{target_url.rpartition('/§')[0]}/§{lettered}"
-            ref = resolve_legal_ref(target_url, laws)
+            ref = resolve_legal_ref(_readable(target_url), laws)
         else:
             letter_note = "letter_after_a_space_is_no_section_in_the_pack"
     record: dict[str, Any] = {
@@ -263,6 +272,7 @@ def resolve_asserted_link(
         "reference_as_written": source_link.get("reference_as_written"),
         "reference_may_be_a_span": source_link.get("reference_may_be_a_span"),
         "title_as_written": source_link.get("title_as_written"),
+        "date_code_as_written": source_link.get("date_code_as_written"),
         "title_of_target": None,
         "title_as_written_names_another_document": None,
         "target_collection": None,
@@ -398,7 +408,7 @@ def resolve_asserted_links(
 ) -> list[dict[str, Any]]:
     """Resolve every link, in input order. The output has as many records as the input."""
     source_links = list(source_links)
-    refs = [resolve_legal_ref(link.get("target_url") or "", laws) for link in source_links]
+    refs = [resolve_legal_ref(_readable(link.get("target_url")), laws) for link in source_links]
     for pack, kind in ((index, "lov"), (regulations, "forskrift")):
         if pack is not None and callable(getattr(pack, "preload", None)):
             pack.preload(ref["lov_id"] for ref in refs if ref["kind"] == kind and ref["lov_id"])

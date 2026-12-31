@@ -296,7 +296,7 @@ function lanes(i, max = 6) {
       { class: "racts" },
       el(
         "button",
-        { type: "button", class: RV.one ? "" : "rgo2", onclick: () => ((RV.one = !RV.one), rcardNow()) },
+        { type: "button", onclick: () => ((RV.one = !RV.one), rcardNow()) },
         RV.one ? "Vis slik det er i dag" : "Prøv: én melding er nok",
       ),
     );
@@ -437,6 +437,7 @@ function tellLiv(id, lev) {
     if (lev === 1)
       return [
         helpNow(e.id),
+        protoBtn(n),
         el("small", {}, "Det jeg trenger"),
         need,
         cntRow(e),
@@ -449,6 +450,7 @@ function tellLiv(id, lev) {
       return [
         helpNow(e.id),
         chosenBy(e),
+        protoBtn(n),
         el("small", {}, "Det jeg trenger"),
         need,
         chainB(n, "h"),
@@ -472,6 +474,7 @@ function tellLiv(id, lev) {
     return [
       helpNow(e.id),
       cntRow(e),
+      protoBtn(n),
       el("h4", {}, "Det det krever"),
       burdenFacts(n),
       ...f.who.map(([w, K]) =>

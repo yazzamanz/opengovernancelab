@@ -14,7 +14,7 @@ count (issue #198), the decision sheets (issue #464), the kommuner's briefs and 
 Regel-IDE's catalogue and its list of kommune services (issues #209, #866), the sources of each service on the list, the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), the demos (issue #638), the
-possible faults in the rules (issue #697), and what SIM Norge takes for granted. ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+possible faults in the rules (issue #697), what SIM Norge takes for granted, and which measure of the quality of life lies near a ministry (issue #1276). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
 """
 
@@ -39,6 +39,7 @@ from .. import (  # one to a line, in alphabetical order (issue #620)
     ministryissue,
     ministrywork,
     perspectives,
+    qualityoflife,
     rolebrief,
     serviceideas,
 )
@@ -87,12 +88,12 @@ from .topics import SPENT
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, ministryissue.KIND: ministryissue.TABLE, ministrywork.KIND: ministrywork.TABLE, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF,
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, ministryissue.KIND: ministryissue.TABLE, ministrywork.KIND: ministrywork.TABLE, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF, qualityoflife.TIE: qualityoflife.TIE,
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_source": "service_type_source", "service_type_field": "service_type", "kommune_service": "service_type_kommune", "state_service": "service_type_state", "state_service_more": "state_service_more", "state_service_basis": "state_service_more", "appeal_rule": "service_type_appeal", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                "budget_tie": "budget_tie", LAW_KIND: LAW_KIND, "eu_title_no": "eu_title_no", "lab_case": "lab_case", "lab_case_section": "lab_case_section", "simplification_sign": "simplification_sign", "simplification_rule_proposal": "simplification_rule_proposal", "scenario_law": "scenario_law",
-               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", **{kind: kind for kind in ("life_event", "life_event_service", "simplification_proposal")}, "rule_fault": "rule_fault", "state_demand": "state_demand", "coming_demand": "coming_demand", "coming_alternative": "coming_alternative", "simulator_assumption": "simulator_assumption", "simulator_plan": "simulator_plan", "simulator_event": "simulator_event", "simulator_floor": "simulator_floor"}
+               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", **{kind: kind for kind in ("life_event", "life_event_service", "simplification_proposal")}, "rule_fault": "rule_fault", "state_demand": "state_demand", "grant_change_tie": "state_grant_change_tie", "coming_demand": "coming_demand", "coming_alternative": "coming_alternative", "simulator_assumption": "simulator_assumption", "simulator_plan": "simulator_plan", "simulator_event": "simulator_event", "simulator_floor": "simulator_floor"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -153,6 +154,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                       "unreviewed, with model, version and day.",
     perspectives.BRIEF: "what a model makes of SSB's figures for one perspective of the Twin: it rests on figures and not on law, so it has a gate of its own, "
                         "ogl_publish.perspectives. steps/perspectives.py holds every row unreviewed, with model, version and day.",
+    qualityoflife.TIE: "which measure of SSB's survey of the quality of life lies near a ministry's field (issue #1276): ids and a short reason with no figure in it, a proposal and no claim "
+                       "about law. steps/qualityoflife.py checks every id and holds every row unreviewed, with model, version and day.",
     "service_type_source": "where each service on the list comes from (issue #866): ids, and what another's published list says of the service in its own words. steps/servicesources.py holds every "
                            "placing to a line of the drafts and every row unreviewed, with what made it and the day.",
     "service_type_state": "what only a service of the state has (issue #866): the body, its ministry, and a model's short notes on how far each section reaches, not a list of claims. "
@@ -209,6 +212,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                   "gate refuses, so it has rules of its own, ogl_publish.rulefaults. steps/rulefaults.py looks the words up in the build and holds every row unreviewed, with both models and the day.",
     "state_demand": "what an act changed in what a kommune must do (issue #1356), with the act's own words and the state's own words about the money. Many of the acts are not in force, and the money stands in a proposition, so the "
                     "gate, which wants a section in force behind every claim, cannot read it. steps/statedemands.py looks the words up in the build and holds every row unreviewed, with both models and the day.",
+    "state_grant_change_tie": "what a row of the ministry's table of changes in the general grant is about (issue #1269): a section, an act or a law, or why none, from the row's own words. It holds no amount, and a tie "
+                              "to an act or a law cites no section, which the gate wants. steps/statedemands.py looks the words up in the build and holds every row unreviewed, with model, version and the AI mark.",
     "coming_demand": "what is proposed, asked for or adopted and not in force (issue #1270), with the source's own words and how far it has come. It rests on papers and decisions and not on sections in force, so the gate cannot read "
                      "it. steps/comingdemands.py holds every row unreviewed, with the model and the day.",
     "coming_alternative": "what a kommune can answer or do about coming demands, with what speaks for and against it. It rests on rows of coming_demand, and says nothing about what the law says. steps/comingdemands.py holds every row "
@@ -247,6 +252,7 @@ MARKS_HELD_BY: dict[str, str] = {
     groups.KIND: "group ties: every row carries generated_by, review_status unreviewed and the AI mark",
     perspectives.TIE: "perspective ties: every row carries generated_by, review_status unreviewed and the AI mark",
     perspectives.BRIEF: "perspective briefs: every row carries generated_by, review_status unreviewed and the AI mark",
+    qualityoflife.TIE: "quality ties: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
     "change_text": "change texts: every row carries generated_by, review_status unreviewed and the AI mark",
     "duty_service": dutyservices.MARKING,
@@ -274,6 +280,7 @@ MARKS_HELD_BY: dict[str, str] = {
     "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
     "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",
     "state_demand": "state demands: every row says which models read it and when, and is unreviewed",
+    "state_grant_change_tie": "state grant change ties: every tie says which model made it and when, and is unreviewed",
     "coming_demand": "coming demands: every row says which model read it and when, and is unreviewed",
     "coming_alternative": "coming demands: every row says which model read it and when, and is unreviewed",
     "simulator_assumption": "simulator: every assumption carries generated_by, review_status unreviewed and the AI mark",

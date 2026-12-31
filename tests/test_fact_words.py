@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import socket
 import struct
@@ -315,10 +316,11 @@ def test_the_fragment_that_fits_no_place_is_named_and_one_that_fits_is_not():
     assert "missing" not in fact_words.run(places(), date(2026, 12, 1), get=_refuses, pause=0)[0], "a source that did not answer says nothing of the fragments"
 
 
-@pytest.fixture
-def server(monkeypatch):
-    """A site on this machine. It does to each request for a page what stands next in ``answers``: "reset", "close" or a status code. ``robots`` holds the same for robots.txt, which else answers."""
+@contextlib.contextmanager
+def local_site(monkeypatch, port: int = 0):
+    """A site on this machine, on ``port`` or a free one, whose robots.txt no test has read. It does to each request for a page what stands next in ``answers``: "reset", "close" or a status code. ``robots`` holds the same for robots.txt, which else answers."""
     monkeypatch.setattr(fact_words.asking, "PAUSE", 0)
+    fact_words.asking._rules.cache_clear()   # robots.txt is kept by address, and a port comes back (issue #1482)
     for name in ("http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
         monkeypatch.delenv(name, raising=False)
 
@@ -343,11 +345,17 @@ def server(monkeypatch):
         def log_message(self, *args):
             pass
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as site:
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as site:
         site.asked, site.answers, site.asked_robots, site.robots = [], [], [], []
         threading.Thread(target=site.serve_forever, daemon=True).start()
         yield site
         site.shutdown()
+
+
+@pytest.fixture
+def server(monkeypatch):
+    with local_site(monkeypatch) as site:
+        yield site
 
 
 @pytest.mark.parametrize("answers, path, asked, words, why", [
@@ -378,6 +386,17 @@ def test_robots_txt_is_asked_once_more_after_a_reset_and_still_obeyed(server, ro
     server.robots, server.answers = list(robots), [200]
     (row,) = fact_words.run({"k": (f"http://127.0.0.1:{server.server_port}{path}", PLACE)}, date(2026, 12, 27), pause=0)
     assert (len(server.asked_robots), len(server.asked), row["words"]) == (asked_robots, asked, words)
+
+
+def test_a_second_server_on_the_same_port_is_asked_for_its_own_robots_txt(monkeypatch):
+    """Issue #1482: the first server's robots.txt closes it, and that answer must not stand for the next one."""
+    port, told = 0, []
+    for robots in (403, 200):
+        with local_site(monkeypatch, port) as site:
+            port, site.robots, site.answers = site.server_port, [robots], [200]
+            (row,) = fact_words.run({"k": (f"http://127.0.0.1:{port}/a", PLACE)}, date(2026, 12, 27), pause=0)
+            told.append((len(site.asked_robots), len(site.asked), row["words"]))
+    assert told == [(1, 0, None), (1, 1, [SAID])]
 
 
 def test_the_ministries_site_and_lovdata_are_never_asked():

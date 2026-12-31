@@ -32,7 +32,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Doktortunet skal etter avtalen være ferdig i 2027. Kommunen regner med at det blir vanskelig å få nok helsepersonell. SSB venter at tallet på innbyggere fra 19 til 66 år går fra {pop:19-66:2026} til {pop:19-66:2030} i 2030, og at tallet over 80 år går fra {pop:80+:2026} til {pop:80+:2030}.",
+   "text": "Doktortunet skal etter avtalen være ferdig i 2027. Kommunen regner med at det blir vanskelig å få nok helsepersonell. SSB venter at tallet på innbyggere fra 19 til 66 år går fra {pop:19-66:2026} til {pop:19-66:2030} i 2030, og at tallet på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030}.",
    "facts": [
     "pop:19-66:2026",
     "pop:19-66:2030",

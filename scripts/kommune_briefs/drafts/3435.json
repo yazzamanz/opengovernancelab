@@ -35,7 +35,7 @@
   },
   {
    "kind": "analyse",
-   "text": "Fram til 2040 venter SSB {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år og {diff:80+:2026:2040} flere over 80 år. Nye rom hjelper lite hvis dere ikke finner folk til å arbeide der.",
+   "text": "Fram til 2040 venter SSB {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år og {diff:80+:2026:2040} flere på 80 år og eldre. Nye rom hjelper lite hvis dere ikke finner folk til å arbeide der.",
    "facts": [
     "diff:19-66:2026:2040",
     "diff:80+:2026:2040",
@@ -198,7 +198,7 @@
    "when": "Før byggestart",
    "why": {
     "kind": "analyse",
-    "text": "Vikarbyrå hadde alt våren 2026 kostet mer enn budsjettert. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år. SSB venter {per80:2040} i 2040.",
+    "text": "Vikarbyrå hadde alt våren 2026 kostet mer enn budsjettert. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver innbygger på 80 år og eldre. SSB venter {per80:2040} i 2040.",
     "facts": [
      "v-tertial",
      "per80:2026",

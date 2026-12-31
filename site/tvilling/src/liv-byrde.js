@@ -173,20 +173,22 @@ const burdenFacts = (i) => {
     ["med skjemaer", hm(b.forms)],
   ]);
 };
+/* The way into the prototype. It stands on the event, the proposal and the prototype, however much of the card is shown */
+const protoBtn = (i) =>
+  el("div", { class: "racts" }, el("button", { type: "button", class: "rgo2", onclick: () => protoOpen(i) }, "Prøv prototypen"));
 /* The proposal (a) and the prototype (w) as cards in the rooms */
 function tellFix(id, lev) {
   const i = +id.slice(1),
     e = LIV[i],
     f = fixAt(i),
     b = burden(i),
-    ev = evFlow(i),
-    go = el("div", { class: "racts" }, el("button", { type: "button", class: "rgo2", onclick: () => protoOpen(i) }, "Prøv prototypen"));
+    ev = evFlow(i);
   if (id[0] === "w")
     return [
       helpNow(e.id),
       el("p", { class: "big" }, f[1]),
+      protoBtn(i),
       chainB(i, "w"),
-      go,
       lev > 1 ? el("small", {}, isNew(i) ? "Det du kan bli bedt om å vise, én gang" : "Det den henter, så ingen må si det på nytt") : null,
       lev > 1
         ? el(
@@ -200,9 +202,9 @@ function tellFix(id, lev) {
   return [
     helpNow(e.id),
     el("p", { class: "big" }, f[1]),
+    protoBtn(i),
     beforeAfter(i),
     chainB(i, "a"),
-    lev > 1 ? go : null,
     lev > 1 && ev.err.length
       ? el(
           "p",

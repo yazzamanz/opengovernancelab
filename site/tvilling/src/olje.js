@@ -479,8 +479,9 @@ function kommuneSurface() {
       ],
       sort: 2,
       views: [
+        ["Analyse", "ana", ""],
         ["Kart", "map", ""],
-        ["Sammenlign", "swarm", "Hver prikk er en kommune eller bydel. Jo lenger til høyre, jo høyere tall. Streken er den i midten."],
+        ["Prikker", "swarm", "Hver prikk er en kommune eller bydel. Jo lenger til høyre, jo høyere tall. Streken er den i midten."],
         ["Folketall", "bubbles", "Størrelsen er innbyggere i " + now + ", samlet etter fylke. Fargen er tallet du har valgt."],
         ["Tusen mennesker", "rooms", ""],
         ["Landskapet", "land", ""],
@@ -519,7 +520,7 @@ function kommuneSurface() {
         {
           id: "eldre",
           m: "old",
-          name: (L) => nf(L.length) + " kommuner får minst 12 % over 80 år i 2040",
+          name: (L) => nf(L.length) + " kommuner får minst 12 % på 80 år og eldre i 2040",
           rows: old40,
           fact: (L) =>
             "I " +

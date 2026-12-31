@@ -389,7 +389,7 @@ function addAspects() {
       N.push(c);
     };
   put3(old["Tallet på kartet"]);
-  N[0].tip = "Det du har valgt under «Hva vil du se»";
+  N[0].tip = "Det du har valgt på Y-aksen";
   N[0].wd = 130;
   put3({ ...old["Innbyggere 2026"], star: 1, wd: 120 });
   put3(kc("80+ i 2026", "Demografi", (r) => M.old[r.code]["2026"], p1, { wd: 118 }));

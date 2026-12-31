@@ -42,16 +42,32 @@ function repealSaid(l) {
   return { law, day: r.section_id ? null : "Slik det sto i Norsk Lovtidend. " + (law ? "Loven" : "Forskriften") + " er fra " + day(href.split("/")[1].slice(0, 10)), text: place + " sier: «" + r.words + "»" + (/[.!?]$/.test(r.words) ? " " : ". ") + (on ? (law ? "Loven " : "Forskriften ") + (notBegun(on) ? "trer" : "trådte") + " i kraft " + day(on) + "." : "Vi vet ikke når opphevingen gjelder fra."),
     title: r.section_id ? name + " " + sectionHead(r.section_number) : name + ", Norsk Lovtidend", url: (r.section_id ? r.lovdata_url : announcedAt(href)) || "https://lovdata.no/" + href };
 }
+// Why a stated basis is not in the data (issue #1273): the first cause the sources show, from a fixed list. The tag is short; the sentence
+// says what the sources show and no more. Nothing is guessed, and no cause says that the document is repealed.
+const CAUSE_TAGS = { no_rule_named: "ingen lov oppgitt", citation_not_read: "henvisningen kunne ikke leses", code_without_number: "koden mangler nummer",
+  code_says_law_and_a_regulation_has_this_number: "koden sier lov, nummeret er en forskrifts", an_act_says_it_repeals_it: "en annen regel sier at den oppheves",
+  amending_act: "endringslov", local_regulation: "lokal forskrift", announced_not_in_the_packs: "ikke blant gjeldende regler", unknown: "vi vet ikke hvorfor" };
+const causeWords = c => ({
+  no_rule_named: "Registeret oppgir verken kode eller adresse for loven eller forskriften.",
+  citation_not_read: "Registeret skriver en kode eller adresse som vi ikke klarer å lese som en lov eller forskrift hos Lovdata.",
+  code_without_number: "Koden har en dato, men ikke nummer. Flere lover eller forskrifter kan ha samme dato, så vi vet ikke hvilken registeret mener.",
+  code_says_law_and_a_regulation_has_this_number: "Koden sier lov, men ingen gjeldende lov har dette nummeret. En sentral forskrift har det" + (c.act_title ? ": «" + c.act_title + "»" : "") + ". Vi vet ikke hvilken av dem registeret mener.",
+  an_act_says_it_repeals_it: "En annen lov eller forskrift sier med egne ord at den opphever dokumentet. Et program fant setningen.",
+  amending_act: "Koden viser til en endringslov" + (c.act_title ? ", «" + c.act_title.replace(/\.$/, "") + "»" : "") + ". En endringslov endrer andre lover og står ikke selv blant gjeldende lover" + (c.changes && c.changes.length ? ". Ifølge Norsk Lovtidend endrer den " + c.changes.map(a => actWords(a.replace(/^law:/, "lov/"))).join(", ") : "") + ". Vi vet ikke hvilken lov registeret mener.",
+  local_regulation: "Forskriften er kunngjort i Norsk Lovtidend avd. II, der lokale forskrifter står. Den er ikke blant de sentrale forskriftene vi har teksten til.",
+  announced_not_in_the_packs: "Den er kunngjort i Norsk Lovtidend, men er ikke blant gjeldende lover og sentrale forskrifter. Kildene sier ikke hvorfor.",
+  unknown: "Dokumentet står ikke i noen av kildene vi leser. Norsk Lovtidend er lest fra 2001. Det betyr ikke at det er opphevet.",
+})[c.cause] || "";
 function basisItem(l) {
   const target = l.to_id
     ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " " : "") + docName(l.to_document_title, l.to_document_short_title))
     : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
-  const status = l.target_status === "current" ? null
+  const status = l.target_status === "current" ? null : l.not_found ? el("span", { class: "tag warn" }, CAUSE_TAGS[l.not_found.cause] || "ikke i dataene våre")
     : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i dataene våre") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
-    el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
+    el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written, l.to_id ? null : l.date_code_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
-      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null), repealItem(l));
+      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null), l.not_found ? el("div", {}, "Hvorfor vi ikke fant den: " + causeWords(l.not_found)) : null, repealItem(l));
 }
 function repealItem(l) {
   const said = repealSaid(l);
@@ -142,7 +158,8 @@ function formRows(forms, links) {
     const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), clash: new Set(), documents: new Set() }).get(l.form_id);
     // One not in the data stands with the act the register leads to: an act of today may have the same name.
     const name = l.title_as_written || l.reference_as_written, act = statedAct(l);
-    if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)"));
+    if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)")
+      + (!l.in_build && l.not_found && act.sure ? " (" + CAUSE_TAGS[l.not_found.cause] + ")" : ""));
     // The title and the code name two acts (issue #1013): told as that, and the data does not say which is wrong.
     if (l.title_names_another_document && l.title_as_written && l.to_id) row.clash.add("Registeret skriver «" + l.title_as_written + "», men koden viser til " + docName(l.to_document_title, l.to_document_short_title));
     if (l.to_document_id) row.documents.add(l.to_document_id);
@@ -171,6 +188,21 @@ function formsAnalysis(rows) {
     el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."),
     el("details", {}, el("summary", {}, "Se timene for hver av de " + number(bodies.length) + " etatene"),
       table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? 100 * r.hours / total : null, cell: r => percent(r.hours) })));
+}
+// How many stated bases, and on how many forms, are not in the data, by cause (issue #1273). Counts only; nothing is ranked or guessed.
+function causeCounts(links, forms) {
+  const missing = links.filter(l => l.not_found);
+  if (!missing.length) return null;
+  const order = Object.keys(CAUSE_TAGS), by = new Map(order.map(c => [c, { links: 0, forms: new Set() }]));
+  for (const l of missing) { const c = by.get(l.not_found.cause); if (c) { c.links += 1; c.forms.add(l.form_id); } }
+  const formsMissing = new Set(missing.map(l => l.form_id)).size, used = order.filter(c => by.get(c).links);
+  return el("section", { class: "group", id: "skjema-grunner", "aria-label": "Hvorfor vi ikke fant hjemmelen" }, el("h2", { class: "small" }, "Hvorfor vi ikke fant hjemmelen"),
+    el("p", {}, number(formsMissing) + " av " + number(forms) + " skjemaer oppgir minst én hjemmel som ikke er i dataene våre, til sammen " + number(missing.length) + " hjemler. Hver har fått den første grunnen kildene viser, fra en fast liste. Vi gjetter ikke hvilken lov registeret mener."),
+    el("div", { class: "figures-wrap" }, el("table", { class: "figures" }, el("caption", {}, "Hjemler vi ikke fant, etter grunn"),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Grunn"), el("th", { scope: "col", class: "num" }, "Hjemler"), el("th", { scope: "col", class: "num" }, "Skjemaer"))),
+      el("tbody", {}, used.map(c => el("tr", {}, el("th", { scope: "row" }, el("strong", {}, CAUSE_TAGS[c]), el("div", { class: "soft" }, causeWords({ cause: c }))),
+        el("td", { class: "num", "data-head": "Hjemler" }, number(by.get(c).links)), el("td", { class: "num", "data-head": "Skjemaer" }, number(by.get(c).forms.size))))))),
+    el("p", { class: "soft" }, "Et skjema kan ha hjemler med flere grunner, så skjemaene kan ikke legges sammen. «En annen regel sier at den oppheves» er funnet av et program ", notReviewed(), "."));
 }
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
 // it: a document's id gives the forms whose stated basis was placed on that document or a section of it (the same forms a
@@ -203,7 +235,7 @@ async function formsView(outside, narrowed) {
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
     outside ? el("p", {}, link("arbeidsbenk/skjema", "Eier du et av skjemaene? Velg etat, og lag en melding som retter hjemmelen")) : null,
-    formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
+    causeCounts(links.data, all.length), formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting."),
     table, caveats(links));
   foot(body, links);

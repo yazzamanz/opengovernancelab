@@ -57,6 +57,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms)), f = document.getElementB
   out.points = [...d().querySelectorAll(".sim > section")].filter(n => /av 100 poeng|Poeng fra 0 til 100/.test(words(n))).map(words);
   out.tables = [...d().querySelectorAll(".sim table")].map(t => [...t.querySelectorAll("thead th")].map(h => h.textContent));
   out.tablet = []; for (const w of [768, 900, 1024]) { f.style.width = w + "px"; await wait(300); out.tablet.push(over()); } f.style.width = "375px"; await wait(400); out.narrow = over();
+  d().querySelectorAll(".sim-holds").forEach(n => { for (let up = n; up; up = up.parentElement) if (up.tagName === "DETAILS") up.open = true; }); await wait(200); out.sums = [...d().querySelectorAll(".sim-holds .sim-sum")].map(n => n.getClientRects().length); out.sums_wide = over();
+  d().querySelectorAll(".sim-holds").forEach(n => { n.open = false; n.parentElement.open = false; });
   const inView = n => {
     const b = n.getBoundingClientRect();
     return b.left >= 0 && b.right <= f.contentWindow.innerWidth && b.top >= 0 && b.bottom <= f.contentWindow.innerHeight &&
@@ -178,6 +180,10 @@ def test_the_adopted_budget_keeps_its_own_words_whatever_the_reader_assumes(draw
 def test_the_page_lists_what_each_part_of_the_adopted_expenses_holds(drawn):
     page = drawn["all"].split("Se hva hver del av utgiftene inneholder")[1]
     assert re.search(r"Pensjon: \d+,\d.*\(kapittel 612\): \d+,\d", page) and "Sykdom, uførhet, familie og ledighet: " in page
+
+
+def test_an_amount_in_the_budget_list_never_stands_alone_on_a_line_on_a_phone(drawn):
+    assert drawn["sums"] and set(drawn["sums"]) == {1} and drawn["sums_wide"] == 0
 
 
 def test_no_table_has_both_adopted_budgets_and_the_models_results(drawn):

@@ -209,6 +209,7 @@ ADDRESSES: dict[str, str] = {
     "table rule_power": _LAW,
     "table outdated_reference": _LAW,
     "table form_basis_repeal": _LAW,
+    "table form_link_cause": _LAW,
     "data/form_links.json": _LAW,
     "data/outdated_references.json": _LAW,
     "data/outdated_references/*.json": _LAW,

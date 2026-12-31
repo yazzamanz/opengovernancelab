@@ -144,7 +144,7 @@
   {
    "title": "Flere eldre, men boligene er ute av lista",
    "kind": "analyse",
-   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I forslaget fra høsten 2025 sto omsorgsboliger ved Gibos med byggepenger i 2027. I den nye investeringslista finner vi dem ikke.",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I forslaget fra høsten 2025 sto omsorgsboliger ved Gibos med byggepenger i 2027. I den nye investeringslista finner vi dem ikke.",
    "facts": [
     "pop:80+:2026",
     "pop:80+:2040",
@@ -252,11 +252,11 @@
    ]
   },
   {
-   "title": "Hvordan skal flere over 80 år få hjelp?",
+   "title": "Hvordan skal flere på 80 år og eldre få hjelp?",
    "when": "2027 til 2030",
    "why": {
     "kind": "analyse",
-    "text": "For hver innbygger over 80 år er det {per80:2026} fra 19 til 66 år. SSB venter {per80:2040} i 2040. Dere kan ikke regne med å ansette dere ut av det.",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} fra 19 til 66 år. SSB venter {per80:2040} i 2040. Dere kan ikke regne med å ansette dere ut av det.",
     "facts": [
      "per80:2026",
      "per80:2040",

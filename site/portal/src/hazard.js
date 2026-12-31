@@ -18,7 +18,7 @@ function hazardOf(outlook, name, code) {
   const row = m => el("tr", {}, el("th", { scope: "row" }, m.label, m.note ? el("div", { class: "soft" }, m.note) : null), el("td", { "data-head": name }, givenOf(m).value === null ? hazardValue(m) : el("strong", {}, hazardValue(m))),
     el("td", { "data-head": "Hele landet" }, m.country.length ? number(m.country[m.country.length - 1][1]) : "–"), el("td", { "data-head": "Kilde" }, source(m)));
   return el("section", { class: "o-sec", id: "k-naturfare", tabindex: "-1" }, el("h2", {}, "Hvor kan naturen gjøre skade?"),
-    el("p", { class: "lead" }, el("strong", {}, "NVE varslet om flom " + hazardValue(flood) + " og om jordskred og sørpeskred " + hazardValue(slide) + " i " + name + " i årene " + years + "."),
+    el("p", { class: "lead" }, el("strong", {}, "NVE varslet om flom " + hazardValue(flood) + " og om jordskred, flomskred og sørpeskred " + hazardValue(slide) + " i " + name + " i årene " + years + "."),
       high.length ? " På de to høyeste nivåene, oransje og rødt, var det " + high.map(([what, n]) => number(n) + (n === 1 ? " dag" : " dager") + " med varsel om " + what).join(" og ") + "." : " Ingen av varslene var på de to høyeste nivåene, oransje og rødt.",
       " Et varsel gjelder ofte et større område, og det sier ikke at noe skjedde."),
     el("p", { class: "soft" }, "KI har valgt ut hva dere bør se på, og koblet tallene til paragrafene og til rådene fra NVE. ", notReviewed()), sentences(flood),

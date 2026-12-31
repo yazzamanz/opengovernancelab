@@ -38,6 +38,7 @@ NOT_NAMED = {
         "coming_demand": ("falls_on", "stage_nb", "force_from", "label_nb", "today_nb", "source_title"),
         "coming_alternative": ("for_nb", "against_nb"),
     }.items() for name in names},
+    **{("state_grant_change_tie", name): "in data/state_demands.json, for whoever checks a tie; the page shows the law, the section and why (issue #1269)" for name in ("demand_ids", "named_nb", "words_stand")},
     **{(f"simplification_{table}", name): "shown on the new surfaces under /tvilling/ (Lovverk, Forenkle); this test reads only site/portal"
        for table, name in (("finding", "section_ids"), ("finding", "guards"), ("finding", "lane"), ("sign", "lane"), ("rule_proposal", "lane"))},
     ("simplification_finding", "method_version"): "which version of the program found it, for machines",
@@ -119,10 +120,13 @@ NOT_NAMED = {
     ("ministry_work", "position"): "the page keeps the order of the answer, and says that it is no ranking",
     ("ministry_issue", "position"): "the page puts the issues in order by the same rule, so that a reader can turn a sign off",
     ("perspective_figure", "position"): "the order the page shows the figures in", ("perspective_figure", "data_url"): _ID,
+    ("quality_of_life", "data_url"): _ID,
     ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
+    ("form_link_cause", "link_id"): "the key that ties a cause to its row of form_link; the answer carries the cause on the row as not_found (issue #1273)",
+    ("form_link", "regulation_with_the_same_number"): "the page names that regulation from not_found, whose act_id and act_title are the same (issue #1273)",
 }
 
 

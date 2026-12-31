@@ -128,6 +128,47 @@ const comeBy = () =>
     (m, c) => (c[0] != null && c[0] > TODAY && (m.get(c[1]) || m.set(c[1], []).get(c[1])).push(c[0]), m),
     new Map(),
   ));
+/* What the next change is, in words, and where Lovdata has it. A day alone was read as the day we last changed something here (the owner, 30 December 2026).
+   L: the rules the day comes from. own: the row is that rule itself, so its name is not said again. act: only what this act changes. */
+function nextOf(L, day, own, act) {
+  const C = DATA.coming.filter((c) => c[0] === day && L.includes(c[1]) && (!act || c[2] === act));
+  if (day == null || !C.length) return null;
+  const i = C[0][1],
+    mine = C.filter((c) => c[1] === i),
+    more = new Set(C.map((c) => c[1])).size - 1,
+    K = [...new Set(mine.flatMap((c) => c[3]))],
+    only = (k) => K.every((x) => x === k),
+    names = [...new Set(mine.flatMap((c) => (c[6] || []).map((p) => p[0])))],
+    secs = [...names.filter((n) => n[0] === "§"), ...names.filter((n) => n[0] !== "§")], // the sections before a chapter's long heading
+    which = secs.slice(0, 2).join(", ") + (secs.length > 2 ? " og " + nf(secs.length - 2) + " til" : ""),
+    // The change is in force already, and counts for what happens from that day
+    effect = mine.every((c) => c[7]?.length && c[7].every((t) => t === "effect")),
+    does = effect ? "får virkning" : only("repeal") ? (which ? "oppheves" : "noe oppheves") : only("add") ? "kommer til" : "endres",
+    what = mine.some((c) => c[3].includes("ends") && !c[6]?.length)
+      ? "siste dag den gjelder"
+      : only("ends")
+        ? "siste dag for " + which // only these parts end, not the whole rule
+        : K.includes("starts") || only("amending_act")
+          ? "begynner å gjelde"
+          : only("starts_in_part")
+            ? "flere deler begynner å gjelde"
+            : which
+              ? which + " " + does
+              : does,
+    by = mine.find((c) => ltUrl(c[2]));
+  return {
+    name: own ? "" : lawN2(DATA.docs[i][0]),
+    what: (own ? what[0].toUpperCase() + what.slice(1) : what) + (more ? ", og " + nf(more) + (more === 1 ? " regel til" : " regler til") : ""),
+    url: by ? ltUrl(by[2]) : hrefs(DATA.docs[i])[1],
+    from: by ? by[5] || act2(by[2]) : "",
+  };
+}
+const nextSay = (r) => {
+    const w = r.nextWhat?.();
+    return say(r.next) + (w ? ": " + (w.name ? w.name + ", " : "") + w.what : "");
+  },
+  NEXTTIP =
+    "Den første vedtatte endringen i regelen, eller i en av reglene tjenesten bygger på. Datoen står i Lovdatas egne opplysninger om regelen. Lenken under datoen går til Lovdata.";
 /* One topic, put together from the figures, the services, the rules and what is coming */
 function topic(k, c) {
   const T = KMD.t[k],

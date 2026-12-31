@@ -111,6 +111,58 @@ def test_a_bill_is_tied_to_a_law_by_the_name_in_round_brackets_also_when_the_tit
     assert [law["document_id"] for law in holy] == ["law:1995-02-24-12"]
     assert [law["document_id"] for law in reader.read("Lov om arbeids- og velferdsforvaltningen")["laws"]] == ["law:2006-06-16-20"]
 
+
+# Issue #1272. Titles of acts as Lovdata's packs give them on 29 Dec 2026, and titles of consultations as the list regjeringen.no
+# gives them (core/connectors/regjeringen/saved/2026-12-25.csv).
+ACTS = [{"id": f"{kind}:{n}", "kind": kind, "lov_id": n, "title": title, "short_title": short} for kind, n, title, short in (
+    ("forskrift", "1997-02-28-153", "Forskrift om kringkasting og audiovisuelle bestillingstjenester mv. (kringkastingsforskriften)", "Kringkastingsforskriften"),
+    ("forskrift", "2026-12-14-2792", "Forskrift om endring i forskrift om kringkasting og audiovisuelle bestillingstjenester mv. (kringkastingsforskriften)", "Endr. i kringkastingsforskriften"),
+    ("forskrift", "2023-10-13-1632", "Forskrift om fosterhjem", None),
+    ("forskrift", "2026-11-24-2506", "Forskrift om endring i forskrift om fosterhjem", None),
+    ("forskrift", "2020-04-15-798", "Forskrift om utdanningsstøtte", None),
+    ("forskrift", "2021-12-16-3738", "Forskrift om tilskudd til frivillig aktivitet og historieformidling på forsvars- og sikkerhetsområdet", None),
+    ("forskrift", "2017-01-06-13", "Forskrift om opptak til høgare utdanning", None),
+    ("forskrift", "2025-09-11-1850", "Forskrift om opptak til høgare utdanning (opptaksforskrifta)", "Opptaksforskrifta"),
+    ("forskrift", "2026-03-06-352", "Forskrift om lov om militær politimyndighets anvendelse for Jan Mayen", None),
+    ("forskrift", "2007-12-20-1723", "Forskrift om målenheter og måling", None),
+    ("law", "2023-11-24-85", "Lov om militær politimyndighet (militærpolitiloven)", "Militærpolitiloven"),
+    ("law", "2007-06-29-88", "Lov om register for frivillig virksomhet", "Frivillighetsregisterloven"))]
+
+
+@pytest.mark.parametrize(("title", "acts"), [
+    ("Høring - forslag til endringer i kringkastingsforskriften", ["forskrift:1997-02-28-153"]),   # the act that changes it has the name too, and is not read
+    ("Høring om endringer i forskrift om fosterhjem", ["forskrift:2023-10-13-1632"]),
+    ("Forslag til endring i forskrift 16. desember 2021 nr. 3738 om tilskudd til frivillig aktivitet på forsvars- og sikkerhetsområdet", ["forskrift:2021-12-16-3738"]),
+    ("Høyring med forslag om endringar i spesielle opptakskrav i opptaksforskrifta", ["forskrift:2025-09-11-1850"]),
+    ("Ny forskrift om lov om militær politimyndighets anvendelse for Jan Mayen", ["forskrift:2026-03-06-352", "law:2023-11-24-85"]),   # the law in the title is kept
+    # rightly untied: the whole title goes on to words the act's title does not have, so another act may be meant
+    ("Høring forskrift om endring i forskrift om utdanningsstøtte 2026-2027", []),
+    # rightly untied: two regulations have this title
+    ("Høyring Forslag om endringar i forskrift om opptak til høgare utdanning", []),
+    # rightly untied: a day without a number, and a title Lovdata spells otherwise («målenheter»)
+    ("Høring - forslag til endringer i finansiering av Justervesenets tilsyn, regulert i forskrift 20. desember 2007 om måleenheter og måling", [])])
+def test_a_consultation_is_tied_to_a_central_regulation_only_by_a_name_that_fits_one(title, acts):
+    assert [law["document_id"] for law in Reader(ACTS, [], None).read(title, None)["laws"]] == acts
+
+
+@pytest.mark.parametrize(("title", "cause"), [
+    ("Høring - forslag til endringer i kringkastingsforskriften", None),
+    ("Høyring Forslag om endringar i forskrift om opptak til høgare utdanning", "name_fits_several"),
+    ("Høring – forslag til ny lov om Frivillighetsregisteret og nye forskrifter til loven mv.", "new_act"),
+    ("Høring - forslag til ny postlov", "new_act"),
+    ("Høring - endringer i Solvens II-direktivet", "eu_act"),
+    ("Høyring av REMIT-forordninga (2024)", "eu_act"),
+    ("Høring - endringer i eiendomsmeglingsforskriften", "act_not_found"),   # Lovdata's title is «Forskrift om eiendomsmegling», with no name in brackets
+    ("Høring forskrift om endring i forskrift om utdanningsstøtte 2026-2027", "act_not_found"),
+    ("Høring – forslag til endringer i plan- og bygningslovgivningen om regulering av korttidsutleie", "body_of_law"),
+    ("Høring: Forslag til lov- og forskriftsendringer om nasjonale e-helseløsninger, behandling av helseopplysninger, smittevern m.m", "body_of_law"),
+    ("Høring – NOU 2026: 16 En mer treffsikker bostøtte", "report"),
+    ("Høring - Strategi for besøkssentre for natur 2027-2037", "report"),
+    ("Høring - gulv for risikovekting av boliglån og næringseiendomslån", "no_act_named")])
+def test_a_consultation_without_a_law_or_regulation_says_why_and_the_reason_ties_nothing(title, cause):
+    found = Reader(ACTS, [], None).read(title, None)
+    assert found["untied_because"] == cause and bool(found["laws"]) == (cause is None) and found["review_status"] == "unreviewed"
+
 @pytest.mark.parametrize(("text", "concerns", "words", "services", "laws"), [
     ("La kommunene selv regulere konsum", True, ["kommunene"], [], []),
     ("Kommunal- og distriktsdepartementet sender på høring", False, [], [], []),                 # the name of a ministry is no sign
@@ -580,15 +632,21 @@ def test_the_functions_of_the_draft_service_types_tie_each_word_to_one_topic_at_
 @pytest.mark.parametrize(("topic", "title"), [
     ("omsorg", "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende"),
     ("lege-og-forebygging", "Representantforslag om tid og omsorg til barselkvinnene"),
-    ("barnevern", "Representantforslag om trygge barneboliger"),
     ("sosial-og-bolig", "Høring av ekspertpanelets rapport om ivaretakelse av barn og unge med rusmiddelproblemer"),
     ("sosial-og-bolig", "Høring – NOU 2026: 16 En mer treffsikker bostøtte"),
     ("integrering", "Representantforslag om å sikre at integrering fører til arbeid, ikke stønadsavhengighet"),
     ("plan-og-byggesak", "Høring – forslag til endringer i plan- og bygningslovgivningen om regulering av korttidsutleie"),
     ("vann-og-avfall", "Representantforslag om at staten må bidra i spleiselaget for å sikre nitrogenrensing av norsk avløpsvann")])
-def test_the_eight_open_hearings_of_the_issue_lead_to_their_topic_by_function(topic, title):
+def test_the_open_hearings_of_the_issue_lead_to_their_topic_by_function(topic, title):
     codes = {f["code"] for s in BY_FUNCTION.read(title)["service_words"] for f in s["kostra_functions"]}
     assert [t for t, own in TOPICS.items() if codes & set(own)] == [topic]
+
+
+def test_a_hearing_on_barneboliger_is_not_on_barnevern_and_on_no_topic():
+    """Issue #1259: Dokument 8:68 S (2026–2027) is a case about care services, and no service type of the draft list is a barnebolig."""
+    read = BY_FUNCTION.read("Representantforslag om trygge barneboliger")
+    assert read["service_words"] == [] and not read["may_concern_kommuner"]
+    assert BY_FUNCTION.read("Tiltak i barnevernet")["service_words"][0]["service_type_id"] == "service_type:barnevernstiltak"
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
@@ -611,3 +669,19 @@ def test_a_service_without_a_function_in_ssbs_list_says_so_on_the_row(tmp_path: 
     signs = "(h => el('div', {}, kommuneSigns(h)))"
     assert "«skjenkebevilling» kan høre til tjenesten service_type:skjenkebevilling (ingen KOSTRA-funksjon i SSBs liste)" in view(tmp_path, signs, BY_FUNCTION.read("Regler for skjenkebevilling"))
     assert "KOSTRA" not in view(tmp_path, signs, READER.read("Regler for skjenkebevilling"))
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_the_page_says_why_a_consultation_has_no_law_or_regulation_and_how_many_have_none(tmp_path: Path):
+    """Issue #1272: an untied consultation still stands in the list, says why in plain words, and the page counts them."""
+    reader = Reader(ACTS, [], None)
+    sent = [{"id": f"regjeringen:consultation:{n}", "title": title, **reader.read(title, None)} for n, title in enumerate((
+        "Høring - forslag til endringer i kringkastingsforskriften", "Høring - forslag til ny postlov", "Høring – NOU 2026: 16 En mer treffsikker bostøtte",
+        "Høring – forslag til ny lov om fylkeskommunale tannhelsetjenester mv."))]
+    signs = "(function (h) { return el('div', {}, kommuneSigns(h)); })"
+    tied, report = view(tmp_path, signs, sent[0]), view(tmp_path, signs, sent[2])
+    assert "Forskrifter teksten nevner: kringkastingsforskriften." in tied and "hvis forskriften endres" in tied and "Ikke koblet" not in tied
+    assert "Ikke koblet til en lov eller forskrift: høringen gjelder en utredning, rapport, strategi eller plan. Ikke validert" in report
+    counted = view(tmp_path, "(function (sent) { return untiedCount(sent); })", sent)
+    assert counted.startswith("3 av 4 høringer fra departementene er ikke koblet til en lov eller forskrift, men står likevel i listene.")
+    assert "2: høringen gjelder en ny lov eller forskrift; 1: høringen gjelder en utredning" in counted and counted.endswith("Ikke validert")

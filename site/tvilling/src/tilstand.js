@@ -132,6 +132,11 @@ const fresh = () => ({
   oil: false,
   glyph: A.glyph0 || "farge",
   city: "",
+  // Analyser: what stands on the horizontal axis, the figure the reader chose (none: the one that suits), its own year, and the kommuner a link marks
+  x: "rad",
+  fig: "",
+  xy: "",
+  hl: [],
   focus: new Set(),
   cols: new Set(A.cols.map((c, i) => (c.off ? -1 : i)).filter((i) => i >= 0)),
 });
@@ -232,6 +237,7 @@ function snapV() {
     mon: S.mon,
     glyph: S.glyph,
     city: S.city,
+    ...(A.id === "kommune" ? { x: S.x, fig: S.fig, xy: S.xy, hl: S.hl, ...anaHold() } : {}),
     focus: [...S.focus],
     cols: (moneyOnly() ? [...S.cols] : shownCols()).map((i) => A.cols[i].h),
     ord: !!S.ord,
@@ -276,6 +282,7 @@ function recall(k) {
     s.mon = /^(\d|1[01])$/.test(k.mon) ? k.mon : "";
     s.glyph = GLYPHS.some((x) => x[0] === k.glyph) ? k.glyph : A.glyph0 || "farge";
     s.city = k.city || "";
+    if (A.id === "kommune") anaRecall(s, k);
   }
   const p = k.per && periods().find((p) => p[0] === k.per);
   if (p) {
@@ -394,23 +401,25 @@ function open(id, clean) {
       kib("KI har lest budsjettet, tallene og rapportene fra Riksrevisjonen og skrevet dette.", A.when),
       el("span", {}, A.lead),
       restsOn(A.leadOn),
-      A.dept?.m
-        ? el(
-            "button",
-            {
-              type: "button",
-              class: "lnk2",
-              onclick: () => {
-                sel = null;
-                $("app").classList.remove("nodet");
-                $("app").classList.add("det");
-                detail();
-                if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+      ...(A.dept?.m
+        ? [
+            el(
+              "button",
+              {
+                type: "button",
+                class: "lnk2",
+                onclick: () => {
+                  sel = null;
+                  $("app").classList.remove("nodet");
+                  $("app").classList.add("det");
+                  detail();
+                  if (innerWidth < 761) $("det").scrollIntoView({ block: "start" });
+                },
               },
-            },
-            "Riksrevisjonen, roller og hva pengene går til",
-          )
-        : null,
+              "Riksrevisjonen, roller og hva pengene går til",
+            ),
+          ]
+        : []),
     );
   $("app").classList.toggle("notime", !!A.notime);
   $("app").classList.toggle("yr", !!A.yearly);
@@ -549,7 +558,7 @@ function rail() {
       apply();
     };
   $("mapt").replaceChildren(...mapTools);
-  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
+  $("asp").replaceChildren(...[...(A.sim ? simRail() : []), ...(A.id === "kommune" ? [...anaRail(), mg[1]] : A.measures ? mg.slice(0, -1) : [])].filter(Boolean));
   $("asp").hidden = !$("asp").children.length;
   $("cats").replaceChildren(...(A.cats ? SIX.cat.map((c) => el("p", {}, out(c[1], c[0]))) : []));
 }
@@ -761,7 +770,7 @@ function figures() {
     )
       .filter((x) => x[0] !== "0")
       .map(([v, w, a, c, at]) => {
-        const row = el("div", { class: "kpi" }, el("div", {}, el("strong", {}, v), el("span", {}, w)));
+        const row = el("div", { class: "kpi" }, el("div", {}, el("strong", {}, unbroken(v)), el("span", {}, unbroken(w))));
         if (a && a.length > 1) {
           const mx = Math.max(...a),
             mn = Math.min(...a) * 0.92,

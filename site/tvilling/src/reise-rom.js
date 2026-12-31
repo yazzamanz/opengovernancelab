@@ -1025,6 +1025,7 @@ function rcardNow(still) {
     {},
     nsign(id, RV.lev > 2 ? 34 : 52),
     el("div", {}, el("small", {}, RT[t][0]), el("h2", { id: "rh" }, nodeN(id))),
+    el("button", { type: "button", class: "rshut", onclick: shutCard }, "Lukk"),
   );
   const box = el("div", { class: "rbd", tabindex: "0" }, el("p", { class: "soft" }, "Henter …")),
     top0 = still ? c.querySelector(".rbd")?.scrollTop : 0;
@@ -1368,6 +1369,11 @@ function outside() {
   rcardNow();
   load();
 }
+/* Out of the card, however far in one has gone, to the picture it was opened from */
+const shutCard = () => {
+  outside();
+  R0().focus({ preventScroll: true });
+};
 const goBack = () => (RV.trail.length ? ride(RV.trail.pop(), null, 1) : RV.id && outside());
 function setLev(v) {
   v = Math.max(0, Math.min(4, v));
@@ -1561,7 +1567,7 @@ function rbuild() {
   B.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input")) return;
     if (e.target.closest(".rbd") && RV.lev > 2 && /^(Arrow(Up|Down)|Page)/.test(e.key)) return;
-    const f = RKEY[e.key];
+    const f = e.key === "Escape" ? RV.id && shutCard : RKEY[e.key];
     if (!f) return;
     e.preventDefault();
     e.stopPropagation();

@@ -381,3 +381,30 @@ def test_a_text_with_ssbs_figure_for_the_oldest_says_80_years_and_older():
     wrong = [t for line in DRAFTS.read_text("utf-8").splitlines() if line for t in texts(json.loads(line))
              if re.search(r"\{(pop:80\+|per80|sum:80\+|diff:80\+|omsorg:)", t) and re.search(r"\bover 80\b", t)]
     assert wrong == []
+
+
+def _texts(part):
+    if isinstance(part, str):
+        yield part
+    else:
+        for v in part.values() if isinstance(part, dict) else part if isinstance(part, list) else ():
+            yield from _texts(v)
+
+
+# «over 80 prosent», «over 80 millioner» and the like are about amounts, not ages
+_OVER_80 = re.compile(r"\bover 80\b(?! ?(?:%|prosent|millioner|milliarder|kroner|km))")
+
+
+def test_a_sheet_not_yet_added_says_80_years_and_older():
+    """Issue #1099: the sheets become summaries. ``own_facts`` are left out: they give the kommune's own words, which may be «over 80»."""
+    wrong = [(path.name, t) for path in sorted((Path(__file__).resolve().parents[1] / "scripts" / "kommune_briefs" / "drafts").glob("*.json"))
+             for key, part in json.loads(path.read_text("utf-8")).items() if key != "own_facts" for t in _texts(part) if _OVER_80.search(t)]
+    assert wrong == []
+
+
+def test_the_page_text_says_80_years_and_older():
+    """Issue #1099: the pages show SSB's group, «80 år og eldre». The English words are found by the Norwegian ones, so they are read too."""
+    site = Path(__file__).resolve().parents[1] / "site"
+    files = [*(site / "portal" / "src").glob("*.js"), *(site / "tvilling" / "src").glob("*.js"), site / "tvilling" / "en" / "words.json"]
+    wrong = [(path.name, line.strip()[:120]) for path in sorted(files) for line in path.read_text("utf-8").splitlines() if _OVER_80.search(line)]
+    assert wrong == []

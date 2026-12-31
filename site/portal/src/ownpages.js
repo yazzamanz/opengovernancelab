@@ -108,3 +108,21 @@ const ministriesOnce = () => ministriesHeld || (ministriesHeld = api("/ministrie
 // The lines of the list under the search bar; `option` makes one (suggest.js).
 const ownSuggestions = (ministries, q, option) => [...ministriesFor(ministries, q).slice(0, fewer(SUGGEST.pages)).map(m => option("#departementer/" + enc(m.ministry), typedBold(m.ministry, q))),
   ...ownPagesFor(q).map(p => option("#" + p.hash, typedBold(p.title, q), linkedWords([p], q).length ? "koblet av KI, ikke validert" : null))];
+
+// ---- the forms in the search (issue #1006) -------------------------------------------------------------------------------
+// The register's forms are found by their name and their number. Every word that says something must be met; the one that is called just what
+// was asked for stands first, then those whose name begins so, then the shortest names. Nothing else decides the order.
+function formsFor(rows, q) {
+  const flat = text => String(text || "").toLowerCase().replace(/\s+/g, " ").trim(), typed = flat(q), telling = new Set(tellingWords(q));
+  const asked = [...new Set(wordsIn(q))].filter(w => telling.has(w) || /\d/.test(w)), inNumber = (r, w) => /\d/.test(w) && w.length >= 3 && flat(r.number).includes(w);
+  const called = r => typed !== "" && (flat(r.title) === typed || flat(r.number) === typed), place = r => called(r) ? 0 : flat(r.title).startsWith(typed) ? 1 : 2;
+  const met = r => { const words = wordsIn(r.title); return asked.length > 0 && asked.every(w => inNumber(r, w) || words.some(x => meets(w, x) || (ALSO_WRITTEN[w] && meets(ALSO_WRITTEN[w], x)))); };
+  return rows.filter(r => called(r) || met(r)).sort((x, y) => place(x) - place(y) || wordsIn(x.title).length - wordsIn(y.title).length || x.title.localeCompare(y.title, "nb"));
+}
+function formBlock(rows, q) {
+  const found = formsFor(rows, q);
+  return !found.length ? null : el("div", { class: "beside" }, el("section", { "aria-labelledby": "funn-skjemaer" }, el("h2", { id: "funn-skjemaer" }, found.length > 1 ? "Skjemaer" : "Skjema"),
+    el("p", { class: "soft" }, "Rapporteringsskjemaer i Oppgaveregisteret, funnet på navn og nummer. Skjemaer for innbyggere er ikke med."),
+    el("ul", { class: "list" }, found.slice(0, FEW).map(r => el("li", {}, link("form/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null, r.owner_name ? el("div", { class: "soft" }, r.owner_name) : null))),
+    found.length > FEW ? el("p", {}, number(FEW) + " av " + number(found.length) + " vises her. ", link("forms", "Søk i listen over alle skjemaene")) : null));
+}

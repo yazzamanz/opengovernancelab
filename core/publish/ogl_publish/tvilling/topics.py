@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from typing import Any
 
@@ -159,8 +160,13 @@ def _figure(source: Source, f: dict[str, Any], sizes: int, years: list[str]) -> 
             **{short: _claims(source, ask[name]["claims"]) if ask.get(name) else None for short, name in (("h", "high"), ("l", "low"))}}
 
 
-def _outlook_topic(measure: str) -> int:
-    return OUTLOOK_TOPIC.get(measure, 12 if measure.startswith("climate") else 14 if measure.startswith("dsb") else 0)
+def _outlook_topic(measure: str, topic: str) -> int:
+    return OUTLOOK_TOPIC.get(measure, {"climate": 12, "preparedness": 14, "hazard": 14}.get(topic, 0))
+
+
+def _span(period: str) -> str:
+    """The years of a period as a reader writes them: "2021-01-01/2025-12-31" and "2071-2100" are spans of years."""
+    return re.sub(r"^(\d{4})(?:-\d\d-\d\d/|-)(\d{4})(?:-\d\d-\d\d)?$", r"\1–\2", period)
 
 
 def grant_of(own: dict[str, Any]) -> list[Any]:
@@ -181,10 +187,11 @@ def _one(k: Kommuner, code: str, years: list[str], measures: dict[str, list[Any]
         if not row["figures"]:
             continue
         last, country = row["figures"][-1], (row["country"] or [None])[-1]
-        measures.setdefault(row["id"], [row["label"], row["basis"], _outlook_topic(row["id"]), row.get("note"), row.get("page"), row.get("publisher"),
+        measures.setdefault(row["id"], [row["label"], row["basis"], _outlook_topic(row["id"], row["topic"]), row.get("note"), row.get("page"), row.get("publisher"),
                                         OUTLOOK_UNITS.get(row.get("unit"), row.get("unit") or ""),
                                         next(([source.rules[t["document_id"]], t["section_number"]] for t in row["ties"] if t["kind"] == "law" and t["document_id"] in source.rules), None)])
-        outlook.append([row["id"], last["value"] if last["text"] is None else last["text"], last["period"], country[1] if country else None, last["url"]])
+        # Where there is neither a figure nor an answer, the mark says why: "not mapped" must never look like nothing to see.
+        outlook.append([row["id"], next((last[k] for k in ("text", "value", "mark") if last[k] is not None), None), _span(last["period"]), country[1] if country else None, last["url"]])
     place = lambda name: PLACES.index(name) if name in PLACES else -1  # noqa: E731
     buildings = (own["buildings"] or [None])[-1]
     return {"z": topics["size"], "f": {i: [place(f["place"]), place(f["place_before"]), [f["years"].get(year) for year in years], int(bool(f["doubtful"])), f["value"]] for i, f in topics["figures"].items()},

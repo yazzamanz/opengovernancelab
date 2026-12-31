@@ -397,6 +397,14 @@ let GL = [],
   pin = null,
   stamp = 0;
 const LAY = {};
+function firstKommuneName(name) {
+  const end = name.indexOf(" - ");
+  return end < 0 ? name : name.slice(0, end);
+}
+function kommuneAnchor(r, names) {
+  const name = firstKommuneName(r.name);
+  return names.find((n) => n[5] === r.code && n[0] === name) || names.find((n) => n[5] === r.code && n[3] < 3);
+}
 function readBase(B) {
   const L = (R) => {
       const p = new Path2D();
@@ -428,9 +436,8 @@ function readBase(B) {
   MAP.g.all = all;
   for (const r of KS.rows) {
     const s = MAP.s[r.id],
-      b = s.b;
-    let n =
-      r.level === "k" ? B.names.find((n) => n[5] === r.code && n[0] === r.name) || B.names.find((n) => n[5] === r.code && n[3] < 3) : null;
+      b = s.b,
+      n = r.level === "k" ? kommuneAnchor(r, B.names) : null;
     s.at = n ? [n[1], n[2]] : [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
   }
   MAP.fy = new Map();
@@ -656,7 +663,7 @@ function unitOf(o, m) {
           };
   return {
     o,
-    name: o.name,
+    name: o.level === "k" ? firstKommuneName(o.name) : o.name,
     people: o.level === "o" ? Math.max(0, A.val(o) || 0) : o.people,
     at,
     pie:
@@ -1163,13 +1170,15 @@ function drawMap(now) {
       if (W < 700) items.length = 0;
       items.push(...kLeg());
     } else if (k === "dep") items.push([C.met, "Metaller"], [C.imi, "Industrimineraler"], [C.nat, "Naturstein"]);
-    else if (k === "zone") items.push([C.accent, "Strøm til overs"], [C.svc, "Mangler strøm"]);
-    else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
+    else if (k === "zone") {
+      if (zTo()) items.push([null, "12 måneder til " + new Date(LAG.zone.to + "-15").toLocaleDateString(LOC, { month: "short", year: "numeric" })]);
+      items.push([C.accent, "Laget mer enn brukt"], [C.svc, "Brukt mer enn laget"]);
+    } else items.push([C[k], ov(k)[1] + (S.mon !== "" && (k === "gear" || k === "spawn") ? ", " + M[S.mon] : "")]);
   const [lx, ly, rh, lh] = legendAt(items.length, small, cam && !panels.length);
   g.globalAlpha = 0.92;
   g.fillStyle = C.panel;
   g.beginPath();
-  g.roundRect(lx, ly - 6, small ? 150 : 196, lh + 8, 8);
+  g.roundRect(lx, ly - 6, small ? 150 : 206, lh + 8, 8);
   g.fill();
   g.globalAlpha = 1;
   items.forEach(([c, w], i) => {
@@ -1177,7 +1186,7 @@ function drawMap(now) {
       g.fillStyle = c;
       g.fillRect(lx + 10, ly + 2 + i * rh, 20, rh - 5);
     }
-    write(w, lx + (c ? 38 : 10), ly + rh - 5 + i * rh, { b: !c, z: rh < 18 ? 12 : 13, w: (small ? 108 : 152) + (c ? 0 : 28), halo: C.panel });
+    write(w, lx + (c ? 38 : 10), ly + rh - 5 + i * rh, { b: !c, z: rh < 18 ? 12 : 13, w: (small ? 108 : 162) + (c ? 0 : 28), halo: C.panel });
   });
   if (cam && !panels.length) {
     const km = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * 1000 * cam.k < (small ? 80 : 130)).pop() || 1,
@@ -1214,7 +1223,7 @@ function drawMap(now) {
   else if (!colour && lev === "k" && cam && cam.k * 1000 < 1.45)
     txt =
       "Hver figur er et fylke" +
-      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen over 80 år i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
+      (S.glyph === "kake" ? (byUse() ? "" : ", med andelen 80 år og eldre i midten") : TOTAL.has(m.id) ? "" : ", i snitt etter folketall") +
       ". Zoom inn for å se kommunene.";
   // drawn again only when it says something new, or a press on a button in it would be lost
   const spots = inZ && MAP.files.has(code) ? code + !!fare[code] : "";
@@ -1276,7 +1285,7 @@ function onMap(x, y) {
             ? nf(MON() == null ? o.n : o.mon[MON()]) + " meldinger om redskap" + (MON() == null ? "" : " i " + M[MON()])
             : o.name +
               (o.net != null
-                ? ", " + (o.net > 0 ? "til overs " : "mangler ") + nf(Math.abs(o.net), 1) + " TWh"
+                ? ", " + (o.net > 0 ? "laget mer enn brukt: " : "brukt mer enn laget: ") + nf(Math.abs(o.net), 1) + " TWh i året"
                 : o.v && VSAY[o.k]
                   ? ", " + vSay(o)
                   : ""),
