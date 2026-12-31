@@ -768,6 +768,6 @@ At the round-seven gate QA ran `scripts/workbench_tasks.mjs` against dist served
 After the first publish on 31 Dec, the live check was started in $S/wtG10. That worktree is main, and main has no scripts/qa/. The check did not run, and the shell printed only "can't open file".
 **Check:** run `scripts/qa/live_check.py` from /home/user/opengovernancelab (the QA branch), with `--export $S/wtG10/dist`, and read its last line ("LIVE <id> ok") before reopening main.
 
-## 31 Dec 2026: a [skip netlify] merge soon after a publish merge
-Publish 2 of 31 Dec (#1495, 42e881d, no skip) did not go live within 35 minutes. 20 minutes after it, QA merged #1497 with [skip netlify]. If Netlify builds only the newest commit once a build has waited, that later skip commit may have dropped the publish. QA cannot see Netlify to tell.
-**Check:** after a merge that is meant to publish, merge nothing else, with skip or without, until /data/build.json shows the new build id. The watcher for #1497 waited on `pgrep -f <task id>`, which never matches a task id, so it did not wait at all. Wait on the live build id instead.
+## 31 Dec 2026: a page-only publish keeps the build id (false alarm)
+Publish 2 of 31 Dec (#1495, 42e881d, carrying #1493 and #1494) was live within minutes. QA watched only /data/build.json, and its id stays the same when a publish changes only page files, because the data build is reused. QA raised an alarm and held merges for about an hour for nothing.
+**Check:** to see that a page-only publish is live, look for something the change adds to the live page, for example a button label or a file name in /tvilling/parts/, not for a new build id. Use the build id only for a data round. The watcher for #1497 waited on `pgrep -f <task id>`, which never matches a task id, so wait on the live page itself.
