@@ -771,3 +771,7 @@ After the first publish on 31 Dec, the live check was started in $S/wtG10. That 
 ## 31 Dec 2026: a page-only publish keeps the build id (false alarm)
 Publish 2 of 31 Dec (#1495, 42e881d, carrying #1493 and #1494) was live within minutes. QA watched only /data/build.json, and its id stays the same when a publish changes only page files, because the data build is reused. QA raised an alarm and held merges for about an hour for nothing.
 **Check:** to see that a page-only publish is live, look for something the change adds to the live page, for example a button label or a file name in /tvilling/parts/, not for a new build id. Use the build id only for a data round. The watcher for #1497 waited on `pgrep -f <task id>`, which never matches a task id, so wait on the live page itself.
+
+## 31 Dec 2026: live_check failed on connection resets, not on content
+After publish 3 of 31 Dec (build b19b9da471a6b3b89), live_check gave «FAIL 4 of 62» and then «3 of 62». Every bad path was `Connection reset by peer`. The same paths, fetched again with `curl --retry 3`, gave 200 and the gate's bytes.
+**Check:** a FAIL that is only connection resets is not a failed publish. Fetch each bad path again with retries, compare it with the gate's file, and reopen main only when each one is 200 and the same. A FAIL on content (a different hash, a 404, a wrong build id) still holds main.
