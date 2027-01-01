@@ -690,7 +690,7 @@ def test_a_file_that_did_not_come_is_said():
 # How many times each part says in words, where it stands, that AI made something. One that goes is a mark that is lost.
 SAID = {
     "analyse-flater.js": 1,   # over every report of what AI made, linked or sorted
-    "krav.js": 4,
+    "krav.js": 6,
     "forbedring-sak.js": 1,
     "detaljer.js": 3,
     "flere-bilder.js": 5,
