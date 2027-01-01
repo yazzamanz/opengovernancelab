@@ -11,9 +11,6 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | Issue | State | Task |
 |---|---|---|
 | 1491 | free, take this FIRST: mend five sentences on the branch you have, agent/1491-rule5-simulator-state-demands | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
-| 1613 | taken by another session, do not start | Front page: "3 471 er endret, av 9 247" counts things whose changes are not tracked, and three curves fall because 2027 is one day old |
-| 1612 | taken by another session, do not start | Front page: figures in the picture that are wrong or say too much on past days (bills, EU rules, guides) |
-| 1614 | taken by another session, do not start | Front page: the search misses the law on the subject, and lower desktop windows hide the two EU figures |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
