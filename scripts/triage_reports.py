@@ -53,6 +53,7 @@ KIND = re.compile(r"feedback:([a-z]{1,20})")
 
 SEVERITY = ("blocks", "misleads", "hinders", "cosmetic")   # what it does to the reader, worst first
 FINDING_TYPES = ("fault", "improvement")
+OWN_IDEAS = 3   # how many improvements of our own are found before any report is opened, whatever kind it is (the owner, 2 Jan 2027)
 COVERED = ("covered", "partly", "not covered")
 WORTH = ("better", "usable", "not usable")
 SIGNS = {   # what to look twice at; a hit proves nothing, and no hit clears nothing
@@ -191,6 +192,9 @@ def check_findings(rows: object) -> list[dict]:
         if row["title"] in seen:
             raise Refused(f"finding {i} stands twice")
         seen.add(row["title"])
+    ideas = sum(row["type"] == "improvement" for row in rows)
+    if ideas < OWN_IDEAS:
+        raise Refused(f"we look for good ideas of our own every time: {ideas} improvements are found, and at least {OWN_IDEAS} are needed before the report is opened")
     ranked = sorted(rows, key=lambda r: (SEVERITY.index(r["severity"]), -r["pages"], FINDING_TYPES.index(r["type"])))
     return [{**row, "id": f"F{i}"} for i, row in enumerate(ranked, 1)]
 
@@ -220,6 +224,9 @@ def check_verdict(verdict: object, findings: list[dict], report: str) -> dict:
         if verdict.get("worth") not in WORTH:
             raise Refused(f"what we had not covered is weighed: worth is one of {WORTH}")
         _need(verdict, ("why",), "the verdict")
+        ours, against = {f["id"] for f in findings if f["type"] == "improvement"}, verdict.get("compared_with")
+        if not isinstance(against, list) or not against or not set(against) <= ours:
+            raise Refused('the idea is held against our own: name the improvements it was compared with ("compared_with")')
     if verdict.get("worth") == "better":
         lesson = verdict.get("lesson")
         if not isinstance(lesson, dict):
@@ -272,7 +279,7 @@ def brief(folder: Path, number: int, live: str = LIVE, ask=gh, looks=look) -> st
     learned = "\n".join(f"- {line}" for line in lessons()) or "- none yet"
     return BRIEF.format(address=live + about["page"], note=about["note"] or "The address is the one the reader stood on.", pictures=pictures,
                         seen="\n".join(f"- {w['width']} px: {w['seconds']:.1f} s, {w['words']} words, {w['height']} px high, {w['links']} links; " + ("; ".join(w["faults"]) or "no fault that a program sees") for w in seen["widths"]),
-                        severity=", ".join(SEVERITY), lessons=learned)
+                        severity=", ".join(SEVERITY), lessons=learned, ideas=OWN_IDEAS)
 
 
 BRIEF = """Inspect one page of our portal and find what is wrong with it and what would make it better.
@@ -291,7 +298,8 @@ Do not open lovdata.no with a program (AGENTS.md, rule 2).
 1. Say who comes to this page and what they must decide. Then try to do that with the page, at 375 and at 1440 px.
 2. Look for faults: a figure, a name or a link that is wrong or does not agree with another place on the portal; a control that does
    nothing; text that cannot be understood; a source that is missing; AI text that can be taken for a fact.
-3. Look for improvements: what is missing for the decision, what a neighbouring field would have shown, what can go.
+3. Always look for good ideas, also when the page seems fine: what is missing for the decision, what a neighbouring field would have
+   shown, what can go. Give at least {ideas} improvements, each one you would stand for, from more than one field.
 4. Check each finding once more before you write it down. Search the code and the data for the cause, and count how many pages have it.
 
 Learned from readers' ideas that were better than ours:
@@ -343,7 +351,10 @@ def judged(folder: Path, number: int, verdict: object) -> dict:
         raise Refused("the inspection was changed after the report was opened")
     good = check_verdict(verdict, inspection["findings"], report["text"])
     write(folder, number, "verdict.json", {"written": now(), **good})
-    return {"coverage": good["coverage"], "worth": good.get("worth"), "next step": good["next_step"]}
+    out = {"coverage": good["coverage"], "worth": good.get("worth"), "next step": good["next_step"]}
+    if good.get("worth") == "better":   # the records lie outside the repository and go with the session, so the lesson is handed over at once
+        out["lesson to add"] = f"Put this line under \"Lessons\" in {LESSONS.relative_to(ROOT)}, in a pull request: - {good['lesson']['habit']}"
+    return out
 
 
 def status(folder: Path) -> list[str]:
