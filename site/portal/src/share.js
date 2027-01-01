@@ -583,6 +583,12 @@ const AREA_OF = {
   simnorge: "lab",
   supervision: "kommune",
 };
+// While only testers are let in, a large button leads to the form from every page (the owner, 1 Jan 2027). It steps aside where the form is in view.
+if (window.testPeriod) {
+  const go = el("a", { href: "#feedback", class: "report-big" }, "Rapporter feil og ideer");
+  document.body.append(go); document.body.classList.add("testing");
+  new IntersectionObserver(([seen]) => { go.hidden = seen.isIntersecting; }).observe(document.getElementById("feedback"));
+}
 {
   const area = document.getElementById("feedback-area");
   let chosen = false;

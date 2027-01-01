@@ -115,3 +115,16 @@ def test_in_a_browser_it_asks_once_and_leads_to_where_the_link_went(tmp_path: Pa
     assert found["surface"].startswith("/velkommen/")
     assert found["in_link"] == "/tvilling/en.html#kart" and found["in_link_known"] == "/#kommune/4032"
     assert found["elsewhere"] == "/"
+
+
+def test_the_testers_are_told_which_button_to_use_and_it_is_large_while_the_code_is_asked_for():
+    """The owner, 1 January 2027: a large, clear button that says «Rapporter feil og ideer», and the page with the code tells the testers to use it."""
+    site, name = FOLDER.parent, "Rapporter feil og ideer"
+    page = (FOLDER / "page.html").read_text("utf-8")
+    assert f"Bruk alltid den gule knappen «{name}»" in page and re.search(rf'<a href="/#feedback">.+?</svg>{name}</a>', page) and "feedback" in testgate.OPEN_VIEWS
+    surface, sheet = (site / "tvilling/src/om.js").read_text("utf-8"), (site / "tvilling/src/stil-meny.css").read_text("utf-8")
+    assert f'const REPORT = () => (window.testPeriod ? "{name}" : "Tilbakemelding");' in surface and surface.count("REPORT()") == 2
+    assert 'class: window.testPeriod ? "big" : null,' in surface and "#top #fbb.big span {\n  display: block;" in sheet   # its words are never hidden
+    assert json.loads((site / "tvilling/en/words.json").read_text("utf-8"))["text"][name] == "Report errors and ideas"
+    portal = (site / "portal/src/share.js").read_text("utf-8")
+    assert f'if (window.testPeriod) {{\n  const go = el("a", {{ href: "#feedback", class: "report-big" }}, "{name}");' in portal
