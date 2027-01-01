@@ -11,9 +11,9 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | Issue | State | Task |
 |---|---|---|
 | 1491 | free, take this FIRST: mend five sentences on the branch you have, agent/1491-rule5-simulator-state-demands | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
-| 1613 | free | Front page: "3 471 er endret, av 9 247" counts things whose changes are not tracked, and three curves fall because 2027 is one day old |
-| 1612 | free | Front page: figures in the picture that are wrong or say too much on past days (bills, EU rules, guides) |
-| 1614 | free | Front page: the search misses the law on the subject, and lower desktop windows hide the two EU figures |
+| 1613 | taken by another session, do not start | Front page: "3 471 er endret, av 9 247" counts things whose changes are not tracked, and three curves fall because 2027 is one day old |
+| 1612 | taken by another session, do not start | Front page: figures in the picture that are wrong or say too much on past days (bills, EU rules, guides) |
+| 1614 | taken by another session, do not start | Front page: the search misses the law on the subject, and lower desktop windows hide the two EU figures |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
@@ -32,99 +32,6 @@ Your branch is read and is good: no figure is changed and the check is wider. Be
 5. `simulator-hendelse-priser`, `text`. Write «Lån, det som settes av i det offentlige, og verdien av oljefondet er ikke med her.»
 
 **Done when** the five stand so, the rule 5 tests and the simulator tests pass, and the branch is pushed. The other files of the issue (service ideas, build basis, proposals, decision sheets) come later, as a new task.
-
-## 1613: Front page: "3 471 er endret, av 9 247" counts things whose changes are not tracked, and three curves fall because 2027 is one day old
-
-### '3 471 er endret, av 9 247' counts things whose changes are not tracked
-
-**What the page shows.** All 3 471 are laws and regulations. Lover plus Forskrifter gives '3 471 av 5 892' (59 %). Adding guides, services, solutions and 21 money rows keeps 3 471 and raises the total to 9 247 (38 %). The first figure on the front page therefore makes the rules look much more stable than they are. Guides and forms also show 0 in the column Endringer, which reads as 'never changed'.
-
-**Cause.** site/tvilling/src/flater.js:261 (inCount), flater.js:480-486 (the figure divides by all rows), flater.js, column 'Endringer'; same total in the line under the date
-
-**Proposal.** Say '3 471 av 5 892 lover og forskrifter er endret siden 2. januar 2017'. Show '–' under Endringer for guides and forms.
-
-### The small curves end in a steep fall because 2027 is one day old
-
-**What the page shows.** The curves for '3 471 er endret', '4 431 EU-regler' and '409 nye EU-regler' drop sharply at the last, highlighted point. That point is the year 2027, which had lasted one day when this was read. A reader sees a collapse in rule changes that has not happened. The two budget curves hold whole years and are right.
-
-**Cause.** site/tvilling/src/flater.js:266-275 (perYear includes the running year) and flater.js:487, 503, 512
-
-**Proposal.** End the curves at the last whole year, or draw the running year dotted with 'hittil i år'.
-
-Found by an AI agent that inspected the front page before report #1611 was opened (the triage of #773, 1 Jan 2027). The cause was read a second time in the code; the figures were seen once.
-
-## For whoever takes this
-
-**Choices made.** Page side only, no new data.
-1. The figure divides by laws and regulations only: «3 471 av 5 892 lover og forskrifter er endret siden …», with the day from the clock's period. The figures are counted by the page, never written in the code. Where the changes of a row are not tracked, the column Endringer shows «–» and not 0, and such rows sort last.
-2. The small curves of changes per year end at the last whole year. Do not draw the running year.
-
-**Done when** both have a test that fails without the change, the English page says the same, and it is looked at in a browser at 375 and 1440 px. Start from the newest `main`.
-
-## 1612: Front page: figures in the picture that are wrong or say too much on past days (bills, EU rules, guides)
-
-### The picture says Stortinget had 0 bills before it on past days
-
-**What the page shows.** On 3 July 2020 the circle's text reads: 'Stortinget: 26 lovendringer er vedtatt, men gjelder ikke ennå, og 0 forslag er til behandling, på denne dagen.' The picture says '31 vedtatt, 0 forslag' for July 2021 and '0 forslag' for 2 September 2026. The data holds only bills pending today and passed changes still not in force today, so both figures are wrong as statements about a past day.
-
-**Cause.** site/tvilling/src/pyramide.js:155-175 (stortingWait takes only what is pending after TODAY; stortingAt then counts it on any day) and the 'på denne dagen' text at line 574
-
-**Proposal.** On past days show no bill count, and say 'Vi har bare det som venter i dag', as the EU circle already does with 'sjekket fra 2024'. Or load earlier bills with start and end dates.
-
-### EU rules are called 'i bruk' and 'venter' when the data only knows 'nevnt' and 'ikke nevnt'
-
-**What the page shows.** The picture says '4 431 i bruk, 409 venter'. The left bar calls the same figures 'nevnt i en norsk regel' and 'ikke nevnt'. The page's own AI panel says that for 384 of the 409 no EEA decision was found and 'Da vet vi ikke om de skal gjelde i Norge'. So 'venter' claims more than is known, and a mention does not show that a rule is in use. The ring also changes meaning with the period: with the last 12 months it says '289 i bruk, 409 venter' and is mostly red, because the green part follows the chosen period and the 409 (from 2024) does not.
-
-**Cause.** site/tvilling/src/pyramide.js:536-570 (words and ring); site/tvilling/src/folk.js:1190-1202 (euAt: n follows the period start, w does not)
-
-**Proposal.** Use 'nevnt i norsk regel' and 'ikke nevnt' everywhere, name the 25 with an EEA decision separately, and count both parts of the ring over the same years.
-
-### Past years are drawn with today's guides and services
-
-**What the page shows.** The line over the picture changes laws and regulations with the clock (593 laws and 3 709 regulations on 3 July 2020) but keeps '1 208 veiledere' and '2 126 tjenester, skjemaer og løsninger' on every day. It reads as if the same guides and digital services existed in 2020. Nothing by the picture says that their start dates are unknown.
-
-**Cause.** site/tvilling/src/pyramide.js:124-128 (rows without a start day get -1e9, so they always count); bornOf in site/tvilling/src/roller.js:488
-
-**Proposal.** Write 'i dag' after those two counts when the clock is in the past, and fade these layers.
-
-Found by an AI agent that inspected the front page before report #1611 was opened (the triage of #773, 1 Jan 2027). The cause was read a second time in the code; the figures were seen once.
-
-## For whoever takes this
-
-**Choices made.** Page side only, no new data.
-1. On a day before today, the picture shows no count of bills. It says «Vi har bare det som venter i dag.» The count of passed changes has the same fault (the data holds only those not in force today), so it goes too on past days.
-2. «nevnt i norsk regel» and «ikke nevnt» everywhere in place of «i bruk» and «venter». Both parts of the ring count the same years, and the text says which. If the page already has the figure for how many of the not mentioned have an EEA decision, name it; else leave it out.
-3. «i dag» after the counts of guides and of services, forms and solutions when the clock is on a past day. Do not fade the layers: that is a design choice for the UI session.
-
-**Done when** each of the three has a test, the English page says the same (`site/tvilling/en/words.json`), and it is looked at in a browser at 375 and 1440 px with the clock on 3 July 2020 and on today. Start from the newest `main`.
-
-## 1614: Front page: the search misses the law on the subject, and lower desktop windows hide the two EU figures
-
-### The table search misses the law that governs the subject
-
-**What the page shows.** 'sykepenger' narrows the table to 13 rows (17 after Enter) without Folketrygdloven; among laws the only hit is 'Lov om informasjonstilgang mv. for NAV-granskingsutvalget'. 'foreldrepenger' with Lover chosen gives an empty table. The drop-down does know Folketrygdloven § 8-13, § 8-5 and § 8-15, but only after Enter and far down the list, and on a phone the hint about Enter is left out.
-
-**Cause.** site/tvilling/src/tilstand.js:758-762 (the table's finder); site/tvilling/src/sok.js:442 (hint is empty under 761 px)
-
-**Proposal.** When the text search finds sections, add their laws to the table, marked 'treff i teksten', and put the law with most hits first in the list. Show the Enter hint on phones too.
-
-### Desktop windows up to 1050 px high hide the two EU figures that the first AI proposal is about
-
-**What the page shows.** At 1440x900 the left bar shows three key figures. '4 431 EU-regler' and '409 nye EU-regler ikke nevnt' are in the page but set to display: none, with no 'show more'. A phone shows all five. Yet 409 is the first thing AI proposes to follow up.
-
-**Cause.** site/tvilling/src/stil-flater.css:918-920 (min-width 761 and max-height 1050: #rail .kpi:nth-child(n + 4) has display: none)
-
-**Proposal.** Show the 409 figure instead of the oil fund figure, or add 'Vis flere tall'.
-
-Found by an AI agent that inspected the front page before report #1611 was opened (the triage of #773, 1 Jan 2027). The cause of the hidden figures was read a second time in the code; the search was tried once.
-
-## For whoever takes this
-
-**Choices made.** Page side only, no new data.
-1. When the text search finds sections, the laws they belong to are added to the table, marked «treff i teksten», and the law with most hits comes first in the drop-down. The hint about Enter shows on phones too. Keep the speed: the text is searched when it is today, not on every key.
-2. In low windows a button «Vis flere tall» opens the figures that are hidden. No figure is taken away.
-
-**Done when** «sykepenger» and «foreldrepenger» both lead to Folketrygdloven in the table after Enter, each point has a test, the English page says the same, and it is looked at in a browser at 375x812 and 1440x900. Start from the newest `main`.
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
