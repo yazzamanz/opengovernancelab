@@ -228,7 +228,7 @@ def test_the_yellow_button_is_what_a_finger_meets_wherever_the_reader_has_scroll
     style = "".join(_file(f"stil-{name}.css") for name in ("ramme", "flater", "meny", "sprak"))
     page = tmp_path / "button.html"
     page.write_text(f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>{style}</style><body><div id=app>
-<nav id=top><div class=tr><button id=fbb class=big type=button><svg></svg><span>Rapporter feil og ideer</span></button></div></nav>
+<nav id=top><div class=tr><button id=fbb class=big type=button><svg width=22 height=22></svg><span>Rapporter feil og ideer</span></button></div></nav>
 <aside id=rail style="height:900px"></aside><section id=time style="height:92px"></section><main id=stage style="height:900px"></main><section id=tab style="height:1400px"></section></div>""", "utf-8")
     said = _run("""const { chromium } = require("playwright");
 (async () => {
