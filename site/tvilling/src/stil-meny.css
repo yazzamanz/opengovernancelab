@@ -181,6 +181,11 @@ dialog.sg {
   padding: 0 9px;
 }
 @media (max-width: 760px) {
+  /* above the picture, the table and the timeline that stays at the top, so that the button is in reach wherever the reader has scrolled */
+  #top:has(.big) {
+    position: relative;
+    z-index: 8;
+  }
   #top #fbb.big {
     position: fixed;
     left: 50%;
