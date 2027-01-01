@@ -35,7 +35,7 @@ def run_step(tmp_path: Path, url: str, answers: str) -> subprocess.CompletedProc
         (tmp_path / name).write_text(text, "utf-8")
         (tmp_path / name).chmod(0o755)
     env = {**os.environ, "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}", "PYTHON": str(tmp_path / "python"),
-           "WORK": str(tmp_path / "work"), "build": "b0", "URL": url, "ANSWERS": answers}
+           "WORK": str(tmp_path / "work"), "PACKS": str(tmp_path / "packs"), "build": "b0", "URL": url, "ANSWERS": answers}
     env.pop("OGL_LIVE_URL", None)
     return subprocess.run(["bash", "-euo", "pipefail", "-c", step + '\necho "goes on with $LIVE"'], env=env,
                           capture_output=True, text=True, timeout=60)
