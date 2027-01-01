@@ -104,7 +104,7 @@ def test_the_count_takes_the_same_steps_as_the_table():
     keeps out; the choice itself is left out of the filters it is counted under."""
     narrow = _between("tilstand.js", "function narrow(jump) {", "function sorted()")
     # found takes the same steps through near; its search also records which words the AI word list linked, for the rows shown only (issue #1302)
-    assert "found = near(base, finder(S.q, viaList));" in narrow and "vis = found.filter(late);" in narrow and "WLEFT = whoLeft(near, late);" in narrow
-    assert "const near = (L, h = has) => L.filter((r) => (!F || F.has(r)) && h(r))," in narrow and "has = finder(S.q);" in narrow
+    assert "found = near(base, meets(viaList));" in narrow and "vis = found.filter(late);" in narrow and "WLEFT = whoLeft(near, late);" in narrow
+    assert "const near = (L, h = has) => L.filter((r) => (!F || F.has(r)) && h(r))," in narrow and "has = meets();" in narrow
     assert "whoOk(r, skip?.who) &&" in _between("tabell.js", "function through(r, skip) {", "/* Under a ministry filter")
     assert "...whoPills(),\n    ...whoLeftLine()," in (SRC / "tabell.js").read_text("utf-8"), "the line stands by the choice it is about"

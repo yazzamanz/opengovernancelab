@@ -95,3 +95,33 @@
     min-height: 44px;
   }
 }
+/* The search in the text of the laws, told beside the choices (issue #1614). With a second line there, the choices scroll and the lines are read whole */
+#fl .wleft.s {
+  flex: none;
+  min-width: 0;
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  #bar#bar #fl:has(.wleft ~ .wleft) {
+    flex-shrink: 0;
+  }
+  #fl .wleft.s ~ .wleft {
+    min-width: 0;
+    width: 200px;
+  }
+}
+@media (max-width: 760px) {
+  #rows .nm > div:has(.intext) {
+    flex-wrap: wrap;
+  }
+  #rows#rows .nm .intext {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+}
+#rows .nm .intext {
+  flex: none;
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: var(--t2);
+}

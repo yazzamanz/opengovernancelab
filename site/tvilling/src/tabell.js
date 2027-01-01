@@ -181,12 +181,33 @@ const elsewhereLine = () =>
           "span",
           { class: "wleft" },
           nf(ELSEWHERE) +
-            (ELSEWHERE === 1 ? " tjeneste som passer med søket, står" : " tjenester som passer med søket, står") +
-            " under Tjenester, ikke i denne tabellen. ",
+            (ELSEWHERE === 1 ? " tjeneste passer også med søket." : " tjenester passer også med søket.") +
+            " Se under Tjenester. ",
           el("button", { type: "button", class: "lnk2", onclick: () => toServices(S.q) }, ELSEWHERE === 1 ? "Vis den" : "Vis dem"),
         ),
       ]
     : [];
+/* The table is searched by name. The words may stand in the text of a law with another name, and that is searched when the reader asks (issue #1614) */
+const textLine = () => {
+  if (!hasLaws() || S.q.length < 2) return [];
+  const t = sokText?.q === S.q ? sokText : null,
+    ask = (w) => el("button", { type: "button", class: "lnk2", onclick: () => sokDeep(S.q, true) }, w);
+  return [
+    el(
+      "span",
+      { class: "wleft s", role: "status" },
+      !t
+        ? ask("Søk i teksten til lovene")
+        : t.wait
+          ? "Søker i teksten …"
+          : t.lost
+            ? ["Vi fikk ikke søkt i teksten. ", ask("Prøv igjen")]
+            : byText.size
+              ? nf(byText.size) + (byText.size === 1 ? " regel funnet i teksten" : " regler funnet i teksten")
+              : "Ingen flere regler i teksten",
+    ),
+  ];
+};
 /* The kommune or fylke the search names, with a button that opens it: the rows here are laws, demands or services, not kommuner */
 const placeLine = () => {
   const P2 = S.q && !A.sim ? placesIn(S.q).filter((x) => A.id !== "kommune" || (x.code && !vis.some((r) => r.code === x.code))) : [],
@@ -348,6 +369,7 @@ function pills() {
     ...whoPills(),
     ...whoLeftLine(),
     ...placeLine(),
+    ...textLine(),
     ...elsewhereLine(),
     ...(pkNow()?.ids
       ? [
@@ -719,6 +741,7 @@ function table() {
               r.ai && !A.mark ? kim() : "",
               r.name,
             ),
+            byText.has(r) ? el("small", { class: "intext" }, nf(textHits(r)) + " treff i teksten") : null,
           ),
           r.nb && !EN ? el("small", { class: "nbt" }, kim(), r.nb, el("span", {}, r.nbm)) : null,
         ),
@@ -823,7 +846,7 @@ function table() {
             helpFor(S.q),
             el("b", {}, "Ingen rader passer med filtrene"),
             ...(S.q
-              ? [A.rows.filter(finder(S.q)).length].filter(Boolean).map((n) =>
+              ? [A.rows.filter(meets()).length].filter(Boolean).map((n) =>
                   el(
                     "button",
                     {

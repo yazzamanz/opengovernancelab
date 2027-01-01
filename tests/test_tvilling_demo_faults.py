@@ -126,3 +126,36 @@ def test_the_picture_says_named_and_says_what_is_only_known_today():
     assert '" i bruk"' not in code and '" venter"' not in code
     assert "now: b.every((r) => bornOf(r) == null)" in code and 'past && t.now ? " i dag" : null' in code
     assert '["Vi har bare det", "som venter i dag"]' in code and "på denne dagen.\")" not in code
+
+
+# --- the search and the figures that were out of sight (issue #1614) ------------------------------------------------------
+
+def test_a_law_found_by_its_text_stands_after_those_found_by_name_with_the_most_hits_first():
+    state = _src("tilstand.js")
+    code = state[state.index("const hasLaws = () =>"):state.index("let byText = new Set();")]
+    got = _node("""
+const A = { id: "tvillingen" }, S = { q: "sykepenger" }, DATA = { docs: [["a", 0], ["b", 1], ["c", 0], ["d", 2]] };
+let sokText = null;
+const finder = (q) => (r) => r.name.includes(q), rows = [["folketrygdloven", 0], ["forskrift om sykepenger", 1], ["skatteloven", 2], ["veileder", 3], ["skjema"]].map(([name, i]) => ({ name, i }));
+""" + code + """
+const seen = () => rows.filter(meets()).map((r) => [r.i, textHits(r)]), out = [seen()];
+sokText = { q: "sykepenger", laws: new Map([[0, 82], [1, 2], [3, 9]]) };
+out.push(seen());
+sokText.q = "noe annet";
+out.push(seen());
+console.log(JSON.stringify(out));
+""")
+    assert got == [[[1, 0]], [[0, 82], [1, 2]], [[1, 0]]], "only a law or a regulation, and only for the words that were searched"
+    assert "byText.has(r) ? 3 : rank(r)" in state and "textHits(b) - textHits(a)" in state
+
+
+def test_the_reader_is_told_how_the_text_of_the_laws_is_searched():
+    table, search = _src("tabell.js"), _src("sok.js")
+    assert 'ask("Søk i teksten til lovene")' in table and '" treff i teksten"' in table
+    assert "Trykk Enter for å søke også i teksten til lovene." in search, "a phone was not told"
+
+
+def test_figures_that_are_out_of_sight_are_said_and_can_be_opened():
+    css, state = _src("stil-flater.css"), _src("tilstand.js")
+    assert "#kpis:not(.all) .kpi:nth-child(n + 4)" in css
+    assert '"Vis " + more + " tall til"' in state and '"Vis færre tall"' in state
