@@ -135,7 +135,7 @@ console.log(JSON.stringify({ last: stortingAt(w, TODAY), window: [dated.length, 
   short: stortingWords(stortingAt(w, TODAY), 50, (t) => t.length * 7), long: stortingWords(stortingAt(w, TODAY), 900, (t) => t.length * 7) }));
 """)
     assert got["last"] == [got["window"][0] + got["window"][1], got["window"][2]] == [3, 2]
-    assert got["before"] == [2, 0], "on an earlier day only those with a day of their own are counted"
+    assert got["before"] is None, "the data has only what waits today, so nothing is said of an earlier day (issue #1612)"
     assert got["short"] == ["3 vedtatt", "2 forslag"]
     assert got["long"] == ["3 endringer er vedtatt, men gjelder ikke ennå", "2 forslag er til behandling"]
 

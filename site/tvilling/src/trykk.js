@@ -304,15 +304,15 @@ Object.assign(WT2, {
       r: null,
       A: E,
       type: isE ? "Regler fra EU" : "Lover fra Stortinget",
-      name: isE ? "EU-regler som venter, og de som er i bruk" : "Det Stortinget har vedtatt eller fått, og som ikke gjelder ennå",
+      name: isE ? "EU-regler norske regler nevner, og de ingen nevner ennå" : "Det Stortinget har vedtatt eller fått, og som ikke gjelder ennå",
       src: isE
         ? ["https://eur-lex.europa.eu/", "Åpne EUR-Lex"]
         : ["https://www.stortinget.no/no/Saker-og-publikasjoner/", "Åpne hos Stortinget"],
       facts: isE
         ? [
-            ["Venter", nf(W3.length)],
+            ["Ikke nevnt i norsk regel", nf(W3.length)],
             ["Behandlet i EØS-komiteen", nf(DATA.euj) + " av dem"],
-            ["I bruk", nf(sumY) + " i alt"],
+            ["Nevnt i norsk regel", nf(sumY) + " i alt"],
           ]
         : [
             ["Vedtatt, dagen er bestemt", nf(dated.length)],
@@ -335,7 +335,7 @@ Object.assign(WT2, {
         ? [
             [
               "venter",
-              "Venter",
+              "Ikke nevnt",
               W3.length,
               [
                 el(
@@ -365,7 +365,7 @@ Object.assign(WT2, {
             ],
             [
               "bruk",
-              "I bruk",
+              "Nevnt",
               sumY,
               [
                 el(

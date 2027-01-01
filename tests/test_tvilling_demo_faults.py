@@ -80,3 +80,49 @@ def test_the_portals_search_finds_a_kommune_by_number_and_without_norwegian_lett
     got = _node(code[code.index("function kommunerFor("):code.index("async function allKommuner(")]
                 + f"console.log(JSON.stringify(kommunerFor({json.dumps(kommuner)}, {json.dumps(q)}).map((k) => k.name)));")
     assert got == found
+
+
+# --- the figures of the front page (issues #1612 and #1613) ---------------------------------------------------------------
+
+def _src(name: str) -> str:
+    return (Path(__file__).resolve().parents[1] / "site" / "tvilling" / "src" / name).read_text("utf-8")
+
+
+def test_changes_are_counted_out_of_the_laws_and_regulations_only():
+    flater, line = _src("flater.js"), _src("tidslinje.js")
+    assert "isRule = (r) => r.i != null && D[r.i][1] < 2" in flater and "nf(inCount(R, s))" in flater and '"av " + nf(R.length) + " lover og forskrifter "' in flater
+    assert '", av " + nf(rows.length)' not in flater
+    assert "v: (r) => (isRule(r) ? inPeriod(r) : null)" in flater, "a guide or a form has no count of changes, and gets no 0"
+    assert 'A.id === "tvillingen"' in line[:line.index('" berørt"')][-400:]
+
+
+def test_a_curve_by_year_ends_at_the_last_whole_year():
+    flater = _src("flater.js")
+    code = flater[flater.index("const perYear = (rows) => {"):flater.index("const change = (a, b)")]
+    got = _node("""
+const T0 = Date.UTC(2014, 0, 1), num = (s) => Math.round((Date.parse(s) - T0) / 864e5), TODAY = num("2027-01-01"), B = { years: ["2024", "2025", "2026", "2027"] },
+  year = (t) => new Date(T0 + t * 864e5).getUTCFullYear();
+""" + code + """
+console.log(JSON.stringify(perYear([{ hits: [num("2024-05-01"), num("2026-12-31"), num("2027-01-01")] }])));
+""")
+    assert got == [1, 0, 1]
+
+
+def test_named_and_not_named_eu_rules_are_set_against_each_other_over_the_same_years():
+    folk = _src("folk.js")
+    code = folk[folk.index("  euAt = (a, b) => {"):folk.index("let drawnow = 0;")].rstrip().rstrip(";")
+    got = _node("""
+const T0 = Date.UTC(2014, 0, 1), num = (s) => Math.round((Date.parse(s) - T0) / 864e5), yearOf = (t) => new Date(T0 + t * 864e5).getUTCFullYear(), euFrom = () => 2024, S = { to: num("2026-06-01") };
+const DATA = { euin: { 2017: 100, 2024: 5, 2026: 2 }, eu: ["2024-02-01", "2025-02-01", "2026-02-01", "2026-12-01"].map((d) => ["", "", num(d)]) };
+const""" + code + """;
+const pick = (a, b) => (({ n, both, w, w0 }) => [n, both, w, w0])(euAt(num(a), num(b)));
+console.log(JSON.stringify([pick("2017-01-02", "2026-06-01"), pick("2026-01-02", "2026-06-01"), pick("2017-01-02", "2020-06-01")]));
+""")
+    assert got == [[107, 7, 3, 2024], [2, 2, 1, 2026], [100, 0, 0, 2024]]
+
+
+def test_the_picture_says_named_and_says_what_is_only_known_today():
+    code = _src("pyramide.js")
+    assert '" i bruk"' not in code and '" venter"' not in code
+    assert "now: b.every((r) => bornOf(r) == null)" in code and 'past && t.now ? " i dag" : null' in code
+    assert '["Vi har bare det", "som venter i dag"]' in code and "på denne dagen.\")" not in code

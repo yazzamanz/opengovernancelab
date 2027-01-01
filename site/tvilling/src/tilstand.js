@@ -817,7 +817,7 @@ function figures() {
             mn = Math.min(...a) * 0.92,
             x = (i) => 3 + (i / (a.length - 1)) * 98,
             y = (n) => 36 - ((n - mn) / (mx - mn || 1)) * 32,
-            k = at ?? a.length - 1,
+            k = Math.min(at ?? a.length - 1, a.length - 1), // the year that runs has no point of its own
             ns = "http://www.w3.org/2000/svg",
             s = document.createElementNS(ns, "svg");
           s.setAttribute("viewBox", "0 0 104 40");
