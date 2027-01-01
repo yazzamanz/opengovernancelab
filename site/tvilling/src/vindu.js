@@ -74,6 +74,12 @@ const ldUrl = (L, n) => "https://lovdata.no/dokument/" + L.d + (n && /^\d/.test(
   },
   // Less than once a year is said in years, as the old page does (timesWords in site/portal/src/lists.js): 0.2 is «omtrent hvert 5. år».
   timesAYear = (t) => (t === 1 ? "én gang i året" : t > 1 ? nf(t) + " ganger i året" : "omtrent hvert " + Math.round(1 / t) + ". år"), // 1 / t is over 1 here, so the rounding never makes nought of it
+  // How often, as the sentence after the register's own text for the occasion. After a text that ends a sentence it begins with
+  // a capital letter; after the heading alone, which ends in a colon or a word, it is as before (issue #1537).
+  howOften = (own, t) => {
+    const often = timesAYear(t);
+    return " " + (/[.!?]$/.test((own || "").trim()) ? often.charAt(0).toUpperCase() + often.slice(1) : often) + ".";
+  },
   // What an act says in its own words of a stated basis it repeals, as the old page says it (repealSaid in site/portal/src/lists.js).
   // rp is [act, act id, section number, words, in force on, address]; the day is the act's own, and is told only when the build knows it.
   goneSaid = ([name, act, sec, words, on]) => {

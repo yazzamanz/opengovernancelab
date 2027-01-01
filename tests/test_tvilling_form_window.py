@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from node_script import run_node
+from ogl_publish import english
 from ogl_publish.tvilling import marks
 from ogl_publish.tvilling.common import Source
 from ogl_publish.tvilling.lists import _forms
@@ -72,7 +73,7 @@ def test_the_page_is_told_who_found_the_repeal():
     assert marks.PLACES["form_links.json", "[]/repeal"] == ("win.json forms.law",)
 
 
-def _run(expression: str) -> Any:
+def _run(expression: str, texts: dict[str, str] | None = None) -> Any:
     """The window's own words, run in Node: the part of ``vindu.js`` from ``ldUrl`` to the helpers of the page's parts, and ``goneBox`` drawn as plain text."""
     if not shutil.which("node"):
         pytest.skip("no node")
@@ -86,6 +87,8 @@ def _run(expression: str) -> Any:
       out = (u, w) => el("a", { href: u }, w),
       text = (e) => (typeof e === "string" ? e : e.k.map(text).join("")),
       links = (e) => (typeof e === "string" ? [] : [...(e.t === "a" ? [e.a.href] : []), ...e.k.flatMap(links)]);"""
+    if texts:   # the English page is the same code with its texts changed when it is built
+        words = english.script(words, texts)
     done = run_node(f"{stubs}\n{words}\n{box}\nconsole.log(JSON.stringify({expression}))", timeout=30)
     assert done.returncode == 0, done.stderr[-800:]
     return json.loads(done.stdout)
@@ -107,6 +110,21 @@ def test_less_than_once_a_year_is_said_as_every_so_many_years():
     """Issue #1505: 0.2 was written «0,2 ganger i året». The older pages say «omtrent hvert 5. år» (``timesWords`` in ``site/portal/src/lists.js``), with the same rounding."""
     assert _run("[0.2, 0.5, 1, 12].map(timesAYear)") == ["omtrent hvert 5. år", "omtrent hvert 2. år", "én gang i året", "12 ganger i året"]
     assert _run("[0.3, 0.25, 0.1].map(timesAYear)") == ["omtrent hvert 3. år", "omtrent hvert 4. år", "omtrent hvert 10. år"]
+
+
+def test_how_often_begins_with_a_capital_after_a_full_stop_and_is_as_before_after_the_heading():
+    """Issue #1537: «Rapporteres etter hvert kvartal. én gang i året.» The register's own text ended the sentence before it."""
+    assert _run('[["Rapporteres etter hvert kvartal.", 1], ["Sendes ved behov. ", 0.2], ["Når noe endres!", 12]].map(([own, t]) => howOften(own, t))') == [
+        " Én gang i året.", " Omtrent hvert 5. år.", " 12 ganger i året."]
+    # With no text of its own the sentence follows the heading («Årlig: Virksomheter»), and after a text that does not end a sentence it goes on in it.
+    assert _run('[["", 1], [null, 0.2], ["Ved oppstart", 1], ["Hvert år:", 4]].map(([own, t]) => howOften(own, t))') == [
+        " én gang i året.", " omtrent hvert 5. år.", " én gang i året.", " 4 ganger i året."]
+
+
+def test_the_english_page_does_the_same():
+    text = json.loads((SRC.parent / "en" / "words.json").read_text("utf-8"))["text"]
+    assert _run('[["Reported each quarter.", 1], ["Sent when needed.", 0.2], ["", 1], ["", 0.2]].map(([own, t]) => howOften(own, t))', text) == [
+        " Once a year.", " About every 5 years.", " once a year.", " about every 5 years."]
 
 
 def test_every_so_many_years_has_an_english_text():
@@ -134,4 +152,4 @@ def test_a_repeal_without_a_day_says_that_the_day_is_not_known_and_one_to_come_i
 
 def test_the_window_uses_them():
     code = (SRC / "vindu-innhold.js").read_text("utf-8")
-    assert "l[6] ? goneBox(l, i < 1) : refBox(l, null, i < 1)" in code and "o[5].map(dayMonth).join" in code and "timesAYear(o[4])" in code
+    assert "l[6] ? goneBox(l, i < 1) : refBox(l, null, i < 1)" in code and "o[5].map(dayMonth).join" in code and "howOften(o[2], o[4])" in code
