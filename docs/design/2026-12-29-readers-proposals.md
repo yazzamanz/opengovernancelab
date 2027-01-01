@@ -23,7 +23,8 @@ Status: **proposed**. The owner wants people to be able to hand in their own pro
 
 1. A reader sends a proposal with the form on the portal. It becomes an issue with the labels `feedback` and `feedback:forslag`, as [the note on feedback](2026-12-20-feedback-from-the-portal.md) says.
 2. Once a day a scheduled task starts a new AI session. It runs `scripts/reader_proposals.py waiting`. When nothing waits, it stops there.
-3. It takes at most three. Each goes through [the triage](2026-12-26-triage-of-reports.md) first: the page is inspected, and only then is the proposal opened.
+   Until that task has the repository, the operator's session looks every hour, for proposals as for faults, and starts a session when something waits.
+3. It takes at most three. Each goes through [the triage](2026-12-26-triage-of-reports.md) first: the page is inspected, at least three improvements of our own are found, and only then is the proposal opened and held against them. It is the same way as for faults (the owner, 2 January 2027).
 4. The session finds the sections and services the proposal touches, whom it is for, and at least two ways to go with what speaks for and against. It writes a draft in its own words, and `add` checks it.
 5. The new lines come as one pull request with the label `owner-decision`. **It is not merged before the owner has said yes to it.**
 
@@ -45,5 +46,5 @@ What it cannot hold: that a name it does not know is left out, that a source say
 
 ## Not done
 
-- The form on the live site cannot send yet (issue #969), so no proposal has gone this way.
+- The form can send since 1 January 2027 (issue #969). No proposal has gone this way yet.
 - Nobody tells the reader what became of the proposal, beyond the notice by e-mail that the note on feedback describes.
