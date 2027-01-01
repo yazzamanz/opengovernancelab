@@ -533,7 +533,7 @@ const whereNow = () => {
 // Said first in the form, so that the reader sees which page the report is about, and goes to another first when the fault is there.
 const sayAt = () => {
   const from = begun || whereNow(), on = from.page.length > 1;
-  document.getElementById("feedback-at-words").textContent = on ? "Du melder fra om siden «" + (from.view || from.page) + "»." : "Du står ikke på noen bestemt side.";
+  document.getElementById("feedback-at-words").textContent = on ? "Du melder fra om siden " + (from.view ? "«" + from.view + "»." : "du står på.") : "Du står ikke på noen bestemt side.";
 };
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = {
