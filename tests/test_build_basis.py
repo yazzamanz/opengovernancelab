@@ -490,6 +490,16 @@ def test_the_brief_of_every_service_holds_each_table_and_each_word_of_the_tests(
         assert f"- `{word['word']}`: {word['says']}" in text
 
 
+def test_the_type_of_every_field_is_told_and_what_the_log_needs_stands_in_the_file(folder: Path):
+    found = read.field_types([{"kind": "a", "given": {"x": True, "day": "2027-01-01"}, "expect": {"n": 1.5}}, {"kind": "a", "given": {"x": None}, "expect": {"n": [1]}}])
+    assert found == [{"kind": "a", "side": "given", "field": "x", "types": ["boolean", "null"]}, {"kind": "a", "side": "given", "field": "day", "types": ["date"]}, {"kind": "a", "side": "expect", "field": "n", "types": ["number", "list"]}]
+    data = json.loads((folder / "build_basis" / "proving.json").read_text("utf-8"))
+    assert data["fields"] == read.field_types(data["basis"]["tests"]) and {k["rule"] for k in data["log"]["kinds"]} == {r for t in data["basis"]["tests"] for r in t["rules"]}
+    named = {s["id"] for s in data["basis"]["sources"]}
+    assert data["sections"] and all(set(s["sources"]) <= named for s in data["sections"]) and any(s["sources"] for s in data["sections"])
+    assert "log" not in json.loads((folder / "build_basis" / "gammel-proving.json").read_text("utf-8"))   # nothing to log where no rules are written
+
+
 def test_a_table_with_more_than_names_becomes_a_table_and_an_empty_text_no_line():
     rows = read._lookup_rows([{"value": "a", "label": "A | B", "weeks": 3, "who": ["x", "y"]}, {"value": "b", "label": "B", "weeks": None}])
     assert rows == ["| `value` | Navn | `weeks` | `who` |", "|---|---|---|---|", '| `a` | A \\| B | 3 | ["x", "y"] |', "| `b` | B | null |  |"]

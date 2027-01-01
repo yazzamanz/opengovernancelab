@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -11,9 +12,11 @@ import pytest
 from ogl_ontology.services import build_basis as bases
 from ogl_ontology.services import compliance
 from ogl_ontology.services.engines import calculate
+from ogl_publish import buildbasis
 
 SHIPPED = bases.bases_of(json.loads(line) for line in (Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines())
 KINDERGARTEN, LICENCE = SHIPPED["service_type:redusert-foreldrebetaling-i-barnehage"], SHIPPED["service_type:skjenkebevilling"]
+INTRODUCTION = SHIPPED["service_type:introduksjonsprogram"]
 
 
 def whole(basis: dict) -> dict:
@@ -34,7 +37,7 @@ def record_of(basis: dict, test: dict, day: str = "2027-01-15") -> dict:
             entries.append({"rule": rule["id"], "result": "not_relevant", "reason": "Gjelder ikke denne saken."})
             continue
         cited = [{**b, **({"text": versions[documents[b["source"]], b["section"]]} if b["source"] in documents else {})} for b in compliance.sources_of(basis, rule, day)]
-        waits = test["expect"].get("handled_by") == "person"
+        waits = compliance.for_a_person(test["expect"])
         entries.append({"rule": rule["id"], "result": "sent_to_person" if waits else "applied", "decided_by": rule["decided_by"], "basis": cited, "facts": ["opplysning"], "calculation": 0, "stopped": stops,
                         "evidence": {e: "2026-01-01" for e in rule["control"]["evidence"]}, **({"role": "saksbehandler", "reason": "Dokumentert."} if rule["decided_by"] == "person" else {})})
     return compliance.seal({"record_format": "1", "id": "SYNTETISK-SAK-1", "system": {"name": "Prøvesystemet", "version": "1"}, "service_type": basis["service_type"], "basis_version": compliance.fingerprint(basis),
@@ -110,6 +113,13 @@ def test_a_system_that_finishes_a_case_the_rules_send_to_a_person_is_found():
     assert "system_judged" in {f["code"] for f in compliance.check_record(whole(KINDERGARTEN), compliance.seal(record, None))}
 
 
+def test_an_answer_that_leaves_the_matter_to_a_person_is_not_the_systems_to_finish():
+    test = next(t for t in INTRODUCTION["tests"] if t["kind"] == "benefit" and t["expect"].get("share") == "person_judges")
+    record = record_of(INTRODUCTION, test)
+    next(e for e in record["rules"] if e["rule"] == "R20")["result"] = "applied"
+    assert "system_judged" in {f["code"] for f in compliance.check_record(whole(INTRODUCTION), compliance.seal(record, None))}
+
+
 def test_a_law_counts_as_ground_only_from_the_day_it_applies():
     basis = copy.deepcopy(KINDERGARTEN)
     rule = next(r for r in basis["rules"] if any(b["source"] == "ny-forvaltningslov" for b in r["basis"]))
@@ -121,6 +131,60 @@ def test_a_law_counts_as_ground_only_from_the_day_it_applies():
 
 def test_whole_numbers_are_written_alike_in_every_language():
     assert compliance.fingerprint({"b": 1.0, "a": [2.5, "å"]}) == compliance.fingerprint({"a": [2.5, "å"], "b": 1})
+
+
+def test_the_fingerprint_in_the_instructions_is_the_one_the_check_works_out():
+    """Everyone who writes a log tries their code on this line, so it must be the same in any language: æ as it is, a decimal, and 37.0 as 37."""
+    text = '{"navn":"Sæther","sum":147.62,"timer":37}'
+    assert compliance.fingerprint(buildbasis.SIGNED) == sha256(text.encode()).hexdigest()
+
+
+@pytest.mark.parametrize("basis", SHIPPED.values(), ids=SHIPPED)
+def test_the_example_in_the_instructions_passes_the_check(basis: dict):
+    data = {**whole(basis), "id": basis["service_type"], "basis_version": compliance.fingerprint(basis)}
+    record = buildbasis.example_record(data)
+    assert compliance.check_record(data, record) == []
+    assert json.dumps(record, ensure_ascii=False, indent=1) in "\n".join(buildbasis._log(data))
+
+
+def test_a_rule_can_point_to_several_calculations_and_each_is_checked():
+    test = test_of(KINDERGARTEN, "R05")
+
+    def check(calculation, second=None) -> set[str]:
+        record = copy.deepcopy(record_of(KINDERGARTEN, test))
+        record["calculations"].append({**copy.deepcopy(record["calculations"][0]), **(second or {})})
+        used(record)["calculation"] = calculation
+        return {f["code"] for f in compliance.check_record(whole(KINDERGARTEN), compliance.seal(record, None))}
+
+    assert check([0, 1]) == set()
+    assert check([0, 2]) == {"no_sum"} and check([]) == {"no_sum"}
+    assert "no_sum" in check([0, 1], {"kind": "finnes-ikke"})
+    assert "wrong_sum" in check([0, 1], {"result": {"per_month": [1.0]}})
+
+
+def test_an_empty_list_is_an_answer_and_an_unknown_fact_is_one_only_when_the_calculation_says_so():
+    test = next(t for t in INTRODUCTION["tests"] if t["kind"] == "before_plan" and t["expect"].get("stops") == [])
+    record = record_of(INTRODUCTION, test)
+    evidence = next(e for e in record["rules"] if e["rule"] == "R09")["evidence"]
+    codes = lambda r: {f["code"] for f in compliance.check_record(whole(INTRODUCTION), compliance.seal(r, None))}   # noqa: E731
+    evidence["stops"] = []
+    assert codes(record) == set()
+    evidence["stops"] = None   # the calculation has an answer, so this one is left out
+    assert codes(record) == {"no_evidence"}
+    unknown = record_of(INTRODUCTION, next(t for t in INTRODUCTION["tests"] if t["kind"] == "which_rules" and t["given"].get("arrived", "") is None))
+    shown = next(e for e in unknown["rules"] if e["rule"] == "R01")["evidence"]
+    shown["arrived"] = None
+    assert codes(unknown) == set()
+    shown["new_rules"] = None   # the calculation has an answer to this one
+    assert codes(unknown) == {"no_evidence"}
+    shown["new_rules"] = False
+    del shown["arrived"]
+    assert codes(unknown) == {"no_evidence"}
+
+
+@pytest.mark.parametrize("word", compliance.STOPS)
+def test_every_word_that_stops_a_step_is_an_answer_some_service_gives(word: str):
+    assert any(word in t["expect"] for b in SHIPPED.values() for t in b["tests"])
 
 
 @pytest.fixture
