@@ -148,7 +148,7 @@ function omBody(t) {
       ul([
         [
           b("Du sender en tilbakemelding. "),
-          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate du sto på, det du hadde åpnet der, og kommunen du har låst til. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
+          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate du sto på, det du hadde åpnet der, og kommunen du har låst til. Krysser du av for å bli nevnt eller takket, står det også der. Da nevner vi deg først når du har bekreftet det fra din egen GitHub-konto. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
         ],
         [
           b("Du deler en lenke. "),
@@ -395,6 +395,8 @@ function feedback() {
             build: "",
             ...(need() ? { source: st.source, says: st.says } : {}),
             ...(store.lock ? { kommune: store.lock } : {}),
+            ...(form.elements.credit.checked ? { credit: "yes" } : {}),
+            ...(form.elements.kudos.checked ? { kudos: "yes" } : {}),
           },
           go = form.querySelector("[type=submit]");
         if (live) {
@@ -411,6 +413,10 @@ function feedback() {
               st.message = st.source = st.says = "";
               form.reset();
               res.replaceChildren("Takk. Meldingen er lagt inn som ", out(q.url, "sak " + q.number + " på GitHub"), ".");
+              if (rep.credit || rep.kudos)
+                res.append(
+                  " Du vil bli nevnt eller takket. Bekreft det med en kommentar i saken fra din egen GitHub-konto, og skriv om vi skal bruke brukernavnet eller navnet på profilen din. Uten kommentaren blir du ikke nevnt.",
+                );
               return;
             }
             if (r.status === 400) {
@@ -427,6 +433,8 @@ function feedback() {
             "\nSide: " +
             where +
             (need() ? "\nKilde: " + st.source + "\nKilden sier: " + st.says : "") +
+            (rep.credit ? "\nVil bli nevnt i endringen på GitHub" : "") +
+            (rep.kudos ? "\nVil bli takket offentlig på nett" : "") +
             "\n\n" +
             st.message,
           ta = el("textarea", { class: "f", rows: 5, readonly: "", "aria-label": "Teksten din" }, txt);
@@ -493,6 +501,21 @@ function feedback() {
       st.message,
     ),
     src,
+    // Nothing is chosen for the reader, and no name is asked for: anyone could write another person's (issue #773)
+    el(
+      "fieldset",
+      { "aria-describedby": "fbc" },
+      el("legend", {}, "Vil du bli nevnt hvis vi bruker det? (valgfritt)"),
+      [
+        ["credit", "Ja, nevn meg i endringen på GitHub"],
+        ["kudos", "Ja, dere kan takke meg offentlig på nett"],
+      ].map(([k, w]) => el("label", {}, el("input", { type: "checkbox", name: k, value: "yes" }), el("span", {}, w))),
+      el(
+        "p",
+        { class: "soft", id: "fbc" },
+        "Krysser du ikke av, er du anonym. Krysser du av, bekrefter du med GitHub-kontoen din etterpå, slik at ingen kan bruke navnet til en annen. Det som er publisert på GitHub, er offentlig og kan i praksis ikke trekkes helt tilbake.",
+      ),
+    ),
     el("input", { type: "text", name: "website", tabindex: -1, autocomplete: "off", "aria-hidden": "true", class: "trap" }),
     el("p", { class: "soft" }, "Du skriver fra: " + where),
     el("div", { class: "acts" }, el("button", { type: "submit", class: "pri" }, "Send inn")),

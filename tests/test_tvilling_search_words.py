@@ -245,7 +245,7 @@ def test_the_front_page_says_where_the_states_service_is():
 def test_the_line_about_services_elsewhere_opens_tjenester_with_the_search():
     table = (SRC / "tabell.js").read_text("utf-8")
     line = table[table.index("const elsewhereLine"):table.index("/* ---- above the table")]
-    assert '" under Tjenester, ikke i denne tabellen. "' in line and "toServices(S.q)" in line
+    assert '" Se under Tjenester. "' in line and "toServices(S.q)" in line
     assert 'location.hash = "tjenester"' in line and line.index("clearAll();") < line.index("S.q = q;"), "no filter there hides them"
     assert "...elsewhereLine()," in table
 

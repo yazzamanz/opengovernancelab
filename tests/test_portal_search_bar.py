@@ -41,7 +41,9 @@ frame.addEventListener("load", async () => {
   const press = key => d.activeElement.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
   const type = async words => { q.focus(); q.value = words; q.dispatchEvent(new w.Event("input")); await wait(400); };
   const list = () => ({ open: q.getAttribute("aria-expanded"), lines: [...d.querySelectorAll("#q-forslag [role=option]")].map(o => o.textContent), foot: d.querySelector("#search .suggest > p").textContent, chosen: (d.getElementById(q.getAttribute("aria-activedescendant")) || {}).textContent || null });
-  w.asked.length = 0; q.focus(); await wait(200); out.empty = { ...list(), asked: [...w.asked] };
+  // The front page fetches its small picture when the browser is idle, at any time in its first three seconds (front_pyramid.js).
+  // That request is the page's and not the bar's, so it is left out here; everything else asked for after focus still counts (issue #1584).
+  w.asked.length = 0; q.focus(); await wait(200); out.empty = { ...list(), asked: w.asked.filter(path => path !== "/pyramid-picture") };
   await type("prøvel"); out.laws = list();
   press("ArrowDown"); out.down = list().chosen; press("ArrowUp"); out.up = list().chosen; press("ArrowUp"); out.last = list().chosen;
   press("Escape"); out.escape = [list().open, q.value];

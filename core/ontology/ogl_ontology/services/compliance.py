@@ -53,7 +53,7 @@ WHAT = {   # every finding this code can make: how grave it is, and what it mean
     "went_ahead": ("breach", "Saken gikk videre selv om regelen sa stopp"),
     "too_late": ("breach", "Fristen er brutt"),
 }
-STOPS = ("allowed", "may_be_decided", "told_in_time")   # an answer of false here stops the case
+STOPS = ("allowed", "may_be_decided", "told_in_time", "may_decide", "may_send", "may_issue", "may_make_plan", "may_start", "may_close", "may_get_start_permit")   # an answer of false here means that the step is not done
 _FIELDS = ("record_format", "id", "system", "service_type", "basis_version", "happened_on", "steps", "rules", "calculations", "facts", "previous", "hash")
 _HASH = re.compile(r"\b[0-9a-f]{64}\b")   # a fingerprint can hold eleven digits in a row
 _ELEVEN = re.compile(r"(?<!\d)\d{6} ?\d{5}(?!\d)")
@@ -92,6 +92,12 @@ def _same(a: Any, b: Any) -> bool:
     return a == b
 
 
+def _numbers(entry: Mapping[str, Any]) -> list[Any]:
+    """The calculations a rule points to: one number, or a list when the rule needs several."""
+    n = entry.get("calculation")
+    return n if isinstance(n, list) else [] if n is None else [n]
+
+
 def _in_force(source: Mapping[str, Any], day: str) -> bool:
     return source["state"] != "not_in_force" or bool(source.get("in_force_from")) and source["in_force_from"] <= day
 
@@ -101,6 +107,26 @@ def sources_of(basis: Mapping[str, Any], rule: Mapping[str, Any], day: str) -> l
     sources = {s["id"]: s for s in basis["sources"]}
     named = [{"source": b["source"], **({"section": b["section"]} if b.get("section") else {})} for b in rule["basis"] if _in_force(sources[b["source"]], day)]
     return [n for i, n in enumerate(named) if n not in named[:i]]
+
+
+def kinds_of(basis: Mapping[str, Any]) -> dict[str, list[str]]:
+    """The kinds of calculation that stand behind each rule, by the tests that try the rule. A rule with none needs no calculation."""
+    kinds: dict[str, list[str]] = {}
+    for t in basis["tests"]:
+        for r in t["rules"]:
+            if t["kind"] not in kinds.setdefault(r, []):
+                kinds[r].append(t["kind"])
+    return kinds
+
+
+def stops_of(basis: Mapping[str, Any]) -> list[str]:
+    """The fields of this service's answers that stop a step when they are false."""
+    return [w for w in STOPS if any(w in t["expect"] for t in basis["tests"])]
+
+
+def for_a_person(answer: Mapping[str, Any]) -> bool:
+    """Whether an answer says that a person must judge, in either of the ways the services say it."""
+    return answer.get("handled_by") == "person" or any(v == "person_judges" or isinstance(v, list) and "person_judges" in v for v in answer.values())
 
 
 def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -126,10 +152,10 @@ def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[di
     known = {(s["document_id"], str(s["number"]).replace(" ", "").lower()): s["text_version"] for s in whole.get("sections", [])}
     documents = {s["id"]: document_id(s["document"]) for s in basis["sources"] if s["kind"] in LEGAL}
     force = {s["id"]: _in_force(s, day) for s in basis["sources"]}
-    kinds: dict[str, set[str]] = {}
+    kinds = kinds_of(basis)
+    fields: dict[str, set[str]] = {}
     for t in basis["tests"]:
-        for r in t["rules"]:
-            kinds.setdefault(r, set()).add(t["kind"])
+        fields.setdefault(t["kind"], set()).update(t["given"], t["expect"])
 
     sums = []
     for n, c in enumerate(record["calculations"]):
@@ -141,7 +167,7 @@ def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[di
             continue
         sums.append((c, answer))
         if not _same(answer, c["result"]):
-            for r in [e["rule"] for e in record["rules"] if e.get("calculation") == n] or [None]:
+            for r in [e["rule"] for e in record["rules"] if n in _numbers(e)] or [None]:
                 say("wrong_sum", r, f"systemet: {json.dumps(c['result'], ensure_ascii=False)}, vi: {json.dumps(answer, ensure_ascii=False)}")
     for f in record["facts"]:
         if not (f.get("name") and f.get("from") and f.get("fetched_on")):
@@ -190,20 +216,23 @@ def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[di
                 say("no_role", r)
             if not e.get("reason"):
                 say("no_reason", r)
-        n = e.get("calculation")
-        at = sums[n] if isinstance(n, int) and 0 <= n < len(sums) else None
-        if r in kinds and rule["decided_by"] == "system" and (at is None or at[0].get("kind") not in kinds[r]):
+        numbers = _numbers(e)
+        behind = [sums[n] for n in numbers if type(n) is int and 0 <= n < len(sums)]
+        if r in kinds and rule["decided_by"] == "system" and (not behind or len(behind) < len(numbers) or any(c.get("kind") not in kinds[r] for c, _ in behind)):
             say("no_sum", r)
-        if e["result"] == "applied" and by == "system" and at and at[1] and at[1].get("handled_by") == "person":
+        if e["result"] == "applied" and by == "system" and any(answer and for_a_person(answer) for _, answer in behind):
             say("system_judged", r)
-        if e["result"] == "applied" and not e.get("stopped") and at and any(c["result"].get(word) is False for c in at[:1] for word in STOPS):
+        if e["result"] == "applied" and not e.get("stopped") and any(c["result"].get(word) is False for c, _ in behind for word in STOPS):
             say("went_ahead", r)
         shown = e.get("evidence") or {}
         for name in rule["control"]["evidence"]:
-            if shown.get(name) in (None, "", []):
+            # a fact or an answer the calculation itself does not have is openly shown as not known: the key is there and holds null
+            unknown = name in shown and shown[name] is None and any(name in fields.get(c.get("kind"), ()) and {**c["given"], **c["result"]}.get(name) is None for c, _ in behind)
+            if shown.get(name) in (None, "") and not unknown:   # an empty list is an answer
                 say("no_evidence", r, name)
-        if rule["control"].get("on_time") and at and at[1] and "by" in at[1] and (shown.get("done_on") or day) > at[1]["by"]:
-            say("too_late", r, f"frist {at[1]['by']}, gjort {shown.get('done_on') or day}")
+        for _, answer in behind:
+            if rule["control"].get("on_time") and answer and "by" in answer and (shown.get("done_on") or day) > answer["by"]:
+                say("too_late", r, f"frist {answer['by']}, gjort {shown.get('done_on') or day}")
     return found
 
 

@@ -10,12 +10,13 @@ rules to be written first, with sources, before anything is built.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections.abc import Mapping
 from typing import Any
 
-from ogl_ontology.services.build_basis import LEGAL
-from ogl_ontology.services.compliance import FORMAT, WHAT, fingerprint
+from ogl_ontology.services.build_basis import LEGAL, document_id
+from ogl_ontology.services.compliance import FORMAT, WHAT, check_record, fingerprint, for_a_person, kinds_of, seal, sources_of, stops_of
 
 from .api import BUILD_BASIS_TABLES, ApiError, _has_table, section_head
 from .modeltext import day_nb
@@ -92,7 +93,41 @@ def whole(db: sqlite3.Connection, id_: str) -> dict[str, Any] | None:
             "requirements_not_placed": json.loads(row["requirements_not_placed"]), "basis_version": fingerprint(basis) if basis else None,
             "solutions": [s for s in everything if s["place"] == "solution" and id_ in s["service_types"]],
             "shared_parts": [s for s in everything if s["place"] == "shared_part"], "catalogues": [s for s in everything if s["place"] == "catalogue"]}
+    if basis:
+        named: dict[str, list[str]] = {}
+        for s in basis["sources"]:
+            if s["kind"] in LEGAL:
+                named.setdefault(document_id(s["document"]), []).append(s["id"])
+        for s in sections:
+            s["sources"] = named.get(s["document_id"], [])
+        data["log"] = {"kinds": [{"rule": r, "kinds": k} for r, k in kinds_of(basis).items()], "stops": stops_of(basis)}
+        data["fields"] = field_types(basis["tests"])
     return {**data, "brief": brief(data)}
+
+
+_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+TYPE_NB = {"boolean": "ja/nei", "number": "tall", "date": "dato", "text": "tekst", "list": "liste", "object": "objekt", "null": "kan være `null`"}
+
+
+def _type(value: Any) -> str:
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, str):
+        return "date" if _DAY.fullmatch(value) else "text"
+    return "null" if value is None else "number" if isinstance(value, (int, float)) else "list" if isinstance(value, list) else "object"
+
+
+def field_types(tests: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """What every field of a test holds, as the tests themselves have it: one row for each kind, side and field."""
+    seen: dict[tuple[str, str, str], list[str]] = {}
+    for t in tests:
+        for side in ("given", "expect"):
+            for name, value in t[side].items():
+                types = seen.setdefault((t["kind"], side, name), [])
+                if _type(value) not in types:
+                    types.append(_type(value))
+    order = list(TYPE_NB)
+    return [{"kind": k, "side": side, "field": name, "types": sorted(types, key=order.index)} for (k, side, name), types in sorted(seen.items(), key=lambda x: (x[0][0], x[0][1] != "given"))]
 
 
 def _number(value: float | int) -> str:
@@ -173,6 +208,9 @@ def _basis_text(data: Mapping[str, Any]) -> list[str]:
     out += ["", "## Data tjenesten trenger", ""]
     out += [f"- **{x['label']}.** Hentes fra: {x['from_where']}. Tilgang: {x['access'].rstrip('.')}. Brukes i {', '.join(x['used_by'])}. Kilde: {src(x)}" for x in b["data_needed"]]
     out += ["", "## Forretningsregler", "", "Reglene står i den rekkefølgen de brukes. «System» betyr at regelen kan kjøres automatisk. «Person» betyr at en saksbehandler avgjør.", ""]
+    facts = next((x["label"] for x in b["lookups"] if x["id"] == "needed_facts"), None)
+    if facts:
+        out += [f"**Les også tabellen «{facts}» under «Oppslag» før du skriver regnemotoren.** Den sier hvilke opplysninger hvert spørsmål trenger, i hvilken rekkefølge vilkårene prøves, og hva svaret kan være.", ""]
     for r in b["rules"]:
         out += [f"### {r['id']} {r['title']} ({'person' if r['decided_by'] == 'person' else 'system'})", "", r["text"], ""]
         if r.get("formula"):
@@ -212,6 +250,10 @@ def _basis_text(data: Mapping[str, Any]) -> list[str]:
     out += ["## Feltene i testene", ""] + [f"- `{x['field']}`: {x['means']}" for x in b["test_format"]]
     if b.get("test_words"):
         out += ["", "## Ordene i testene", "", "Feltene og verdiene i testene, på norsk.", ""] + [f"- `{w['word']}`: {w['says']}" for w in b["test_words"]]
+    fields = field_types(b["tests"])
+    told = lambda kind, side: ", ".join(f"`{f['field']}` ({', '.join(TYPE_NB[t] for t in f['types'])})" for f in fields if (f["kind"], f["side"]) == (kind, side))   # noqa: E731
+    out += ["", "## Typen til hvert felt", "", "Talt opp fra testene. «ja/nei» er `true` og `false` i JSON. Et felt som er «tekst» og har verdiene `yes` og `no`, er tekst.", ""]
+    out += [f"- `{k}`. Gitt: {told(k, 'given') or 'ingenting'}. Svar: {told(k, 'expect')}." for k in dict.fromkeys(f["kind"] for f in fields)]
     out += ["", "## Testtilfeller", "", "`kind` sier hvilken regel testen prøver, og hvilke felt den har.", "", "| Id | Test | `kind` | Gitt | Forventet | Fasit | Regler |", "|---|---|---|---|---|---|---|"]
     for t in b["tests"]:
         origin = ORIGIN_NB[t["origin"]].format(source=titles.get(t.get("source")))
@@ -232,32 +274,71 @@ def _requirements(data: Mapping[str, Any]) -> list[str]:
     return out + [""]
 
 
+LOG_DAY = "2027-01-15"   # the day of the example in the log
+SIGNED = {"navn": "Sæther", "sum": 147.62, "timer": 37.0}   # letters outside English, a decimal and a whole number, for trying the fingerprint
+
+
+def example_record(data: Mapping[str, Any]) -> dict[str, Any] | None:
+    """One whole record made from this basis, with its true fingerprint, that the check finds nothing wrong with."""
+    b = data["basis"]
+    versions = {(s["document_id"], str(s["number"]).replace(" ", "").lower()): s["text_version"] for s in data["sections"]}
+    documents = {s["id"]: document_id(s["document"]) for s in b["sources"] if s["kind"] in LEGAL}
+
+    def cited(source: Mapping[str, str]) -> dict[str, str]:
+        text = versions.get((documents.get(source["source"]), source.get("section", "").lower()))
+        return {**source, **({"text": text} if text else {})}
+
+    fallback = None
+    for rule in (r for r in b["rules"] if r["decided_by"] == "system"):
+        step = next((s for s in b["process"] if rule["id"] in s["rules"]), None)
+        for test in b["tests"]:
+            if step is None or rule["id"] not in test["rules"] or "waits_for" in test["expect"] or for_a_person(test["expect"]):
+                continue
+            known = {**test["given"], **test["expect"]}
+            used = {"rule": rule["id"], "result": "applied", "decided_by": "system", "calculation": 0, "facts": ["navnet på en opplysning"],
+                    "evidence": {e: known.get(e, "det systemet viser") for e in rule["control"]["evidence"]}, "basis": [cited(x) for x in sources_of(b, rule, LOG_DAY)]}
+            rest = [{"rule": r, "result": "not_relevant", "reason": "Skriv her hvorfor regelen ikke gjelder saken."} for r in dict.fromkeys(step["rules"]) if r != rule["id"]]
+            record = seal({
+                "record_format": FORMAT, "id": "SYNTETISK-SAK-1", "system": {"name": "navnet på systemet", "version": "1.0"}, "service_type": data["id"], "basis_version": data["basis_version"], "happened_on": LOG_DAY,
+                "steps": [step["step"]], "rules": [used, *rest], "calculations": [{"kind": test["kind"], "given": test["given"], "result": test["expect"]}],
+                "facts": [{"name": "navnet på en opplysning", "from": "registeret eller personen den kom fra", "fetched_on": LOG_DAY}]}, None)
+            fallback = fallback or record
+            if not check_record(data, record):
+                return record
+    return fallback
+
+
 def _log(data: Mapping[str, Any]) -> list[str]:
     """The compliance log a system must write, with one record made from this basis, and what the check looks for."""
-    b = data["basis"]
-    rule = next((r for r in b["rules"] if r["decided_by"] == "system" and any(r["id"] in t["rules"] for t in b["tests"])), b["rules"][0])
-    test = next((t for t in b["tests"] if rule["id"] in t["rules"]), b["tests"][0])
-    legal = {s["id"] for s in b["sources"] if s["kind"] in LEGAL}
-    record = {
-        "record_format": FORMAT, "id": "SYNTETISK-SAK-1", "system": {"name": "navnet på systemet", "version": "1.0"}, "service_type": data["id"], "basis_version": data["basis_version"], "happened_on": "2027-01-15",
-        "steps": [next(s["step"] for s in b["process"] if rule["id"] in s["rules"])],
-        "rules": [{"rule": rule["id"], "result": "applied", "decided_by": "system", "calculation": 0, "facts": ["navnet på en opplysning"], "evidence": {e: "det systemet viser" for e in rule["control"]["evidence"]},
-                   "basis": [{"source": x["source"], **({"section": x["section"], "text": "text_version for paragrafen i JSON-filen"} if x["source"] in legal else {})} for x in rule["basis"][:1]]}],
-        "calculations": [{"kind": test["kind"], "given": test["given"], "result": test["expect"]}],
-        "facts": [{"name": "navnet på en opplysning", "from": "registeret eller personen den kom fra", "fetched_on": "2027-01-15"}], "previous": None, "hash": "fingeravtrykket av posten uten dette feltet"}
+    b, record = data["basis"], example_record(data)
+    stops, kinds = ", ".join(f"`{w}`" for w in stops_of(b)), kinds_of(b)
+    other = [{"rule": "R00", "result": "sent_to_person", "decided_by": "system", "calculation": 0, "facts": [], "evidence": {"en opplysning som ikke er kjent": None}, "basis": ["som over"]},
+             {"rule": "R00", "result": "applied", "decided_by": "person", "role": "saksbehandler", "reason": "Skriv begrunnelsen her.", "calculation": 0, "facts": [], "evidence": {}, "basis": ["som over"]}]
     return ["## Samsvarsloggen", "", "Systemet skriver én post for hver gang noe avgjøres, regnes ut eller sendes. Posten sier hvilke regler som er brukt, hvilken paragraf som ligger bak, hvilke opplysninger som er brukt, "
             "hva som gikk inn i regnestykket og hva som kom ut, og hvem som avgjorde. Prosjektets kontroll leser loggen, regner alt ut på nytt og skriver samsvarsrapporten. Systemet kontrollerer altså ikke seg selv.", "",
             "**En grønn rapport beviser ikke at loven er fulgt.** Den viser at sakene følger reglene i dette grunnlaget, og reglene er ikke validert av en fagperson.", "",
+            "- `id` er saken. En sak kan ha mange poster. Loggen er én fil for hele systemet, med postene i den rekkefølgen de ble skrevet.",
             "- `steps` er stegene i saksgangen posten gjelder. Alle reglene i stegene skal være med.",
-            "- `result` er `applied` når regelen er brukt, `not_relevant` når den ikke gjelder saken (skriv hvorfor i `reason`), og `sent_to_person` når systemet stoppet og sendte saken videre.",
+            "- `result` er `applied` når regelen er brukt, `not_relevant` når den ikke gjelder saken (da trengs bare `reason`), og `sent_to_person` når systemet stoppet og sendte saken videre.",
             "- `decided_by` er `system` eller `person`. For `person` skal `role` og `reason` være med. Skriv rollen, aldri navnet.",
-            "- `basis` er kildene bak regelen med samme navn som i grunnlaget. Vis bare til regler som gjaldt den dagen. `text` er `text_version` fra paragrafen i JSON-filen, så det synes hvilken utgave av loven systemet brukte.",
-            "- `calculation` er nummeret i `calculations`, fra 0. `kind`, `given` og `result` har samme form som testene over.",
-            "- `evidence` er det kontrollen av regelen ber systemet vise.",
-            "- Sier et svar `allowed`, `may_be_decided` eller `told_in_time` er `false`, skal saken stoppe. Sett `stopped` til `true` på regelen.",
-            "- `hash` er SHA-256 av posten uten `hash`, skrevet som JSON med nøklene i alfabetisk rekkefølge, uten mellomrom, og med hele tall uten desimaler. `previous` er `hash` fra posten før. Da synes det hvis én post er endret eller fjernet. Den som kan skrive hele loggen på nytt, kan skjule en endring. Lagre derfor den siste `hash` hver dag et sted systemet ikke kan skrive.",
+            "- Når et menneske treffer vedtaket eller godkjenner en sum, føres det med `decided_by`: `person` på regelen vedtaket bygger på, også når regelen er merket «System». «System» betyr at regelen kan kjøres automatisk, ikke at den må det. "
+            "Har et menneske bare gitt én av opplysningene, og systemet regnet resten, er det `system`, og `from` under `facts` sier hvilken rolle som ga opplysningen.",
+            "- Sier et svar at et menneske må avgjøre (`handled_by` er `person`, eller en verdi er `person_judges`), skal regelen være `sent_to_person` til mennesket har svart. Skriv en ny post når svaret er der.",
+            "- `basis` er kildene bak regelen med samme `source` og `section` som i grunnlaget. Vis bare til regler som gjaldt den dagen. `text` er `text_version` fra paragrafen i JSON-filen, så det synes hvilken utgave av loven systemet brukte. "
+            "I JSON-filen har hver paragraf `sources`, som er navnet på kilden i grunnlaget. En kilde uten paragraf skal ikke ha `section` eller `text`.",
+            "- `calculation` er nummeret i `calculations`, fra 0, eller en liste når regelen trenger flere. `kind`, `given` og `result` har samme form som testene over. Tabellen under sier hvilke regler som må ha et regnestykke, og hvilke `kind` de kan vise til.",
+            "- `evidence` er det kontrollen av regelen ber systemet vise. Har navnet samme navn som et felt i regnestykket, brukes verdien derfra. De andre navnene er noe systemet selv må ha skrevet ned i saken, for eksempel dagen et brev ble sendt. "
+            "En tom liste er et svar. `null` godtas bare for et felt som også mangler i regnestykket, fordi det ikke er kjent eller ikke trengs.",
+            f"- Er {stops} `false` i et svar, skal steget ikke gjøres. Sett `stopped` til `true` på regelen." if stops else "- Ingen svar i denne tjenesten stopper et steg. `stopped` trengs ikke.",
+            "- `hash` er SHA-256 av posten uten `hash`, skrevet som JSON i UTF-8 med nøklene i alfabetisk rekkefølge, uten mellomrom, med æ, ø og å som de er (ikke `\\u00e6`), desimaltall med punktum og så få sifre som mulig, og hele tall uten desimaler. "
+            f"Prøv med denne: `{json.dumps(SIGNED, ensure_ascii=False)}` blir `{json.dumps({**SIGNED, 'timer': 37}, ensure_ascii=False, separators=(',', ':'))}` og gir `{fingerprint(SIGNED)}`.",
+            "- `previous` er `hash` fra posten før i loggen, også når den gjelder en annen sak. Den første posten har `null`. Da synes det hvis én post er endret eller fjernet. Den som kan skrive hele loggen på nytt, kan skjule en endring. Lagre derfor den siste `hash` hver dag et sted systemet ikke kan skrive.",
             "- `basis_version` står øverst i JSON-filen. Loggen skal ikke ha navn eller fødselsnummer. Den kan ha inntekt og annet om en person, så den blir i kommunen. Rapporten har ikke tallene fra sakene, unntatt der et svar er feil.", "",
-            "```json", json.dumps(record, ensure_ascii=False, indent=1), "```", "", "Kontrollen kan finne dette:", ""] + [f"- `{code}` ({'brudd' if grade == 'breach' else 'ikke vist'}): {words}." for code, (grade, words) in WHAT.items()] + [""]
+            "### Hvilke regnestykker hver regel viser til", "", "| Regel | `kind` | Må ha regnestykke |", "|---|---|---|"] + [
+            f"| {r['id']} | {', '.join(f'`{k}`' for k in kinds.get(r['id'], [])) or 'ingen'} | {'ja' if r['id'] in kinds and r['decided_by'] == 'system' else 'nei'} |" for r in b["rules"]] + [
+            ""] + (["### En hel post", "", "Denne posten er laget av et av testtilfellene. `hash` er riktig, så den kan brukes til å prøve din egen kode.", "", "```json", json.dumps(record, ensure_ascii=False, indent=1), "```", ""] if record else []) + [
+            "En regel som sendes til et menneske, og en regel et menneske har avgjort, ser slik ut:", "", "```json", json.dumps(other, ensure_ascii=False, indent=1), "```", "",
+            "Kontrollen kan finne dette:", ""] + [f"- `{code}` ({'brudd' if grade == 'breach' else 'ikke vist'}): {words}." for code, (grade, words) in WHAT.items()] + [""]
 
 
 def _wrote(rows: list[Mapping[str, Any]]) -> str:

@@ -503,7 +503,11 @@ function mark() {
                   : nf(n - (A.only ? vis.filter((r) => r.wait).length : 0)) +
                     (ahead()
                       ? wholeAhead() + " endringer fram til " + short(S.to)
-                      : (A.only ? " endringer" : " av " + nf(vis.length) + " berørt") + " siden " + short(S.from)),
+                      : (A.only
+                          ? " endringer"
+                          : A.id === "tvillingen" // guides, services and money are in the table, but no one has followed their changes (issue #1613)
+                            ? " av " + nf(vis.filter((r) => r.i != null && DATA.docs[r.i][1] < 2).length) + " endret"
+                            : " av " + nf(vis.length) + " berørt") + " siden " + short(S.from)),
   );
   $("glyph").hidden = A.views[S.view][1] !== "map";
   if ($("glyph").dataset.k !== S.glyph) {

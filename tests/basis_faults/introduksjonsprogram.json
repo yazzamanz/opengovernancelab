@@ -204,8 +204,8 @@
   "    if True:"
  ],
  "R30_one_limit_is_enough": [
-  "* _number(basis, \"decision_share\") and taken",
-  "* _number(basis, \"decision_share\") or taken"
+  "large = large and taken",
+  "large = large or taken"
  ],
  "R31_new_right_after_collective": [
   "\"no\" if _from(basis, \"no_new_right\", given[\"new_permit_date\"]) else \"person_judges\"",
@@ -274,5 +274,65 @@
  "R27_latest_end_is_what_was_asked": [
   "\"latest_end\": end.isoformat()}\n    return found",
   "\"latest_end\": _months(start, given[\"months\"]).isoformat()}\n    return found"
+ ],
+ "R05_job_ends_on_the_last_day": [
+  "_day(given[\"job_ended_on\"]) >= too_late",
+  "_day(given[\"job_ended_on\"]) > too_late"
+ ],
+ "R05_right_comes_back_every_time": [
+  "if given[\"returned_before\"]:",
+  "if False:"
+ ],
+ "R43_plan_change_not_marked": [
+  "bool(plan and changed) and",
+  "False and"
+ ],
+ "R43_same_day_counts_as_after": [
+  "and other > start",
+  "and other >= start"
+ ],
+ "R43_permit_change_always_marked": [
+  " and given[\"permit_date\"] < _rows(basis, \"cut_off_dates\")[\"rules_2026\"][\"date\"]",
+  ""
+ ],
+ "R41_b2_ignored": [
+  "\"needs_b2\" if given[\"needs_b2\"] and level == \"upper_secondary\" else level",
+  "level"
+ ],
+ "R41_b2_for_everyone": [
+  "if given[\"needs_b2\"] and level == \"upper_secondary\"",
+  "if given[\"needs_b2\"]"
+ ],
+ "R42_below_zero": [
+  "\"payment\": _money(max(Fraction(0), paid))",
+  "\"payment\": float(round(paid, 2))"
+ ],
+ "R42_more_than_a_month": [
+  "min(Fraction(1), Fraction(given[\"days_in_program\"], thirty))",
+  "Fraction(given[\"days_in_program\"], thirty)"
+ ],
+ "R42_other_benefit_not_shared": [
+  "/ 12 * part",
+  "/ 12"
+ ],
+ "R25_part_of_the_days_forgotten": [
+  "\"covered_days\": min(given[\"days\"], max(0, most - given[\"used_days\"]))",
+  "\"covered_days\": given[\"days\"] if used <= most else 0"
+ ],
+ "R26_days_left_ignores_the_shared_limit": [
+  "max(Fraction(0), min(left))",
+  "max(Fraction(0), left[0])"
+ ],
+ "R27_used_up_goes_backwards": [
+  "max(0, _number(basis, \"illness_leave\"",
+  "(_number(basis, \"illness_leave\""
+ ],
+ "R24_days_left_without_the_right": [
+  "0 if given[\"right_lost\"] else max(0",
+  "max(0"
+ ],
+ "R30_small_deduction_waits_for_the_amount": [
+  "if large and base is None:",
+  "if base is None:"
  ]
 }

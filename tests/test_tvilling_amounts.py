@@ -111,7 +111,7 @@ def test_what_has_no_date_is_not_given_one():
         assert "map((r) => r.adopted ?? null)" in code
     if (SRC / "lovstabel.js").is_file():
         code = _code("lovstabel.js")
-        assert '(yearOf(X.t) < euFrom() ? "venter: sjekket fra " + euFrom() : nf(e2.w) + " venter")' in code, "nothing is said to wait in the years no one has looked at"
+        assert '(yearOf(X.t) < euFrom() ? "resten sjekket fra " + euFrom() : nf(e2.w) + " ikke nevnt")' in code, "nothing is said to wait in the years no one has looked at"
         assert "venter på Norge" not in code
 
 

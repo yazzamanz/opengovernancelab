@@ -328,13 +328,20 @@ async function sokSections(q) {
       name = (D[4] || D[3] || "").toLowerCase();
     return { id, D, no, title, s: words.reduce((m, w) => m + (t.includes(w) ? 2 : 0) + (name.includes(w) ? 1 : 0), 0) + (D[1] === "law" ? 1 : 0) + (D[9] === "in_force" ? 1 : 0) };
   });
-  rows.sort((a, b) => b.s - a.s || b.D[2].localeCompare(a.D[2]));
-  return { q, n: N.length, left: asked.filter((w) => !words.includes(w)), rows: rows.slice(0, SOKN.text) };
+  // How many sections of each law or regulation hold the words: the law the words are about has the most, and stands before the others that are as near (issue #1614)
+  const laws = new Map();
+  for (const r of rows) {
+    r.i = docOf((r.D[1] === "law" ? "l" : "f") + r.D[2]);
+    laws.set(r.i ?? r.D, (laws.get(r.i ?? r.D) || 0) + 1);
+  }
+  rows.sort((a, b) => b.s - a.s || laws.get(b.i ?? b.D) - laws.get(a.i ?? a.D) || b.D[2].localeCompare(a.D[2]));
+  return { q, laws, n: N.length, left: asked.filter((w) => !words.includes(w)), rows: rows.slice(0, SOKN.text) };
 }
-async function sokDeep(q) {
+/* What is found goes in the list under the field, and into the table where that has the laws. Asked for from the table, the list stays closed. */
+async function sokDeep(q, quiet) {
   if (sokText?.q === q && !sokText.lost) return;
   sokText = { q, wait: 1 };
-  sokDraw(q);
+  quiet ? narrow() : sokDraw(q);
   let got;
   try {
     got = await sokSections(q);
@@ -344,6 +351,7 @@ async function sokDeep(q) {
   }
   if (sokText?.q !== q) return;
   sokText = got;
+  if (S.q === q && hasLaws()) narrow();
   if (sokOpen() && $("q").value.trim() === q) {
     sokDraw(q);
     $("sokl").querySelector("[data-g=text]")?.scrollIntoView({ block: "start" });
@@ -439,7 +447,7 @@ function sokDraw(q) {
     $("sokl").replaceChildren(...made.childNodes);
   } else sokLines().forEach((o) => o.setAttribute("aria-selected", "false"));
   const L = sokLines();
-  $("sokf").textContent = innerWidth < 761 ? "" : "Piltastene velger. Enter søker også i teksten til lovene. Esc lukker.";
+  $("sokf").textContent = innerWidth < 761 ? (t && !t.lost ? "" : "Trykk Enter for å søke også i teksten til lovene.") : "Piltastene velger. Enter søker også i teksten til lovene. Esc lukker.";
   if (!sokOpen()) p.showPopover();
   sokPlace();
   $("q").setAttribute("aria-expanded", "true");

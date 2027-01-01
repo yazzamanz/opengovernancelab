@@ -40,6 +40,8 @@ The session that runs the steps must not open the issue on GitHub before step 5.
 
 The form remembers the page where "Si fra" was pressed, or where the reader began to write in the form at the foot of it. A page can be named by a stranger who posts past the form, so only an address with the shape of one of the portal's own is passed on. A reader's search words are cut off. An address the portal has no page for becomes the page it would have been on.
 
+The front page at `/tvilling/` is a page of its own with its own form, and so are the demos. Their addresses (`tvilling/#place`, `demo/name/#`) are known to the program too. Both forms ask about credit.
+
 ### What is kept of the findings
 
 The first five are the most important. Those that block or mislead a reader become issues of the project's own at once, whatever the report says, after a search for one that is already there. The rest stay in the record. The scale:
@@ -85,6 +87,6 @@ A reader without a GitHub account can send a report, but cannot be named yet. Wh
 
 ## Not done
 
-- No report has come through the form yet, so the steps have been tried on a page and not on a report.
+- The first report through the steps (#1611, 1 Jan 2027) was the owner's test message. No report with an idea in it has been judged yet.
 - Files and pictures cannot be sent through the form (issue #171).
 - How often the best idea was the reader's, and not ours, is worth counting when there are ten verdicts.

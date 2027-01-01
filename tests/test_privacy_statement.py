@@ -67,8 +67,16 @@ def test_the_form_at_tvilling_sends_only_what_is_told():
     report = re.search(r"\brep = \{(.*?)\n {10}\},", form, re.S).group(1)
     sent = set(re.findall(r"(?:^|[{,])\s*(\w+)\s*:(?!:)", re.sub(r'"[^"]*"', '""', report), re.M)) - {"website"}
     told = {a or b for a, b in re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M)}
-    assert {"kind", "message", "page", "view", "source", "says", "kommune"} <= sent <= told
+    assert {"kind", "message", "page", "view", "source", "says", "kommune", "credit", "kudos"} <= sent <= told
     assert "".join(NEW.values()).count('fetch("/api/') == 1 and "body: JSON.stringify(rep)" in form and not re.search(r"\brep(\.\w+|\[[^]]+\]) ?=[^=]|Object\.assign\(rep\b", form)
+
+
+def test_both_forms_ask_whether_the_reader_wants_to_be_named_and_choose_nothing_for_them():
+    """The owner, 26 Dec 2026 (issue #773). The form at /tvilling/ became the one readers meet first, and did not ask."""
+    form = NEW["tvilling/om.js"]
+    ask = form[form.index('"Vil du bli nevnt hvis vi bruker det? (valgfritt)"'):form.index('name: "website"')]
+    assert '["credit", ' in ask and '["kudos", ' in ask and 'type: "checkbox"' in ask and "checked" not in ask and "Krysser du ikke av, er du anonym." in ask
+    assert 'type: "text"' not in ask.rsplit('el("input"', 1)[0] and "bekreftet det fra din egen GitHub-konto" in form
 
 
 def test_what_a_reader_may_not_expect_is_told():
