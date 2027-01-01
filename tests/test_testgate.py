@@ -127,6 +127,7 @@ def test_the_testers_are_told_which_button_to_use_and_it_is_large_while_the_code
     surface, sheet = (site / "tvilling/src/om.js").read_text("utf-8"), (site / "tvilling/src/stil-meny.css").read_text("utf-8")
     assert f'const REPORT = () => (window.testPeriod ? "{name}" : "Tilbakemelding");' in surface and surface.count("REPORT()") == 2
     assert 'class: window.testPeriod ? "big" : null,' in surface and "#top #fbb.big span {\n  display: block;" in sheet   # its words are never hidden
+    assert re.search(r"#top:has\(\.big\) \{\n    position: relative;\n    z-index: 8;", sheet)   # on a phone it lay under the table once the reader scrolled (issue #1623)
     assert json.loads((site / "tvilling/en/words.json").read_text("utf-8"))["text"][name] == "Report errors and ideas"
     portal = (site / "portal/src/share.js").read_text("utf-8")
     assert f'if (window.testPeriod) {{\n  const go = el("a", {{ href: "#feedback", class: "report-big" }}, "{name}");' in portal
