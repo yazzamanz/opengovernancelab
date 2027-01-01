@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from node_script import run_node
+
 from ogl_publish import testgate
 from test_portal_first_visit import CHROME, Quiet, needs_chrome
 
@@ -128,3 +130,21 @@ def test_the_testers_are_told_which_button_to_use_and_it_is_large_while_the_code
     assert json.loads((site / "tvilling/en/words.json").read_text("utf-8"))["text"][name] == "Report errors and ideas"
     portal = (site / "portal/src/share.js").read_text("utf-8")
     assert f'if (window.testPeriod) {{\n  const go = el("a", {{ href: "#feedback", class: "report-big" }}, "{name}");' in portal
+
+
+def test_a_report_carries_the_page_the_picture_and_the_filters_the_reader_sees_and_no_word_of_a_search():
+    """The owner, 1 January 2027: the button knows which page the reader stands on, and the reader is told to press it there."""
+    site = FOLDER.parent
+    om = (site / "tvilling/src/om.js").read_text("utf-8")
+    stands = om[om.index("function standsAt() {"):om.index("\n}\n", om.index("function standsAt() {")) + 3]
+    got = json.loads(run_node("""const S = { view: 1, q: "hemmelig navn" }, A = { id: "kommune", name: "Analyser", views: [["Kart"], ["Analyse"]], cols: [{ h: "Type" }, { h: "Navn" }] }, PARTI = {}, store = { lock: "4032" }, sel = { name: "Skoleskyss" };
+      const navN = () => "Kommune", komName = () => "Fyresdal", FN = { who: "Hvem gir den" }, fW = (k, x) => x, fltOn = () => [["who", ["Kommune"]]], fOf = c => c.h === "Type" ? { in: ["Lov"] } : { q: "hemmelig navn" }, innerWidth = 1280, innerHeight = 800;
+      const $ = () => ({ offsetParent: {}, firstElementChild: { textContent: " 2046 " } });
+      """ + stands + "process.stdout.write(JSON.stringify(standsAt()));", check=True).stdout)
+    assert got == "Kommune: Analyser, bildet «Analyse», åpnet: Skoleskyss, Fyresdal, 2046, vindu 1280 × 800, filter: Hvem gir den: Kommune; Type: Lov"
+    assert "Stå på siden der feilen er, når du trykker." in (FOLDER / "page.html").read_text("utf-8")
+    # Nothing is chosen for the reader: the first choice asks for a source, which one with an idea does not have.
+    form = (site / "portal/src/page.html").read_text("utf-8")
+    assert 'name="kind" value="feil" required>' in form and not re.search(r'name="kind"[^>]*checked', form) and '{ kind: "", message: ""' in om
+    share = (site / "portal/src/share.js").read_text("utf-8")
+    assert 'if (location.hash === "#feedback") begun = whereNow();' in share and share.count("sayAt();") >= 4

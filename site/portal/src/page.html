@@ -96,9 +96,10 @@
       <input type="hidden" name="row">
       <button type="button" id="feedback-row-leave">Skriv om noe annet</button>
     </div>
+    <p class="proof" id="feedback-at"><strong id="feedback-at-words"></strong><br>Er feilen på en annen side? Gå dit først, og trykk på knappen der. Det du har skrevet, blir stående.</p>
     <fieldset id="feedback-kind">
       <legend class="soft">Hva gjelder det?</legend>
-      <label><input type="radio" name="kind" value="feil" checked> Noe i innholdet er feil, for eksempel en kobling, et tall eller en tekst</label>
+      <label><input type="radio" name="kind" value="feil" required> Noe i innholdet er feil, for eksempel en kobling, et tall eller en tekst</label>
       <label><input type="radio" name="kind" value="teknisk"> Noe på siden virker ikke</label>
       <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
       <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>

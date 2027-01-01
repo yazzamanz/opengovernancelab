@@ -114,7 +114,7 @@ function omBody(t) {
       ul([
         [
           b("Du sender en tilbakemelding. "),
-          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate du sto på, det du hadde åpnet der, og kommunen du har låst til. Krysser du av for å bli nevnt eller takket, står det også der. Da nevner vi deg først når du har bekreftet det fra din egen GitHub-konto. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
+          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate og hvilket bilde du sto på, tiden, filtrene og det du hadde åpnet der, størrelsen på vinduet og kommunen du har låst til. Ord du har søkt med, følger ikke med. Krysser du av for å bli nevnt eller takket, står det også der. Da nevner vi deg først når du har bekreftet det fra din egen GitHub-konto. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
         ],
         [
           b("Du deler en lenke. "),
@@ -319,12 +319,35 @@ const FKIND = [
   ["kilde", "Tips om en kilde fra en kommune", 1],
   ["annet", "Annet, eller et spørsmål"],
 ];
+/* Where the reader stands when the button is pressed, in words: whoever follows up goes there and sees the same thing. Chosen filters are named, but never
+   a word the reader has typed in a search. The function that takes the report keeps the first 200 signs, so what matters most stands first. */
+function standsAt() {
+  const pic = A.views[S.view]?.[0],
+    when = $("time").offsetParent ? ($("now").firstElementChild || $("now")).textContent.trim() : "",
+    set = [
+      ...fltOn().map(([k, v]) => FN[k] + ": " + v.map((x) => fW(k, x)).join(", ")),
+      ...A.cols.filter((c) => fOf(c)?.in).map((c) => c.h + ": " + fOf(c).in.join(", ")),
+    ].map((w) => (w.length > 50 ? w.slice(0, 49) + "…" : w));
+  const name = PARTI[A.id]?.[0] || A.name,
+    menu = navN();
+  return [
+    menu && menu !== name ? menu + ": " + name : name,
+    pic && "bildet «" + pic + "»",
+    sel && "åpnet: " + sel.name.slice(0, 60),
+    store.lock && komName(store.lock),
+    when,
+    "vindu " + innerWidth + " × " + innerHeight,
+    set.length && "filter: " + set.join("; "),
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
 function feedback() {
   $("omd").open && $("omd").close();
   const D = $("fbd"),
-    st = (feedback.st ||= { kind: "feil", message: "", source: "", says: "" }),
+    st = (feedback.st ||= { kind: "", message: "", source: "", says: "" }),
     res = el("p", { class: "res", role: "status" }),
-    need = () => FKIND.find((k) => k[0] === st.kind)[2],
+    need = () => FKIND.find((k) => k[0] === st.kind)?.[2],
     src = el(
       "div",
       { class: "fbs" },
@@ -346,7 +369,7 @@ function feedback() {
       src.hidden = !need();
       $("fbu") && ($("fbu").required = $("fby").required = !!need());
     },
-    where = (PARTI[A.id]?.[0] || A.name) + (sel ? ": " + sel.name.slice(0, 90) : "") + (store.lock ? " (" + komName(store.lock) + ")" : "");
+    where = standsAt();
   const form = el(
     "form",
     {
@@ -378,8 +401,10 @@ function feedback() {
               }),
               q = await r.json();
             if (r.status === 201) {
-              st.message = st.source = st.says = "";
+              st.kind = st.message = st.source = st.says = "";
               form.reset();
+              form.querySelectorAll("[name=kind]").forEach((r) => (r.checked = false));
+              sync();
               res.replaceChildren("Takk. Meldingen er lagt inn som ", out(q.url, "sak " + q.number + " på GitHub"), ".");
               if (rep.credit || rep.kudos)
                 res.append(
@@ -441,6 +466,13 @@ function feedback() {
       " sak på GitHub. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger.",
     ),
     el(
+      "div",
+      { class: "fbw" },
+      el("b", {}, "Du melder fra om det du ser nå"),
+      el("p", {}, where),
+      el("p", {}, "Er feilen et annet sted? Lukk, gå dit, og trykk på knappen der. Det du har skrevet, blir stående."),
+    ),
+    el(
       "fieldset",
       {},
       el("legend", {}, "Hva gjelder det?"),
@@ -452,6 +484,7 @@ function feedback() {
             type: "radio",
             name: "kind",
             value: k,
+            required: "",
             checked: st.kind === k ? "" : null,
             onchange: () => {
               st.kind = k;
@@ -485,7 +518,6 @@ function feedback() {
       ),
     ),
     el("input", { type: "text", name: "website", tabindex: -1, autocomplete: "off", "aria-hidden": "true", class: "trap" }),
-    el("p", { class: "soft" }, "Du skriver fra: " + where),
     el("div", { class: "acts" }, el("button", { type: "submit", class: "pri" }, "Send inn")),
     res,
   );
