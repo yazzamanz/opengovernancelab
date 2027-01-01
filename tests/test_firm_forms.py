@@ -20,7 +20,7 @@ STUBS = """const number = String, enc = encodeURIComponent, lowerFirst = t => t,
 const fact = text => ({ text }), clientNotice = { formOf: f => ({ comes: fact(f.owner_name), who: null, often: null, time: null }) };
 const joined = w => w.length < 2 ? w.join("") : w.slice(0, -1).join(", ") + " og " + w[w.length - 1];
 const sectionReport = { filled: t => !!String(t || "").trim(), joined, count: (n, one, many) => n + " " + (n === 1 ? one : many) };
-const workbench = { LABEL: { fact: "Fakta", sum: "Regnestykke", found: "Funnet av et program" } };
+const workbench = { LABEL: { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke", found: "Funnet av et program" } };
 """
 STUBS += (SRC / "words.js").read_text("utf-8")   # the filter reads the list of everyday words for forms (issue #1008)
 POINTER, IN_SOURCE = " (se det registeret skriver om innsendingen, under)", " (se registerets beskrivelse i kilden, under)"
@@ -135,3 +135,21 @@ def test_the_workbench_says_that_the_list_was_used_only_when_it_gave_a_row():
 def test_the_list_of_everyday_words_for_forms_is_marked_as_an_unreviewed_draft_by_ai():
     assert plain("[FORM_WORDS.review_status, Boolean(FORM_WORDS.generated_by), FORM_WORDS.written_on, SAME_FORM_WORD, formWords('årsregnskap')]") == [
         "unreviewed", True, "2026-12-31", {"mva": "merverdiavgift", "moms": "merverdiavgift", "sykemeldt": "sykmeldt"}, None]
+
+
+def test_an_ssb_form_says_that_ssb_tells_those_who_are_to_answer_and_a_form_from_skatteetaten_does_not():
+    # Issue #1512: SSB's surveys stand with only «Virksomheter», and many go to a sample. The line holds for a sample and a full count alike.
+    survey = form("service:brreg:ra", "Egenmeldt sykefravær", "STATISTISK SENTRALBYRÅ", owner_organisation_number="971526920")
+    tax = form("service:brreg:rf", "Skattemelding for merverdiavgift", owner_organisation_number="974761076")
+    told, none, unsaid = run(f"[{json.dumps(survey)}, {json.dumps(tax)}, {json.dumps(NEW_FOOD)}].map(f => P.factsOf(m, f).told)")
+    assert none is None and unsaid is None
+    assert told["text"] == "SSB sier fra til dem som skal svare. Har dere ikke fått beskjed, spør SSB." and told["label"] == "Gjengitt av KI fra kilden"
+    [ref] = told["refs"]
+    assert ref["publisher"] == "Statistisk sentralbyrå" and ref["url"].startswith("https://www.ssb.no/innrapportering-fellesinnhold/") and ref["date"] == "Lest av KI 1.1.2027"
+    assert "utvalg" not in told["text"]   # which surveys are samples is not said: the register does not say it
+
+
+def test_the_line_is_shown_under_the_form_and_goes_into_the_text_that_is_copied_out():
+    code = (SRC / "workbench_firm.js").read_text("utf-8")
+    assert "[x.who, x.told, x.often, x.note, x.time, x.law].filter(Boolean).map(s => ui.statement(s))" in code   # «Se hva registeret sier»
+    assert "asks ? [x.comes, x.told, x.often, x.time, x.law] : [x.comes, x.told, x.often, x.note, x.time, x.law]" in code   # the plan and the question
