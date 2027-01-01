@@ -1573,6 +1573,27 @@ COMING = {"change": "endres", "add": "er ny", "repeal": "oppheves", "heading": "
           "ends": "slutter å gjelde", "amending_act": "endrer andre lover eller forskrifter"}  # coming.js CHANGE
 
 
+def coming_act(row: dict[str, Any]) -> str:
+    """The act that makes a coming change, in the words coming.js uses (storting.js changeWords): «lov 20.6.2025 nr. 40»."""
+    act = re.match(r"(law|forskrift):(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?$", row.get("act_id") or "")
+    if not act:
+        return ""
+    words = ("lov" if act[1] == "law" else "forskrift") + f" {int(act[4])}.{int(act[3])}.{act[2]}" + (f" nr. {int(act[5])}" if act[5] and int(act[5]) else "")
+    # A law is changed by a law: what Lovdata files as a regulation there is a decision, and is not called a regulation.
+    return "vedtak ført hos Lovdata som " + words if row.get("kind") == "law" and act[1] == "forskrift" else words
+
+
+def coming_grounds(rests: list[dict[str, Any]], named: Any) -> str:
+    """The line «Bygger på» under a pattern: each change by its document and day. Two that change one document on one day would
+    read as the same thing twice, so those two are told apart by the act, as coming.js toCard does (issue #1535)."""
+    said = []
+    for r in rests:
+        twin = any(x is not r and x["document_id"] == r["document_id"] and x["date"] == r["date"] for x in rests)
+        inside = ", ".join(filter(None, [coming_act(r) if twin else "", day(r["date"]) if r["date"] else ""]))
+        said.append(named(r) + (f" ({inside})" if inside else ""))
+    return "Bygger på: " + ", ".join(said) + "."
+
+
 def _coming(pages: _Pages) -> None:
     """What is about to change for a kommune, by date (issue #568). One page: a page for each document would be hundreds of files."""
     here, found = "kommende-endringer.html", pages.data("coming_changes.json", {})
@@ -1606,7 +1627,7 @@ def _coming(pages: _Pages) -> None:
         body.append("<h2>På tvers av endringene</h2>")
         for t in found["patterns"]:
             rests = [about[b] for b in t["briefs"] if b in about]
-            body += [*text(t), p("Bygger på: " + ", ".join(pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + (f" ({day(r['date'])})" if r["date"] else "") for r in rests) + ".")]
+            body += [*text(t), p(coming_grounds(rests, lambda r: pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"]))))]
     pages.write(here, title, body, ["coming_changes"], "kommende-endringer", ["coming_changes.json", "coming_words.json"])
 
 

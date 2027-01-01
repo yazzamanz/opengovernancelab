@@ -257,3 +257,22 @@ def test_the_drafts_of_the_repository_are_whole_and_marked():
     assert briefs and {b for d in patterns for b in d["briefs"]} <= {d["id"] for d in briefs}
     for d in briefs + patterns:
         assert modeltext.marking_faults(d) == [] and changetexts.faults_of(d, " ".join(str(n) for n in range(3000))) == [], d["id"]
+
+
+def test_the_plain_page_names_the_act_only_where_two_change_one_law_on_one_day():
+    # Issue #1535: «Barnevernsloven (1.1.2027), Barnevernsloven (1.1.2027)» on the live page read as the same thing twice.
+    from ogl_publish.plainpages import coming_grounds
+
+    def change(document, date, act, kind="law"):
+        return {"document_id": document, "date": date, "act_id": act, "kind": kind}
+
+    named = {"law:2001-01-01-1": "Prøveloven", "law:2002-02-02-2": "Annen lov"}
+    first, second = change("law:2001-01-01-1", "2027-01-01", "law:2025-06-20-40"), change("law:2001-01-01-1", "2027-01-01", "law:2026-12-18-101")
+    other, later, undated = change("law:2002-02-02-2", "2027-01-01", "law:2026-06-12-22"), change("law:2001-01-01-1", "2027-07-01", "law:2026-06-12-22"), change("law:2002-02-02-2", None, "law:2026-06-12-22")
+    line = coming_grounds([first, second, other], lambda r: named[r["document_id"]])
+    assert line == "Bygger på: Prøveloven (lov 20.6.2025 nr. 40, 1.1.2027), Prøveloven (lov 18.12.2026 nr. 101, 1.1.2027), Annen lov (1.1.2027)."
+    # Without such a pair the line is as before: the document and the day, or the document alone when there is no day.
+    assert coming_grounds([first, other, later, undated], lambda r: named[r["document_id"]]) == "Bygger på: Prøveloven (1.1.2027), Annen lov (1.1.2027), Prøveloven (1.7.2027), Annen lov."
+    # A date in the document's own header has no act to name, and a decision Lovdata files as a regulation is not called one.
+    own, decided = change("law:2001-01-01-1", "2027-01-01", None), change("law:2001-01-01-1", "2027-01-01", "forskrift:2026-05-05-700")
+    assert coming_grounds([own, decided], lambda r: "Loven") == "Bygger på: Loven (1.1.2027), Loven (vedtak ført hos Lovdata som forskrift 5.5.2026 nr. 700, 1.1.2027)."
