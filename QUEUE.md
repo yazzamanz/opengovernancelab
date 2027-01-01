@@ -16,13 +16,13 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | 1309 | free | Folketrygdloven shows the same budget chapter twice |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
-| 1547 | free, point 2 only | The accessibility check reads text on a bar as 1:1 |
+| 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
 | 1491 | free | Rule 5 words in the remaining files: simulator, state demands, service ideas, build basis, proposals |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
-| 1584 | waits for QA (#1600) | Test of the search bar fails by chance: the front page's picture is fetched inside its 200 ms |
-| 1590 | waits for QA (#1602) | The guard against a large change should say which documents are gone |
+| 1584 | done and merged | Test of the search bar fails by chance: the front page's picture is fetched inside its 200 ms |
+| 1590 | done and merged | The guard against a large change should say which documents are gone |
 
 ## 1535: Plain page of coming changes: name the act when two change one law on the same day (#796, point 2)
 
