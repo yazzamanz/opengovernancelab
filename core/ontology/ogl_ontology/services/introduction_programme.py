@@ -133,6 +133,32 @@ def target_group(basis: Given, given: Given) -> Answer:
     return {"group": "right_and_duty", "because": [], **before}
 
 
+def job_ended(basis: Given, given: Given) -> Answer:
+    """Whether the right comes back when a job of 30 hours ends: before the two years are out, and only once (§ 8 and the guidance)."""
+    too_late = _months(_day(given["first_settled"]), 12 * _number(basis, "years_lived"))
+    before = {"decide_before": too_late.isoformat()}
+    if _day(given["job_ended_on"]) >= too_late:
+        return {"right_back": "no", "because": ["too_late"], **before}
+    if given["returned_before"]:
+        return {"right_back": "no", "because": ["only_once"], **before}
+    return {"right_back": "yes", "because": [], **before} if given["new_rules"] else {"right_back": "person_judges", "because": ["old_rules"], **before}
+
+
+def look_again(basis: Given, given: Given) -> Answer:
+    """What a person should look at because the sources do not agree or do not say. The case goes on; nothing is decided here."""
+    def known(name: str) -> str | None:
+        return None if given[name] == "none" else given[name]
+
+    start, plan, changed, other = known("start_date"), known("plan_date"), known("plan_changed_on"), known("other_benefit_from")
+    new = known("new_permit_date")
+    marks = (("first_of_january", any(d and d.endswith("-01-01") for d in (given["permit_date"], start, known("decision_date"), plan))),
+             ("changed_permit", bool(new) and _from(basis, "rules_2026", new) and given["permit_date"] < _rows(basis, "cut_off_dates")["rules_2026"]["date"]),
+             ("plan_changed", bool(plan and changed) and not _from(basis, "declaration", plan) and _from(basis, "declaration", changed)),
+             ("turns_25", given["turns_this_year"] == _number(basis, "young_age")),
+             ("benefit_after_start", bool(start and other) and other > start))
+    return {"look_at": [name for name, yes in marks if yes]}
+
+
 def change(basis: Given, given: Given) -> Answer:
     """A new permit under way. One who had collective protection gets no new right (forskriften § 43h)."""
     if given["lawful_stay"] == "no":
@@ -227,6 +253,14 @@ def extension(basis: Given, given: Given) -> Answer:
     if _day(given["today"]) > _day(given["latest_end"]):
         return {"answer": "too_late"}
     return _missing(given, "can_help") or ({"answer": "must_extend", "most_months": left} if given["can_help"] else {"answer": "no"})
+
+
+def norwegian_goal(basis: Given, given: Given) -> Answer:
+    """The level the regulation recommends (§ 28). A person sets the goal at this level or above it."""
+    taught, level = given["taught_in"], given["schooling"]
+    row = taught if taught != "norwegian_course" else "needs_b2" if given["needs_b2"] and level == "upper_secondary" else level
+    found = _rows(basis, "norwegian_levels")[row]
+    return {"oral": found["oral"], "other_skills": found["other_skills"], "or_grade": found["grade"]}
 
 
 def contents(basis: Given, given: Given) -> Answer:
@@ -339,6 +373,19 @@ def other_benefit(basis: Given, given: Given) -> Answer:
     return {"allowed_together": True, "reduction_year": _money(taken), "left_year": _money(year - taken)}
 
 
+def month_payment(basis: Given, given: Given) -> Answer:
+    """What is paid for one month: the benefit less absence, other benefits and paid work, and never below zero."""
+    waits = None if given["whole_month"] else _missing(given, "days_in_program")
+    base = _base(basis, given["on"])
+    if waits or base is None:
+        return waits or {"waits_for": ["base_amount"]}
+    month, thirty = _year(basis, base, given["share"]) / 12, int(_number(basis, "days_in_month"))
+    part = Fraction(1) if given["whole_month"] else min(Fraction(1), Fraction(given["days_in_program"], thirty))
+    benefit_, other = month * part, Fraction(str(given["reduction_year"])) / 12 * part
+    paid = benefit_ - other - Fraction(str(given["absence_deduct"])) - Fraction(str(given["work_deduct"]))
+    return {"before_deductions": _money(benefit_), "other_benefits": _money(other), "payment": _money(max(Fraction(0), paid))}
+
+
 def paid_work(basis: Given, given: Given) -> Answer:
     """Paid work in the programme: by the hour or krone for krone, whichever takes less."""
     if not given["part_of_program"]:
@@ -383,11 +430,12 @@ def is_decision(basis: Given, given: Given) -> Answer:
     waits = _missing(given, "on", "payment", "deduct")
     if waits:
         return waits
-    base = _base(basis, given["on"])
-    if base is None:
-        return {"waits_for": ["base_amount"]}
     taken = Fraction(str(given["deduct"]))
-    large = taken * 100 >= Fraction(str(given["payment"])) * _number(basis, "decision_share") and taken >= base / 12
+    large = taken * 100 >= Fraction(str(given["payment"])) * _number(basis, "decision_share")
+    base = _base(basis, given["on"])
+    if large and base is None:   # below half of the payment the base amount cannot change the answer
+        return {"waits_for": ["base_amount"]}
+    large = large and taken >= base / 12
     return {"is_decision": "yes" if large else "no", "may_complain": large}
 
 
@@ -397,7 +445,7 @@ def self_certificate(basis: Given, given: Given) -> Answer:
     """Three calendar days at a time without a doctor. Longer without a doctor's note loses the whole period, but only days with a programme are deducted."""
     limit = _number(basis, "selfcert_days")
     if given["doctor_note"] == "yes":
-        return {"keeps_benefit": "yes", "deduct_days": 0, "days_left": max(0, limit - given["earlier_days"])}
+        return {"keeps_benefit": "yes", "deduct_days": 0, "days_left": 0 if given["right_lost"] else max(0, limit - given["earlier_days"])}
     waits = _missing(given, "weeks_in_program") if given["who_is_ill"] == "participant" else None
     if waits:
         return waits
@@ -420,25 +468,28 @@ def sick_child(basis: Given, given: Given) -> Answer:
     row = _rows(basis, "child_sick_days")["chronic" if given["chronic"] else "more_than_two" if given["children"] > 2 else "up_to_two"]
     most = 0 if given["child_turns"] > row["until_age"] else row["days_alone" if given["alone"] else "days"]
     used = given["used_days"] + given["days"]
-    return {"most": most, "days_left": max(0, most - used), "covered": used <= most}
+    return {"most": most, "days_left": max(0, most - used), "covered": used <= most, "covered_days": min(given["days"], max(0, most - given["used_days"]))}
 
 
 def leave(basis: Given, given: Given) -> Answer:
     """Time off with benefit. Whether a welfare reason is good enough is a person's judgement."""
     row, stops = _rows(basis, "leaves")[given["leave_type"]], []
+    left, exact = [], lambda name: Fraction(str(given[name]))
     most = Fraction(row["most"])
     if given["leave_type"] == "holiday":
         waits = _missing(given, "program_months")
         if waits:
             return waits
         most = most * min(12, given["program_months"]) / 12
-    if given["used_days"] + given["days"] > most:
+    left.append(most - exact("used_days") - exact("days"))
+    if left[0] < 0:
         stops.append("too_many_days")
     if row["shared_most"] is not None:
         waits = _missing(given, "used_welfare_days")
         if waits:
             return waits
-        if given["used_welfare_days"] + given["days"] > row["shared_most"]:
+        left.append(row["shared_most"] - exact("used_welfare_days") - exact("days"))
+        if left[1] < 0:
             stops.append("too_many_welfare_days")
     if given["leave_type"] == "religious":
         waits = _missing(given, "notice_days")
@@ -446,7 +497,7 @@ def leave(basis: Given, given: Given) -> Answer:
             return waits
         if given["notice_days"] < _number(basis, "notice_holy_days"):
             stops.append("notice_too_short")
-    return {"most": _plain(most), "stops": stops, "decided_by": row["by"], "adds_time": row["adds_time"]}
+    return {"most": _plain(most), "days_left": _plain(max(Fraction(0), min(left))), "stops": stops, "decided_by": row["by"], "adds_time": row["adds_time"]}
 
 
 def long_leave(basis: Given, given: Given) -> Answer:
@@ -455,7 +506,7 @@ def long_leave(basis: Given, given: Given) -> Answer:
     waits = _missing(given, {"illness": "doctor_note", "birth": "event_day", "adoption": "child_age"}[kind])
     if waits:
         return waits
-    end = _months(start, _number(basis, "illness_leave" if kind == "illness" else "birth_leave") - given["used_months"])
+    end = _months(start, max(0, _number(basis, "illness_leave" if kind == "illness" else "birth_leave") - given["used_months"]))
     stops = []
     if kind == "illness" and given["doctor_note"] != "yes":
         stops.append("doctor_note")
@@ -545,8 +596,8 @@ def second_look(basis: Given, given: Given) -> Answer:
 
 
 KINDS: dict[str, Callable[[Given, Given], Answer]] = {
-    f.__name__: f for f in (which_rules, target_group, change, leaves_programme, before_plan, goals, length, extension, contents, life_skills, parent_guidance, work_hours,
-                            document, declaration, benefit, other_benefit, paid_work, absence, overpaid, is_decision, self_certificate, self_certificate_right, sick_child,
+    f.__name__: f for f in (which_rules, target_group, job_ended, look_again, change, leaves_programme, before_plan, goals, length, extension, norwegian_goal, contents, life_skills, parent_guidance, work_hours,
+                            document, declaration, benefit, other_benefit, paid_work, absence, month_payment, overpaid, is_decision, self_certificate, self_certificate_right, sick_child,
                             leave, long_leave, reserved_days, more_time, stop_ready, ends, deadline, complaint, second_look)}
 
 
