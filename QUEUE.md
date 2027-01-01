@@ -12,9 +12,9 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 |---|---|---|
 | 1491 | free, take this FIRST: mend five sentences on the branch you have, agent/1491-rule5-simulator-state-demands | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
 | 1535 | done and merged | Plain page of coming changes: name the act when two change one law on the same day (#796, point 2) |
-| 1537 | waits for QA (#1606) | Form window: a sentence after a full stop begins with a small letter |
-| 1512 | waits for QA (#1608) | The business workbench does not say that SSB tells those who are to answer a survey |
-| 1309 | waits for QA (#1604) | Folketrygdloven shows the same budget chapter twice |
+| 1537 | done and merged | Form window: a sentence after a full stop begins with a small letter |
+| 1512 | done and merged | The business workbench does not say that SSB tells those who are to answer a survey |
+| 1309 | done and merged | Folketrygdloven shows the same budget chapter twice |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
