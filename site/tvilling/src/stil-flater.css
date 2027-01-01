@@ -916,9 +916,16 @@ td .kib {
   }
 }
 @media (min-width: 761px) and (max-height: 1050px) {
-  #rail .kpi:nth-child(n + 4) {
+  #rail #kpis:not(.all) .kpi:nth-child(n + 4) {
     display: none;
   }
+  #rail .kmore.kmore {
+    display: block;
+  }
+}
+.kmore {
+  display: none;
+  padding: 8px 0;
 }
 .rw {
   position: relative;
