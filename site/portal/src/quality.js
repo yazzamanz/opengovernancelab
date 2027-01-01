@@ -9,7 +9,7 @@ const qSigned = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + qOne(Math.abs(n));
 const Q_FACT = () => el("span", { class: "tag q-tag q-fact" }, "Fakta fra SSB"), Q_OURS = () => el("span", { class: "tag q-tag q-ours" }, "Regnet ut av oss");
 const qTableLink = s => outside(s.url, "tabell " + s.table);
 const qWide = (words, ...rows) => el("div", { class: "q-wrap", tabindex: "0", role: "region", "aria-label": words }, el("table", { class: "rows plain q-table" }, el("caption", {}, words), ...rows));
-const qHead = (...cells) => el("thead", {}, el("tr", {}, cells.map(c => el("th", { scope: "col" }, c))));
+const qHead = (...cells) => el("thead", {}, el("tr", {}, cells.filter(c => c !== null).map(c => el("th", { scope: "col" }, c))));   // a column a table does not have gets no heading (issue #1547)
 const qOwnHeading = (id, words) => el("h2", { id: "q-" + id, tabindex: "-1" }, words);   // the page gives its own, with its own ids
 const qTd = (words, ...content) => el("td", { "data-head": words }, ...content);   // on a small screen the head stands before each value
 const qAnswered = n => n === null || n === undefined ? "–" : number(n);

@@ -190,6 +190,30 @@ def test_the_country_part_says_what_is_fact_and_what_is_ours_and_names_its_limit
     assert "https://www.ssb.no/statbank/table/13762" in [a["attrs"]["href"] for a in find(node, "a")]
 
 
+def without_a_mean(node):
+    """The same figures as SSB gives them for a question that has no mean from 0 to 10."""
+    if isinstance(node, dict):
+        return {k: (False if k == "has_mean" else without_a_mean(v)) for k, v in node.items()}
+    return [without_a_mean(v) for v in node] if isinstance(node, list) else node
+
+
+def test_every_table_has_as_many_headings_as_cells_also_for_a_question_without_a_mean(served):
+    # Issue #1547: "Alle år" for a question without a mean had an empty heading too many, so «Antall svar» stood over nothing.
+    _, api, _ = served
+    quality = get(api, "/v1/country")["data"]["quality"]
+    seen = set()
+    for q in (quality, without_a_mean(quality)):
+        for table in find(render("quality.countryPart", q), "table"):
+            [head] = find(find(table, "thead")[0], "tr")
+            heads = [text(th) for th in head["children"]]
+            assert all(heads), heads
+            for body in find(table, "tbody"):
+                for row in find(body, "tr"):
+                    assert len(row["children"]) == len(heads), (heads, text(row))
+            seen.add(len(heads))
+    assert {4, 5} <= seen   # the years of a question without a mean, and with one
+
+
 def test_the_ministry_part_keeps_ais_proposal_in_its_box_and_ssbs_figures_outside(served):
     _, _, database = served
     with sqlite3.connect(database) as db:
