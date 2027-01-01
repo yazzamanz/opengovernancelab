@@ -36,8 +36,8 @@
   "(\"disagreement\", False)"
  ],
  "R08_pupil_not_asked": [
-  "stops = [] if given[\"pupil_heard\"] in (\"heard\", \"chose_not_to\") else [\"pupil_view\"]",
-  "stops = []"
+  "if given[\"pupil_heard\"] not in (\"heard\", \"chose_not_to\"):",
+  "if False:"
  ],
  "R08_silence_stops": [
   "(\"heard\", \"chose_not_to\")",
@@ -210,5 +210,41 @@
  "R38_part_is_closed": [
   "\"part\": \"ask_family\"",
   "\"part\": \"closed\""
+ ],
+ "R02_school_abroad": [
+  "if row[\"decides\"] == \"ministry\":",
+  "if False:"
+ ],
+ "R07_pupil_disagrees_not_sent": [
+  "(\"person_talks_with_pupil\", given.get(\"pupil_disagrees\"))",
+  "(\"person_talks_with_pupil\", False)"
+ ],
+ "R07_pupil_disagrees_ignored": [
+  "if given.get(\"pupil_disagrees\"):",
+  "if False:"
+ ],
+ "R02_nobody_has_authority": [
+  "if given.get(\"authority_set\") is False else []",
+  "if False else []"
+ ],
+ "R16_partly_is_a_no": [
+  "if given[\"answer\"] != \"no\" else",
+  "if given[\"answer\"] == \"yes\" else"
+ ],
+ "R18_partly_needs_less": [
+  "in (\"yes\", \"partly\")",
+  "in (\"yes\",)"
+ ],
+ "R25_no_longer_needed": [
+  "if given[\"need\"] == \"no_longer\":",
+  "if False:"
+ ],
+ "R22_adults": [
+  " and given[\"level\"] in (\"primary\", \"upper_secondary\")",
+  ""
+ ],
+ "R36_in_time_after_a_year": [
+  "\"person_judges\" if too_old else \"body_that_decided\"",
+  "\"not_as_a_complaint\" if too_old else \"body_that_decided\""
  ]
 }

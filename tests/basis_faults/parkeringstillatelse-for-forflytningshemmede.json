@@ -148,8 +148,8 @@
   "if minutes"
  ],
  "R29_private_pays": [
-  "given[\"payment\"] == \"private_signed\"",
-  "given[\"payment\"].startswith(\"private\")"
+  "= given[\"signed_minutes\"], given[\"payment\"] == \"private_signed\"",
+  "= given[\"signed_minutes\"], given[\"payment\"].startswith(\"private\")"
  ],
  "R29_someone_else_drives": [
   "if not given[\"holder_drives\"]:",
@@ -242,5 +242,37 @@
  "R30_photo_of_institution": [
   "[\"photo\"] if person else []",
   "[\"photo\"]"
+ ],
+ "R30_institution_parks_free": [
+  "pays = given[\"payment\"] != \"none\"",
+  "pass"
+ ],
+ "R22_less_is_not_noticed": [
+  "last < _day(given[\"wanted_until\"])",
+  "False"
+ ],
+ "R24_guardian_forgotten": [
+  "\"guardian\" if given.get(\"guardian\") else \"parents\"",
+  "\"parents\""
+ ],
+ "R24_adult_with_guardian": [
+  "if adult and given.get(\"guardian\"):",
+  "if False:"
+ ],
+ "R36_sent_in_the_pause": [
+  "_day(given[\"pause_until\"]) + timedelta(days=1)",
+  "_day(given[\"pause_until\"])"
+ ],
+ "R35_not_invalid": [
+  "ground == \"wrong_from_start\" and not given[\"invalid_by_law\"]",
+  "False"
+ ],
+ "R37_in_time_after_a_year": [
+  "\"person_judges\" if too_old else \"look_again\"",
+  "\"look_again\""
+ ],
+ "R40_costs_forgotten": [
+  "for name in (\"next\", \"tell_about_costs\", \"tell_about_ombud\")}",
+  "for name in (\"next\", \"tell_about_costs\", \"tell_about_ombud\")} | {\"tell_about_costs\": False}"
  ]
 }

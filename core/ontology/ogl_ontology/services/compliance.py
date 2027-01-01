@@ -31,7 +31,8 @@ from .build_basis import LEGAL, document_id
 from .engines import calculate
 
 FORMAT = "1"
-RESULTS = ("applied", "not_relevant", "sent_to_person")
+RESULTS = ("applied", "not_relevant", "waiting", "sent_to_person")
+UNUSED = ("not_relevant", "waiting")   # the rule has given no answer in this record, so only the reason is asked for
 WHAT = {   # every finding this code can make: how grave it is, and what it means
     "altered": ("breach", "Loggen er endret etter at den ble skrevet"),
     "out_of_order": ("breach", "Loggen henger ikke sammen med posten før"),
@@ -53,7 +54,8 @@ WHAT = {   # every finding this code can make: how grave it is, and what it mean
     "went_ahead": ("breach", "Saken gikk videre selv om regelen sa stopp"),
     "too_late": ("breach", "Fristen er brutt"),
 }
-STOPS = ("allowed", "may_be_decided", "told_in_time", "may_decide", "may_send", "may_issue", "may_make_plan", "may_start", "may_close", "may_get_start_permit")   # an answer of false here means that the step is not done
+STOPS = ("allowed", "may_be_decided", "told_in_time", "may_decide", "may_send", "may_issue", "may_make_plan", "may_start", "may_close", "may_get_start_permit",
+         "may_continue", "may_teach", "may_use", "may_share")   # an answer of false here means that the step is not done
 _FIELDS = ("record_format", "id", "system", "service_type", "basis_version", "happened_on", "steps", "rules", "calculations", "facts", "previous", "hash")
 _HASH = re.compile(r"\b[0-9a-f]{64}\b")   # a fingerprint can hold eleven digits in a row
 _ELEVEN = re.compile(r"(?<!\d)\d{6} ?\d{5}(?!\d)")
@@ -189,7 +191,7 @@ def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[di
             say("unknown_rule" if rule is None else "malformed", e.get("rule"))
             continue
         r = rule["id"]
-        if e["result"] == "not_relevant":
+        if e["result"] in UNUSED:
             if not e.get("reason"):
                 say("no_reason", r)
             continue
@@ -236,6 +238,17 @@ def check_record(whole: Mapping[str, Any], record: Mapping[str, Any]) -> list[di
     return found
 
 
+def still_waiting(transactions: Iterable[Mapping[str, Any]]) -> list[dict[str, str]]:
+    """The rules a case said would come later and that no later record of the case has answered."""
+    last: dict[tuple[str, str], str] = {}
+    for t in transactions:
+        for e in t["rules"]:
+            # "not relevant" in a later step does not answer a rule that was still to come
+            if (t["id"], e["rule"]) not in last or e["result"] != "not_relevant":
+                last[t["id"], e["rule"]] = e["result"]
+    return [{"id": case, "rule": rule} for (case, rule), result in last.items() if result == "waiting"]
+
+
 def report(wholes: Iterable[Mapping[str, Any]], records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     """One compliance report for every system in the log, in the order the systems first appear."""
     by_service = {w["basis"]["service_type"]: w for w in wholes}
@@ -259,13 +272,14 @@ def report(wholes: Iterable[Mapping[str, Any]], records: Iterable[Mapping[str, A
         basis = whole["basis"]
         rows = []
         for r in basis["rules"]:
-            used = [t for t in s["transactions"] if any(e["rule"] == r["id"] and e["result"] != "not_relevant" for e in t["rules"])]
+            used = [t for t in s["transactions"] if any(e["rule"] == r["id"] and e["result"] not in UNUSED for e in t["rules"])]
             wrong = {g: sum(any(f["rule"] == r["id"] and f["grade"] == g for f in t["findings"]) for t in s["transactions"]) for g in ("breach", "not_shown")}
             rows.append({"rule": r["id"], "title": r["title"], "decided_by": r["decided_by"], "ask": r["control"]["ask"], "used": len(used), **wrong,
                          "requirements": sum(r["id"] in q.get("rules", []) for q in basis["requirements"]), "tests": [t["id"] for t in basis["tests"] if r["id"] in t["rules"]],
                          "sources": [{"source": b["source"], "section": b.get("section")} for b in r["basis"]]})
         out.append({"system": name, "version": version, "service_type": service, "label": whole.get("label", service), "review_status": basis["review_status"], "generated_by": basis["generated_by"],
                     "grades": {g: sum(t["grade"] == g for t in s["transactions"]) for g in ("shown", "not_shown", "breach")}, "rules": rows, "transactions": s["transactions"],
+                    "waiting": still_waiting(s["transactions"]),
                     "findings": dict(Counter(f["code"] for t in s["transactions"] for f in t["findings"]).most_common()),
                     "requirements": {"total": len(basis["requirements"]), "with_a_rule": sum("rules" in q for q in basis["requirements"])},
                     "law_text_checked": bool(whole.get("sections"))})
@@ -308,11 +322,13 @@ def as_html(found: Mapping[str, Any], wholes: Iterable[Mapping[str, Any]], headi
                         + ", ".join(dict.fromkeys(source(basis, b) for b in r["sources"])) + "</div></div>" for r in s["rules"])
         cases = "".join(f'<details class="r"><summary>{e(str(t["id"]))} {tag(t["grade"])} <span class="soft">{e(str(t["happened_on"]))}</span></summary>{"".join(map(finding, t["findings"]))}'
                         + "".join(f'<div class="soft">{e(str(x["rule"]))}: {"et menneske" if x["decided_by"] == "person" else "systemet"}{", sendt til et menneske" if x["result"] == "sent_to_person" else ""}. '
-                                  + ", ".join(source(basis, b) for b in x["basis"]) + "</div>" for x in t["rules"] if x["result"] != "not_relevant") + "</details>"
+                                  + ", ".join(source(basis, b) for b in x["basis"]) + "</div>" for x in t["rules"] if x["result"] not in UNUSED) + "</details>"
                         for t in sorted(s["transactions"], key=lambda t: ("breach", "not_shown", "shown").index(t["grade"])))
         parts.append(f'<section><h2>{e(s["label"])}</h2><p class="soft">System: {e(s["system"])}, versjon {e(s["version"])}</p><ul class="n"><li><strong>{s["grades"]["shown"]} av {total}</strong>saker viser samsvar</li>'
                      f'<li><strong>{s["grades"]["breach"]}</strong>med brudd</li><li><strong>{s["grades"]["not_shown"]}</strong>som ikke viser nok</li></ul>'
                      + ("<h3>Dette ble funnet</h3>" + "".join(f'<div>{n} × {e(WHAT[c][1])}</div>' for c, n in s["findings"].items()) if s["findings"] else "<p>Ingen avvik.</p>")
+                     + (f'<h3>Dette gjenstår</h3><p>{len(s["waiting"])} regler er ført som «ikke gjort ennå», og ingen senere post viser at de er gjort. Det er ikke en feil før saken er ferdig.</p>'
+                        + "".join(f'<div>{e(str(w["id"]))}: {e(str(w["rule"]))}</div>' for w in s["waiting"]) if s["waiting"] else "")
                      + f'<p>Grunnlaget har {s["requirements"]["total"]} krav fra kildene. {s["requirements"]["with_a_rule"]} har en regel, og resten har en skrevet grunn til å være utenfor.'
                      + (f' Disse reglene er ikke brukt i noen sak i loggen, så rapporten sier ingenting om dem: {", ".join(unused)}.' if unused else "") + "</p>"
                      f'<details><summary>Regel for regel ({len(s["rules"])})</summary>{rules}</details><details><summary>Sak for sak ({total})</summary>{cases}</details></section>')

@@ -72,6 +72,8 @@ def who_decides(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     row = _rows(basis, "groups")[given["group"]]
     if row["right"] != "whole_chapter":
         return {"decides": "not_this_right"}
+    if row["decides"] == "ministry":   # a Norwegian school abroad
+        return {"decides": "ministry"}
     if given["lives_in"] != "home":   # §§ 28-3 to 28-5 give the county the schools for these, and say nothing of private schools
         return {"decides": "person" if given["group"] == "private_school_act" else "county_of_the_place"}
     if row["decides"] == "by_level":
@@ -119,7 +121,8 @@ def to_ppt(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     waits = _missing(given, "consent", "all_agree")
     if waits:
         return waits
-    stops = [name for name, stop in (("disagreement", not given["all_agree"]), ("consent", not given["consent"])) if stop]
+    stops = [name for name, stop in (("disagreement", not given["all_agree"]), ("consent", not given["consent"]),
+                                     ("person_talks_with_pupil", given.get("pupil_disagrees"))) if stop]   # R07
     return {"needs_ppt": True, "sees_needs_together": len(set(given["asks_for"])) > 1, "may_send": not stops, "stops": stops}
 
 
@@ -143,7 +146,9 @@ def assessment(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
 
 def ready(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R16: whether a person may decide now. What the answer becomes is theirs."""
-    stops = [] if given["pupil_heard"] in ("heard", "chose_not_to") else ["pupil_view"]
+    stops = ["no_authority"] if given.get("authority_set") is False else []   # R02: nobody has been given the task of deciding
+    if given["pupil_heard"] not in ("heard", "chose_not_to"):
+        stops.append("pupil_view")
     if not given["family_took_part"]:
         stops.append("family_view")
     if given["needs_ppt"]:
@@ -155,7 +160,9 @@ def ready(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
         if not given["all_agree"]:
             stops.append("disagreement")
         if not given["consent"]:
-            stops.append("consent" if given["answer"] == "yes" else "person_asks_family")
+            stops.append("consent" if given["answer"] != "no" else "person_asks_family")   # yes, or yes to a part of it
+        if given.get("pupil_disagrees"):   # R07: a pupil under 15
+            stops.append("person_talks_with_pupil")
     return {"may_decide": not stops, "stops": stops}
 
 
@@ -174,6 +181,8 @@ def departure(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
 
 def renewal(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R25: whether a new assessment and a new decision are needed on a day."""
+    if given["need"] == "no_longer":   # a person has found that the help is not needed. The family can always ask again (R03)
+        return {"new_assessment": "no", "new_decision": "no"}
     on, valid_to = _day(given["on"]), given["assessment_valid_to"]
     beyond = given["need"] == "changed_beyond_decision"
     if given["change"] == "upper_secondary" or beyond:
@@ -198,7 +207,7 @@ def decision(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R18, R19, R21: which parts the letter lacks for one right."""
     table = _rows(basis, "decision_parts")
     row, special = table[given["right"]], _rows(basis, "special_parts")
-    says_yes = given["answer"] == "yes"
+    says_yes = given["answer"] in ("yes", "partly")
     in_hours = says_yes and row["amount_in_hours"]
     waits = _missing(given, "amount_as") if in_hours else None
     if waits:
@@ -236,7 +245,7 @@ def teacher(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
 
 def extra_hours(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R22: the ceiling for hours on top of the ordinary timetable. How many the pupil needs is a person's judgement."""
-    right = given["sight"] == "blind_or_very_low" and given["training"] in ("braille", "technical_aids", "mobility")
+    right = given["sight"] == "blind_or_very_low" and given["training"] in ("braille", "technical_aids", "mobility") and given["level"] in ("primary", "upper_secondary")
     most = _number(basis, "extra_hours_primary" if given["level"] == "primary" else "extra_hours_upper") if right else 0
     return {"most": most, "within": given["hours"] <= most}
 
@@ -338,9 +347,9 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
         return waits
     missing = [n for n in ("names_decision", "says_what_to_change", "signed") if not given[n]]
     sent = _day(given["sent"])
-    if sent <= _complaint_deadline(basis, given["arrived"]):
-        return {"in_time": "yes", "goes_to": "body_that_decided", "missing_parts": missing}
     too_old = sent > _months(_day(given["decided"]), 12 * _number(basis, "latest_complaint"))
+    if sent <= _complaint_deadline(basis, given["arrived"]):
+        return {"in_time": "yes", "goes_to": "person_judges" if too_old else "body_that_decided", "missing_parts": missing}   # the letter came very late
     return {"in_time": "no", "goes_to": "not_as_a_complaint" if too_old else "person_judges", "missing_parts": missing}
 
 

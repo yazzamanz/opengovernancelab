@@ -28,20 +28,20 @@
   "\"child_benefit\","
  ],
  "R07 hjemmebesøk uten ja": [
-  "return {\"allowed\": given[\"applicant_agrees\"]}\n    if what in",
+  "return {\"allowed\": bool(given.get(\"applicant_agrees\"))}\n    if what in",
   "return {\"allowed\": True}\n    if what in"
  ],
  "R07 stengt ute uten annen hjelp": [
-  "given[\"warned_first\"] and given[\"other_way_to_get_help\"]",
-  "given[\"warned_first\"]"
+  "given.get(\"warned_first\") and given.get(\"other_way_to_get_help\")",
+  "given.get(\"warned_first\")"
  ],
  "R08 kontoutskrift på rutine": [
-  "allowed and not given[\"can_be_shown_otherwise\"] and",
+  "allowed and given.get(\"can_be_shown_otherwise\") is False and",
   "allowed and"
  ],
  "R08 uten å si hvorfor": [
-  "given[\"needed_in_this_case\"] and given[\"told_why\"]",
-  "given[\"needed_in_this_case\"]"
+  "given.get(\"needed_in_this_case\") and given.get(\"told_why\")",
+  "given.get(\"needed_in_this_case\")"
  ],
  "R09 samtykke varer for alltid": [
   "<= given[\"day\"] <= to:",
@@ -224,7 +224,7 @@
   "\"overview_by_month_and_purpose\")"
  ],
  "R38 alle ansatte ser alt": [
-  "return {\"allowed\": given[\"needs_it_for_the_work\"]}",
+  "return {\"allowed\": bool(given.get(\"needs_it_for_the_work\"))}",
   "return {\"allowed\": True}"
  ],
  "R39 systemet sender bekymringen": [
@@ -294,5 +294,33 @@
  "R37 søkeren visste ikke om refusjon": [
   "needed = (\"told_in_the_decision\", \"applicant_warned",
   "needed = (\"applicant_warned"
+ ],
+ "R41 inntekten er glemt": [
+  " - sum(i[\"amount\"] for i in given[\"counted_income\"])",
+  ""
+ ],
+ "R41 nødhjelpen trekkes uten at noen har avgjort det": [
+  "if paid and given[\"deduct_emergency\"] is None:",
+  "if False:"
+ ],
+ "R41 mindre enn null": [
+  "round(max(0, total), 2)",
+  "round(total, 2)"
+ ],
+ "ungdommen er ikke spurt": [
+  "must.append(\"young_party_view\")",
+  "pass"
+ ],
+ "varer uten vilkår": [
+  "[\"condition_set_under_section_20\", ",
+  "["
+ ],
+ "klage i tide etter et år": [
+  "\"a_person_decides\" if in_time else \"wish_to_change_an_old_decision\"",
+  "\"wish_to_change_an_old_decision\""
+ ],
+ "brevet sier ikke hvem som avgjør klagen": [
+  "\"see_the_documents\", \"appeal_body\",",
+  "\"see_the_documents\","
  ]
 }

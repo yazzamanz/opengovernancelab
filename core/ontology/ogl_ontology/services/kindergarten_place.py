@@ -59,7 +59,8 @@ def right_to_place(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[s
         return {"right": True, "from": None, "by": None, "why": "right_has_started"}
     if autumn:   # R05
         return {"right": True, "from": None, "by": _iso(end_of_month), "why": "in_birth_month"}
-    return {"right": True, "from": _iso(date(year, 8, 1)), "by": None, "why": "from_august"}
+    first = date(year, 8, 1)
+    return {"right": True, "from": _iso(first) if final <= first else None, "by": None, "why": "from_august"}   # V13: no day that has passed
 
 
 def priority(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -77,7 +78,7 @@ def priority(given: Mapping[str, Any]) -> dict[str, Any]:
 
 def criteria(given: Mapping[str, Any]) -> dict[str, Any]:
     """R12: only criteria that stand in the statutes of the barnehage may be used, and the priority by law comes first."""
-    return {"not_allowed": [name for name in given["used"] if name not in given["in_statutes"]],
+    return {"not_allowed": [name for name in given["used"] if name not in given["in_statutes"] and name != "paragraph_18"],   # the law holds without them
             "law_comes_first": given["in_statutes"][:1] == ["paragraph_18"]}
 
 
@@ -91,14 +92,21 @@ def ranking(given: Mapping[str, Any]) -> dict[str, Any]:
         if child.get("complaint_upheld"):
             return (1,)
         group = 3 if later and not child.get("on_waiting_list") else 2
-        return (group, child["criterion"], child["born"] if tie == "oldest_first" else "")
+        drawn = child.get("lottery_number") if tie == "lottery" else None   # a person draws, and the number is kept (V16)
+        return (group, child["criterion"], child["born"] if tie == "oldest_first" else "", drawn is None, drawn or 0)
 
     queue = sorted((child for child in given["applicants"] if child["in_catchment"]), key=key)
     places = given["places"]
+    order = [child["id"] for child in queue]
+    groups: dict[tuple[Any, ...], list[str]] = {}
+    for child in queue:
+        groups.setdefault(key(child), []).append(child["id"])
+    # equals who all stand inside the places need no choice. The others must be settled before the places of all barnehager are shared out (R15)
+    tied = [same for same in groups.values() if len(same) > 1 and 0 < places <= order.index(same[-1])]
     if 0 < places < len(queue) and key(queue[places - 1]) == key(queue[places]):   # R14: equal on each side of the last place
         clear = [child["id"] for child in queue[:places] if key(child) != key(queue[places])]
-        return {"offers": clear, "handled_by": "person"}
-    return {"offers": [child["id"] for child in queue[:places]], "handled_by": "system"}
+        return {"order": order, "tied": tied, "offers": clear, "handled_by": "person"}
+    return {"order": order, "tied": tied, "offers": order[:places], "handled_by": "system"}
 
 
 def allocation(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -122,10 +130,10 @@ def allocation(given: Mapping[str, Any]) -> dict[str, Any]:
     offers = {child: nursery for child in wishes for nursery in held if child in held[nursery]}
     lists: dict[str, list[str]] = {}
     for nursery, ranked in order.items():
-        first = [child for child in ranked if wishes[child][0] == nursery and offers.get(child) != nursery]
+        first = [child for child in ranked if wishes.get(child, [])[:1] == [nursery] and offers.get(child) != nursery]
         if first:
             lists[nursery] = first
-    return {"offers": offers, "must_get_place": [child for child in wishes if child in given["with_right"] and child not in offers], "waiting_lists": lists}
+    return {"offers": offers, "must_get_place": [child for child in dict.fromkeys([*wishes, *given["with_right"]]) if child in given["with_right"] and child not in offers], "waiting_lists": lists}
 
 
 def offer(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -158,7 +166,7 @@ def rights_after_answer(basis: Mapping[str, Any], given: Mapping[str, Any]) -> d
         may = told and (got == 0 or got > rate(basis, "wishes_without_complaint", given["day"]))
     else:   # § 3 a
         told = may = bool(given["paragraph_18"]) and got != 1
-    return {"told_of_rights": told, "may_ask_reasons": may, "may_complain": may, "may_be_on_waiting_list": got != 1}
+    return {"told_of_rights": told, "may_ask_reasons": may, "may_complain": may, "may_be_on_waiting_list": got != 1 and given.get("first_wish_in_catchment", True)}
 
 
 def _complaint_ends(basis: Mapping[str, Any], start: str) -> date:
@@ -180,13 +188,12 @@ def complaint_deadline(basis: Mapping[str, Any], given: Mapping[str, Any]) -> di
 
 def complaint(given: Mapping[str, Any]) -> dict[str, Any]:
     """R26 to R29: the next step for a complaint. The kommune never ends one itself except by giving the applicant right."""
-    if not given["in_time"]:
-        if given["hear_it_anyway"] is None:
-            return {"next": "person"}
-        if given["hear_it_anyway"] is False:
-            return {"next": "send_to_appeal_body"}
-    if not given["owner_heard"]:
+    if not given["in_time"] and given["hear_it_anyway"] is None:
+        return {"next": "person"}
+    if not given["owner_heard"]:   # regulation § 7: always, so also when the kommune will not hear a late complaint (V15)
         return {"next": "ask_owner"}
+    if not given["in_time"] and given["hear_it_anyway"] is False:
+        return {"next": "send_to_appeal_body"}
     if given["kommune_agrees"] is None:
         return {"next": "person"}
     if not given["kommune_agrees"]:
@@ -228,7 +235,7 @@ def event(given: Mapping[str, Any]) -> dict[str, Any]:
         return {"access": given["about"] != "others_personal_matters"}
     if what == "complains_about":   # R29
         return {"goes_to": "kommune_appeal_body" if given["matter"] == "admission" else "statsforvalter"}
-    if what == "refused_in_later_admission":   # R17
+    if what in ("answer_sent", "refused_in_later_admission"):   # R17: everyone gets a written answer, also those who got a place
         return {"written_answer": True}
     if what == "wants_start_after_right":   # R08, C6
         return {"next": "person"}

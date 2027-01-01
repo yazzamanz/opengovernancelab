@@ -161,13 +161,14 @@ def right(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     waits = _missing(given, *needs)
     if waits:
         return waits
-    kept = False
+    kept = unclear = False
     if decide_on >= limit:
         if respite:
             asks.append("parent_over_67")
         elif given["bpa_before_67"] == "as_a_right":
             kept = True
         elif given["bpa_before_67"] == "unclear":
+            unclear = True
             asks.append("old_decision")
         elif _day(given["applied_on"]) < limit:
             asks.append("turned_67_while_waiting")
@@ -176,10 +177,10 @@ def right(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     lasting = given["months"] == "no_end" or given["months"] > _number(basis, "lasting")
     small = counted < _number(basis, "hours_middle")
     for name, broken in (("lasting", not lasting), ("hours", small)):
-        if broken:   # the law does not say whether these still apply to someone who keeps the right after 67 (V9)
-            (asks if kept else fails).append(name)
+        if broken:   # the law does not say whether these still apply to someone who keeps the right after 67, or may do so (V9)
+            (asks if kept or unclear else fails).append(name)
     if middle and given["extra_cost"] == "shown_and_substantial":
-        (asks if kept else fails).append("extra_cost")
+        (asks if kept or unclear else fails).append("extra_cost")
     if middle and given["extra_cost"] == "shown_not_judged":
         asks.append("extra_cost")
     if respite:
@@ -266,7 +267,8 @@ def decision_needed(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answe
 def letter(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R27: which parts the decision lacks."""
     table = _rows(basis, "decision_parts")
-    missing = [part for part, row in table.items() if given["outcome"] in row["when"] and part not in given["contains"]]
+    asked = [part for part, row in table.items() if given["outcome"] in row["when"] and given.get(row.get("only_if"), "only_if" not in row)]
+    missing = [part for part in asked if part not in given["contains"]]
     return {"complete": not missing, "missing_parts": missing}
 
 
@@ -314,6 +316,8 @@ def reduction(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     if waits:
         return waits
     first = _complaint_deadline(basis, given["arrived"]) + timedelta(days=1)
+    if given["postponement"] == "granted" and given.get("complained") is False:   # the time limit is out and nobody complained (fvl § 42)
+        return {"start_from": first.isoformat(), "stops": []}
     waiting = {"not_asked": None, "not_answered": "postponement_answer", "granted": "complaint_outcome", "refused": None}[given["postponement"]]
     return {"start_from": "not_yet", "stops": [waiting]} if waiting else {"start_from": first.isoformat(), "stops": []}
 
@@ -328,10 +332,10 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R37: a complaint goes to the kommune. A late one is never turned away by the system."""
     by, sent = _complaint_deadline(basis, given["arrived"]), _day(given["sent"])
     missing = [n for n in ("written", "signed") if not given[n]]
+    too_old = sent > _months(_day(given["decided"]), 12 * _number(basis, "latest_complaint"))
     if sent <= by:
-        in_time, next_ = "yes", "kommune_examines"
+        in_time, next_ = "yes", "person_judges" if too_old else "kommune_examines"   # the letter came very late (V11)
     else:
-        too_old = sent > _months(_day(given["decided"]), 12 * _number(basis, "latest_complaint"))
         in_time, next_ = "no", "not_as_a_complaint" if too_old else "person_judges"
     return {"by": by.isoformat(), "in_time": in_time, "next": next_, "missing": missing}
 

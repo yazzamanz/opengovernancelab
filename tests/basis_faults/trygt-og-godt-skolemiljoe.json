@@ -24,8 +24,8 @@
   "if what == \"asks_for_score_or_ranking\":   # R03\n        return {\"allowed\": True}"
  ],
  "a classmate is told about the pupil (R04, R31)": [
-  "\"tell_about_pupil\": given[\"reporter\"] in (\"pupil\", \"parent\")",
-  "\"tell_about_pupil\": True"
+  "\"tell_about_pupil\": given[\"reporter\"] == \"pupil\" or",
+  "\"tell_about_pupil\": given[\"reporter\"] is not None or"
  ],
  "the interim reply runs over the end of the month (R04)": [
   "min(day.day, last.day)",
@@ -36,8 +36,8 @@
   "\"tell_about_state_administrator\": False"
  ],
  "the second intervention does not reach the owner (R08)": [
-  "before >= 1)",
-  "before >= 2)"
+  "before + 1 >= rate(",
+  "before >= rate("
  ],
  "an unanswered seriousness is a no (R08)": [
   "PERSON if serious is None or before is None else False",
@@ -92,8 +92,8 @@
   "\"principal\" if given[\"involved\"] else \"principal\"}"
  ],
  "the nurse reports without consent (R15)": [
-  "given[\"learned_in_treatment\"] and not given[\"consent\"]",
-  "given[\"learned_in_treatment\"] and given[\"consent\"] is False"
+  "    if given[\"learned_in_treatment\"]:\n",
+  "    if False:\n"
  ],
  "danger does not show the emergency number (R16)": [
   "\"show_emergency_number\": True",
@@ -216,8 +216,8 @@
   "PERSON if given[\"care_order\"] is None else True}"
  ],
  "the teacher can report for the pupil (R33)": [
-  "if who == \"school_employee\":",
-  "if who == \"nobody\":"
+  "if who == \"school_employee\":\n        return {\"can_report\": False}",
+  "if who == \"nobody\":\n        return {\"can_report\": False}"
  ],
  "more than a week is needed (R34)": [
   "today >= from_day, \"from_day\"",
@@ -306,5 +306,25 @@
  "a fine not yet due goes to a person (R36)": [
   "or not reached:",
   "or not overdue:"
+ ],
+ "the nurse has consent, and a person is asked (R15)": [
+  "if given[\"consent\"]:   # with",
+  "if False:   # with"
+ ],
+ "a day to come counts as done (R17, R25)": [
+  "return None if day is not None and today is not None and day > today else day",
+  "return day"
+ ],
+ "a parent who may be a danger is told in the first answer (R29)": [
+  "and given[\"may_be_told\"] is True)",
+  "and given[\"may_be_told\"] is not False)"
+ ],
+ "a teacher can complain for the pupil (R37)": [
+  "if who == \"school_employee\":   # fvl § 12: cannot act for a party, but",
+  "if False:   # fvl § 12: cannot act for a party, but"
+ ],
+ "no fine, but a person is asked (R36)": [
+  "False if given[\"fine_set\"] is False else PERSON}",
+  "PERSON}"
  ]
 }
