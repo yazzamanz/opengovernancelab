@@ -10,34 +10,31 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 
 | Issue | State | Task |
 |---|---|---|
-| 1535 | waits for QA (#1605) | Plain page of coming changes: name the act when two change one law on the same day (#796, point 2) |
+| 1491 | free, take this FIRST: mend five sentences on the branch you have, agent/1491-rule5-simulator-state-demands | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
+| 1535 | done and merged | Plain page of coming changes: name the act when two change one law on the same day (#796, point 2) |
 | 1537 | waits for QA (#1606) | Form window: a sentence after a full stop begins with a small letter |
-| 1512 | free | The business workbench does not say that SSB tells those who are to answer a survey |
+| 1512 | waits for QA (#1608) | The business workbench does not say that SSB tells those who are to answer a survey |
 | 1309 | waits for QA (#1604) | Folketrygdloven shows the same budget chapter twice |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
-| 1491 | free | Rule 5 words in the remaining files: simulator, state demands, service ideas, build basis, proposals |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
 | 1584 | done and merged | Test of the search bar fails by chance: the front page's picture is fetched inside its 200 ms |
 | 1590 | done and merged | The guard against a large change should say which documents are gone |
 
-## 1512: The business workbench does not say that SSB tells those who are to answer a survey
+## 1491: Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands`
 
-**What is missing.** On `#arbeidsbenk/bedrift` SSB's surveys stand in the list of forms with only the register's word «Virksomheter». Many of them go to a sample of businesses, so a reader cannot tell whether theirs is asked. Point 2 of #1019, taken out as a task of its own. Point 1 there is not part of this.
+Your branch is read and is good: no figure is changed and the check is wider. Before it becomes a pull request, mend these. **Work on the same branch** (bring `main` in by merge, no force-push), change only these sentences in `core/publish/drafts/model_drafts.jsonl`, and push. Two change what the sentence says, and three can be read two ways.
 
-**Where.** `factsOf` in `site/portal/src/workbench_firm.js`.
+1. `simulator-apen-kildekode`, value 0, `how`. «Danske kommuner kuttet 25 prosent av lisensene» says that a fourth of the licences went. The source (Digitaliseringsstyrelsen, case 09, page 28) says «25% besparelse på licenser», and the aim was 25 per cent of the «licensomkostninger». So it is the cost: «Danske kommuner fikk 25 prosent lavere lisenskostnader da de fikk felles systemer, …».
+2. `simulator-kart-hendelse-kontorfolk`, `shape/ways/2/title`. «skattlegg det de kutter» taxes the jobs that went. Write «La bedriftene kutte, og skattlegg gevinsten». The same row already says «Gevinsten følger folkene».
+3. `simulator-kart-tiltak-school`, known 3. «de bruker rundt to timer mindre i uken med KI» can be read as less time with AI. Write «I Estland sier lærerne at KI gjør at de bruker rundt to timer mindre på arbeidet i uken.»
+4. `simulator-kart-tiltak-office`, known 2. Write «De meldte selv at de brukte 26 minutter mindre på arbeidet om dagen i snitt.»
+5. `simulator-hendelse-priser`, `text`. Write «Lån, det som settes av i det offentlige, og verdien av oljefondet er ikke med her.»
 
-**The choice is made.** One line on every form where SSB is the owner, true for a sample and a full count alike: «SSB sier fra til dem som skal svare. Har dere ikke fått beskjed, spør SSB.», with a link to a page at ssb.no where SSB itself says how a business is told. Read that page first. If SSB does not say it, write what SSB does say, or stop and say so here. Do not write which surveys are samples: the register does not say.
-
-**Done when**
-- the line stands on an SSB form and not on one from Skatteetaten, held by a test
-- the text that is copied out carries the line and its link too
-- looked at in a browser at 375 px
-
-This changes only the page, not the data.
+**Done when** the five stand so, the rule 5 tests and the simulator tests pass, and the branch is pushed. The other files of the issue (service ideas, build basis, proposals, decision sheets) come later, as a new task.
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
@@ -79,26 +76,6 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 `contrast` in `scripts/accessibility_check.mjs` reports 1:1 in 24 places on `#mulige-feil` where the bar is drawn by the element's own `::before`. The picture shows about 9.5:1. Why is not known.
 
 **Done when** the check gives about 9.5:1 for those labels, or says «not measured» instead of a fault, with a test on a small page that has such a bar. A real fault on a plain background is still found, held by a test.
-
-## 1491: Rule 5 words in the remaining files: simulator, state demands, service ideas, build basis, proposals
-
-Follow-up to #1445 and #1486, which #1485 and #1490 fixed for the kommune, ministry, role and country summaries.
-
-The builder of #1490 reports that the same check also hits other files. Nobody has read those rows yet, and some may be quotes or fine:
-- simulator rows;
-- state demands;
-- service ideas;
-- the build basis;
-- proposals;
-- two kommune decision sheets.
-
-**What to do.** Read each hit. Where it is our own or the model's words for a lower figure, change it as the PM decision in #1445 says: «kutt», «reduksjon», «lavere ramme» or «mindre penger til …», with the amount and the year. Where it is a source's own words, keep them in quote marks with the link. Then widen the check to these files. Change no figure.
-
-**Done when** every hit is changed or shown as a quote, the check covers these files, and `pytest -q` and `scripts/docs_lint.py` pass.
-
-## For whoever takes this
-
-**Take only the simulator rows and the demands from the state** in one pull request; the other files can be the next. **Choice made:** the wording in the issue. Start from the newest `main`, and change only the lines that hold the words.
 
 ## 1525: Analyser: sick leave, centrality and value creation per kommune
 
