@@ -43,6 +43,8 @@ LESSONS = ROOT / "docs" / "lab" / "2026-12-26-lessons-from-readers-ideas.md"
 MOST = 30   # reports in one pass; a flood is not kept up with
 
 # Views that say so when they have nothing with the id in the address. JOINED: the id may hold a slash, so all of it is the id.
+FRONT = "tvilling/#"   # the portal's own address leads here
+TWIN = ROOT / "site" / "tvilling" / "src"   # the front page, a page of its own with its own form
 JOINED = {"document", "eu-act", "form", "kor-duty", "section"}
 CHECKED = JOINED | {"changed-doc", "departementer", "duties-doc", "krav", "lab", "law-decision", "screening-doc", "service-area", "service-area-kommune", "service-type"}
 ID = re.compile(r"[A-Za-z0-9ÆØÅæøå_.:§ ,-]{1,120}")
@@ -92,16 +94,24 @@ def said_page(body: str) -> str | None:
 def page_of(said: str | None, known: set[str]) -> tuple[str, str]:
     """(the address to inspect, a note in this program's own words). Nothing of an address that is cut is repeated."""
     if said in (None, "", "ikke oppgitt"):
-        return "#", "The report names no page. The front page is inspected."
+        return FRONT, "The report names no page. The front page is inspected."
     if said == "#":
-        return "#", ""
+        return FRONT, ""
     if said == "#feedback":
-        return "#", "The report was sent before the form remembered the page. The front page is inspected."
+        return FRONT, "The report was sent before the form remembered the page. The front page is inspected."
+    twin = re.fullmatch(r"(tvilling/(?:en/)?)(?:index\.html)?#(.*)", said)
+    if twin and len(said) <= 300:
+        place, named = twin.groups()
+        ours = not named or PLAIN.fullmatch(named) or (re.fullmatch(r"[a-z0-9-]{1,60}", named) and any(f'"{named}"' in f.read_text("utf-8") for f in TWIN.glob("*.js")))
+        return (place + "#" + named, "") if ours else (place + "#", "A part of the address is not one of the front page's own places, and is left out.")
+    demo = re.fullmatch(r"(demo/([a-z0-9-]{1,80})/)#(?:([rs]-\w{1,40}))?", said)
+    if demo and (ROOT / "site" / "portal" / "demo" / demo[2]).is_dir():
+        return demo[1] + "#", "" if not demo[3] else "The report names one place in the demo. The whole demo is inspected."
     if not said.startswith("#") or len(said) > 300:
-        return "#", "The report's page is not an address on the portal. The front page is inspected."
+        return FRONT, "The report's page is not an address on the portal. The front page is inspected."
     name, *rest = said[1:].split("/")
     if name not in known:
-        return "#", "The report's page is not one the portal knows. The front page is inspected."
+        return FRONT, "The report's page is not one the portal knows. The front page is inspected."
     if name == "search":
         return "#search/section/barnehage*", "The reader stood on a search. Their words are left out, and a search of our own is used."
     args, kept = [unquote(a) for a in rest], []
@@ -256,8 +266,8 @@ def brief(folder: Path, number: int, live: str = LIVE, ask=gh, looks=look) -> st
         about["page"], about["note"] = about["page"].split("/")[0], "The portal has no such page. The page it would have been on is inspected."
         seen = looks(live, about["page"], pictures)
         if not seen["known"]:   # some views say the same when nothing is named
-            about["page"] = "#"
-            seen = looks(live, "#", pictures)
+            about["page"] = FRONT
+            seen = looks(live, FRONT, pictures)
     write(folder, number, "page.json", {**about, "looked_at": now(), "seen": seen})
     learned = "\n".join(f"- {line}" for line in lessons()) or "- none yet"
     return BRIEF.format(address=live + about["page"], note=about["note"] or "The address is the one the reader stood on.", pictures=pictures,
