@@ -271,6 +271,80 @@ def test_the_first_build_switch_does_not_let_a_large_change_through(served, tmp_
     assert against_live.main([str(database), str(more), "https://example.invalid"]) == 1
 
 
+def packs_with(folder, laws=(), regulations=()):
+    """Two packs as Lovdata names them, with an empty file for each document."""
+    import io
+    import tarfile
+
+    folder.mkdir()
+    for name, letters, keys in (("gjeldende-lover.tar.bz2", "nl", laws), ("gjeldende-sentrale-forskrifter.tar.bz2", "sf", regulations)):
+        with tarfile.open(folder / name, "w:bz2") as archive:
+            for key in keys:
+                year, month, day, number = key.split("-")
+                archive.addfile(tarfile.TarInfo(f"{letters}/{letters}-{year}{month}{day}-{int(number):03d}.xml"), io.BytesIO(b""))
+    return folder
+
+
+def with_more_live(live, folder, ids):
+    """A live build that had these section ids too."""
+    folder.mkdir()
+    (folder / "build.json").write_text((live / "build.json").read_text("utf-8"), "utf-8")
+    (folder / "section_ids.txt").write_text((live / "section_ids.txt").read_text("utf-8") + "".join(i + "\n" for i in ids), "utf-8")
+    return folder
+
+
+def test_a_document_the_source_dropped_is_told_from_one_our_reader_lost(served, tmp_path):
+    # Issue #1590. Two documents of the live build are gone: the newest packs still have one of them (a regulation), and not the other.
+    database, live = served
+    more = with_more_live(live, tmp_path / "more", ["section:1999-03-03-3:paragraf-1", "section:1999-03-03-3:paragraf-2", "section:1998-04-04-40:paragraf-1"])
+    packs = packs_with(tmp_path / "packs", laws=["2001-01-01-1"], regulations=["2002-02-02-2", "1998-04-04-40"])
+    failed, seen = against_live.compare(database, more, packs)
+    assert "3 of the live build's 6 section ids are gone" in failed[0]
+    assert seen["documents_gone"] == 2 and seen["first_documents_gone"] == ["1998-04-04-40", "1999-03-03-3"] and seen["documents_new"] == 0
+    assert seen["documents_gone_in_the_packs"] == {
+        "not_in_the_packs_so_the_source_dropped_it": 1, "in_the_packs_so_our_reader_lost_it": 1,
+        "lost_by_our_reader_by_kind": {"forskrift": 1}, "first_lost_by_our_reader": ["1998-04-04-40"],
+        "kind_of_what_the_source_dropped": "not told: a section id does not say whether its document is a law or a regulation"}
+
+
+def test_without_the_packs_it_says_not_compared_and_names_at_most_twenty_documents(served, tmp_path):
+    database, live = served
+    gone = [f"section:1990-01-01-{n}:paragraf-1" for n in range(1, 26)]
+    more = with_more_live(live, tmp_path / "more", gone)
+    _, seen = against_live.compare(database, more)
+    assert seen["documents_gone"] == 25 and len(seen["first_documents_gone"]) == 20
+    assert seen["documents_gone_in_the_packs"].startswith("not compared: no folder with the packs was given")
+    _, seen = against_live.compare(database, more, tmp_path / "no-such-folder")
+    assert seen["documents_gone_in_the_packs"].startswith("not compared: the packs in ")
+    _, same = against_live.compare(database, live)
+    assert same["documents_gone"] == 0 and "documents_gone_in_the_packs" not in same
+
+
+def test_documents_that_are_new_are_counted_by_kind(served, tmp_path):
+    database, live = served
+    fewer = tmp_path / "fewer"
+    fewer.mkdir()
+    (fewer / "build.json").write_text((live / "build.json").read_text("utf-8"), "utf-8")
+    (fewer / "section_ids.txt").write_text("".join(i + "\n" for i in (live / "section_ids.txt").read_text("utf-8").split() if ":2002-02-02-2:" not in i), "utf-8")
+    _, seen = against_live.compare(database, fewer)
+    assert seen["documents_new"] == 1 and seen["documents_new_by_kind"] == {"forskrift": 1} and seen["documents_gone"] == 0
+
+
+def test_the_packs_change_nothing_about_what_stops_a_build(served, tmp_path, monkeypatch, capsys):
+    # The limits are the same with and without the packs: a large change still exits 1, and only the switch lets it through.
+    assert (against_live.WITHIN, against_live.MOST_IDS_GONE) == (0.03, 0.02)
+    database, live = served
+    more = with_more_live(live, tmp_path / "more", ["section:1999-03-03-3:paragraf-1"])
+    packs = packs_with(tmp_path / "packs", laws=["2001-01-01-1"], regulations=["2002-02-02-2"])
+    assert against_live.main([str(database), str(more)]) == 1
+    assert against_live.main([str(database), str(more), "https://example.invalid", "--packs", str(packs)]) == 1
+    told = capsys.readouterr().out
+    assert '"not_in_the_packs_so_the_source_dropped_it": 1' in told and '"1999-03-03-3"' in told
+    assert against_live.main([str(database), str(live), "", "--packs", str(packs)]) == 0
+    monkeypatch.setenv("OGL_ACCEPT_LARGE_CHANGE", "1")
+    assert against_live.main([str(database), str(more), "https://example.invalid", "--packs", str(packs)]) == 0
+
+
 def test_the_build_script_gives_the_live_address_to_the_comparison():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert 'scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"' in script
