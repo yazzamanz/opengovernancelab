@@ -219,3 +219,23 @@ const calm = false, S = {}, A = { id: "tvillingen" }, wake = () => {}, $ = () =>
 """ + code + """
 console.log(JSON.stringify([[390, 1190], [390, 300], [1440, 1190], [390, -200]].map(([w, t]) => { innerWidth = w; top0 = t; playing = false; Object.assign(S, { from: 0, to: 9, t: 9 }); autoplay(); return [playing, S.t]; })));""")
     assert got == [[False, 9], [True, 0], [True, 0], [False, 9]]
+
+
+def test_the_yellow_button_is_what_a_finger_meets_wherever_the_reader_has_scrolled(tmp_path):
+    """Issue #1623: on a phone it lay under the picture and the table, and a tap opened a row."""
+    if not shutil.which("node") or run_node("require('playwright')", cwd=tmp_path).returncode:
+        pytest.skip("Playwright is not here")
+    style = "".join(_file(f"stil-{name}.css") for name in ("ramme", "flater", "meny", "sprak"))
+    page = tmp_path / "button.html"
+    page.write_text(f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>{style}</style><body><div id=app>
+<nav id=top><div class=tr><button id=fbb class=big type=button><svg></svg><span>Rapporter feil og ideer</span></button></div></nav>
+<aside id=rail style="height:900px"></aside><section id=time style="height:92px"></section><main id=stage style="height:900px"></main><section id=tab style="height:1400px"></section></div>""", "utf-8")
+    said = _run("""const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 375, height: 700 } });
+  await page.goto(""" + json.dumps(page.as_uri()) + """);
+  const met = (q) => page.evaluate((q) => { scrollTo(0, q ? document.querySelector(q).offsetTop : 0); const b = document.getElementById("fbb"), r = b.getBoundingClientRect(); return [r.bottom <= innerHeight && r.top > innerHeight - 90, b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)), scrollY > 0]; }, q);
+  console.log(JSON.stringify([await met(""), await met("#stage"), await met("#tab")]));
+  await browser.close();
+})();""")
+    assert said == [[True, True, False], [True, True, True], [True, True, True]], "[at the foot of the window, on top, scrolled]"
