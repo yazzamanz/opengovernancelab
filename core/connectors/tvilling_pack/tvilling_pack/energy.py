@@ -109,6 +109,7 @@ STATNETT = ["Statnett", "https://www.statnett.no/for-aktorer-i-kraftbransjen/tal
 STATNETT_SECONDS = 1800
 ENERGY_CHARTS_SECONDS = 3600  # on 29 December 2026 it gave no answer from 04:16 to 04:53 UTC, nor just after 06. The run waits an hour for it, and then asks Statnett
 QUARTERS_A_WEEK, QUARTERS_A_YEAR = 4 * 24 * 7, 4 * 24 * 365
+WAIT_FOR_ALL = 4 * 6  # quarters back from the newest
 ENOUGH = 0.98  # of the quarters of a month
 STILL = 0.0005  # GW: less than this is no flow
 OSLO = ZoneInfo("Europe/Oslo")
@@ -144,8 +145,16 @@ def _layer(by: list[str], seconds: list[int], flows: dict[str, list[float | None
     """The page's file. ``by`` is who measured or published the flow, by name and address: the page names it."""
     if len(seconds) <= QUARTERS_A_WEEK or any(b - a != 900 for a, b in zip(seconds[-QUARTERS_A_WEEK:], seconds[-QUARTERS_A_WEEK + 1:])):
         raise SourceError(f"{by[0]} does not answer with a figure for every quarter of an hour")
+    # Every link still at once is a source that is out, as Statnett's map of flows was on 30 December 2026, and not a figure
+    flows = {country: list(flow) for country, flow in flows.items()}
+    for at in range(len(seconds)):
+        if all(flow[at] is None or abs(flow[at] or 0) <= STILL for flow in flows.values()):
+            for flow in flows.values():
+                flow[at] = None
     moving = lambda at: sum(1 for flow in flows.values() if flow[at] is not None and abs(flow[at] or 0) > STILL)  # noqa: E731
     last = next((at for at in reversed(range(len(seconds))) if moving(at) >= 4), None)  # the newest quarters are sometimes only partly in
+    if last is not None:  # one link can be some quarters behind the others: a little older, and with a figure for every link, is better
+        last = next((at for at in range(last, max(-1, last - WAIT_FOR_ALL), -1) if moving(at) >= 4 and all(flow[at] is not None for flow in flows.values())), last)
     if last is None or last < QUARTERS_A_WEEK:
         raise SourceError(f"{by[0]} gave no flow")
     when = [datetime.fromtimestamp(second, OSLO) for second in seconds]

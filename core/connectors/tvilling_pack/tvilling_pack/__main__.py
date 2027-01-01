@@ -132,17 +132,35 @@ def _from_before(name: str, before: Path | None, today: date) -> tuple[Made, str
     return ({file: json.loads((before / file).read_bytes()) for file in job["files"]}, {part: old["parts"][part] for part in job["parts"]}), job["read_on"], job.get("editions", {})
 
 
-def make(out: Path, before: Path | None, web: Web, today: date, only: list[str] | None = None) -> int:
+def make(out: Path, before: Path | None, web: Web, today: date, only: list[str] | None = None, refresh: list[str] | None = None) -> int:
+    """``refresh`` reads these sources alone, and takes the rest as they stand in ``before``, each with the day it was read."""
     files: dict[str, bytes] = {}
     pack: dict[str, Any] = {"made_by": f"tvilling_pack {__version__}", "read_on": today.isoformat(), "jobs": {}, "sources": [], "parts": {}, "ai": [], "not_read": []}
+    old: dict[str, Any] = {}
+    if refresh:
+        if before is None or not (before / "pack.json").is_file():
+            print("error: there is no pack from before to put the new figures in. Nothing is written.", file=sys.stderr)
+            return 1
+        old = json.loads((before / "pack.json").read_text("utf-8"))
+        pack["read_on"] = old["read_on"]  # the day of the whole reading
     for name, job in jobs(web, today).items():
         if only and name not in only:
+            continue
+        stands = bool(refresh) and name not in refresh
+        if stands and name not in old["jobs"]:
+            pack["not_read"] += [row for row in old["not_read"] if row["job"] == name]
             continue
         began, day = time.monotonic(), today.isoformat()
         web.editions.clear()
         try:
-            made = job()
-            editions = dict(web.editions)
+            if stands:
+                if (kept := _from_before(name, before, today)) is None:
+                    raise SourceError(f"what was read is more than {OLD_DAYS} days old")
+                made, day, editions = kept
+                pack["not_read"] += [row for row in old["not_read"] if row["job"] in (name, f"{name}, first source")]
+            else:
+                made = job()
+                editions = dict(web.editions)
         except (SourceError, ValueError, KeyError, StopIteration, OSError) as error:  # an answer with another shape is a source that could not be read
             why = f"{type(error).__name__}: {without_question(str(error))[:500]}"
             say(f"{name} NOT READ: {why}")
@@ -165,7 +183,9 @@ def make(out: Path, before: Path | None, web: Web, today: date, only: list[str] 
         files.update(packed)
         pack["parts"].update(parts)
         pack["jobs"][name] = {"read_on": day, "files": sorted(packed), "parts": sorted(parts), **({"editions": editions} if editions else {})}
-        pack["sources"] += [{**source, "read_on": day} for source in SOURCES[name] if source["publisher"] not in FLOW or FLOW[source["publisher"]] == content.get("lag-kabel.json", {}).get("by", energy.ENERGY_CHARTS)]
+        # a source that stands is named as it was when it was read, and not by what the program asks for today
+        known = {(source["publisher"], source["title"]) for source in old.get("sources", [])} if stands else None
+        pack["sources"] += [{**source, "read_on": day} for source in SOURCES[name] if (known is None or (source["publisher"], source["title"]) in known) and (source["publisher"] not in FLOW or FLOW[source["publisher"]] == content.get("lag-kabel.json", {}).get("by", energy.ENERGY_CHARTS))]
         pack["ai"] += [MARKS[name]] if name in MARKS else []
         say(f"{name}: {len(packed)} files, {sum(map(len, packed.values())) // 1000} kB, {time.monotonic() - began:.0f} s")
     if not pack["jobs"]:
@@ -241,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     maker.add_argument("--before", type=Path, help="the folder the last pack was unpacked in; one that is not there is none")
     maker.add_argument("--cache", type=Path, help="keep every answer here, for work on the program")
     maker.add_argument("--only", nargs="*", choices=sorted(SOURCES), help="for work on the program: these sources alone")
+    maker.add_argument("--refresh", nargs="+", choices=sorted(SOURCES), help="read these sources alone, and keep the rest from --before")
     reader = commands.add_parser("read", help="fetch the stored pack for a build")
     reader.add_argument("--out", type=Path, required=True)
     reader.add_argument("--address", default=STORED)
@@ -248,7 +269,9 @@ def main(argv: list[str] | None = None) -> int:
     today = datetime.now(timezone.utc).date()
     if args.command == "read":
         return read(args.address, args.out, today)
-    return make(args.out, args.before, Web(args.cache), today, args.only)
+    if args.refresh:
+        energy.ENERGY_CHARTS_SECONDS = 1200  # a nightly reading does not wait an hour: Statnett is asked, and there is another night
+    return make(args.out, args.before, Web(args.cache), today, args.only, args.refresh)
 
 
 if __name__ == "__main__":

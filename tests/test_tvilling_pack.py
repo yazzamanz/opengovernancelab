@@ -439,11 +439,11 @@ def test_statnett_is_not_asked_when_energy_charts_answers(clock: Clock, monkeypa
 
 
 def test_a_country_has_no_figure_when_one_of_its_borders_has_none(clock: Clock, monkeypatch: pytest.MonkeyPatch):
-    """Three of the four lines to Sweden are not the flow to Sweden."""
+    """Three of the four lines to Sweden are not the flow to Sweden: the quarter before, which has all four, is shown."""
     with Fake({UPDATED: [statnett(leave_out=(("NO3", "SE2"), 40 * 96 - 1))]}) as fake:
         monkeypatch.setattr(energy, "STATNETT_DATA", fake.address)
         by = {link["id"]: link["now"] for link in energy._statnett(Web(), date(2026, 3, 8))["links"]}
-    assert by["se"] is None and by["fi"] == 100
+    assert by["se"] == 400 and by["fi"] == 100
 
 
 def test_a_figure_for_an_hour_holds_for_the_whole_hour(clock: Clock, monkeypatch: pytest.MonkeyPatch):
@@ -665,7 +665,7 @@ def test_the_workflow_reads_other_sites_without_a_token_that_can_write():
     assert flow["permissions"] == {"contents": "read"} and "permissions" not in make and "env" not in make and keep["permissions"] == {"contents": "write"}
     assert "default_branch" in make["if"] and keep["needs"] == "make" and not any("actions/checkout" in s.get("uses", "") for s in keep["steps"])
     assert all(re.search(r"@[0-9a-f]{40}$", s["uses"]) for s in make["steps"] + keep["steps"] if "uses" in s)
-    assert keep["env"]["TAG"] == "tvilling-pack" and program.STORED.endswith(f"/tvilling-pack/{program.FILE}") and flow[True]["schedule"] == [{"cron": "41 3 3 * *"}]
+    assert keep["env"]["TAG"] == "tvilling-pack" and program.STORED.endswith(f"/tvilling-pack/{program.FILE}") and flow[True]["schedule"] == [{"cron": "11 1 * * *"}, {"cron": "41 3 3 * *"}]
 
 
 def test_the_price_areas_say_which_months_and_what_is_lost_in_the_grid(monkeypatch):
@@ -683,3 +683,43 @@ def test_the_price_areas_say_which_months_and_what_is_lost_in_the_grid(monkeypat
     asked["14091"] = lambda s: {("6", "Kraft", m): loss for m in ["2025M11", *months[:-1]]}
     with pytest.raises(SourceError, match="14091"):
         statistics.power_areas(web, [square])
+
+
+def test_a_nightly_reading_takes_the_flows_anew_and_keeps_the_rest_as_it_stood(tmp_path: Path, monkeypatch):
+    jobs(monkeypatch, cables=({"lag-kabel.json": {"by": energy.STATNETT, "links": [], "t": "old"}}, {}), oil=({"oil.json": {"f": []}}, {}), ks=SourceError("out"))
+    assert program.make(tmp_path / "a", None, Web(), date(2026, 12, 3)) == 0
+    before = tmp_path / "a" / "unpacked"
+    jobs(monkeypatch, cables=({"lag-kabel.json": {"by": energy.STATNETT, "links": [], "t": "new"}}, {}), oil=AssertionError("asked"), ks=AssertionError("asked"))
+    monkeypatch.setitem(program.SOURCES, "oil", [*program.SOURCES["oil"], program._source("SSB", "a table added since", "https://www.ssb.no/")])
+    assert program.make(tmp_path / "b", before, Web(), date(2026, 12, 9), refresh=["cables"]) == 0
+    after = tmp_path / "b" / "unpacked"
+    pack = json.loads((after / "pack.json").read_text("utf-8"))
+    assert {name: job["read_on"] for name, job in pack["jobs"].items()} == {"cables": "2026-12-09", "oil": "2026-12-03"} and pack["read_on"] == "2026-12-03"
+    assert json.loads((after / "lag-kabel.json").read_bytes())["t"] == "new" and (after / "oil.json").read_bytes() == (before / "oil.json").read_bytes()
+    assert {source["read_on"] for source in pack["sources"] if source["publisher"] == "Sokkeldirektoratet"} == {"2026-12-03"} and "a table added since" not in str(pack["sources"])
+    assert [row["job"] for row in pack["not_read"]] == ["ks"], "what was missing is still said to be"
+    assert program.make(tmp_path / "c", tmp_path / "none", Web(), TODAY, refresh=["cables"]) == 1 and not (tmp_path / "c").exists(), "a pack of the flows alone never takes the place of the whole"
+
+
+def test_every_link_at_zero_at_once_is_a_source_that_is_out():
+    seconds = [int(datetime(2025, 1, 1, tzinfo=UTC).timestamp()) + 900 * at for at in range(96 * 9)]
+    flows = {link["id"]: [-1.0] * len(seconds) for link in energy.LINKS}
+    for flow in flows.values():
+        flow[-60:-52] = [0.0] * 8
+        flow[-4:] = [0.0] * 4
+    flows["nl"][-5] = 0.0  # one cable can stand still
+    said = energy._layer(energy.STATNETT, seconds, flows, 2025)
+    links = {link["id"]: link for link in said["links"]}
+    assert datetime.fromisoformat(said["t"]).timestamp() == seconds[-5] and links["dk"]["now"] == 1000 and links["nl"]["now"] == 0
+    assert links["dk"]["h"].count(None) == 2 and 0 not in links["dk"]["h"] and flows["dk"][-1] == 0.0
+
+
+def test_the_newest_figures_are_the_newest_that_every_link_has():
+    seconds = [int(datetime(2025, 1, 1, tzinfo=UTC).timestamp()) + 900 * at for at in range(96 * 9)]
+    flows: dict[str, list[float | None]] = {link["id"]: [-1.0] * len(seconds) for link in energy.LINKS}
+    flows["de"][-2:] = [None, None]
+    said = energy._layer(energy.STATNETT, seconds, flows, 2025)
+    assert datetime.fromisoformat(said["t"]).timestamp() == seconds[-3] and all(link["now"] == 1000 for link in said["links"])
+    flows["de"][-60:] = [None] * 60  # away for most of a day: the others are not held back
+    said = energy._layer(energy.STATNETT, seconds, flows, 2025)
+    assert datetime.fromisoformat(said["t"]).timestamp() == seconds[-1] and [link["id"] for link in said["links"] if link["now"] is None] == ["de"]
