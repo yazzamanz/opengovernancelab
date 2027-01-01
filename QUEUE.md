@@ -10,10 +10,10 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 
 | Issue | State | Task |
 |---|---|---|
-| 1535 | free | Plain page of coming changes: name the act when two change one law on the same day (#796, point 2) |
-| 1537 | free | Form window: a sentence after a full stop begins with a small letter |
+| 1535 | waits for QA (#1605) | Plain page of coming changes: name the act when two change one law on the same day (#796, point 2) |
+| 1537 | waits for QA (#1606) | Form window: a sentence after a full stop begins with a small letter |
 | 1512 | free | The business workbench does not say that SSB tells those who are to answer a survey |
-| 1309 | free | Folketrygdloven shows the same budget chapter twice |
+| 1309 | waits for QA (#1604) | Folketrygdloven shows the same budget chapter twice |
 | 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
@@ -23,34 +23,6 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
 | 1584 | done and merged | Test of the search bar fails by chance: the front page's picture is fetched inside its 200 ms |
 | 1590 | done and merged | The guard against a large change should say which documents are gone |
-
-## 1535: Plain page of coming changes: name the act when two change one law on the same day (#796, point 2)
-
-**What is wrong.** On the plain page [les/kommende-endringer](https://forvaltningstvilling.no/les/kommende-endringer.html), the line «Bygger på» under a pattern names only the document and the day. Two acts that change one law on one day look like the same thing twice: «Barnevernsloven (1.1.2027), Barnevernsloven (1.1.2027)». Seen live on 31 December 2026. Point 2 of #796, taken out as a task of its own.
-
-**Where.** `_coming` in `core/publish/ogl_publish/plainpages.py`, the line with `"Bygger på: "`.
-
-**The choice is made.** Name the act too, as `coming.js` does on the portal. Name it only where two in the same line share document and day, so that the other lines stay short.
-
-**Done when**
-- two acts on one day are told apart in the line, and a line without such a pair is as today
-- a test holds both
-- if the plain page has a wording in the contract, it is kept true
-
-This changes what is written when the data is published, not the tables.
-
-## 1537: Form window: a sentence after a full stop begins with a small letter
-
-**What is wrong.** On /tvilling/, Tjenester, Skjemaer, the window of a form tells how often it is sent under «Når det skal sendes». When the register has a text of its own first, the sentence after it begins with a small letter: «… . én gang i året.» Since #1532 also «omtrent hvert 5. år.» Found by the Day Zero machine in its work on #1505.
-
-**Where.** The line with `timesAYear(o[4])` in `site/tvilling/src/vindu-innhold.js`. Start when #1532 is merged.
-
-**Done when**
-- the sentence begins with a capital letter after a full stop, and is as today after a colon
-- the English page does the same, with its texts in `site/tvilling/en/words.json`
-- a test in `tests/test_tvilling_form_window.py` holds both cases
-
-Page side only.
 
 ## 1512: The business workbench does not say that SSB tells those who are to answer a survey
 
@@ -66,16 +38,6 @@ Page side only.
 - looked at in a browser at 375 px
 
 This changes only the page, not the data.
-
-## 1309: Folketrygdloven shows the same budget chapter twice
-
-Most of this issue is done. One point is left. **Do only this:**
-
-On folketrygdloven the whole of chapter 2670 stands twice, once for the law's chapter 19 and once for chapter 20, so a reader sees 378.2 billion twice (the sum counts it once). Say it once, with both reasons under it.
-
-**Where:** `paid_by_law` in `core/publish/ogl_publish/tvilling/money.py` or `payBox` in `site/tvilling/src/trykk.js`.
-
-**Done when:** the chapter stands once with both reasons, the sum is as before, and a test holds it.
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
