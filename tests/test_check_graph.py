@@ -347,7 +347,7 @@ def test_the_packs_change_nothing_about_what_stops_a_build(served, tmp_path, mon
 
 def test_the_build_script_gives_the_live_address_to_the_comparison():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
-    assert 'scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"' in script
+    assert 'scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE" --packs "$PACKS"' in script   # the packs tell what the source dropped from what our reader lost (issue #1590)
 
 
 def test_the_build_script_compares_with_the_live_build_before_writing_the_folder():

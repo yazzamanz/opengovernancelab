@@ -85,6 +85,8 @@ jobs:
         if: github.event_name == 'schedule'
         run: rm -rf "$RUNNER_TEMP/store/today"
       - name: Make the data
+        # Shorter than the job's own limit: a step that runs out of time has failed, and the answers are then kept below. A job that runs out is cancelled, and they are lost (issue #1579).
+        timeout-minutes: 52
         run: OGL_STORE_DIR="$RUNNER_TEMP/store" OGL_KEEP_DATA=out bash scripts/netlify_build.sh
       - name: Keep the answers for the next run, also when this one stopped later on
         if: ${{ !cancelled() }}

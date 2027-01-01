@@ -806,7 +806,7 @@ if [ -n "$LIVE" ]; then
   fetch_live "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
   fetch_live "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
-"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE" || {
+"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE" --packs "$PACKS" || {
   code=$?
   [ -z "$live_why" ] || echo "the live site could not be read: could not fetch $live_why" >&2
   exit "$code"
