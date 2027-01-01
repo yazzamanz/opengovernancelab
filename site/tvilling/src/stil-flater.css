@@ -2652,6 +2652,10 @@ td .kib {
   min-height: 32px;
   cursor: pointer;
 }
+#fbd fieldset p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+}
 #fbd .f {
   width: 100%;
 }
