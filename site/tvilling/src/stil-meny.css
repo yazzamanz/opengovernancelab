@@ -201,6 +201,14 @@ dialog.sg {
     margin-bottom: 76px;
   }
 }
+/* where the reader stands, first in the form */
+#fbd .fbw {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 2px solid #ffcf33;
+  border-radius: 10px;
+}
 /* The way to the search on a phone, where the search is far down. «Om» is in the words on every surface there («Om siden»). */
 #top #topq {
   display: none;

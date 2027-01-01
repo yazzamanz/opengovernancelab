@@ -530,6 +530,11 @@ const whereNow = () => {
   const heading = view.querySelector("h1") || view.querySelector("h2");
   return { page: standing || "#", view: /^#utforsk(\/|$)/.test(standing) ? "Tvillingen" : heading ? heading.textContent : "" };   // Utforsk lies over a view that is not what the reader saw
 };
+// Said first in the form, so that the reader sees which page the report is about, and goes to another first when the fault is there.
+const sayAt = () => {
+  const from = begun || whereNow(), on = from.page.length > 1;
+  document.getElementById("feedback-at-words").textContent = on ? "Du melder fra om siden " + (from.view ? "«" + from.view + "»." : "du står på.") : "Du står ikke på noen bestemt side.";
+};
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = {
   accuracy: "data",
@@ -587,7 +592,7 @@ const AREA_OF = {
 if (window.testPeriod) {
   const go = el("a", { href: "#feedback", class: "report-big" }, "Rapporter feil og ideer");
   document.body.append(go); document.body.classList.add("testing");
-  new IntersectionObserver(([seen]) => { go.hidden = seen.isIntersecting; }).observe(document.getElementById("feedback"));
+  new IntersectionObserver(([seen]) => { go.hidden = seen.isIntersecting; sayAt(); }).observe(document.getElementById("feedback"));
 }
 {
   const area = document.getElementById("feedback-area");
@@ -598,6 +603,7 @@ if (window.testPeriod) {
     else if (!location.hash.startsWith("#feedback/")) standing = location.hash;
     const about = begun && document.getElementById("feedback-message").value.trim() ? begun.page : standing;
     if (!chosen) area.value = AREA_OF[about.replace(/^#/, "").split("/")[0]] || "";
+    sayAt();
   };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
@@ -607,7 +613,7 @@ if (window.testPeriod) {
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
   const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
-  form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); });   // begun on one page and sent from another: the first is kept
+  form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); sayAt(); });   // begun on one page and sent from another: the first is kept
   aboutReference(null);
   document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   // Notices by e-mail (issue #609) are offered only where the host says that they work. It is asked when the form comes near the screen.
@@ -654,7 +660,7 @@ function aboutDemo(slug, place = "") {
   if (text.value.trim()) return;
   suggested = text.value = "Demoen «" + slug + "»" + (at ? ", " + (at[1] === "r" ? "regelen " : "steget ") + at[2] : "") + ": ";
   form.elements.kind.value = "feil"; form.dispatchEvent(new Event("change"));   // an error in a rule needs a source
-  begun = { page: path, view: "Demoen «" + slug + "»" };
+  begun = { page: path, view: "Demoen «" + slug + "»" }; sayAt();
   const file = document.querySelector("#feedback-file a");
   if (file) file.setAttribute("href", REPO + "/issues/new?template=feil.yml&title=" + enc("Feil i demoen " + slug) + "&side=" + enc(new URL(path, PORTAL).href));
 }
@@ -690,6 +696,8 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     if (response.status === 201) {
       form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
       begun = null;
+      for (const r of form.querySelectorAll('input[name="kind"]')) r.checked = false;   // the next report says for itself what it is
+      form.dispatchEvent(new Event("change"));
       aboutReference(null);
       result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".",
         ...(wishes ? [" Du har sagt ja til " + wishes + ". Bekreft det med en kommentar i saken fra din egen GitHub-konto, og skriv om vi skal bruke brukernavnet eller navnet på GitHub-profilen din. Uten kommentaren blir du ikke nevnt."] : []),

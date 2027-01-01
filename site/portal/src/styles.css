@@ -381,7 +381,7 @@
   .report-big:hover { background:var(--report-over); color:var(--on-report); } .report-big[hidden] { display:none; } body.testing { padding-bottom:84px; }
   @media (max-width:40rem) { .report-big { right:50%; bottom:12px; transform:translateX(50%); white-space:nowrap; } } @media print { .report-big { display:none; } }
   #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - var(--page)) / 2 + 20px)); margin-right: auto; padding-left: 0; }
-  #feedback form { display: block; margin: 12px 0; }
+  #feedback form { display: block; margin: 12px 0; } #feedback-at { overflow-wrap: anywhere; }
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
