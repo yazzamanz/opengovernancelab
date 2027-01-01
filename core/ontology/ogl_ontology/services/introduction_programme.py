@@ -149,7 +149,7 @@ def look_again(basis: Given, given: Given) -> Answer:
     def known(name: str) -> str | None:
         return None if given[name] == "none" else given[name]
 
-    start, plan, changed, other = known("start_date"), known("plan_date"), known("plan_changed_on"), known("disability_or_aap_from")
+    start, plan, changed, other = known("start_date"), known("plan_date"), known("plan_changed_on"), known("other_benefit_from")
     new = known("new_permit_date")
     marks = (("first_of_january", any(d and d.endswith("-01-01") for d in (given["permit_date"], start, known("decision_date"), plan))),
              ("changed_permit", bool(new) and _from(basis, "rules_2026", new) and given["permit_date"] < _rows(basis, "cut_off_dates")["rules_2026"]["date"]),
