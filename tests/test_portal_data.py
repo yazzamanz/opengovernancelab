@@ -200,6 +200,14 @@ def test_the_workflow_makes_the_data_without_the_page_files():
     assert '"3.12"' in (ROOT / "netlify.toml").read_text("utf-8") and FLOW["jobs"]["make"]["steps"][1]["with"]["python-version"] == "3.12"
 
 
+def test_the_answers_are_kept_when_making_the_data_runs_out_of_time():
+    """Issue #1579: a job at its time limit is cancelled and nothing is kept. A step at its own limit has failed, and the step that keeps the answers still runs."""
+    job = FLOW["jobs"]["make"]
+    steps = {step.get("name"): step for step in job["steps"]}
+    assert steps["Make the data"]["timeout-minutes"] + 5 <= job["timeout-minutes"]
+    assert "!cancelled()" in steps["Keep the answers for the next run, also when this one stopped later on"]["if"]
+
+
 def test_the_workflow_keeps_the_days_answers_outside_the_repository_and_asks_again_at_night():
     """Issue #951. A file in the repository would change the key of the data, and an answer of yesterday is refused by scripts/same_day.py."""
     steps = FLOW["jobs"]["make"]["steps"]
