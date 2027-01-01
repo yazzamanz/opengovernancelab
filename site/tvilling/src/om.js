@@ -308,6 +308,8 @@ function omOpen(t = "prosjekt") {
   box.scrollTop = 0;
 }
 /* The same questions as the form on the live site. On that address it sends; anywhere else it hands the text over. */
+// While only testers are let in, the button is large and says what it is for (the owner, 1 Jan 2027). The page with the code tells them to use it.
+const REPORT = () => (window.testPeriod ? "Rapporter feil og ideer" : "Tilbakemelding");
 const FKIND = [
   ["feil", "Noe i innholdet er feil", 1],
   ["teknisk", "Noe virker ikke"],
@@ -491,7 +493,7 @@ function feedback() {
     el(
       "header",
       {},
-      el("h2", { id: "fbh" }, "Tilbakemelding"),
+      el("h2", { id: "fbh" }, REPORT()),
       el("button", { type: "button", class: "btn", onclick: () => D.close() }, "Lukk"),
     ),
     el("div", { class: "omb" }, form),
@@ -1074,9 +1076,15 @@ function setDay() {
       el("button", { type: "button", id: "topq", title: "Søk", "aria-label": "Søk", onclick: toSearch }, ico("find", 18)),
       el(
         "button",
-        { type: "button", id: "fbb", title: "Meld fra om feil eller forslag", onclick: () => feedback() },
-        ico("say", 17),
-        el("span", {}, "Tilbakemelding"),
+        {
+          type: "button",
+          id: "fbb",
+          class: window.testPeriod ? "big" : null,
+          title: "Meld fra om feil eller forslag",
+          onclick: () => feedback(),
+        },
+        ico("say", window.testPeriod ? 22 : 17),
+        el("span", {}, REPORT()),
       ),
       el(
         "button",
