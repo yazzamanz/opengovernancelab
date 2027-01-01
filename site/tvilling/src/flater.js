@@ -258,13 +258,15 @@ function surfaces() {
     kr0 = (r) => (r.a ? r.a.at(-2) : r.pay ? (r.pay[0][1] ? r.pay[0][0] : r.pay[1][0]) : null);
   const inP = (r, s) => r.hits.some((h) => h >= s.from && h <= s.t),
     depCol = { h: "Departement", v: (r) => depName(r.dep) },
+    isRule = (r) => r.i != null && D[r.i][1] < 2, // a law or a regulation: the only rows whose changes we have
     inCount = (rows, s) => rows.reduce((n, r) => n + (inP(r, s) ? 1 : 0), 0);
   const yi = (y) => clamp(y - B.years[0], 0, B.years.length - 1),
     year = (t) => new Date(T0 + t * 864e5).getUTCFullYear(),
     B = DATA.money,
     total = (o, k) => Object.values(o).reduce((n, a) => n + a[k], 0);
+  // The year that runs is not over, so a curve that held it would end in a fall that has not happened (issue #1613): the last point is the last whole year
   const perYear = (rows) => {
-    const a = Array(+iso(TODAY).slice(0, 4) - B.years[0] + 1).fill(0);
+    const a = Array(year(TODAY) - B.years[0]).fill(0);
     rows.forEach((r) =>
       r.hits.forEach((h) => {
         const y = year(h) - B.years[0];
@@ -476,11 +478,12 @@ function surfaces() {
       riverAt: (t) => yi(year(t)),
       kpis: (rows, s) => {
         const k = yi(year(s.t)),
-          py = perYear(rows);
+          R = rows.filter(isRule), // never out of guides, services and money, whose changes no one has followed (issue #1613)
+          py = perYear(R);
         return [
           [
-            nf(inCount(rows, s)),
-            (s.from >= TODAY - 1 ? "endres fram til " + say(s.t) : "er endret siden " + say(s.from)) + ", av " + nf(rows.length),
+            nf(inCount(R, s)),
+            "av " + nf(R.length) + " lover og forskrifter " + (s.from >= TODAY - 1 ? "endres fram til " + say(s.t) : "er endret siden " + say(s.from)),
             py.slice(Math.max(0, yi(year(s.from + 3)))),
             "law",
             Math.max(0, k - Math.max(0, yi(year(s.from + 3)))),
@@ -495,12 +498,13 @@ function surfaces() {
           [nf(B.ain.fund[k]) + " mrd. kr", "hentes fra oljefondet i " + B.years[k], B.ain.fund, "in", k],
           ...(() => {
             const e = euAt(s.from, s.t),
+              whole = e.Y.filter((y) => y < year(TODAY)),
               at = Math.max(0, e.y1 - e.y0);
             return [
               [
                 nf(e.n),
-                "EU-regler fra " + (e.y0 === e.y1 ? e.y0 : e.y0 + " til " + e.y1) + " er nevnt i en norsk regel",
-                e.Y.map((y) => DATA.euin[y] || 0),
+                "EU-regler fra " + yearsW(e.y0, e.y1) + " er nevnt i en norsk regel",
+                whole.map((y) => DATA.euin[y] || 0),
                 "guide",
                 at,
               ],
@@ -508,8 +512,8 @@ function surfaces() {
                 yearOf(s.t) < euFrom() ? "–" : nf(e.w),
                 yearOf(s.t) < euFrom()
                   ? bY("Nye EU-regler er bare sjekket fra {EU}")
-                  : "nye EU-regler er ikke nevnt i noen norsk regel ennå",
-                e.Y.map((y) => DATA.eu.filter((q) => q[2] != null && yearOf(q[2]) === y).length),
+                  : "EU-regler fra " + yearsW(e.w0, e.y1) + " er ikke nevnt i noen norsk regel ennå",
+                whole.map((y) => DATA.eu.filter((q) => q[2] != null && yearOf(q[2]) === y).length),
                 "dep",
                 at,
               ],
@@ -542,7 +546,7 @@ function surfaces() {
           v: (r) => (kr(r) && kr0(r) ? (kr(r) / kr0(r) - 1) * 100 : null),
           f: (r) => (kr(r) && kr0(r) ? (kr(r) >= kr0(r) ? "+" : "−") + nf(Math.abs(kr(r) / kr0(r) - 1) * 100, 1) + " %" : "–"),
         },
-        { h: "Endringer", n: 1, wd: 120, v: (r) => (r.i == null ? null : inPeriod(r)) },
+        { h: "Endringer", n: 1, wd: 120, v: (r) => (isRule(r) ? inPeriod(r) : null) }, // "–" for a guide or a form: we do not follow their changes, and 0 would say there are none
         { h: "Venter", n: 1, wd: 102, ...count0((r) => (r.i == null ? null : soon[r.i])) },
         { h: "Sist endret", n: 1, wd: 134, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
         { h: "Forskrifter", n: 1, wd: 122, ...count0((r) => under(r, 1)) },

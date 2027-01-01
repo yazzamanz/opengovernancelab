@@ -1187,16 +1187,21 @@ const euBase = {},
     lawSum.k = k;
     return (lawSum.v = { y0, at, L: [0, 1, 2].map((q) => Y.map((v) => v[q])) });
   },
+  yearsW = (a, b) => (a === b ? String(a) : a + " til " + b),
+  /* EU rules by the year they are from: n are named in a Norwegian rule, w are not. The last is looked at only from euFrom(), so w0 is the first year both are known,
+     and both is how many are named from that year, so that the ring never sets ten years against three (issue #1612). */
   euAt = (a, b) => {
     const y0 = yearOf(a + 3),
-      y1 = yearOf(b);
-    let n = 0;
-    for (const y in DATA.euin) if (+y >= y0 && +y <= y1) n += DATA.euin[y];
+      y1 = yearOf(b),
+      w0 = Math.max(y0, euFrom()),
+      named = (from) => Object.entries(DATA.euin).reduce((m, [y, k]) => m + (+y >= from && +y <= y1 ? k : 0), 0);
     return {
       y0,
       y1,
-      n,
-      w: DATA.eu.reduce((m, e) => m + (e[2] != null && e[2] <= b ? 1 : 0), 0),
+      w0,
+      n: named(y0),
+      both: named(w0),
+      w: DATA.eu.reduce((m, e) => m + (e[2] != null && e[2] <= b && yearOf(e[2]) >= w0 ? 1 : 0), 0),
       Y: Array.from({ length: yearOf(S.to) - y0 + 1 }, (_, i) => y0 + i),
     };
   };
@@ -1318,7 +1323,8 @@ function draw(now) {
     g.globalAlpha = 1;
   }
   const by = new Map(),
-    glow = new Map();
+    glow = new Map(),
+    undated = A.id === "tvillingen" && S.t < TODAY - 2; // guides and services are from today, and stand faint when the clock is in the past (issue #1612)
   for (const [id, p] of pos) {
     if (p.cone && p.on) {
       const [R, yy, th] = p.cone,
@@ -1348,7 +1354,7 @@ function draw(now) {
     const r = p.row;
     if (!r) continue;
     const q =
-        r.still && !A.notime ? 0.75 : A.views[S.view][1] === "stack" || (longW() && p.cone ? fresh2(r) : lit(r)) ? 1 : p.cone ? 0.62 : 0.38,
+        r.still && !A.notime ? 0.75 : A.views[S.view][1] === "stack" || (longW() && p.cone ? fresh2(r) : lit(r)) ? 1 : p.cone ? (undated && bornOf(r) == null ? 0.2 : 0.62) : 0.38,
       dep = !p.cone ? 1 : p.z < -0.12 ? 0.09 : p.z < 0.12 ? 0.3 + (0.45 * (p.z + 0.12)) / 0.24 : 0.8 + 0.2 * p.z,
       key = r.color + "|" + (p.a * q * dep).toFixed(1);
     (by.get(key) || by.set(key, []).get(key)).push(p);
