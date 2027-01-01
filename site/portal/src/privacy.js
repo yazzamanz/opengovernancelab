@@ -22,7 +22,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
 const SENT = [   // [the field; what the reader is told]
   ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["kommune", "nummeret på kommunen, hvis du sto på siden til en kommune"], ["message", "teksten du skrev"],
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
-  ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
+  ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige. Fra Tvillingen er det i stedet flaten og bildet du så, raden du hadde åpnet, kommunen du har låst til, tiden, filtrene du hadde valgt, og størrelsen på vinduet. Derfra følger ord du har søkt med, ikke med"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
   ["credit", "at du vil bli nevnt i endringen på GitHub, hvis du krysset av for det"], ["kudos", "at vi kan takke deg offentlig på nett, hvis du krysset av for det"],
 ];

@@ -148,3 +148,6 @@ def test_a_report_carries_the_page_the_picture_and_the_filters_the_reader_sees_a
     assert 'name="kind" value="feil" required>' in form and not re.search(r'name="kind"[^>]*checked', form) and '{ kind: "", message: ""' in om
     share = (site / "portal/src/share.js").read_text("utf-8")
     assert 'if (location.hash === "#feedback") begun = whereNow();' in share and share.count("sayAt();") >= 4
+    # The privacy statement names what goes along.
+    told = re.search(r'\["view", "([^"]+)"\]', (site / "portal/src/privacy.js").read_text("utf-8"))[1]
+    assert all(word in told for word in ("bildet", "raden", "kommunen", "tiden", "filtrene", "størrelsen på vinduet", "ord du har søkt med, ikke med"))
