@@ -61,19 +61,25 @@ def _last_day(basis: Mapping[str, Any], given: Mapping[str, Any]) -> tuple[date 
     start = given.get("arrived_on") or given.get("announced_on") or given.get("learned_on")
     if group.get("starts_when") == "knew_enough":   # R12: health and care: the day the person knew enough to complain, when someone has set it
         start = given.get("learned_on") or start
-    if given.get("extended_to"):   # R17: a person gave a longer time limit before the first one ended
-        return date.fromisoformat(given["extended_to"]), "system"
+    longer = date.fromisoformat(given["extended_to"]) if given.get("extended_to") else None
     if group["time_limit"] is None or start is None:
-        return None, "person"
+        return (longer, "system") if longer else (None, "person")
     first = date.fromisoformat(start)
     last = _next_working_day(first + _length(basis, group, first))
+    if longer:   # R17: a person gave a longer time limit. That can only be done before the first one ended
+        if given.get("extended_on") and date.fromisoformat(given["extended_on"]) > last:
+            return None, "person"
+        last = longer
     asked = given.get("asked_for_reasons_on")
-    if asked and date.fromisoformat(asked) <= last:   # R12: a new time limit runs when the reasons have come
+    missing = True if group.get("own_complaint_rules") else given.get("reasons_were_missing")   # R12: § 24 second paragraph
+    if asked and date.fromisoformat(asked) <= last and missing is not False:   # R12: a new time limit runs when the reasons have come
+        if missing is None:
+            return None, "person"
         if given.get("reasons_arrived_on") is None:
             return None, "waits_for_reasons"
         again = date.fromisoformat(given["reasons_arrived_on"])
-        last = _next_working_day(again + _length(basis, group, again))
-    if given.get("gives_someone_else_a_right"):   # R14: the time limit of others ends at the latest here
+        last = max(last, _next_working_day(again + _length(basis, group, again)))
+    if given.get("gives_someone_else_a_right") and not longer:   # R14: the time limit of others ends at the latest here
         if given.get("decided_on") is None:
             return None, "person"
         made = date.fromisoformat(given["decided_on"])
@@ -94,6 +100,8 @@ def in_time(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any
     sent = date.fromisoformat(given["sent_on"])
     made = given.get("decided_on")   # without it nobody knows whether a year has passed, so a late complaint goes to a person
     a_year = _months(date.fromisoformat(made), 12 * int(rate(basis, "latest_after_decision", made))) if made else date.max
+    if _group(basis, given["decision"]).get("own_complaint_rules"):   # R18: forvaltningsloven § 31 does not hold for a place in a kindergarten
+        a_year = date.max
     if last is None or sent <= last:   # a complaint sent while the reasons are waited for is not late
         return {"in_time": True, "next": "person" if sent > a_year else "handle"}   # V5
     return {"in_time": False, "next": "reversal_review" if sent > a_year else "person"}
@@ -107,14 +115,20 @@ def send_again(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, 
 
 # --- receiving the complaint --------------------------------------------------------------------------------------------
 
-def may_complain(given: Mapping[str, Any]) -> dict[str, Any]:
+def may_complain(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R01, R02, R05: what it is about, and who complains. Only the clear cases are answered here."""
+    row = _special(basis, given)
+    tell = given["about"] not in ("decision", "final_answer_from_appeal_body") and bool(row.get("complaint_without_decision"))   # R02, pasient- og brukerrettighetsloven § 7-2
+    return {"next": _may_complain(row, given), "tell_about_complaint_without_decision": tell}
+
+
+def _may_complain(row: Mapping[str, Any], given: Mapping[str, Any]) -> str:
     if given["about"] in ("place_to_settle", "programme_given_to_another", "help_given_to_another", "municipal_plan", "plan_stopped",
                           "final_answer_from_appeal_body"):   # R01
-        return {"next": "explain_no_right"}
+        return "explain_no_right"
     if given["about"] != "decision":   # R02: how a service is done, or something nobody can place
-        return {"next": "person"}
-    return {"next": "handle" if given["who"] == "party" else "person"}   # R05
+        return "person"
+    return "handle" if given["who"] == "party" and not row.get("check_right_to_complain") else "person"   # R05
 
 
 def wrong_place(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
@@ -230,11 +244,12 @@ def after_final_answer(given: Mapping[str, Any]) -> dict[str, Any]:
 
 def costs(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R36, R37: who decides the claim, and whether it came in time. Whether the costs were necessary is for a person."""
-    if given["result"] == "not_changed":
-        return {"tell_about_right": False, "in_time": None, "decided_by": None}
+    if given["result"] in ("not_changed", "changed_against"):   # only a change in favour of the one who claims
+        return {"tell_about_right": False, "in_time": None, "next": None, "decided_by": None}
     by = _next_working_day(date.fromisoformat(given["told_on"]) + timedelta(weeks=int(rate(basis, "claim_costs", given["told_on"]))))
     claimed = given.get("claimed_on")
-    return {"tell_about_right": True, "in_time": date.fromisoformat(claimed) <= by if claimed else None,
+    ok = date.fromisoformat(claimed) <= by if claimed else None
+    return {"tell_about_right": True, "in_time": ok, "next": None if ok is None else "handle" if ok else "person",   # R37: late is for a person
             "decided_by": "decision_maker" if given["changed_by"] == "decision_maker" else "appeal_body"}
 
 
@@ -254,6 +269,8 @@ def deadline(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, An
             day += timedelta(days=1)
             left -= not _day_off(day)
         return {"by": day.isoformat()}
+    if what == "own_goal":   # R21: the goal the kommune has set itself. It is no deadline in the law, so it does not move
+        return {"by": (day + timedelta(weeks=given["goal_weeks"])).isoformat()}
     if what == "decide_building_complaint":   # R21: shorter when the decision waits
         length = of("building_decide_waiting" if given.get("decision_waits") else "building_decide")
         return {"by": _next_working_day(day + timedelta(weeks=length)).isoformat()}
@@ -271,9 +288,9 @@ def deadline(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, An
 def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> dict[str, Any]:
     """What the rules give for one test case, in the shape of its ``expect``."""
     given, kind = test["given"], test["kind"]
-    with_basis = {"time_limit": complaint_deadline, "in_time": in_time, "send_again": send_again, "wrong_place": wrong_place, "complete": complete,
+    with_basis = {"may_complain": may_complain, "time_limit": complaint_deadline, "in_time": in_time, "send_again": send_again, "wrong_place": wrong_place, "complete": complete,
                   "letters": letters_to, "ready": ready, "second_look": after_second_look, "appeal_body": appeal_body, "costs": costs, "deadline": deadline}
-    alone = {"may_complain": may_complain, "helper": representative, "take_part": may_take_part, "final": after_final_answer}
+    alone = {"helper": representative, "take_part": may_take_part, "final": after_final_answer}
     if kind in with_basis:
         return with_basis[kind](basis, given)
     if kind not in alone:

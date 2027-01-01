@@ -54,6 +54,12 @@ def _months_after(day: date, months: int) -> date:
     return first.replace(day=min(day.day, last.day))
 
 
+def _until(value: str | None, today: date | None) -> date | None:
+    """A day that has come. One after today has not happened yet."""
+    day = _day(value)
+    return None if day is not None and today is not None and day > today else day
+
+
 def scope(given: Mapping[str, Any]) -> dict[str, Any]:
     """R01: whom the rules cover, and who is principal and owner there. An unknown kind of school opens a case and asks."""
     where = given["pupil_in"]
@@ -97,31 +103,33 @@ def to_owner(given: Mapping[str, Any]) -> dict[str, Any]:
     return {"send": PERSON if missing else False, "missing": missing}
 
 
-def physical(given: Mapping[str, Any]) -> dict[str, Any]:
+def physical(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R08: whom the principal and the employee tell after a physical intervention, and what is written down."""
     before, serious = given["times_before"], given["very_serious"]
-    known = serious is True or (before is not None and before >= 1)
+    known = serious is True or (before is not None and before + 1 >= rate(basis, "repeated_times", "2026-12-24"))   # V8
     owner = True if known else PERSON if serious is None or before is None else False
     return {"tell": ["principal", "parents"], "tell_owner": owner, "write_down": ["what_happened", "what_was_done", "pupil_view"]}
 
 
 def nurse(given: Mapping[str, Any]) -> dict[str, Any]:
     """R15: the school nurse and professional secrecy."""
+    if given["consent"]:   # with consent the duty to report holds wherever it was learned
+        return {"report": "must"}
     if given["learned_in_treatment"] is None:
         return {"report": PERSON}
-    if given["learned_in_treatment"] and not given["consent"]:
+    if given["learned_in_treatment"]:
         return {"report": "not_without_consent"}
     return {"report": "must"}
 
 
 def start(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R17: the internal reminder to begin. The law says as soon as possible, so this is never a permission to wait."""
-    known = _day(given["known_on"])
+    known, today = _day(given["known_on"]), _day(given["today"])
+    started = _until(given["started_on"], today)
     if known is None:
-        return {"remind_on": None, "remind_now": given["started_on"] is None}
-    remind_on = _working_days_after(known, given["local_days"] or 1)   # V3: the next working day when the owner has set nothing
-    today = _day(given["today"])
-    return {"remind_on": remind_on.isoformat(), "remind_now": given["started_on"] is None and today is not None and today >= remind_on}
+        return {"remind_on": None, "remind_now": started is None}
+    remind_on = _working_days_after(known, given["local_days"] or int(rate(basis, "start_days", given["known_on"])))   # V3: the next working day when the owner has set nothing
+    return {"remind_on": remind_on.isoformat(), "remind_now": started is None and today is not None and today >= remind_on}
 
 
 def measures(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -153,7 +161,7 @@ def measure(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any
 def review(given: Mapping[str, Any]) -> dict[str, Any]:
     """R25: the reminder to evaluate, from the day in the plan until somebody has written how it went."""
     planned, today = _day(given["evaluate_on"]), _day(given["today"])
-    if given["evaluated_on"] is not None:
+    if _until(given["evaluated_on"], today) is not None:
         return {"remind": False, "days_late": 0}
     if planned is None or today is None:
         return {"remind": True, "days_late": None}
@@ -225,7 +233,7 @@ def order(given: Mapping[str, Any]) -> dict[str, Any]:
     """R36: the deadline in the state administrator's decision, and whether a coercive fine is running on the day asked about."""
     deadline, done, today = _day(given["deadline"]), _day(given["done_on"]), _day(given["today"])
     if deadline is None or today is None:
-        return {"overdue": None, "fine_runs": PERSON}
+        return {"overdue": None, "fine_runs": False if given["fine_set"] is False else PERSON}
     open_still = done is None or done > today
     overdue = open_still and today > deadline
     reached = overdue and today > (_day(given["fine_from_deadline"]) or deadline)
@@ -239,6 +247,8 @@ def _may_complain(basis: Mapping[str, Any], given: Mapping[str, Any]) -> bool | 
     who, age = given["who"], given["pupil_age"]
     if who in ("pupil", "lawyer"):
         return True
+    if who == "school_employee":   # fvl § 12: cannot act for a party, but may be a party
+        return PERSON
     if who is not None and given["written_authority"]:
         return True
     if who != "parent":
@@ -265,6 +275,7 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, A
 
 def event(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """What happens around a case, each with the rule it follows."""
+    given = {**dict.fromkeys(("involved", "reason_written", "reporter", "may_be_told", "received", "change", "from_nurse_or_doctor", "also_between_pupils")), **given}
     what = given["what"]
     if what == "asks_for_score_or_ranking":   # R03
         return {"allowed": False}
@@ -293,7 +304,7 @@ def event(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     if what == "suspected_pupil":   # R19
         return {"must_be_heard": True}
     if what == "first_answer":   # R04, R30
-        return {"receipt_at_once": True, "tell_about_state_administrator": given["reporter"] in ("pupil", "parent"), "tell_about_pupil": given["reporter"] in ("pupil", "parent")}
+        return {"receipt_at_once": True, "tell_about_state_administrator": given["reporter"] in ("pupil", "parent"), "tell_about_pupil": given["reporter"] == "pupil" or (given["reporter"] == "parent" and given["may_be_told"] is True)}
     if what == "interim_reply":   # R04
         received = _day(given["received"])
         return {"by": None if received is None else _months_after(received, int(rate(basis, "interim_months", given["received"]))).isoformat()}
@@ -312,12 +323,12 @@ def event(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
 def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> dict[str, Any]:
     """What the rules give for one test case, in the shape of its ``expect``."""
     given, kind = test["given"], test["kind"]
-    with_basis = {"duty": duty, "start": start, "measure": measure, "tell_home": tell_home, "who_to_state": who_to_state, "week": week, "complaint": complaint,
+    with_basis = {"duty": duty, "physical": physical, "start": start, "measure": measure, "tell_home": tell_home, "who_to_state": who_to_state, "week": week, "complaint": complaint,
                   "event": event}
     if kind in with_basis:
         return with_basis[kind](basis, given)
     alone = {
-        "scope": scope, "report": report, "to_owner": to_owner, "physical": physical, "nurse": nurse, "measures": measures, "plan": plan,
+        "scope": scope, "report": report, "to_owner": to_owner, "nurse": nurse, "measures": measures, "plan": plan,
         "review": review, "close": close, "share": share, "order": order,
     }
     if kind not in alone:

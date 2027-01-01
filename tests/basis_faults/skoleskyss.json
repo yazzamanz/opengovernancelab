@@ -32,8 +32,8 @@
   "if given.get(\"needs_boat\") else"
  ],
  "land transport always comes with the boat (R07)": [
-  "\"land_too\": far(basis, given) or judged",
-  "\"land_too\": True"
+  "land_too = far(basis, given) or judged",
+  "land_too = True"
  ],
  "the system says yes on health (R08)": [
   "may_say_yes = \"distance\" in holds",
@@ -228,12 +228,12 @@
   "body = \"fylkeskommune\""
  ],
  "the boat is free for adults in preparatory education (R07)": [
-  "given[\"needs_boat\"] and given[\"level\"] != \"adult_preparatory\",",
-  "given[\"needs_boat\"],"
+  "(given[\"level\"] != \"adult_preparatory\" or land_too)",
+  "True"
  ],
  "another ground gives no transport on land (R07)": [
-  "far(basis, given) or judged",
-  "far(basis, given)"
+  "land_too = far(basis, given) or judged",
+  "land_too = far(basis, given)"
  ],
  "upper secondary gets transport to after-school care (R09)": [
   "and given.get(\"level\", \"primary\") == \"primary\")",
@@ -282,5 +282,49 @@
  "a city bus needs belts (R27)": [
   "given[\"city_bus\"] or",
   "False or"
+ ],
+ "nobody checks a route just under the limit (R03)": [
+  "<= NEAR_LIMIT",
+  "< 0"
+ ],
+ "exactly a hundred metres short is not near (R03)": [
+  "<= NEAR_LIMIT",
+  "< NEAR_LIMIT"
+ ],
+ "a private stay is refused by the system (R11)": [
+  "\"pays\": \"family\", \"goes_to\": \"person\"}",
+  "\"pays\": \"family\", \"goes_to\": \"system\"}"
+ ],
+ "someone who works with the cases acts for the family (R02)": [
+  "if given.get(\"works_with_these_cases\"):",
+  "if False:"
+ ],
+ "documented costs before the means is settled are not paid (R23)": [
+  "given.get(\"means_of_transport_settled\") is False",
+  "False"
+ ],
+ "the rule on documented costs is used in primary school (R23)": [
+  "given.get(\"level\") in (\"upper_secondary\", \"adult_upper_secondary\") and",
+  "True and"
+ ],
+ "new information is not shown to the family (R30)": [
+  "given[\"shown_to_family\"] and given[\"time_to_answer\"]",
+  "given[\"time_to_answer\"]"
+ ],
+ "a decision that says when it ends cannot end (R40)": [
+  "or given.get(\"decision_or_law_allows\", False)",
+  ""
+ ],
+ "a ground nobody has assessed is hidden beside the boat (R07)": [
+  "\"not_assessed\": [] if land_too else unclear",
+  "\"not_assessed\": []"
+ ],
+ "an adult pays for the boat on a long way (R07)": [
+  "(given[\"level\"] != \"adult_preparatory\" or land_too)",
+  "given[\"level\"] != \"adult_preparatory\""
+ ],
+ "a complaint in time after a year is stopped (R36)": [
+  "\"person\" if too_old else \"body_that_decided\"",
+  "\"not_as_a_complaint\" if too_old else \"body_that_decided\""
  ]
 }

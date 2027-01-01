@@ -207,7 +207,8 @@ def duration(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
             return waits
         if kind == "institution" or not given["periodic"]:
             stops.append("too_short")
-    return {"allowed": not stops, "stops": stops, "latest": latest.isoformat(), "shortest": shortest.isoformat()}
+    asked = {"less_than_asked": last < _day(given["wanted_until"])} if given.get("wanted_until") else {}   # less is a decision the applicant may complain about
+    return {"allowed": not stops, "stops": stops, "latest": latest.isoformat(), "shortest": shortest.isoformat(), **asked}
 
 
 def decision(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
@@ -221,7 +222,9 @@ def letters(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R24: who has the letter. A minor from 15 has it too, whoever acts for them."""
     adult = given["age"] >= _number(basis, "adult_age")
     own = not adult and given["age"] >= _number(basis, "own_notice_age")
-    party = ["applicant"] if adult else ["parents"]
+    party = ["applicant"] if adult else ["guardian" if given.get("guardian") else "parents"]
+    if adult and given.get("guardian"):
+        party.append("guardian")
     if not given["representative"]:
         return {"sent_to": [*(["applicant"] if own else []), *party]}
     waits = _missing(given, "party_asks")
@@ -259,7 +262,8 @@ def issue(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
               ("not_recorded_lost", given["earlier_card"] == "lost" and not given["recorded_lost"]),
               ("pause_not_over", given["pause"] and _day(given["new_from"]) <= _day(given["pause_until"])))
     stops = [name for name, stop in checks if stop]
-    return {"may_issue": not stops, "stops": stops}
+    held = {"send_from": (_day(given["pause_until"]) + timedelta(days=1)).isoformat()} if given["pause"] and not stops else {}   # V9: made, but not sent yet
+    return {"may_issue": not stops, "stops": stops, **held}
 
 
 def register(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
@@ -282,10 +286,12 @@ def parking(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
             return waits
         if not given["holder_drives"]:   # C2: the sources disagree
             return {"rights": "unclear"}
-    minutes = given["signed_minutes"]
+    minutes, pays = given["signed_minutes"], given["payment"] == "private_signed"
+    if institution:   # the exemption in parkeringsforskriften § 33 is for persons with a permit
+        pays = given["payment"] != "none"
     if row["double"] and minutes >= _number(basis, "double_from"):
         minutes *= _number(basis, "double_times")
-    return {"rights": "yes", "pays": given["payment"] == "private_signed", "minutes": minutes or "no_limit"}
+    return {"rights": "yes", "pays": pays, "minutes": minutes or "no_limit"}
 
 
 def foreign_card(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
@@ -325,12 +331,13 @@ def change(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
 def withdrawal(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     """R17, R35: the two grounds, and what must be done first. Whether to withdraw is a person's judgement."""
     ground = given["ground"]
-    asks = {"misuse": ["holder_knew"], "changed": ["conditions_still_met"]}.get(ground, [])
+    asks = {"misuse": ["holder_knew"], "changed": ["conditions_still_met"], "wrong_from_start": ["invalid_by_law"]}.get(ground, [])
     waits = _missing(given, *asks)
     if waits:
         return waits
     path = {"misuse": "section_8", "changed": "section_8", "wrong_from_start": "section_35"}.get(ground, "none")
-    checks = (("no_ground", path == "none"), ("conditions_still_met", ground == "changed" and given["conditions_still_met"]), ("not_heard", not given["heard"]))
+    checks = (("no_ground", path == "none"), ("conditions_still_met", ground == "changed" and given["conditions_still_met"]),
+              ("not_invalid", ground == "wrong_from_start" and not given["invalid_by_law"]), ("not_heard", not given["heard"]))
     stops = [name for name, stop in checks if stop]
     return {"path": path, "may_decide": not stops, "stops": stops, "warnings": ["holder_did_not_know"] if ground == "misuse" and not given["holder_knew"] else []}
 
@@ -361,9 +368,9 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     parts = ("names_decision", "says_what_to_change", "signed")
     missing = [n for n in parts if not given[n]]
     sent = _day(given["sent"])
-    if sent <= _working_day(_day(given["arrived"]) + timedelta(weeks=_number(basis, "complaint"))):
-        return {"in_time": True, "next": "look_again", "missing_parts": missing}
     too_old = sent > _months(_day(given["decided"]), 12 * _number(basis, "latest_complaint"))
+    if sent <= _working_day(_day(given["arrived"]) + timedelta(weeks=_number(basis, "complaint"))):
+        return {"in_time": True, "next": "person_judges" if too_old else "look_again", "missing_parts": missing}   # the letter came very late
     return {"in_time": False, "next": "not_as_a_complaint" if too_old else "person_judges", "missing_parts": missing}
 
 
@@ -386,9 +393,15 @@ def second_look(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
     return {name: row[name] for name in ("next", "copy_to_applicant", "tell_about_costs")}
 
 
+def board_decision(basis: Mapping[str, Any], given: Mapping[str, Any]) -> Answer:
+    """R40: what follows from the answer of the body that decides the complaint."""
+    row = _rows(basis, "board_decisions")[given["board_answer"]]
+    return {name: row[name] for name in ("next", "tell_about_costs", "tell_about_ombud")}
+
+
 KINDS: dict[str, Callable[[Mapping[str, Any], Mapping[str, Any]], Answer]] = {
     f.__name__: f for f in (track, kommune, signer, papers, follow_up, ask_doctor, other_kommune, licence, ready, refusal, duration, decision, letters, serial, issue,
-                            register, parking, foreign_card, renewal, change, withdrawal, pause, deadline, complaint, complaint_body, handler, second_look)}
+                            register, parking, foreign_card, renewal, change, withdrawal, pause, deadline, complaint, complaint_body, handler, second_look, board_decision)}
 
 
 def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> Answer:

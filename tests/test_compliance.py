@@ -202,6 +202,22 @@ def test_the_report_counts_transactions_and_says_which_rules_were_never_used(log
     assert system["requirements"]["total"] == len(KINDERGARTEN["requirements"]) and all(r["tests"] or r["ask"] for r in system["rules"])
 
 
+def test_a_rule_still_to_come_is_told_until_a_later_record_answers_it(log: list[dict]):
+    first = copy.deepcopy(log[0])
+    rule = next(e for e in first["rules"] if e["result"] == "not_relevant")
+    rule.update(result="waiting", reason="Ikke gjort ennå.")
+    first = compliance.seal(first, None)
+    files = [whole(KINDERGARTEN)]
+    open_ = compliance.report(files, [first])["systems"][0]
+    assert open_["grades"] == {"shown": 1, "not_shown": 0, "breach": 0} and open_["waiting"] == [{"id": first["id"], "rule": rule["rule"]}]
+    assert {r["rule"]: r["used"] for r in open_["rules"]}[rule["rule"]] == 0 and "Dette gjenstår" in compliance.as_html(compliance.report(files, [first]), files)
+    unsaid = copy.deepcopy(first)
+    next(e for e in unsaid["rules"] if e["result"] == "waiting").pop("reason")
+    assert compliance.check_record(files[0], compliance.seal(unsaid, None))   # the reason is asked for
+    later = lambda result: {"id": first["id"], "rules": [{"rule": rule["rule"], "result": result}]}   # noqa: E731
+    assert compliance.still_waiting([first, later("not_relevant")]) and not compliance.still_waiting([first, later("applied")]) and not compliance.still_waiting([first, later("sent_to_person")])
+
+
 def test_a_record_taken_out_of_the_log_is_seen(log: list[dict]):
     assert compliance.report([whole(KINDERGARTEN)], log[1:])["systems"][0]["findings"] == {"out_of_order": 1}
 

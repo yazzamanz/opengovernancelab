@@ -79,7 +79,7 @@ def rights(given: Mapping[str, Any]) -> dict[str, Any]:
         "norwegian": "all", "lawful_and_lives_here": "all", "eea_lawful": "all", "permit_pending": "all", "trafficking_reflection_period": "all",
         "lawful_not_living_here": "money_and_housing_for_a_while", "eea_first_months_not_living_here": "money_and_housing_for_a_while",
         "state_reception": "advice", "no_lawful_stay": "emergency_only_for_a_short_time",
-        "moved_without_agreement": "may_be_referred_back",
+        "moved_without_agreement": "may_be_referred_back", "permit_granted_left_reception": "may_be_referred_back",
     }.get(given["status"])
     plain = given["status"] in ("norwegian", "lawful_and_lives_here") and given["shown_likely"]
     return {"services": services, "goes_to": "system" if plain else "person"}
@@ -89,11 +89,11 @@ def meeting(given: Mapping[str, Any]) -> dict[str, Any]:
     """R07: how people are met."""
     what = given["what"]
     if what == "home_visit":
-        return {"allowed": given["applicant_agrees"]}
+        return {"allowed": bool(given.get("applicant_agrees"))}
     if what in ("child_interprets", "private_talk_where_others_hear"):
         return {"allowed": False}
     if what == "banned_from_the_office":
-        return {"allowed": given["warned_first"] and given["other_way_to_get_help"]}
+        return {"allowed": bool(given.get("warned_first") and given.get("other_way_to_get_help"))}
     raise ValueError(f"no rule for {what}")
 
 
@@ -101,9 +101,9 @@ def meeting(given: Mapping[str, Any]) -> dict[str, Any]:
 
 def ask_for(given: Mapping[str, Any]) -> dict[str, Any]:
     """R08: only what is needed here, with the reason. A bank statement is the last way out, and lines may be struck over."""
-    allowed = given["needed_in_this_case"] and given["told_why"]
+    allowed = bool(given.get("needed_in_this_case") and given.get("told_why"))
     if given["what"] == "bank_statement":
-        allowed = allowed and not given["can_be_shown_otherwise"] and given["may_strike_out"]
+        allowed = allowed and given.get("can_be_shown_otherwise") is False and bool(given.get("may_strike_out"))
     return {"allowed": allowed}
 
 
@@ -141,6 +141,8 @@ def hearing(given: Mapping[str, Any]) -> dict[str, Any]:
         must.append("spouse")
     if given.get("young_party_age") is not None and given["young_party_age"] >= 15 and not given.get("young_party_heard"):   # V5
         must.append("young_party")
+    if given.get("young_party_age") is not None and given["young_party_age"] < 15 and not given.get("young_party_view_asked"):
+        must.append("young_party_view")
     return {"must_be_heard": must, "may_be_decided": not must}
 
 
@@ -238,7 +240,7 @@ def form(given: Mapping[str, Any]) -> dict[str, Any]:
         "loan": ["has_money_that_is_locked_now", "able_to_pay_back", "interest_in_decision", "due_dates_in_decision"],
         "deposit_loan": ["able_to_pay_back", "interest_in_decision", "due_dates_in_decision"],
         "deposit_guarantee": ["able_to_pay_back", "terms_in_decision", "applicant_knows_landlord_learns_of_nav"],
-        "goods": ["concrete_signs_money_is_used_otherwise", "least_exposing_way"],
+        "goods": ["condition_set_under_section_20", "concrete_signs_money_is_used_otherwise", "least_exposing_way"],
     }[given["form"]]
     missing = [n for n in needed if n not in given["in_place"]]
     return {"may_be_decided": not missing, "missing": missing}
@@ -266,9 +268,20 @@ def ready(given: Mapping[str, Any]) -> dict[str, Any]:
     return {"may_be_decided": not missing and not unanswered, "missing": missing, "unanswered": unanswered}
 
 
+def amount(given: Mapping[str, Any]) -> dict[str, Any]:
+    """R41: the sum of what a person has accepted, so that the applicant can follow it. It never proposes an amount."""
+    paid = given["emergency_paid"]
+    if paid and given["deduct_emergency"] is None:
+        return {"amount": None, "for_judgement_first": ["emergency_paid"], "goes_to": "person"}
+    total = sum(i["amount"] for i in given["accepted"]) - sum(i["amount"] for i in given["counted_income"]) - (paid if given["deduct_emergency"] else 0)
+    return {"amount": round(max(0, total), 2), "for_judgement_first": [], "goes_to": "person"}
+
+
 def letter(given: Mapping[str, Any]) -> dict[str, Any]:
     """R29: what the letter must say."""
-    needed = ["answer_to_each_item", "rules", "facts", "reasons", "how_to_complain", "see_the_documents"]
+    needed = ["answer_to_each_item", "rules", "facts", "reasons", "how_to_complain", "see_the_documents", "appeal_body", "deadline_to_complain"]
+    if given.get("takes_something_away"):
+        needed.append("may_ask_to_wait")
     if given["result"] != "refused":
         needed += ["how_the_amount_was_set", "period_and_payment_day"]
     if given["result"] != "granted":
@@ -302,12 +315,10 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, A
     """R31: in time, late or too late. Late goes to a person, who should ask for little. After a year it is no longer a complaint."""
     if given["decided_on"] is None:   # nobody can say whether a year has gone
         return {"in_time": None, "handled_as": "a_person_decides"}
-    sent = date.fromisoformat(given["sent_on"])
-    if sent > _add_months(date.fromisoformat(given["decided_on"]), 12):
-        return {"in_time": False, "handled_as": "wish_to_change_an_old_decision"}
-    if given["letter_came_on"] is None:   # nobody knows when the time began
-        return {"in_time": None, "handled_as": "a_person_decides"}
-    in_time = given["sent_on"] <= max(deadline(basis, "complain", given["letter_came_on"])["by"], given.get("extended_to") or "")
+    came = given["letter_came_on"]   # None: nobody knows when the time began
+    in_time = None if came is None else given["sent_on"] <= max(deadline(basis, "complain", came)["by"], given.get("extended_to") or "")
+    if date.fromisoformat(given["sent_on"]) > _add_months(date.fromisoformat(given["decided_on"]), 12):
+        return {"in_time": in_time, "handled_as": "a_person_decides" if in_time else "wish_to_change_an_old_decision"}   # the letter came very late
     return {"in_time": in_time, "handled_as": "complaint" if in_time else "a_person_decides"}
 
 
@@ -349,11 +360,11 @@ def share(given: Mapping[str, Any]) -> dict[str, Any]:
     """R38: who may see or get what. Nobody outside learns even that there is a case, unless there is a ground."""
     to = given["to"]
     if to == "employee":
-        return {"allowed": given["needs_it_for_the_work"]}
+        return {"allowed": bool(given.get("needs_it_for_the_work"))}
     if to in ("family", "landlord", "press"):
-        return {"allowed": given["applicant_agrees"]}
+        return {"allowed": bool(given.get("applicant_agrees"))}
     if to in ("police", "correctional_service", "other_public_body"):
-        return {"allowed": True} if given["applicant_agrees"] else {"goes_to": "person"}
+        return {"allowed": True} if given.get("applicant_agrees") else {"goes_to": "person"}
     raise ValueError(f"no rule for {to}")
 
 
@@ -374,7 +385,7 @@ def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> dict[str, Any]:
         "contact": contact, "queue": queue, "refusal_reason": refusal_reason, "kommune": kommune, "rights": rights, "meeting": meeting,
         "ask_for": ask_for, "missing_facts": missing_facts, "hearing": hearing, "household": household, "income": income, "expenses": expenses,
         "automatic": automatic, "language": language, "condition": condition, "breach": breach, "form": form, "payment": payment,
-        "ready": ready, "letter": letter, "after_complaint": after_complaint, "change": change, "pay_back": pay_back,
+        "ready": ready, "amount": amount, "letter": letter, "after_complaint": after_complaint, "change": change, "pay_back": pay_back,
         "claim_back": claim_back, "claim_ready": claim_ready, "share": share, "child_welfare": child_welfare,
     }
     if kind not in by_kind:
