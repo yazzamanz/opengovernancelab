@@ -15,7 +15,7 @@ import pytest
 
 from node_script import run_node
 
-from ogl_publish import testgate
+from ogl_publish import english, testgate
 from test_portal_first_visit import CHROME, Quiet, needs_chrome
 
 FOLDER = Path(__file__).resolve().parents[1] / "site" / "velkommen"
@@ -152,3 +152,10 @@ def test_a_report_carries_the_page_the_picture_and_the_filters_the_reader_sees_a
     # The privacy statement names what goes along.
     told = re.search(r'\["view", "([^"]+)"\]', (site / "portal/src/privacy.js").read_text("utf-8"))[1]
     assert all(word in told for word in ("bildet", "raden", "kommunen", "tiden", "filtrene", "størrelsen på vinduet", "ord du har søkt med, ikke med"))
+
+
+def test_where_the_reader_stands_is_said_in_english_on_the_english_page():
+    site = FOLDER.parent / "tvilling"
+    page = english.script((site / "src/om.js").read_text("utf-8"), english.read(site)["text"])
+    stands = page[page.index("function standsAt() {"):page.index("function feedback() {")]
+    assert '"the picture «"' in stands and '"window "' in stands and not re.search(r'"(?:bildet|vindu|åpnet|filter:)', stands)
