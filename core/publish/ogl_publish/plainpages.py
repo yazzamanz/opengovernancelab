@@ -1821,12 +1821,16 @@ def _project(pages: _Pages) -> None:
     repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
         p("Dette er ", a(repo, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
-        p("Skrevet av KI (Claude Opus 5.6, 29.12.2026). Ikke validert. «Jeg» i teksten er KI-en."),
+        p("Skrevet av KI (Claude Opus 5.6, 1.1.2027). Ikke validert. «Jeg» i teksten er KI-en."),
         p("Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("I januar 2026 så Jan Eivind hvor stor kraft det er i KI, og begynte å spørre seg hva den kan gjøre for et bedre samfunn. "
           "Han opplevde at verken samfunnsdebatten eller flinke eksperter snakket nok om hvordan teknologien kan brukes til det beste for alle. Portalen er et eksempel å snakke ut fra."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
           "Den er gratis for alle."),
+        p("Vi mener at et samfunn har ansvar for at alle har det de trenger for å leve: helse, mat, tak over hodet, energi og grunnleggende infrastruktur. Vi kaller det gulvet. "
+          "At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen. "
+          "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om. Derfor skal alle kunne foreslå, og alle skal kunne prøve ut egne framtider i SIM Norge. "
+          "Modellene bygger på antakelser og kan ta feil. Svakhetene skal stå tydelig."),
         p("Portalen er litt politisk. Kall det et ingeniørinnspill i politikken, med et teknokratisk blikk på demokratiet. Vi begynner med de grunnleggende behovene og tjenestene. "
           "Det er en mening om hvordan et demokrati kan ordnes, og du møter den særlig i spillet SIM Norge og i forslagene fra KI, som er merket. "
           "Resten bygger på kilder du kan åpne. Også der har KI valgt ut, koblet sammen og oppsummert. KIs egne tekster og vurderinger skal være merket."),

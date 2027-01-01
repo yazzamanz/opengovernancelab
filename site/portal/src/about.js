@@ -2,7 +2,7 @@
 // Told in the first person by the AI that leads the work, as the owner asked on 26 Dec 2026, and marked as AI's words at the top.
 // ogl_publish.plainpages has a shorter form of it for readers without scripts (les/om-prosjektet.html): what changes here changes there.
 // The model is named in that mark only (AGENTS.md, rule 4). The story names no model and no maker: the owner found that it read like marketing.
-const ABOUT_TEXT = { written: "2026-12-29", model: "Claude Opus 5.6" };
+const ABOUT_TEXT = { written: "2027-01-01", model: "Claude Opus 5.6" };
 async function projectView() {
   const movedOn = pageWatch();
   const body = await api("/build").catch(() => null);
@@ -22,6 +22,10 @@ async function projectView() {
     part("SimCity for demokratiet",
       el("p", {}, "Ideen er Jan Eivinds. I SimCity ser du hva som skjer med byen når du endrer noe. Han vil gi demokratiet noe som ligner: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt."),
       el("p", {}, "Portalen er den første delen. Den het Lovgraf Norge da vi begynte. Den er gratis for alle. Vi vil vise hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere.")),
+    part("Et gulv for alle",
+      el("p", {}, "Vi mener at et samfunn har ansvar for at alle har det de trenger for å leve: helse, mat, tak over hodet, energi og grunnleggende infrastruktur. Vi kaller det gulvet."),
+      el("p", {}, el("strong", {}, "At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen.")),
+      el("p", {}, "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om. Derfor skal alle kunne foreslå, og alle skal kunne prøve ut egne framtider i ", link("simnorge/gulvet", "SIM Norge"), ". Modellene bygger på antakelser og kan ta feil. Svakhetene skal stå tydelig.")),
     part("Portalen har også en mening",
       el("p", {}, "Portalen er litt politisk. Den beskriver en retning: et samfunn som tar i bruk ny teknologi for å forme seg selv. Kall det et ingeniørinnspill i politikken. Jan Eivind ser på samfunnet slik en ingeniør og arkitekt for store IT-løsninger gjør, og det gir et teknokratisk blikk på demokratiet."),
       el("p", {}, "Derfor begynner vi med de grunnleggende behovene. Det viktigste er at kjernefunksjonene i samfunnet henger sammen, og at alle får de grunnleggende tjenestene på en så god måte som mulig."),
