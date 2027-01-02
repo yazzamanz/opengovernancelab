@@ -73,9 +73,11 @@ def _line(kind: str, id_: str, record: Mapping[str, Any], rest: Mapping[str, Any
 
 def basis_lines(basis: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The basis as lines for the file of drafts. The first says how many entries each part in ``EACH`` has, so that a lost line is seen."""
-    id_, parts = basis["service_type"], {k: v for k, v in basis.items() if k not in ("service_type", *MARKS)}
+    id_, parts = basis["service_type"], {k: v for k, v in basis.items() if k not in ("service_type", *MARKS, "edited_on")}
     start = "build-basis-" + id_.removeprefix(PREFIX)
     lines = [_line(BASIS, start, basis, {"service_type": id_, "part": "parts", "content": {p: len(parts[p]) if p in EACH else None for p in parts}})]
+    if "edited_on" in basis:
+        lines[0]["edited_on"] = basis["edited_on"]
     for part, content in parts.items():
         entries = [(f"{start}-{part}-{n}", c) for n, c in enumerate(content, 1)] if part in EACH else [(f"{start}-{part}", content)]
         lines += [_line(BASIS, name, basis, {"service_type": id_, "part": part, "content": c}) for name, c in entries]
@@ -109,7 +111,11 @@ def bases_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
         by_part.pop("parts", None)
         if holds is None or set(by_part) - set(holds) or any(len(by_part.get(p, [])) != (1 if n is None else n) for p, n in holds.items()):
             raise ValueError(f"{id_}: a line is missing, or one is there that the first line does not count")
-        found[id_] = {"service_type": id_, **{k: first[k] for k in MARKS},
+        # One mark stands for the whole basis, so it says the latest day AI changed any of its lines.
+        edited = [line["edited_on"] for line in of_it if "edited_on" in line]
+        if any(not _DATE.match(str(day)) or day <= first["written_on"] for day in edited):
+            raise ValueError(f"{id_}: edited_on is a day after the basis was written")
+        found[id_] = {"service_type": id_, **{k: first[k] for k in MARKS}, **({"edited_on": max(edited)} if edited else {}),
                       **{p: by_part[p][0] if n is None else by_part.get(p, []) for p, n in holds.items()}}
     return found
 

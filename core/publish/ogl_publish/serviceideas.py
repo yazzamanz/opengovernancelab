@@ -46,7 +46,7 @@ def _day(text: Any) -> bool:
 
 def check(idea: Mapping[str, Any], sources: Sources, areas: Collection[str]) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for an idea that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    if set(idea) != FIELDS or not isinstance(idea["areas"], list) or not isinstance(idea["law"], list) or not isinstance(idea["examples"], list) or not isinstance(idea["needs_new_law"], bool):
+    if set(idea) - {"edited_on"} != FIELDS or not isinstance(idea["areas"], list) or not isinstance(idea["law"], list) or not isinstance(idea["examples"], list) or not isinstance(idea["needs_new_law"], bool):
         return None, ["idea_not_read"]   # a text in a field nothing checks would pass unread
     reasons: list[str] = []
     said = [idea["title"], idea["gives"], idea["costs"]]
@@ -74,9 +74,9 @@ def check(idea: Mapping[str, Any], sources: Sources, areas: Collection[str]) -> 
     if reasons:
         return None, list(dict.fromkeys(reasons))
     return {k: idea[k] for k in ("id", "written_on", "generated_by", "review_status", "areas", "way", "title", "gives", "costs", "needs_new_law", "examples")} | {
-        "law": law, "mark": mark("proposal", idea["generated_by"], idea["written_on"])}, []
+        "edited_on": idea.get("edited_on"), "law": law, "mark": mark("proposal", idea["generated_by"], idea["written_on"], idea.get("edited_on"))}, []
 
 
 def marked(row: Mapping[str, Any]) -> bool:
     return bool(row["generated_by"].get("model") and row["generated_by"].get("version") and row["review_status"] == REVIEW_STATUS
-                and row["mark"] == mark("proposal", row["generated_by"], row["written_on"]))
+                and row["mark"] == mark("proposal", row["generated_by"], row["written_on"], row["edited_on"]))

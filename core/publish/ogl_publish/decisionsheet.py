@@ -270,7 +270,7 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
         return [("marking", "not an object")]
     if faults := marking_faults(sheet):
         return [("marking", ", ".join(faults))]
-    if set(sheet) != FIELDS:
+    if set(sheet) - {"edited_on"} != FIELDS:
         extra, missing = sorted(set(sheet) - FIELDS), sorted(FIELDS - set(sheet))
         return [("form", "; ".join([*(f"the format has no field {k!r}" for k in extra), *(f"lacks {k}" for k in missing)]))]
     facts, out = sheet["facts"], []
@@ -467,7 +467,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     made_by = {k: sheet["generated_by"][k] for k in ("model", "version")}
     by = sheet["decide_by"]
     return {"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "written_on": sheet["written_on"],
-            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"], "instead_of": sheet["instead_of"],
+            "generated_by": made_by, "review_status": REVIEW_STATUS, "edited_on": sheet.get("edited_on"), "mark": mark("proposal", made_by, sheet["written_on"], sheet.get("edited_on")), "question": sheet["question"], "instead_of": sheet["instead_of"],
             "headline": said(sheet["headline"]),
             "who_decides": said(sheet["who_decides"]), "decide_by": None if by is None else {"date": by["date"], "statement": said(by["statement"])},
             "why_now": [said(s) for s in sheet["why_now"]], "as_today": option(sheet["as_today"]), "options": [option(o) for o in sheet["options"]],

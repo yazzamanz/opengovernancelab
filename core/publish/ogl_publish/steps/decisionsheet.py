@@ -16,7 +16,7 @@ from ..build import Build
 from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, grounds_now, statements
 from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..tables import Column, Table
-from .modeltext import INPUT, drafts_of, sources_of
+from .modeltext import EDITED_ON, INPUT, drafts_of, sources_of
 from .servicecosts import COSTS
 
 DECISION_SHEET = Table(
@@ -31,6 +31,7 @@ DECISION_SHEET = Table(
         Column("written_on", nullable=False, description="the day the model wrote the sheet (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+        EDITED_ON,
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
         Column("question", nullable=False, description="the decision as a question"),
         Column("instead_of", description="the title of the matter in the kommune's summary that is about the same, so that a page shows it once; null when there is none"),
@@ -73,7 +74,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         row, reasons = check(sheet, sources, tables, areas)
         if row is None:
             refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons,
-                            "question": sheet["question"], "mark": mark("proposal", sheet["generated_by"], sheet["written_on"]), "now": grounds_now(sheet, tables)})
+                            "question": sheet["question"], "mark": mark("proposal", sheet["generated_by"], sheet["written_on"], sheet.get("edited_on")), "now": grounds_now(sheet, tables)})
         else:
             rows.append(row)
     for rule, words in RULES.items():
@@ -86,7 +87,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     # What was written is read again, apart from the code that let it in.
     build.check_none("decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
-                                                    and r["mark"] == mark("proposal", r["generated_by"], r["written_on"]))])
+                                                    and r["mark"] == mark("proposal", r["generated_by"], r["written_on"], r["edited_on"]))])
     build.check_none("decision sheet: every row sets as today and the others against the same points",
                      [r["id"] for r in rows if len(r["options"]) < FEWEST_OPTIONS or any(tuple(o["points"]) != POINTS for o in (r["as_today"], *r["options"]))])
     build.check_none("decision sheet: every claim of a row leads to a section, an address or a figure of the build", [r["id"] for r in rows if not _all_lead_somewhere(r)])

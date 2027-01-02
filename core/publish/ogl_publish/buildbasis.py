@@ -413,7 +413,7 @@ def _log(data: Mapping[str, Any]) -> list[str]:
 
 def _wrote(rows: list[Mapping[str, Any]]) -> str:
     """The models that wrote the rows, each with its version and the day."""
-    return "; ".join(sorted({f"{r['generated_by']['model']} {r['generated_by']['version']}, {day_nb(r['written_on'])}" for r in rows}))
+    return "; ".join(sorted({f"{r['generated_by']['model']} {r['generated_by']['version']}, {day_nb(r['written_on'])}" + (f", endret av KI {day_nb(r['edited_on'])}" if r.get("edited_on") else "") for r in rows}))
 
 
 def brief(data: Mapping[str, Any]) -> str:

@@ -18,7 +18,7 @@ from ..modeltext import REVIEW_STATUS, mark, marking_faults
 from ..rulefaults import place_key, stands_in
 from ..tables import Column, Table
 from .ministries import BUDGET, SSB
-from .modeltext import INPUT as DRAFTS
+from .modeltext import EDITED_ON, INPUT as DRAFTS
 from .modeltext import MARKS_HELD_BY, drafts_of, sources_of
 from .pastyear import CONSTITUTION
 
@@ -51,7 +51,6 @@ SIMULATOR_FISH = Table(
     columns=(Column("stock", nullable=False), Column("title", nullable=False), Column("publisher", nullable=False), Column("url", nullable=False), Column("read_on", nullable=False), Column("safe", "integer", nullable=False), Column("danger", "integer", nullable=False),
              Column("death", "real", nullable=False), *(Column(c, "json", nullable=False) for c in ("weight", "mature", "caught", "start", "young")), Column("usual", "integer", nullable=False), Column("landed_2025", "integer", nullable=False),
              Column("rule", "json", nullable=False, description="the pressure the agreed rule allows for the size of the stock, in numbers and words, with its source"), Column("quotas", "json", nullable=False), Column("young_next", "json", nullable=False), Column("error", "json", nullable=False, description="how far off the model is for 2009 to 2026 when fitted to the years before")))
-EDITED_ON = Column("edited_on", description="null, or the day AI changed some of the text after it was written (YYYY-MM-DD); the mark says it too")
 SIMULATOR_ASSUMPTION = Table(
     name=simulator.ASSUMPTION, sources=(DRAFTS,),
     description="What SIM Norge takes for granted where no source has a figure, written by a language model with its reason. Not reviewed by anyone.",
