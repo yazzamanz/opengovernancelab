@@ -35,7 +35,9 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from ogl_ontology.ids import lov_id_from_any, resolve_legal_ref
-from ogl_ontology.ids.resolve_legal_ref import current_laws
+from ogl_ontology.ids.citation import law_names
+from ogl_ontology.ids.pack import laws_of_pack
+from ogl_ontology.ids.resolve_legal_ref import Names
 
 LINK_TYPE = "HAR_LOVHJEMMEL"
 TARGET_STATUSES = ("current", "not_in_current_pack", "unverified", "unresolved")
@@ -61,6 +63,7 @@ class PackSectionIndex:
         self._folders: dict[str, str] = {}
         self._groups: dict[str, dict[str, list[dict[str, Any]]]] = {}
         self._members: dict[str, str] | None = None
+        self._names: Names | None = None
         self._cache: dict[str, dict[str, list[str]] | None] = {}
         self._titles: dict[str, str | None] = {}
 
@@ -82,11 +85,15 @@ class PackSectionIndex:
         return self._member_for(lov_id)
 
     def laws(self) -> dict[str, str | None]:
-        """The laws of this pack, with the ELI Lovdata states for those the pinned list knows. The pinned list is from one day in December 2026: on
-        1 January 2027 five laws in it were repealed, and links to them were still called current."""
+        """The laws of this pack, with the ELI Lovdata states in the header of each (issue #1589)."""
         self._member_for("")
-        pinned = {lov_id: eli for lov_id, eli in current_laws().items() if self._member_for(lov_id) or self._member_for(lov_id.removesuffix("-0"))}
-        return {**{lov_id: None for lov_id in self._members or ()}, **pinned}
+        return {**{lov_id: None for lov_id in self._members or ()}, **laws_of_pack(self.laws_pack)[0]}
+
+    def names(self) -> Names:
+        """The names each law of this pack may be cited by, for ``resolve_legal_ref``."""
+        if self._names is None:
+            self._names = law_names(laws_of_pack(self.laws_pack)[1])
+        return self._names
 
     def preload(self, lov_ids: Iterable[str]) -> None:
         """Read the files of these documents in one pass over the pack. Opening the pack once per document is slow."""

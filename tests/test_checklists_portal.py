@@ -105,6 +105,13 @@ def test_a_section_with_no_rule_in_it_is_told_as_empty(tmp_path: Path, words):
     assert step.Places(build, {LAW}).find(place(LAW, "1"))[0] == "no_text"
 
 
+def test_a_law_is_read_by_the_name_it_has_in_the_build(tmp_path: Path):
+    """Issue #1589: a law newer than the list in the repository is named in the build, and in no list."""
+    build = built(tmp_path)
+    build._rows["document"] = [dict(d, title="Lov om ny prøving (nyprøvingsloven)", short_title="Nyprøvingsloven") if d["id"] == LAW else d for d in build.rows("document")]
+    assert step.Places(build, {LAW}).section_of("nyprøvingsloven § 1") == S1
+
+
 def test_a_ledd_is_only_missed_where_the_ledd_are_counted(tmp_path: Path):
     build = built(tmp_path)
     for counted, state in ((0, "in_build"), (2, "no_such_ledd"), (3, "in_build")):

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from ogl_ontology.ids import resolve_legal_ref
 from ogl_ontology.links import LINK_TYPE, PackSectionIndex, link_id, resolve_asserted_link, resolve_asserted_links
 from ogl_ontology.links.asserted import TARGET_STATUSES, summarise
 
@@ -183,13 +184,42 @@ def test_pack_index_reads_section_ids_from_the_real_law_graph():
     assert got["to"] == f"section:{HOL}:kapittel-3-paragraf-1"
 
 
-def test_the_laws_in_force_are_those_of_the_pack_and_not_of_the_pinned_list(tmp_path):
-    """Petroleumsskatteloven is in the list from December 2026 and was repealed on 1 January 2027; a law newer than the list is in no list."""
+def pack_of(tmp_path, **heads):
+    """A pack with one file per ``nl_<date>_<number>``: the header of each as given."""
     pack = tmp_path / "laws.tar.bz2"
     with tarfile.open(pack, "w:bz2") as archive:
-        for name in ("nl/nl-20110624-030.xml", "nl/nl-20270105-001.xml", "nl/nl-18140517-000.xml"):
-            archive.addfile(tarfile.TarInfo(name), io.BytesIO())
-    laws = PackSectionIndex(pack).laws()
-    assert laws[HOL] == "https://lovdata.no/eli/lov/2011/06/24/30" and laws["2027-01-05-1"] is None and "1975-06-13-35" not in laws
+        for name, head in heads.items():
+            member = tarfile.TarInfo("nl/" + name.replace("_", "-") + ".xml")
+            member.size = len(head.encode())
+            archive.addfile(member, io.BytesIO(head.encode()))
+    return pack
+
+
+def head(lov_id, title, eli):
+    return f'<header><dd class="dokid">NL/lov/{lov_id}</dd><dd class="title">{title}</dd><dd class="eli">/eli/lov/{eli}</dd></header>'
+
+
+@pytest.fixture
+def newer_pack(tmp_path):
+    """Lovdata's pack some day after the list in the repository: one law is new, and petroleumsskatteloven is gone."""
+    return pack_of(tmp_path, nl_20110624_030=head(HOL, "Lov om kommunale helse- og omsorgstjenester m.m. (helse- og omsorgstjenesteloven)", "2011/06/24/30"),
+                   nl_20270105_001=head("2027-01-05-1", "Lov om prøving (prøvingsloven)", "2027/01/05/01"), nl_18140517_000="")
+
+
+def test_a_law_in_the_pack_and_in_no_list_is_found_by_its_name(newer_pack):
+    """Issue #1589. The same for a law that is in the list and not in the pack: it is not called current."""
+    from ogl_ontology.groups import _legal
+    index = PackSectionIndex(newer_pack)
+    assert resolve_legal_ref("prøvingsloven kapittel 1")["status"] == "unparsed"
+    found = _legal("prøvingsloven kapittel 1", index, None)
+    assert (found["document"], found["eli"]) == ("law:2027-01-05-1", "https://lovdata.no/eli/lov/2027/01/05/01") and found["status"] != "not_in_current_pack"
+    assert resolve_legal_ref("barnehageloven § 1")["status"] == "resolved"
+    assert _legal("lov 17. juni 2005 nr. 64 § 1", index, None)["status"] == "not_in_current_pack"
+
+
+def test_the_laws_in_force_are_those_of_the_pack_and_not_of_the_pinned_list(newer_pack):
+    """Petroleumsskatteloven was in the list of December 2026 and was repealed on 1 January 2027; a law newer than the list is in no list."""
+    laws = PackSectionIndex(newer_pack).laws()
+    assert laws[HOL] == "https://lovdata.no/eli/lov/2011/06/24/30" and laws["2027-01-05-1"] == "https://lovdata.no/eli/lov/2027/01/05/01" and laws["1814-05-17"] is None and "1975-06-13-35" not in laws
     got = resolve_asserted_links([source_link("https://lovdata.no/dokument/NL/lov/1975-06-13-35")], FakeIndex(INDEX), laws)[0]
     assert (got["to"], got["target_status"]) == ("law:1975-06-13-35", "not_in_current_pack")

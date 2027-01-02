@@ -1,5 +1,5 @@
 {
-"law_count": 781,
+"law_count": 738,
 "laws": {
 "1687-04-15": "https://lovdata.no/eli/lov/1687/04/15/0",
 "1741-02-17": "https://lovdata.no/eli/lov/1741/02/17/0",
@@ -50,7 +50,6 @@
 "1932-05-27-2": "https://lovdata.no/eli/lov/1932/05/27/02",
 "1932-05-27-3": "https://lovdata.no/eli/lov/1932/05/27/03",
 "1932-06-17-6": "https://lovdata.no/eli/lov/1932/06/17/06",
-"1933-05-19-11": "https://lovdata.no/eli/lov/1933/05/19/11",
 "1933-06-29-2": "https://lovdata.no/eli/lov/1933/06/29/02",
 "1933-11-07": "https://lovdata.no/eli/lov/1933/11/07/0",
 "1934-11-19": "https://lovdata.no/eli/lov/1934/11/19/0",
@@ -103,7 +102,6 @@
 "1958-03-28-4": "https://lovdata.no/eli/lov/1958/03/28/04",
 "1958-07-18-2": "https://lovdata.no/eli/lov/1958/07/18/02",
 "1958-12-12-10": "https://lovdata.no/eli/lov/1958/12/12/10",
-"1959-06-19-2": "https://lovdata.no/eli/lov/1959/06/19/02",
 "1959-10-23-3": "https://lovdata.no/eli/lov/1959/10/23/03",
 "1959-12-18-1": "https://lovdata.no/eli/lov/1959/12/18/01",
 "1961-02-03": "https://lovdata.no/eli/lov/1961/02/03/0",
@@ -158,9 +156,7 @@
 "1975-03-21-9": "https://lovdata.no/eli/lov/1975/03/21/09",
 "1975-06-06-29": "https://lovdata.no/eli/lov/1975/06/06/29",
 "1975-06-06-31": "https://lovdata.no/eli/lov/1975/06/06/31",
-"1975-06-13-35": "https://lovdata.no/eli/lov/1975/06/13/35",
 "1975-06-13-39": "https://lovdata.no/eli/lov/1975/06/13/39",
-"1975-12-12-59": "https://lovdata.no/eli/lov/1975/12/12/59",
 "1976-04-09-21": "https://lovdata.no/eli/lov/1976/04/09/21",
 "1976-06-11-79": "https://lovdata.no/eli/lov/1976/06/11/79",
 "1976-12-17-100": "https://lovdata.no/eli/lov/1976/12/17/100",
@@ -223,7 +219,6 @@
 "1990-05-18-11": "https://lovdata.no/eli/lov/1990/05/18/11",
 "1990-06-15-27": "https://lovdata.no/eli/lov/1990/06/15/27",
 "1990-06-29-50": "https://lovdata.no/eli/lov/1990/06/29/50",
-"1990-12-21-72": "https://lovdata.no/eli/lov/1990/12/21/72",
 "1991-07-04-45": "https://lovdata.no/eli/lov/1991/07/04/45",
 "1991-07-04-47": "https://lovdata.no/eli/lov/1991/07/04/47",
 "1991-07-20-67": "https://lovdata.no/eli/lov/1991/07/20/67",
@@ -592,12 +587,10 @@
 "2020-04-24-31": "https://lovdata.no/eli/lov/2020/04/24/31",
 "2020-04-24-32": "https://lovdata.no/eli/lov/2020/04/24/32",
 "2020-05-07-37": "https://lovdata.no/eli/lov/2020/05/07/37",
-"2020-05-07-38": "https://lovdata.no/eli/lov/2020/05/07/38",
 "2020-05-07-40": "https://lovdata.no/eli/lov/2020/05/07/40",
 "2020-05-12-41": "https://lovdata.no/eli/lov/2020/05/12/41",
 "2020-05-29-59": "https://lovdata.no/eli/lov/2020/05/29/59",
 "2020-06-19-77": "https://lovdata.no/eli/lov/2020/06/19/77",
-"2020-06-19-95": "https://lovdata.no/eli/lov/2020/06/19/95",
 "2020-06-23-110": "https://lovdata.no/eli/lov/2020/06/23/110",
 "2020-06-23-98": "https://lovdata.no/eli/lov/2020/06/23/98",
 "2020-06-23-99": "https://lovdata.no/eli/lov/2020/06/23/99",
@@ -656,11 +649,9 @@
 "2023-06-20-81": "https://lovdata.no/eli/lov/2023/06/20/81",
 "2023-11-24-84": "https://lovdata.no/eli/lov/2023/11/24/84",
 "2023-11-24-85": "https://lovdata.no/eli/lov/2023/11/24/85",
-"2023-12-20-104": "https://lovdata.no/eli/lov/2023/12/20/104",
 "2023-12-20-107": "https://lovdata.no/eli/lov/2023/12/20/107",
 "2023-12-20-108": "https://lovdata.no/eli/lov/2023/12/20/108",
 "2023-12-20-110": "https://lovdata.no/eli/lov/2023/12/20/110",
-"2023-12-20-96": "https://lovdata.no/eli/lov/2023/12/20/96",
 "2024-01-12-1": "https://lovdata.no/eli/lov/2024/01/12/01",
 "2024-01-12-2": "https://lovdata.no/eli/lov/2024/01/12/02",
 "2024-03-08-9": "https://lovdata.no/eli/lov/2024/03/08/09",
@@ -678,7 +669,6 @@
 "2024-12-13-76": "https://lovdata.no/eli/lov/2024/12/13/76",
 "2024-12-13-77": "https://lovdata.no/eli/lov/2024/12/13/77",
 "2024-12-20-96": "https://lovdata.no/eli/lov/2024/12/20/96",
-"2025-02-28-2": "https://lovdata.no/eli/lov/2025/02/28/02",
 "2025-03-28-4": "https://lovdata.no/eli/lov/2025/03/28/04",
 "2025-03-28-5": "https://lovdata.no/eli/lov/2025/03/28/05",
 "2025-04-10-8": "https://lovdata.no/eli/lov/2025/04/10/08",
@@ -698,14 +688,10 @@
 "2025-06-20-107": "https://lovdata.no/eli/lov/2025/06/20/107",
 "2025-06-20-111": "https://lovdata.no/eli/lov/2025/06/20/111",
 "2025-06-20-35": "https://lovdata.no/eli/lov/2025/06/20/35",
-"2025-06-20-38": "https://lovdata.no/eli/lov/2025/06/20/38",
-"2025-06-20-39": "https://lovdata.no/eli/lov/2025/06/20/39",
 "2025-06-20-40": "https://lovdata.no/eli/lov/2025/06/20/40",
 "2025-06-20-44": "https://lovdata.no/eli/lov/2025/06/20/44",
 "2025-06-20-57": "https://lovdata.no/eli/lov/2025/06/20/57",
 "2025-06-20-66": "https://lovdata.no/eli/lov/2025/06/20/66",
-"2025-06-20-75": "https://lovdata.no/eli/lov/2025/06/20/75",
-"2025-06-20-80": "https://lovdata.no/eli/lov/2025/06/20/80",
 "2025-06-20-81": "https://lovdata.no/eli/lov/2025/06/20/81",
 "2025-06-20-82": "https://lovdata.no/eli/lov/2025/06/20/82",
 "2025-06-20-83": "https://lovdata.no/eli/lov/2025/06/20/83",
@@ -718,73 +704,44 @@
 "2025-12-22-125": "https://lovdata.no/eli/lov/2025/12/22/125",
 "2025-12-22-128": "https://lovdata.no/eli/lov/2025/12/22/128",
 "2026-02-06-2": "https://lovdata.no/eli/lov/2026/02/06/02",
-"2026-02-06-3": "https://lovdata.no/eli/lov/2026/02/06/03",
 "2026-03-06-8": "https://lovdata.no/eli/lov/2026/03/06/08",
 "2026-04-10-12": "https://lovdata.no/eli/lov/2026/04/10/12",
-"2026-05-07-16": "https://lovdata.no/eli/lov/2026/05/07/16",
 "2026-05-12-18": "https://lovdata.no/eli/lov/2026/05/12/18",
 "2026-05-22-19": "https://lovdata.no/eli/lov/2026/05/22/19",
 "2026-05-29-20": "https://lovdata.no/eli/lov/2026/05/29/20",
 "2026-06-12-22": "https://lovdata.no/eli/lov/2026/06/12/22",
-"2026-06-12-23": "https://lovdata.no/eli/lov/2026/06/12/23",
 "2026-06-12-24": "https://lovdata.no/eli/lov/2026/06/12/24",
 "2026-06-12-25": "https://lovdata.no/eli/lov/2026/06/12/25",
-"2026-06-12-28": "https://lovdata.no/eli/lov/2026/06/12/28",
 "2026-06-19-33": "https://lovdata.no/eli/lov/2026/06/19/33",
 "2026-06-19-34": "https://lovdata.no/eli/lov/2026/06/19/34",
-"2026-06-19-35": "https://lovdata.no/eli/lov/2026/06/19/35",
 "2026-06-19-36": "https://lovdata.no/eli/lov/2026/06/19/36",
 "2026-06-19-38": "https://lovdata.no/eli/lov/2026/06/19/38",
 "2026-06-19-39": "https://lovdata.no/eli/lov/2026/06/19/39",
-"2026-06-19-40": "https://lovdata.no/eli/lov/2026/06/19/40",
 "2026-06-19-41": "https://lovdata.no/eli/lov/2026/06/19/41",
 "2026-06-19-45": "https://lovdata.no/eli/lov/2026/06/19/45",
-"2026-06-19-46": "https://lovdata.no/eli/lov/2026/06/19/46",
-"2026-06-19-47": "https://lovdata.no/eli/lov/2026/06/19/47",
-"2026-06-19-48": "https://lovdata.no/eli/lov/2026/06/19/48",
 "2026-06-19-50": "https://lovdata.no/eli/lov/2026/06/19/50",
-"2026-06-19-51": "https://lovdata.no/eli/lov/2026/06/19/51",
 "2026-06-19-52": "https://lovdata.no/eli/lov/2026/06/19/52",
 "2026-06-19-53": "https://lovdata.no/eli/lov/2026/06/19/53",
-"2026-06-19-55": "https://lovdata.no/eli/lov/2026/06/19/55",
 "2026-06-19-57": "https://lovdata.no/eli/lov/2026/06/19/57",
 "2026-06-19-62": "https://lovdata.no/eli/lov/2026/06/19/62",
 "2026-06-19-63": "https://lovdata.no/eli/lov/2026/06/19/63",
 "2026-06-23-64": "https://lovdata.no/eli/lov/2026/06/23/64",
-"2026-06-23-73": "https://lovdata.no/eli/lov/2026/06/23/73",
 "2026-06-23-75": "https://lovdata.no/eli/lov/2026/06/23/75",
 "2026-12-11-78": "https://lovdata.no/eli/lov/2026/12/11/78",
-"2026-12-18-79": "https://lovdata.no/eli/lov/2026/12/18/79",
-"2026-12-18-80": "https://lovdata.no/eli/lov/2026/12/18/80",
 "2026-12-18-81": "https://lovdata.no/eli/lov/2026/12/18/81",
 "2026-12-18-82": "https://lovdata.no/eli/lov/2026/12/18/82",
 "2026-12-18-83": "https://lovdata.no/eli/lov/2026/12/18/83",
-"2026-12-18-84": "https://lovdata.no/eli/lov/2026/12/18/84",
-"2026-12-18-85": "https://lovdata.no/eli/lov/2026/12/18/85",
-"2026-12-18-86": "https://lovdata.no/eli/lov/2026/12/18/86",
-"2026-12-18-87": "https://lovdata.no/eli/lov/2026/12/18/87",
 "2026-12-18-88": "https://lovdata.no/eli/lov/2026/12/18/88",
-"2026-12-18-89": "https://lovdata.no/eli/lov/2026/12/18/89",
-"2026-12-18-90": "https://lovdata.no/eli/lov/2026/12/18/90",
 "2026-12-18-91": "https://lovdata.no/eli/lov/2026/12/18/91",
-"2026-12-21-100": "https://lovdata.no/eli/lov/2026/12/21/100",
-"2026-12-21-101": "https://lovdata.no/eli/lov/2026/12/21/101",
 "2026-12-21-102": "https://lovdata.no/eli/lov/2026/12/21/102",
-"2026-12-21-104": "https://lovdata.no/eli/lov/2026/12/21/104",
 "2026-12-21-105": "https://lovdata.no/eli/lov/2026/12/21/105",
-"2026-12-21-106": "https://lovdata.no/eli/lov/2026/12/21/106",
-"2026-12-21-107": "https://lovdata.no/eli/lov/2026/12/21/107",
 "2026-12-21-108": "https://lovdata.no/eli/lov/2026/12/21/108",
 "2026-12-21-92": "https://lovdata.no/eli/lov/2026/12/21/92",
 "2026-12-21-93": "https://lovdata.no/eli/lov/2026/12/21/93",
-"2026-12-21-94": "https://lovdata.no/eli/lov/2026/12/21/94",
-"2026-12-21-95": "https://lovdata.no/eli/lov/2026/12/21/95",
-"2026-12-21-96": "https://lovdata.no/eli/lov/2026/12/21/96",
-"2026-12-21-98": "https://lovdata.no/eli/lov/2026/12/21/98",
-"2026-12-21-99": "https://lovdata.no/eli/lov/2026/12/21/99"
+"2026-12-21-94": "https://lovdata.no/eli/lov/2026/12/21/94"
 },
 "licence": "NLOD-2.0",
-"member_count": 782,
+"member_count": 739,
 "names": {
 "1687-04-15": {
 "short_title": "Norske Lov – NL",
@@ -981,10 +938,6 @@
 "1932-06-17-6": {
 "short_title": "Lov om kvalitetskontroll med landbruksvarer",
 "title": "Lov om kvalitetskontroll med landbruksvarer m.v."
-},
-"1933-05-19-11": {
-"short_title": "Særavgiftsloven",
-"title": "Lov om særavgifter (særavgiftsloven)"
 },
 "1933-06-29-2": {
 "short_title": "Lov om flagging på kommunale bygninger",
@@ -1193,10 +1146,6 @@
 "1958-12-12-10": {
 "short_title": "Yrkesskadetrygdloven",
 "title": "Lov om yrkesskadetrygd [yrkesskadetrygdloven]"
-},
-"1959-06-19-2": {
-"short_title": "Motorkjøretøy- og båtavgiftsloven",
-"title": "Lov om avgifter vedrørende motorkjøretøyer og båter (motorkjøretøy- og båtavgiftsloven)"
 },
 "1959-10-23-3": {
 "short_title": "Oreigningslova – orl",
@@ -1414,17 +1363,9 @@
 "short_title": "Fjellova – fjell",
 "title": "Lov om utnytting av rettar og lunnende m.m. i statsallmenningane (fjellova)"
 },
-"1975-06-13-35": {
-"short_title": "Petroleumsskatteloven – petrsktl",
-"title": "Lov om skattlegging av undersjøiske petroleumsforekomster mv. (petroleumsskatteloven)"
-},
 "1975-06-13-39": {
 "short_title": "Utleveringsloven – utlevl",
 "title": "Lov om utlevering av lovbrytere m.v. [utleveringsloven]"
-},
-"1975-12-12-59": {
-"short_title": "Dokumentavgiftsloven – dal",
-"title": "Lov om dokumentavgift (dokumentavgiftsloven)"
 },
 "1976-04-09-21": {
 "short_title": "Lov om nordisk miljøvernkonvensjon",
@@ -1544,7 +1485,7 @@
 },
 "1984-06-08-58": {
 "short_title": "Konkursloven – kkl",
-"title": "Lov om gjeldsforhandling og konkurs (konkursloven)"
+"title": "Lov om rekonstruksjonsforhandling og konkurs (konkursloven)"
 },
 "1984-06-08-59": {
 "short_title": "Dekningsloven – deknl",
@@ -1673,10 +1614,6 @@
 "1990-06-29-50": {
 "short_title": "Energiloven – enl",
 "title": "Lov om produksjon, omforming, overføring, omsetning, fordeling og bruk av energi m.m. (energiloven)"
-},
-"1990-12-21-72": {
-"short_title": "Lov om avgift på utslipp av CO2",
-"title": "Lov om avgift på utslipp av CO2 i petroleumsvirksomhet på kontinentalsokkelen"
 },
 "1991-07-04-45": {
 "short_title": "Husstandsfellesskapsloven – husfskl",
@@ -3150,10 +3087,6 @@
 "short_title": "Lov om medisinsk utstyr",
 "title": "Lov om medisinsk utstyr"
 },
-"2020-05-07-38": {
-"short_title": "Rekonstruksjonsloven",
-"title": "Midlertidig lov om rekonstruksjon for å avhjelpe økonomiske problemer som følge av utbrudd av covid-19 (rekonstruksjonsloven)"
-},
 "2020-05-07-40": {
 "short_title": "Bredbåndsutbyggingsloven",
 "title": "Lov om tilrettelegging for utbygging av høyhastighetsnett for elektronisk kommunikasjon (bredbåndsutbyggingsloven)"
@@ -3169,10 +3102,6 @@
 "2020-06-19-77": {
 "short_title": "Etterretningstjenesteloven",
 "title": "Lov om Etterretningstjenesten (etterretningstjenesteloven)"
-},
-"2020-06-19-95": {
-"short_title": "Lov om infrastruktur for alternativt drivstoff",
-"title": "Lov om infrastruktur for alternativt drivstoff"
 },
 "2020-06-23-110": {
 "short_title": "Lov om midl. kompensasjon ved nullsats for arbeidsgiveravgift",
@@ -3406,10 +3335,6 @@
 "short_title": "Militærpolitiloven",
 "title": "Lov om militær politimyndighet (militærpolitiloven)"
 },
-"2023-12-20-104": {
-"short_title": "Endringslov til lov om Statens pensjonsfond",
-"title": "Lov om endringer i lov om Statens pensjonsfond"
-},
 "2023-12-20-107": {
 "short_title": "Endringslov til tobakksskadeloven",
 "title": "Lov om endringer i tobakksskadeloven (strengere regulering av e-sigaretter)"
@@ -3421,10 +3346,6 @@
 "2023-12-20-110": {
 "short_title": "Endringslov til konfliktrådsloven, straffeloven mv",
 "title": "Lov om endringer i konfliktrådsloven, straffeloven og straffeprosessloven mv. (strafferettslige reaksjoner for ungdom og varetekt med elektronisk kontroll)"
-},
-"2023-12-20-96": {
-"short_title": "Endringslov til lov om avgift på utslipp av CO2",
-"title": "Lov om oppheving av lov om avgift på utslipp av CO2 i petroleumsvirksomhet på kontinentalsokkelen"
 },
 "2024-01-12-1": {
 "short_title": "Suppleringsskatteloven",
@@ -3493,10 +3414,6 @@
 "2024-12-20-96": {
 "short_title": "Abortloven",
 "title": "Lov om abort (abortloven)"
-},
-"2025-02-28-2": {
-"short_title": "Endringslov til kringkastingsloven mv.",
-"title": "Lov om endringer i kringkastingsloven mv. (gjennomføring av endringsdirektiv til direktiv om audiovisuelle medietjenester mv.)"
 },
 "2025-03-28-4": {
 "short_title": "Endringslov til allmenngjøringsloven",
@@ -3574,14 +3491,6 @@
 "short_title": "Endringslov til integreringsloven mv.",
 "title": "Lov om endringer i integreringsloven mv. (økt arbeidsretting og formell opplæring i introduksjonsprogrammet)"
 },
-"2025-06-20-38": {
-"short_title": "Endringslov til trygderettsloven mv.",
-"title": "Lov om endringer i trygderettsloven mv. (ankeerklæring til Trygderetten, avgjørelse innen seks måneder mv.)"
-},
-"2025-06-20-39": {
-"short_title": "Endringslov til barnevernsloven mv.",
-"title": "Lov om endringer i barnevernsloven mv. (kvalitetsløftet i barnevernet)"
-},
 "2025-06-20-40": {
 "short_title": "Barnelova",
 "title": "Lov om barn og foreldre (barnelova)"
@@ -3597,14 +3506,6 @@
 "2025-06-20-66": {
 "short_title": "Lov om informasjonstilgang, evaluering av etterretningstjenesteloven",
 "title": "Lov om informasjonstilgang m.m. for Utvalget for evaluering av etterretningstjenesteloven"
-},
-"2025-06-20-75": {
-"short_title": "Endringslov til matloven",
-"title": "Lov om endringer i matloven (hjemmel for overtredelsesgebyr ved brudd på forskrift)"
-},
-"2025-06-20-80": {
-"short_title": "Endringslov til bilansvarslova",
-"title": "Lov om endringer i bilansvarslova (gjennomføring av endringsdirektiv til motorvognforsikringsdirektivet i norsk rett)"
 },
 "2025-06-20-81": {
 "short_title": "Forvaltningsloven",
@@ -3627,8 +3528,8 @@
 "title": "Lov om endringer i plan- og bygningsloven og matrikkellova (nye virkemidler ved fortetting og transformasjon, grunneierfinansiering av infrastruktur mv.)"
 },
 "2025-06-20-95": {
-"short_title": "Lov om behandling av personopplysninger i Norges idrettsforbund mv",
-"title": "Lov om behandling av personopplysninger i Norges idrettsforbund og olympiske og paralympiske komité og dets organisasjonsledd for å forebygge, avdekke og reagere mot seksuelle overgrep, trakassering og vold mv. i idretten"
+"short_title": "Lov om behandling av personopplysninger i idretten",
+"title": "Lov om behandling av personopplysninger i Norges idrettsforbund og olympiske og paralympiske komité og dets organisasjonsledd for å forebygge, avdekke og reagere mot seksuelle overgrep, trakassering og vold mv. i idretten (lov om behandling av personopplysninger i idretten)"
 },
 "2025-06-20-96": {
 "short_title": "Arkivlova",
@@ -3654,10 +3555,6 @@
 "short_title": "Folkefinansieringsloven",
 "title": "Lov om folkefinansiering av næringsvirksomhet (folkefinansieringsloven)"
 },
-"2026-02-06-3": {
-"short_title": "Endringslov til verdipapirhandelloven mv.",
-"title": "Lov om endringer i verdipapirhandelloven mv. (kapitalkrav for verdipapirforetak)"
-},
 "2026-03-06-8": {
 "short_title": "Endringslov til anskaffelsesloven",
 "title": "Lov om endringer i anskaffelsesloven (samfunnshensyn mv.)"
@@ -3665,10 +3562,6 @@
 "2026-04-10-12": {
 "short_title": "Endringslov til sikkerhetsloven",
 "title": "Lov om endringer i sikkerhetsloven (opplysningsplikt ved autorisasjon)"
-},
-"2026-05-07-16": {
-"short_title": "Endringslov til foretakspensjonsloven og forsikringsvirksomhetsloven",
-"title": "Lov om endringer i foretakspensjonsloven og forsikringsvirksomhetsloven (forvaltning av garanterte pensjonsprodukter)"
 },
 "2026-05-12-18": {
 "short_title": "Endringslov til straffegjennomføringsloven mv.",
@@ -3686,10 +3579,6 @@
 "short_title": "Midlertidig endringslov, ankomst av fordrevne fra Ukraina",
 "title": "Lov om midlertidige endringer i lovverket som følge av ankomst av fordrevne fra Ukraina (videreføring m.m.)"
 },
-"2026-06-12-23": {
-"short_title": "Endringslov til integreringsloven",
-"title": "Lov om endringer i integreringsloven (integreringserklæring)"
-},
 "2026-06-12-24": {
 "short_title": "Endringslov til folketrygdloven mv.",
 "title": "Lov om endringer i folketrygdloven og enkelte andre lover (oppfølging av Stortingets vedtak om økt fribeløp for uføre)"
@@ -3698,10 +3587,6 @@
 "short_title": "Lov om innsats mot negativ sosial kontroll og æresmotivert vold",
 "title": "Lov om særskilt innsats mot negativ sosial kontroll og æresmotivert vold"
 },
-"2026-06-12-28": {
-"short_title": "Endringslov til straffeloven",
-"title": "Lov om endringer i straffeloven (selvstendig inndragning m.m.)"
-},
 "2026-06-19-33": {
 "short_title": "Endringslov til arbeidsmiljøloven og folketrygdloven",
 "title": "Lov om endringer i arbeidsmiljøloven og folketrygdloven (hjemmel for oppdragsgiveransvar for å sikre overholdelse av krav om HMS-kort og trekk av fagforeningskontingent i ytelser)"
@@ -3709,10 +3594,6 @@
 "2026-06-19-34": {
 "short_title": "Endringslov til markedsføringsloven mv.",
 "title": "Lov om endringer i markedsføringsloven mv. (gjennomføring av direktivet om styrket forbrukervern i det grønne skiftet)"
-},
-"2026-06-19-35": {
-"short_title": "Endringslov til barnevernsloven",
-"title": "Lov om endringer i barnevernsloven (bedre beskyttelse av barn på institusjon)"
 },
 "2026-06-19-36": {
 "short_title": "Dataforvaltningsloven",
@@ -3726,10 +3607,6 @@
 "short_title": "Endringslov til bokføringsloven mv.",
 "title": "Lov om endringer i bokføringsloven og enkelte andre lover på finansmarkedsområdet (pliktig digital bokføring og e-fakturering mv.)"
 },
-"2026-06-19-40": {
-"short_title": "Endringslov til finansforetaksloven mv.",
-"title": "Lov om endringer i finansforetaksloven mv. (gjennomføring av endringer i kapitalkravsdirektivet, taushetsplikt, overtredelsesgebyr mv.)"
-},
 "2026-06-19-41": {
 "short_title": "Særavgiftsloven",
 "title": "Lov om særavgifter (særavgiftsloven)"
@@ -3738,25 +3615,9 @@
 "short_title": "Endringslov til politiloven og tvangsfullbyrdelsesloven m.m.",
 "title": "Lov om endringer i politiloven og tvangsfullbyrdelsesloven m.m. (kjønnsnøytrale betegnelser)"
 },
-"2026-06-19-46": {
-"short_title": "Endringslov til politiregisterloven og grenseloven mv.",
-"title": "Lov om endringer i politiregisterloven og grenseloven mv. (testing og utvikling av informasjonssystemer)"
-},
-"2026-06-19-47": {
-"short_title": "Endringslov til skadeserstatningsloven",
-"title": "Lov om endringer i skadeserstatningsloven (inntektstapserstatning til barn – kapitaliseringsrente)"
-},
-"2026-06-19-48": {
-"short_title": "Endringslov til konkursloven mv.",
-"title": "Lov om endringer i konkursloven mv. (rekonstruksjonsforhandling)"
-},
 "2026-06-19-50": {
 "short_title": "Endringslov til utlendingsloven",
 "title": "Lov om endringer i utlendingsloven (saksbehandlingsregler for kollektiv beskyttelse)"
-},
-"2026-06-19-51": {
-"short_title": "Endringslov til politiloven",
-"title": "Lov om endringer i politiloven (generell bevæpning av politiet)"
 },
 "2026-06-19-52": {
 "short_title": "CBAM-loven",
@@ -3765,10 +3626,6 @@
 "2026-06-19-53": {
 "short_title": "Motorferdselloven",
 "title": "Lov om motorferdsel i utmark og vassdrag (motorferdselloven)"
-},
-"2026-06-19-55": {
-"short_title": "Endringslov til bærekraftige produkter-loven",
-"title": "Lov om endringer i bærekraftige produkter-loven (hjemmel for bærekrafts- og utslippsreduksjonskriterier i EUs fornybardirektiv)"
 },
 "2026-06-19-57": {
 "short_title": "Endringslov til valgloven",
@@ -3786,10 +3643,6 @@
 "short_title": "Endringslov til folketrygdloven",
 "title": "Lov om endringer i folketrygdloven (utvidet arbeidsulykkesbegrep og tydeliggjøring av bevisbyrden)"
 },
-"2026-06-23-73": {
-"short_title": "Endringslov til straffeprosessloven",
-"title": "Lov om endringer i straffeprosessloven"
-},
 "2026-06-23-75": {
 "short_title": "Lov om granskingskommisjon, Epstein-dokumentene",
 "title": "Lov om den uavhengige granskingskommisjonen oppnevnt av Stortinget for å undersøke forhold som har blitt aktualisert gjennom offentliggjøringen av Epstein-dokumentene"
@@ -3797,14 +3650,6 @@
 "2026-12-11-78": {
 "short_title": "Endringslov til tobakksskadeloven",
 "title": "Lov om endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
-},
-"2026-12-18-79": {
-"short_title": "Endringslov til regnskapsloven mv.",
-"title": "Lov om endringer i regnskapsloven mv. (forenkling)"
-},
-"2026-12-18-80": {
-"short_title": "Endringslov til verdipapirfondloven",
-"title": "Lov om endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler)"
 },
 "2026-12-18-81": {
 "short_title": "Endringslov til verdipapirhandelloven mv.",
@@ -3818,65 +3663,21 @@
 "short_title": "Endringslov til finansmarkedslovgivningen",
 "title": "Lov om endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt)"
 },
-"2026-12-18-84": {
-"short_title": "Endringslov til skattebetalingsloven",
-"title": "Lov om endringer i skattebetalingsloven"
-},
-"2026-12-18-85": {
-"short_title": "Endringslov til skatteforvaltningsloven",
-"title": "Lov om endringer i skatteforvaltningsloven"
-},
-"2026-12-18-86": {
-"short_title": "Endringslov til lov om Statens pensjonsfond",
-"title": "Lov om endringer i lov om Statens pensjonsfond"
-},
-"2026-12-18-87": {
-"short_title": "Endringslov til skatteloven",
-"title": "Lov om endringer i skatteloven"
-},
 "2026-12-18-88": {
 "short_title": "Endringslov til utlendingsloven",
 "title": "Lov om endringer i utlendingsloven (familiegjenforening med barn m.m.)"
-},
-"2026-12-18-89": {
-"short_title": "Endringslov til straffeprosessloven mv.",
-"title": "Lov om endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)"
-},
-"2026-12-18-90": {
-"short_title": "Endringslov til utlendingsloven",
-"title": "Lov om endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
 },
 "2026-12-18-91": {
 "short_title": "Endringslov til åndsverkloven mv.",
 "title": "Lov om endringer i åndsverkloven mv. (gjennomføring av nett- og videresendingsdirektivet og digitalmarkedsdirektivet)"
 },
-"2026-12-21-100": {
-"short_title": "Endringslov til skatteforvaltningsloven",
-"title": "Lov om endringer i skatteforvaltningsloven"
-},
-"2026-12-21-101": {
-"short_title": "Endringslov til lov om oppheving av lov om avgift på utslipp av CO2",
-"title": "Lov om endringer i lov om oppheving av lov om avgift på utslipp av CO2 i petroleumsvirksomhet på kontinentalsokkelen"
-},
 "2026-12-21-102": {
 "short_title": "Endringslov til suppleringsskatteloven",
 "title": "Lov om endringer i suppleringsskatteloven"
 },
-"2026-12-21-104": {
-"short_title": "Endringslov til særavgiftsloven",
-"title": "Lov om endringer i særavgiftsloven"
-},
 "2026-12-21-105": {
 "short_title": "Forsvarsforsyningsloven",
 "title": "Lov om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven)"
-},
-"2026-12-21-106": {
-"short_title": "Endringslov til lov om medisinsk utstyr",
-"title": "Lov om endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))"
-},
-"2026-12-21-107": {
-"short_title": "Endringslov til rettsgebyrloven",
-"title": "Lov om endringer i rettsgebyrloven (nedjustering av gebyret for behandling av begjæringer om tvangssalg etter tvangsfullbyrdelsesloven)"
 },
 "2026-12-21-108": {
 "short_title": "Endringslov til lov om god handelsskikk i dagligvarekjeden mv.",
@@ -3893,25 +3694,9 @@
 "2026-12-21-94": {
 "short_title": "Endringslov til trossamfunnsloven mv",
 "title": "Lov om endringer i trossamfunnsloven mv. (taushetsplikt)"
-},
-"2026-12-21-95": {
-"short_title": "Endringslov til skatteloven",
-"title": "Lov om endringer i skatteloven"
-},
-"2026-12-21-96": {
-"short_title": "Endringslov til merverdiavgiftskompensasjonsloven",
-"title": "Lov om endringer i merverdiavgiftskompensasjonsloven"
-},
-"2026-12-21-98": {
-"short_title": "Endringslov til skattebetalingsloven",
-"title": "Lov om endringer i skattebetalingsloven"
-},
-"2026-12-21-99": {
-"short_title": "Endringslov til merverdiavgiftsloven",
-"title": "Lov om endringer i merverdiavgiftsloven"
 }
 },
-"pack_last_modified": "2026-12-22T02:31:00Z",
-"pack_sha256": "2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c",
+"pack_last_modified": "2027-01-01T02:31:00Z",
+"pack_sha256": "58e72b06fd7fe7870eab3056c6cc132131d4683363346a3724b3316c2f7aaa75",
 "source": "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
 }

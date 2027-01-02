@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
+from collections.abc import Mapping
 from functools import lru_cache
 from importlib import resources
 from typing import Any, Callable
@@ -49,8 +50,11 @@ def current_laws() -> dict[str, Any]:
     return json.loads(text)
 
 
-def parse_lovdata_url(url: str) -> dict[str, Any]:
+def parse_lovdata_url(url: str, laws: Mapping[str, str | None] | None = None) -> dict[str, Any]:
     """Normalise a Lovdata URL that a source already states. Nothing is inferred.
+
+    ``laws`` is ``lov_id -> ELI`` from Lovdata's pack (``ogl_ontology.ids.pack.laws_of_pack``) when the caller has it. Without
+    it the laws are those of the list shipped with the connector, which is from one day (issue #1589).
 
     * ``lovdata_doc`` / ``lov_id`` / ``section_raw`` are read from the URL.
     * ``in_current_laws`` says whether the law is in Lovdata's current-laws pack
@@ -95,7 +99,7 @@ def parse_lovdata_url(url: str) -> dict[str, Any]:
     result = dict(empty, lovdata_doc=f"{base}/{kind}/{doc_id}", section_raw=section or None)
     result["granularity"] = "section" if section else ("law" if kind == "lov" else "regulation")
     if kind == "lov":
-        laws = current_laws()["laws"]
+        laws = current_laws()["laws"] if laws is None else laws
         result["lov_id"] = doc_id
         result["in_current_laws"] = doc_id in laws
         result["target_eli"] = laws.get(doc_id)
