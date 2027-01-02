@@ -73,6 +73,7 @@ arbeidsplasser,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE,Arbeid
 pendling,naering,11616:Utpendlere:Alder=15-74,Innbyggere i arbeid som reiser til en annen kommune for å jobbe,prosent,1,0,100,yes,,11616:Bosatt:Alder=15-74
 privat-sektor,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=A+B+D+E.0-1+9,Arbeidsplassene i kommunen som er i privat sektor,prosent,1,0,100,yes,,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE
 nye-foretak,naering,13701:Foretak:Alder=000:ForetakVer=akt:Overleving=00,Nye foretak med aktivitet per 1 000 innbyggere,foretak,1,0,,yes,1000,
+sykefravaer,naering,12451:Sykefraversprosent:Kjonn=0,"Legemeldt sykefravær blant lønnstakere som bor i kommunen, snitt av fire kvartaler",prosent,1,0,100,yes,,
 dyrka-jord,klima-og-natur,11950:KOSomdispdaland0000,Dyrka jord som kommunen tillot brukt til annet enn landbruk,dekar,1,0,,no,,
 planer-natur,klima-og-natur,13526:KOSplanernyereen0000,"Overordnede planer om natur, klima, friluftsliv, folkehelse og kulturminner som er nyere enn fem år",planer,0,0,,yes,,
 byggesak-vern,klima-og-natur,13526:KOSbygsokrestrik0000,Byggesøknader i områder med restriksjoner som fikk ja gjennom unntak fra planen,prosent,0,0,100,no,,
