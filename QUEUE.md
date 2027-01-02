@@ -12,7 +12,6 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 |---|---|---|
 | 1099 | free, take this FIRST: you were told on 31 December to wait for #1483, which changed the same file. It was merged the same day, so the wait is over. One new branch; change only the lines this task names | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
-| 1628 | taken by the operations agent: it is needed for the next publish | Service page: link to the draft of a question or a complaint (#996, point 2) |
 | 1629 | free | Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1) |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
