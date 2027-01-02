@@ -2907,7 +2907,7 @@ def _drafts_named(db: sqlite3.Connection, start: str, end: str = "") -> dict[str
     for section_id, row in named.items():
         row["url"] = db.execute('SELECT COALESCE(s.lovdata_url, d.eli) FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id = ?', (section_id,)).fetchone()[0]
     return {k: {"claims": [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[k]],
-                "marked": {"generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "review_status": r["review_status"], "mark": r["mark"]}} for k, r in texts.items()}
+                "marked": {"generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "edited_on": r["edited_on"], "review_status": r["review_status"], "mark": r["mark"]}} for k, r in texts.items()}
 
 
 def _two_sided(db: sqlite3.Connection, start: str, kinds: tuple[str, ...]) -> list[dict[str, Any]]:

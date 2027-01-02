@@ -11,7 +11,7 @@ from ..build import Build
 from ..modeltext import Sources, marking_faults
 from ..serviceideas import KIND, check, marked
 from ..tables import Column, Table
-from .modeltext import INPUT, drafts_of, sources_of
+from .modeltext import EDITED_ON, INPUT, drafts_of, sources_of
 
 MARKING = "service ideas: every row carries generated_by, review_status unreviewed and the AI mark"
 
@@ -27,6 +27,7 @@ SERVICE_IDEA = Table(
         Column("needs_new_law", "boolean", nullable=False, description="the model says a law or regulation has to be changed first"),
         Column("examples", "json", nullable=False, description="who did it, what they did, what was measured (null: nothing found), and source with publisher, title, url and read_on"),
         Column("written_on", nullable=False, description="the day the model wrote it (YYYY-MM-DD)"), Column("generated_by", "json", nullable=False, description="model and version"),
+        EDITED_ON,
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
         Column("mark", nullable=False, description="the words that stand beside it wherever it is shown: AI wrote it, model, date, not validated"),
     ))

@@ -49,7 +49,7 @@ MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Opps
          "reasoning": "Begrunnelse skrevet av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
-DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
+DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims", "edited_on"}
 CLAIM_FIELDS = {"text", "citations"}
 CITATION_FIELDS = {"citation", "section_id", "quote", "text_version"}
 # The states Lovdata's field leaves open: the text may be cited, and the row says that the data does not settle it.
@@ -661,6 +661,9 @@ def marking_faults(draft: Mapping[str, Any]) -> list[str]:
         faults.append("review_status")
     if not is_day(draft.get("written_on")):
         faults.append("written_on")
+    # AI changed some of the text after it was written; the mark then says that day too.
+    if "edited_on" in draft and not (is_day(draft["edited_on"]) and is_day(draft.get("written_on")) and draft["edited_on"] > draft["written_on"]):
+        faults.append("edited_on")
     return faults
 
 
@@ -702,5 +705,5 @@ def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, A
     if reasons:
         return None, list(dict.fromkeys(reasons))
     made = {k: draft["generated_by"][k] for k in ("model", "version")}
-    return {"id": draft["id"], "kind": kind, "question": question, "written_on": day, "generated_by": made, "review_status": REVIEW_STATUS,
-            "outcome": outcome, "premise_findings": findings, "claims": checked, "mark": mark(kind, made, day)}, []
+    return {"id": draft["id"], "kind": kind, "question": question, "written_on": day, "edited_on": draft.get("edited_on"), "generated_by": made, "review_status": REVIEW_STATUS,
+            "outcome": outcome, "premise_findings": findings, "claims": checked, "mark": mark(kind, made, day, draft.get("edited_on"))}, []

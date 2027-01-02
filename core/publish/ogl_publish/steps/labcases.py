@@ -22,7 +22,7 @@ from typing import Any
 from ..build import OPEN_DOCUMENTS, SHORT_QUOTES, Build
 from ..modeltext import REVIEW_STATUS, day_nb, marking_faults
 from ..tables import Column, Table
-from .modeltext import INPUT, drafts_of, sources_of
+from .modeltext import EDITED_ON, INPUT, drafts_of, sources_of
 from .moreduties import _spaces
 
 KIND, SECTION_KIND = "lab_case", "lab_case_section"
@@ -47,6 +47,7 @@ _NUMBER = re.compile(r"\d+(?:,\d+)?")
 _MARK_COLUMNS = (
     Column("written_on", nullable=False, description="the day the model wrote it (YYYY-MM-DD)"), Column("generated_by", "json", nullable=False, description="model and version"),
     Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+    EDITED_ON,
     Column("mark", nullable=False, description="the words that stand beside it wherever it is shown: AI wrote it, model, date, not validated"),
 )
 _CLAIM = "a claim is text, sections and sources: what it rests on"
@@ -80,7 +81,8 @@ TABLES = (CASE, SECTION)
 
 
 def mark(line: Mapping[str, Any]) -> str:
-    return f"Skrevet av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {day_nb(line['written_on'])}). Ikke validert."
+    edited = f", endret av KI {day_nb(line['edited_on'])}" if line.get("edited_on") else ""
+    return f"Skrevet av KI ({line['generated_by']['model']} {line['generated_by']['version']}, {day_nb(line['written_on'])}){edited}. Ikke validert."
 
 
 def claims_of(case: Mapping[str, Any]) -> Iterator[Mapping[str, Any]]:
@@ -101,7 +103,7 @@ def _change_fault(change: Any) -> bool:
 
 def section_made_wrong(line: Mapping[str, Any]) -> list[str]:
     faults = marking_faults(line)
-    if set(line) != SECTION_FIELDS:
+    if set(line) - {"edited_on"} != SECTION_FIELDS:
         return [*faults, "fields"]
     changes = line["role"] == "change"
     return faults + [name for name, wrong in (("group", line["group"] not in GROUPS), ("role", line["role"] not in ROLES), *((k, not _filled(line[k])) for k in ("quote", "protects", "effect")),
@@ -111,7 +113,7 @@ def section_made_wrong(line: Mapping[str, Any]) -> list[str]:
 def made_wrong(line: Mapping[str, Any], sections: set[str], sources: set[str]) -> list[str]:
     """What is wrong with how a case is marked and made. One such case stops the build."""
     faults = marking_faults(line)
-    if set(line) != FIELDS:
+    if set(line) - {"edited_on"} != FIELDS:
         return [*faults, "fields"]
     if any(not isinstance(row, dict) or set(row) != set(keys) or not all(_filled(row[k]) for k in keys if k != "what") for name, keys in NAMED.items() for row in line[name]):
         return [*faults, "rows"]

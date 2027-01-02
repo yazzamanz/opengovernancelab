@@ -87,6 +87,7 @@ from . import accuracy, circularrequirements, dutyservices, moreduties
 from .topics import SPENT
 
 INPUT = "model_drafts"
+EDITED_ON = Column("edited_on", description="null, or the day AI changed some of the text after it was written (YYYY-MM-DD); the mark says it too")
 # Kinds of line another step takes, each with the table it goes to.
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, ministryissue.KIND: ministryissue.TABLE, ministrywork.KIND: ministrywork.TABLE, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF, qualityoflife.TIE: qualityoflife.TIE,
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
@@ -103,6 +104,7 @@ MODEL_TEXT = Table(
         Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary, description or reasoning"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
+        EDITED_ON,
         Column("generated_by", "json", nullable=False, description="model and version"),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
         Column("outcome", nullable=False, description="answered, premise_corrected or declined (no claims, the model gave no answer)"),
@@ -355,7 +357,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
-                                                    and r["mark"] == mark(r["kind"], r["generated_by"], r["written_on"]))])
+                                                    and r["mark"] == mark(r["kind"], r["generated_by"], r["written_on"], r["edited_on"]))])
     build.check_none("model text: every claim cites a section of this build that is not repealed, in a document not marked as not in force",
                      [r["id"] for r in rows for c in r["claims"] if not c["citations"] or any(
                          x["section_id"] not in sources.sections or sources.sections[x["section_id"]]["status"] == "repealed"
