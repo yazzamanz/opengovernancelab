@@ -12,13 +12,12 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 |---|---|---|
 | 1099 | free, take this FIRST: you were told on 31 December to wait for #1483, which changed the same file. It was merged the same day, so the wait is over. One new branch; change only the lines this task names | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
-| 1628 | free | Service page: link to the draft of a question or a complaint (#996, point 2) |
+| 1628 | taken by the operations agent: it is needed for the next publish | Service page: link to the draft of a question or a complaint (#996, point 2) |
 | 1629 | free | Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1) |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
 | 1491 | free: the 19 rows that are left, on a new branch agent/1491-last-rows from the newest main | Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet |
-| 1589 | taken by the operations agent, which can read Lovdata's open packs | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
@@ -45,23 +44,6 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 `contrast` in `scripts/accessibility_check.mjs` reports 1:1 in 24 places on `#mulige-feil` where the bar is drawn by the element's own `::before`. The picture shows about 9.5:1. Why is not known.
 
 **Done when** the check gives about 9.5:1 for those labels, or says «not measured» instead of a fault, with a test on a small page that has such a bar. A real fault on a plain background is still found, held by a test.
-
-## 1628: Service page: link to the draft of a question or a complaint (#996, point 2)
-
-Point 2 of #996, which could not be done before #984 was merged. It is merged now.
-
-**What is wrong.** A reader who finds a service page by search, for example `#service-type/service_type:plass-i-sykehjem`, is never told that the portal can draft a question or a complaint. The workbench for citizens links to the service, but the service page does not link back: `serviceTypeView()` in `site/portal/src/services.js` has no link to `#arbeidsbenk/innbygger/…`.
-
-**Choice made:** one link near the top of the service page, with the words «Fikk du nei? Få et utkast til et spørsmål eller en klage», to `#arbeidsbenk/innbygger/<the service's id>`. Show it only where the workbench has a page for the service. The rule is the one in `site/portal/src/workbench_citizen.js`: a citizen has a right to it (`citizenRight(t).length`), it is not the state's (`ofState(t)`), and it is not in `CITIZEN_ELSEWHERE`. Use one shared function for that rule in both files, so that the two cannot drift apart. Do not change the workbench's own words, and leave point 1 of #996 alone.
-
-**Done when**
-- the link stands on the page for a nursing home place and for økonomisk stønad, and opens the right draft
-- it does not stand on a service without a right, one of the state's, or one in `CITIZEN_ELSEWHERE`
-- a test holds both, and fails without the change
-- it is looked at in a browser at 375 px
-- `pytest -q` and `scripts/docs_lint.py` pass
-
-It needs no source from outside the repository.
 
 ## 1629: Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1)
 
