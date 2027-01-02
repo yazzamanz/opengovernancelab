@@ -51,19 +51,20 @@ SIMULATOR_FISH = Table(
     columns=(Column("stock", nullable=False), Column("title", nullable=False), Column("publisher", nullable=False), Column("url", nullable=False), Column("read_on", nullable=False), Column("safe", "integer", nullable=False), Column("danger", "integer", nullable=False),
              Column("death", "real", nullable=False), *(Column(c, "json", nullable=False) for c in ("weight", "mature", "caught", "start", "young")), Column("usual", "integer", nullable=False), Column("landed_2025", "integer", nullable=False),
              Column("rule", "json", nullable=False, description="the pressure the agreed rule allows for the size of the stock, in numbers and words, with its source"), Column("quotas", "json", nullable=False), Column("young_next", "json", nullable=False), Column("error", "json", nullable=False, description="how far off the model is for 2009 to 2026 when fitted to the years before")))
+EDITED_ON = Column("edited_on", description="null, or the day AI changed some of the text after it was written (YYYY-MM-DD); the mark says it too")
 SIMULATOR_ASSUMPTION = Table(
     name=simulator.ASSUMPTION, sources=(DRAFTS,),
     description="What SIM Norge takes for granted where no source has a figure, written by a language model with its reason. Not reviewed by anyone.",
     key=("id",),
     columns=(Column("id", nullable=False), Column("title", nullable=False), Column("text", nullable=False, description="what is assumed and why"), Column("values", "json", nullable=False, description="key, value, what it is, and what it rests on: source (set after a page in links), reckoned (from figures in its links, with how, and low and high where the sources give a range), today (no change), choice (a rule of the game) or judgement (no source; how says the nearest thing found)"),
-             Column("links", "json", nullable=False, description="what it rests on, where there is something"), Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
+             Column("links", "json", nullable=False, description="what it rests on, where there is something"), Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 SIMULATOR_PLAN = Table(
     name=simulator.PLAN, sources=(DRAFTS,),
     description="A set of choices to try in SIM Norge, written by a language model or found by a search program it wrote. What follows from it is worked out by the model, not said here. Not reviewed by anyone.",
     key=("id",),
     columns=(Column("id", nullable=False), Column("about", nullable=False, description="player: a whole plan to play against. way: one way to answer a question"), Column("question", description="the question a way answers"),
              Column("title", nullable=False), Column("text", nullable=False, description="what it does, and for a way what speaks for and against it"), Column("code", nullable=False, description="the choices, as they stand in the address of the page"),
-             Column("links", "json", nullable=False), Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
+             Column("links", "json", nullable=False), Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 SIMULATOR_EVENT = Table(
     name=simulator.EVENT, sources=(DRAFTS,),
     description="Something large that may happen, which the reader of SIM Norge puts in a year: what is known, who gains and loses, what must be decided and which law is touched. Written by a language model, and no forecast. Not reviewed by anyone.",
@@ -74,7 +75,7 @@ SIMULATOR_EVENT = Table(
              Column("gains", nullable=False), Column("loses", nullable=False), Column("decide", "json", nullable=False, description="the questions people must answer"),
              Column("laws", "json", nullable=False, description="document_id, place, the law's own words (quote), title, why it matters, url, and section_id when the build has the section and the words stand there. A law whose words no longer stand there is left out and named in the build's notes"),
              Column("also", "json", nullable=False, description="other choices that matter for it"),
-             Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
+             Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 SIMULATOR_FLOOR = Table(
     name=simulator.FLOOR, sources=(DRAFTS,),
     description="SIM Norge in two layers: the thirteen things nobody should lack, what can be done about each, and the economy on top. Written by a language model, and no forecast. Not reviewed by anyone.",
@@ -85,7 +86,7 @@ SIMULATOR_FLOOR = Table(
              Column("shape", "json", nullable=False, description="how it stands in the game. order: its place among those of its kind. need: group (service or market), staff, supply, guarantee, responsible, lacks (what is said of those counted, when it is not that they go without). project: layer (floor or top), sort, after, fills, research, homes, food. law: project. plan: code"),
              Column("values", "json", nullable=False, description="its assumptions, as in simulator_assumption, with unit"), Column("known", "json", nullable=False, description="for a need: what is measured, with its source"),
              Column("laws", "json", nullable=False, description="as in simulator_event. A law whose words no longer stand there is left out and named in the build's notes"), Column("links", "json", nullable=False, description="the background of a project"),
-             Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
+             Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 SIMULATOR_MAP = Table(
     name=simulator.MAP, sources=(DRAFTS,),
     description="SIM Norge on the map: the challenges the country cannot get around, what may happen on the way, and what can be done. Written by a language model, and no forecast. What is known has a source and its words; every effect is a guess. Not reviewed by anyone.",
@@ -95,7 +96,7 @@ SIMULATOR_MAP = Table(
              Column("shape", "json", nullable=False, description="how it stands in the game: the contract lists what each kind has. numbers says how each number that has no source came about"),
              Column("known", "json", nullable=False, description="what is known, each with links and passages, the source's own words"),
              Column("laws", "json", nullable=False, description="as in simulator_event. A law whose words no longer stand there is left out and named in the build's notes"),
-             Column("written_on", nullable=False), Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
+             Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
 TABLES = (SIMULATOR_FIGURE, SIMULATOR_PEOPLE, SIMULATOR_EARLIER, SIMULATOR_FISH, SIMULATOR_ASSUMPTION, SIMULATOR_PLAN, SIMULATOR_EVENT, SIMULATOR_FLOOR, SIMULATOR_MAP)
 
 
@@ -161,25 +162,25 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SIMULATOR_EARLIER, earlier)
     build.add(SIMULATOR_FISH, fish)
     build.add(replace(SIMULATOR_ASSUMPTION, sources=sources_of(build, SIMULATOR_ASSUMPTION, simulator.ASSUMPTION)),
-              [{**{k: a[k] for k in ("id", "title", "text", "values", "links", "written_on", "generated_by", "review_status")}, "mark": simulator.assumed_by(a["generated_by"], a["written_on"])} for a in lines])
+              [{**{k: a[k] for k in ("id", "title", "text", "values", "links", "written_on", "generated_by", "review_status")}, "edited_on": a.get("edited_on"), "mark": simulator.assumed_by(a["generated_by"], a["written_on"], a.get("edited_on"))} for a in lines])
     build.add(replace(SIMULATOR_PLAN, sources=sources_of(build, SIMULATOR_PLAN, simulator.PLAN)),
-              [{**{k: a[k] for k in ("id", "about", "question", "title", "text", "code", "links", "written_on", "generated_by", "review_status")}, "mark": mark("proposal", a["generated_by"], a["written_on"])} for a in plans])
+              [{**{k: a[k] for k in ("id", "about", "question", "title", "text", "code", "links", "written_on", "generated_by", "review_status")}, "edited_on": a.get("edited_on"), "mark": mark("proposal", a["generated_by"], a["written_on"], a.get("edited_on"))} for a in plans])
     laws, changed = _laws(build, events)
     build.add(replace(SIMULATOR_EVENT, sources=sources_of(build, SIMULATOR_EVENT, simulator.EVENT)),
-              [{**{k: e[k] for k in ("id", "event", "title", "question", "year", "spread", "assumption", "known", "gains", "loses", "decide", "also", "written_on", "generated_by", "review_status")},
-                "laws": laws[e["id"]], "mark": mark("proposal", e["generated_by"], e["written_on"])} for e in events])
+              [{**{k: e[k] for k in ("id", "event", "title", "question", "year", "spread", "assumption", "known", "gains", "loses", "decide", "also", "written_on", "generated_by", "review_status")}, "edited_on": e.get("edited_on"),
+                "laws": laws[e["id"]], "mark": mark("proposal", e["generated_by"], e["written_on"], e.get("edited_on"))} for e in events])
     under, moved = _laws(build, floor)
     # A proposal to change words that no longer stand there is out of date, so the whole line goes.
     build.add(replace(SIMULATOR_FLOOR, sources=sources_of(build, SIMULATOR_FLOOR, simulator.FLOOR)),
-              [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "proposed", "shape", "values", "known", "links", "written_on", "generated_by", "review_status")},
-                "laws": under[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"])} for r in floor if r["about"] != "law" or under[r["id"]]])
+              [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "proposed", "shape", "values", "known", "links", "written_on", "generated_by", "review_status")}, "edited_on": r.get("edited_on"),
+                "laws": under[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"], r.get("edited_on"))} for r in floor if r["about"] != "law" or under[r["id"]]])
     touched, gone = _laws(build, on_map)
     build.add(replace(SIMULATOR_MAP, sources=sources_of(build, SIMULATOR_MAP, simulator.MAP)),
-              [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "shape", "known", "written_on", "generated_by", "review_status")},
-                "laws": touched[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"])} for r in on_map])
+              [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "shape", "known", "written_on", "generated_by", "review_status")}, "edited_on": r.get("edited_on"),
+                "laws": touched[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"], r.get("edited_on"))} for r in on_map])
     for table, said in ((simulator.ASSUMPTION, simulator.assumed_by), (simulator.PLAN, lambda *by: mark("proposal", *by)), (simulator.EVENT, lambda *by: mark("proposal", *by)), (simulator.FLOOR, lambda *by: mark("proposal", *by)), (simulator.MAP, lambda *by: mark("proposal", *by))):
         build.check_none(MARKS_HELD_BY[table], [r["id"] for r in build.rows(table) if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
-                                                                                           and r["mark"] == said(r["generated_by"], r["written_on"]))])
+                                                                                           and r["mark"] == said(r["generated_by"], r["written_on"], r["edited_on"]))])
     build.check_none("simulator: every figure has a publisher and an address", [f["key"] for f in figures if not (f["publisher"] and f["links"] and all(link["words"] and link["url"] for link in f["links"]))])
     build.check_none("simulator: no figure is both read and assumed", sorted({f["key"] for f in figures} & {v["key"] for a in lines for v in a["values"]}))
     build.notes["simulator"] = {"made": True, "figures": len(figures), "assumed": sum(len(a["values"]) for a in lines), "fish_error": {r["stock"]: r["error"] for r in fish}, "event_laws_changed": changed, "floor_laws_changed": moved, "map_laws_changed": gone}

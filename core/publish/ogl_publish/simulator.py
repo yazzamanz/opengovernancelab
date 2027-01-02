@@ -298,9 +298,9 @@ def faults(held: Mapping[str, Any]) -> list[str]:
     return found
 
 
-def assumed_by(generated_by: Mapping[str, str], written_on: str) -> str:
+def assumed_by(generated_by: Mapping[str, str], written_on: str, edited_on: str | None = None) -> str:
     """The words that stand beside every assumption, wherever it is shown (the ruling on PR 860, 26 December 2026)."""
-    return f"Antakelse foreslått av KI ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
+    return f"Antakelse foreslått av KI ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}){f', endret av KI {day_nb(edited_on)}' if edited_on else ''}. Ikke validert."
 
 
 def assumption_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
