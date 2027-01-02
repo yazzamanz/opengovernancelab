@@ -287,8 +287,10 @@ def test_no_other_model_text_calls_a_lower_figure_a_saving():
 
 
 def test_what_the_state_wrote_about_money_is_shown_as_its_quote_with_the_link():
-    """Its «innsparing» is the bill's own word, so it stands in «» beside the address."""
-    assert '"«" + r.mq + "» ", r.ms[1] ? out(r.ms[1], r.ms[0])' in (ROOT / "site" / "tvilling" / "src" / "krav.js").read_text("utf-8")
+    """Its «innsparing» is the bill's own word, so it stands in «» in the table, and beside the address in the row that is opened."""
+    page = (ROOT / "site" / "tvilling" / "src" / "krav.js").read_text("utf-8")
+    assert '"«" + r.mq + "» ", r.ms[1] ? out(r.ms[1], r.ms[0])' in page
+    assert 'v: (r) => none(r.mq && "«" + r.mq + "»") },' in page
 
 
 @pytest.mark.parametrize(("text", "words"), [("Innsparingen kommer i 2028.", 1), ("Planen skal spare to millioner.", 1), ("Et sparetiltak er tatt ut.", 1), ("Det viktigste nå er om den neste sparepakken gir virkning i 2027.", 1), ("Den andre sparepakken skal virke", 1), ("Spar i administrasjonen", 1), ("Spar strøm i bygg vi allerede har", 0), ("En sparebank og en aksjesparekonto", 0),
