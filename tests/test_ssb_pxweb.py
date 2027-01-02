@@ -48,8 +48,9 @@ def dataset(table, label, dims):
 
 
 class FakeSources:
-    def __init__(self, regions_07459=None, regions_14746=None, klass_codes=None):
+    def __init__(self, regions_07459=None, regions_14746=None, klass_codes=None, registered_years=None):
         self.regions = {"07459": regions_07459 or REGIONS + ["0101"], "14746": regions_14746 or REGIONS}
+        self.years = {"07459": registered_years or YEARS, "14746": YEARS}
         self.klass_codes = klass_codes or [("0301", "Oslo - Oslove"), ("3101", "Halden"), ("9999", "Uoppgitt")]
         self.calls: list[str] = []
 
@@ -68,8 +69,10 @@ class FakeSources:
         table = parsed.path.split("/tables/")[1].split("/")[0]
         if parsed.path.endswith("/metadata"):
             return dataset(table, "Framskrevet folkemengde", {"Region": self.regions[table], "Alder": AGES,
-                                                             "ContentsCode": list(CONTENTS), "Tid": YEARS})
+                                                             "ContentsCode": list(CONTENTS), "Tid": self.years[table]})
         assert query["valueCodes[Region]"] == "????" and query["valueCodes[Alder]"] == "*"
+        if missing := [y for y in query["valueCodes[Tid]"].split(",") if y not in self.years[table]]:
+            raise SourceError(f"SSB table {table}: HTTP 400 for valueCodes[Tid]={','.join(missing)}")  # as SSB answers
         regions = [r for r in self.regions[table] if len(r) == 4]
         return dataset(table, "data", {"Region": regions, "Alder": AGES,
                                        "ContentsCode": query["valueCodes[ContentsCode]"].split(","),
@@ -165,6 +168,31 @@ def test_run_fails_when_a_table_lacks_a_kommune(tmp_path):
     assert not manifest["ok"]
     assert manifest["failures"] == ["kommune_missing_in_projected_table"]
     assert manifest["kommuner_not_in_projected_table"] == ["3101"]
+
+
+def test_registered_year_is_the_newest_the_table_has_early_in_the_year(tmp_path, capsys):
+    """On 1 January SSB has not yet published this year's population: the year before is read, and named."""
+    get = FakeSources(registered_years=["2023", "2024", "2025"])
+    manifest = run_population(tmp_path, "2026-01-01", ["MMMM"], "2026-01-01T06:00:00Z", get)
+    assert manifest["ok"] and manifest["reference_year"] == "2025" and manifest["klass_date"] == "2026-01-01"
+    registered = [json.loads(line) for line in (tmp_path / RECORDS_FILE).read_text(encoding="utf-8").splitlines()]
+    assert {tuple(r["years"]) for r in registered if r["series"] == "registered"} == {("2025",)}
+    assert "registered population of 1 January 2025" in capsys.readouterr().err
+    assert any("codesAt" in c and "2026-01-01" in c for c in get.calls)  # the kommune set is still today's
+
+
+def test_registered_year_is_never_later_than_asked():
+    meta = FakeSources(registered_years=["2025", "2026", "2027"])("https://x/tables/07459/metadata")
+    assert population.newest_year(meta, "2026", "07459") == "2026"
+    with pytest.raises(SourceError):
+        population.newest_year(meta, "2024", "07459")
+
+
+def test_mutant_asking_for_this_year_fails(tmp_path, monkeypatch):
+    """Ask for the year of --date, whose default is date.today().year, and the run breaks as it did on 1 January 2027."""
+    monkeypatch.setattr(population, "newest_year", lambda metadata, at_most, table: at_most)
+    with pytest.raises(SourceError, match="HTTP 400"):
+        run_population(tmp_path, "2026-01-01", ["MMMM"], None, FakeSources(registered_years=["2024", "2025"]))
 
 
 def test_cli_rejects_a_bad_date(capsys):

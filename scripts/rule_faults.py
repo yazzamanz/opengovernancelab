@@ -5,10 +5,12 @@
     python scripts/rule_faults.py add finding.json --packs FOLDER          check its proof and put it on the list
     python scripts/rule_faults.py check --packs FOLDER                     which findings have had their words changed, and which sources must be opened by hand
     python scripts/rule_faults.py close ID --how fixed --now "…" --source https://… --why "…" --packs FOLDER
+    python scripts/rule_faults.py close ID … --now-in forskrift:2026-12-18-3069   the whole text is repealed or has run out: the words are in the act that says so
     python scripts/rule_faults.py read-again ID [ID …] [--on 2027-01-04]   a source outside Lovdata was opened that day, and the words still stand
 
 FOLDER holds Lovdata's two open packs of current law, ``gjeldende-lover.tar.bz2`` and ``gjeldende-sentrale-forskrifter.tar.bz2``, from
-https://api.lovdata.no/v1/publicData/get/. Nothing is fetched here and no page of lovdata.no is asked for. The same rules as the
+https://api.lovdata.no/v1/publicData/get/. ``--now-in`` also looks in the packs of Norsk Lovtidend (``lovtidend-avd1-*.tar.bz2``) when
+they lie there, because an act that only repeals another is not in the packs of current law. Nothing is fetched here and no page of lovdata.no is asked for. The same rules as the
 build's are used (``ogl_publish.rulefaults``), so a line that is let in here does not stop the build.
 
 The weekly run is ``check``, then a person or an AI session reads every text that has changed and either closes the finding with the
@@ -69,10 +71,18 @@ def words_of(element: Any) -> str:
     return " ".join(filter(None, [element.text or "", *(words_of(child) + " " + (child.tail or "") for child in element if isinstance(child.tag, str))]))
 
 
-def texts(packs: Path, documents: set[str]) -> dict[str, dict[str, str]]:
+def words_in(packs: Path, document: str) -> str:
+    """The words of one act, from the packs of current law or, when it is not there, from those of Norsk Lovtidend."""
+    for files in (PACKS, *({document.split(":")[0]: pack.name} for pack in sorted(packs.glob("lovtidend-avd1-*.tar.bz2")))):
+        if found := texts(packs, {document}, files):
+            return found[document][""]
+    return ""
+
+
+def texts(packs: Path, documents: set[str], files: Mapping[str, str] = PACKS) -> dict[str, dict[str, str]]:
     """The words of each document by place, and the whole of it under "". A document that is not in the packs is not in the answer."""
     found: dict[str, dict[str, str]] = {}
-    for kind, pack in PACKS.items():
+    for kind, pack in files.items():
         wanted = {d for d in documents if d.startswith(kind + ":")}
         if not wanted:
             continue
@@ -191,7 +201,14 @@ def close(args: argparse.Namespace) -> int:
         if stands(found, where["document_id"], where["place"], line["quote"]):
             print("the words of the finding still stand, so it is not fixed", file=sys.stderr)
             return 1
-        if not stands_in(args.now, found.get(where["document_id"], {}).get("", "")):
+        if args.now_in:
+            if where["document_id"] in found:
+                print("the document is still in the packs, so its own new words are needed", file=sys.stderr)
+                return 1
+            if not stands_in(args.now, words_in(args.packs, args.now_in)):
+                print("the words do not stand in " + args.now_in, file=sys.stderr)
+                return 1
+        elif not stands_in(args.now, found.get(where["document_id"], {}).get("", "")):
             print("the new words do not stand in the document", file=sys.stderr)
             return 1
     line["closed"] = {"how": args.how, "on": args.on, "now": args.now, "source": args.source, "why_nb": args.why}
@@ -232,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     closing.add_argument("id")
     closing.add_argument("--how", choices=CLOSED, required=True)
     closing.add_argument("--now", required=True, help="the source's words today, copied")
+    closing.add_argument("--now-in", help="the act that repeals the finding's document, when that is gone from the packs: forskrift:2026-12-18-3069")
     closing.add_argument("--source", required=True)
     closing.add_argument("--why", required=True, help="one sentence in bokmål")
     again = commands.add_parser("read-again")

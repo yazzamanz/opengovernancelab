@@ -62,6 +62,14 @@ def test_the_logo_leads_to_the_code_and_the_name_to_the_twin():
     assert name == '<a class="name" href="#tvillingen">'
 
 
+def test_a_small_flag_beside_the_logo_says_beta():
+    """The owner, 1 Jan 2027. It stands outside the name, which a phone hides."""
+    brand = PAGE[PAGE.index('<div class="brand">'):PAGE.index("</nav>", PAGE.index('<div class="brand">'))]
+    assert re.search(r'Forvaltningstvilling</a>\s*<span class="flag">Beta</span>\s*</div>', brand)
+    css = "".join(text for name, text in PARTS.items() if name.endswith(".css"))
+    assert not re.search(r"\.flag[^{}]*\{[^}]*display:\s*none", css)
+
+
 def test_the_page_is_a_page_of_the_portal_and_not_the_draft():
     assert '<html lang="nb">' in PAGE and "Forvaltningstvilling Norge</title>" in PAGE
     assert "claude.ai" not in PAGE

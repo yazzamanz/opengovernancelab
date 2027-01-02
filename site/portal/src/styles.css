@@ -6,6 +6,7 @@
      names a colour of its own. */
   :root {
     --ink:#1e2b3c; --soft:#4f5562; --line:#d2d5d8; --bg:#ffffff; --panel:#f4f5f6; --tint:#e9f1fa;
+    --report:#ffcf33; --report-over:#ffe07a; --on-report:#1b1a16;   /* the button for reports in the test period, the same by night */
     --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
     --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
     --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
@@ -21,6 +22,7 @@
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
     --ink:#e8edf5; --soft:#a9b5c7; --line:#2c3e5a; --bg:#0a1526; --panel:#101f36; --tint:#14294a;
+    --report:#ffcf33; --report-over:#ffe07a; --on-report:#1b1a16;
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
@@ -35,6 +37,7 @@
   } }
   :root[data-theme="dark"] {
     --ink:#e8edf5; --soft:#a9b5c7; --line:#2c3e5a; --bg:#0a1526; --panel:#101f36; --tint:#14294a;
+    --report:#ffcf33; --report-over:#ffe07a; --on-report:#1b1a16;
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
@@ -373,8 +376,12 @@
   footer { margin-top: 48px; border-top: 1px solid var(--line); background: var(--panel); }
   footer .wrap { padding-top: 18px; padding-bottom: 22px; }
   #feedback { border-top: 1px solid var(--line); margin-top: 48px; }
+  /* in the test period only */
+  .report-big { position:fixed; right:20px; bottom:20px; z-index:19; display:inline-flex; align-items:center; min-height:56px; padding:0 24px; border-radius:28px; background:var(--report); color:var(--on-report); font-size:1.1rem; font-weight:700; text-decoration:none; box-shadow:0 4px 18px rgb(0 0 0 / .4); }
+  .report-big:hover { background:var(--report-over); color:var(--on-report); } .report-big[hidden] { display:none; } body.testing { padding-bottom:84px; }
+  @media (max-width:40rem) { .report-big { right:50%; bottom:12px; transform:translateX(50%); white-space:nowrap; } } @media print { .report-big { display:none; } }
   #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - var(--page)) / 2 + 20px)); margin-right: auto; padding-left: 0; }
-  #feedback form { display: block; margin: 12px 0; }
+  #feedback form { display: block; margin: 12px 0; } #feedback-at { overflow-wrap: anywhere; }
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }

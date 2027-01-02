@@ -61,10 +61,15 @@ const unitW = (x) => (x.unit && x.unit !== "år" ? " (" + x.unit + ")" : ""),
       return ok;
     });
   },
-  xAxis = (x, y0, y1, X) => [
-    x.ticks.map((t) => sv("line", { x1: x(t), x2: x(t), y1: y0, y2: y1, class: "gr" })),
-    anaRoomy(x.ticks, x, X).map((t) => tx(x(t), y1 + 18, axN(t, X), { class: "tk", "text-anchor": "middle" })),
-  ],
+  /* With the figure's width a number at either end is moved in so that it stays inside, as «10 000 000» at the right end at 375 px (issue #1556) */
+  xAxis = (x, y0, y1, X, w) => {
+    // where the number stands; which numbers have room is judged there, so a number moved in does not run into the one beside it
+    const at = (t) => (w ? ((half) => clamp(x(t), half, w - half))(textW(axN(t, X)) / 2 + 2) : x(t));
+    return [
+      x.ticks.map((t) => sv("line", { x1: x(t), x2: x(t), y1: y0, y2: y1, class: "gr" })),
+      anaRoomy(x.ticks, at, X).map((t) => tx(at(t), y1 + 18, axN(t, X), { class: "tk", "text-anchor": "middle" })),
+    ];
+  },
   /* The one that is pressed, in the table or in the figure: a ring that swells once, and thin lines to the axes where there are two */
   ringAt = (x, y, r, foot) => [
     foot ? sv("path", { class: "gd", d: "M" + foot[0] + " " + y + "H" + (x - r - 4) + "M" + x + " " + (y + r + 4) + "V" + foot[1] }) : null,

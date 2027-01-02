@@ -89,6 +89,10 @@ def faults(dist: Path, site: Path) -> list[str]:
         if prefix == "e-":  # all or none: the laws in English lie beside the laws
             some = {path.name for path in folder.glob("e-*.json")} - {"e-data.json"}
             names = {f"e-{n}.json" for n in range(max(win["shard"].values(), default=-1) + 1)} if some else set()
+        if prefix == "../data/search/s-":  # the search in the words of every section (sok.js): the index says how many files there are, and which hold the words
+            path = dist / "data" / "search" / "index.json"
+            index = json.loads(path.read_text("utf-8")) if path.is_file() else {"sections": 0, "sections_per_file": 1, "files": {}}
+            names = {f"{prefix}{n}.json" for n in range(-(-index["sections"] // index["sections_per_file"]))} | {f"../data/search/{name}" for name in index["files"].values() if name}
         if names is None:
             out.append(f"the page of /tvilling/ asks for files called {prefix}….json, and this check does not know which there should be")
         else:

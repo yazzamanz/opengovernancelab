@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forvaltningstvilling Norge åpner snart</title>
+<meta name="description" content="Forvaltningstvilling Norge åpner for alle __WHEN__. Et privat initiativ med åpen kildekode, ikke en offentlig tjeneste.">
+<link rel="canonical" href="https://forvaltningstvilling.no/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: dark; --ink: #fff; --soft: #b9c6d8; --line: #33496a; --panel: #10233d; --link: #8cc7f8; --teal: #00d2c4; --error: #ffb0a8 }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; min-height: 100vh; background: #0b192c; color: var(--ink); font: 1rem/1.55 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased }
+.wrap { max-width: 64rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) }
+.brand { display: flex; align-items: center; gap: .75rem; margin: 0; font-weight: 600 }
+.brand svg { width: 3.5rem; flex: none }
+h1 { margin: clamp(1.75rem, 6vw, 4rem) 0 .75rem; font-size: clamp(2.1rem, 7vw, 3.75rem); line-height: 1.08; letter-spacing: -.02em }
+h2 { margin: 0 0 .4rem; font-size: 1.1rem }
+p { margin: 0 0 .75rem }
+.lead { max-width: 42rem; color: var(--soft); font-size: clamp(1.05rem, 2.4vw, 1.25rem) }
+a { color: var(--link); text-underline-offset: .15em }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px }
+.when { margin: clamp(1.5rem, 4vw, 2.5rem) 0 .75rem; font-weight: 600 }
+.clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.4rem, 2vw, 1rem); max-width: 38rem; margin: 0; padding: 0; list-style: none }
+.clock li { padding: clamp(.6rem, 2.5vw, 1.1rem) .25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: center; color: var(--soft); font-size: .875rem }
+.clock b { display: block; color: var(--ink); font-size: clamp(1.75rem, 8vw, 3.25rem); line-height: 1.1; font-variant-numeric: tabular-nums }
+form { max-width: 38rem; margin: clamp(1.5rem, 4vw, 2.25rem) 0 0 }
+label { display: block; margin-bottom: .4rem; font-weight: 600 }
+.row { display: flex; gap: .6rem }
+input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 .9rem; border: 1px solid #8ba3c2; border-radius: 8px; background: #fff; color: #0b192c; font: inherit; font-size: 1.1rem; letter-spacing: .04em }
+button, .go { min-height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 8px; background: var(--teal); color: #071321; font: inherit; font-weight: 700; cursor: pointer }
+.go { display: inline-flex; align-items: center; text-decoration: none }
+.hint { margin: .5rem 0 0; color: var(--soft); font-size: .9375rem }
+.error { margin: .5rem 0 0; color: var(--error); font-weight: 600 }
+.report { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.75rem, 5vw, 2.75rem); padding: 1.25rem 1.4rem; border: 2px solid #ffcf33; border-radius: 12px }
+.report div { flex: 1 1 20rem }
+.report h2 { font-size: 1.25rem }
+.report p { margin: 0 }
+.report a { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .25rem 1.5rem; border-radius: 10px; background: #ffcf33; color: #1b1a16; font-size: 1.15rem; font-weight: 700; text-decoration: none }
+.report svg { width: 1.5rem; flex: none }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; margin-top: clamp(2rem, 6vw, 3.5rem); padding-top: 1.75rem; border-top: 1px solid var(--line) }
+.more p { color: var(--soft) }
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="brand"><svg viewBox="4 5 143 90" aria-hidden="true" focusable="false"><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="11" x2="108" y1="0" y2="0"><stop offset=".25" stop-color="#fff"/><stop offset=".62" stop-color="#6fb9f5"/><stop offset="1" stop-color="#00d2c4"/></linearGradient><path fill="url(#g)" d="M63.1 47L72.3 37L43.3 5.4L4.2 28.1V71.9L43.3 94.6L80 54.6L109.5 15.3L106.5 12.7L70 45.4L40.7 77.4L17.8 64.1V35.9L40.7 22.6Z"/><g fill="none" stroke="#00d2c4" stroke-width="4.5"><path d="M82.3 58L108 86L139 68V32L108 14"/><path stroke-width="3.4" d="M108 14L111 50L108 86M139 32L111 50L139 68"/></g><g fill="#00d2c4"><circle cx="108" cy="14" r="8"/><circle cx="139" cy="32" r="8"/><circle cx="139" cy="68" r="8"/><circle cx="108" cy="86" r="8"/><circle cx="111" cy="50" r="8"/></g></svg> Forvaltningstvilling Norge</p>
+<h1>Snart åpner vi for alle</h1>
+<p class="lead">Se hvordan lover, kommuner, tjenester og penger henger sammen. Lovene og tallene kommer fra åpne kilder, og du kan åpne kilden selv.</p>
+<p class="when">Vi åpner __WHEN__</p>
+<ul class="clock" id="clock" role="timer" aria-label="Tid igjen til vi åpner" hidden>
+<li><b id="d">0</b> <span id="d-word">dager</span></li><li><b id="h">0</b> <span id="h-word">timer</span></li><li><b id="m">0</b> <span id="m-word">minutter</span></li><li><b id="s">0</b> <span id="s-word">sekunder</span></li>
+</ul>
+<form id="form" hidden>
+<label for="code">Har du fått en kode?</label>
+<div class="row"><input id="code" name="kode" required maxlength="60" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="hint says"><button>Gå inn</button></div>
+<p class="error" id="says" role="alert"></p>
+<p class="hint" id="hint">Du skriver koden én gang. Nettleseren din husker at den var riktig.</p>
+</form>
+<p id="open" hidden><a class="go" href="/">Gå inn</a></p>
+<noscript><p class="hint">Koden trenger JavaScript. <a href="/les/index.html">Les innholdet på vanlige sider</a>, uten kode.</p></noscript>
+<section class="report"><div><h2>Testere: fant du en feil, eller har du en idé?</h2>
+<p>Bruk alltid den gule knappen «Rapporter feil og ideer». <strong>Stå på siden der feilen er, når du trykker.</strong> Da får vi vite hvilken side og hvilket bilde du ser på. Det du skriver, blir offentlig, så ikke skriv personopplysninger.</p></div>
+<a href="/#feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 8.500h8M8 12h5"/></svg>Rapporter feil og ideer</a></section>
+<div class="more">
+<section><h2>Vil du teste, eller skrive om oss?</h2>
+<p>Be om en kode på <a href="https://www.linkedin.com/in/danielsenconsulting" rel="noopener">LinkedIn</a>. Vi bruker navnet ditt og det du skriver, bare til å svare deg om testen. <a href="/#personvern">Les om personvern</a>.</p></section>
+<section><h2>Dette er en testversjon</h2>
+<p>Forvaltningstvilling Norge er et privat initiativ, ikke en offentlig tjeneste. Noe av teksten er skrevet av KI. Den er merket, og mye av den er ikke kontrollert av fagfolk.</p></section>
+<section><h2>Alt er åpent</h2>
+<p>Koden holder ingenting hemmelig. Den gjør at testerne kommer først. <a href="https://github.com/yazzamanz/opengovernancelab" rel="noopener">Kildekoden</a> og <a href="/les/index.html">innholdet på vanlige sider</a> kan alle lese uten kode.</p></section>
+<section lang="en"><h2>In English</h2>
+<p>This site is in a test period and opens to everyone on the date above. If you have a code, type it in the field. If not, ask us for one on LinkedIn. Found an error, or have an idea? Use the yellow button, and press it on the page where you see the error.</p></section>
+</div>
+</main>
+<script>
+(() => {
+  const gate = __GATE__, $ = id => document.getElementById(id), asked = new URLSearchParams(location.hash.slice(1));
+  const onward = () => {   // where the link led, and only within this site
+    try { const to = new URL(asked.get("til") || "/", location.origin); if (to.origin === location.origin && !to.pathname.startsWith("/velkommen")) return to; } catch { /* not an address */ }
+    return new URL("/", location.origin);
+  };
+  const open = () => Date.now() >= gate.opens;
+  const known = () => { try { return localStorage.getItem(gate.key) === gate.code; } catch { return false; } };
+  if (open() || known()) { location.replace(onward()); return; }
+  const WORDS = { d: ["dag", "dager"], h: ["time", "timer"], m: ["minutt", "minutter"], s: ["sekund", "sekunder"] };
+  const tick = () => {
+    if (open()) { clearInterval(clock); $("clock").hidden = $("form").hidden = true; document.querySelector("h1").textContent = "Nå er vi åpne for alle"; document.querySelector(".when").hidden = true; $("open").hidden = false; $("open").firstChild.href = onward(); return; }
+    const left = Math.ceil((gate.opens - Date.now()) / 1000);
+    const now = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+    for (const [part, count] of Object.entries(now)) { $(part).textContent = count; $(part + "-word").textContent = WORDS[part][count === 1 ? 0 : 1]; }
+  };
+  const clock = setInterval(tick, 1000);
+  $("clock").hidden = $("form").hidden = false; tick();
+  const enter = async code => {
+    const plain = code.toUpperCase().replace(/[^0-9A-ZÆØÅ]/g, "");   // as code_hash in testgate.py
+    const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(plain)));
+    if ([...sum].map(b => b.toString(16).padStart(2, "0")).join("") !== gate.code) { $("says").textContent = "Koden stemmer ikke. Se om du har skrevet den riktig."; $("code").setAttribute("aria-invalid", "true"); $("code").select(); return; }
+    try { localStorage.setItem("lovgraf.testkode", gate.code); } catch { /* told below */ }
+    if (known()) location.replace(onward());
+    else $("says").textContent = "Koden er riktig, men nettleseren din får ikke lagre noe, så den kommer ikke videre. Prøv et vanlig vindu, ikke et privat.";
+  };
+  $("form").addEventListener("submit", event => { event.preventDefault(); $("says").textContent = ""; enter($("code").value); });
+  if (asked.get("kode")) { $("code").value = asked.get("kode"); enter(asked.get("kode")); }
+})();
+</script>
+</body>
+</html>

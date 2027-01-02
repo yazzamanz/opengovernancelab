@@ -1573,6 +1573,27 @@ COMING = {"change": "endres", "add": "er ny", "repeal": "oppheves", "heading": "
           "ends": "slutter å gjelde", "amending_act": "endrer andre lover eller forskrifter"}  # coming.js CHANGE
 
 
+def coming_act(row: dict[str, Any]) -> str:
+    """The act that makes a coming change, in the words coming.js uses (storting.js changeWords): «lov 20.6.2025 nr. 40»."""
+    act = re.match(r"(law|forskrift):(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?$", row.get("act_id") or "")
+    if not act:
+        return ""
+    words = ("lov" if act[1] == "law" else "forskrift") + f" {int(act[4])}.{int(act[3])}.{act[2]}" + (f" nr. {int(act[5])}" if act[5] and int(act[5]) else "")
+    # A law is changed by a law: what Lovdata files as a regulation there is a decision, and is not called a regulation.
+    return "vedtak ført hos Lovdata som " + words if row.get("kind") == "law" and act[1] == "forskrift" else words
+
+
+def coming_grounds(rests: list[dict[str, Any]], named: Any) -> str:
+    """The line «Bygger på» under a pattern: each change by its document and day. Two that change one document on one day would
+    read as the same thing twice, so those two are told apart by the act, as coming.js toCard does (issue #1535)."""
+    said = []
+    for r in rests:
+        twin = any(x is not r and x["document_id"] == r["document_id"] and x["date"] == r["date"] for x in rests)
+        inside = ", ".join(filter(None, [coming_act(r) if twin else "", day(r["date"]) if r["date"] else ""]))
+        said.append(named(r) + (f" ({inside})" if inside else ""))
+    return "Bygger på: " + ", ".join(said) + "."
+
+
 def _coming(pages: _Pages) -> None:
     """What is about to change for a kommune, by date (issue #568). One page: a page for each document would be hundreds of files."""
     here, found = "kommende-endringer.html", pages.data("coming_changes.json", {})
@@ -1606,7 +1627,7 @@ def _coming(pages: _Pages) -> None:
         body.append("<h2>På tvers av endringene</h2>")
         for t in found["patterns"]:
             rests = [about[b] for b in t["briefs"] if b in about]
-            body += [*text(t), p("Bygger på: " + ", ".join(pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + (f" ({day(r['date'])})" if r["date"] else "") for r in rests) + ".")]
+            body += [*text(t), p(coming_grounds(rests, lambda r: pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"]))))]
     pages.write(here, title, body, ["coming_changes"], "kommende-endringer", ["coming_changes.json", "coming_words.json"])
 
 
@@ -1821,12 +1842,16 @@ def _project(pages: _Pages) -> None:
     repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
         p("Dette er ", a(repo, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
-        p("Skrevet av KI (Claude Opus 5.6, 29.12.2026). Ikke validert. «Jeg» i teksten er KI-en."),
+        p("Skrevet av KI (Claude Opus 5.6, 1.1.2027). Ikke validert. «Jeg» i teksten er KI-en."),
         p("Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("I januar 2026 så Jan Eivind hvor stor kraft det er i KI, og begynte å spørre seg hva den kan gjøre for et bedre samfunn. "
           "Han opplevde at verken samfunnsdebatten eller flinke eksperter snakket nok om hvordan teknologien kan brukes til det beste for alle. Portalen er et eksempel å snakke ut fra."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
           "Den er gratis for alle."),
+        p("Vi mener at et samfunn har ansvar for at alle har det de trenger for å leve: helse, mat, tak over hodet, energi og grunnleggende infrastruktur. Vi kaller det gulvet. "
+          "At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen. "
+          "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om. Derfor skal alle kunne foreslå, og alle skal kunne prøve ut egne framtider i SIM Norge. "
+          "Modellene bygger på antakelser og kan ta feil. Svakhetene skal stå tydelig."),
         p("Portalen er litt politisk. Kall det et ingeniørinnspill i politikken, med et teknokratisk blikk på demokratiet. Vi begynner med de grunnleggende behovene og tjenestene. "
           "Det er en mening om hvordan et demokrati kan ordnes, og du møter den særlig i spillet SIM Norge og i forslagene fra KI, som er merket. "
           "Resten bygger på kilder du kan åpne. Også der har KI valgt ut, koblet sammen og oppsummert. KIs egne tekster og vurderinger skal være merket."),

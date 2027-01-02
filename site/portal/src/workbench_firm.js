@@ -38,11 +38,16 @@ const firmPlan = (() => {
   const othersWords = s => "bare andre foretaksformer eller næringer" + (s.staff === "no" ? ", eller bare dem som har ansatte" : "") + ".";
   const noteOf = f => f.occasions.map(o => (o.note || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");   // what the register writes in words of when a form is sent
   const pageOf = (m, f) => ({ publisher: m.register.publisher, title: "Oppgaveregisteret: " + f.title + (f.number ? " (" + f.number + ")" : ""), url: f.register_page || m.register.url, date: m.register.date });
+  // SSB's surveys stand in the register with only «Virksomheter», and many go to a sample, so a reader cannot tell whether theirs is asked
+  // (issue #1512). The register does not say which ones are samples, and neither does this line: it holds for a sample and a full count alike.
+  // SSB's own page says it: «SSB sender vedtak om opplysningsplikt elektronisk til foretakets innboks i Altinn.» (read 1 January 2027).
+  const SSB = "971526920", SSB_TELLS = { label: LABEL.retold, text: "SSB sier fra til dem som skal svare. Har dere ikke fått beskjed, spør SSB.",
+    refs: [{ publisher: "Statistisk sentralbyrå", title: "Opplysningsplikt og tvangsmulkt fra SSB", url: "https://www.ssb.no/innrapportering-fellesinnhold/naeringsundersokelser/opplysningsplikt-og-tvangsmulkt-fra-ssb", date: "Lest av KI 1.1.2027" }] };
   // What the register says of one form, each as a fact with the form's own page as its source.
   function factsOf(m, f, parts) {
     const facts = clientNotice.formOf(f, m.register), of = [pageOf(m, f)], says = noteOf(f), laws = m.links.filter(l => l.form_id === f.id && l.to_id);
     const named = [...new Set(laws.map(l => (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " i " : "") + docName(l.to_document_title, l.to_document_short_title)))];
-    return { comes: facts.comes, who: facts.who, often: facts.often, time: facts.time,
+    return { comes: facts.comes, who: facts.who, often: facts.often, time: facts.time, told: f.owner_organisation_number === SSB ? SSB_TELLS : null,
       part: parts && parts.length ? { label: LABEL.fact, text: "Registeret nevner bare en del av næringen: " + joined(parts.length > FEW ? [...parts.slice(0, FEW), number(parts.length - FEW) + " til"] : parts) + ".", refs: of } : null,
       note: says && says.length <= LONG ? { label: LABEL.fact, text: "Registeret skriver om innsendingen: «" + says + "»", refs: of } : says ? { label: LABEL.fact, text: "Registeret har en lengre beskrivelse av når skjemaet skal sendes inn. Den står i kilden.", refs: of } : null,
       law: named.length ? { label: LABEL.fact, text: "Hjemmel registeret oppgir: " + joined(named.length > FEW ? [...named.slice(0, FEW), number(named.length - FEW) + " til"] : named) + ".", refs: of } : null };
@@ -92,7 +97,7 @@ const firmPlan = (() => {
     head(asks ? "SKJEMAENE DET GJELDER" : "SKJEMAENE", "skjemaer");
     if (!rows.length) p("Ingen skjemaer er valgt.", "skjemaer");
     for (const f of rows) { const at = "f-" + f.id, x = factsOf(m, f); sub(f.title, at);
-      for (const st of asks ? [x.comes, x.often, x.time, x.law] : [x.comes, x.often, x.note, x.time, x.law]) if (st) say(st, at);
+      for (const st of asks ? [x.comes, x.told, x.often, x.time, x.law] : [x.comes, x.told, x.often, x.note, x.time, x.law]) if (st) say(st, at);
       if (!asks) { if (filled(when.get(f.id) || "")) mine(", når vi gjør det", when.get(f.id), at); mine(", hvem som har ansvaret", who.get(f.id) || "", at); } }
     const time = timeOf(m, s), same = sameOf(m, s);
     if (time) say(time, "tid");
@@ -138,7 +143,7 @@ async function firmBench() {
   function drawFound(ui) {
     if (!P.known(ui.s)) { foundBox.replaceChildren(el("p", {}, "Fyll ut de tre feltene under «Saken» først.")); return; }
     const all = P.fits(m, ui.s), hidden = P.hiddenHits(all, words), also = P.byList([...all.named, ...all.unsaid, ...all.others], words);
-    const says = (f, x) => el("details", {}, el("summary", {}, "Se hva registeret sier"), el("ul", { class: "wb-facts" }, [x.who, x.often, x.note, x.time, x.law].filter(Boolean).map(s => ui.statement(s))), formPage(f));
+    const says = (f, x) => el("details", {}, el("summary", {}, "Se hva registeret sier"), el("ul", { class: "wb-facts" }, [x.who, x.told, x.often, x.note, x.time, x.law].filter(Boolean).map(s => ui.statement(s))), formPage(f));
     const row = ({ f, parts }) => { const node = el("input", { type: "checkbox" }), x = P.factsOf(m, f, parts); node.checked = ui.s.forms.includes(f.id);
       node.addEventListener("change", () => { ui.s.forms = node.checked ? [...ui.s.forms, f.id] : ui.s.forms.filter(i => i !== f.id); drawChosen(ui); ui.changed("f-" + f.id); });
       return el("div", { class: "wb-duty" }, el("label", { class: "wb-tick" }, node, el("span", {}, f.title)), el("div", { class: "soft" }, f.owner_name + " · " + lowerFirst(P.whenOf(f)) + (f.submissions_per_year ? " · " + sectionReport.count(f.submissions_per_year, "innsending", "innsendinger") + " i året" : "")),

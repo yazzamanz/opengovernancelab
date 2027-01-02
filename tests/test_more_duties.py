@@ -301,7 +301,13 @@ def test_the_finds_in_the_repository_are_marked_and_are_those_both_models_call_a
     unnamed = json.loads((ROOT / "core/ontology/lab/duty_unnamed_test/ai_reading.json").read_text("utf-8"))["sections"]  # issue #606
     also = {s for s, (opus, _, fable, _) in unnamed.items() if opus == fable == "yes"}
     assert len(also) == 687 and len(unnamed) == 6842 and not also & both and not set(unnamed) & set(answers["sections"])
-    assert {x["section_id"]: x["borderline"] for x in lines if x["section_id"] in also} == {s: unnamed[s][1] or unnamed[s][3] for s in also}
+    # what the third reading took off the list, or moved to the section the words stand in today
+    corrected = json.loads((ROOT / "core/ontology/lab/duty_third_reading/corrections.json").read_text("utf-8"))
+    removed, moved = set(corrected["removed"]), corrected["moved"]
+    assert all(corrected["removed"].values()) and removed | set(moved) <= both | also and not (removed | set(moved)) & {x["section_id"] for x in lines}
+    both, also = ({moved.get(s, s) for s in found - removed} for found in (both, also))
+    was = {new: old for old, new in moved.items()}
+    assert {x["section_id"]: x["borderline"] for x in lines if x["section_id"] in also} == {s: unnamed[was.get(s, s)][1] or unnamed[was.get(s, s)][3] for s in also}
     # one section is left out: the words the model gave are its heading and not in its text
     assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both | also
 

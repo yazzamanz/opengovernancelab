@@ -46,6 +46,8 @@ def test_the_file_and_the_route_say_the_same_and_the_other_pages_do_not_fetch_it
 def test_every_row_is_marked_and_no_private_page_is_linked(served):
     rows = [r for k in ("challenges", "happenings", "measures", "choices") for r in served[1][k]]
     assert all(r["review_status"] == "unreviewed" and "Claude Opus 5.6" in r["mark"] and r["mark"].endswith("Ikke validert.") for r in rows)
+    edited = {d["id"] for d in DRAFTS if d["kind"] == simulator.MAP and d.get("edited_on")}
+    assert {r["id"] for r in rows} & edited and all(("endret av KI" in r["mark"]) == bool(r["edited_on"]) == (r["id"] in edited) for r in rows)      # issue #1491
     assert "claude.ai" not in json.dumps(ROWS)
 
 

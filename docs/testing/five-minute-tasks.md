@@ -14,7 +14,7 @@ Oppgavene ble skrevet 31. desember 2026 (issue #755). Alle de ni rollene har en 
    - om du fant svaret (ja, nei eller delvis)
    - hva som var vanskelig
 
-Du kan si fra i skjemaet på portalen: <https://forvaltningstvilling.no/#feedback>. **Det du sender der, blir offentlig.** Alle kan lese det. Ikke skriv navn, arbeidssted, e-postadresse, helseopplysninger eller andre personopplysninger. Vi spør ikke om hvem du er. Det holder å skrive hvilken oppgave du prøvde og de tre tingene over.
+Trykk på den gule knappen «Rapporter feil og ideer» på portalen mens du står på siden der feilen er, og skriv det der. Da følger siden med i meldingen. Knappen er der så lenge testperioden varer. Skjemaet står også her: <https://forvaltningstvilling.no/#feedback>. **Det du sender der, blir offentlig.** Alle kan lese det. Ikke skriv navn, arbeidssted, e-postadresse, helseopplysninger eller andre personopplysninger. Vi spør ikke om hvem du er. Det holder å skrive hvilken oppgave du prøvde og de tre tingene over.
 
 ## Hva fasiten bygger på, og hva den ikke bygger på
 

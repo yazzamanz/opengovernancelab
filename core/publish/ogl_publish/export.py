@@ -100,6 +100,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
     tvilling/                  the new surfaces (issue #1153): a page and the files it asks for, made by ``tvilling`` from the files above
+    velkommen/index.html       the countdown and the code before the portal opens, when ``site/velkommen/settings.json`` has them on; else it only leads on (testgate.py)
     404.html                   what a host shows for an address the folder does not have (issue #761)
     _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
@@ -145,6 +146,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     simulator,
     splits,
     statebudget,
+    testgate,
     tvilling,
 )
 from .store import manifest_of, open_readonly
@@ -1269,6 +1271,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             (out / "index.html").write_text(tvilling.lead_front_here((out / "index.html").read_text("utf-8")), "utf-8")
         if writer.files + plain + new_surfaces[tvilling.FOLDER].get("files", 0) > MAX_FILES:
             raise ExportError(f"the folder would hold more than {MAX_FILES} files")
+    if site is not None and (site.parent / testgate.FOLDER / "settings.json").is_file():  # the countdown and the code before the portal opens, when they are switched on
+        testgate.write(out, site.parent / testgate.FOLDER)
     if site is not None:  # what a tool looks for first, in the sitemap too (issue #1330)
         plainpages.add_to_sitemap(out, [name for name, there in (("llms.txt", (out / "llms.txt").is_file()), (f"{tvilling.FOLDER}/", "files" in new_surfaces.get(tvilling.FOLDER, {}))) if there])
     collected = outsidelinks.collect(out)  # after the site's own files, whose links count too

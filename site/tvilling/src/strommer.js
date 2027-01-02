@@ -405,7 +405,9 @@ function sixSurfaces() {
       why: f[7],
       re: f[9],
       kind: /papir/i.test(f[6] || "") ? (/elektronisk/i.test(f[6]) ? 1 : 2) : 0,
-      dep: -1,
+      // the ministry Enhetsregisteret has above the owner, and the owner's page there; -1 where it has none (issue #1562)
+      dep: DATA.fdep?.[f[1]]?.[0] ?? -1,
+      depAt: DATA.fdep?.[f[1]]?.[1] || null,
       hits: [],
       changed: f[10] ? num(f[10]) : null,
       size: f[2] || 0,
@@ -455,6 +457,7 @@ function sixSurfaces() {
       /* 0 is no time on the net, as for a form sent only on paper: it has no value, so a figure leaves it out and counts it (issue #1556) */
       { h: "Minutter på nett", n: 1, tip: "Registerets anslag for én innsending på nett. Skjemaer uten tid på nett, som de som bare sendes på papir, har ikke tall her.", v: (r) => +r.min || null, f: (r) => (r.min == null ? "–" : nf(+r.min)) },
       { h: "Sendes inn", v: (r) => r.med || "–" },
+      { h: "Departement", off: 1, tip: "Departementet Enhetsregisteret har over etaten som eier skjemaet.", v: (r) => (r.dep < 0 ? "Ingen i Enhetsregisteret" : depName(r.dep)), l: (r) => r.depAt },
       { h: "Godkjent", n: 1, off: 1, v: (r) => r.changed, f: (r) => (r.changed == null ? "–" : say(r.changed)) },
       SOURCE,
     ],
@@ -469,6 +472,7 @@ function sixSurfaces() {
     most: 12,
     facts: (r) => [
       ["Eier", r.owner],
+      ["Departement", r.dep < 0 ? "Enhetsregisteret har ikke noe departement over eieren" : el("span", {}, depName(r.dep) + ", ifølge ", el("a", { href: r.depAt, target: "_blank", rel: "noopener" }, "Enhetsregisteret"))],
       ["Hva det er til", r.why || "Ikke oppgitt"],
       ["Timer i året", nf(r.hours)],
       ["Innsendinger i året", r.subs == null ? "Ikke oppgitt" : nf(+r.subs)],

@@ -5,9 +5,12 @@
 const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]";
 const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
 const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
+// Buttons whose words are the page's text and go into a copy: a heading that sorts is still the column's name, a line that opens
+// is the line's, and a button that leads down the page says what stands there (issue #981).
+const KEPT_BUTTONS = "thead th button, .openline, .chip, button.jump:not([hidden])";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
-  if (node.nodeType === 1 && node.matches("thead th button, .openline, .chip")) return node.textContent;   // a heading that sorts is still the column's name, and a line that opens the line's
+  if (node.nodeType === 1 && node.matches(KEPT_BUTTONS)) return node.textContent;
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
@@ -110,7 +113,7 @@ function noteHtml() {
   const copy = view.cloneNode(true);
   for (const n of copy.querySelectorAll("[data-note]")) n.replaceWith(el("p", {}, n.dataset.note));
   for (const n of copy.querySelectorAll("[data-waiting]")) if (!n.closest(LEFT_OUT)) n.replaceWith(el("p", {}, n.dataset.waiting));
-  for (const n of copy.querySelectorAll("thead th button, .openline, .chip")) n.replaceWith(document.createTextNode(n.textContent));
+  for (const n of copy.querySelectorAll(KEPT_BUTTONS)) n.replaceWith(document.createTextNode((n.matches(".jump") ? " " : "") + n.textContent));   // a space: the number stands right before it
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
   for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", PORTAL + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
@@ -527,6 +530,11 @@ const whereNow = () => {
   const heading = view.querySelector("h1") || view.querySelector("h2");
   return { page: standing || "#", view: /^#utforsk(\/|$)/.test(standing) ? "Tvillingen" : heading ? heading.textContent : "" };   // Utforsk lies over a view that is not what the reader saw
 };
+// Said first in the form, so that the reader sees which page the report is about, and goes to another first when the fault is there.
+const sayAt = () => {
+  const from = begun || whereNow(), on = from.page.length > 1;
+  document.getElementById("feedback-at-words").textContent = on ? "Du melder fra om siden " + (from.view ? "«" + from.view + "»." : "du står på.") : "Du står ikke på noen bestemt side.";
+};
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = {
   accuracy: "data",
@@ -580,6 +588,12 @@ const AREA_OF = {
   simnorge: "lab",
   supervision: "kommune",
 };
+// While only testers are let in, a large button leads to the form from every page (the owner, 1 Jan 2027). It steps aside where the form is in view.
+if (window.testPeriod) {
+  const go = el("a", { href: "#feedback", class: "report-big" }, "Rapporter feil og ideer");
+  document.body.append(go); document.body.classList.add("testing");
+  new IntersectionObserver(([seen]) => { go.hidden = seen.isIntersecting; sayAt(); }).observe(document.getElementById("feedback"));
+}
 {
   const area = document.getElementById("feedback-area");
   let chosen = false;
@@ -589,6 +603,7 @@ const AREA_OF = {
     else if (!location.hash.startsWith("#feedback/")) standing = location.hash;
     const about = begun && document.getElementById("feedback-message").value.trim() ? begun.page : standing;
     if (!chosen) area.value = AREA_OF[about.replace(/^#/, "").split("/")[0]] || "";
+    sayAt();
   };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
@@ -598,7 +613,7 @@ const AREA_OF = {
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
   const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
-  form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); });   // begun on one page and sent from another: the first is kept
+  form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); sayAt(); });   // begun on one page and sent from another: the first is kept
   aboutReference(null);
   document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   // Notices by e-mail (issue #609) are offered only where the host says that they work. It is asked when the form comes near the screen.
@@ -645,7 +660,7 @@ function aboutDemo(slug, place = "") {
   if (text.value.trim()) return;
   suggested = text.value = "Demoen «" + slug + "»" + (at ? ", " + (at[1] === "r" ? "regelen " : "steget ") + at[2] : "") + ": ";
   form.elements.kind.value = "feil"; form.dispatchEvent(new Event("change"));   // an error in a rule needs a source
-  begun = { page: path, view: "Demoen «" + slug + "»" };
+  begun = { page: path, view: "Demoen «" + slug + "»" }; sayAt();
   const file = document.querySelector("#feedback-file a");
   if (file) file.setAttribute("href", REPO + "/issues/new?template=feil.yml&title=" + enc("Feil i demoen " + slug) + "&side=" + enc(new URL(path, PORTAL).href));
 }
@@ -674,12 +689,15 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   const wishes = [report.credit ? "å bli nevnt i endringen på GitHub" : "", report.kudos ? "å bli takket offentlig på nett" : ""].filter(Boolean).join(" og ");
   button.disabled = true;
   result.replaceChildren("Sender …");
+  let why = "";
   try {
     const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
     const body = await response.json();
     if (response.status === 201) {
       form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
       begun = null;
+      for (const r of form.querySelectorAll('input[name="kind"]')) r.checked = false;   // the next report says for itself what it is
+      form.dispatchEvent(new Event("change"));
       aboutReference(null);
       result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".",
         ...(wishes ? [" Du har sagt ja til " + wishes + ". Bekreft det med en kommentar i saken fra din egen GitHub-konto, og skriv om vi skal bruke brukernavnet eller navnet på GitHub-profilen din. Uten kommentaren blir du ikke nevnt."] : []),
@@ -688,11 +706,11 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
       form.elements.notify.checked = form.elements.questions.checked = false; form.elements.email.value = ""; form.elements.email.disabled = document.getElementById("feedback-notice-more").hidden = true;
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
-    } else throw new Error(body.error || "ikke tilgjengelig");
-  } catch (error) {
+    } else { why = String(body.error || ""); throw new Error(why); }   // the function's own words on what went wrong (issue #969)
+  } catch {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
     const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
-    result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
+    result.replaceChildren("Meldingen kunne ikke sendes herfra. ", why ? why + " " : "", "Teksten din står fortsatt i skjemaet. Du kan også legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).", told ? " Da får du ikke varsel på e-post fra oss." : "");
   } finally { button.disabled = false; }

@@ -490,6 +490,35 @@ def test_the_brief_of_every_service_holds_each_table_and_each_word_of_the_tests(
         assert f"- `{word['word']}`: {word['says']}" in text
 
 
+def test_the_type_of_every_field_is_told_and_what_the_log_needs_stands_in_the_file(folder: Path):
+    found = read.field_types([{"kind": "a", "given": {"x": True, "day": "2027-01-01"}, "expect": {"n": 1.5}}, {"kind": "a", "given": {"x": None}, "expect": {"n": [1]}}])
+    assert found == [{"kind": "a", "side": "given", "field": "x", "types": ["boolean", "null"]}, {"kind": "a", "side": "given", "field": "day", "types": ["date"], "sometimes": True}, {"kind": "a", "side": "expect", "field": "n", "types": ["number", "list"]}]
+    data = json.loads((folder / "build_basis" / "proving.json").read_text("utf-8"))
+    assert data["fields"] == read.field_types(data["basis"]["tests"]) and {k["rule"] for k in data["log"]["kinds"]} == {r for t in data["basis"]["tests"] for r in t["rules"]}
+    named = {s["id"] for s in data["basis"]["sources"]}
+    assert data["sections"] and all(set(s["sources"]) <= named for s in data["sections"]) and any(s["sources"] for s in data["sections"])
+    assert "log" not in json.loads((folder / "build_basis" / "gammel-proving.json").read_text("utf-8"))   # nothing to log where no rules are written
+
+
+def test_the_words_an_answer_uses_stand_with_the_field_and_a_day_or_a_sentence_does_not():
+    found = read.field_types([{"kind": "a", "given": {}, "expect": {"next": "wait", "by": "2027-01-01", "parts": ["rules", "facts"], "text": "Et svar"}}, {"kind": "a", "given": {}, "expect": {"next": "go_on"}}])
+    assert {f["field"]: f.get("words") for f in found} == {"next": ["wait", "go_on"], "by": None, "parts": ["rules", "facts"], "text": None}
+
+
+def test_an_answer_that_does_not_always_have_the_same_fields_says_which_it_has():
+    even = [{"kind": "even", "given": {"x": 1}, "expect": {"y": 1}}]
+    late = [{"kind": "late", "given": {"x": 1}, "expect": {"y": 1}}, {"kind": "late", "given": {"x": None}, "expect": {"waits_for": ["x"]}}]
+    event = [{"kind": "event", "given": {"what": "a"}, "expect": {"opens": True}}, {"kind": "event", "given": {"what": "b", "day": "2027-01-01"}, "expect": {"by": "2027-02-01"}}]
+    odd = [{"kind": "odd", "given": {"n": 1}, "expect": {"ok": False}}, {"kind": "odd", "given": {"n": 2}, "expect": {"ok": True, "days": 3}}]
+    assert read.answer_shapes(even) == []
+    assert read.answer_shapes(late) == [{"kind": "late", "waits_for_alone": True, "field": None, "rows": []}]
+    assert read.answer_shapes(event) == [{"kind": "event", "waits_for_alone": False, "field": "what", "rows": [{"value": "a", "answers": ["opens"], "given": []}, {"value": "b", "answers": ["by"], "given": ["day"]}]}]
+    assert [(s["field"], [r["answers"] for r in s["rows"]]) for s in read.answer_shapes(odd)] == [(None, [["ok"], ["ok", "days"]])]
+    assert read._shape_lines(even) == ["Hvert svar har alltid alle feltene over, og ingen andre."]
+    text = "\n".join(read._shape_lines(even + late + event + odd))
+    assert "Det gjelder `late`." in text and "`what` bestemmer feltene" in text and "`b`. Gitt i tillegg: `day`. Svar: `by`." in text and "`ok`; eller `ok`, `days`" in text
+
+
 def test_a_table_with_more_than_names_becomes_a_table_and_an_empty_text_no_line():
     rows = read._lookup_rows([{"value": "a", "label": "A | B", "weeks": 3, "who": ["x", "y"]}, {"value": "b", "label": "B", "weeks": None}])
     assert rows == ["| `value` | Navn | `weeks` | `who` |", "|---|---|---|---|", '| `a` | A \\| B | 3 | ["x", "y"] |', "| `b` | B | null |  |"]

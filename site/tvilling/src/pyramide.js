@@ -125,6 +125,7 @@ function coneLay(rows, top, sm, jump) {
       n: full ? LAYN[q] : k.map((z) => (PLUR[A.kinds[z][0]] || A.kinds[z][0]).toLowerCase()).join(" og "),
       c: A.kinds[i][1],
       b: b.map((r) => bornOf(r) ?? -1e9).sort((p, z) => p - z),
+      now: b.every((r) => bornOf(r) == null), // no day is known for when they came, so the count is of today, whatever the clock says (issue #1612)
     });
   });
   cone.big = rows
@@ -171,8 +172,9 @@ const stortingWait = (q, E, x) => {
     w.parts = [q("", passed, x, "dep"), q("", bills, x, "dep")];
     return w;
   },
-  /* How many of each are there on a day. Those without a day of their own are there on the last day, since they are in the data then. */
-  stortingAt = (w, t) => w.parts.map((p) => seen2(p.L, t) + (t >= TODAY - 1 ? p.none : 0)),
+  /* How many of each there are today. The data has only what is waiting now: a bill that was dealt with, or a change that has begun to apply, is not in it. So nothing is
+     said of a day before today (issue #1612): null. */
+  stortingAt = (w, t) => (t < TODAY - 1 ? null : w.parts.map((p) => p.L.length + p.none)),
   /* The words under the circle: whole when there is room, short when not */
   stortingWords = ([a, b], room, wide) =>
     wide(nf(a) + " endringer er vedtatt, men gjelder ikke ennå") <= room && wide(nf(b) + " forslag er til behandling") <= room
@@ -378,16 +380,18 @@ const seen2 = (L, d) => {
 /* How many there are of each on the day that is shown, in the heading over the picture */
 function coneKey() {
   const n = cone.tiers.map((t) => nf(seen2(t.b, S.t))),
-    k = n.join();
+    past = S.t < TODAY - 2,
+    k = n.join() + past;
   if (coneKey.k === k && $("say").querySelector(".ck3")) return;
   coneKey.k = k;
   // While it plays only the numbers change: the mark beside them is a button, and one who has reached it stays there
   const L = $("say").querySelectorAll(".ck3 b");
-  if (L.length === n.length && coneKey.id === A.id) {
+  if (L.length === n.length && coneKey.id === A.id && coneKey.past === past) {
     L.forEach((b, i) => (b.textContent = n[i]));
     return;
   }
   coneKey.id = A.id;
+  coneKey.past = past;
   $("say").replaceChildren(
     el("b", {}, "Norge i ett bilde"),
     ribs.length
@@ -407,6 +411,7 @@ function coneKey() {
           ),
           el("b", {}, n[i]),
           " " + t.n,
+          past && t.now ? " i dag" : null,
         ),
       ),
     ),
@@ -493,7 +498,9 @@ function coneFront(e) {
       early = yearOf(S.t) < euFrom();
     for (const q of cone.wait) {
       const isE = q.name === "EU",
-        n = seen2(q.L, tt),
+        n0 = isE ? seen2(q.L, num(eu.w0 + "-01-01") - 1) : 0, // those from before the period stay faint, and are not counted
+        past = !isE && !stortingAt(q, tt),
+        n = past ? 0 : seen2(q.L, tt),
         R = isE ? q.R - 9 : q.R,
         c = (R / Math.sqrt(q.L.length)) * 0.98;
       for (const [on, al] of [
@@ -501,7 +508,8 @@ function coneFront(e) {
         [0, 0.16],
       ]) {
         g.globalAlpha = al * e;
-        for (let k = on ? 0 : n; k < (on ? n : q.L.length); k++) {
+        for (let k = on ? n0 : 0; k < (on ? n : q.L.length); k++) {
+          if (!on && k >= n0 && k < n) continue;
           const d = c * Math.sqrt(k + 0.5),
             a = k * G + spin * 0.25;
           parSign(q.x + d * Math.cos(a), q.y + d * Math.sin(a), c * 1.75, C.dep);
@@ -510,20 +518,20 @@ function coneFront(e) {
       g.globalAlpha = e;
       if (isE) {
         const all = euAt(S.from, S.to),
-          T2 = all.n + all.w || 1,
+          T2 = all.both + all.w || 1,
           p0 = -Math.PI / 2,
-          a1 = p0 + (eu.n / T2) * Math.PI * 2,
+          a1 = p0 + ((early ? 0 : eu.both) / T2) * Math.PI * 2,
           a2 = a1 + (eu.w / T2) * Math.PI * 2;
         g.lineWidth = 6;
         g.strokeStyle = C.line;
         g.beginPath();
         g.arc(q.x, q.y, q.R - 1, 0, 7);
         g.stroke();
-        g.strokeStyle = C.guide;
+        g.strokeStyle = C.guide; // the two parts are over the same years, those from euFrom() on
         g.beginPath();
         g.arc(q.x, q.y, q.R - 1, p0, a1);
         g.stroke();
-        if (eu.w) {
+        if (eu.w && !early) {
           g.strokeStyle = C.dep;
           g.beginPath();
           g.arc(q.x, q.y, q.R - 1, a1 + 0.02, Math.max(a1 + 0.03, a2));
@@ -533,8 +541,8 @@ function coneFront(e) {
       g.globalAlpha = 1;
       write(q.name, q.x, q.y + q.R + 20, { al: "center", b: 1, z: Z });
       if (isE) {
-        write(nf(eu.n) + " i bruk", q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "guide" });
-        write(early ? "venter: sjekket fra " + euFrom() : nf(n) + " venter", q.x, q.y + q.R + 55, {
+        write(nf(eu.n) + " nevnt i norsk regel", q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "guide" });
+        write(early ? "resten sjekket fra " + euFrom() : nf(eu.w) + " ikke nevnt" + (eu.y0 < eu.w0 ? " (fra " + eu.w0 + ")" : ""), q.x, q.y + q.R + 55, {
           al: "center",
           z: early ? 12 : 13,
           b: !early,
@@ -543,9 +551,9 @@ function coneFront(e) {
         });
       } else {
         g.font = "700 13px system-ui,sans-serif";
-        const [w1, w2] = stortingWords(stortingAt(q, tt), q.R * 2 + 40, (t) => g.measureText(t).width);
-        write(w1, q.x, q.y + q.R + 38, { al: "center", z: 13, b: 1, c: "dep" });
-        write(w2, q.x, q.y + q.R + 55, { al: "center", z: 13, b: 1 });
+        const [w1, w2] = past ? ["Vi har bare det", "som venter i dag"] : stortingWords(stortingAt(q, tt), q.R * 2 + 40, (t) => g.measureText(t).width);
+        write(w1, q.x, q.y + q.R + 38, { al: "center", z: past ? 12 : 13, b: !past, c: past ? null : "dep", soft: past });
+        write(w2, q.x, q.y + q.R + 55, { al: "center", z: past ? 12 : 13, b: !past, soft: past });
       }
       if (isE && q.none) write(nf(q.none) + " uten dato", q.x, q.y + q.R + 71, { al: "center", z: 12, soft: 1 });
       cone.hits.push([
@@ -561,17 +569,24 @@ function coneFront(e) {
             ? "EU: " +
               nf(eu.n) +
               " regler fra " +
-              eu.y0 +
-              " til " +
-              eu.y1 +
-              " er i bruk, fordi en norsk lov eller forskrift viser til dem. " +
+              yearsW(eu.y0, eu.y1) +
+              " er nevnt i en norsk lov eller forskrift. " +
               (early
-                ? "Vi har bare sjekket hva som venter fra " + euFrom() + "."
-                : nf(n) + " nye regler venter, for ingen norsk regel viser til dem ennå.") +
+                ? "Hvilke som ikke er nevnt, har vi bare sjekket fra " + euFrom() + "."
+                : nf(eu.w) +
+                  " regler fra " +
+                  yearsW(eu.w0, eu.y1) +
+                  " er ikke nevnt i noen norsk regel ennå" +
+                  (eu.w === DATA.eu.length ? ". For " + nf(DATA.euj) + " av dem fant vi en beslutning i EØS-komiteen. For resten vet vi ikke om de skal gjelde i Norge" : "") +
+                  ". Ringen viser bare reglene fra " +
+                  yearsW(eu.w0, eu.y1) +
+                  ".") +
               " Trykk for detaljer."
-            : "Stortinget: " +
+            : past
+              ? "Stortinget: Vi har bare det som venter i dag, ikke det som ventet på denne dagen. Trykk for detaljer."
+              : "Stortinget: " +
               (([a, b]) =>
-                nf(a) + " lovendringer er vedtatt, men gjelder ikke ennå, og " + nf(b) + " forslag er til behandling, på denne dagen.")(stortingAt(q, tt)) +
+                nf(a) + " lovendringer er vedtatt, men gjelder ikke ennå, og " + nf(b) + " forslag er til behandling i dag.")(stortingAt(q, tt)) +
               " En rad er én lov og én endringslov." +
               (q.parts[0].none ? " For " + nf(q.parts[0].none) + " vet vi ikke hvilken dag loven ble vedtatt." : "") +
               (q.parts[1].none ? " For " + nf(q.parts[1].none) + " av forslagene har Stortinget ingen dag." : "") +

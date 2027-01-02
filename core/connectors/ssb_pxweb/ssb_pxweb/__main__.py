@@ -87,6 +87,8 @@ def run_population(out: Path, on: str, alternatives: list[str], retrieved_at: st
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     kommuner = klass.kommuner_at(on, get)
     records, facts = population.build(kommuner, on[:4], alternatives, get, retrieved_at)
+    print(f"[figures] registered population of 1 January {facts['reference_year']} (SSB table {population.REGISTERED_TABLE}), "
+          f"kommuner as on {on}", file=sys.stderr)
 
     failures = []
     if not kommuner:
@@ -408,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     pop = commands.add_parser("population", help="population by kommune and age, registered and projected")
     pop.add_argument("--out", type=Path, required=True)
     pop.add_argument("--date", type=_day, default=f"{date.today().year}-01-01",
-                     help="kommune set and registered year (default: 1 January this year)")
+                     help="kommune set (default: 1 January this year); the registered year is the newest the table has, no later than this")
     pop.add_argument("--alternatives", default=",".join(population.DEFAULT_ALTERNATIVES),
                      help="projection alternatives, comma separated (default: %(default)s)")
     pop.add_argument("--retrieved-at", type=_stamp)

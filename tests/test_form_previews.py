@@ -217,7 +217,8 @@ def test_a_copied_note_keeps_the_name_of_a_solution_and_who_it_is_from():
     chip = render("solutionChip", {"type": "form", "title": "Klage", "by": "Brønnøy kommune", "open": True})
     assert text(chip).replace(" ,", ",").split() == ["Klage,", "Brønnøy", "kommune"]
     share = (Path(__file__).resolve().parents[1] / "site/portal/src/share.js").read_text("utf-8")
-    assert share.count('"thead th button, .openline, .chip"') == 2   # a button is left out of a note, but not these
+    assert 'const KEPT_BUTTONS = "thead th button, .openline, .chip, button.jump:not([hidden])";' in share   # a button is left out of a note, but not these
+    assert share.count("(KEPT_BUTTONS)") == 2   # in the plain text and in the formatted copy
 
 
 @needs_node

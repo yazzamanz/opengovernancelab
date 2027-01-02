@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forvaltningstvilling Norge</title>
+<link rel="canonical" href="https://forvaltningstvilling.no/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>
+// The test period is over, or has not begun: on to where the address led, and only within this site.
+(() => {
+  let to = new URL("/", location.origin);
+  try { const asked = new URL(new URLSearchParams(location.hash.slice(1)).get("til") || "/", location.origin); if (asked.origin === location.origin) to = asked; } catch { /* not an address */ }
+  location.replace(to);
+})();
+</script>
+</head>
+<body>
+<p><a href="/">Gå til Forvaltningstvilling Norge</a></p>
+</body>
+</html>

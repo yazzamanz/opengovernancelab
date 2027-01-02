@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import io
 import os
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -179,3 +181,15 @@ def test_pack_index_reads_section_ids_from_the_real_law_graph():
     assert grunnloven["to"].startswith("section:1814-05-17-0:") and grunnloven["target_granularity"] == "section"
     got = resolve_asserted_link(source_link(f"https://lovdata.no/dokument/NL/lov/{HOL}/§3-1"), index)
     assert got["to"] == f"section:{HOL}:kapittel-3-paragraf-1"
+
+
+def test_the_laws_in_force_are_those_of_the_pack_and_not_of_the_pinned_list(tmp_path):
+    """Petroleumsskatteloven is in the list from December 2026 and was repealed on 1 January 2027; a law newer than the list is in no list."""
+    pack = tmp_path / "laws.tar.bz2"
+    with tarfile.open(pack, "w:bz2") as archive:
+        for name in ("nl/nl-20110624-030.xml", "nl/nl-20270105-001.xml", "nl/nl-18140517-000.xml"):
+            archive.addfile(tarfile.TarInfo(name), io.BytesIO())
+    laws = PackSectionIndex(pack).laws()
+    assert laws[HOL] == "https://lovdata.no/eli/lov/2011/06/24/30" and laws["2027-01-05-1"] is None and "1975-06-13-35" not in laws
+    got = resolve_asserted_links([source_link("https://lovdata.no/dokument/NL/lov/1975-06-13-35")], FakeIndex(INDEX), laws)[0]
+    assert (got["to"], got["target_status"]) == ("law:1975-06-13-35", "not_in_current_pack")

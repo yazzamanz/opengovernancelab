@@ -16,7 +16,10 @@ async function run() {
     Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: async t => { copied.push(t); }, write: async items => { copied.push(items[0]["text/plain"].words, items[0]["text/html"].words); } } });
     const press = async words => { copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === words).click(); await wait(() => copied.length, words); return [...copied]; };
     const short = await press("Kopier kort notat"), all = await press("Kopier alt på siden");
+    const links = [...w.document.querySelectorAll("#view .around li")].filter(li => li.querySelector("button.jump")).map(li => [...li.children].map(c => c.querySelector("button.jump") ? c.querySelector("button.jump").textContent : c.textContent));
     out[name] = { short: short[0], shortHtml: short[1] || "", all: all[0], allHtml: all[1] || "" };
+    // The section's own text fills the short note, so the list of what hangs on it is also taken alone, as the page drew it (issue #981).
+    if (name === "section") out.links = { rows: links, short: w.eval(`view.replaceChildren(view.querySelector("h1"), view.querySelector(".impact")); shortText()`) };
   }
   const copied = []; frame.contentWindow.navigator.clipboard.writeText = async t => { copied.push(t); }; frame.contentWindow.navigator.clipboard.write = async items => { copied.push(items[0]["text/plain"].words); };
   // Parts of a page put together here, with the page's own functions: a list of facts, and an AI block that fits or does not (issue #1026).
@@ -55,6 +58,12 @@ async function run() {
     view.replaceChildren(el("div", {}, el("div", { class: "hero" }, el("p", { class: "overline" }, "Over tittelen."), el("h1", {}, "Tittel"), el("p", { class: "lead" }, "Ingressen.")),
       el("section", {}, el("p", {}, "Under delen.")), el("div", { class: "note" }, el("strong", {}, "Les dette først"), el("p", {}, "Forbeholdet."))));
     return { short: shortText() };
+  })()`);
+  // A button that leads down the page carries its words; any other button, and one that is hidden, does not (issue #981).
+  out.parts.jumps = w.eval(`(() => {
+    view.replaceChildren(el("h1", {}, "Paragrafen"), el("ul", {}, el("li", {}, el("span", {}, "7"), el("span", {}, el("button", { type: "button", class: "jump" }, "skjemaer oppgir paragrafen"))),
+      el("li", {}, "Rad. ", el("button", { type: "button" }, "Vis mer"), el("button", { type: "button", class: "jump", hidden: "" }, "Skjult"))));
+    return { short: shortText(), all: asText(view), allHtml: noteHtml() };
   })()`);
   w.eval(`view.replaceChildren(el("div", {}, el("h1", {}, "Bare tittel"), el("p", { class: "sources" }, "Kilde: SSB."))); takeAway("annet")`);
   copied.length = 0; [...w.document.querySelectorAll(".takeaway button")].find(b => b.textContent === "Kopier kort notat").click();

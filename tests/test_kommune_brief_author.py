@@ -266,14 +266,11 @@ def test_no_ministry_role_or_country_summary_calls_a_lower_figure_a_saving():
 
 
 # The rows of model_drafts.jsonl that still use one of the words (issue #1491). The file was being changed by #1483, so they are reworded after it. Take a row out when it is.
-LEFT_FOR_LATER = """build-basis-plass-i-sykehjem-choices build-basis-plass-i-sykehjem-insights build-basis-plass-i-sykehjem-terms build-basis-skjenkebevilling-insights lab-case-ferdige-boenheter
-    lab-case-ferdige-boenheter-pbl27-1 omsorg-2040-4032 service-idea-barnehagebetaling service-idea-fakturakontroll service-idea-felles-laerer-pa-skjerm service-idea-felles-responssenter
-    service-idea-klart-sprak service-idea-medisindispenser service-idea-svar-til-innbyggere service-prototype-sosialhjelp simulator-apen-kildekode simulator-dagens-kurs
-    simulator-gulvet-prosjekt-pod-old simulator-gulvet-prosjekt-village simulator-hendelse-priser simulator-kart-hendelse-droner simulator-kart-hendelse-kontorfolk simulator-kart-hendelse-torke
-    simulator-kart-tiltak-aitax simulator-kart-tiltak-carehours simulator-kart-tiltak-healthai simulator-kart-tiltak-office simulator-kart-tiltak-sameprice simulator-kart-tiltak-save10
-    simulator-kart-tiltak-school simulator-kart-tiltak-wind simulator-kart-utfordring-ror simulator-kart-utfordring-strom simulator-ki-i-omsorg simulator-kontorarbeid simulator-norsk-ki
-    simulator-plan-05-omsorg-ki simulator-plan-09-budsjett-olje simulator-plan-10-budsjett-kontor simulator-plan-13-klima-olje topic-ask-helsestasjon-low topic-way-omsorg-anew-what
-    topic-way-skole-anew-against topic-way-skole-offer-against""".split()
+# The 25 simulator rows were reworded on 1 January 2027 and are out of the list. No row of the demands from the state (kind state_demand) used the words.
+LEFT_FOR_LATER = """build-basis-plass-i-sykehjem-choices build-basis-plass-i-sykehjem-insights build-basis-plass-i-sykehjem-terms build-basis-skjenkebevilling-insights
+    lab-case-ferdige-boenheter lab-case-ferdige-boenheter-pbl27-1 omsorg-2040-4032 service-idea-barnehagebetaling service-idea-fakturakontroll
+    service-idea-felles-laerer-pa-skjerm service-idea-felles-responssenter service-idea-klart-sprak service-idea-medisindispenser service-idea-svar-til-innbyggere
+    service-prototype-sosialhjelp topic-ask-helsestasjon-low topic-way-omsorg-anew-what topic-way-skole-anew-against topic-way-skole-offer-against""".split()
 
 
 def test_no_other_model_text_calls_a_lower_figure_a_saving():
@@ -281,6 +278,7 @@ def test_no_other_model_text_calls_a_lower_figure_a_saving():
     drafts = [json.loads(line) for line in brief.LINES.read_text("utf-8").splitlines() if line.strip()]
     said = {d["id"] for d in drafts if d["kind"] != "kommune_brief" and any(brief.called_saving(text) for text in model_text(d))}
     assert said - set(LEFT_FOR_LATER) == set()
+    assert not any(i.startswith("simulator-") for i in LEFT_FOR_LATER) and not any(d["kind"] == "state_demand" or d["kind"].startswith("simulator_") for d in drafts if d["id"] in said)
     more = [json.loads(line) for line in brief.LINES.with_name("service_types.jsonl").read_text("utf-8").splitlines() if line.strip()]
     saved = {d["id"] for d in more if any(brief.called_saving(text) for text in model_text(d))}
     assert saved == {"state-more-sammenligning-av-banktjenester"}   # «sparing» there is money put aside in a bank, not a lower figure

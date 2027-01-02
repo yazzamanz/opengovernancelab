@@ -53,6 +53,32 @@
   box-shadow: inset 3px 0 0 var(--accent);
   font-weight: 700;
 }
+/* On a laptop and a phone the flag stands under a smaller drawing, so the menu keeps its room */
+@media (max-width: 1500px) {
+  #top .brand.brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    gap: 0;
+  }
+  #top .brand .code {
+    padding: 1px 0;
+  }
+  #top .brand .kim.kim {
+    width: 34px;
+    height: 22px;
+  }
+  #top .brand .name {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin-left: 8px;
+  }
+  #top .brand .flag {
+    grid-area: 2 / 1;
+    padding: 0 4px;
+    line-height: 1.2;
+  }
+}
 @media (max-width: 760px) {
   #top.few {
     padding: 0 8px;
@@ -84,10 +110,6 @@
   }
   #navm .day {
     display: block;
-  }
-  #top.few .brand .kim.kim {
-    width: 34px;
-    height: 22px;
   }
 }
 /* The code is reached from «Om» too */
@@ -126,6 +148,71 @@ dialog.sg {
   max-width: 150px;
   overflow: hidden;
   white-space: nowrap;
+}
+/* In the test period the button for reports is large, yellow and never without its words. On a phone it stands at the foot of the window. */
+#top #fbb.big {
+  flex: none;
+  min-height: 42px;
+  width: auto;
+  padding: 3px 14px 3px 11px;
+  gap: 9px;
+  margin-right: 6px;
+  border-radius: 10px;
+  background: #ffcf33;
+  color: #1b1a16;
+  text-align: left;
+}
+#top #fbb.big:hover {
+  background: #ffe07a;
+}
+#top #fbb.big span {
+  display: block;
+  width: 118px;
+  font-size: var(--t4);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: normal;
+}
+/* so that the names of the surfaces still fit beside it on a laptop */
+#top.snug:has(.big) {
+  gap: 3px;
+}
+#top.snug:has(.big) > [data-u] {
+  padding: 0 9px;
+}
+@media (max-width: 760px) {
+  /* above the picture, the table and the timeline that stays at the top, so that the button is in reach wherever the reader has scrolled */
+  #top:has(.big) {
+    position: relative;
+    z-index: 8;
+  }
+  #top #fbb.big {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    min-height: 52px;
+    padding: 0 20px;
+    margin: 0;
+    border-radius: 26px;
+    box-shadow: 0 4px 18px #0007;
+  }
+  #top #fbb.big span {
+    width: auto;
+    font-size: var(--t5);
+    white-space: nowrap;
+  }
+  #top:has(.big) ~ :last-child {
+    margin-bottom: 76px;
+  }
+}
+/* where the reader stands, first in the form */
+#fbd .fbw {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 2px solid #ffcf33;
+  border-radius: 10px;
 }
 /* The way to the search on a phone, where the search is far down. «Om» is in the words on every surface there («Om siden»). */
 #top #topq {

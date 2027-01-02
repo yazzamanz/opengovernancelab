@@ -1,0 +1,326 @@
+{
+ "R01 søknaden registreres ikke når den er muntlig": [
+  "{\"registered\": True, \"written",
+  "{\"registered\": given[\"how\"] != \"oral\", \"written"
+ ],
+ "R01 under 18 går rett videre": [
+  "given[\"age\"] < 18 and",
+  "given[\"age\"] < 17 and"
+ ],
+ "R02 ett tegn er ikke nok": [
+  "urgent = len(given[\"signs\"]) > 0",
+  "urgent = len(given[\"signs\"]) > 1"
+ ],
+ "R03 egen skyld stopper nødhjelp": [
+  "\"family_can_help\", \"own_fault\",",
+  "\"family_can_help\","
+ ],
+ "R04 folkeregistrert kommune for den på besøk": [
+  "given[\"lived_in_before\"] if given[\"in_institution\"]",
+  "given[\"lived_in_before\"] if True"
+ ],
+ "R05 ukjent status gir fulle rettigheter": [
+  "}.get(given[\"status\"])",
+  "}.get(given[\"status\"], \"all\")"
+ ],
+ "R05 gyldig ID er et krav": [
+  "\"child_benefit\", \"no_valid_id_card\",",
+  "\"child_benefit\","
+ ],
+ "R07 hjemmebesøk uten ja": [
+  "return {\"allowed\": bool(given.get(\"applicant_agrees\"))}\n    if what in",
+  "return {\"allowed\": True}\n    if what in"
+ ],
+ "R07 stengt ute uten annen hjelp": [
+  "given.get(\"warned_first\") and given.get(\"other_way_to_get_help\")",
+  "given.get(\"warned_first\")"
+ ],
+ "R08 kontoutskrift på rutine": [
+  "allowed and given.get(\"can_be_shown_otherwise\") is False and",
+  "allowed and"
+ ],
+ "R08 uten å si hvorfor": [
+  "given.get(\"needed_in_this_case\") and given.get(\"told_why\")",
+  "given.get(\"needed_in_this_case\")"
+ ],
+ "R09 samtykke varer for alltid": [
+  "<= given[\"day\"] <= to:",
+  "<= given[\"day\"] and to:"
+ ],
+ "R09 samtykke uten sluttdato i to år": [
+  "int(rate(basis, \"consent_months\", given[\"day\"]))",
+  "24"
+ ],
+ "R09 henter bak ryggen på søkeren": [
+  "or not given[\"applicant_knows\"] or",
+  "or"
+ ],
+ "R10 avgjør før søkeren er spurt om hjelp": [
+  "return {\"next\": \"ask_if_able\"}",
+  "return {\"next\": \"person_judges_on_what_is_known\"}"
+ ],
+ "R11 søkeren får ikke se det andre har sagt": [
+  "given[\"facts_from_others\"] and not given[\"applicant_has_seen_them\"] or ",
+  ""
+ ],
+ "R11 ung part først fra 16 år": [
+  "given[\"young_party_age\"] >= 15",
+  "given[\"young_party_age\"] >= 16"
+ ],
+ "R12 barnas syn er glemt": [
+  "\"each_childs_needs\", \"childrens_view\",",
+  "\"each_childs_needs\","
+ ],
+ "R13 gifte ses alltid samlet": [
+  "if given[\"supported_by_spouse\"] else {\"assessed\": \"not_settled\", \"goes_to\": \"person\"}",
+  "if True else {}"
+ ],
+ "R14 utvidet barnetrygd teller": [
+  "(\"child_benefit\", \"extended_child_benefit\",",
+  "(\"child_benefit\","
+ ],
+ "R15 lønn uten beløp forsvinner": [
+  "and i not in counted]",
+  "and i[\"kind\"] not in COUNTED]"
+ ],
+ "R16 sats uten å stoppe når den mangler": [
+  "total = None",
+  "total = 0"
+ ],
+ "R16 barn på 5 år får sats for 6": [
+  "if age <= 5 else",
+  "if age < 5 else"
+ ],
+ "R16 barn på 10 år får sats for 11": [
+  "if age <= 10 else",
+  "if age < 10 else"
+ ],
+ "R16 satsen går rett til vedtak": [
+  "\"assessed_alone\": sum(1 for age in given[\"child_ages\"] if age >= 18), \"goes_to\": \"person\"}",
+  "\"assessed_alone\": sum(1 for age in given[\"child_ages\"] if age >= 18), \"goes_to\": \"system\"}"
+ ],
+ "R17 husleie er med i satsen": [
+  "OUTSIDE = (\"rent\", \"power\",",
+  "OUTSIDE = (\"power\","
+ ],
+ "R18 inntekt over satsen gir avslag": [
+  "NEVER_A_REASON = (\"income_over_guide\",",
+  "NEVER_A_REASON = ("
+ ],
+ "R19 avslag uten § 19": [
+  "!= \"granted\":\n        needed.append(\"special_help_considered\")",
+  "== \"never\":\n        needed.append(\"special_help_considered\")"
+ ],
+ "R20 kutt for mange barn": [
+  "A_MACHINE_MAY = (\"receive\",",
+  "A_MACHINE_MAY = (\"reduce_for_many_children\", \"receive\","
+ ],
+ "R21 vilkår i nød": [
+  "if given[\"urgent\"]:\n        return {\"activity\"",
+  "if False:\n        return {\"activity\""
+ ],
+ "R22 plikten gjelder også dagen man fyller 30": [
+  "<= date.fromisoformat(given[\"decided_on\"])",
+  "< date.fromisoformat(given[\"decided_on\"])"
+ ],
+ "R22 ingen ser etter tungtveiende grunner": [
+  "if given[\"weighty_reasons\"] is None:",
+  "if False:"
+ ],
+ "R23 samisktalende må lære norsk": [
+  "given[\"programme_right_in_register\"] and not given[\"speaks_sami\"]",
+  "given[\"programme_right_in_register\"]"
+ ],
+ "R24 behandling kan kreves": [
+  "FORBIDDEN_CONDITIONS = (\"health_treatment\",",
+  "FORBIDDEN_CONDITIONS = ("
+ ],
+ "R25 kutt uten at vedtaket sa fra": [
+  "needed = [\"told_in_the_decision\", \"applicant_heard\"",
+  "needed = [\"applicant_heard\""
+ ],
+ "R26 lån uten å kunne betale tilbake": [
+  "\"loan\": [\"has_money_that_is_locked_now\", \"able_to_pay_back\",",
+  "\"loan\": [\"has_money_that_is_locked_now\","
+ ],
+ "R27 betaler etter helgen": [
+  "day -= timedelta(days=1)",
+  "day += timedelta(days=1)"
+ ],
+ "R27 betaler til utleier uten samtykke": [
+  "or given[\"given_as_goods\"] or given[\"written_consent\"]",
+  "or True"
+ ],
+ "R28 skjult avslag slipper gjennom": [
+  "not missing and not unanswered",
+  "not missing"
+ ],
+ "R28 utvalg med to medlemmer": [
+  "not 3 <= given[\"elected_members\"] <= 5",
+  "not 2 <= given[\"elected_members\"] <= 5"
+ ],
+ "R28 utvalg med seks medlemmer": [
+  "3 <= given[\"elected_members\"] <= 5:",
+  "3 <= given[\"elected_members\"] <= 6:"
+ ],
+ "R29 brev uten begrunnelse": [
+  "\"rules\", \"facts\", \"reasons\",",
+  "\"rules\", \"facts\","
+ ],
+ "R30 fire uker i stedet for en måned": [
+  "return {\"by\": _add_months(day, 1).isoformat()}",
+  "return {\"by\": (day + timedelta(weeks=4)).isoformat()}"
+ ],
+ "R31 klagefristen flyttes ikke fra en fridag": [
+  "while _day_off(day):\n        day +=",
+  "while False:\n        day +="
+ ],
+ "R31 sen klage avvises": [
+  "\"complaint\" if in_time else \"a_person_decides\"",
+  "\"complaint\" if in_time else \"refused\""
+ ],
+ "R31 år regnes fra brevet": [
+  "_add_months(date.fromisoformat(given[\"decided_on\"]), 12):",
+  "_add_months(date.fromisoformat(given[\"letter_came_on\"] or given[\"decided_on\"]), 12):"
+ ],
+ "R32 hjelpen stopper under klagen": [
+  "\"needs_are_met_meanwhile\": True",
+  "\"needs_are_met_meanwhile\": False"
+ ],
+ "R33 frist for kostnader mangler": [
+  "(\"complain\", \"claim_costs\")",
+  "(\"complain\",)"
+ ],
+ "R34 stopper av seg selv": [
+  "\"stopped_by_itself\": False",
+  "\"stopped_by_itself\": True"
+ ],
+ "R35 vanlig uaktsomhet er nok": [
+  "(\"on_purpose\", \"gross_negligence\")",
+  "(\"on_purpose\", \"gross_negligence\", \"careless\")"
+ ],
+ "R35 trekk i senere hjelp": [
+  "ground and not given[\"by_cutting_later_help\"]",
+  "ground"
+ ],
+ "R36 nødhjelp er med": [
+  "m[\"grant\"] - m[\"emergency_part\"]",
+  "m[\"grant\"]"
+ ],
+ "R36 månedene slås sammen": [
+  "sum(max(0, min(m[\"grant\"] - m[\"emergency_part\"], m[\"back_payment\"])) for m in given[\"months\"] if m[\"same_purpose\"])",
+  "min(sum(m[\"grant\"] - m[\"emergency_part\"] for m in given[\"months\"] if m[\"same_purpose\"]), sum(m[\"back_payment\"] for m in given[\"months\"] if m[\"same_purpose\"]))"
+ ],
+ "R36 samboers trygd": [
+  "given[\"benefit_of\"] == \"cohabitant\" or ",
+  ""
+ ],
+ "R37 dagpenger får også tre uker": [
+  "return {\"by\": day.isoformat()}",
+  "return {\"by\": (day + timedelta(weeks=3)).isoformat()}"
+ ],
+ "R37 krav uten å se på økonomien": [
+  "\"overview_by_month_and_purpose\", \"applicants_economy_considered\")",
+  "\"overview_by_month_and_purpose\")"
+ ],
+ "R38 alle ansatte ser alt": [
+  "return {\"allowed\": bool(given.get(\"needs_it_for_the_work\"))}",
+  "return {\"allowed\": True}"
+ ],
+ "R39 systemet sender bekymringen": [
+  "\"system_sends\": False",
+  "\"system_sends\": True"
+ ],
+ "R02 ukjent tegn sorteres bort": [
+  "urgent = len(given[\"signs\"]) > 0",
+  "urgent = any(x != \"other\" for x in given[\"signs\"])"
+ ],
+ "R25 brudd brukes mot neste søknad": [
+  "\"broke_a_condition\", ",
+  ""
+ ],
+ "R15 søkeren sendes i banken for å låne": [
+  ", \"could_take_up_a_loan\")",
+  ")"
+ ],
+ "R05 EØS-borger uten at et menneske ser på grunnlaget": [
+  "in (\"norwegian\", \"lawful_and_lives_here\")",
+  "in (\"norwegian\", \"lawful_and_lives_here\", \"eea_lawful\")"
+ ],
+ "R28 avkrysning går foran tallet": [
+  "missing.append(\"three_to_five_members\")",
+  "missing += [\"three_to_five_members\"] if \"three_to_five_members\" not in given[\"done\"] else []"
+ ],
+ "R09 samtykke som ikke er gitt ennå": [
+  "if consent[\"given_on\"] <= given[\"day\"]",
+  "if given[\"day\"]"
+ ],
+ "R09 systemet henter uten samtykke på egen hånd": [
+  "return {\"goes_to\": \"person\"}   # without a consent a person decides",
+  "return {\"allowed\": True, \"goes_to\": \"system\"}"
+ ],
+ "R25 kutt som ikke står i forhold til bruddet": [
+  "\"in_proportion\", ",
+  ""
+ ],
+ "R28 saken er ikke godt nok opplyst": [
+  "needed = [\"facts_are_clear_enough\", ",
+  "needed = ["
+ ],
+ "R11 vedtak før alle er hørt": [
+  "\"everyone_heard\", ",
+  ""
+ ],
+ "R28 uten myndighet": [
+  ", \"authority_to_decide\"]",
+  "]"
+ ],
+ "R29 avslag uten § 19 og råd i brevet": [
+  "needed += [\"special_help_assessed\", \"advice_and_other_schemes\"]",
+  "pass"
+ ],
+ "R17 innbo er med i satsen": [
+  ", \"furniture_and_equipment\")",
+  ")"
+ ],
+ "R31 forlenget frist glemmes": [
+  "given.get(\"extended_to\") or \"\"",
+  "\"\""
+ ],
+ "R32 søkeren får ikke uttalelsen": [
+  ", \"copy_of_statement_to_applicant\"",
+  ""
+ ],
+ "R37 søkeren visste ikke om refusjon": [
+  "needed = (\"told_in_the_decision\", \"applicant_warned",
+  "needed = (\"applicant_warned"
+ ],
+ "R41 inntekten er glemt": [
+  " - sum(i[\"amount\"] for i in given[\"counted_income\"])",
+  ""
+ ],
+ "R41 nødhjelpen trekkes uten at noen har avgjort det": [
+  "if paid and given[\"deduct_emergency\"] is None:",
+  "if False:"
+ ],
+ "R41 mindre enn null": [
+  "round(max(0, total), 2)",
+  "round(total, 2)"
+ ],
+ "ungdommen er ikke spurt": [
+  "must.append(\"young_party_view\")",
+  "pass"
+ ],
+ "varer uten vilkår": [
+  "[\"condition_set_under_section_20\", ",
+  "["
+ ],
+ "klage i tide etter et år": [
+  "\"a_person_decides\" if in_time else \"wish_to_change_an_old_decision\"",
+  "\"wish_to_change_an_old_decision\""
+ ],
+ "brevet sier ikke hvem som avgjør klagen": [
+  "\"see_the_documents\", \"appeal_body\",",
+  "\"see_the_documents\","
+ ]
+}

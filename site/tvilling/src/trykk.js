@@ -71,9 +71,21 @@ const PAYTIP = "Penger i statsbudsjettet som KI har koblet til loven. Det er ikk
     "). " +
     (before ? bY("I {Y-1}: ") + krWords(before) + "." : bY("Ingenting i {Y-1}.")),
   payTied = (t) => (t[3].length === 1 ? "KI har koblet posten til loven." : t[3].length ? "KI har koblet postene til loven." : "KI har koblet kapitlet til loven.");
+// Two ties of a law can name the very same money, each with its own reason (folketrygdloven: chapter 2670 for the law's chapter 19 and for
+// its chapter 20). The sum counts it once, so it is said once, with each reason under it (issue #1309). The same side, chapter, posts and amounts
+// are the same lines of the budget; the order is that of the first of them.
+const paySame = (T) => {
+  const by = new Map();
+  for (const t of T) {
+    const key = JSON.stringify(t.slice(0, 6));
+    by.has(key) ? by.get(key).push(t) : by.set(key, [t]);
+  }
+  return [...by.values()];
+};
 function payBox(r, whole) {
   const T = r.pay[2],
-    L = whole ? T : T.slice(0, 3),
+    G = paySame(T),
+    L = whole ? G : G.slice(0, 3),
     last = T.reduce((a, t) => ((t[8] || "") > (a[8] || "") ? t : a)); // the mark has the day of the newest tie
   return el(
     "div",
@@ -83,9 +95,13 @@ function payBox(r, whole) {
     el(
       "ul",
       {},
-      L.map((t) => el("li", {}, paySaid(t), " ", payTied(t), t[6] ? " " + t[6] : "")),
+      L.map((g) =>
+        g.length === 1
+          ? el("li", {}, paySaid(g[0]), " ", payTied(g[0]), g[0][6] ? " " + g[0][6] : "")
+          : el("li", {}, paySaid(g[0]), " ", payTied(g[0]).replace(/\.$/, ""), " av {n} grunner:".replace("{n}", nf(g.length)), el("ul", {}, g.map((t) => el("li", {}, t[6] || "Grunnen er ikke oppgitt.")))),
+      ),
     ),
-    T.length > L.length ? el("p", { class: "soft" }, "Og " + nf(T.length - L.length) + " koblinger til.") : null,
+    G.length > L.length ? el("p", { class: "soft" }, "Og " + nf(G.length - L.length) + (G.length - L.length === 1 ? " kobling til." : " koblinger til.")) : null,
   );
 }
 /* What AI has written on why a stream of money moves (issue #1309), shown only where the page tells the budget year the note is about against the year before:
@@ -288,15 +304,15 @@ Object.assign(WT2, {
       r: null,
       A: E,
       type: isE ? "Regler fra EU" : "Lover fra Stortinget",
-      name: isE ? "EU-regler som venter, og de som er i bruk" : "Det Stortinget har vedtatt eller fått, og som ikke gjelder ennå",
+      name: isE ? "EU-regler norske regler nevner, og de ingen nevner ennå" : "Det Stortinget har vedtatt eller fått, og som ikke gjelder ennå",
       src: isE
         ? ["https://eur-lex.europa.eu/", "Åpne EUR-Lex"]
         : ["https://www.stortinget.no/no/Saker-og-publikasjoner/", "Åpne hos Stortinget"],
       facts: isE
         ? [
-            ["Venter", nf(W3.length)],
+            ["Ikke nevnt i norsk regel", nf(W3.length)],
             ["Behandlet i EØS-komiteen", nf(DATA.euj) + " av dem"],
-            ["I bruk", nf(sumY) + " i alt"],
+            ["Nevnt i norsk regel", nf(sumY) + " i alt"],
           ]
         : [
             ["Vedtatt, dagen er bestemt", nf(dated.length)],
@@ -319,7 +335,7 @@ Object.assign(WT2, {
         ? [
             [
               "venter",
-              "Venter",
+              "Ikke nevnt",
               W3.length,
               [
                 el(
@@ -349,7 +365,7 @@ Object.assign(WT2, {
             ],
             [
               "bruk",
-              "I bruk",
+              "Nevnt",
               sumY,
               [
                 el(

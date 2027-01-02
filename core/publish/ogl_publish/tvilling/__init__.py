@@ -87,7 +87,8 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
     bydeler = pack.parts.get("bydeler") or {}
     occ, groups = occupations.rows(pack.parts.get("occupations") or [])
     files.write("data.json", {**rules.parts(source, documents), "money": money.flows(source), **money.ministries(source), "pay": money.paid_by_law(source),
-                              "kom": kommuner.kom(every, pack.parts), "geo": kommuner.geo(every, documents, pack.parts), "occ": occ, "spend": {}, "groups": groups})
+                              "kom": kommuner.kom(every, pack.parts), "geo": kommuner.geo(every, documents, pack.parts), "occ": occ, "spend": {}, "groups": groups,
+                              "fdep": bodies.form_ministries(source)})
     money.write_lines(files, source)
     kommuner.write_regulations(files, every)
     folk = kommuner.folk(source, pack.parts)

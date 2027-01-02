@@ -161,6 +161,17 @@ def test_every_assumption_is_marked_as_an_ais_with_what_each_number_is(data):
         assert all(v["what"] for v in a["values"])
 
 
+def test_a_text_changed_after_it_was_written_says_so_in_its_mark(data):
+    """Issue #1491: another model changed words in rows it had not written, and the mark named only the first one's day."""
+    from ogl_publish.modeltext import day_nb
+    for part, table in (("assumptions", "simulator_assumption"), ("plans", "simulator_plan"), ("events", "simulator_event"), ("floor", "simulator_floor")):
+        edited, rows = {d["id"]: d["edited_on"] for d in DRAFTS if d["kind"] == table and d.get("edited_on")}, data[part]      # an event and its assumption share an id
+        for r in rows:
+            assert r["edited_on"] == edited.get(r["id"]) and ("endret av KI" in r["mark"]) == (r["id"] in edited)
+            assert r["id"] not in edited or r["mark"].endswith(f", endret av KI {day_nb(edited[r['id']])}. Ikke validert."), r["mark"]
+    assert any(r["edited_on"] for part in ("assumptions", "floor") for r in data[part])
+
+
 def test_the_sums_that_are_split_come_back_whole(values):
     v, y = values, {k: f["years"].get("2025") for k, f in START["figures"].items()}
     assert sum(v[k] for k in ("spent_pensions", "spent_sickness", "spent_young", "spent_care", "spent_rest")) == pytest.approx(y["spent"] / 1e3)

@@ -157,3 +157,21 @@ def test_the_routes_and_the_files_say_the_same_of_a_repealed_basis_and_nothing_o
 def test_a_build_without_repeals_answers_as_before(tmp_path):
     answer = Api(load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")).answer("GET", "/v1/forms-not-in-packs", "")[1]
     assert [r["repeal"] for r in answer["data"]] == [None] and FORMS_REPEALS not in answer["caveats"]
+
+
+def test_a_list_after_the_verb_gives_each_act_its_own_words():
+    """Særavgiftsloven 2026 § 26-1: the verb stands before what Lovdata marks, and the three laws in a list inside it."""
+    from lovtidend.repeals import read_act
+    item = "<li><article>lov {} om {}</article></li>".format
+    markup = ('<main><article class="legalP">Loven trer i kraft fra det tidspunkt Kongen bestemmer. Fra samme tidspunkt oppheves</article><article class="document-change">'
+              '<article class="change" data-repeal-part="lov/1933-05-19-11 lov/1959-06-19-2"><ul>' + item("19. mai 1933 nr. 11", "særavgifter") + item("19. juni 1959 nr. 2", "båter")
+              + '</ul></article></article></main>')
+    said = {r["document"]: r["words"] for r in read_act("law:2026-06-19-41", markup)}
+    before = "Loven trer i kraft fra det tidspunkt Kongen bestemmer. Fra samme tidspunkt oppheves "
+    assert said == {"law:1933-05-19-11": before + "lov 19. mai 1933 nr. 11 om særavgifter", "law:1959-06-19-2": before + "lov 19. juni 1959 nr. 2 om båter"}
+
+
+def test_words_that_do_not_repeal_are_not_put_before_the_marked_act():
+    from lovtidend.repeals import read_act
+    markup = '<main><p>Loven gjelder straks.</p><article class="change" data-repeal-part="lov/1933-05-19-11"><p>lov 19. mai 1933 nr. 11</p></article></main>'
+    assert [r["words"] for r in read_act("law:2026-06-19-41", markup)] == ["lov 19. mai 1933 nr. 11"]

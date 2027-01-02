@@ -1,0 +1,278 @@
+{
+ "R01_both_as_passenger": [
+  "return {\"apply_as\": row[\"apply_as\"],",
+  "return {\"apply_as\": \"passenger\","
+ ],
+ "R02_register_decides": [
+  "\"go_on\" if given[\"register_agrees\"] else \"person_judges\"",
+  "\"go_on\""
+ ],
+ "R02_sent_without_yes": [
+  "\"send_on\" if given[\"agrees_to_send_on\"] else \"explain_where\"",
+  "\"send_on\""
+ ],
+ "R03_eighteen": [
+  "given[\"age\"] >= _number(basis, \"adult_age\")\n    if by",
+  "given[\"age\"] > _number(basis, \"adult_age\")\n    if by"
+ ],
+ "R03_lawyer_asked": [
+  "if by == \"lawyer\":",
+  "if by == \"nobody\":"
+ ],
+ "R04_photo_stops": [
+  "return {\"may_assess\": not missing[\"decision\"],",
+  "return {\"may_assess\": not missing[\"decision\"] and not missing[\"card\"],"
+ ],
+ "R04_licence_for_all": [
+  "if kind in row[\"who\"] and",
+  "if"
+ ],
+ "R05_silence_is_refusal": [
+  "_day(given[\"today\"]) <= _day(given[\"answer_by\"])",
+  "_day(given[\"today\"]) < _day(given[\"answer_by\"])"
+ ],
+ "R05_missing_is_no": [
+  "if given.get(n) is None or",
+  "if n not in given or"
+ ],
+ "R06_not_moved": [
+  "by = _working_day(_months(start, _number(basis, \"interim_reply\")))",
+  "by = _months(start, _number(basis, \"interim_reply\"))"
+ ],
+ "R07_not_judged_is_fine": [
+  "waits = _missing(given, *conditions, *([\"age\"] if person else []))",
+  "waits = _missing(given, *([\"age\"] if person else []))"
+ ],
+ "R09_consent_ignored": [
+  "{\"may_ask\": given[\"consent\"],",
+  "{\"may_ask\": True,"
+ ],
+ "R11_never_allowed": [
+  "table[n][\"use\"] == \"never\" or",
+  "False or"
+ ],
+ "R11_rare_alone": [
+  "table[n][\"use\"] == \"not_alone\" and not stands",
+  "False"
+ ],
+ "R12_old_statement": [
+  "in (\"new\", \"earlier_and_unchanged\")",
+  "in (\"new\", \"earlier_and_unchanged\", \"earlier_not_checked\")"
+ ],
+ "R13_same_day": [
+  "_day(given[\"licence_until\"]) < _day(given[\"permit_until\"])",
+  "_day(given[\"licence_until\"]) <= _day(given[\"permit_until\"])"
+ ],
+ "R13_no_licence": [
+  "if not given[\"licence_valid\"]:",
+  "if False:"
+ ],
+ "R16_no_explanation": [
+  "*(part for name in given[\"reasons\"] for part in _parts(table[name], kind))",
+  "*()"
+ ],
+ "R17_not_shown": [
+  "[] if given[\"new_facts_shown\"] else [\"new_facts_not_shown\"]",
+  "[]"
+ ],
+ "R18_child_forgotten": [
+  "if child and given[\"child_heard\"] == \"not_asked\":",
+  "if False:"
+ ],
+ "R19_one_is_enough": [
+  "\"all_met\": all(",
+  "\"all_met\": any("
+ ],
+ "R20_day_too_many": [
+  "return same if same.day != first.day else same - timedelta(days=1)",
+  "return same"
+ ],
+ "R20_no_minimum": [
+  "stops.append(\"too_short\")",
+  "pass"
+ ],
+ "R21_periodic_ignored": [
+  "if kind == \"institution\" or not given[\"periodic\"]:",
+  "if True:"
+ ],
+ "R22_common_parts": [
+  "[*table[\"every_letter\"][\"parts\"], *table[given[\"answer\"]][\"parts\"]]",
+  "table[given[\"answer\"]][\"parts\"]"
+ ],
+ "R23_same_situation": [
+  "wanted.append(\"what_is_different_now\")",
+  "pass"
+ ],
+ "R24_fifteen": [
+  "given[\"age\"] >= _number(basis, \"own_notice_age\")",
+  "given[\"age\"] > _number(basis, \"own_notice_age\")"
+ ],
+ "R24_representative_twice": [
+  "party if given[\"party_asks\"] != \"nothing\" else []",
+  "party"
+ ],
+ "R25_role": [
+  "'F' if given['role'] == 'driver' else 'P'",
+  "'P' if given['role'] == 'driver' else 'F'"
+ ],
+ "R25_too_big": [
+  "not 1 <= given[\"number\"] < 10 ** digits",
+  "given[\"number\"] < 1"
+ ],
+ "R26_overlap": [
+  "_day(given[\"new_from\"]) <= _day(given[\"earlier_until\"])",
+  "_day(given[\"new_from\"]) < _day(given[\"earlier_until\"])"
+ ],
+ "R26_temporary": [
+  "(\"not_decided\", not given[\"decided\"])",
+  "(\"not_decided\", False)"
+ ],
+ "R26_lost": [
+  "given[\"earlier_card\"] == \"lost\" and not given[\"recorded_lost\"]",
+  "False"
+ ],
+ "R27_always_valid": [
+  "return {\"code\": row[\"code\"],",
+  "return {\"code\": \"GYLDIG\","
+ ],
+ "R28_applicant_pays": [
+  "return {\"may_ask\": True, \"paid_by\": \"kommune\"}",
+  "return {\"may_ask\": True, \"paid_by\": \"applicant\"}"
+ ],
+ "R29_thirty": [
+  "minutes >= _number(basis, \"double_from\")",
+  "minutes > _number(basis, \"double_from\")"
+ ],
+ "R29_double_on_reserved": [
+  "if row[\"double\"] and minutes",
+  "if minutes"
+ ],
+ "R29_private_pays": [
+  "= given[\"signed_minutes\"], given[\"payment\"] == \"private_signed\"",
+  "= given[\"signed_minutes\"], given[\"payment\"].startswith(\"private\")"
+ ],
+ "R29_someone_else_drives": [
+  "if not given[\"holder_drives\"]:",
+  "if False:"
+ ],
+ "R30_institution_as_person": [
+  "row[\"institution_card\" if institution else \"holder_card\"]",
+  "row[\"holder_card\"]"
+ ],
+ "R31_expiry": [
+  "*([\"expiry_shown\"] if given[\"eea\"] else [])",
+  "*[]"
+ ],
+ "R32_late_reminder": [
+  "_months(expires, -_number(basis, \"remind_before\"))",
+  "_months(expires, -3)"
+ ],
+ "R32_complaint_forgotten": [
+  "weeks=given[\"case_weeks\"] + given[\"complaint_weeks\"]",
+  "weeks=given[\"case_weeks\"]"
+ ],
+ "R33_waived_at_first": [
+  "[\"statement_waived\"] if given.get(\"renewal\") and kind",
+  "[\"statement_waived\"] if given.get(\"statement_waived\") and kind"
+ ],
+ "R34_passenger_loses": [
+  "row[\"next\"] if given[\"role\"] == \"driver\" else \"nothing\"",
+  "row[\"next\"]"
+ ],
+ "R35_no_ground": [
+  "(\"no_ground\", path == \"none\")",
+  "(\"no_ground\", False)"
+ ],
+ "R35_still_met": [
+  "ground == \"changed\" and given[\"conditions_still_met\"]",
+  "False"
+ ],
+ "R35_not_heard": [
+  "(\"not_heard\", not given[\"heard\"])",
+  "(\"not_heard\", False)"
+ ],
+ "R36_first_as_repeated": [
+  "if given[\"first_time\"] else",
+  "if False else"
+ ],
+ "R36_card_too_early": [
+  "_day(given[\"new_from\"]) <= _day(given[\"pause_until\"])",
+  "_day(given[\"new_from\"]) < _day(given[\"pause_until\"])"
+ ],
+ "R37_from_decision": [
+  "_day(given[\"arrived\"]) + timedelta",
+  "_day(given[\"decided\"]) + timedelta"
+ ],
+ "R37_late_is_out": [
+  "\"not_as_a_complaint\" if too_old else \"person_judges\"",
+  "\"not_as_a_complaint\""
+ ],
+ "R38_always_own_board": [
+  "{\"goes_to\": _rows(basis, \"complaint_bodies\")[given[\"decided_by\"]][\"goes_to\"]}",
+  "{\"goes_to\": \"council_or_complaints_board\"}"
+ ],
+ "R39_boss_ignored": [
+  "[\"boss_unable\"] if given[\"task\"] != \"member\" else []",
+  "[]"
+ ],
+ "R40_no_copy": [
+  "return {name: row[name] for name in (\"next\", \"copy_to_applicant\", \"tell_about_costs\")}",
+  "return {**{name: row[name] for name in (\"next\", \"copy_to_applicant\", \"tell_about_costs\")}, \"copy_to_applicant\": False}"
+ ],
+ "V6_moved": [
+  "by = _months(start, _number(basis, \"worse_result\"))",
+  "by = _working_day(_months(start, _number(basis, \"worse_result\")))"
+ ],
+ "R11_wrong_kind": [
+  "kind not in table[n][\"who\"] or",
+  ""
+ ],
+ "R11_wrong_kind_carries": [
+  "== \"yes\" and kind in table[name][\"who\"] for",
+  "== \"yes\" for"
+ ],
+ "R16_driver_as_passenger": [
+  "if kind == \"passenger\" else []",
+  "if True else []"
+ ],
+ "R05_no_reason_is_known": [
+  " or (n == \"reasons\" and not given[n])]",
+  "]"
+ ],
+ "R30_photo_of_institution": [
+  "[\"photo\"] if person else []",
+  "[\"photo\"]"
+ ],
+ "R30_institution_parks_free": [
+  "pays = given[\"payment\"] != \"none\"",
+  "pass"
+ ],
+ "R22_less_is_not_noticed": [
+  "last < _day(given[\"wanted_until\"])",
+  "False"
+ ],
+ "R24_guardian_forgotten": [
+  "\"guardian\" if given.get(\"guardian\") else \"parents\"",
+  "\"parents\""
+ ],
+ "R24_adult_with_guardian": [
+  "if adult and given.get(\"guardian\"):",
+  "if False:"
+ ],
+ "R36_sent_in_the_pause": [
+  "_day(given[\"pause_until\"]) + timedelta(days=1)",
+  "_day(given[\"pause_until\"])"
+ ],
+ "R35_not_invalid": [
+  "ground == \"wrong_from_start\" and not given[\"invalid_by_law\"]",
+  "False"
+ ],
+ "R37_in_time_after_a_year": [
+  "\"person_judges\" if too_old else \"look_again\"",
+  "\"look_again\""
+ ],
+ "R40_costs_forgotten": [
+  "for name in (\"next\", \"tell_about_costs\", \"tell_about_ombud\")}",
+  "for name in (\"next\", \"tell_about_costs\", \"tell_about_ombud\")} | {\"tell_about_costs\": False}"
+ ]
+}

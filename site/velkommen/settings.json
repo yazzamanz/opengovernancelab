@@ -1,0 +1,9 @@
+{
+  "on": true,
+  "opens": "2027-01-19T09:00:00+01:00",
+  "code_sha256": "288490283856034b31985b31b87f1b2fb35a3ea998bc511fba1748cd785d210a",
+  "hosts": [
+    "forvaltningstvilling.no",
+    "www.forvaltningstvilling.no"
+  ]
+}

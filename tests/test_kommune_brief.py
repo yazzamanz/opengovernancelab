@@ -408,3 +408,10 @@ def test_the_page_text_says_80_years_and_older():
     files = [*(site / "portal" / "src").glob("*.js"), *(site / "tvilling" / "src").glob("*.js"), site / "tvilling" / "en" / "words.json"]
     wrong = [(path.name, line.strip()[:120]) for path in sorted(files) for line in path.read_text("utf-8").splitlines() if _OVER_80.search(line)]
     assert wrong == []
+
+
+def test_no_brief_in_the_repository_holds_an_e_mail_address():
+    """The privacy check stops the whole data build for one. A quote is cut before the address."""
+    from ogl_publish.privacy import _EMAIL
+    rows = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines() if '"kommune_brief"' in line]
+    assert rows and [r["id"] for r in rows if _EMAIL.search(json.dumps(r, ensure_ascii=False))] == []

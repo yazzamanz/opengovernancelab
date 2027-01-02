@@ -19,6 +19,8 @@ sources:
 
 Status: **proposed**. This is how a report from the form on the portal is gone through. What a report is, how it becomes an issue and which proof it needs stand in [the note on feedback](2026-12-20-feedback-from-the-portal.md); all of that still holds.
 
+**Every kind goes this way, improvements and ideas as well as faults.** And we always try to find good ideas of our own first, whatever the report is about; where the reader's is better than ours, we learn from it. The owner said so on 2 January 2027.
+
 The owner's idea [owner-triage]: someone who has read a proposal sees the page through it. So an agent looks at the page first, without knowing what was reported. Only then is the report opened. We learn what it saw that we did not, and a hostile report has had no say in what we found.
 
 ## The steps
@@ -30,15 +32,17 @@ The owner's idea [owner-triage]: someone who has read a proposal sees the page t
 | 1 | `waiting` | Lists the reports with number, kind, time and page. No title and no text. At most 30 in one pass. |
 | 2 | `brief N` | Opens the page at 375 and 1440 px (`scripts/page_look.mjs`), and writes the brief for the inspecting agent. |
 | 3 | an agent of its own | Gets the brief and nothing else. It looks for faults and improvements and answers with a list. |
-| 4 | `inspected N FILE` | Stores the list, ranked: what it does to the reader first, then how many pages have it. |
+| 4 | `inspected N FILE` | Stores the list, ranked: what it does to the reader first, then how many pages have it. Refused with fewer than three improvements of our own. |
 | 5 | `open N` | Shows the report beside the findings. Refused until step 4 is done. After this the findings cannot be changed. |
-| 6 | `judged N FILE` | Stores the verdict: covered, partly or not covered. What was not covered is weighed: better, usable or not usable. |
+| 6 | `judged N FILE` | Stores the verdict: covered, partly or not covered. What was not covered is held against our own improvements, by name, and weighed: better, usable or not usable. |
 
 The session that runs the steps must not open the issue on GitHub before step 5. The program cannot stop that; it can only refuse to show it. The agent in step 3 starts fresh, so it has seen neither the issue nor this session.
 
 ### Which page
 
 The form remembers the page where "Si fra" was pressed, or where the reader began to write in the form at the foot of it. A page can be named by a stranger who posts past the form, so only an address with the shape of one of the portal's own is passed on. A reader's search words are cut off. An address the portal has no page for becomes the page it would have been on.
+
+The front page at `/tvilling/` is a page of its own with its own form, and so are the demos. Their addresses (`tvilling/#place`, `demo/name/#`) are known to the program too. Both forms ask about credit.
 
 ### What is kept of the findings
 
@@ -68,7 +72,7 @@ When the verdict is "better", five things are written down:
 4. where else in the system it could be used. Each place is named, also when the answer is that it fits nowhere;
 5. whether it points to another system: one that would do the whole job in another way. That is a proposal to the owner, never a step taken.
 
-The habit goes to [the list of lessons](../lab/2026-12-26-lessons-from-readers-ideas.md), which every later inspection is given. That makes it the way a hostile report would try to reach us later. So it is written in our own words, it says how to look and never what to do, the program refuses six words in a row from the report, and it comes in through a pull request that QA reads.
+The program then gives the line to add, for the records lie outside the repository and go with the session. The habit goes to [the list of lessons](../lab/2026-12-26-lessons-from-readers-ideas.md), which every later inspection is given. That makes it the way a hostile report would try to reach us later. So it is written in our own words, it says how to look and never what to do, the program refuses six words in a row from the report, and it comes in through a pull request that QA reads.
 
 ## Being named
 
@@ -85,6 +89,6 @@ A reader without a GitHub account can send a report, but cannot be named yet. Wh
 
 ## Not done
 
-- No report has come through the form yet, so the steps have been tried on a page and not on a report.
+- The first report through the steps (#1611, 1 Jan 2027) was the owner's test message. No report with an idea in it has been judged yet.
 - Files and pictures cannot be sent through the form (issue #171).
 - How often the best idea was the reader's, and not ours, is worth counting when there are ten verdicts.

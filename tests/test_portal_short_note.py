@@ -242,6 +242,30 @@ def test_a_note_with_nothing_from_the_page_does_not_say_it_holds_the_most_import
     assert "det viktigste først" not in bare["said"] and "bare overskriften og kilden" in bare["said"]
 
 
+def read_as(copy: str, said: str) -> list[str]:
+    """The lines of a copy; of the formatted one, the text that is left when the tags are taken away."""
+    return (html.unescape(re.sub(r"<[^>]+>", "", said.replace("</li>", "\n"))) if copy == "allHtml" else said).split("\n")
+
+
+@needs_chrome
+@pytest.mark.parametrize("copy", ["short", "all", "allHtml"])
+def test_a_section_with_links_gives_each_number_its_words(notes, copy):
+    """Issue #981: «Hva henger sammen» was copied as bare numbers, since the words of each stand in a button that leads down the page."""
+    rows = notes["links"]["rows"]
+    assert len(rows) > 2
+    lines = read_as(copy, notes["links"]["short"] if copy == "short" else notes["section"][copy])
+    for figure, words, *_ in rows:
+        start = f"{figure} {words}" if copy == "allHtml" else f"- {figure} {words}"
+        assert any(start in line for line in lines), (figure, words)
+
+
+@needs_chrome
+@pytest.mark.parametrize("copy", ["short", "all", "allHtml"])
+def test_no_other_buttons_words_come_into_a_note(notes, copy):
+    said = "\n".join(read_as(copy, notes["parts"]["jumps"][copy]))
+    assert "7 skjemaer oppgir paragrafen" in said and "Vis mer" not in said and "Skjult" not in said
+
+
 @needs_chrome
 def test_the_whole_page_is_still_there_as_the_second_choice(notes):
     assert all(len(notes[page]["all"]) > len(notes[page]["short"]) for page in PAGES)

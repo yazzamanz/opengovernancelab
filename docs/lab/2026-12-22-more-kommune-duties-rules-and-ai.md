@@ -64,6 +64,12 @@ The new rows are in a table of their own, `more_duty`, and never in the first li
 
 One find was dropped before it was stored: the words the model quoted are in the section's heading and not in its text.
 
+## Corrected 1 January 2027
+
+A third reading of all the finds (the notes of 31 December 2026, `docs/lab/2026-12-31-kommune-duties-rows-*.md`) named finds that are not a kommune's duty. Each was read again against the law text of 1 January. 18 were taken off: 7 in the two acts that are in force on Svalbard only, 8 duties of the fastlege, and 3 that are a person's or an applicant's. One was moved, since its section has a new number. `core/ontology/lab/duty_third_reading/corrections.json` says why for each.
+
+Kept, though the third reading put them on somebody else: the exams in private schools, because § 6-26 of that regulation gives the host kommune or host fylke the exams; the child welfare institutions, because § 1 covers those a kommune runs; and the sections on reporting payments, which bind a kommune that pays. All of these are marked as borderline. Finds in rules that have done their work, such as the fish-farming rounds, also stay: they are in force as text, and the page cannot yet say that a duty is over.
+
 ## Files
 
 `core/ontology/lab/duty_other_words_test/` has every answer. `python core/ontology/lab/run_duty_other_words_test.py GRAPH.json` makes the figures again; those by the shared key need PR #476. The reading took 74 batches of up to 80 sections: about 4.8 million tokens for Opus and 2.0 million for Fable.

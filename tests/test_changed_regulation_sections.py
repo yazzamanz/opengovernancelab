@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from ogl_publish import api
 from ogl_publish.api import Api
-from ogl_publish.build import Build, Input
+from ogl_publish.build import OPEN_DOCUMENTS, Build, Input
 from ogl_publish.export import export
-from ogl_publish.steps import changedsections, changes, euacts, forms, lawgraph
+from ogl_publish.steps import changedsections, changes, euacts, forms, lawgraph, stateservices
 from ogl_publish.steps.changedsections import day_of, effect_of
 from ogl_publish.store import load
 from test_publish import FORM, LAW, LAW_FILE, R1, REG, document_file, get, legal_article, pack, small_graph
@@ -69,7 +69,9 @@ def made(tmp: Path, announcements: list[dict] | None = None, fewest: int = 0) ->
                    Input(name="laws_pack", path=str(pack(tmp / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
                    Input(name="regulations_pack", path=str(pack(tmp / "regs.tar.bz2", {f"sf/sf-{n}.xml": f for n, f in enumerate(FILES.values())})), **lovdata),
                    Input(name="forms", path=str(path), source="brreg", licence="none", licence_verified=False, attribution="Brønnøysundregistrene"),
-                   Input(name="form_links", path=str(path), source="brreg", licence="none", licence_verified=False, attribution="Brønnøysundregistrene")])
+                   Input(name="form_links", path=str(path), source="brreg", licence="none", licence_verified=False, attribution="Brønnøysundregistrene"),
+                   Input(name=stateservices.BODIES, path=str(stateservices.BODIES_FILE), source="brreg-enhetsregisteret", licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                         attribution="Brønnøysundregistrene")])
     if announcements is not None:
         said = tmp / "announcements.jsonl"
         said.write_text("".join(json.dumps(r) + "\n" for r in announcements), "utf-8")

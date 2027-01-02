@@ -5,6 +5,7 @@ What the laws say of supervision is read by a program (``supervisors.py``), and 
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -72,6 +73,25 @@ COMPLAINTS = (
     (r"^kystverket", "Kystverket"),
     (r"^datatilsynet", "Datatilsynet"),
 )
+
+
+def form_ministries(source: Source) -> dict[str, list[Any]]:
+    """``{owner as the page names it: [the ministry's place in the pyramid's list, the body's page in Enhetsregisteret]}`` (issue #1562).
+
+    The build ties a form to the ministry Enhetsregisteret has above its owner (``steps/forms.py``). An owner whose forms have no ministry,
+    or whose ministry is not one of the pyramid's, is left out: the page then gives its forms none. An owner with forms under two ministries is left out too."""
+    from .lists import _from_capitals   # the owner's name as the page shows it, so that the two cannot part
+
+    ministries, found, torn = source.pyramid["ministries"], {}, set()
+    for f in source.read("forms.json"):
+        owner = _from_capitals(f["owner_name"])
+        said = f.get("ministry_source") or {}
+        said = json.loads(said) if isinstance(said, str) else said   # a json column: the export writes it as the database keeps it, as text
+        tie = [ministries.index(f["ministry"]), said.get("url")] if f.get("ministry") in ministries else None
+        if owner in found and found[owner] != tie:
+            torn.add(owner)
+        found.setdefault(owner, tie)
+    return {o: t for o, t in sorted(found.items()) if t and o not in torn}
 
 
 def complaint_body(text: str) -> tuple[str, bool]:

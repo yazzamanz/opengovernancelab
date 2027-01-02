@@ -1,0 +1,338 @@
+{
+ "R01_arrival_ignored": [
+  "days.append(given[\"arrived\"])",
+  "pass"
+ ],
+ "R01_first_january_is_old": [
+  "return day >= _rows(basis, \"cut_off_dates\")[what][\"date\"]",
+  "return day > _rows(basis, \"cut_off_dates\")[what][\"date\"]"
+ ],
+ "R02_nordic_let_in": [
+  "(\"nordic_or_eea\", given[\"nordic_or_eea\"])",
+  "(\"nordic_or_eea\", False)"
+ ],
+ "R02_family_five_years": [
+  "if _day(given[\"family_applied\"]) >= _months(",
+  "if _day(given[\"family_applied\"]) > _months("
+ ],
+ "R02_collective_duty": [
+  "if given[\"permit\"] == \"collective_protection\" and not given[\"new_rules\"]:",
+  "if False:"
+ ],
+ "R03_eighteen_is_too_young": [
+  "given[\"age_at_permit\"] < _number(basis, \"lowest_age\")",
+  "given[\"age_at_permit\"] <= _number(basis, \"lowest_age\")"
+ ],
+ "R03_fiftyfive_is_too_old": [
+  "because = [\"too_old\"] if given[\"age_at_permit\"] > _number",
+  "because = [\"too_old\"] if given[\"age_at_permit\"] >= _number"
+ ],
+ "R04_two_years_to_the_day": [
+  "_day(given[\"decision_date\"]) >= too_late",
+  "_day(given[\"decision_date\"]) > too_late"
+ ],
+ "R04_agreement_ignored": [
+  "because.append(\"no_agreement\")",
+  "pass"
+ ],
+ "R05_thirty_hours": [
+  "if given[\"job_hours\"] >= _number(basis, \"job_hours\"):",
+  "if given[\"job_hours\"] > _number(basis, \"job_hours\"):"
+ ],
+ "R05_old_rules_the_same": [
+  "\"outside\" if given[\"new_rules\"] else \"person_judges\", \"because\": [\"works_full_time\"]",
+  "\"outside\", \"because\": [\"works_full_time\"]"
+ ],
+ "R06_offer_becomes_no": [
+  "return {\"group\": \"may_offer\", \"because\": because, **before}",
+  "return {\"group\": \"outside\", \"because\": because, **before}"
+ ],
+ "R07_missing_is_no": [
+  "return {\"waits_for\": waits_for} if waits_for else None",
+  "return None"
+ ],
+ "R08_no_working_day": [
+  "return _working_day(day) if row[\"moves\"] else day",
+  "return day"
+ ],
+ "R09_plan_without_mapping": [
+  "        stops = [\"mapping\"]\n    elif",
+  "        stops = []\n    elif"
+ ],
+ "R09_ukraine_mapping_duty": [
+  "if not collective or _from(basis, \"mapping_duty\", given[\"start_date\"]) else []",
+  "if not collective else []"
+ ],
+ "R10_doubt_is_upper_secondary": [
+  "level = \"none\" if given[\"education\"] == \"in_doubt\" else given[\"education\"]\n    doubt",
+  "level = \"upper_secondary\" if given[\"education\"] == \"in_doubt\" else given[\"education\"]\n    doubt"
+ ],
+ "R11_age_ignored": [
+  "(not old or r[\"aim\"] == \"work\")",
+  "True"
+ ],
+ "R11_young_limit": [
+  "given[\"turns_this_year\"] <= _number(basis, \"young_until\")",
+  "given[\"turns_this_year\"] < _number(basis, \"young_until\")"
+ ],
+ "R13_always_new_lengths": [
+  "new = given[\"start_date\"] >= row[\"new_from\"]",
+  "new = True"
+ ],
+ "R13_one_month_short": [
+  "_months(_day(given[\"start_date\"]), most).isoformat()}",
+  "_months(_day(given[\"start_date\"]), most - 1).isoformat()}"
+ ],
+ "R14_used_time_forgotten": [
+  "left = longest - given[\"extended_months\"]",
+  "left = longest"
+ ],
+ "R14_last_day_too_late": [
+  "if _day(given[\"today\"]) > _day(given[\"latest_end\"]):",
+  "if _day(given[\"today\"]) >= _day(given[\"latest_end\"]):"
+ ],
+ "R15_parents_forgotten": [
+  "\"influences_child\": given[\"influences_child\"], \"not",
+  "\"influences_child\": False, \"not"
+ ],
+ "R15_full_time": [
+  "\"yes\" if hours >= least else \"no\"",
+  "\"yes\" if hours > least else \"no\""
+ ],
+ "R16_hours_done_forgotten": [
+  "row[f\"{theme}_hours\"] - given[f\"{theme}_hours\"]",
+  "row[f\"{theme}_hours\"]"
+ ],
+ "R16_capacity_forgotten": [
+  "row[\"least_capacity\" if given[\"lacks_capacity\"] else \"least\"]",
+  "row[\"least\"]"
+ ],
+ "R17_wrong_month": [
+  "\"work_from_with\" if given[\"education\"] == \"upper_secondary\" else \"work_from_without\"",
+  "\"work_from_with\""
+ ],
+ "R17_fifteen_hours": [
+  "given[\"work_hours_week\"] >= _number(basis, \"work_hours\")",
+  "given[\"work_hours_week\"] > _number(basis, \"work_hours\")"
+ ],
+ "R18_nothing_missing": [
+  "return {\"complete\": not missing, \"missing_parts\": missing}",
+  "return {\"complete\": True, \"missing_parts\": missing}"
+ ],
+ "R19_always_contract": [
+  "new = _from(basis, \"declaration\", given[\"plan_date\"])",
+  "new = False"
+ ],
+ "R19_kommune_not_asked": [
+  "[\"participant\"] if new else [\"participant\", \"kommune\"]",
+  "[\"participant\"]"
+ ],
+ "R20_twentyfive_is_young": [
+  "given[\"age\"] < _number(basis, \"young_age\"), given[\"partner\"]",
+  "given[\"age\"] <= _number(basis, \"young_age\"), given[\"partner\"]"
+ ],
+ "R20_children_ignored": [
+  "couple = not given[\"children_to_support\"] and _from",
+  "couple = _from"
+ ],
+ "R20_parents_ignored": [
+  "share = Fraction(1, 3) if given[\"with_parents\"] and not couple else Fraction(2, 3)",
+  "share = Fraction(2, 3)"
+ ],
+ "R21_earned_ignored": [
+  "amount if given.get(\"earned_before_start\") else Fraction(0)",
+  "amount"
+ ],
+ "R21_half_base_forgotten": [
+  "max(Fraction(0), amount - base / 2)",
+  "max(Fraction(0), amount)"
+ ],
+ "R22_takes_the_most": [
+  "\"deduct\": _money(min(by_hours, by_pay))",
+  "\"deduct\": _money(max(by_hours, by_pay))"
+ ],
+ "R23_reason_ignored": [
+  "    if given[\"valid_reason\"]:",
+  "    if False:"
+ ],
+ "R23_more_than_a_day": [
+  "min(day, minute * m) for m",
+  "minute * m for m"
+ ],
+ "R24_three_days_a_year": [
+  "limit = _number(basis, \"selfcert_days\")",
+  "limit = _number(basis, \"selfcert_days\") - 1"
+ ],
+ "R24_calendar_days_deducted": [
+  "\"deduct_days\": given[\"program_days\"]",
+  "\"deduct_days\": given[\"days\"]"
+ ],
+ "R25_alone_ignored": [
+  "row[\"days_alone\" if given[\"alone\"] else \"days\"]",
+  "row[\"days\"]"
+ ],
+ "R25_year_child_turns_twelve": [
+  "0 if given[\"child_turns\"] > row[\"until_age\"]",
+  "0 if given[\"child_turns\"] >= row[\"until_age\"]"
+ ],
+ "R26_holiday_not_shared": [
+  "most = most * min(12, given[\"program_months\"]) / 12",
+  "pass"
+ ],
+ "R26_notice": [
+  "if given[\"notice_days\"] < _number(basis, \"notice_holy_days\"):",
+  "if given[\"notice_days\"] <= _number(basis, \"notice_holy_days\"):"
+ ],
+ "R27_child_too_old": [
+  "given[\"child_age\"] >= _number(basis, \"adoption_age\")",
+  "given[\"child_age\"] > _number(basis, \"adoption_age\")"
+ ],
+ "R27_one_year_forgotten": [
+  "end = min(end, _months(_day(given[\"event_day\"]), 12))",
+  "pass"
+ ],
+ "R28_ten_days": [
+  "total if total > _number(basis, \"extra_time_over\") else 0",
+  "total if total >= _number(basis, \"extra_time_over\") else 0"
+ ],
+ "R28_only_above_ten": [
+  "added = total if",
+  "added = total - 10 if"
+ ],
+ "R29_blame_not_needed": [
+  "    if given[\"fault\"] in (\"intent\", \"grossly_negligent\"):",
+  "    if True:"
+ ],
+ "R30_one_limit_is_enough": [
+  "large = large and taken",
+  "large = large or taken"
+ ],
+ "R31_new_right_after_collective": [
+  "\"no\" if _from(basis, \"no_new_right\", given[\"new_permit_date\"]) else \"person_judges\"",
+  "\"check_again\""
+ ],
+ "R32_not_warned": [
+  "stops = [] if given[\"warned\"] else [\"warn\"]",
+  "stops = []"
+ ],
+ "R32_illness_at_once": [
+  "stops.append(\"consider_adaptation\")",
+  "pass"
+ ],
+ "R33_no_guidance": [
+  "if given[\"guided\"] else {right: \"kept\", \"next\": \"explain_first\"}",
+  "if True else {}"
+ ],
+ "R33_often_away_is_quit": [
+  "return {right: \"kept\", \"next\": \"consider_stop\"}",
+  "return {right: \"ended\", \"next\": \"write_it_down\"}"
+ ],
+ "R34_last_day_is_over": [
+  "if _day(given[\"today\"]) > _day(given[\"latest_end\"]) else \"not_yet\"",
+  "if _day(given[\"today\"]) >= _day(given[\"latest_end\"]) else \"not_yet\""
+ ],
+ "R35_weeks_are_days": [
+  "else day + timedelta(weeks=count)",
+  "else day + timedelta(days=count)"
+ ],
+ "R36_heard_forgotten": [
+  "    if given[\"heard\"] == \"not_yet\":",
+  "    if False:"
+ ],
+ "R37_parts_not_seen": [
+  "[\"parts\"] if part not in given[\"contains\"]]",
+  "[\"parts\"] if False]"
+ ],
+ "R38_moved_to_a_working_day": [
+  "if row[\"moves\"] else day",
+  "if True else day"
+ ],
+ "R39_last_day_too_late": [
+  "if sent <= _limit(basis, \"complaint\", given[\"arrived\"]):",
+  "if sent < _limit(basis, \"complaint\", given[\"arrived\"]):"
+ ],
+ "R39_late_is_turned_away": [
+  "\"not_as_a_complaint\" if too_old else \"person_judges\"",
+  "\"not_as_a_complaint\""
+ ],
+ "R40_part_is_closed": [
+  "\"part\": \"ask_participant\"",
+  "\"part\": \"closed\""
+ ],
+ "R33_offer_forgotten": [
+  "            return {right: \"kept\", \"next\": \"give_offer\"}\n        return",
+  "            return {right: \"kept\", \"next\": \"new_kommune_may_offer\"}\n        return"
+ ],
+ "R39_only_settlement_is_closed": [
+  "if not _rows(basis, \"decisions\")[given[\"about\"]][\"complain\"]:",
+  "if given[\"about\"] == \"settlement_kommune\":"
+ ],
+ "R31_old_permit_always_a_person": [
+  "    if not given[\"decision_or_refusal\"]:\n",
+  "    if not given[\"decision_or_refusal\"] and _from(basis, \"no_new_right\", given[\"new_permit_date\"]):\n"
+ ],
+ "R27_latest_end_is_what_was_asked": [
+  "\"latest_end\": end.isoformat()}\n    return found",
+  "\"latest_end\": _months(start, given[\"months\"]).isoformat()}\n    return found"
+ ],
+ "R05_job_ends_on_the_last_day": [
+  "_day(given[\"job_ended_on\"]) >= too_late",
+  "_day(given[\"job_ended_on\"]) > too_late"
+ ],
+ "R05_right_comes_back_every_time": [
+  "if given[\"returned_before\"]:",
+  "if False:"
+ ],
+ "R43_plan_change_not_marked": [
+  "bool(plan and changed) and",
+  "False and"
+ ],
+ "R43_same_day_counts_as_after": [
+  "and other > start",
+  "and other >= start"
+ ],
+ "R43_permit_change_always_marked": [
+  " and given[\"permit_date\"] < _rows(basis, \"cut_off_dates\")[\"rules_2026\"][\"date\"]",
+  ""
+ ],
+ "R41_b2_ignored": [
+  "\"needs_b2\" if given[\"needs_b2\"] and level == \"upper_secondary\" else level",
+  "level"
+ ],
+ "R41_b2_for_everyone": [
+  "if given[\"needs_b2\"] and level == \"upper_secondary\"",
+  "if given[\"needs_b2\"]"
+ ],
+ "R42_below_zero": [
+  "\"payment\": _money(max(Fraction(0), paid))",
+  "\"payment\": float(round(paid, 2))"
+ ],
+ "R42_more_than_a_month": [
+  "min(Fraction(1), Fraction(given[\"days_in_program\"], thirty))",
+  "Fraction(given[\"days_in_program\"], thirty)"
+ ],
+ "R42_other_benefit_not_shared": [
+  "/ 12 * part",
+  "/ 12"
+ ],
+ "R25_part_of_the_days_forgotten": [
+  "\"covered_days\": min(given[\"days\"], max(0, most - given[\"used_days\"]))",
+  "\"covered_days\": given[\"days\"] if used <= most else 0"
+ ],
+ "R26_days_left_ignores_the_shared_limit": [
+  "max(Fraction(0), min(left))",
+  "max(Fraction(0), left[0])"
+ ],
+ "R27_used_up_goes_backwards": [
+  "max(0, _number(basis, \"illness_leave\"",
+  "(_number(basis, \"illness_leave\""
+ ],
+ "R24_days_left_without_the_right": [
+  "0 if given[\"right_lost\"] else max(0",
+  "max(0"
+ ],
+ "R30_small_deduction_waits_for_the_amount": [
+  "if large and base is None:",
+  "if base is None:"
+ ]
+}

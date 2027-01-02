@@ -21,6 +21,40 @@ function omBody(t) {
       p(
         "Beslutninger i det offentlige treffer på tvers av fag, sektorer og forvaltningsnivåer. Oversikten er spredt på mange kilder, og få har tid til å lese alle. Kunstig intelligens gjør det mulig å lese dem samlet. Prosjektet viser hvordan teknologien kan gi folkevalgte, forvaltning og innbyggere et bedre grunnlag for å diskutere og bestemme.",
       ),
+      h("Et gulv for alle"),
+      p(
+        "Vi mener at et samfunn har ansvar for at alle har det de trenger for å leve: helse, mat, tak over hodet, energi og grunnleggende infrastruktur. Vi kaller det gulvet. Teknologi bør brukes til å sikre det på en god og effektiv måte.",
+      ),
+      el(
+        "blockquote",
+        {},
+        "At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen.",
+      ),
+      p(
+        "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om. Det er i den samtalen vi finner ut hvilket samfunn vi vil ha. Derfor skal alle kunne foreslå, og alle skal kunne prøve ut egne framtider i ",
+        out(old("simnorge/gulvet"), "SIM Norge"),
+        ".",
+      ),
+      h("Hva tallene ikke kan si"),
+      ul([
+        [
+          b("Modellene kan ta feil. "),
+          "De bygger på det vi vet i dag, og på antakelser. Framtiden kan bli annerledes. Derfor kan du se og endre antakelsene i SIM Norge. Modellene må stadig bli bedre, og svakhetene skal stå tydelig.",
+        ],
+        [
+          b("Hvordan folk har det, teller også. "),
+          "Vi bruker ",
+          out("https://www.ssb.no/sosiale-forhold-og-kriminalitet/levekar/statistikk/livskvalitet", "SSBs undersøkelse om livskvalitet"),
+          ", blant annet om hvor fornøyde folk er med livet, om psykisk helse og om ensomhet. Tallene gjelder grupper, aldri enkeltpersoner.",
+        ],
+        [
+          b("Folk må si selv hva de vil. "),
+          "Tall om hva folk gjør, viser ikke hva de ønsker seg. Demokrati er mer enn å levere tjenester. Det er også å diskutere hvilke mål vi skal ha. Det skriver også filosofen Daniel Innerarity i ",
+          out("https://cadmus.eui.eu/entities/publication/71c5f007-527b-52a7-af2c-f07ab7295773", "en rapport utgitt av UNESCO"),
+          " (2024, side 17 og 18, på engelsk).",
+        ],
+      ]),
+      omLoop(),
       h("Prinsipper"),
       ul([
         [b("Mennesker bestemmer. "), "KI analyserer, stiller spørsmål og foreslår. Den avgjør ingenting."],
@@ -104,12 +138,17 @@ function omBody(t) {
       p(
         "Nettstedet bruker nettleserens lokale lagring til å huske hvor du var: flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, visninger du har lagret, størrelsen på rutene, veien din i SIM Norge og utkast i Lovlab. Verktøyene husker også utkastene du skriver der. Alt ligger der til du sletter det.",
       ),
+      // Only while a code is asked for (core/publish/ogl_publish/testgate.py)
+      window.testPeriod &&
+        p(
+          "I testperioden husker nettleseren også at koden du skrev, var riktig. Alle testere får den samme koden, så den viser ikke hvem du er. Ber du om den på LinkedIn, bruker vi navnet ditt og det du skriver, bare til å svare deg om testen.",
+        ),
       omForget(),
       h("Når noe forlater nettleseren"),
       ul([
         [
           b("Du sender en tilbakemelding. "),
-          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate du sto på, det du hadde åpnet der, og kommunen du har låst til. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
+          "Den blir en offentlig sak på GitHub. Med følger teksten din, kilden, hvilken flate og hvilket bilde du sto på, tiden, filtrene og det du hadde åpnet der, størrelsen på vinduet og kommunen du har låst til. Ord du har søkt med, følger ikke med. Krysser du av for å bli nevnt eller takket, står det også der. Da nevner vi deg først når du har bekreftet det fra din egen GitHub-konto. Vi bruker KI når vi leser og følger opp sakene. Ikke skriv personopplysninger.",
         ],
         [
           b("Du deler en lenke. "),
@@ -296,13 +335,15 @@ function omOpen(t = "prosjekt") {
       ),
     ),
     box,
-    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.", t === "personvern" ? "31. desember 2026" : undefined)),
+    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.", { personvern: "31. desember 2026", prosjekt: "1. januar 2027" }[t])),
   );
   D.setAttribute("aria-labelledby", "omh");
   if (!D.open) D.showModal();
   box.scrollTop = 0;
 }
 /* The same questions as the form on the live site. On that address it sends; anywhere else it hands the text over. */
+// While only testers are let in, the button is large and says what it is for (the owner, 1 Jan 2027). The page with the code tells them to use it.
+const REPORT = () => (window.testPeriod ? "Rapporter feil og ideer" : "Tilbakemelding");
 const FKIND = [
   ["feil", "Noe i innholdet er feil", 1],
   ["teknisk", "Noe virker ikke"],
@@ -312,12 +353,35 @@ const FKIND = [
   ["kilde", "Tips om en kilde fra en kommune", 1],
   ["annet", "Annet, eller et spørsmål"],
 ];
+/* Where the reader stands when the button is pressed, in words: whoever follows up goes there and sees the same thing. Chosen filters are named, but never
+   a word the reader has typed in a search. The function that takes the report keeps the first 200 signs, so what matters most stands first. */
+function standsAt() {
+  const pic = A.views[S.view]?.[0],
+    when = $("time").offsetParent ? ($("now").firstElementChild || $("now")).textContent.trim() : "",
+    set = [
+      ...fltOn().map(([k, v]) => FN[k] + ": " + v.map((x) => fW(k, x)).join(", ")),
+      ...A.cols.filter((c) => fOf(c)?.in).map((c) => c.h + ": " + fOf(c).in.join(", ")),
+    ].map((w) => (w.length > 50 ? w.slice(0, 49) + "…" : w));
+  const name = PARTI[A.id]?.[0] || A.name,
+    menu = navN();
+  return [
+    menu && menu !== name ? menu + ": " + name : name,
+    pic && "bildet «" + pic + "»",
+    sel && "åpnet: " + sel.name.slice(0, 60),
+    store.lock && komName(store.lock),
+    when,
+    "vindu " + innerWidth + " × " + innerHeight,
+    set.length && "filter: " + set.join("; "),
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
 function feedback() {
   $("omd").open && $("omd").close();
   const D = $("fbd"),
-    st = (feedback.st ||= { kind: "feil", message: "", source: "", says: "" }),
+    st = (feedback.st ||= { kind: "", message: "", source: "", says: "" }),
     res = el("p", { class: "res", role: "status" }),
-    need = () => FKIND.find((k) => k[0] === st.kind)[2],
+    need = () => FKIND.find((k) => k[0] === st.kind)?.[2],
     src = el(
       "div",
       { class: "fbs" },
@@ -339,7 +403,7 @@ function feedback() {
       src.hidden = !need();
       $("fbu") && ($("fbu").required = $("fby").required = !!need());
     },
-    where = (PARTI[A.id]?.[0] || A.name) + (sel ? ": " + sel.name.slice(0, 90) : "") + (store.lock ? " (" + komName(store.lock) + ")" : "");
+    where = standsAt();
   const form = el(
     "form",
     {
@@ -356,6 +420,8 @@ function feedback() {
             build: "",
             ...(need() ? { source: st.source, says: st.says } : {}),
             ...(store.lock ? { kommune: store.lock } : {}),
+            ...(form.elements.credit.checked ? { credit: "yes" } : {}),
+            ...(form.elements.kudos.checked ? { kudos: "yes" } : {}),
           },
           go = form.querySelector("[type=submit]");
         if (live) {
@@ -369,9 +435,15 @@ function feedback() {
               }),
               q = await r.json();
             if (r.status === 201) {
-              st.message = st.source = st.says = "";
+              st.kind = st.message = st.source = st.says = "";
               form.reset();
+              form.querySelectorAll("[name=kind]").forEach((r) => (r.checked = false));
+              sync();
               res.replaceChildren("Takk. Meldingen er lagt inn som ", out(q.url, "sak " + q.number + " på GitHub"), ".");
+              if (rep.credit || rep.kudos)
+                res.append(
+                  " Du vil bli nevnt eller takket. Bekreft det med en kommentar i saken fra din egen GitHub-konto, og skriv om vi skal bruke brukernavnet eller navnet på profilen din. Uten kommentaren blir du ikke nevnt.",
+                );
               return;
             }
             if (r.status === 400) {
@@ -388,6 +460,8 @@ function feedback() {
             "\nSide: " +
             where +
             (need() ? "\nKilde: " + st.source + "\nKilden sier: " + st.says : "") +
+            (rep.credit ? "\nVil bli nevnt i endringen på GitHub" : "") +
+            (rep.kudos ? "\nVil bli takket offentlig på nett" : "") +
             "\n\n" +
             st.message,
           ta = el("textarea", { class: "f", rows: 5, readonly: "", "aria-label": "Teksten din" }, txt);
@@ -426,6 +500,13 @@ function feedback() {
       " sak på GitHub. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger.",
     ),
     el(
+      "div",
+      { class: "fbw" },
+      el("b", {}, "Du melder fra om det du ser nå"),
+      el("p", {}, where),
+      el("p", {}, "Er feilen et annet sted? Lukk, gå dit, og trykk på knappen der. Det du har skrevet, blir stående."),
+    ),
+    el(
       "fieldset",
       {},
       el("legend", {}, "Hva gjelder det?"),
@@ -437,6 +518,7 @@ function feedback() {
             type: "radio",
             name: "kind",
             value: k,
+            required: "",
             checked: st.kind === k ? "" : null,
             onchange: () => {
               st.kind = k;
@@ -454,8 +536,22 @@ function feedback() {
       st.message,
     ),
     src,
+    // Nothing is chosen for the reader, and no name is asked for: anyone could write another person's (issue #773)
+    el(
+      "fieldset",
+      { "aria-describedby": "fbc" },
+      el("legend", {}, "Vil du bli nevnt hvis vi bruker det? (valgfritt)"),
+      [
+        ["credit", "Ja, nevn meg i endringen på GitHub"],
+        ["kudos", "Ja, dere kan takke meg offentlig på nett"],
+      ].map(([k, w]) => el("label", {}, el("input", { type: "checkbox", name: k, value: "yes" }), el("span", {}, w))),
+      el(
+        "p",
+        { class: "soft", id: "fbc" },
+        "Krysser du ikke av, er du anonym. Krysser du av, bekrefter du med GitHub-kontoen din etterpå, slik at ingen kan bruke navnet til en annen. Det som er publisert på GitHub, er offentlig og kan i praksis ikke trekkes helt tilbake.",
+      ),
+    ),
     el("input", { type: "text", name: "website", tabindex: -1, autocomplete: "off", "aria-hidden": "true", class: "trap" }),
-    el("p", { class: "soft" }, "Du skriver fra: " + where),
     el("div", { class: "acts" }, el("button", { type: "submit", class: "pri" }, "Send inn")),
     res,
   );
@@ -463,7 +559,7 @@ function feedback() {
     el(
       "header",
       {},
-      el("h2", { id: "fbh" }, "Tilbakemelding"),
+      el("h2", { id: "fbh" }, REPORT()),
       el("button", { type: "button", class: "btn", onclick: () => D.close() }, "Lukk"),
     ),
     el("div", { class: "omb" }, form),
@@ -1046,9 +1142,15 @@ function setDay() {
       el("button", { type: "button", id: "topq", title: "Søk", "aria-label": "Søk", onclick: toSearch }, ico("find", 18)),
       el(
         "button",
-        { type: "button", id: "fbb", title: "Meld fra om feil eller forslag", onclick: () => feedback() },
-        ico("say", 17),
-        el("span", {}, "Tilbakemelding"),
+        {
+          type: "button",
+          id: "fbb",
+          class: window.testPeriod ? "big" : null,
+          title: "Meld fra om feil eller forslag",
+          onclick: () => feedback(),
+        },
+        ico("say", window.testPeriod ? 22 : 17),
+        el("span", {}, REPORT()),
       ),
       el(
         "button",

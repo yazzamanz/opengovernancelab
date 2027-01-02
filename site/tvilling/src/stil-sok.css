@@ -1,0 +1,127 @@
+/* The list beside the search: what the words fit in the whole portal (sok.js) */
+#sok {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 22px 60px #0007;
+}
+#sok:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+#sokl {
+  overflow: auto;
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+#sokl .sh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 10px 10px 4px;
+  font-size: var(--t2);
+}
+#sokl .sh small,
+#sokl [role="option"] small {
+  color: var(--soft);
+  font-size: var(--t1);
+}
+#sokl [role="option"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: var(--t3);
+  overflow-wrap: anywhere;
+}
+#sokl [role="option"] .sw {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#sokl [role="option"] small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+/* The mark of AI is read whole, also on a phone */
+#sokl [role="option"] small.ai {
+  display: block;
+}
+#sokl [role="option"].all .sw {
+  color: var(--accent);
+}
+#sokl [role="option"]:hover {
+  background: var(--tint);
+}
+#sokl [aria-selected="true"] {
+  background: var(--tint);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#sokl p {
+  margin: 0;
+  padding: 10px;
+}
+#sokf {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t1);
+}
+#sokf:empty {
+  display: none;
+}
+#soks {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 760px) {
+  #sokl [role="option"] {
+    min-height: 44px;
+  }
+}
+/* The search in the text of the laws, told beside the choices (issue #1614). With a second line there, the choices scroll and the lines are read whole */
+#fl .wleft.s {
+  flex: none;
+  min-width: 0;
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  #bar#bar #fl:has(.wleft ~ .wleft) {
+    flex-shrink: 0;
+  }
+  #fl .wleft.s ~ .wleft {
+    min-width: 0;
+    width: 200px;
+  }
+}
+@media (max-width: 760px) {
+  #rows .nm > div:has(.intext) {
+    flex-wrap: wrap;
+  }
+  #rows#rows .nm .intext {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+}
+#rows .nm .intext {
+  flex: none;
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: var(--t2);
+}

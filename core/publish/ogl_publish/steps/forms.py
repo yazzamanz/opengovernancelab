@@ -18,6 +18,10 @@ A local regulation was never in them, and a law may have been replaced; the regi
 forms can be counted and compared on them. ``hours_per_year`` is worked out: minutes per submission times submissions per
 year. Both numbers are the owning body's own estimates in the register; nobody has measured them.
 
+**The ministry** of a form is the one Enhetsregisteret has above the body that owns it, found by the body's organisation number in
+``core/publish/sources/public_bodies.jsonl`` (``scripts/public_bodies.py``, issue #1562). A body the register has under no ministry, such as
+Avinor AS or a fund, gets none: nothing is guessed from the name.
+
 The register names bodies and forms. No field that could name a person is read.
 """
 
@@ -34,13 +38,15 @@ from urllib.parse import parse_qs, urlsplit
 
 from ..build import Build
 from ..tables import Column, Table
+from . import publishedguidance
+from .stateservices import BODIES, BODIES_FILE
 
 INPUTS = ("forms", "form_links")
 # The register has held about 900 forms. Far fewer means it was not read whole.
 FEWEST_FORMS = 300
 
 FORM = Table(
-    name="form", sources=("forms",),
+    name="form", sources=("forms", BODIES),
     description="A reporting form in Brønnøysund's Oppgaveregisteret: a form a state body uses to collect information from businesses.",
     key=("id",), indexes=(("owner_name", "id"),), search=("title", "purpose"),
     columns=(
@@ -73,6 +79,8 @@ FORM = Table(
         Column("source_uri", nullable=False, description="the form's address in the register's API"),
         Column("legal_bases", "integer", nullable=False, description="the legal bases the form states"),
         Column("legal_bases_in_the_packs", "integer", nullable=False, description="of those, the ones that land on a document or section in this build"),
+        Column("ministry", description="the ministry Enhetsregisteret has above the owning body, by its organisation number; empty when the register has none"),
+        Column("ministry_source", "json", description="the unit that was looked up in Enhetsregisteret: unit, url and read_on; empty with the ministry"),
     ))
 
 FORM_LINK = Table(
@@ -158,7 +166,20 @@ def _newest_approval(forms: list[dict[str, Any]]) -> str | None:
     return max((day for form in forms if (day := _as_day(form.get("approved_as_written")))), default=None)
 
 
+def ministries_of(path: str | Path = BODIES_FILE) -> dict[str, dict[str, Any]]:
+    """The ministry and its source for each organisation number the list of bodies has. A number the list has under two ministries is left out."""
+    found: dict[str, dict[str, Any]] = {}
+    torn: set[str] = set()
+    for r in publishedguidance.rows_of(path):
+        number = str(r["organisation_number"])
+        if number in found and found[number]["ministry"] != r["ministry"]:
+            torn.add(number)
+        found.setdefault(number, {"ministry": r["ministry"], "ministry_source": {"unit": r["register_name"], "url": r["url"], "read_on": r["read_on"]}})
+    return {n: v for n, v in found.items() if n not in torn}
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
+    ministries = ministries_of(build.input(BODIES).path)
     forms, links = _lines(build.input("forms").path), _lines(build.input("form_links").path)
     documents = {r["id"] for r in build.rows("document")}
     sections = {r["id"] for r in build.rows("section")}
@@ -188,6 +209,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "owner_organisation_number": (f.get("owner") or {}).get("id"), "purpose": f.get("purpose"),
         "units_stated": (f.get("target_group") or {}).get("units_stated"), **_content(f),
         "source_uri": f["uri"], "legal_bases": stated[f["id"]], "legal_bases_in_the_packs": landing[f["id"]],
+        **ministries.get(str((f.get("owner") or {}).get("id")), {"ministry": None, "ministry_source": None}),
     } for f in forms))
     build.add(FORM_LINK, rows)
 
@@ -208,6 +230,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "landing_on_a_document": sum(1 for r in rows if r["to_id"] and r["to_kind"] != "section"),
         "sections_with_a_form": len({r["to_id"] for r in rows if r["to_kind"] == "section" and r["to_id"]}),
         "documents_with_a_form": len({r["to_document_id"] for r in rows if r["in_build"]}),
+        "forms_with_a_ministry": sum(1 for r in build.rows("form") if r["ministry"]),
+        "bodies_without_a_ministry": sorted({r["owner_name"] or "" for r in build.rows("form") if not r["ministry"]}),
         "forms_with_a_basis_not_in_the_packs": len({r["form_id"] for r in rows if r["target_status"] == "not_in_current_pack"}),
         "licence": "NLOD claimed by the connector; not confirmed by the publisher for this API",
     }

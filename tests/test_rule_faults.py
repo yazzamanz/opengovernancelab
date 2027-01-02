@@ -386,6 +386,26 @@ def test_a_finding_is_closed_as_fixed_only_when_the_new_words_have_been_read(tmp
     assert keeper.main(close) == 0 and keeper.lines_of(kept)[0]["closed"]["now"] == "Søknad sendes statsforvalteren."
 
 
+def test_a_finding_in_a_repealed_text_is_closed_with_the_words_that_repeal_it(tmp_path, packs, capsys):
+    kept, file = tmp_path / "list.jsonl", tmp_path / "finding.json"
+    kept.write_text("", "utf-8")
+    file.write_text(json.dumps(given()), "utf-8")
+    assert keeper.main(["--list", str(kept), "add", str(file), "--packs", str(packs)]) == 0
+    [line] = keeper.lines_of(kept)
+    close = ["--list", str(kept), "close", line["id"], "--how", "fixed", "--now", "Lov 1. januar 2001 nr. 1 oppheves.", "--source", "https://lovdata.no/lov/2026-12-18-9", "--why", "Loven er opphevet.", "--on", "2027-01-04", "--packs", str(packs)]
+    there = [*close, "--now-in", "law:2026-12-18-9"]
+    assert keeper.main(there) == 1 and "still stand" in capsys.readouterr().err
+    page = '<html><body><main><article class="legalArticle" data-lovdata-url="NL/lov/{0}/§1">{1}</article></main></body></html>'
+    pack(packs / keeper.PACKS["law"], {"nl/nl-20010101-001.xml": page.format("2001-01-01-1", "Andre ord.")})
+    assert keeper.main(there) == 1 and "still in the packs" in capsys.readouterr().err
+    pack(packs / keeper.PACKS["law"], {"nl/nl-20020202-002.xml": page.format("2002-02-02-2", "En annen lov.")})
+    assert keeper.main(close) == 1 and "do not stand in the document" in capsys.readouterr().err
+    assert keeper.main(there) == 1 and "do not stand in law:2026-12-18-9" in capsys.readouterr().err  # Norsk Lovtidend is not there
+    pack(packs / "lovtidend-avd1-2026.tar.bz2", {"lti/2026/nl-20261218-009.xml": "<html><body><main><p>Lov 1. januar 2001 nr. 1 oppheves.</p></main></body></html>"})
+    assert keeper.main([*there[:-1], "law:2026-12-18-8"]) == 1 and keeper.lines_of(kept)[0]["closed"] is None
+    assert keeper.main(there) == 0 and keeper.lines_of(kept)[0]["closed"]["now"] == "Lov 1. januar 2001 nr. 1 oppheves."
+
+
 def test_a_source_outside_the_packs_is_listed_for_reading_by_hand_with_its_age(words):
     [row] = keeper.report([outside(words)], {}, keeper.date(2026, 12, 27))["to_open_by_hand"]["www.example.no"]
     assert row["days_since"] == 7 and row["quote"] == "Søknaden sendes fylkesmannen."

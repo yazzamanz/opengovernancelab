@@ -37,7 +37,7 @@ Lexifina publishes 66 faults in Norwegian rules in [an open list](https://global
 | New, and added: dates that do not exist, two list points with the same number, wrong name on an EU act | 14 |
 | True but only tidying, or a slip in a translated EU annex: left out | 10 |
 | Local regulations (17) and one text in English: outside what this list searches | 18 |
-| Two paragraphs numbered 3 in finansforetaksloven § 12-29, which takes effect on 1 January 2027: to be added when it is in the pack | 1 |
+| Two paragraphs numbered 3 in finansforetaksloven § 12-29, which takes effect on 1 January 2027: added that day | 1 |
 | Not a fault as we read it: Grunnloven § 59 and valgloven § 11-8 say the same | 1 |
 
 The 14 name Lexifina in the note under the finding. A fifteenth was found while checking: two EU acts that stand twice in one list.
@@ -108,6 +108,23 @@ Three things to know for the next reading:
 - **The target can move too.** From 1 January 2027 skatteloven's chapter 21 is chapter 22, so a correct correction becomes wrong. Look for acts that change the target, not only the place.
 - **A regulation can run out by itself.** The yearly fishing regulations hold to 31 December.
 
+## What changed on 1 January 2027
+
+Lovdata's packs of 1 January 2027 were read the same morning. Nobody but an AI has read the texts.
+
+| Result | Findings |
+| --- | --- |
+| Closed as fixed: the words were corrected or taken out | 11 |
+| Closed as fixed: the whole text was repealed or ran out on 31 December. In one of them the slip followed into the new regulation, which has a finding of its own | 12 |
+| Still open, moved to a new section number. The `id` is made from the place, so these three have a new one: `c91ba30f60` is `cc97cfd37f`, `49fe78dc7e` is `ff9fb8e6c9` and `c868450c96` is `5466c9d998` | 3 |
+| Still open, with new words or a new place in the text they are held against | 5 |
+| Repealed, but still in Lovdata's pack that morning, so it stays open until the pack drops it: `bca9d8d23f` | 1 |
+| Added: two paragraphs numbered 3 in finansforetaksloven § 12-29 | 1 |
+
+Notes that said what would happen on 1 January now say what did happen. One thing waits for the next weekly check: Kartverket's pages on document duty still named the act and the regulation of 1975 that morning, a public holiday.
+
+**References to what was repealed.** The same day every act and regulation that left the packs since 29 December was searched for in the rest, by date and number and by short name. That gave 36 findings: 17 in the admission rules of universities and colleges, which still name the admission regulation of 2017, and 19 that name the old acts on excise duties, petroleum tax, CO2 tax and others, or the wrong section of the new ones. Left out: transition rules, schemes that are over, and references that only tell history. Another 14 findings on older dead references and old names come from the leads in the third reading of the kommune duties (`docs/lab/2026-12-31-kommune-duties-rows-1801-1839.md`). A second AI reader went through all 50: four were corrected after it, and none was dropped.
+
 ## Add a finding
 
 1. `python scripts/rule_faults.py template > finding.json`, and fill it in: the source's own words, the exact place, what it does not fit with, what is wrong, why it matters, and the correction.
@@ -133,7 +150,7 @@ What can go wrong is a field of its own, `harm`, on the findings that can give a
 Once a week a scheduled AI session does this:
 
 1. Fetch Lovdata's two open packs and run `python scripts/rule_faults.py check --packs FOLDER`. A program compares; the session reads only what has changed.
-2. For each finding whose words have changed: read the new text. If it is put right, `close ID --how fixed` with the new words and their address. If the text only moved or changed in another way, correct the line or leave it.
+2. For each finding whose words have changed: read the new text. If it is put right, `close ID --how fixed` with the new words and their address. If the whole text is repealed or has run out, and is gone from the packs, add `--now-in` with the act that says so, and give the words that repeal it. Put Norsk Lovtidend's packs (`lovtidend-avd1-*.tar.bz2`) in the same folder when that act only repeals. If the text only moved or changed in another way, correct the line or leave it.
    A finding about two points with the same number or letter is not noticed when it is put right, because list marks are left out when words are compared. Open those by hand.
 3. For a source outside the packs: open it where it can be opened, and run `read-again ID` when the words still stand. If it cannot be opened, change nothing. The page shows the day it was last read. The building checklists are read from the directorate's own open service, `https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/{category}`, and each finding links to the point itself on the directorate's page.
 4. Open a pull request only when something has changed.

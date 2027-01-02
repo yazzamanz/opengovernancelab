@@ -668,10 +668,12 @@ const TITLES = { of: null, asked: 0 },
     return (isWord(b, x) || (x.length >= 6 && b.startsWith(x) && HELP.test(b.slice(x.length)))) && (!tail || t.includes(tail[1]));
   },
   meetsIn = (w, t, name) => {
-    const b = lawForm(w),
-      words = t.split(/[^\p{L}\p{N}]+/u);
-    if (t.includes(w) || t.includes(b) || (b.length >= 7 && words.some((x) => joined(b, x, t)))) return 1;
-    const a = ALSO_WRITTEN[w];
+    const b = lawForm(w);
+    if (t.includes(w) || t.includes(b)) return 1;
+    // Most rows hold neither, so a row is taken apart only where a word could be met by its beginning (isWord and joined ask for six letters of it)
+    const a = ALSO_WRITTEN[w],
+      words = [b, a].some((x) => x?.length >= 6 && t.includes(x.slice(0, 6))) || a ? t.split(/[^\p{L}\p{N}]+/u) : [];
+    if (b.length >= 7 && words.some((x) => joined(b, x, t))) return 1;
     if (a && words.some((x) => x === a || joined(a, x, t))) return 2;
     const line = lineOf(w) || SAME_STATE_SERVICE.find(([said]) => said.includes(w));
     return line && line[1].some((s) => name.startsWith(s) || name.includes(" " + s)) ? 2 : 0;
@@ -750,17 +752,30 @@ const bare = (w) => w.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").rep
       near = E.length || F.length || core.length < 4 ? [] : K.filter((r) => placeNames(r[1]).some((n) => n.startsWith(core)));
     return [...E, ...near.sort((a, b) => b[3] - a[3])].map((r) => ({ code: r[0], name: r[1] })).concat(F);
   };
+/* A search of the names misses the law on the subject: «sykepenger» is not in the name of Folketrygdloven (issue #1614). When the reader has searched the text of the laws
+   too (sokDeep), the laws and regulations whose sections hold the words are in the table as well, marked, after those found by their own words. */
+const hasLaws = () => A?.id === "tvillingen" || A?.id === "lover",
+  textLaws = () => (S.q && hasLaws() && sokText?.q === S.q && sokText.laws) || null,
+  textHits = (r) => (r.i != null && DATA.docs[r.i][1] < 2 && textLaws()?.get(r.i)) || 0,
+  /* What the search lets through */
+  meets = (said) => {
+    const own = finder(S.q, said);
+    return (r) => own(r) || textHits(r) > 0;
+  };
+let byText = new Set(); // the rows that are there only for the text of their sections
 let found = []; // the rows after the search and what is pressed at left, before the period
 function narrow(jump) {
   const F = S.focus.size ? new Set(focus().flatMap(actOf)) : null,
-    has = finder(S.q);
+    has = meets();
   const near = (L, h = has) => L.filter((r) => (!F || F.has(r)) && h(r)),
     late = (r) => (S.only !== "lit" || changedIn(r)) && (S.only !== "checked" || checked.has(r.id)) && (!A.only || lit(r));
   viaList.clear(); // the AI word list is named for the rows shown, not for those a choice leaves out (whoLeft)
-  found = near(base, finder(S.q, viaList));
+  found = near(base, meets(viaList));
+  const own = textLaws() && finder(S.q);
+  byText = new Set(own ? found.filter((r) => !own(r)) : []);
   vis = found.filter(late);
   WLEFT = whoLeft(near, late);
-  ELSEWHERE = elsewhere(has);
+  ELSEWHERE = elsewhere(finder(S.q));
   sorted();
   figures();
   layout(jump);
@@ -786,9 +801,10 @@ function sorted() {
   const k = new Map(vis.map((r) => [r, c.v(r)]));
   const me = A.id === "kommune" && S.place ? S.place : null,
     rank = S.q ? ranker(S.q) : null,
-    near = rank ? new Map(vis.map((r) => [r, rank(r)])) : null;
+    near = rank ? new Map(vis.map((r) => [r, byText.has(r) ? 3 : rank(r)])) : null;
   vis.sort((a, b) => {
     if (near && near.get(a) !== near.get(b)) return near.get(a) - near.get(b);
+    if (near?.get(a) === 3 && textHits(a) !== textHits(b)) return textHits(b) - textHits(a);
     if (me && (a.code === me) !== (b.code === me)) return a.code === me ? -1 : 1;
     const x = k.get(a),
       y = k.get(b);
@@ -815,7 +831,7 @@ function figures() {
             mn = Math.min(...a) * 0.92,
             x = (i) => 3 + (i / (a.length - 1)) * 98,
             y = (n) => 36 - ((n - mn) / (mx - mn || 1)) * 32,
-            k = at ?? a.length - 1,
+            k = Math.min(at ?? a.length - 1, a.length - 1), // the year that runs has no point of its own
             ns = "http://www.w3.org/2000/svg",
             s = document.createElementNS(ns, "svg");
           s.setAttribute("viewBox", "0 0 104 40");
@@ -836,6 +852,17 @@ function figures() {
         return row;
       }),
   );
+  // A low window shows three, and says that there are more (issue #1614). The button is hidden where all are shown (stil-flater.css).
+  const more = $("kpis").childElementCount - 3;
+  $("kpis").classList.toggle("all", !!figures.all);
+  if (more > 0)
+    $("kpis").append(
+      el(
+        "button",
+        { type: "button", class: "lnk2 kmore", "aria-expanded": String(!!figures.all), onclick: () => ((figures.all = !figures.all), figures()) },
+        figures.all ? "Vis færre tall" : "Vis " + more + " tall til",
+      ),
+    );
 }
 /* The two languages keep their choices apart, for the names of columns are in them. The kommune is a number, and goes along. */
 function sameKommune() {

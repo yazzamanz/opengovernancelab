@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import urllib.error
+from http.client import IncompleteRead
 
 import pytest
 
@@ -87,3 +88,17 @@ def test_a_connector_reads_nothing_after_a_redirect_to_another_site(connector):
     with pytest.raises(error, match="redirect to https://elsewhere.org"):
         ask(http.RedirectRefused("https://x.no was not fetched (redirect to https://elsewhere.org)"))
     assert waits == []
+
+
+class _CutOff(io.BytesIO):
+    def read(self, *args):
+        raise IncompleteRead(b'{"a"')
+
+
+def test_an_answer_that_is_cut_off_halfway_is_asked_for_again():
+    """SSB broke off an answer on 1 January 2027, and the whole data build stopped."""
+    left, waits = [_CutOff(), io.BytesIO(b'{"a": 1}')], []
+    assert http.get_json("https://data.ssb.no/x", opener=lambda asked, timeout: left.pop(0), sleep=waits.append) == {"a": 1}
+    assert waits == [2.0]
+    with pytest.raises(http.SourceError, match="gave up on .* after 5 attempts; last problem: IncompleteRead"):
+        http.get_json("https://data.ssb.no/x", opener=lambda asked, timeout: _CutOff(), sleep=waits.append)

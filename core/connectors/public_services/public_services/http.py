@@ -3,7 +3,8 @@
 One failed call must not stop a run that takes half an hour, and a broken
 answer must not pass as data. So every call:
 
-* retries on 429, 5xx, connection errors, timeouts and unreadable JSON,
+* retries on 429, 5xx, connection errors, timeouts, an answer cut off
+  halfway (``http.client.IncompleteRead``) and unreadable JSON,
   waiting longer each time (and honouring ``Retry-After``);
 * gives up with a clear error after the last attempt;
 * never retries other 4xx answers, which mean the request itself is wrong;
@@ -128,7 +129,7 @@ def get_json(
             retry_after = error.headers.get("Retry-After") if error.headers else None
             if retry_after and retry_after.isdigit():
                 wait = min(float(retry_after), config.max_wait)
-        except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as error:
+        except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, http.client.HTTPException) as error:
             last = f"{type(error).__name__}: {error}"
         if attempt < config.retries:
             sleep(wait)

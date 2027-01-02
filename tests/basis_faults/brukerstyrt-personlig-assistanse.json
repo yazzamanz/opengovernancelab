@@ -1,0 +1,206 @@
+{
+ "R01_short_stay_sent_away": [
+  "return {\"decides\": row[\"decides\"], \"scope\": row[\"scope\"]}",
+  "return {\"decides\": \"this_kommune\", \"scope\": \"all_help\"}"
+ ],
+ "R02_parent_of_an_adult": [
+  "if given[\"age\"] >= _number(basis, \"child_age\"):   #",
+  "if False:   #"
+ ],
+ "R02_paper_ignored": [
+  "\"application\" if given[\"paper_shown\"] else \"tip\"",
+  "\"application\""
+ ],
+ "R03_message_thrown_away": [
+  "return {\"registered\": True, \"counts_as\": \"tip\", \"ask_for\": row[\"paper\"]}",
+  "return {\"registered\": False, \"counts_as\": \"tip\", \"ask_for\": row[\"paper\"]}"
+ ],
+ "R05_warned_a_day_late": [
+  "\"warn\": today >= warn_on",
+  "\"warn\": today > warn_on"
+ ],
+ "R05_late_a_day_early": [
+  "today > by, \"warn_on\"",
+  "today >= by, \"warn_on\""
+ ],
+ "R06_party_at_thirteen": [
+  "if given[\"age\"] < _number(basis, \"party_age\"):",
+  "if given[\"age\"] <= _number(basis, \"party_age\"):"
+ ],
+ "R06_own_letters_forgotten": [
+  "party if given[\"age\"] >= _number(basis, \"own_letter_age\") else \"no\"",
+  "\"no\""
+ ],
+ "R09_health_help_counts": [
+  "if services[part[\"service\"]][\"counts\"]]",
+  "if True]"
+ ],
+ "R09_unknown_hours_are_zero": [
+  "if not given[\"parts\"] or any(part.get(f) is None for part in given[\"parts\"] for f in fields):",
+  "if not given[\"parts\"]:"
+ ],
+ "R10_two_helpers_always_count": [
+  "(p[\"helpers\"] == \"one\" or given[\"two_always\"])",
+  "True"
+ ],
+ "R10_nights_always_count": [
+  "(p[\"when\"] == \"day\" or given[\"night_always\"])",
+  "True"
+ ],
+ "R12_birthday_is_under": [
+  "if decide_on >= limit:",
+  "if decide_on > limit:"
+ ],
+ "R12_waiting_ignored": [
+  "elif _day(given[\"applied_on\"]) < limit:",
+  "elif False:"
+ ],
+ "R13_right_lost_at_67": [
+  "            kept = True",
+  "            fails.append(\"age\")"
+ ],
+ "R14_two_years_is_enough": [
+  "given[\"months\"] > _number(basis, \"lasting\")",
+  "given[\"months\"] >= _number(basis, \"lasting\")"
+ ],
+ "R15_more_than_25": [
+  "small = counted < _number",
+  "small = counted <= _number"
+ ],
+ "R15_more_than_32": [
+  "\"large\" if counted >= _number",
+  "\"large\" if counted > _number"
+ ],
+ "R16_claim_is_enough": [
+  "if middle and given[\"extra_cost\"] == \"shown_and_substantial\":",
+  "if middle and given[\"extra_cost\"] in (\"shown_and_substantial\", \"claimed_not_shown\"):"
+ ],
+ "R17_child_of_eighteen": [
+  "if decide_on >= _day(given[\"child_turns_18_on\"])",
+  "if decide_on > _day(given[\"child_turns_18_on\"])"
+ ],
+ "R17_foster_parent_refused": [
+  "(asks if given[\"parental_responsibility\"] == \"foster_parent\" else fails)",
+  "fails"
+ ],
+ "R18_doubt_becomes_yes": [
+  "\"no\" if fails else \"person\" if asks else \"yes\"",
+  "\"no\" if fails else \"yes\""
+ ],
+ "R19_no_ends_the_case": [
+  "\"no\": \"consider_bpa_anyway\"",
+  "\"no\": \"closed\""
+ ],
+ "R20_benefit_lowers_the_minimum": [
+  "return {\"may_count\": _rows(basis, \"benefit_uses\")[given[\"used_for\"]][\"may_count\"]}",
+  "return {\"may_count\": \"yes\"}"
+ ],
+ "R21_no_leader_no_bpa": [
+  "\"missing\": [\"leader\"], \"may_refuse_bpa\": False",
+  "\"missing\": [\"leader\"], \"may_refuse_bpa\": True"
+ ],
+ "R21_stand_in_forgotten": [
+  "*([\"stand_in\"] if row[\"stand_in\"] else [])",
+  "*[]"
+ ],
+ "R22_user_made_employer": [
+  "if given[\"employer\"] == \"user\" and given[\"user_wants\"] != \"user\" else []",
+  "if False else []"
+ ],
+ "R25_night_check_skipped": [
+  "stops = [name for name in names if not given[name]]",
+  "stops = [name for name in names if not given[name] and name != \"two_and_night_checked\"]"
+ ],
+ "R25_notice_forgotten": [
+  "\"worse\": given[\"worse_for_user\"]}",
+  "\"worse\": False}"
+ ],
+ "R26_two_weeks_is_long": [
+  "given[\"weeks\"] > _number(basis, \"decision_weeks\")",
+  "given[\"weeks\"] >= _number(basis, \"decision_weeks\")"
+ ],
+ "R27_same_parts_for_all": [
+  "if given[\"outcome\"] in row[\"when\"] and",
+  "if \"yes\" in row[\"when\"] and"
+ ],
+ "R29_old_certificate": [
+  "_day(given[\"shown_on\"]) > _months",
+  "_day(given[\"shown_on\"]) >= _months"
+ ],
+ "R29_alone_is_fine": [
+  "exempt = given[\"sporadic\"] and given[\"never_alone\"]",
+  "exempt = given[\"sporadic\"]"
+ ],
+ "R31_overuse_hidden": [
+  "\"tell_early\": left < 0",
+  "\"tell_early\": False"
+ ],
+ "R32_extra_cost_ignored": [
+  " and not given[\"extra_cost\"] else \"agree_first\"",
+  " else \"agree_first\""
+ ],
+ "R33_child_gets_the_bill": [
+  "\"parents\" if given[\"is_child\"] else \"user\"",
+  "\"user\""
+ ],
+ "R35_help_stops": [
+  "\"help_goes_on\": True",
+  "\"help_goes_on\": row[\"new_decision\"] == \"no\""
+ ],
+ "R36_starts_at_once": [
+  "first = _complaint_deadline(basis, given[\"arrived\"]) + timedelta(days=1)",
+  "first = _day(given[\"arrived\"])"
+ ],
+ "R36_request_ignored": [
+  "\"not_answered\": \"postponement_answer\"",
+  "\"not_answered\": None"
+ ],
+ "R37_three_weeks": [
+  "weeks=_number(basis, \"complaint\")",
+  "weeks=3"
+ ],
+ "R37_day_off_ignored": [
+  "return _working_day(_day(arrived)",
+  "return (_day(arrived)"
+ ],
+ "R37_year_ignored": [
+  "\"not_as_a_complaint\" if too_old else \"person_judges\"",
+  "\"person_judges\""
+ ],
+ "R38_rest_is_closed": [
+  "\"closed\" if given[\"withdrawn\"] else \"state_administrator\"",
+  "\"closed\""
+ ],
+ "R39_missing_is_no": [
+  "if given.get(n) is None]",
+  "if n not in given]"
+ ],
+ "R02_authority_from_who_cannot_consent": [
+  "\"person_checks\", \"ask_for\": \"none\"}",
+  "\"person_checks\", \"ask_for\": row[\"paper\"]}"
+ ],
+ "R39_asks_one_thing_at_a_time": [
+  "waits = _missing(given, *needs, *([\"family_accepted\"] if given[\"close_family\"] else []))",
+  "waits = _missing(given, *needs) or _missing(given, *([\"family_accepted\"] if given[\"close_family\"] else []))"
+ ],
+ "R06_child_asked_one_thing_at_a_time": [
+  "*([\"understands\"] if given[\"age\"] >= _number(basis, \"party_age\") else [])",
+  "*([\"understands\"] if given[\"age\"] >= _number(basis, \"party_age\") and given.get(\"own_view\") else [])"
+ ],
+ "R13_unclear_old_decision_is_no": [
+  "            unclear = True\n",
+  "            unclear = False\n"
+ ],
+ "R27_rest_not_covered": [
+  "given.get(row.get(\"only_if\"), \"only_if\" not in row)",
+  "\"only_if\" not in row"
+ ],
+ "R36_waits_for_a_complaint_nobody_made": [
+  "and given.get(\"complained\") is False:",
+  "and False:"
+ ],
+ "R37_in_time_after_a_year": [
+  "\"person_judges\" if too_old else \"kommune_examines\"",
+  "\"kommune_examines\""
+ ]
+}

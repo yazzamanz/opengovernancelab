@@ -370,7 +370,7 @@ function stack() {
           nf(e2.n) +
             (sm
               ? " regler"
-              : " regler tatt i bruk, " + (yearOf(X.t) < euFrom() ? "venter: sjekket fra " + euFrom() : nf(e2.w) + " venter")),
+              : " nevnt i norsk regel, " + (yearOf(X.t) < euFrom() ? "resten sjekket fra " + euFrom() : nf(e2.w) + " ikke nevnt")),
           e2.y0 === e2.y1 ? "i " + e2.y0 : "fra " + e2.y0 + " til " + e2.y1,
         ],
     "skole",

@@ -62,8 +62,8 @@ ALONE: dict[str, tuple[tuple[Limit, ...], ...]] = {   # R05: what the owner may 
     "shed": ((("built_property", "is", True), ("dwelling_use", "is", False), ("area", "max", "alone_shed_area"), ("storeys", "max", "alone_shed_storeys")),),
     "extension": ((("built_property", "is", True), ("area", "max", "alone_extension_area")),),
     "farm_building": ((("area", "max", "alone_farm_area"),),),
-    "sign": ((("area", "max", "alone_sign_area"), ("flat_on_wall", "is", True), ("several", "is", False), ("danger", "is", False)),
-             (("flat_on_wall", "is", False), ("height", "max", "alone_sign_height"), ("width", "max", "alone_sign_width"), ("several", "is", False),
+    "sign": ((("built_property", "is", True), ("area", "max", "alone_sign_area"), ("flat_on_wall", "is", True), ("several", "is", False), ("danger", "is", False)),
+             (("built_property", "is", True), ("flat_on_wall", "is", False), ("height", "max", "alone_sign_height"), ("width", "max", "alone_sign_width"), ("several", "is", False),
               ("danger", "is", False))),
     "change_of_use": ((("within_unit", "is", True),),),
     "small_dwelling": ((("built_property", "is", True), ("area", "max", "small_dwelling_area"), ("units", "max", "small_dwelling_units"),
@@ -138,7 +138,7 @@ def route(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     way: str | None = None
     exempt = EXEMPT.get(what)
     if what in BY_AREA_TYPE:   # not told what kind of area: too much for the widest limit is too much everywhere
-        limit = TYPE_LIMITS[what][given["area_type"] or "spread"]
+        limit = TYPE_LIMITS[what][given.get("area_type") or "spread"]
         exempt = (tuple((field, how, limit if bound == "*" else bound) for field, how, bound in BY_AREA_TYPE[what]),)
     if what == "temporary" and (given["from"] is None or given["to"] is None):
         unknown = [field for field in ("from", "to") if given[field] is None]
@@ -164,7 +164,9 @@ def route(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
             way, unknown = "person", []   # R05: other small works, by the kommune's judgement
     if way in ("exempt", "alone", "firms", "person"):
         unknown = []
-    needs = None if given["plan"] == "unclear" else given["plan"] == "not_in_line"
+    needs = None if given["plan"] == "unclear" else given["plan"] in ("not_in_line", "only_utilisation")
+    if given["plan"] == "only_utilisation" and what == "insulation" and way == "exempt":   # § 4-4 frees this from the plan's limit on how much may be built
+        needs = False
     return {"route": way, "over": over, "missing": unknown, "needs_dispensation": needs, "report_when_finished": way == "exempt" and what in REPORTED,
             "handled_by": "person" if way == "person" or needs is None else "system"}
 
@@ -172,18 +174,19 @@ def route(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
 def neighbour_notice(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R08, R09: must the neighbours be told, how long may they answer, and is the notice still fresh when the application is sent."""
     sent, ready = given["sent"] and _day(given["sent"]), given["material_ready"] and _day(given["material_ready"])
-    applied = _day(given["application_sent"])
+    unsent = given["application_sent"] is None   # the notice goes out before the application: the day asked about is then the day of the notice
+    applied = _day(given["application_sent"] or given["sent"] or given["told_with_plan"] or "9999-12-31")
     by_plan = given["told_with_plan"] is not None and given["plan_is_detailed"] and applied <= _months(_day(given["told_with_plan"]), 12 * int(_number(basis, "plan_notice_years")))
     needed = not (given["only_inside"] or given["after_accident"] or given["all_agreed_in_writing"] or given["part"] == "start" or by_plan)
     if needed and given["little_affected"]:
         return {"needed": None, "reply_by": None, "must_wait": False, "new_notice": False, "handled_by": "person"}
     if not needed:
         return {"needed": False, "reply_by": None, "must_wait": False, "new_notice": False, "handled_by": "system"}
+    old = bool(sent) and applied > _months(sent, 12 * int(_number(basis, "notice_years")))
     if not sent or not ready:
-        return {"needed": True, "reply_by": None, "must_wait": True, "new_notice": False, "handled_by": "system"}
+        return {"needed": True, "reply_by": None, "must_wait": True, "new_notice": old, "handled_by": "system"}
     reply_by = max(sent, ready) + _weeks(basis, "neighbour_weeks")
-    return {"needed": True, "reply_by": reply_by.isoformat(), "must_wait": applied <= reply_by,
-            "new_notice": applied > _months(sent, 12 * int(_number(basis, "notice_years"))), "handled_by": "system"}
+    return {"needed": True, "reply_by": reply_by.isoformat(), "must_wait": None if unsent else applied <= reply_by, "new_notice": old, "handled_by": "system"}
 
 
 # --- is everything there ------------------------------------------------------------------------------------------------
@@ -270,18 +273,16 @@ def _run(due: date, given: Mapping[str, Any], told_on: date | None = None) -> da
 
 def due_day(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R14, R15: the last day to decide. Days the applicant, the authorities in a plan dispensation or the fee take are added once."""
-    if not given["clock_starts"]:
+    if not given["clock_starts"] or given["complete_on"] is None:
         return {"due": None, "state": "not_started"}
     due = _run(_day(given["complete_on"]) + timedelta(weeks=given["weeks"]), given)
     agreed, longer = given["agreed_day"], given["extended"]
+    state = "running"
+    if due and longer and _day(longer["told_on"]) <= due and _day(longer["to"]) > due:   # V8, V15
+        due, state = _run(_day(longer["to"]), given, _day(longer["told_on"])), "extended"
     if agreed and (due is None or _day(agreed) > due):   # V15: an agreement can only give more time
         return {"due": agreed, "state": "agreed"}
-    if due is None:
-        return {"due": None, "state": "paused"}
-    if longer and _day(longer["told_on"]) <= due and _day(longer["to"]) > due:   # V8, V15
-        new = _run(_day(longer["to"]), given, _day(longer["told_on"]))
-        return {"due": new and new.isoformat(), "state": "extended" if new else "paused"}
-    return {"due": due.isoformat(), "state": "running"}
+    return {"due": due and due.isoformat(), "state": state if due else "paused"}
 
 
 def refund(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
@@ -299,7 +300,7 @@ def other_authority(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[
     longer = given["extended"]
     if longer and _day(longer["told_on"]) <= answer_by:
         answer_by = max(answer_by, _working_day(_day(longer["to"])))
-    answered = given["answered"] is not None
+    answered = given["answered"] is not None and given["answered"] <= given["day"]
     return {"answer_by": answer_by.isoformat(), "may_be_decided": answered or (not given["consent_needed"] and _day(given["day"]) > answer_by)}
 
 
@@ -381,7 +382,7 @@ def ban(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
 
 def letter(given: Mapping[str, Any]) -> dict[str, Any]:
     """R30: what the letter must say."""
-    needed = ["decision", "rules_used", "facts", "how_to_complain", "deadline_to_complain", "who_decides_complaint", "right_to_see_documents", "right_to_ask_for_delay"]
+    needed = ["decision", "rules_used", "facts", "how_to_complain", "deadline_to_complain", "who_decides_complaint", "right_to_see_documents", "right_to_ask_for_delay", "fee", "checked_by_machine"]
     if given["remarks"]:
         needed += ["view_on_remarks"]
     if given["dispensation"]:
@@ -454,10 +455,17 @@ def complaint(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, A
         last = min(last, _months(decided, int(_number(basis, "others_months"))))
     last = _working_day(last)
     if sent <= last:
-        then = "handle"
+        then = "person" if sent > _months(decided, 12) else "handle"   # the letter came very late
     else:
         then = "reject" if sent > _months(decided, 12) else "person"
     return {"last_day": last.isoformat(), "then": then}
+
+
+def appeal_result(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
+    """R41: what the kommune does when the state administrator has answered. A decision that is annulled gives twelve new weeks."""
+    if given["outcome"] == "annulled":
+        return {"then": "decide_again", "new_due": _working_day(_day(given["returned_on"]) + _weeks(basis, "long_weeks")).isoformat()}
+    return {"then": "follow_new_decision" if given["outcome"] == "changed" else "decision_stands", "new_due": None}
 
 
 def deadline(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
@@ -481,7 +489,7 @@ def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> dict[str, Any]:
     given = test["given"]
     with_rates = {"route": route, "neighbour": neighbour_notice, "waste": waste_plan, "clock": clock, "due": due_day, "refund": refund, "authority": other_authority,
                   "old_building": old_building, "plan": plan_in_use, "shore": shore, "placement": placement, "ban": ban, "validity": validity,
-                  "completion": completion, "temporary_use": temporary_use, "complaint": complaint, "deadline": deadline}
+                  "completion": completion, "temporary_use": temporary_use, "complaint": complaint, "appeal_result": appeal_result, "deadline": deadline}
     without = {"application": completeness, "rights": rights, "dispensation": dispensation, "letter": letter, "start": start}
     kind = test["kind"]
     return with_rates[kind](basis, given) if kind in with_rates else without[kind](given)

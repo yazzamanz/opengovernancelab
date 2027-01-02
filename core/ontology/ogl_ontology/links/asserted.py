@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from ogl_ontology.ids import lov_id_from_any, resolve_legal_ref
+from ogl_ontology.ids.resolve_legal_ref import current_laws
 
 LINK_TYPE = "HAR_LOVHJEMMEL"
 TARGET_STATUSES = ("current", "not_in_current_pack", "unverified", "unresolved")
@@ -79,6 +80,13 @@ class PackSectionIndex:
     def member(self, lov_id: str) -> str | None:
         """Name of the law's file in the pack, or None when the pack has no such law."""
         return self._member_for(lov_id)
+
+    def laws(self) -> dict[str, str | None]:
+        """The laws of this pack, with the ELI Lovdata states for those the pinned list knows. The pinned list is from one day in December 2026: on
+        1 January 2027 five laws in it were repealed, and links to them were still called current."""
+        self._member_for("")
+        pinned = {lov_id: eli for lov_id, eli in current_laws().items() if self._member_for(lov_id) or self._member_for(lov_id.removesuffix("-0"))}
+        return {**{lov_id: None for lov_id in self._members or ()}, **pinned}
 
     def preload(self, lov_ids: Iterable[str]) -> None:
         """Read the files of these documents in one pass over the pack. Opening the pack once per document is slow."""

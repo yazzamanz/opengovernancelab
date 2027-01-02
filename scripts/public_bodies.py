@@ -3,6 +3,9 @@
 The register names the unit above each unit (``overordnetEnhet``). This follows it up to the ministry. A body the register has under no
 ministry is not written, and the portal then says that we do not know its ministry. Nothing is guessed.
 
+The bodies already in the file that are not asked for again are kept as they are, so that a list of new bodies adds to the file (issue #1562:
+the owners of the forms in Oppgaveregisteret). A body asked for again is read again.
+
     python scripts/public_bodies.py NAMES.jsonl     # one line for each body: {"body": the name on our list, "organisation_number": …, "asked_for": …}
 
 ``asked_for`` says, in words, which unit was looked up when the body on our list is not one unit of the register (Statsforvalteren is ten of them).
@@ -36,7 +39,11 @@ def main(path: str) -> int:
     from ogl_publish.ministry import MINISTRIES
 
     ministries, rows, without = {m.upper(): m for m in MINISTRIES}, [], []
-    for asked in (json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()):
+    wanted = [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
+    again = {a["body"] for a in wanted} | {a["organisation_number"] for a in wanted}
+    kept = [json.loads(line) for line in (OUT.read_text("utf-8").splitlines() if OUT.is_file() else []) if line.strip()]
+    rows = [r for r in kept if r["body"] not in again and r["organisation_number"] not in again]
+    for asked in wanted:
         found = first = unit(asked["organisation_number"])
         ministry = None
         for _ in range(MOST_STEPS):

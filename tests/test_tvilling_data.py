@@ -353,6 +353,16 @@ def test_the_files_behind_the_rows_are_asked_for_where_the_document_says_it_has_
     assert asked() == []
 
 
+def test_the_files_of_the_search_in_the_sections_are_the_ones_its_index_says(tmp_path: Path):
+    dist = folder(tmp_path, 'fetch("../data/search/index.json"); fetch("../data/search/s-" + k + ".json");', [])
+    put(dist / "data", "search/index.json", {"sections": 2001, "sections_per_file": 2000, "files": {"ba": "w-ba.json", "fo": None}})
+    asked = lambda: [f.split(" asks for ")[1].split(",")[0] for f in check.faults(dist, dist) if "data/search" in f]  # noqa: E731
+    assert asked() == ["../data/search/s-0.json", "../data/search/s-1.json", "../data/search/w-ba.json"]
+    for name in ("s-0", "s-1", "w-ba"):
+        put(dist / "data", f"search/{name}.json", {})
+    assert asked() == []
+
+
 def test_a_real_build_that_loses_a_file_the_page_rests_on_is_a_fault(tmp_path: Path):
     site = tmp_path / "site"
     (site / "src").mkdir(parents=True)
@@ -440,7 +450,7 @@ def test_an_om_json_that_does_not_say_what_was_read_is_a_fault(tmp_path: Path):
 # Where a file may be opened without ``Source.read``, how many times, and what is read there. One more is a line to look at, and to add here when it reads no words of ``data/``.
 OPENED = {"common.py": 3,  # ``read``, ``each``, and ``days_read``, which lets only days out
           "marks.py": 2,  # looks for the marks
-          "check.py": 5,  # what is written, how many laws there are, which files each document says it has, and the weights in the page
+          "check.py": 6,  # what is written, how many laws there are, which files each document and the index of the search say there are, and the weights in the page
           "pack.py": 2,  # the pack, whose marks are in pack.json
           "texts.py": 2}  # the pages of the demos
 

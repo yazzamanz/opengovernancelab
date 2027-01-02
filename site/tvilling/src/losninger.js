@@ -95,6 +95,12 @@ function solRows() {
   R.forEach((r, k) => (r.id = "sol" + k));
   return R;
 }
+/* One body under two names in two registers (issue #1556). Oppgaveregisteret names the owner of its forms «Arbeids- og Velferdsetaten», with organisation number 889640782;
+   Altinn's resource register names the same number «Arbeids- og velferdsetaten (NAV)», and the page calls that one Nav (tvilling_pack/solutions.py, CALLED). Enhetsregisteret has
+   889640782 as ARBEIDS- OG VELFERDSETATEN. Only a name the registers tie to the same number is joined; NAVN says why, beside the column. */
+const SAMEBODY = { "Arbeids- og Velferdsetaten": "Nav" },
+  NAVN =
+    "«Nav» er også skjemaene Oppgaveregisteret oppgir for «Arbeids- og Velferdsetaten». Begge registrene, Oppgaveregisteret og Altinns ressursregister, oppgir organisasjonsnummer 889640782 for dem, og Enhetsregisteret har det nummeret som Arbeids- og velferdsetaten.";
 /* A ministry by its name, as the register writes it */
 const minNo = (name) => (name ? DATA.dep.findIndex((_, i) => depName(i) === name) : -1);
 /* The forms of the register are a class of solutions too. In the twin the ones that rest on a rule are there already, by the number of the form. */
@@ -108,7 +114,7 @@ function formRows() {
       id: "lf" + k,
       in: !!t,
       name: f.name,
-      by: f.owner,
+      by: SAMEBODY[f.owner] || f.owner,
       src: 0,
       note: f.why,
       hours: f.hours,
@@ -155,7 +161,7 @@ function solSurface(rows) {
     cols: [
       { h: SOLH, role: "kind", v: (r) => SK[r.kind], wd: 210 },
       { h: "Status", v: solState },
-      { h: "Hvem står bak", v: (r) => r.by },
+      { h: "Hvem står bak", tip: NAVN, v: (r) => r.by },
       { h: "Hva den er til", t: "text", wd: 300, v: (r) => r.note || "–" },
       {
         h: "Tjenester",

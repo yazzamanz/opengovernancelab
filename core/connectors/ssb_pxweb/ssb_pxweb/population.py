@@ -72,6 +72,18 @@ def _record(table, updated, contents, series, alternative, label, kommune, ages,
     }
 
 
+def newest_year(metadata: Mapping[str, Any], at_most: str, table: str) -> str:
+    """The newest year the table has, never later than ``at_most``.
+
+    SSB publishes the population of 1 January some weeks into the year, so early in a year the
+    table does not yet have this year; the year before is then the newest there is.
+    """
+    years = [y for y in pxweb.codes(metadata, "Tid") if y.isdigit() and int(y) <= int(at_most)]
+    if not years:
+        raise SourceError(f"SSB table {table} has no year up to {at_most}")
+    return max(years, key=int)
+
+
 def build(
     kommuner: Sequence[Mapping[str, str]],
     reference_year: str,
@@ -81,8 +93,8 @@ def build(
 ) -> tuple[list[dict], dict]:
     """Fetch both tables and return (records, facts about the run).
 
-    One record per kommune and series: the registered population in
-    ``reference_year``, and one projection per alternative for every year the
+    One record per kommune and series: the registered population in the newest year
+    the registered table has, no later than ``reference_year``, and one projection per alternative for every year the
     table has. A kommune that a table does not list gets no record for that
     table and is named in the facts.
     """
@@ -107,6 +119,7 @@ def build(
             "retrieved_at": retrieved_at,
         }
 
+    reference_year = newest_year(get(pxweb.metadata_url(REGISTERED_TABLE)), reference_year, REGISTERED_TABLE)
     records: list[dict] = []
     registered = pxweb.fetch(
         REGISTERED_TABLE,

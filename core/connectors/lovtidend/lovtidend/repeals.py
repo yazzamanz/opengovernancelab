@@ -141,13 +141,24 @@ def said_in(texts: list[str]) -> Iterator[tuple[str, str]]:
 
 
 def marked_in(markup: str) -> Iterator[tuple[str, str]]:
-    """(document, words) for every whole document Lovdata's marking says the act repeals."""
+    """(document, words) for every whole document Lovdata's marking says the act repeals.
+
+    The verb can stand before what is marked, and the acts in a list inside it ("Fra samme tidspunkt oppheves" and then a. lov X, b. lov Y).
+    Then the words are that line and the item that names the document."""
+    body = max(markup.find("<main"), 0)
     for mark in _MARKED.finditer(markup):
         for path in mark.group(1).split():
             whole = _WHOLE.match(path)
             if whole:
+                document = document_id(*whole.groups())
                 words = blocks("<main>" + markup[mark.end(): mark.end() + 1500].rsplit("<", 1)[0])
-                yield document_id(*whole.groups()), next((w for w in words if _REPEALED.search(w)), " ".join(words[:1]))[:LONGEST]
+                said = next((w for w in words if _REPEALED.search(w)), None)
+                if said is None:
+                    said = next((w for w in words if any(_document(c) == document for c in _CITED.finditer(w))), " ".join(words[:1]))
+                    lead = blocks("<main>" + markup[max(body, mark.start() - 1500): mark.start()])[-1:]
+                    if lead and _REPEALED.search(lead[0]):
+                        said = f"{lead[0][-150:]} {said}"
+                yield document, said[:LONGEST]
 
 
 def read_act(act: str, markup: str) -> list[dict[str, str]]:

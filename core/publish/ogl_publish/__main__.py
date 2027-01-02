@@ -30,6 +30,14 @@ LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
+def _bodies() -> Input:
+    """Which ministry Enhetsregisteret has above a body: a committed list read from the register (``scripts/public_bodies.py``)."""
+    from .steps import publishedguidance, stateservices
+
+    return Input(name=stateservices.BODIES, path=str(stateservices.BODIES_FILE), source="brreg-enhetsregisteret", licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                 attribution=stateservices.BODIES_ATTRIBUTION, retrieved_at=max(r["read_on"] for r in publishedguidance.rows_of(stateservices.BODIES_FILE)))
+
+
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
     from .steps import (  # one to a line, in alphabetical order (issue #620)
@@ -127,6 +135,7 @@ def _build(args: argparse.Namespace) -> int:
         for name, path in (("forms", args.forms), ("form_links", args.form_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
                                 licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
+        inputs.append(_bodies())   # the ministry above each form's owner (issue #1562)
     if args.law_origin:
         # Lovdata's open packs of Norsk Lovtidend. Lovdata's list of the files names no licence for them, so the licence is not
         # marked as verified. The owner decided on 20 December 2026 that the source is used and named.
@@ -242,8 +251,8 @@ def _build(args: argparse.Namespace) -> int:
         # CC0; the contract does not mark it verified. The owner decided on 20 December 2026 that the source is used and named.
         inputs.append(Input(name=services.TYPES, path=str(args.service_types), source="ogl_ontology.services, on lovdata", licence="NLOD-2.0", licence_verified=True,
                             attribution=LOVDATA))
-        inputs.append(Input(name=stateservices.BODIES, path=str(stateservices.BODIES_FILE), source="brreg-enhetsregisteret", licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
-                            attribution=stateservices.BODIES_ATTRIBUTION, retrieved_at=max(r["read_on"] for r in publishedguidance.rows_of(stateservices.BODIES_FILE))))
+        if not any(i.name == stateservices.BODIES for i in inputs):
+            inputs.append(_bodies())
         inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
                             licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
         if args.service_guides:

@@ -16,8 +16,8 @@
   "right = \"decision_maker\""
  ],
  "R05 a neighbour is let through without a look": [
-  "\"handle\" if given[\"who\"] == \"party\" else \"person\"}",
-  "\"handle\"}"
+  "return \"handle\" if given[\"who\"] == \"party\" and",
+  "return \"handle\" if"
  ],
  "R06 a lawyer must show an authority": [
   "if given[\"kind_of_helper\"] != \"lawyer\" and not",
@@ -72,12 +72,12 @@
   "given.get(\"arrived_on\") or"
  ],
  "R12 asking for reasons does not stop the limit": [
-  "if asked and date.fromisoformat(asked) <= last:",
-  "if False:"
+  "if asked and date.fromisoformat(asked) <= last and missing",
+  "if False and missing"
  ],
  "R12 asking for reasons too late gives a new limit": [
-  "if asked and date.fromisoformat(asked) <= last:",
-  "if asked:"
+  "if asked and date.fromisoformat(asked) <= last and missing",
+  "if asked and missing"
  ],
  "R13 a day off does not move the deadline": [
   "    while _day_off(day):\n        day",
@@ -88,7 +88,7 @@
   "min(day.day, 28)"
  ],
  "R14 no last limit for others": [
-  "if given.get(\"gives_someone_else_a_right\"):",
+  "if given.get(\"gives_someone_else_a_right\") and not longer:",
   "if False:"
  ],
  "R14 the last limit always applies": [
@@ -236,8 +236,8 @@
   "if by == \"person\" or given.get(\"sent_on\") is None:\n        return {\"in_time\": False"
  ],
  "R17 the longer time limit is ignored": [
-  "if given.get(\"extended_to\"):",
-  "if False:"
+  "        last = longer\n",
+  "        pass\n"
  ],
  "R22 the owner of the kindergarten is not asked": [
   ".get(\"ask_owner\")",
@@ -254,5 +254,41 @@
  "R35 a ministry's rejection can be appealed": [
   "if given[\"decided_by\"] == \"ministry\":",
   "if False:"
+ ],
+ "R12 everybody gets a new limit by asking": [
+  "and missing is not False:",
+  "and True:"
+ ],
+ "R12 nobody asks whether the reasons were missing": [
+  "if missing is None:",
+  "if False:"
+ ],
+ "R17 a limit that has ended is made longer": [
+  "> last:\n            return None, \"person\"",
+  "> date.max:\n            return None, \"person\""
+ ],
+ "R18 a year stops a complaint on a place in a kindergarten": [
+  "if _group(basis, given[\"decision\"]).get(\"own_complaint_rules\"):",
+  "if False:"
+ ],
+ "R02 nobody tells about the right in health and care": [
+  "bool(row.get(\"complaint_without_decision\"))",
+  "False"
+ ],
+ "R05 the right is not checked for a place in a kindergarten": [
+  "and not row.get(\"check_right_to_complain\")",
+  ""
+ ],
+ "R36 a change against the claimant gives costs": [
+  "in (\"not_changed\", \"changed_against\")",
+  "in (\"not_changed\",)"
+ ],
+ "R37 a late claim is refused without a look": [
+  "\"handle\" if ok else \"person\"",
+  "\"handle\" if ok else \"explain_no_right\""
+ ],
+ "R21 the own goal is always eight weeks": [
+  "weeks=given[\"goal_weeks\"]",
+  "weeks=8"
  ]
 }

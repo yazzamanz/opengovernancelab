@@ -43,6 +43,8 @@ LESSONS = ROOT / "docs" / "lab" / "2026-12-26-lessons-from-readers-ideas.md"
 MOST = 30   # reports in one pass; a flood is not kept up with
 
 # Views that say so when they have nothing with the id in the address. JOINED: the id may hold a slash, so all of it is the id.
+FRONT = "tvilling/#"   # the portal's own address leads here
+TWIN = ROOT / "site" / "tvilling" / "src"   # the front page, a page of its own with its own form
 JOINED = {"document", "eu-act", "form", "kor-duty", "section"}
 CHECKED = JOINED | {"changed-doc", "departementer", "duties-doc", "krav", "lab", "law-decision", "screening-doc", "service-area", "service-area-kommune", "service-type"}
 ID = re.compile(r"[A-Za-z0-9ÆØÅæøå_.:§ ,-]{1,120}")
@@ -51,6 +53,7 @@ KIND = re.compile(r"feedback:([a-z]{1,20})")
 
 SEVERITY = ("blocks", "misleads", "hinders", "cosmetic")   # what it does to the reader, worst first
 FINDING_TYPES = ("fault", "improvement")
+OWN_IDEAS = 3   # how many improvements of our own are found before any report is opened, whatever kind it is (the owner, 2 Jan 2027)
 COVERED = ("covered", "partly", "not covered")
 WORTH = ("better", "usable", "not usable")
 SIGNS = {   # what to look twice at; a hit proves nothing, and no hit clears nothing
@@ -92,16 +95,24 @@ def said_page(body: str) -> str | None:
 def page_of(said: str | None, known: set[str]) -> tuple[str, str]:
     """(the address to inspect, a note in this program's own words). Nothing of an address that is cut is repeated."""
     if said in (None, "", "ikke oppgitt"):
-        return "#", "The report names no page. The front page is inspected."
+        return FRONT, "The report names no page. The front page is inspected."
     if said == "#":
-        return "#", ""
+        return FRONT, ""
     if said == "#feedback":
-        return "#", "The report was sent before the form remembered the page. The front page is inspected."
+        return FRONT, "The report was sent before the form remembered the page. The front page is inspected."
+    twin = re.fullmatch(r"(tvilling/(?:en/)?)(?:index\.html)?#(.*)", said)
+    if twin and len(said) <= 300:
+        place, named = twin.groups()
+        ours = not named or PLAIN.fullmatch(named) or (re.fullmatch(r"[a-z0-9-]{1,60}", named) and any(f'"{named}"' in f.read_text("utf-8") for f in TWIN.glob("*.js")))
+        return (place + "#" + named, "") if ours else (place + "#", "A part of the address is not one of the front page's own places, and is left out.")
+    demo = re.fullmatch(r"(demo/([a-z0-9-]{1,80})/)#(?:([rs]-\w{1,40}))?", said)
+    if demo and (ROOT / "site" / "portal" / "demo" / demo[2]).is_dir():
+        return demo[1] + "#", "" if not demo[3] else "The report names one place in the demo. The whole demo is inspected."
     if not said.startswith("#") or len(said) > 300:
-        return "#", "The report's page is not an address on the portal. The front page is inspected."
+        return FRONT, "The report's page is not an address on the portal. The front page is inspected."
     name, *rest = said[1:].split("/")
     if name not in known:
-        return "#", "The report's page is not one the portal knows. The front page is inspected."
+        return FRONT, "The report's page is not one the portal knows. The front page is inspected."
     if name == "search":
         return "#search/section/barnehage*", "The reader stood on a search. Their words are left out, and a search of our own is used."
     args, kept = [unquote(a) for a in rest], []
@@ -181,6 +192,9 @@ def check_findings(rows: object) -> list[dict]:
         if row["title"] in seen:
             raise Refused(f"finding {i} stands twice")
         seen.add(row["title"])
+    ideas = sum(row["type"] == "improvement" for row in rows)
+    if ideas < OWN_IDEAS:
+        raise Refused(f"we look for good ideas of our own every time: {ideas} improvements are found, and at least {OWN_IDEAS} are needed before the report is opened")
     ranked = sorted(rows, key=lambda r: (SEVERITY.index(r["severity"]), -r["pages"], FINDING_TYPES.index(r["type"])))
     return [{**row, "id": f"F{i}"} for i, row in enumerate(ranked, 1)]
 
@@ -210,6 +224,9 @@ def check_verdict(verdict: object, findings: list[dict], report: str) -> dict:
         if verdict.get("worth") not in WORTH:
             raise Refused(f"what we had not covered is weighed: worth is one of {WORTH}")
         _need(verdict, ("why",), "the verdict")
+        ours, against = {f["id"] for f in findings if f["type"] == "improvement"}, verdict.get("compared_with")
+        if not isinstance(against, list) or not against or not set(against) <= ours:
+            raise Refused('the idea is held against our own: name the improvements it was compared with ("compared_with")')
     if verdict.get("worth") == "better":
         lesson = verdict.get("lesson")
         if not isinstance(lesson, dict):
@@ -256,13 +273,13 @@ def brief(folder: Path, number: int, live: str = LIVE, ask=gh, looks=look) -> st
         about["page"], about["note"] = about["page"].split("/")[0], "The portal has no such page. The page it would have been on is inspected."
         seen = looks(live, about["page"], pictures)
         if not seen["known"]:   # some views say the same when nothing is named
-            about["page"] = "#"
-            seen = looks(live, "#", pictures)
+            about["page"] = FRONT
+            seen = looks(live, FRONT, pictures)
     write(folder, number, "page.json", {**about, "looked_at": now(), "seen": seen})
     learned = "\n".join(f"- {line}" for line in lessons()) or "- none yet"
     return BRIEF.format(address=live + about["page"], note=about["note"] or "The address is the one the reader stood on.", pictures=pictures,
                         seen="\n".join(f"- {w['width']} px: {w['seconds']:.1f} s, {w['words']} words, {w['height']} px high, {w['links']} links; " + ("; ".join(w["faults"]) or "no fault that a program sees") for w in seen["widths"]),
-                        severity=", ".join(SEVERITY), lessons=learned)
+                        severity=", ".join(SEVERITY), lessons=learned, ideas=OWN_IDEAS)
 
 
 BRIEF = """Inspect one page of our portal and find what is wrong with it and what would make it better.
@@ -281,7 +298,8 @@ Do not open lovdata.no with a program (AGENTS.md, rule 2).
 1. Say who comes to this page and what they must decide. Then try to do that with the page, at 375 and at 1440 px.
 2. Look for faults: a figure, a name or a link that is wrong or does not agree with another place on the portal; a control that does
    nothing; text that cannot be understood; a source that is missing; AI text that can be taken for a fact.
-3. Look for improvements: what is missing for the decision, what a neighbouring field would have shown, what can go.
+3. Always look for good ideas, also when the page seems fine: what is missing for the decision, what a neighbouring field would have
+   shown, what can go. Give at least {ideas} improvements, each one you would stand for, from more than one field.
 4. Check each finding once more before you write it down. Search the code and the data for the cause, and count how many pages have it.
 
 Learned from readers' ideas that were better than ours:
@@ -333,7 +351,10 @@ def judged(folder: Path, number: int, verdict: object) -> dict:
         raise Refused("the inspection was changed after the report was opened")
     good = check_verdict(verdict, inspection["findings"], report["text"])
     write(folder, number, "verdict.json", {"written": now(), **good})
-    return {"coverage": good["coverage"], "worth": good.get("worth"), "next step": good["next_step"]}
+    out = {"coverage": good["coverage"], "worth": good.get("worth"), "next step": good["next_step"]}
+    if good.get("worth") == "better":   # the records lie outside the repository and go with the session, so the lesson is handed over at once
+        out["lesson to add"] = f"Put this line under \"Lessons\" in {LESSONS.relative_to(ROOT)}, in a pull request: - {good['lesson']['habit']}"
+    return out
 
 
 def status(folder: Path) -> list[str]:

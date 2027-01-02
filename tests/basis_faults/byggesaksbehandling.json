@@ -20,8 +20,8 @@
   "\"spread\": \"solar_ground_spread\", \"dense\": \"solar_ground_spread\""
  ],
  "the plan is not looked at when no application is needed": [
-  "given[\"plan\"] == \"not_in_line\"",
-  "given[\"plan\"] == \"not_in_line\" and way != \"exempt\""
+  "given[\"plan\"] in (\"not_in_line\", \"only_utilisation\")",
+  "given[\"plan\"] in (\"not_in_line\", \"only_utilisation\") and way != \"exempt\""
  ],
  "an unclear plan is answered by the system": [
   "way == \"person\" or needs is None else",
@@ -64,8 +64,8 @@
   "sent + _weeks"
  ],
  "the application may go on the neighbours' last day": [
-  "\"must_wait\": applied <= reply_by",
-  "\"must_wait\": applied < reply_by"
+  "else applied <= reply_by, \"new_notice\"",
+  "else applied < reply_by, \"new_notice\""
  ],
  "an old notice is good enough": [
   "applied > _months(sent, 12 *",
@@ -394,5 +394,29 @@
  "the kind of area need not be known": [
   "            if value is None:",
   "            if value is None and how != \"known\":"
+ ],
+ "the limit on how much may be built is forgotten": [
+  "in (\"not_in_line\", \"only_utilisation\")\n",
+  "in (\"not_in_line\",)\n"
+ ],
+ "insulation needs a dispensation": [
+  "given[\"plan\"] == \"only_utilisation\" and what == \"insulation\"",
+  "False and what == \"insulation\""
+ ],
+ "an annulled decision has no new time limit": [
+  "if given[\"outcome\"] == \"annulled\":",
+  "if False:"
+ ],
+ "a complaint in time after a year is handled as usual": [
+  "\"person\" if sent > _months(decided, 12) else \"handle\"",
+  "\"handle\""
+ ],
+ "an answer to come is an answer": [
+  "is not None and given[\"answered\"] <= given[\"day\"]",
+  "is not None"
+ ],
+ "the fee is not in the letter": [
+  "\"right_to_ask_for_delay\", \"fee\",",
+  "\"right_to_ask_for_delay\","
  ]
 }

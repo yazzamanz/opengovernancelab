@@ -1,0 +1,33 @@
+{
+ "about": "Finds taken off core/publish/drafts/duty_finds.jsonl, or moved, after the third reading of 31 December 2026 (docs/lab/2026-12-31-kommune-duties-rows-*.md, issue #745) was checked against the law text of 1 January 2027. The answers of the first two readers stay as they were given, in duty_other_words_test and duty_unnamed_test.",
+ "read_on": "2027-01-01",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "review_status": "unreviewed",
+ "removed": {
+  "section:1971-05-21-47:kapittel-2-paragraf-7": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1971-05-21-47:kapittel-3-paragraf-5": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1971-05-21-47:kapittel-6-paragraf-1": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1971-05-21-47:kapittel-6-paragraf-4": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1971-05-21-47:kapittel-6-paragraf-5": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1971-05-21-47:kapittel-7-paragraf-3": "the act is in force on Svalbard only, and no kommune is there",
+  "section:1974-06-14-39:kapittel-9-paragraf-1": "the act is in force on Svalbard only, and no kommune is there",
+  "section:2020-11-06-127:kapittel-6-paragraf-2": "the section says which residence permits give a person the right and the duty to take part in teaching",
+  "section:2023-06-09-30:kapittel-7-kapittel-4-paragraf-2": "a ban on what pupils and staff may wear; the kommune is not told to do anything",
+  "section:2023-11-15-1832:paragraf-8": "the duty is the applicant's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-11": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-14": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-15": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-3": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-4": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-5": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-7": "the duty is the fastlege's, not the kommune's",
+  "section:2025-12-02-2405:kapittel-5-paragraf-8": "the duty is the fastlege's, not the kommune's"
+ },
+ "moved": {
+  "section:2025-01-29-115:kapittel-7-paragraf-3": "section:2025-01-29-115:kapittel-7-paragraf-4"
+ },
+ "moved_why": "a new § 31 was put in on 17 December 2026 (regulation no. 3013), so § 32 Dispensasjon became § 33"
+}

@@ -88,8 +88,8 @@
   "if False:"
  ],
  "old practice is a criterion": [
-  "if name not in given[\"in_statutes\"]]",
-  "if False]"
+  "if name not in given[\"in_statutes\"] and name",
+  "if False and name"
  ],
  "the law may stand second": [
   "given[\"in_statutes\"][:1] == [\"paragraph_18\"]",
@@ -112,8 +112,8 @@
   "group = 3 if"
  ],
  "the youngest goes first or nobody knows": [
-  "child[\"born\"] if tie == \"oldest_first\" else \"\"",
-  "\"\""
+  "child[\"born\"] if tie == \"oldest_first\" else \"\", drawn",
+  "\"\", drawn"
  ],
  "the system picks between equals": [
   "if 0 < places < len(queue) and key(queue[places - 1]) == key(queue[places]):",
@@ -180,8 +180,8 @@
   "False"
  ],
  "the first wish is on the waiting list": [
-  "\"may_be_on_waiting_list\": got != 1}",
-  "\"may_be_on_waiting_list\": True}"
+  "\"may_be_on_waiting_list\": got != 1 and",
+  "\"may_be_on_waiting_list\": True and"
  ],
  "the deadline may end on a day off": [
   "while _day_off(day):   # V3",
@@ -200,12 +200,12 @@
   "return {\"last_day\": _iso(last)}"
  ],
  "the system throws out a late complaint": [
-  "if given[\"hear_it_anyway\"] is None:\n            return {\"next\": \"person\"}",
-  "if given[\"hear_it_anyway\"] is None:\n            return {\"next\": \"send_to_appeal_body\"}"
+  "if not given[\"in_time\"] and given[\"hear_it_anyway\"] is None:\n        return {\"next\": \"person\"}",
+  "if not given[\"in_time\"] and given[\"hear_it_anyway\"] is None:\n        return {\"next\": \"send_to_appeal_body\"}"
  ],
  "a late complaint never reaches the appeal body": [
-  "if given[\"hear_it_anyway\"] is False:\n            return {\"next\": \"send_to_appeal_body\"}",
-  "if given[\"hear_it_anyway\"] is False:\n            return {\"next\": \"close\"}"
+  "if not given[\"in_time\"] and given[\"hear_it_anyway\"] is False:\n        return {\"next\": \"send_to_appeal_body\"}",
+  "if not given[\"in_time\"] and given[\"hear_it_anyway\"] is False:\n        return {\"next\": \"close\"}"
  ],
  "the owner is not asked": [
   "if not given[\"owner_heard\"]:",
@@ -306,5 +306,37 @@
  "a late no is taken without a person": [
   "if given[\"answer\"] is not None and today > last:",
   "if given[\"answer\"] == \"yes\" and today > last:"
+ ],
+ "a first day that has passed is promised in august": [
+  "_iso(first) if final <= first else None",
+  "_iso(first)"
+ ],
+ "the law needs the statutes": [
+  " and name != \"paragraph_18\"",
+  ""
+ ],
+ "the lottery is not used": [
+  "child.get(\"lottery_number\") if tie == \"lottery\" else None",
+  "None"
+ ],
+ "equals far down the list are hidden": [
+  "0 < places <= order.index(same[-1])",
+  "order.index(same[0]) < places <= order.index(same[-1])"
+ ],
+ "equals with room for all are a choice": [
+  "0 < places <= order.index(same[-1])",
+  "0 < places"
+ ],
+ "a child with a right and no wish is forgotten": [
+  "dict.fromkeys([*wishes, *given[\"with_right\"]])",
+  "dict.fromkeys(wishes)"
+ ],
+ "the list is open outside the catchment": [
+  "given.get(\"first_wish_in_catchment\", True)",
+  "True"
+ ],
+ "the owner is not asked about a late complaint": [
+  "if not given[\"owner_heard\"]:",
+  "if given[\"in_time\"] and not given[\"owner_heard\"]:"
  ]
 }

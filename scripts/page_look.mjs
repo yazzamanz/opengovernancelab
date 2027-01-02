@@ -3,7 +3,7 @@
 //
 //   node scripts/page_look.mjs ADDRESS HASH [--out DIR]
 //
-// ADDRESS is where the portal is served. HASH is the view, such as "#kommune/4032" or "#" for the front page; the caller has checked its
+// ADDRESS is where the portal is served. HASH is the view, such as "#kommune/4032", "tvilling/#" for the front page or "demo/NAME/#"; the caller has checked its
 // shape (scripts/triage_reports.py). The view is opened at 375 and 1440 px, and what a program can see is printed as JSON:
 //
 //   known     false where the portal says it has no such page
@@ -18,7 +18,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const [address, hash = "#", ...rest] = process.argv.slice(2), at = rest.indexOf("--out"), out = at < 0 ? null : rest[at + 1];
-if (!address || !/^https?:\/\//.test(address) || !hash.startsWith("#") || (at >= 0 && !out)) { console.error("node scripts/page_look.mjs ADDRESS HASH [--out DIR]"); process.exit(2); }
+if (!address || !/^https?:\/\//.test(address) || !/^(tvilling\/(en\/)?|demo\/[a-z0-9-]+\/)?#/.test(hash) || (at >= 0 && !out)) { console.error("node scripts/page_look.mjs ADDRESS HASH [--out DIR]"); process.exit(2); }
 const base = new URL(address), { chromium } = createRequire(import.meta.url)("playwright"), browser = await chromium.launch();
 if (out) mkdirSync(out, { recursive: true });
 
@@ -34,11 +34,11 @@ async function look(width) {
   page.on("response", r => { if (r.status() >= 400 && r.request().method() === "GET") faults.push(r.status() + " for " + new URL(r.url()).pathname); });
   const began = Date.now();
   await page.goto(base.href + hash);
-  const shown = await page.waitForFunction(() => { const v = document.getElementById("view"), o = document.getElementById("xp"); return (o && o.innerText.length > 50) || (v && v.childElementCount && !/^\s*Henter …/.test(v.innerText)); }, null, { timeout: 30000 }).then(() => true, () => false);
+  const shown = await page.waitForFunction(() => { const v = document.getElementById("view"), o = document.getElementById("xp"); return (!v && document.body.innerText.trim().length > 200) || (o && o.innerText.length > 50) || (v && v.childElementCount && !/^\s*Henter …/.test(v.innerText)); }, null, { timeout: 30000 }).then(() => true, () => false);
   const seconds = (Date.now() - began) / 1000;
   await page.waitForTimeout(1000);
   const seen = await page.evaluate(() => {
-    const view = document.getElementById("xp") || document.getElementById("view"), text = view.innerText,   // Utforsk lies over the page
+    const view = document.getElementById("xp") || document.getElementById("view") || document.body, text = view.innerText,   // Utforsk lies over the page; the front page and the demos have no #view
       alert = view.querySelector("[role=alert]"), h1 = [...view.querySelectorAll("h1")];
     return { title: document.title, h1: h1.map(h => h.textContent.trim()), alert: alert ? alert.textContent.trim().slice(0, 200) : null, words: text.split(/\s+/).filter(Boolean).length,
       height: document.documentElement.scrollHeight, wide: document.documentElement.scrollWidth - innerWidth, links: view.querySelectorAll("a[href]").length,

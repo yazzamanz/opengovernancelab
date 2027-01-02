@@ -2,7 +2,7 @@
 // What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
 // storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
 // is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
-const PRIVACY = { written: "2026-12-31", model: "Claude Opus 5.6" };
+const PRIVACY = { written: "2027-01-01", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
   [["rolle"], "området du har valgt under «Område»"],
@@ -16,12 +16,13 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
   [["tvilling-valg", "tvilling-valg-en"], "valgene dine på de nye flatene (/tvilling/): flaten du sist så på, kommunen du har låst til, filtre, søk og kolonner, veien din i SIM Norge, og utkast du skriver i Lovlab der"],
   [["tvilling-ruter"], "hvor store du har gjort rutene på de nye flatene"],
+  [["testkode"], "at koden du skrev for å komme inn i testperioden, var riktig"],   // told only while the code is asked for (core/publish/ogl_publish/testgate.py)
   [["ikke-tell"], "at du har bedt om at sidene du åpner, ikke telles"],
 ];
 const SENT = [   // [the field; what the reader is told]
   ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["kommune", "nummeret på kommunen, hvis du sto på siden til en kommune"], ["message", "teksten du skrev"],
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
-  ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
+  ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige. Fra Tvillingen er det i stedet flaten og bildet du så, raden du hadde åpnet, kommunen du har låst til, tiden, filtrene du hadde valgt, og størrelsen på vinduet. Derfra følger ord du har søkt med, ikke med"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
   ["credit", "at du vil bli nevnt i endringen på GitHub, hvis du krysset av for det"], ["kudos", "at vi kan takke deg offentlig på nett, hvis du krysset av for det"],
 ];
@@ -64,7 +65,7 @@ async function privacyView() {
   if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
     el("p", { class: "lead" }, "Du kan bruke Forvaltningstvilling Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
-    items(["Siden har ingen innlogging, og den bruker ingen informasjonskapsler.",
+    items([(window.testPeriod ? "Siden ber om en felles kode i testperioden, men du logger ikke inn. Den" : "Siden har ingen innlogging, og den") + " bruker ingen informasjonskapsler.",
       "Vi teller hvilke sider som åpnes, men ikke hvem som åpner dem. Du kan si nei.",
       "Valgene dine lagres bare i din egen nettleser.",
       "Det du sender med skjemaet «Si fra», blir offentlig."]),
@@ -72,8 +73,10 @@ async function privacyView() {
     part("I nettleseren din",
       el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, flaten du sist så på under /tvilling/, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Det som er lagret, sendes ikke til oss."),
       el("p", {}, "Har nettleseren din en innebygd KI som støtter WebMCP, kan den hente forsøket ditt i Lovlab, målet du har skrevet og tekstene som er koblet til paragrafen. Den kan også levere et svar på siden. Vi sender ingenting til den. Leverandøren av KI-en bestemmer hva som skjer med teksten."),
-      items(KEPT.map(([, words]) => words)),
+      items(KEPT.filter(([names]) => window.testPeriod || names[0] !== "testkode").map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
+    window.testPeriod ? part("Når du ber om en kode",
+      el("p", {}, "I testperioden må du ha en kode for å komme inn. Alle testere får den samme, så den viser ikke hvem du er. Ber du om den på LinkedIn, får vi navnet ditt og det du skriver. Vi bruker det bare til å svare deg om testen. Det blir liggende på LinkedIn til vi sletter det, og du kan be oss slette det.")) : null,
     part("Når du åpner en side",
       el("p", {}, "Nettstedet ligger hos Netlify, et amerikansk selskap. Netlify får IP-adressen din og hvilke filer nettleseren henter. Filene kan vise omtrent hva du ser på eller søker etter."),
       el("p", {}, "Netlify logger IP-adresser for å finne feil og stoppe angrep, og loggingen kan ikke slås av. I 2021 opplyste Netlify at loggene lagres i mindre enn 30 dager. ", out("https://answers.netlify.com/t/can-access-logs-be-turned-off/34557", "Les svaret fra Netlify"), " eller ", out("https://www.netlify.com/privacy/", "Netlifys personvernerklæring"), "."),

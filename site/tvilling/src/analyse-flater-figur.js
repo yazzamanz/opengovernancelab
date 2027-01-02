@@ -72,7 +72,7 @@ const FDRAW = {
       w,
       H2,
       fTitle(n) + ". Stolpediagram.",
-      xAxis(x, 24, H2 - 24, y),
+      xAxis(x, 24, H2 - 24, y, w),
       tx(0, 13, cutW((share ? "Andel av hver gruppe (%)" : fU(y)) + " →", w - 10), { class: "an" }),
       G.map((g2, i) => {
         const m = 26 + rh * (i + 0.5),
@@ -280,7 +280,7 @@ const FDRAW = {
       w,
       H2,
       fTitle(n) + ". Hver prikk er en rad i tabellen.",
-      xAxis(x, 24, H2 - 24, y),
+      xAxis(x, 24, H2 - 24, y, w),
       tx(0, 13, cutW(fU(y) + " →", w - 10), { class: "an" }),
       G.map((g2, i) => {
         const m = 26 + rh * (i + 0.5);
@@ -357,7 +357,7 @@ const FDRAW = {
       h,
       fTitle(n) + ". Punktdiagram med ett punkt for hver rad i tabellen.",
       yAxis(y, L, w - 16, Y),
-      xAxis(x, 26, h - 44, X),
+      xAxis(x, 26, h - 44, X, w),
       tx(0, 13, cutW("↑ " + fU(Y), w - 10), { class: "an" }),
       tx(w - 16, h - 6, cutW(fU(X) + " →", w - 30), { class: "an", "text-anchor": "end" }),
       fit2,
@@ -419,7 +419,7 @@ const FDRAW = {
       w,
       H2,
       fTitle(n) + ". Stolper i rekkefølge.",
-      xAxis(x, 24, 28 + rh * T.length, y),
+      xAxis(x, 24, 28 + rh * T.length, y, w),
       tx(0, 13, cutW(fU(y) + " →", w - 10), { class: "an" }),
       T.map((r, i) => {
         const m = 28 + rh * (i + 0.5);

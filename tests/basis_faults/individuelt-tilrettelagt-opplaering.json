@@ -1,0 +1,250 @@
+{
+ "R01_wrong_table": [
+  "return {\"right\": _rows(basis, \"groups\")[given[\"group\"]][\"right\"]}",
+  "return {\"right\": \"whole_chapter\"}"
+ ],
+ "R02_institution_ignored": [
+  "if given[\"lives_in\"] != \"home\":",
+  "if False:"
+ ],
+ "R02_private_in_institution": [
+  "\"person\" if given[\"group\"] == \"private_school_act\" else \"county_of_the_place\"",
+  "\"county_of_the_place\""
+ ],
+ "R03_school_can_say_no": [
+  "return {\"registered\": True,",
+  "return {\"registered\": given.get(\"school_agrees\") is not False,"
+ ],
+ "R05_sixteen": [
+  "if given[\"age\"] >= _number(basis, \"consent_age\"):",
+  "if given[\"age\"] > _number(basis, \"consent_age\"):"
+ ],
+ "R05_doubt_ignored": [
+  "[\"pupil\"] if given[\"understands\"] == \"yes\" else [\"person_finds_out\"]",
+  "[\"pupil\"]"
+ ],
+ "R06_sent_without_consent": [
+  "(\"consent\", not given[\"consent\"])",
+  "(\"consent\", False)"
+ ],
+ "R06_second_consent_ignored": [
+  "if not given[\"consent\"]:",
+  "if False:"
+ ],
+ "R07_disagreement_ignored": [
+  "(\"disagreement\", not given[\"all_agree\"])",
+  "(\"disagreement\", False)"
+ ],
+ "R08_pupil_not_asked": [
+  "if given[\"pupil_heard\"] not in (\"heard\", \"chose_not_to\"):",
+  "if False:"
+ ],
+ "R08_silence_stops": [
+  "(\"heard\", \"chose_not_to\")",
+  "(\"heard\",)"
+ ],
+ "R09_missing_is_no": [
+  "if given.get(n) is None]",
+  "if n not in given]"
+ ],
+ "R10_ppt_never": [
+  "if \"adapted_teaching\" not in given[\"asks_for\"]:",
+  "if \"adapted_teaching\" in given[\"asks_for\"]:"
+ ],
+ "R11_money_is_a_reason": [
+  "in (\"too_few_people\", \"money\")",
+  "in (\"nothing\",)"
+ ],
+ "R11_warns_a_day_late": [
+  "_day(given[\"today\"]) >= warn_on",
+  "_day(given[\"today\"]) > warn_on"
+ ],
+ "R12_competence_forgotten": [
+  "\"other_competence\": given[\"other_competence\"]",
+  "\"other_competence\": False"
+ ],
+ "R12_enough_benefit_ignored": [
+  "\"not_enough_benefit\": not given[\"enough_benefit\"]",
+  "\"not_enough_benefit\": True"
+ ],
+ "R14_family_forgotten": [
+  "if not given[\"family_took_part\"]:",
+  "if False:"
+ ],
+ "R16_gaps_ignored": [
+  "if not given[\"assessment_complete\"]:",
+  "if False:"
+ ],
+ "R17_any_reason": [
+  "[] if given[\"reason\"] == \"enough_benefit_another_way\" else [\"reason_not_allowed\"]",
+  "[]"
+ ],
+ "R18_special_forgotten": [
+  "*(special[s][\"part\"] for s in given[\"special\"])",
+  ""
+ ],
+ "R19_words_are_enough": [
+  "or given[\"amount_as\"] == \"hours\"]",
+  "or True]"
+ ],
+ "R19_fewer_hours": [
+  "if given[\"hours\"] >= given[\"ordinary_hours\"]:",
+  "if given[\"hours\"] >= given[\"ordinary_hours\"] - 1:"
+ ],
+ "R20_subject_forgotten": [
+  "[\"subject_competence\"] if given[\"subject_competence\"] == \"no\" else []",
+  "[]"
+ ],
+ "R20_exception_not_written": [
+  "needs = (*needs, \"exception_in_decision\", \"ppt_described_competence\")",
+  "needs = (*needs, \"ppt_described_competence\")"
+ ],
+ "R21_same_parts_for_all": [
+  "row, special = table[given[\"right\"]],",
+  "row, special = table[\"adapted_teaching\"],"
+ ],
+ "R22_same_ceiling": [
+  "\"extra_hours_primary\" if given[\"level\"] == \"primary\" else \"extra_hours_upper\"",
+  "\"extra_hours_primary\""
+ ],
+ "R22_all_pupils": [
+  "given[\"sight\"] == \"blind_or_very_low\" and ",
+  ""
+ ],
+ "R23_parents_forgotten": [
+  "*([\"parents_consent\"] if young else [])",
+  "*([])"
+ ],
+ "R24_upper_secondary": [
+  "if given[\"level\"] != \"primary\":",
+  "if False:"
+ ],
+ "R25_last_day": [
+  "on > _day(given[\"decision_ends\"])",
+  "on >= _day(given[\"decision_ends\"])"
+ ],
+ "R25_assessment_kept": [
+  "\"yes\" if on > _day(valid_to) else \"no\"",
+  "\"no\""
+ ],
+ "R26_only_ppt": [
+  "given[\"ppt_weeks\"] + given[\"decision_weeks\"]",
+  "given[\"ppt_weeks\"]"
+ ],
+ "R26_late_on_the_day": [
+  "_day(given[\"today\"]) > start_by",
+  "_day(given[\"today\"]) >= start_by"
+ ],
+ "R28_pupil_forgotten": [
+  "[*([\"pupil\"] if young else []), *guardians]",
+  "[*guardians]"
+ ],
+ "R29_thirty_days": [
+  "by = _months(_day(given[\"from\"]), _number(basis, \"interim_reply\"))",
+  "by = _day(given[\"from\"]) + timedelta(days=30)"
+ ],
+ "R30_used_before_decision": [
+  "given[\"decision_made\"] and given[\"same_as_decision\"]",
+  "given[\"same_as_decision\"]"
+ ],
+ "R31_below_zero": [
+  "max(Fraction(0), ",
+  "max(Fraction(-99), "
+ ],
+ "R32_shares_anyway": [
+  "{\"may_share\": given[\"agreed\"]}",
+  "{\"may_share\": True}"
+ ],
+ "R33_not_shared": [
+  "done = not missing and given[\"shared\"]",
+  "done = not missing"
+ ],
+ "R34_all_subjects": [
+  " and given[\"subject\"] == \"second_written_norwegian\"",
+  ""
+ ],
+ "R34_not_told": [
+  "\"yes\" if given[\"told_what_it_means\"] else \"tell_first\"",
+  "\"yes\""
+ ],
+ "R35_day_off": [
+  "while _day_off(day):",
+  "while False:"
+ ],
+ "R36_a_year": [
+  "too_old = sent > _months",
+  "too_old = sent >= _months"
+ ],
+ "R37_time_limit": [
+  "if given[\"about\"] == \"help_not_given\":",
+  "if False:"
+ ],
+ "R38_own_board": [
+  "\"none\": \"state_administrator\"",
+  "\"none\": \"own_board\""
+ ],
+ "R40_not_moved": [
+  "by = _working_day(_day(given[\"from\"]) + timedelta(weeks=_number(basis, \"claim_costs\")))",
+  "by = _day(given[\"from\"]) + timedelta(weeks=_number(basis, \"claim_costs\"))"
+ ],
+ "R28_pupil_forgotten_with_representative": [
+  "*([\"pupil\"] if young else []), \"representative\"]",
+  "\"representative\"]"
+ ],
+ "R34_sidemaal_needs_the_subject": [
+  "given[\"adapted_in_subject\"] != \"no\"",
+  "given[\"adapted_in_subject\"] == \"yes\""
+ ],
+ "R34_adults_as_upper_secondary": [
+  "if given[\"level\"] == \"upper_secondary\":\n        may",
+  "if given[\"level\"] != \"primary\":\n        may"
+ ],
+ "R10_empty_list_is_no": [
+  "if not given[\"asks_for\"]:",
+  "if False:"
+ ],
+ "R25_last_day_is_out": [
+  "on > _day(valid_to)",
+  "on >= _day(valid_to)"
+ ],
+ "R38_part_is_closed": [
+  "\"part\": \"ask_family\"",
+  "\"part\": \"closed\""
+ ],
+ "R02_school_abroad": [
+  "if row[\"decides\"] == \"ministry\":",
+  "if False:"
+ ],
+ "R07_pupil_disagrees_not_sent": [
+  "(\"person_talks_with_pupil\", given.get(\"pupil_disagrees\"))",
+  "(\"person_talks_with_pupil\", False)"
+ ],
+ "R07_pupil_disagrees_ignored": [
+  "if given.get(\"pupil_disagrees\"):",
+  "if False:"
+ ],
+ "R02_nobody_has_authority": [
+  "if given.get(\"authority_set\") is False else []",
+  "if False else []"
+ ],
+ "R16_partly_is_a_no": [
+  "if given[\"answer\"] != \"no\" else",
+  "if given[\"answer\"] == \"yes\" else"
+ ],
+ "R18_partly_needs_less": [
+  "in (\"yes\", \"partly\")",
+  "in (\"yes\",)"
+ ],
+ "R25_no_longer_needed": [
+  "if given[\"need\"] == \"no_longer\":",
+  "if False:"
+ ],
+ "R22_adults": [
+  " and given[\"level\"] in (\"primary\", \"upper_secondary\")",
+  ""
+ ],
+ "R36_in_time_after_a_year": [
+  "\"person_judges\" if too_old else \"body_that_decided\"",
+  "\"not_as_a_complaint\" if too_old else \"body_that_decided\""
+ ]
+}

@@ -20,6 +20,7 @@ from .build_basis import rate
 from .fees import _day_off
 
 MAY_HAVE_A_RIGHT = ("primary", "upper_secondary", "adult_preparatory", "adult_upper_secondary")   # R01
+NEAR_LIMIT = Fraction(1, 10)   # V1: this many kilometres or less short of the limit, a person checks the route before a no
 NEEDED = {   # R29: what each ground needs before anyone can decide
     "all": ("home", "school", "grade", "pupil_view"),
     "distance": (),
@@ -70,6 +71,11 @@ def far(basis: Mapping[str, Any], given: Mapping[str, Any]) -> bool:
     return given["km"] > limit(basis, given)   # "more than": exactly on the limit gives no right
 
 
+def near(basis: Mapping[str, Any], given: Mapping[str, Any]) -> bool:
+    """V1: so close under the limit, or exactly on it, that a person checks the route before the answer is no."""
+    return not far(basis, given) and _exact(limit(basis, given)) - _exact(given["km"]) <= NEAR_LIMIT
+
+
 def measure(given: Mapping[str, Any]) -> dict[str, Any]:
     """R04: the shortest passable route to each door the pupils can use, and then the door that is farthest away."""
     lengths = []
@@ -100,13 +106,19 @@ def case(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     if not holds and not unclear and first == ["health", "dangerous_road"]:
         body = "both"   # R12: each refuses its own ground
     may_say_yes = "distance" in holds or "boat" in holds   # R32: what is measured, never what is judged
-    return {"grounds": holds, "not_assessed": unclear, "body": body, "goes_to": "system" if may_say_yes else "person"}
+    return {"grounds": holds, "not_assessed": unclear, "body": body, "check_route": near(basis, given), "goes_to": "system" if may_say_yes else "person"}
 
 
 def boat(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, Any]:
     """R07: the boat is free at any distance; transport on land as well when the whole way is long or another ground holds."""
     judged = given.get("assessed_need") == "holds" or (given["level"] == "primary" and given.get("dangerous_road") == "holds")
-    return {"boat_free": given["needs_boat"] and given["level"] != "adult_preparatory", "land_too": far(basis, given) or judged}
+    land_too = far(basis, given) or judged
+    unclear = [ground for ground, field in (("health", "assessed_need"), ("dangerous_road", "dangerous_road")) if given.get(field) == "not_assessed"]
+    if given["level"] != "primary":
+        unclear = [ground for ground in unclear if ground == "health"]
+    # an adult in preparatory education has no right because of the boat, but the whole way is free when another ground holds
+    free = given["needs_boat"] and (given["level"] != "adult_preparatory" or land_too)
+    return {"boat_free": free, "land_too": land_too, "not_assessed": [] if land_too else unclear}
 
 
 def trip(given: Mapping[str, Any]) -> dict[str, bool]:
@@ -119,16 +131,17 @@ def trip(given: Mapping[str, Any]) -> dict[str, bool]:
 def homes(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, list[str]]:
     """R10: each home by itself. An unclear stay goes to a person; a visit now and then gives nothing."""
     long_way = [home for home in given["homes"] if far(basis, {**given, "km": home["km"]})]
-    return {"right_to": [h["home"] for h in long_way if h["stay"] == "regular"], "to_be_assessed": [h["home"] for h in long_way if h["stay"] == "unclear"]}
+    return {"right_to": [h["home"] for h in long_way if h["stay"] == "regular"], "to_be_assessed": [h["home"] for h in long_way if h["stay"] == "unclear"],
+            "check_route_to": [h["home"] for h in given["homes"] if h["stay"] != "now_and_then" and near(basis, {**given, "km": h["km"]})]}
 
 
 def temporary_home(given: Mapping[str, Any]) -> dict[str, Any]:
     """R11: a public decision or agreement is needed, except at a crisis centre. Child welfare pays for a short stay it has decided."""
     if given["decided_by"] == "crisis_centre":
-        return {"right_possible": True, "pays": "ordinary_rule"}
+        return {"right_possible": True, "pays": "ordinary_rule", "goes_to": "system"}
     if not given["public_decision"]:
-        return {"right_possible": False, "pays": "family"}
-    return {"right_possible": True, "pays": "child_welfare" if given["decided_by"] == "child_welfare" and given["short_stay"] else "ordinary_rule"}
+        return {"right_possible": False, "pays": "family", "goes_to": "person"}   # a person asks why before anyone says no (C7)
+    return {"right_possible": True, "pays": "child_welfare" if given["decided_by"] == "child_welfare" and given["short_stay"] else "ordinary_rule", "goes_to": "system"}
 
 
 def other_school(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -207,7 +220,10 @@ def application(given: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def may_apply(given: Mapping[str, Any]) -> dict[str, bool]:
-    """R02: parents until 18, the pupil from 15, a lawyer, the school where that is agreed, and others with a written authority."""
+    """R02: parents until 18, the pupil from 15, a lawyer, the school where that is agreed, and others with a written authority.
+    Nobody who works with such cases for the body may act for the family."""
+    if given.get("works_with_these_cases"):
+        return {"accepted": False}
     if given["applicant"] == "pupil":
         return {"accepted": given["age"] >= 15}
     if given["applicant"] == "parent" and given["age"] < 18:
@@ -232,16 +248,16 @@ def deadline(what: str, start: str) -> dict[str, str]:
 
 def complaint(given: Mapping[str, Any]) -> dict[str, Any]:
     """R36: in time, late (a person looks at it), or more than a year after the decision."""
-    if given["sent"] <= deadline("complaint", given["arrived"])["by"]:
-        return {"in_time": True, "goes_to": "body_that_decided"}
     too_old = date.fromisoformat(given["sent"]) > _year_after(date.fromisoformat(given["decided"]))
+    if given["sent"] <= deadline("complaint", given["arrived"])["by"]:
+        return {"in_time": True, "goes_to": "person" if too_old else "body_that_decided"}   # the letter came very late
     return {"in_time": False, "goes_to": "not_as_a_complaint" if too_old else "person"}
 
 
 def new_grade(basis: Mapping[str, Any], given: Mapping[str, Any]) -> dict[str, bool]:
     """R40: the right by distance before and after, and whether the road must be looked at before anything is taken away."""
     before, after = (far(basis, {**given, "level": "primary", "grade": grade}) for grade in (given["from_grade"], given["to_grade"]))
-    return {"right_before": before, "right_after": after, "ask_about_the_road": before and not after}
+    return {"right_before": before, "right_after": after, "ask_about_the_road": before and not after, "check_route": near(basis, {**given, "level": "primary", "grade": given["to_grade"]})}
 
 
 def event(given: Mapping[str, Any]) -> dict[str, Any]:
@@ -253,7 +269,9 @@ def event(given: Mapping[str, Any]) -> dict[str, Any]:
         return {"refused": False, "sent_on_to": given["right_body"]}
     if what == "wants_family_to_pay":   # R15
         return {"allowed": given["condition_in_decision"] and not given["secures_right"]}
-    if what == "family_drives":   # R23
+    if what == "family_drives":   # R23. In upper secondary documented costs are covered until the means of transport is settled
+        if given.get("level") in ("upper_secondary", "adult_upper_secondary") and given.get("means_of_transport_settled") is False:
+            return {"paid": True}
         return {"paid": given["family_agreed"] and given["body_agreed"]}
     if what == "bus_is_planned":   # R27
         return {"enough_seats": given["city_bus"] or given["seats_with_belt"] >= given["pupils_with_right"]}
@@ -261,6 +279,8 @@ def event(given: Mapping[str, Any]) -> dict[str, Any]:
         return {"may_decide": given["pupil_was_asked"]}
     if what == "wants_to_take_away":   # R30
         return {"may_decide": given["warned"] and given["time_to_answer"]}
+    if what == "new_information":   # R30
+        return {"may_decide": given["shown_to_family"] and given["time_to_answer"]}
     if what == "outcome":   # R32
         return {"decided_by": "system" if given["answer"] == "yes" and not given["needs_judgement"] and given.get("consent") else "person"}
     if what == "sends_the_decision":   # R34
@@ -268,7 +288,7 @@ def event(given: Mapping[str, Any]) -> dict[str, Any]:
     if what == "second_look_done":   # R37
         return {"goes_to": "closed" if given["full_agreement"] else "statsforvalter"}
     if what == "wants_to_change_own_decision":   # R40
-        return {"allowed": not given["harms_family"] or given["decision_invalid"] or not given["family_was_told"]}
+        return {"allowed": not given["harms_family"] or given["decision_invalid"] or not given["family_was_told"] or given.get("decision_or_law_allows", False)}
     if what in ("moves", "new_school", "new_agreement_on_homes", "road_rebuilt"):   # R40
         return {"check_all_grounds": True}
     raise ValueError(f"no rule for {what}")
@@ -278,7 +298,7 @@ def answer(basis: Mapping[str, Any], test: Mapping[str, Any]) -> dict[str, Any]:
     """What the rules give for one test case, in the shape of its ``expect``."""
     given, kind = test["given"], test["kind"]
     if kind == "distance":
-        return {"right": far(basis, given)}
+        return {"right": far(basis, given), "check_route": near(basis, given)}
     if kind == "deadline":
         return deadline(given["what"], given["from"])
     with_rates = {

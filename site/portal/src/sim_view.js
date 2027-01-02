@@ -66,7 +66,7 @@ const simPage = (() => {
     ["Evnen vår til å skape verdier", "Hva vi lever av i dag og i morgen, sammen med andre land, og hva som skal til for å holde løftene også for dem som kommer etter oss.", ["value", "trade"], ["gdpc", "sellO", "trade", "gap"], "nye bedrifter, salg av tjenester og det folk lærer", "verdier"]];
 
   function draw(body) {
-    const data = body.data, given = Object.fromEntries(data.assumptions.flatMap(a => a.values.map(v => [v.key, v.value]))), figure = key => data.figures.find(f => f.key === key), byline = p => p.generated_by.model + " " + p.generated_by.version + ", " + day(p.written_on);
+    const data = body.data, given = Object.fromEntries(data.assumptions.flatMap(a => a.values.map(v => [v.key, v.value]))), figure = key => data.figures.find(f => f.key === key), byline = kiMade;
     // The model on the assumptions as they stand now. The reader can change every one, and then everything is worked out again.
     let assumed = {}, M, BASE, plans, players, course, now, ended;
     const made = changes => simModel.make({ ...data, assumptions: data.assumptions.map(a => ({ ...a, values: a.values.map(v => ({ ...v, value: changes[v.key] ?? v.value })) })) });

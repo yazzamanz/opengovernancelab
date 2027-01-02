@@ -897,6 +897,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 elif entry["input"] == "model_drafts":   # what a model wrote is named as that, and no publisher states a licence for it
                     assert "language model" in entry["source"] and entry["licence_verified"] is False and entry["reuse_basis"] == PUBLIC_STATEMENTS
+                elif entry["input"] == "public_bodies":   # the ministry above a body, from Enhetsregisteret: a public body's own register, with no licence stated (issue #1562)
+                    assert entry["source"] == "brreg-enhetsregisteret" and entry["licence"] is None and entry["licence_verified"] is False
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                     assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links", "service_types")   # the last three: our own reading of, and links on, Lovdata's words

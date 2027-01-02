@@ -27,7 +27,8 @@ def main(argv: list[str]) -> int:
     links_path, pack, out_dir = Path(argv[0]), Path(argv[1]), Path(argv[2])
     source_links = [json.loads(line) for line in links_path.read_text("utf-8").splitlines() if line.strip()]
     regulations_pack = Path(argv[3]) if len(argv) == 4 else None
-    records = resolve_asserted_links(source_links, PackSectionIndex(pack), regulations=PackRegulationIndex(regulations_pack) if regulations_pack else None)
+    index = PackSectionIndex(pack)
+    records = resolve_asserted_links(source_links, index, index.laws(), regulations=PackRegulationIndex(regulations_pack) if regulations_pack else None)
     out = out_dir / "service_law_links_asserted.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records), "utf-8")
     metrics = dict(

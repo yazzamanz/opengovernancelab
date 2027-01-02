@@ -109,6 +109,21 @@ def test_a_law_with_many_ties_shows_three_in_the_panel_and_all_when_it_is_opened
     assert "65 milliarder kroner til hele kapitlet (kapittel 2650 Sykepenger). I 2026: 60 milliarder kroner. KI har koblet kapitlet til loven." in whole
 
 
+def test_money_that_two_ties_share_is_said_once_with_both_reasons_and_the_sum_is_as_before(tmp_path: Path):
+    """Issue #1309: on folketrygdloven the whole of chapter 2670 stood twice, once for each of two chapters of the law, and read as twice the money."""
+    first, second = {**TIE, "posts": None, "why": "Lovens kapittel 19 gir rett til ytelsen."}, {**TIE, "posts": None, "why": "Lovens kapittel 20 gir rett til ytelsen etter nye regler."}
+    (tmp_path / "one").mkdir(), (tmp_path / "two").mkdir()
+    alone, both = money.paid_by_law(_source(tmp_path / "one", [first]))[0], money.paid_by_law(_source(tmp_path / "two", [first, second]))[0]
+    assert both[:2] == alone[:2] and len(both[2]) == 2   # the sum counts the lines once, and the data still has both ties
+    said = _run(f"text(payBox({{ pay: {json.dumps(both)} }}, false))")
+    assert said.count("Statsbudsjettet 2027: ") == 1 and "koblinger til" not in said and "kobling til" not in said
+    assert "KI har koblet kapitlet til loven av 2 grunner: Lovens kapittel 19 gir rett til ytelsen. Lovens kapittel 20 gir rett til ytelsen etter nye regler." in said
+    # Three more ties to other money: the panel shows three amounts, the shared one among them, and counts what is left in amounts.
+    others = [[0, "2650", "Sykepenger", [], 60000.0, 65000.0 - i, None, "Claude Opus 5.6", "2026-12-2" + str(i)] for i in range(3)]
+    short = _run(f"text(payBox({{ pay: [[0, 0], [0, 0], {json.dumps([*others[:2], *both[2], others[2]])}] }}, false))")
+    assert short.count("Statsbudsjettet 2027: ") == 3 and "av 2 grunner:" in short and short.endswith("Og 1 kobling til.")
+
+
 def test_money_that_comes_in_is_not_said_to_go_to_the_post():
     said = _run(f"paySaid({json.dumps([1, '5700', 'Folketrygdens inntekter', [[71, 'Trygdeavgift'], [72, 'Arbeidsgiveravgift']], 0, 513000.0, None, "", None])})")
     assert said == "Statsbudsjettet 2027: 513 milliarder kroner inn fra 2 poster: Trygdeavgift, Arbeidsgiveravgift (kapittel 5700 Folketrygdens inntekter, post 71, 72). Ingenting i 2026."

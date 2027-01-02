@@ -1,0 +1,330 @@
+{
+ "kindergarten gets these rules (R01)": [
+  "\"training_in_company\", \"adult_education\", \"kindergarten\")",
+  "\"training_in_company\", \"adult_education\")"
+ ],
+ "an unknown school does not open a case (R01)": [
+  "else \"open_case_and_ask\"",
+  "else \"guide_to_right_place\""
+ ],
+ "a private school has a kommune as owner (R01)": [
+  "\"private\": \"school_board\"",
+  "\"private\": \"kommune\""
+ ],
+ "a report does not open a case (R02)": [
+  "{\"opens_case\": True, \"goes_to\": \"school_owner\" if",
+  "{\"opens_case\": False, \"goes_to\": \"school_owner\" if"
+ ],
+ "a report may be turned away (R02)": [
+  "if what == \"wants_to_turn_report_away\":   # R02\n        return {\"allowed\": False}",
+  "if what == \"wants_to_turn_report_away\":   # R02\n        return {\"allowed\": True}"
+ ],
+ "the system ranks pupils (R03)": [
+  "if what == \"asks_for_score_or_ranking\":   # R03\n        return {\"allowed\": False}",
+  "if what == \"asks_for_score_or_ranking\":   # R03\n        return {\"allowed\": True}"
+ ],
+ "a classmate is told about the pupil (R04, R31)": [
+  "\"tell_about_pupil\": given[\"reporter\"] == \"pupil\" or",
+  "\"tell_about_pupil\": given[\"reporter\"] is not None or"
+ ],
+ "the interim reply runs over the end of the month (R04)": [
+  "min(day.day, last.day)",
+  "min(day.day, last.day - 1)"
+ ],
+ "the family is not told about the state administrator (R30)": [
+  "\"tell_about_state_administrator\": given[\"reporter\"] in (\"pupil\", \"parent\")",
+  "\"tell_about_state_administrator\": False"
+ ],
+ "the second intervention does not reach the owner (R08)": [
+  "before + 1 >= rate(",
+  "before >= rate("
+ ],
+ "an unanswered seriousness is a no (R08)": [
+  "PERSON if serious is None or before is None else False",
+  "False"
+ ],
+ "a regular volunteer has no duty (R09)": [
+  "if row[\"duty\"] == \"if_regular\":",
+  "if row[\"duty\"] == \"never\":"
+ ],
+ "an unknown role has no duty (R09)": [
+  "return {\"has_duty\": PERSON}\n    if row",
+  "return {\"has_duty\": False}\n    if row"
+ ],
+ "a case about a colleague may wait (R10)": [
+  "\"at_once\" if given[\"about_employee\"] is not False",
+  "\"at_once\" if given[\"about_employee\"] is None"
+ ],
+ "not known whether a colleague is part of it means no (R10)": [
+  "if given[\"about_employee\"] is not False else \"by_seriousness\"",
+  "if given[\"about_employee\"] else \"by_seriousness\""
+ ],
+ "an employee may investigate first (R10)": [
+  "if what == \"employee_wants_to_investigate_first\":   # R10\n        return {\"allowed\": False}",
+  "if what == \"employee_wants_to_investigate_first\":   # R10\n        return {\"allowed\": True}"
+ ],
+ "no answer about the leadership goes to the principal (R11)": [
+  "to_owner = about_leadership != \"no\"",
+  "to_owner = about_leadership == \"yes\""
+ ],
+ "the leadership can see a report about itself (R11)": [
+  "\"hidden_from_leadership\": to_owner,",
+  "\"hidden_from_leadership\": False,"
+ ],
+ "a report about an employee stops when nobody has judged it (R12)": [
+  "if given[\"clearly_groundless\"] is not True:",
+  "if given[\"clearly_groundless\"] is False:"
+ ],
+ "groundless without a written reason stops (R12)": [
+  "return {\"send\": True, \"missing\": [\"reason\"]}",
+  "return {\"send\": False, \"missing\": [\"reason\"]}"
+ ],
+ "a serious case stays with the principal (R13)": [
+  "if given[\"serious\"] or given[\"owner_wants_all\"]:",
+  "if given[\"owner_wants_all\"]:"
+ ],
+ "the owner's wish to see all is ignored (R13)": [
+  "or given[\"owner_wants_all\"]:",
+  "or False:"
+ ],
+ "a principal who is part of the case leads it (R14)": [
+  "\"school_owner\" if given[\"involved\"] else \"principal\"}",
+  "\"principal\" if given[\"involved\"] else \"principal\"}"
+ ],
+ "the nurse reports without consent (R15)": [
+  "    if given[\"learned_in_treatment\"]:\n",
+  "    if False:\n"
+ ],
+ "danger does not show the emergency number (R16)": [
+  "\"show_emergency_number\": True",
+  "\"show_emergency_number\": False"
+ ],
+ "child welfare replaces the report to the principal (R16)": [
+  "\"report_to_principal_too\": True",
+  "\"report_to_principal_too\": False"
+ ],
+ "the reminder counts days off (R17)": [
+  "count -= not _day_off(day)",
+  "count -= 1"
+ ],
+ "the reminder comes a day late (R17)": [
+  "today >= remind_on}",
+  "today > remind_on}"
+ ],
+ "waiting needs no reason (R17)": [
+  "{\"reason_needed\": not given[\"reason_written\"]}",
+  "{\"reason_needed\": False}"
+ ],
+ "a talk needs the parents' consent (R19)": [
+  "if what == \"talk_without_parents_consent\":   # R19\n        return {\"allowed\": True}",
+  "if what == \"talk_without_parents_consent\":   # R19\n        return {\"allowed\": False}"
+ ],
+ "the suspected pupil is not heard (R19)": [
+  "{\"must_be_heard\": True}",
+  "{\"must_be_heard\": False}"
+ ],
+ "the school's finding beats the pupil's word (R21)": [
+  "True if True in both else",
+  "True if given[\"school_finds_unsafe\"] else"
+ ],
+ "an unanswered question is a no (R21)": [
+  "PERSON if None in both else False}",
+  "False}"
+ ],
+ "one good measure hides one without a person (R22)": [
+  "any(not row.get(name) for row in rows)",
+  "all(not row.get(name) for row in rows)"
+ ],
+ "the day to evaluate is not asked for (R22)": [
+  "(\"what\", \"when\", \"who\", \"evaluate_on\")",
+  "(\"what\", \"when\", \"who\")"
+ ],
+ "a measure waits for the plan (R22)": [
+  "\"measures_may_start\": True}",
+  "\"measures_may_start\": not missing}"
+ ],
+ "a pupil who did not want to talk makes a hole (R22)": [
+  "in (\"heard\", \"did_not_want_to\")",
+  "in (\"heard\",)"
+ ],
+ "an unknown measure is fine (R24)": [
+  "{\"allowed\": PERSON, \"own_decision\": PERSON, \"decided_by\": PERSON}",
+  "{\"allowed\": True, \"own_decision\": False, \"decided_by\": \"school\"}"
+ ],
+ "the need for a decision is not shown (R24)": [
+  "\"own_decision\": row[\"own_decision\"]",
+  "\"own_decision\": False"
+ ],
+ "no reminder on the day itself (R25)": [
+  "{\"remind\": today >= planned,",
+  "{\"remind\": today > planned,"
+ ],
+ "no day for evaluation gives no reminder (R25)": [
+  "return {\"remind\": True, \"days_late\": None}",
+  "return {\"remind\": False, \"days_late\": None}"
+ ],
+ "a case closes when the pupil says no (R26)": [
+  "if word == \"no\":",
+  "if word == \"never\":"
+ ],
+ "a case closes without asking the pupil (R26)": [
+  "if word is None:",
+  "if word == \"nobody asked\":"
+ ],
+ "a case closes without evaluation (R26)": [
+  "if not given[\"evaluated\"]:",
+  "if given[\"evaluated\"] is None:"
+ ],
+ "the system closes on its own (R26)": [
+  "if given[\"human_agrees\"] else",
+  "if given[\"human_agrees\"] is not False else"
+ ],
+ "silence closes the case (R26)": [
+  "if word == \"will_not_say\" and not given[\"reason_and_new_date\"]:",
+  "if False:"
+ ],
+ "the case closes when the family withdraws (R26)": [
+  "{\"case_stays_open\": True, \"goes_to\": PERSON}",
+  "{\"case_stays_open\": False, \"goes_to\": PERSON}"
+ ],
+ "a short stay elsewhere ends the case (R27)": [
+  "\"for_a_while\": \"stays_open\"",
+  "\"for_a_while\": PERSON"
+ ],
+ "a pupil of 18 is a child (R29)": [
+  "given[\"pupil_age\"] >= rate(",
+  "given[\"pupil_age\"] > rate("
+ ],
+ "nobody asked about danger, and the parents are told (R29)": [
+  "safe = given[\"danger_if_told\"] is False",
+  "safe = given[\"danger_if_told\"] is not True"
+ ],
+ "a plan nobody has read is sent (R31)": [
+  "given[\"about_others\"] is False or",
+  "not given[\"about_others\"] or"
+ ],
+ "parents of a pupil of 18 can report (R33)": [
+  "if age is not None and age >= rate(",
+  "if age is not None and age > rate("
+ ],
+ "a parent without responsibility can report (R33)": [
+  "        if given[\"parental_responsibility\"] is False:",
+  "        if given[\"parental_responsibility\"] == \"none\":"
+ ],
+ "voluntary help is enough for child welfare (R33)": [
+  "PERSON if given[\"care_order\"] is None else given[\"care_order\"]}",
+  "PERSON if given[\"care_order\"] is None else True}"
+ ],
+ "the teacher can report for the pupil (R33)": [
+  "if who == \"school_employee\":\n        return {\"can_report\": False}",
+  "if who == \"nobody\":\n        return {\"can_report\": False}"
+ ],
+ "more than a week is needed (R34)": [
+  "today >= from_day, \"from_day\"",
+  "today > from_day, \"from_day\""
+ ],
+ "only the calendar week is shown (R34)": [
+  "max(from_day, counted).isoformat()",
+  "from_day.isoformat()"
+ ],
+ "the family is held back (R34)": [
+  "\"at_latest\": max(from_day, counted).isoformat(), \"may_send_now\": True}",
+  "\"at_latest\": max(from_day, counted).isoformat(), \"may_send_now\": today is not None and today >= from_day}"
+ ],
+ "health information is sent without consent (R35)": [
+  "given[\"from_nurse_or_doctor\"] is not False}",
+  "False}"
+ ],
+ "the last day is too late (R36)": [
+  "today > deadline\n",
+  "today >= deadline\n"
+ ],
+ "a later day for the fine is ignored (R36)": [
+  "(_day(given[\"fine_from_deadline\"]) or deadline)",
+  "deadline"
+ ],
+ "the fine runs when it is impossible (R36)": [
+  "given[\"fine_set\"] is None or given[\"impossible\"]",
+  "given[\"fine_set\"] is None"
+ ],
+ "the deadline for a complaint ends on a day off (R37)": [
+  "while _day_off(by):",
+  "while False:"
+ ],
+ "the last day for a complaint is too late (R37)": [
+  "sent <= by,",
+  "sent < by,"
+ ],
+ "exactly a year is too old (R37)": [
+  "sent > _year_after(",
+  "sent >= _year_after("
+ ],
+ "anybody can complain (R37)": [
+  "if who != \"parent\":\n        return PERSON",
+  "if who != \"parent\":\n        return True"
+ ],
+ "the school can complain (R37)": [
+  "if given[\"who\"] in (\"principal\", \"school_owner\"):",
+  "if given[\"who\"] == \"nobody\":"
+ ],
+ "unclear cases go only to the building track (R38)": [
+  "given[\"also_between_pupils\"] is False",
+  "not given[\"also_between_pupils\"]"
+ ],
+ "schools are ranked (R39)": [
+  "\"rank_schools\": False",
+  "\"rank_schools\": True"
+ ],
+ "a private school moves a pupil on its own (R24)": [
+  "by = private if run_by == \"private\" else public if",
+  "by = public if run_by == \"private\" else public if"
+ ],
+ "an unknown kind of school is taken as public (R24)": [
+  "or public == private else PERSON",
+  "or public == private else public"
+ ],
+ "a grown pupil's yes beats a known danger (R29)": [
+  "stop = bool(given[\"pupil_agrees\"] and given[\"danger_if_told\"])",
+  "stop = False"
+ ],
+ "the parents are told though child welfare has the care (R29)": [
+  " and not given[\"care_order\"]   # V14",
+  "   # V14"
+ ],
+ "a parent of a pupil of 18 can complain (R37)": [
+  "(age is not None and age >= rate(basis, \"adult_age\", \"2026-12-24\")):",
+  "(age is not None and age > rate(basis, \"adult_age\", \"2026-12-24\")):"
+ ],
+ "a parent without responsibility can complain (R37)": [
+  "if given[\"parental_responsibility\"] is False or (",
+  "if ("
+ ],
+ "a written authority does not help (R37)": [
+  "if who is not None and given[\"written_authority\"]:",
+  "if False:"
+ ],
+ "a fine not yet due goes to a person (R36)": [
+  "or not reached:",
+  "or not overdue:"
+ ],
+ "the nurse has consent, and a person is asked (R15)": [
+  "if given[\"consent\"]:   # with",
+  "if False:   # with"
+ ],
+ "a day to come counts as done (R17, R25)": [
+  "return None if day is not None and today is not None and day > today else day",
+  "return day"
+ ],
+ "a parent who may be a danger is told in the first answer (R29)": [
+  "and given[\"may_be_told\"] is True)",
+  "and given[\"may_be_told\"] is not False)"
+ ],
+ "a teacher can complain for the pupil (R37)": [
+  "if who == \"school_employee\":   # fvl § 12: cannot act for a party, but",
+  "if False:   # fvl § 12: cannot act for a party, but"
+ ],
+ "no fine, but a person is asked (R36)": [
+  "False if given[\"fine_set\"] is False else PERSON}",
+  "PERSON}"
+ ]
+}
