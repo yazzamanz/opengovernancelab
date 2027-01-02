@@ -12,11 +12,12 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 from . import ssbexact
+from .address import NAME
 from .country import CODE
 from .kommunebrief import CARE, KEY, SCHOOL, Figure, amount, money, number
 
 KIND = "country_brief"
-OWN = "Forvaltningstvilling Norge"
+OWN = NAME
 COUNTRY = "0"   # SSB's code for the whole country in its tables of residents
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
 _BOTH = "kommunen eller fylkeskommunen"

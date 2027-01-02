@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from ..address import SITE
 from ..people import without_people
 from .common import Files, Source, key, tail
 from .supervisors import supervisors_in
@@ -19,7 +20,7 @@ TEXT_FILES = 60
 FORMS_IN_A_FILE = 18
 FIELD_KINDS = ("heading", "text", "notice", "short", "long", "date", "time", "address", "file", "person", "organisation", "map", "other", "one", "many", "list", "group", "repeated")
 WORD = re.compile(r"[^\W\d_]+(?:[-’'][^\W\d_]+)*")
-PORTAL = "https://forvaltningstvilling.no/"
+PORTAL = f"{SITE}/"
 
 
 class Documents:

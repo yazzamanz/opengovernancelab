@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.parse import quote, unquote, urldefrag
 
+from .address import NAME, REPOSITORY
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, SHORT_QUOTES, licence_stated
 from .issuefacts import told
@@ -48,6 +49,7 @@ from .plainmarkdown import page as markdown_twin
 from .steps.stategrants import CHANGES as GRANT_CHANGES
 
 FOLDER = "les"
+HTML_NAME = escape(NAME)  # the portal's name as it stands in a page's markup; a() and p() take markup, not text
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
 SHORT_CHARACTERS = 5_000  # a document without sections is given whole on its year's page up to this length
 WITHHELD = "Teksten vises ikke, fordi den kan navngi privatpersoner"
@@ -120,9 +122,9 @@ SOURCE_PAGES = [
     ("fiskeridir", "Fiskeridirektoratet, statistikk", "https://www.fiskeridir.no/statistikk-tall-og-analyse"),
     ("dirmin", "Direktoratet for mineralforvaltning, Harde fakta", "https://www.dirmin.no/hardefakta"),
     ("folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"),
-    ("kommune_own_sites", "Kommunenes egne nettsteder", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/kommune_sources.jsonl"),
-    ("public bodies' own pages", "Andre offentlige organer, med lenke ved hvert tall", "https://github.com/yazzamanz/opengovernancelab/blob/main/core/publish/sources/simulator_figures.json"),
-    ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
+    ("kommune_own_sites", "Kommunenes egne nettsteder", f"{REPOSITORY}/blob/main/core/publish/sources/kommune_sources.jsonl"),
+    ("public bodies' own pages", "Andre offentlige organer, med lenke ved hvert tall", f"{REPOSITORY}/blob/main/core/publish/sources/simulator_figures.json"),
+    ("circulars_read", "Rundskriv og veiledere lest av KI", f"{REPOSITORY}/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
@@ -303,7 +305,7 @@ class _Pages:
         sources = dict.fromkeys(source_line(self, s) for kind in says for s in self.build["provenance"].get(kind, []))
         caveats = dict.fromkeys(c for kind in says for c in self.build["caveats_nb"].get(kind, []))
         top = "../" * (here.count("/") + 1)
-        foot = [p(escape(self.as_of), ". Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
+        foot = [p(escape(self.as_of), f". {HTML_NAME} er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
         if see is not None:
             foot.append(p("I portalen, for en nettleser: ", self.portal(here, see, "åpne visningen"), "."))
         if files:
@@ -317,8 +319,8 @@ class _Pages:
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f'<script src="{"../" * here.count("/")}portal.js"></script>',
-            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', self.twin_link(here), f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", self.intro(here),
-            "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
+            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', self.twin_link(here), f"<title>{escape(title)} – {HTML_NAME}</title>", f"<style>{STYLE}</style>", "</head>", "<body>", self.intro(here),
+            "<nav>" + a(top, NAME) + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
@@ -334,7 +336,7 @@ class _Pages:
     def intro(self, here: str) -> str:
         """The plain intro of these pages, in one line (issue #1330). The footer says the rest."""
         top = "../" * (here.count("/") + 1)
-        return p("Forvaltningstvilling Norge er en åpen kunnskapsgraf over norske lover og forskrifter. Et privat initiativ, ikke en offentlig tjeneste. ",
+        return p(f"{HTML_NAME} er en åpen kunnskapsgraf over norske lover og forskrifter. Et privat initiativ, ikke en offentlig tjeneste. ",
                  self.to(here, "index.html", "Alle de vanlige sidene"), ". For KI-assistenter og verktøy: ", a(f"{top}llms.txt", "llms.txt"),
                  ". Dataene: ", a(f"{top}data/build.json", "data/build.json"), ".")
 
@@ -1818,7 +1820,7 @@ LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <c
 
 def _index(pages: _Pages) -> None:
     here = "index.html"
-    pages.write(here, "Forvaltningstvilling Norge som vanlige sider", [
+    pages.write(here, f"{NAME} som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
@@ -1839,11 +1841,11 @@ def _index(pages: _Pages) -> None:
 
 def _project(pages: _Pages) -> None:
     """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
-    repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
+    repo, linkedin = REPOSITORY, "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
         p("Dette er ", a(repo, "åpen kildekode"), ". Portalen bruker åpne data, er bygget av KI og er delt med hele verden."),
         p("Skrevet av KI (Claude Opus 5.6, 1.1.2027). Ikke validert. «Jeg» i teksten er KI-en."),
-        p("Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
+        p(f"Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget {HTML_NAME} (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("I januar 2026 så Jan Eivind hvor stor kraft det er i KI, og begynte å spørre seg hva den kan gjøre for et bedre samfunn. "
           "Han opplevde at verken samfunnsdebatten eller flinke eksperter snakket nok om hvordan teknologien kan brukes til det beste for alle. Portalen er et eksempel å snakke ut fra."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
@@ -1871,7 +1873,7 @@ def _project(pages: _Pages) -> None:
 
 def _built(pages: _Pages) -> None:
     """How the portal is built and why: a shorter form of built.js, which holds the whole text. AI's words, and marked so."""
-    docs = "https://github.com/yazzamanz/opengovernancelab/blob/main/docs"
+    docs = f"{REPOSITORY}/blob/main/docs"
     pages.write("slik-er-det-bygget.html", "Slik er det bygget", [
         p("Skrevet av KI (Claude Opus 5.6, 26.12.2026). Ikke validert."),
         p("Åpne data går inn. Et program kobler sammen lover, tjenester, mennesker og penger. Ut kommer et raskt nettsted som verken trenger en database eller KI mens du leser."),
@@ -1888,7 +1890,7 @@ def _built(pages: _Pages) -> None:
         "<h2>Det som kan komme senere</h2>",
         p("Verken PostgreSQL eller Oxigraph er i bruk i dag. PostgreSQL trenger vi når portalen skal ta vare på noe som flere skriver inn, for eksempel fagfolks godkjenning, lagrede simuleringer eller historikk. "
           "Oxigraph trenger vi når andre skal stille sine egne spørsmål til lovgrafen fra sine systemer. Den bruker de åpne standardene RDF og SPARQL. PostgreSQL skal ta vare på dataene, og Oxigraph få en kopi som andre kan spørre i."),
-        ul([a(f"{docs}/architecture.md", "Teknisk beskrivelse, med testen av databasene") + " (på engelsk)", a("https://github.com/yazzamanz/opengovernancelab", "Koden på GitHub")])], (), "slik-er-det-bygget")
+        ul([a(f"{docs}/architecture.md", "Teknisk beskrivelse, med testen av databasene") + " (på engelsk)", a(REPOSITORY, "Koden på GitHub")])], (), "slik-er-det-bygget")
 
 
 # The plain intro (issue #1330): the first thing in <body>, so that a tool that reads only the first few thousand bytes of a page learns what the
@@ -1896,12 +1898,12 @@ def _built(pages: _Pages) -> None:
 # flash by, and shown again only if the page's style never comes (ogl_publish.portal GUARD), with the line "lost".
 INTRO_HEAD = '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>'
 INTRO = {
-    "nb": {"what": "Forvaltningstvilling Norge er en åpen kunnskapsgraf over norske lover og sentrale forskrifter, med kommunenes tjenester, kostnad og brukere. "
+    "nb": {"what": f"{NAME} er en åpen kunnskapsgraf over norske lover og sentrale forskrifter, med kommunenes tjenester, kostnad og brukere. "
                    "Et privat initiativ, ikke en offentlig tjeneste.",
            "plain": "Innholdet som vanlige sider, som kan leses uten JavaScript", "tools": "For KI-assistenter og verktøy", "data": "Dataene",
            "build": "kildene, lisensene og datoene", "and": "og", "documents": "alle lover og forskrifter", "rest": "llms.txt nevner resten av filene.",
            "lost": "Siden fikk ikke hentet utseendet sitt. Last siden på nytt, eller les innholdet på de vanlige sidene."},
-    "en": {"what": "Forvaltningstvilling Norge is an open knowledge graph over Norwegian laws and central regulations, with the services of the municipalities, their cost and their users. "
+    "en": {"what": f"{NAME} is an open knowledge graph over Norwegian laws and central regulations, with the services of the municipalities, their cost and their users. "
                    "A private initiative, not a public service.",
            "plain": "The content as plain pages that need no JavaScript, in Norwegian", "tools": "For AI assistants and tools", "data": "The data",
            "build": "the sources, licences and dates", "and": "and", "documents": "every law and regulation", "rest": "llms.txt names the other files.",
@@ -1921,7 +1923,7 @@ def intro(top: str = "", language: str = "nb") -> list[str]:
 def front(page: str) -> str:
     """The portal page with the way to the plain pages in its own markup, first in <body>, where a tool that runs no script finds it."""
     head = f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n' + INTRO_HEAD
-    main = "\n".join(['<div id="plain-front" class="wrap">', "<h1>Forvaltningstvilling Norge</h1>", *intro(),
+    main = "\n".join(['<div id="plain-front" class="wrap">', f"<h1>{HTML_NAME}</h1>", *intro(),
                       p("Menyen trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),
                       p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), "."),
@@ -1943,7 +1945,7 @@ def front_of_twin(page: str, language: str = "nb", translated: tuple[str, str | 
     head = INTRO_HEAD.replace("</style>", " html:not(.js) :is(#app, #load) { display: none } #plain-front { max-width: 60rem; padding: 1rem } #plain-front p { margin: 0 0 .75rem }</style>")
     mark = [p(escape(f"The English on this page is an unofficial translation by AI. Not validated. "
                      f"The page's texts were translated by {translated[0]}, {day(translated[1])}."))] if translated else []
-    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>", *mark, *intro("../", language), "</div>"])
+    main = "\n".join(['<div id="plain-front">', f"<h1>{HTML_NAME}</h1>", *mark, *intro("../", language), "</div>"])
     return page.replace("</title>", "</title>\n" + head, 1).replace("<body>\n", "<body>\n" + main + "\n", 1)
 
 
@@ -1963,7 +1965,7 @@ def not_found() -> str:
             (f"/{FOLDER}/index.html", "Alt innholdet som vanlige sider", "lister over lover, kommuner, tjenester og skjemaer"), ("/#feedback", "Si fra om lenken", "hvis den sto på portalen")]
     return "\n".join([
         "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
-        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', "<title>Vi fant ikke siden – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", "Forvaltningstvilling Norge") + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', f"<title>Vi fant ikke siden – {HTML_NAME}</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", NAME) + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
         p("Adressen finnes ikke på portalen. Den kan være skrevet feil, eller siden kan ha fått en ny adresse."), ul(a(there, name) + f": {what}" for there, name, what in ways),
         "</main>", "</body>", "</html>", ""])
 

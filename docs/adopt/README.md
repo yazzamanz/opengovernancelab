@@ -38,7 +38,7 @@ Fork the repository, or copy it, and run the tests as in the [README](../../READ
 - **Turn off the scheduled workflows** in `.github/workflows/`. They read Norwegian sites and keep files on this repository's releases. Take back one at a time, when it reads your own sources.
 - **The count of page views.** Set your site's address in [`teller.js`](../../site/portal/src/teller.js) (`LIVE_SITE`), and your countries, time zone and the endings of your municipalities' domains in [`teller.mjs`](../../netlify/lib/teller.mjs). With another address in `LIVE_SITE` than your own, nothing is counted. The privacy statement says what is counted: change both together.
 - **Readers' reports.** Set `FEEDBACK_REPO` to your own repository where the site is hosted. Without it, a report from your readers becomes a public issue in the Norwegian project ([`feedback.mjs`](../../netlify/functions/feedback.mjs)).
-- **Names and addresses.** Find the rest with `grep -rn "yazzamanz/opengovernancelab\|forvaltningstvilling" --exclude-dir=docs .` and change them.
+- **Names and addresses.** Put your portal's name, its address and your repository's address in [`address.json`](../../core/publish/ogl_publish/address.json). The build's own code reads them there. Take `earlier_address` away unless your portal has moved from another address. The pages and other files still write ours: find the rest with `grep -rn "yazzamanz/opengovernancelab\|forvaltningstvilling" --exclude-dir=docs .` and change them.
 - **Name and owner.** Give the portal a name of your own, write your own [privacy statement](../../site/portal/src/privacy.js) and your own contact in [SECURITY.md](../../SECURITY.md).
 
 ### 3. Bring in one law
