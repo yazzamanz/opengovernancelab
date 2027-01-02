@@ -166,10 +166,19 @@ def test_parse_lovdata_url(url, doc, section, granularity, in_force, eli):
     assert (parsed["in_current_laws"], parsed["target_eli"]) == (in_force, eli)
 
 
+def test_the_laws_of_a_pack_go_before_the_list_in_the_repository():
+    """Issue #1589: petroleumsskatteloven was in the list of December 2026 and was repealed on 1 January 2027."""
+    url = "https://lovdata.no/dokument/NL/lov/2011-06-24-30"
+    assert fdk.parse_lovdata_url(url)["in_current_laws"] is True and fdk.parse_lovdata_url(url, {})["in_current_laws"] is False
+    newer = fdk.parse_lovdata_url("https://lovdata.no/dokument/NL/lov/2027-01-05-1", {"2027-01-05-1": "https://lovdata.no/eli/lov/2027/01/05/1"})
+    assert (newer["in_current_laws"], newer["target_eli"]) == (True, "https://lovdata.no/eli/lov/2027/01/05/1")
+    assert fdk.parse_lovdata_url("https://lovdata.no/dokument/NL/lov/1975-06-13-35")["in_current_laws"] is False
+
+
 def test_law_reference_is_the_pinned_lovdata_pack():
     ref = fdk.current_laws()
-    assert ref["pack_sha256"] == "2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c"
-    assert ref["law_count"] == len(ref["laws"]) == 781
+    assert ref["pack_sha256"] == "58e72b06fd7fe7870eab3056c6cc132131d4683363346a3724b3316c2f7aaa75"
+    assert ref["law_count"] == len(ref["laws"]) == 738
     assert all(e is None or e.startswith("https://lovdata.no/eli/lov/") for e in ref["laws"].values())
 
 

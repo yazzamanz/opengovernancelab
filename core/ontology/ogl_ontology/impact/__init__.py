@@ -35,7 +35,7 @@ from typing import Any
 
 from ..groups import MAIN_ALTERNATIVE
 from ..ids.resolve_legal_ref import resolve_legal_ref
-from ..links.asserted import SectionIndex
+from ..links.asserted import PackSectionIndex, SectionIndex
 from ..links.chain import BasedOnIndex
 
 RECORD_TYPE = "impact_query"
@@ -69,7 +69,10 @@ def impact(
     laws: Mapping[str, str | None] | None = None,
 ) -> dict[str, Any]:
     """The impact record for one law or section. See the module text for what each part means."""
-    resolved = resolve_legal_ref(ref, laws)
+    names = None
+    if laws is None and isinstance(section_index, PackSectionIndex):  # an index of the whole pack says which laws are in force (issue #1589)
+        laws, names = section_index.laws(), section_index.names()
+    resolved = resolve_legal_ref(ref, laws, names)
     query: dict[str, Any] = {
         "input": ref,
         "document": resolved["law_graph_id"],

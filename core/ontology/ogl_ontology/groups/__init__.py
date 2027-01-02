@@ -22,7 +22,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from ..ids.builders import region_id
 from ..ids.resolve_legal_ref import resolve_legal_ref
-from ..links.asserted import SectionIndex
+from ..links.asserted import PackSectionIndex, SectionIndex
 
 LINK_TYPE = "GJELDER_GRUPPE"
 LINK_CLASS = "curated"
@@ -77,8 +77,11 @@ def link_id(service_area_id: str, group_id: str) -> str:
 
 
 def _legal(ref_text: str, index: SectionIndex | None, laws) -> dict[str, Any]:
-    """A reference from the curated file, resolved to law-graph ids as far as the inputs allow."""
-    ref = resolve_legal_ref(ref_text, laws)
+    """A reference from the curated file, resolved to law-graph ids as far as the inputs allow. An index of the whole pack says which laws are in force (issue #1589)."""
+    names = None
+    if laws is None and isinstance(index, PackSectionIndex):
+        laws, names = index.laws(), index.names()
+    ref = resolve_legal_ref(ref_text, laws, names)
     out = {
         "ref": ref_text,
         "document": ref["law_graph_id"],

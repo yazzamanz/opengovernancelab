@@ -24,6 +24,7 @@ from typing import Any
 
 from ogl_ontology.checklists import DOUBT, READING, key, readings_by_key
 from ogl_ontology.ids import resolve_legal_ref
+from ogl_ontology.ids.citation import law_names, regulation_names
 
 from ..build import Build
 from ..modeltext import marking_faults
@@ -127,7 +128,11 @@ class Places:
 
     def __init__(self, build: Build, wanted: Iterable[str]) -> None:
         wanted = set(wanted)
-        self.documents = {d["id"] for d in build.rows("document")} & wanted
+        rows = list(build.rows("document"))
+        self.documents = {d["id"] for d in rows} & wanted
+        # A place written with a law's name is read against the build's own documents: the list in the repository is from one day (issue #1589).
+        law, rule = ({d["id"].partition(":")[2].removesuffix("-0"): d for d in rows if d["id"].startswith(kind + ":")} for kind in ("law", "forskrift"))
+        self.in_force = (dict.fromkeys(law), law_names(law), regulation_names({i: (d["title"], d["short_title"]) for i, d in rule.items()}))
         self.chapters = {(c["document_id"], _number(c["number"])) for c in build.rows("chapter") if c["document_id"] in wanted}
         self.sections: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
         self.by_id: dict[str, Mapping[str, Any]] = {}
@@ -160,7 +165,7 @@ class Places:
 
     def section_of(self, words: str | None) -> str | None:
         """The section a proposed place names, when the build has exactly one."""
-        read = resolve_legal_ref(words) if words else None
+        read = resolve_legal_ref(words, *self.in_force) if words else None
         if not read or len(read["sections"]) != 1:
             return None
         found = self.sections.get((read["law_graph_id"], _number(read["sections"][0])), [])

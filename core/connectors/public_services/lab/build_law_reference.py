@@ -14,39 +14,18 @@ for the same use (issue #319).
 from __future__ import annotations
 
 import hashlib
-import html
 import json
 import re
 import sys
 import tarfile
-from collections.abc import Iterator
 from pathlib import Path
+
+from ogl_ontology.ids.pack import SHORT_TITLE, TITLE, heads, laws_of_pack, text_of
 
 PACK_URL = "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
 REGULATIONS_URL = "https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2"
-DOKID = re.compile(r'<dd class="dokid">NL/lov/([^<]+)</dd>')
 # The folder differs: SF (central regulations), DEL (delegations), INS (instructions), STV (resolutions of Stortinget).
 REGULATION_DOKID = re.compile(r'<dd class="dokid">[A-Z]{2,5}/forskrift/([^<]+)</dd>')
-ELI = re.compile(r'<dd class="eli">([^<]+)</dd>')
-TITLE = re.compile(r'<dd class="title">(.*?)</dd>', re.DOTALL)
-SHORT_TITLE = re.compile(r'<dd class="titleShort">(.*?)</dd>', re.DOTALL)
-
-
-def _text(match: re.Match[str] | None) -> str | None:
-    """The header field as plain text: tags dropped, entities read, one space between words."""
-    if not match:
-        return None
-    text = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
-    return re.sub(r"\s+", " ", text).strip() or None
-
-
-def _heads(pack: Path) -> Iterator[str]:
-    """The whole header of each file in the pack, up to ``</header>``. A document issued under many sections, or one that
-    changes many acts, can have its title 13 000 bytes in (issues #319, #322). A file without the tag is given whole."""
-    with tarfile.open(pack) as archive:
-        for member in archive:
-            if member.isfile():
-                yield archive.extractfile(member).read().partition(b"</header>")[0].decode("utf-8", "replace")
 
 
 def _pack(pack: Path, url: str, last_modified: str, members: int) -> dict:
@@ -60,15 +39,9 @@ def _pack(pack: Path, url: str, last_modified: str, members: int) -> dict:
 
 
 def build(pack: Path, last_modified: str) -> dict:
-    laws: dict[str, str | None] = {}
-    names: dict[str, dict[str, str | None]] = {}
-    members = 0
-    for head in _heads(pack):
-        members += 1
-        dokid, eli = DOKID.search(head), ELI.search(head)
-        if dokid:
-            laws[dokid.group(1)] = "https://lovdata.no" + eli.group(1) if eli else None
-            names[dokid.group(1)] = {"title": _text(TITLE.search(head)), "short_title": _text(SHORT_TITLE.search(head))}
+    laws, names = laws_of_pack(pack)
+    with tarfile.open(pack) as archive:
+        members = sum(member.isfile() for member in archive)
     return {**_pack(pack, PACK_URL, last_modified, members), "law_count": len(laws),
             "laws": dict(sorted(laws.items())), "names": dict(sorted(names.items()))}
 
@@ -77,10 +50,10 @@ def build_regulations(pack: Path, last_modified: str) -> dict:
     """``names`` is ``lov_id -> [title, short_title]``, one regulation to a line in the file."""
     names: dict[str, list[str | None]] = {}
     members = 0
-    for head in _heads(pack):
+    for head in heads(pack):
         members += 1
         if dokid := REGULATION_DOKID.search(head):
-            names[dokid.group(1)] = [_text(TITLE.search(head)), _text(SHORT_TITLE.search(head))]
+            names[dokid.group(1)] = [text_of(TITLE.search(head)), text_of(SHORT_TITLE.search(head))]
     return {**_pack(pack, REGULATIONS_URL, last_modified, members), "regulation_count": len(names), "names": dict(sorted(names.items()))}
 
 

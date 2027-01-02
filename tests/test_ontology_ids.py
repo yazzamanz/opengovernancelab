@@ -11,6 +11,7 @@ import pytest
 
 from ogl_ontology import ids
 from ogl_ontology.ids.legal import law_graph_id, parse_document_ref
+from ogl_ontology.ids.pack import laws_of_pack
 from ogl_ontology.ids.resolve_legal_ref import current_laws, main, resolve_legal_ref, resolve_legal_refs
 from public_services.model import service_id as connector_service_id
 from public_services.sources import fdk
@@ -38,12 +39,12 @@ def test_canonical_eli_and_back(lov_id, eli):
 
 def test_every_law_in_the_pack_round_trips():
     laws = current_laws()
-    assert len(laws) == 781
+    assert len(laws) == 738
     assert all(laws.values())  # every law's header states its ELI
     for lov_id, eli in laws.items():
         assert ids.canonical_eli(lov_id) == eli
         assert ids.lov_id_from_eli(eli) == ("lov", lov_id)
-    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 781  # no two laws share an ELI
+    assert len({ids.canonical_eli(lov_id) for lov_id in laws}) == 738  # no two laws share an ELI
 
 
 def test_forskrift_eli_matches_the_contract_example():
@@ -368,7 +369,7 @@ def test_node_ids_match_what_the_law_graph_emits_for_every_law_in_the_pack():
                 continue  # a few historical members have no section body; the agent emits no graph for them
             document = next(n for n in graph["nodes"] if n["type"] == "law")
             emitted[ids.lov_id_from_any(document["id"])] = document["id"]
-    laws = current_laws()
+    laws = laws_of_pack(pack)[0]  # the pack's own, not the list in the repository, which may be from another day (issue #1589)
     assert set(emitted) <= set(laws)
     assert len(emitted) >= 740
     assert any(node_id.endswith("-0") for node_id in emitted.values())
@@ -623,7 +624,7 @@ def test_the_pinned_regulations_are_the_pack_the_note_names():
     from importlib import resources
     pinned = json.loads(resources.files("public_services").joinpath("reference/no_current_regulations.json").read_text("utf-8"))
     assert pinned["source"].endswith("/gjeldende-sentrale-forskrifter.tar.bz2") and pinned["licence"] == "NLOD-2.0"
-    assert pinned["pack_sha256"].startswith("621e94d7") and pinned["regulation_count"] == len(pinned["names"]) == 5325
+    assert pinned["pack_sha256"].startswith("ae9c377b") and pinned["regulation_count"] == len(pinned["names"]) == 5154
     assert all(title for title, _ in pinned["names"].values())
 
 
