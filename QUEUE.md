@@ -12,6 +12,8 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 |---|---|---|
 | 1099 | free, take this FIRST: you were told on 31 December to wait for #1483, which changed the same file. It was merged the same day, so the wait is over. One new branch; change only the lines this task names | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
+| 1628 | free | Service page: link to the draft of a question or a complaint (#996, point 2) |
+| 1629 | free | Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1) |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
@@ -43,6 +45,40 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 `contrast` in `scripts/accessibility_check.mjs` reports 1:1 in 24 places on `#mulige-feil` where the bar is drawn by the element's own `::before`. The picture shows about 9.5:1. Why is not known.
 
 **Done when** the check gives about 9.5:1 for those labels, or says «not measured» instead of a fault, with a test on a small page that has such a bar. A real fault on a plain background is still found, held by a test.
+
+## 1628: Service page: link to the draft of a question or a complaint (#996, point 2)
+
+Point 2 of #996, which could not be done before #984 was merged. It is merged now.
+
+**What is wrong.** A reader who finds a service page by search, for example `#service-type/service_type:plass-i-sykehjem`, is never told that the portal can draft a question or a complaint. The workbench for citizens links to the service, but the service page does not link back: `serviceTypeView()` in `site/portal/src/services.js` has no link to `#arbeidsbenk/innbygger/…`.
+
+**Choice made:** one link near the top of the service page, with the words «Fikk du nei? Få et utkast til et spørsmål eller en klage», to `#arbeidsbenk/innbygger/<the service's id>`. Show it only where the workbench has a page for the service. The rule is the one in `site/portal/src/workbench_citizen.js`: a citizen has a right to it (`citizenRight(t).length`), it is not the state's (`ofState(t)`), and it is not in `CITIZEN_ELSEWHERE`. Use one shared function for that rule in both files, so that the two cannot drift apart. Do not change the workbench's own words, and leave point 1 of #996 alone.
+
+**Done when**
+- the link stands on the page for a nursing home place and for økonomisk stønad, and opens the right draft
+- it does not stand on a service without a right, one of the state's, or one in `CITIZEN_ELSEWHERE`
+- a test holds both, and fails without the change
+- it is looked at in a browser at 375 px
+- `pytest -q` and `scripts/docs_lint.py` pass
+
+It needs no source from outside the repository.
+
+## 1629: Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1)
+
+Step 1 of #786, on its own. Steps 2 and 3 stay there.
+
+**What is wrong.** Someone in another country who takes this over must find and change the portal's name, its address (`forvaltningstvilling.no`) and the repository's address (`yazzamanz/opengovernancelab`) in many files. `git grep -lE "forvaltningstvilling\.no|yazzamanz/opengovernancelab"` lists them.
+
+**Choice made:** `core/publish/ogl_publish/address.py` already holds the portal's address. Let it read one small JSON file beside it with three fields: the portal's name, its address and the repository's address. Begin with the Python code in `core/publish/ogl_publish/`: everything there that writes one of the three reads it from the file. The pages keep their text in this pull request. Do not touch `netlify/functions/`, `netlify.toml`, `.github/workflows/`, `scripts/netlify_build.sh`, AGENTS.md, CLAUDE.md or CONTRIBUTING.md. Leave addresses in comments, tests and documents as they are. If an address is the name of a program in a request to another site (User-Agent), it reads the file too.
+
+**Done when**
+- no Python file under `core/publish/ogl_publish/` writes one of the three itself, and a test holds that
+- a test builds with another name and address in the file and finds them in what is written, and none of ours
+- what the build writes today is unchanged, byte for byte, with our own file
+- `docs/adopt` says which file to change, and the contract names it if an export file is concerned
+- `pytest -q` and `scripts/docs_lint.py` pass
+
+It needs no source from outside the repository.
 
 ## 1525: Analyser: sick leave, centrality and value creation per kommune
 
