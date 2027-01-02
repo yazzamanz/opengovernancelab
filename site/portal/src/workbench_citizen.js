@@ -159,9 +159,7 @@ const citizenLetter = (() => {
   return { STANDS, WAYS, FIRST, KIND, RULES, SAME_FOR_ALL, OTHER_DAY, UNSETTLED, CHANGED, changed, KEPT, general, rulesOf, exceptOf, unsettled, limitsFor, limitsOf, spoken, lastDay, limitOf, pastOf, monthOf, empty, alternativesOf, missingOf, textOf };
 })();
 
-// Services that are themselves a step in a case, or whose complaints follow rules of their own. They are left out of the list, and the page says so.
-const CITIZEN_ELSEWHERE = ["service_type:klage-paa-vedtak", "service_type:klage-paa-karakter", "service_type:partsinnsyn", "service_type:innsyn-i-egne-personopplysninger", "service_type:valg-av-og-fritak-for-meddommere", "service_type:forhaandskonferanse-i-byggesak", "service_type:vitnemaal-og-foering-av-fravaer", "service_type:trygt-og-godt-skolemiljoe", "service_type:barnehageplass", "service_type:tannhelsetjeneste"];
-// Those of them where the law sets forvaltningsloven aside. The page shows their own rules, and writes no letter with rules that do not apply.
+// Those of CITIZEN_ELSEWHERE (services.js) where the law sets forvaltningsloven aside. The page shows their own rules, and writes no letter with rules that do not apply.
 const CITIZEN_OWN_RULES = {
   "service_type:barnehageplass": { name: "barnehageplass", regulation: ["forskrift:2005-12-16-1477", "Forskrift om saksbehandlingsregler ved opptak i barnehage"], rules: [
     ["section:2005-06-17-64:kapittel-4-paragraf-7", "Forvaltningsloven kapittel IV til VI gjelder ikke for opptak i barnehage.", "Barnehageloven § 17 sier: "],
@@ -187,10 +185,9 @@ async function citizenOwnRules(t, body) {
     el("p", { class: "note" }, "Står det en annen frist i brevet, følg den tidligste."), own.regulation ? el("p", {}, link("document/" + enc(own.regulation[0]), "Les hele forskriften: " + own.regulation[1])) : null, el("p", {}, link("service-type/" + enc(t.id), "Mer om tjenesten")));
   foot(body);
 }
-const citizenRight = t => t.legal_basis.filter(b => b.role === "right" && b.in_build);
 async function citizenHome(says) {
   const movedOn = pageWatch();
-  const at = "arbeidsbenk/innbygger/", body = await everyRow("/service-types"), rows = body.data.filter(t => !ofState(t) && citizenRight(t).length && !CITIZEN_ELSEWHERE.includes(t.id)).sort((a, b) => a.label.localeCompare(b.label, "nb")), away = body.data.filter(t => CITIZEN_ELSEWHERE.includes(t.id)).sort((a, b) => a.label.localeCompare(b.label, "nb"));
+  const at = "arbeidsbenk/innbygger/", body = await everyRow("/service-types"), rows = body.data.filter(citizenDraftFor).sort((a, b) => a.label.localeCompare(b.label, "nb")), away = body.data.filter(t => CITIZEN_ELSEWHERE.includes(t.id)).sort((a, b) => a.label.localeCompare(b.label, "nb"));
   if (movedOn()) return;
   const input = el("input", { type: "search", id: "wb-tjeneste", class: "wb-field", autocomplete: "off" }), count = el("p", { role: "status", class: "soft" }), list = el("ul", { class: "list" });
   const item = t => { const b = citizenRight(t)[0]; return el("li", {}, link(at + enc(t.id), t.label), el("div", { class: "soft" }, (t.recipients ? "For: " + lowerFirst(t.recipients) + " · " : "") + docName(b.document_title, b.document_short_title) + " " + sectionHead(b.section_number))); };
@@ -211,7 +208,7 @@ async function citizenHome(says) {
 async function citizenBench(id) {
   const movedOn = pageWatch();
   if (!id) return citizenHome();
-  const [body, written] = await Promise.all([everyRow("/service-types"), api("/area-texts").catch(notThere)]), service = id === "annet" ? null : body.data.find(t => t.id === id && !ofState(t) && citizenRight(t).length && !CITIZEN_ELSEWHERE.includes(id));
+  const [body, written] = await Promise.all([everyRow("/service-types"), api("/area-texts").catch(notThere)]), service = id === "annet" ? null : body.data.find(t => t.id === id && citizenDraftFor(t));
   if (movedOn()) return;
   const own = CITIZEN_OWN_RULES[id] && body.data.find(t => t.id === id); if (own) return citizenOwnRules(own, body);
   if (id !== "annet" && !service) return citizenHome("Vi fant ikke tjenesten i adressen, eller den følger andre regler. Velg en annen, eller «Et annet vedtak».");

@@ -20,6 +20,7 @@ from test_portal_reader import NODE, ROOT
 pytestmark = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
 SRC = ROOT / "site/portal/src"
 PAGE = (SRC / "workbench_citizen.js").read_text("utf-8")
+CHOICE = re.search(r"const CITIZEN_ELSEWHERE = .+?const citizenDraftLink = [^\n]+\n", (SRC / "services.js").read_text("utf-8"), re.S).group(0)   # which services the workbench has a draft for
 FOLKETRYGDLOVEN, AMENDING_ACT = "1997-02-28-19", "nl/nl-20250620-038.xml"
 WAYS = re.search(r"const workbenchWays = .+?\n}\)\(\);\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
 QUOTED = re.search(r"async function quotedRule.+?\n}\n", (SRC / "workbench_ways.js").read_text("utf-8"), re.S).group(0)
@@ -33,7 +34,7 @@ const enc = encodeURIComponent; var lowerFirst = t => t, tag = t => t, short = t
 def run(then: str, rights: list[str | tuple[str, str]] = (), service: bool | str = True):
     """What `then` gives, with `L` the page's letter, `m` a matter resting on `rights`, and `s(got, law)` what the reader has filled in."""
     shared = WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0)
-    script = STUBS + shared + QUOTED + PAGE + f"""
+    script = STUBS + shared + QUOTED + CHOICE + PAGE + f"""
       const L = citizenLetter, rules = Object.fromEntries(Object.entries(L.RULES).map(([k, all]) => [k, all.map(([id, words, lead]) => ({{ label: "Fakta", text: lead + "«" + [words].flat()[0] + "»", refs: [{{ publisher: "Lovdata", title: id, url: "https://lovdata.no/" + id, date: "24.12.2026" }}] }}))]));
       const m = {{ service: {json.dumps({"label": "Prøvetjeneste", "id": f"service_type:{service}"} if service else None)}, limits: L.limitsFor({json.dumps([dict(zip(("document_id", "section_number"), (r, "2-1") if isinstance(r, str) else r)) for r in rights])}), rules, texts: [], right: null }};
       const s = (got, law = "") => ({{ ...L.empty(), stand: "no", choice: "complain", what: "Prøvesak", got, law }});
@@ -336,7 +337,7 @@ HOME = """(async () => {
 
 def test_the_finder_finds_the_services_the_main_search_finds_and_leads_a_barnehage_to_its_own_rules():
     services = [["plass-i-sykehjem", "Plass i sykehjem"], ["hjemmet", "Helsetjenester i hjemmet og praktisk bistand"], ["barnehageplass", "Plass i barnehage"], ["stoettekontakt", "Støttekontakt"]]
-    script = STUBS + (SRC / "words.js").read_text("utf-8") + (SRC / "find.js").read_text("utf-8") + WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0) + PAGE + HOME % (json.dumps(services), json.dumps(["sykehjemsplass", "hjemmehjelp", "barnehageplass", "tøtte", "finnesikke"]))
+    script = STUBS + (SRC / "words.js").read_text("utf-8") + (SRC / "find.js").read_text("utf-8") + WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0) + CHOICE + PAGE + HOME % (json.dumps(services), json.dumps(["sykehjemsplass", "hjemmehjelp", "barnehageplass", "tøtte", "finnesikke"]))
     done = run_node(script)
     assert done.returncode == 0, done.stderr[-1500:]
     at = "arbeidsbenk/innbygger/service_type%3A"
@@ -348,7 +349,7 @@ def test_a_service_that_does_not_say_whom_it_is_for_stands_on_the_list():
     home = HOME.replace('recipients: "alle"', "recipients: null").replace("seen[q] = links(list);", "seen[q] = [links(list), words(list)];")
     assert home.count("recipients: null") == 1 and "words(list)" in home
     lower = "lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);\n"
-    script = STUBS + lower + (SRC / "words.js").read_text("utf-8") + (SRC / "find.js").read_text("utf-8") + WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0) + PAGE + home % (json.dumps([["badeplass", "Kommunal badeplass"]]), json.dumps(["", "badeplass", "null"]))
+    script = STUBS + lower + (SRC / "words.js").read_text("utf-8") + (SRC / "find.js").read_text("utf-8") + WAYS + re.search(r"const workbench = .+?\n}\)\(\);\n", (SRC / "workbench.js").read_text("utf-8"), re.S).group(0) + CHOICE + PAGE + home % (json.dumps([["badeplass", "Kommunal badeplass"]]), json.dumps(["", "badeplass", "null"]))
     done = run_node(script)
     assert done.returncode == 0, done.stderr[-1500:]
     seen = json.loads(done.stdout.split("FOUND")[1])
@@ -409,3 +410,22 @@ def test_every_kind_of_letter_can_be_written_for_another_person(way: str, words:
 
 def test_the_page_offers_the_choice_and_keeps_it_with_the_rest_of_what_the_reader_filled_in():
     assert 'tick("Jeg skriver for en annen og har fullmakt. Skriv teksten slik", () => ui.s.forOther' in PAGE and "forOther: false" in PAGE
+
+
+def test_a_service_page_links_to_the_draft_only_where_the_workbench_has_one():
+    """Issue #1628: a reader who found the service by search was never told that the portal can draft a complaint."""
+    right = {"role": "right", "in_build": True}
+    services = {
+        "plass-i-sykehjem": {"level": "kommune", "legal_basis": [right]},
+        "oekonomisk-stoenad": {"level": "kommune", "legal_basis": [{"role": "responsibility", "in_build": True}, right]},
+        "uten-rett": {"level": "kommune", "legal_basis": [{"role": "responsibility", "in_build": True}]},
+        "rett-som-mangler-i-bygget": {"level": "kommune", "legal_basis": [{"role": "right", "in_build": False}]},
+        "dagpenger": {"level": "stat", "legal_basis": [right]},
+        "barnehageplass": {"level": "kommune", "legal_basis": [right]}}
+    given = json.dumps([{"id": f"service_type:{name}", **s} for name, s in services.items()])
+    of_state = re.search(r'ofState = (t => t\.level === "stat")', (SRC / "services.js").read_text("utf-8")).group(1)
+    got = run(f"""(() => {{ globalThis.ofState = {of_state}; globalThis.el = (tag, a, ...c) => c.flat(); globalThis.link = (to, words) => to + " | " + words;
+      return {given}.map(t => citizenDraftLink(t)); }})()""")
+    words = "Fikk du nei? Få et utkast til et spørsmål eller en klage"
+    assert got == [[f"arbeidsbenk/innbygger/service_type%3A{name} | {words}"] for name in ("plass-i-sykehjem", "oekonomisk-stoenad")] + [None] * 4
+    assert "    citizenDraftLink(t)," in (SRC / "services.js").read_text("utf-8"), "the service page shows it"
