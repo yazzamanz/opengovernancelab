@@ -37,11 +37,14 @@ dev = [
   # brought by those above
   "execnet==2.1.2", "iniconfig==2.3.1", "pluggy==1.7.0", "Pygments==2.21.0",
   "owlrl==7.6.2", "html5rdf==1.2.1", "prettytable==3.19.0", "wcwidth==0.9.6", "packaging==26.4", "pyparsing==3.3.4",
+  # brought by pyshacl on Python 3.11 only; 9.0.1 because later ones bring one more package, lazy-importer, which is new and little known
+  "importlib-metadata==9.0.1; python_version < '3.12'", "zipp==4.1.2; python_version < '3.12'",
 ]
 # File source and SHACL check of the public_services connector.
 conformance = [
   "rdflib==7.6.0", "pyshacl==0.40.2",
   "owlrl==7.6.2", "html5rdf==1.2.1", "prettytable==3.19.0", "wcwidth==0.9.6", "packaging==26.4", "pyparsing==3.3.4",  # brought by pyshacl
+  "importlib-metadata==9.0.1; python_version < '3.12'", "zipp==4.1.2; python_version < '3.12'",  # as in dev
 ]
 # Optional store-benchmark extras (pinned for corpus re-timing).
 bench = [
