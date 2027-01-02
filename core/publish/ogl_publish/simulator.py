@@ -64,7 +64,7 @@ INCOME_TITLES = {group: title for group, title, _ in statebudget.GROUPS}
 # What a single number rests on. The words are the page's: a figure or an estimate that is published and linked, one reckoned from such figures, no change from today,
 # a rule of the game that no source can have, or nothing but a guess.
 RESTS_ON = {"source": "satt etter kilden", "reckoned": "regnet ut fra kilder", "today": "som i dag", "choice": "et valg i spillet", "judgement": "ingen kilde – skjønn"}
-_JSON = {"links", "shape", "series", "residents", "weight", "mature", "caught", "start", "young", "quotas", "rule", "young_next", "error", "values", "generated_by", "known", "laws", "decide", "also"}
+_JSON = {"links", "shape", "series", "residents", "weight", "mature", "caught", "start", "young", "quotas", "rule", "young_next", "error", "values", "generated_by", "known", "laws", "decide", "also", "belongs_to", "sold", "bought"}
 
 
 class Missing(ValueError):
@@ -555,11 +555,15 @@ def map_faults(lines: Iterable[Mapping[str, Any]], floor: Container[str] | None 
 
 def map_of(rows_of: Callable[[str], list[dict[str, Any]] | None]) -> dict[str, Any] | None:
     """The challenges, what may happen and what can be done, for the game on the map, or None when the build has none. Apart from ``of``: no page but the game's own needs them."""
-    rows = [{k: json.loads(v) if k in _JSON and isinstance(v, str) else v for k, v in row.items()} for row in rows_of(MAP) or []]
+    def held(name: str) -> list[dict[str, Any]]:
+        return [{k: json.loads(v) if k in _JSON and isinstance(v, str) else v for k, v in row.items()} for row in rows_of(name) or []]
+
+    rows = held(MAP)
     if not rows:
         return None
     of_kind = lambda about: sorted((r for r in rows if r["about"] == about), key=lambda r: r["shape"]["order"])  # noqa: E731
-    return {"base_year": BASE, "last_year": LAST, "effects": MAP_EFFECTS, "rests_on": RESTS_ON, "challenges": of_kind("challenge"), "happenings": of_kind("happening"), "measure_effects": MAP_MEASURE_EFFECTS, "measures": of_kind("measure"), "choices": of_kind("choice")}
+    return {"base_year": BASE, "last_year": LAST, "effects": MAP_EFFECTS, "rests_on": RESTS_ON, "challenges": of_kind("challenge"), "happenings": of_kind("happening"), "measure_effects": MAP_MEASURE_EFFECTS, "measures": of_kind("measure"), "choices": of_kind("choice"),
+            "figures": held("simulator_map_figure"), "trade": held("simulator_map_trade")}
 
 
 def of(rows_of: Callable[[str], list[dict[str, Any]] | None], budget: Mapping[str, Any] | None) -> dict[str, Any] | None:

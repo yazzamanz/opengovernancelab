@@ -12,7 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from .. import simulator, statebudget
+from .. import mapfigures, simulator, statebudget
 from ..build import Build
 from ..modeltext import REVIEW_STATUS, mark, marking_faults
 from ..rulefaults import place_key, stands_in
@@ -97,7 +97,23 @@ SIMULATOR_MAP = Table(
              Column("known", "json", nullable=False, description="what is known, each with links and passages, the source's own words"),
              Column("laws", "json", nullable=False, description="as in simulator_event. A law whose words no longer stand there is left out and named in the build's notes"),
              Column("written_on", nullable=False), EDITED_ON, Column("generated_by", "json", nullable=False), Column("review_status", nullable=False), Column("mark", nullable=False)))
-TABLES = (SIMULATOR_FIGURE, SIMULATOR_PEOPLE, SIMULATOR_EARLIER, SIMULATOR_FISH, SIMULATOR_ASSUMPTION, SIMULATOR_PLAN, SIMULATOR_EVENT, SIMULATOR_FLOOR, SIMULATOR_MAP)
+SIMULATOR_MAP_FIGURE = Table(
+    name=mapfigures.FIGURE, sources=(INPUT, SSB),
+    description="A measured figure the game on the map shows or starts from, beside those in simulator_figure. Read from a source, or this project's arithmetic on figures that were. Never an assumption.",
+    key=("key",),
+    columns=(Column("key", nullable=False), Column("title", nullable=False), Column("value", "real", description="null when there is only a series"), Column("unit", nullable=False), Column("year", "integer", nullable=False, description="of the value, or the last year of the series"),
+             Column("kind", nullable=False, description="read or reckoned"), Column("how", description="how it is reckoned; null for a figure as the source has it"),
+             Column("belongs_to", "json", nullable=False, description="keys of the challenges, measures and choices in simulator_map it says something about"),
+             Column("publisher", nullable=False), Column("links", "json", nullable=False, description="words and url, one or more"), Column("note"), Column("series", "json", description="year and figure, where there are several"),
+             Column("read_on", description="the day a person or a model read the page; null for SSB, whose day is the input's")))
+SIMULATOR_MAP_TRADE = Table(
+    name=mapfigures.TRADE, sources=(SSB,),
+    description="Norway's trade in goods in one year, in billions of kroner, for the lines on the map: with each country, with the rest of each part of the world, and what each county sold. SSB's figures, added up in fifteen groups.",
+    key=("id",),
+    columns=(Column("id", nullable=False), Column("kind", nullable=False, description="country, rest (a part of the world without the countries shown by themselves) or county (exports from the mainland)"), Column("place", nullable=False, description="SSB's code"), Column("title", nullable=False),
+             Column("year", "integer", nullable=False), Column("sold", "json", nullable=False, description="billions for each group of goods; for a county SSB's own groups, by name, and null where SSB gives no figure"), Column("bought", "json", description="null for a county: SSB does not say what each buys"),
+             Column("how", description="how it is reckoned; null for a figure as the source has it"), Column("links", "json", nullable=False)))
+TABLES = (SIMULATOR_FIGURE, SIMULATOR_PEOPLE, SIMULATOR_EARLIER, SIMULATOR_FISH, SIMULATOR_ASSUMPTION, SIMULATOR_PLAN, SIMULATOR_EVENT, SIMULATOR_FLOOR, SIMULATOR_MAP, SIMULATOR_MAP_FIGURE, SIMULATOR_MAP_TRADE)
 
 
 def _unknown_acts(build: Build, rows: list[dict[str, Any]]) -> list[tuple[str, str]]:
@@ -143,10 +159,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("simulator: every need has its law, every project what speaks against it, every law its proposed words, and nothing on top is said to meet a need", not_whole)
     not_traced = simulator.map_faults(on_map, {line.get("key") for line in floor if line.get("about") == "project"})
     build.check_none("simulator: every challenge, happening and measure on the map says what is known with the source's words, what speaks for and against each way, and where every number comes from", not_traced)
-    if wrong or not_whole or not_traced or any(marking_faults(a) for a in [*lines, *plans, *events, *floor, *on_map]):
+    not_quoted = mapfigures.held_faults(held, on_map) if on_map else []
+    build.check_none("simulator: every figure for the map that was read by hand is quoted among what is known in the game", not_quoted)
+    if wrong or not_whole or not_traced or not_quoted or any(marking_faults(a) for a in [*lines, *plans, *events, *floor, *on_map]):
         return
     build.check_none("simulator: every act a row names is a document in the build", _unknown_acts(build, [*events, *floor, *on_map]))
-    records = [r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if '"simulation_' in line for r in (json.loads(line),)]
+    records = [r for line in Path(build.input(SSB).path).read_text("utf-8").splitlines() if '"simulation_' in line or '"map_' in line for r in (json.loads(line),)]
     try:
         budget = simulator.budget_of(statebudget.of(build.rows(statebudget.TABLE)) if statebudget.TABLE in build.tables else None)
         figures, people, earlier = simulator.figure_rows(records, held, budget), simulator.people_rows(records), simulator.earlier_rows(records)
@@ -178,9 +196,21 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(replace(SIMULATOR_MAP, sources=sources_of(build, SIMULATOR_MAP, simulator.MAP)),
               [{**{k: r[k] for k in ("id", "about", "key", "title", "text", "gains", "against", "shape", "known", "written_on", "generated_by", "review_status")}, "edited_on": r.get("edited_on"),
                 "laws": touched[r["id"]], "mark": mark("proposal", r["generated_by"], r["written_on"], r.get("edited_on"))} for r in on_map])
+    on_map_figures: list[dict[str, Any]] = []
+    lacks: list[str] = []
+    if on_map:
+        kommuner = [r for r in build.rows("kommune_population") if r["group_id"] == mapfigures.KOMMUNE_WORKING] if "kommune_population" in build.tables else []
+        trade, lacks = mapfigures.trade_rows(records)
+        on_map_figures, not_there = mapfigures.figure_rows(records, held, people, figures, trade, kommuner)
+        lacks += not_there
+        build.add(replace(SIMULATOR_MAP_FIGURE, sources=(INPUT, SSB, *(build.tables["kommune_population"].sources if kommuner else ()))), on_map_figures)
+        build.add(SIMULATOR_MAP_TRADE, trade)
+        parts = {r["key"] for r in on_map}
+        build.check_none("simulator: every figure for the map has a publisher and an address, and belongs to a part of the game that is there",
+                         [f["key"] for f in on_map_figures if not (f["publisher"] and f["links"] and all(link["words"] and link["url"] for link in f["links"]) and f["belongs_to"] and parts.issuperset(f["belongs_to"]))])
     for table, said in ((simulator.ASSUMPTION, simulator.assumed_by), (simulator.PLAN, lambda *by: mark("proposal", *by)), (simulator.EVENT, lambda *by: mark("proposal", *by)), (simulator.FLOOR, lambda *by: mark("proposal", *by)), (simulator.MAP, lambda *by: mark("proposal", *by))):
         build.check_none(MARKS_HELD_BY[table], [r["id"] for r in build.rows(table) if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
                                                                                            and r["mark"] == said(r["generated_by"], r["written_on"], r["edited_on"]))])
     build.check_none("simulator: every figure has a publisher and an address", [f["key"] for f in figures if not (f["publisher"] and f["links"] and all(link["words"] and link["url"] for link in f["links"]))])
     build.check_none("simulator: no figure is both read and assumed", sorted({f["key"] for f in figures} & {v["key"] for a in lines for v in a["values"]}))
-    build.notes["simulator"] = {"made": True, "figures": len(figures), "assumed": sum(len(a["values"]) for a in lines), "fish_error": {r["stock"]: r["error"] for r in fish}, "event_laws_changed": changed, "floor_laws_changed": moved, "map_laws_changed": gone}
+    build.notes["simulator"] = {"made": True, "figures": len(figures), "assumed": sum(len(a["values"]) for a in lines), "fish_error": {r["stock"]: r["error"] for r in fish}, "event_laws_changed": changed, "floor_laws_changed": moved, "map_laws_changed": gone, "map_figures": len(on_map_figures), "map_figures_missing": lacks}

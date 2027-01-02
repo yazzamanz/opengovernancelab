@@ -48,7 +48,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, breakdown, catalogue, counts, country_figures, indicators, klass, life_events, population, production, pxweb, quality_of_life, reference, regions, service_use, simulation, state_services, together, topics, users
+from . import __version__, accounts, breakdown, catalogue, country_figures, counts, indicators, klass, life_events, map_game, population, production, pxweb, quality_of_life, reference, regions, service_use, simulation, state_services, together, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -273,7 +273,14 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     except SourceError as error:
         quality_failed = str(error)
         print(f"[figures] no quality of life in this run: {error}", file=sys.stderr)
-    records = [*lines, *staff, *ages, *country, *start, *people, *used, *power, *quality]
+    # And what the game on the map starts from beside the rest (issue #1181), on the same terms.
+    on_map, map_failed = [], None
+    try:
+        on_map = map_game.read(retrieved_at, get)
+    except SourceError as error:
+        map_failed = str(error)
+        print(f"[figures] SIM Norge on the map has no figures of its own from SSB in this run: {error}", file=sys.stderr)
+    records = [*lines, *staff, *ages, *country, *start, *people, *used, *power, *quality, *on_map]
     failures = []
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
@@ -289,6 +296,7 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
         "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages), "simulation_figures": len(start), "simulation_ages": len(people), "simulation_failed": simulation_failed,
         "service_use": len(used), "service_use_failed": use_failed, "reference_lines": len(power), "reference_failed": power_failed,
         "quality_of_life": len(quality), "quality_of_life_failed": quality_failed,
+        "map_records": len(on_map), "map_failed": map_failed,
         "licence": population.LICENCE, "outputs": {STATE_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)

@@ -43,7 +43,7 @@ def ssb_records() -> list[dict]:
     for alternative, ages in START["ages"].items():
         years = simulator.EARLIER + (2025,) if alternative == "registered" else range(simulator.BASE, simulator.LAST + 1)
         records += [{"type": "simulation_age", "alternative": None if alternative == "registered" else alternative, "age": int(age), "years": {str(y): n for y, n in zip(years, row, strict=True)}, **where} for age, row in ages.items()]
-    return records
+    return records + json.loads((ROOT / "tests" / "fixtures" / "simulator_map_figures.json").read_text("utf-8"))
 
 
 def budget_posts() -> list[dict]:

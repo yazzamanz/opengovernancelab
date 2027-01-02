@@ -113,6 +113,7 @@ NOT_NAMED = {
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
     ("state_budget_post", "post_group"): "the same kind of expense, for Lovlab and the simulators that read the shared file",
+    ("simulator_map_figure", "belongs_to"): "which part of the game on the map a figure stands beside; its pages come in the last parts of issue #1181",
     **{("simulator_people", name): "SIM Norge's model gets it by year and age in one list; the page shows the people it gives" for name in ("lives_on", "without_moves")},
     ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
     ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,

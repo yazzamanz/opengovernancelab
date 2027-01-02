@@ -44,7 +44,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_use.json      the users of eleven public services by age, what one costs, and the hours worked since 1970; only when the build has them
     data/quality_of_life.json  how people say they are doing: SSB's figure for every measure, group and year, with the number who answered; only when the build has them
     data/simulator.json        what SIM Norge starts from: figures with their sources, and every assumption an AI wrote; only when the build has it
-    data/simulator_map.json    the challenges and the happenings in SIM Norge on the map, an AI model's, with the sources of what is known; only when the build has them
+    data/simulator_map.json    the challenges and the happenings in SIM Norge on the map, an AI model's, with the sources of what is known, and the measured figures and the trade it starts from; only when the build has them
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/kommune_local/<code>.json  one kommune's forms by service, as Regel-IDE found them, its regulations as Norsk Lovtidend announced them, and the pages where a model found a service
     data/service_pages/<slug>.json  the pages on the kommuner's own websites a model found one service on; only for those that have any
@@ -133,6 +133,7 @@ from . import (  # one to a line, in alphabetical order (issue #620)
     consequence,
     earlierlaw,
     english,
+    mapfigures,
     ministry,
     outsidelinks,
     plainpages,
@@ -1053,7 +1054,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"reference_series": provenance(*api.REFERENCE_TABLES)} if reference else {}),
                        **({"quality_of_life": provenance(qualityoflife.TABLE)} if quality else {}),
                        **({"simulator": provenance(*api.SIMULATOR_TABLES)} if simulated else {}),
-                       **({"simulator_map": provenance(simulator.MAP)} if on_map else {}),
+                       **({"simulator_map": provenance(simulator.MAP, mapfigures.FIGURE, mapfigures.TRADE)} if on_map else {}),
                        **({"simplification": provenance(*(t for t in ("simplification_finding", "simplification_sign", "simplification_rule_proposal") if api._has_table(db, t)))} if api._has_table(db, "simplification_finding") else {}),
                        **({"lab_cases": provenance("lab_case", "lab_case_section", "section", "document")} if api._has_table(db, "lab_case") else {}),
                        **({"scenario_laws": provenance("scenario_choice", "scenario_law", "section", "document")} if api._has_table(db, "scenario_choice") else {}),
