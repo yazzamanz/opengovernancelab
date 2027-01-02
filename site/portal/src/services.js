@@ -326,6 +326,12 @@ function groupingBlock(t) {
   return g && kiMarked(g) ? el("section", { class: "group" }, el("h2", { class: "small" }, "Slik har vi gruppert tjenestene"), el("p", {}, g.text_nb),
     el("p", {}, typesByAi([{ generated_by: g.generated_by, drafted: g.written_on }]))) : null;
 }
+// Services that are themselves a step in a case, or whose complaints follow rules of their own. They are left out of the list, and the page says so.
+const CITIZEN_ELSEWHERE = ["service_type:klage-paa-vedtak", "service_type:klage-paa-karakter", "service_type:partsinnsyn", "service_type:innsyn-i-egne-personopplysninger", "service_type:valg-av-og-fritak-for-meddommere", "service_type:forhaandskonferanse-i-byggesak", "service_type:vitnemaal-og-foering-av-fravaer", "service_type:trygt-og-godt-skolemiljoe", "service_type:barnehageplass", "service_type:tannhelsetjeneste"];
+const citizenRight = t => t.legal_basis.filter(b => b.role === "right" && b.in_build);
+// The services the workbench for citizens has a draft for. Here and not in workbench_citizen.js, which is fetched later: the service's own page links to it by the same rule (issue #1628).
+const citizenDraftFor = t => !ofState(t) && citizenRight(t).length > 0 && !CITIZEN_ELSEWHERE.includes(t.id);
+const citizenDraftLink = t => citizenDraftFor(t) ? el("p", {}, link("arbeidsbenk/innbygger/" + enc(t.id), "Fikk du nei? Få et utkast til et spørsmål eller en klage")) : null;
 async function serviceTypeView(id) {
   const movedOn = pageWatch();
   const body = await api("/service-types/" + enc(id));
@@ -361,6 +367,7 @@ async function serviceTypeView(id) {
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     ours ? typeDescription(t.description) : purposeBlock(t),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
+    citizenDraftLink(t),
     t.state ? stateBlock(t) : null,
     t.result && t.kommune_sites && t.kommune_sites.reading !== "in" ? el("p", {}, el("strong", {}, "Resultat: "), t.result) : null,
     t.part_of ? el("p", {}, "En del av ", servicesNamed([t.part_of]), ".") : null,
