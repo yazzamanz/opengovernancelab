@@ -124,3 +124,4 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-31-third-reading-kommune-faults.md](lab/2026-12-31-third-reading-kommune-faults.md) | lab | proposed | 2026-12-31 | issue #744 |
 | [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271; PR #444 |
 | [docs/notes/2026-12-28-rebuilding-the-workbenches.md](notes/2026-12-28-rebuilding-the-workbenches.md) | notes | draft | 2026-12-28 | issues #160, #161, #162, #163, #166, #647, #753, #756, #851, #913; PRs #475, #929, #948, #991 |
+| [docs/notes/2027-01-02-going-back.md](notes/2027-01-02-going-back.md) | notes | draft | 2027-01-02 | PRs #1633 |

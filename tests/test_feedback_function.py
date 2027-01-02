@@ -115,6 +115,17 @@ def test_what_is_refused_and_what_the_reader_is_told(tmp_path, case, status, wor
         assert got["sent"] == []                                                   # nothing went to GitHub
 
 
+def test_only_so_many_reports_an_hour_become_issues(tmp_path):
+    full, room, earlier = run(tmp_path, [{"report": GOOD, "newest": 50}, {"report": GOOD, "newest": 49}, {"report": GOOD, "newest": 50, "minutesAgo": 61}])
+    assert full["status"] == 429 and "om en time" in full["body"]["error"] and full["sent"] == []
+    assert [room["status"], earlier["status"]] == [201, 201] and len(room["sent"]) == len(earlier["sent"]) == 1
+
+
+def test_one_place_can_send_only_so_often():
+    source = (ROOT / "netlify/functions/feedback.mjs").read_text("utf-8")
+    assert 'rateLimit: { windowLimit: 10, windowSize: 180, aggregateBy: ["ip", "domain"] }' in source
+
+
 def test_an_unknown_kind_is_other_and_the_repository_can_be_named(tmp_path):
     other, named, odd = run(tmp_path, [{"report": {**GOOD, "kind": "noe annet"}}, {"report": GOOD, "repo": "someone/else-repo"},
                                        {"report": GOOD, "repo": "https://evil.example/x"}])

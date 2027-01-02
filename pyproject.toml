@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,25 +10,42 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Open Governance Lab" }]
+# Every package has one exact version, also those the others bring with them, so that the build never takes in a new version nobody has looked at
+# (tests/test_packaging.py holds it). To move to newer ones: change the numbers in a pull request of its own, to versions that have been out for two weeks.
 dependencies = [
-  "beautifulsoup4>=4.12",
+  "beautifulsoup4==4.15.0",
   # Only for core/connectors/kudos (issue #574): it reads the PDFs of the government's bills in the order the text was set, which Kudos'
   # plain text does not keep. The extra crypto is for the files that are encrypted with an empty password and allow copying.
-  "pypdf[crypto]>=7.4,<8",
-  "lxml>=5.0",
-  "PyYAML>=6.0",
+  "pypdf[crypto]==7.4.2",
+  "lxml==6.2.1",
+  "PyYAML==6.0.5",
+  # brought by those above
+  "soupsieve==4.1.6; python_full_version >= '3.11.5'",
+  "typing_extensions==4.16.0",
+  "cryptography==51.0.1",
+  "cffi==2.1.1",
+  "pycparser==3.12",
 ]
 
 [project.optional-dependencies]
 # law_graph_agent pytest + SHACL gate (tests.yml installs .[dev]).
 dev = [
-  "pytest>=8.0",
-  "pytest-xdist>=3.6",
-  "pyshacl>=0.26",
-  "rdflib>=7.0",
+  "pytest==9.2.0",
+  "pytest-xdist==3.9.0",
+  "pyshacl==0.40.2",
+  "rdflib==7.6.0",
+  # brought by those above
+  "execnet==2.1.2", "iniconfig==2.3.1", "pluggy==1.7.0", "Pygments==2.21.0",
+  "owlrl==7.6.2", "html5rdf==1.2.1", "prettytable==3.19.0", "wcwidth==0.9.6", "packaging==26.4", "pyparsing==3.3.4",
+  # brought by pyshacl on Python 3.11 only; 9.0.1 because later ones bring one more package, lazy-importer, which is new and little known
+  "importlib-metadata==9.0.1; python_version < '3.12'", "zipp==4.1.2; python_version < '3.12'",
 ]
 # File source and SHACL check of the public_services connector.
-conformance = ["rdflib>=7.0", "pyshacl>=0.26"]
+conformance = [
+  "rdflib==7.6.0", "pyshacl==0.40.2",
+  "owlrl==7.6.2", "html5rdf==1.2.1", "prettytable==3.19.0", "wcwidth==0.9.6", "packaging==26.4", "pyparsing==3.3.4",  # brought by pyshacl
+  "importlib-metadata==9.0.1; python_version < '3.12'", "zipp==4.1.2; python_version < '3.12'",  # as in dev
+]
 # Optional store-benchmark extras (pinned for corpus re-timing).
 bench = [
   "pyoxigraph==0.5.14",

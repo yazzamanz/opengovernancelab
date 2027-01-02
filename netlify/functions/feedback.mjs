@@ -67,6 +67,8 @@ export function sourceOf(text, ownHost = "") {
   if (url.pathname === "/" && !url.search && url.hash.length < 2) return { error: "Lenken går til forsiden av et nettsted. Lenk til selve siden, dokumentet eller PDF-en." };
   return { href: url.href, official: under(host, OFFICIAL) };
 }
+// At most this many reports become issues in an hour, from everyone together. GitHub limits how much one account may write, and the account is the owner's.
+export const MOST_AN_HOUR = 50;
 const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 
 // Signs that cannot be seen: zero-width signs, direction marks and the like. They are taken out everywhere, so that a
@@ -166,12 +168,16 @@ export async function handle(request, env = process.env, fetcher = fetch, notice
   const token = env.GITHUB_FEEDBACK_TOKEN;
   if (!token) return json(503, { error: "Tjenesten for tilbakemelding er ikke satt opp." });
   const repo = /^[\w.-]+\/[\w.-]+$/.test(env.FEEDBACK_REPO || "") ? env.FEEDBACK_REPO : DEFAULT_REPO;
+  const headers = { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "portal-feedback", "x-github-api-version": "2022-11-28" };
   let answer;
   try {
+    const newest = await fetcher(`https://api.github.com/repos/${repo}/issues?labels=feedback&state=all&sort=created&direction=desc&per_page=${MOST_AN_HOUR}`, { headers });
+    if (!newest.ok) return json(502, { error: "GitHub tok ikke imot meldingen. Prøv igjen senere." });
+    const lastHour = (await newest.json()).filter(one => Date.now() - new Date(one.created_at) < 3600000);
+    if (lastHour.length >= MOST_AN_HOUR) return json(429, { error: "Vi har fått svært mange meldinger den siste timen. Prøv igjen om en time." });
     answer = await fetcher(`https://api.github.com/repos/${repo}/issues`, {
       method: "POST",
-      headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json",
-                 "user-agent": "portal-feedback", "x-github-api-version": "2022-11-28" },
+      headers,
       body: JSON.stringify(issue),
     });
   } catch { return json(502, { error: "Fikk ikke kontakt med GitHub. Prøv igjen senere." }); }
@@ -187,4 +193,5 @@ export async function handle(request, env = process.env, fetcher = fetch, notice
 }
 
 export default (request, context) => handle(request, process.env, fetch, () => kitOf(process.env, context));
-export const config = { path: "/api/feedback" };
+// The limit is Netlify's own: at most 10 requests in three minutes from one place. Several people at one workplace can share an address.
+export const config = { path: "/api/feedback", rateLimit: { windowLimit: 10, windowSize: 180, aggregateBy: ["ip", "domain"] } };
