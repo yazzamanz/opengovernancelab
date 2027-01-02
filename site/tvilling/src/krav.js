@@ -167,7 +167,7 @@ function kravSurface() {
       { h: "Type", role: "kind", v: (r) => KRK[r.kind][0], wd: 170 },
       { h: "Inn eller ut", ki: 2, t: "cat", wd: 140, g: "Lover", v: (r) => none(r.ef) },
       { h: "Penger", ki: 2, t: "cat", wd: 220, g: "Økonomi", tip: "Det staten sier i lovforslaget. Ofte gjelder det hele loven, ikke bare dette kravet.", v: (r) => none(r.money) },
-      { h: "Staten skriver om pengene", t: "text", wd: 340, g: "Økonomi", v: (r) => none(r.mq) },
+      { h: "Staten skriver om pengene", t: "text", wd: 340, g: "Økonomi", v: (r) => none(r.mq && "«" + r.mq + "»") },
       { h: "Hvor fast er kravet?", ki: 1, kw: () => kiWords(...krMark("cs")) + ".", t: "cat", wd: 270, g: "Lover", v: (r) => none(r.room) },
       { h: "Hva som er annerledes", ki: 1, kw: () => kiWords(...krMark("cs")) + ".", t: "text", wd: 340, g: "Lover", v: (r) => none(r.diff) },
       { h: "Vedtatt", t: "cat", wd: 116, g: "Lover", v: (r) => none(r.year && String(r.year)) },
