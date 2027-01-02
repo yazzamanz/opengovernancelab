@@ -50,3 +50,12 @@ def test_every_package_in_a_where_folder_is_included():
 def test_every_where_folder_holds_a_package_and_is_on_the_tests_path():
     assert [folder for folder in FIND["where"] if not packages_in(folder)] == []
     assert sorted(FIND["where"]) == sorted(CONFIG["tool"]["pytest"]["ini_options"]["pythonpath"])
+
+
+def test_only_the_whole_suite_has_the_name_main_waits_for():
+    """A merge to main needs a check named pytest. A second, shorter job with that name would let a merge through while the suite runs."""
+    import yaml
+
+    jobs = [(path.name, key) for path in sorted((ROOT / ".github/workflows").glob("*.yml"))
+            for key, job in yaml.safe_load(path.read_text("utf-8"))["jobs"].items() if "pytest" in (key, job.get("name"))]
+    assert jobs == [("tests.yml", "pytest")]
