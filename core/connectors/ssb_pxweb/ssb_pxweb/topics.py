@@ -10,6 +10,9 @@ stands on are not to fail with it. A refusal (401 or 403) is not passed over.
 SSB keeps the years before a kommune got a new number under the old one. Where only the number changed, they are read there, and
 ``read_under`` on the record says which (issue #891). Four of the tables outside KOSTRA write 0, and not a mark, for a number in the years
 it was not in use; such a zero is no figure and is left out.
+
+A table by quarter (``QUARTERLY``, sick leave in 12451) is read for the last twenty quarters and kept by SSB's own code for the quarter
+(``2026K3``), unchanged. What is made of the quarters is worked out in the build, not here (issue #1525).
 """
 
 from __future__ import annotations
@@ -56,6 +59,7 @@ TABLES: dict[str, list[str]] = {
     "12282": ["KOSandlarergrsk0000"],
     "12293": ["KOSinnbbolig80aa0000"],
     "12303": ["KOSgebrebebolig0000"],
+    "12451": ["Sykefraversprosent"],   # by quarter
     "13135": ["KOSbesokbiblinnb0000", "KOSmusikkandelba0000"],
     "13472": ["SysselEtterArbste", "SysselEtterBoste"],
     "13502": ["KOSandel150000", "KOSbarnaav0000", "KOSbhglgrunnb0000", "KOSutg020000"],
@@ -74,8 +78,11 @@ SELECT: dict[str, dict[str, list[str]]] = {
     "12143": {"KOKartkap0000": ["AGD23", "56", "KG31"]},   # in per cent of gross operating income
     "12282": {"KOKaldgrsk0000": ["04"], "KOKkjoenn0000": ["0"]},   # 60 years and older
     "13472": {"NACE2007": ["00-99"], "Sektor": ["ALLE", "A+B+D+E.0-1+9"]},   # every sector, and private
+    "12451": {"Kjonn": ["0"]},   # both sexes, where the employees live
     "13701": {"Alder": ["000"], "ForetakVer": ["akt"], "Overleving": ["00"]},   # new this year, with activity
 }
+# The tables by quarter, and how many quarters are asked for: four for each of the years.
+QUARTERLY: dict[str, int] = {"12451": 4 * YEARS}
 
 
 def region_of(table: str) -> tuple[str, str]:
@@ -84,7 +91,7 @@ def region_of(table: str) -> tuple[str, str]:
 
 
 def _selection(table: str) -> dict[str, Any]:
-    return {region_of(table)[0]: "*", **SELECT.get(table, {}), "ContentsCode": TABLES[table], "Tid": f"top({YEARS})"}
+    return {region_of(table)[0]: "*", **SELECT.get(table, {}), "ContentsCode": TABLES[table], "Tid": f"top({QUARTERLY.get(table, YEARS)})"}
 
 
 def questions() -> list[tuple[str, dict[str, Any]]]:
@@ -141,7 +148,7 @@ def read(kommuner: Sequence[Mapping[str, str]], get, retrieved_at: str, earlier:
             not_read.append(table)
             continue
         updated[table] = dataset.get("updated")
-        first = min(first, *pxweb.codes(dataset, "Tid"))
+        first = min(first, *(code[:4] for code in pxweb.codes(dataset, "Tid")))   # a quarter, 2021K4, is of its year
         for codes, value in pxweb.cells(dataset):
             cell = dict(zip(dataset["id"], codes))
             region = cell[region_name]

@@ -18,10 +18,16 @@ the counts SSB does not divide by residents, and the shares of one figure in ano
 
 **The years before a kommune got a new number** are SSB's figures under the old one, where only the number changed: ``numbers_then`` names it. A
 kommune that came of a split has none for those years (issue #891).
+
+**A figure SSB gives by quarter** (sick leave, table 12451) is shown as the average of four quarters, worked out here and marked
+``own_arithmetic``: the figure for ``year`` is of the last four quarters SSB has, and each year before it of the four quarters that end in the same
+quarter that year. ``quarters`` names SSB's four quarters for ``year`` and ``period`` says them in words. A kommune without a figure for one of
+the four has no average, never one of three (issue #1525).
 """
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from statistics import quantiles
@@ -39,6 +45,8 @@ PLACES = ("lowest", "low", "middle", "high", "highest")
 LIMITS = ("tenth", "quarter", "median", "three_quarters", "nine_tenths")
 SPENT = "brukt-"   # the id of what is spent on a topic per resident
 FEES = ("vann-og-avfall",)   # paid by those who use it: the net figure says nothing of what the service costs
+QUARTER = re.compile(r"^\d{4}K[1-4]$")   # SSB's code for a quarter: 2026K3
+YEARS = 5
 
 TOPIC = Table(
     name="topic", sources=("law_graph",),
@@ -65,6 +73,8 @@ TOPIC_FIGURE = Table(
         Column("country_years", "json", nullable=False, description="year to figure for the whole country, as far back as the figure of a kommune goes"),
         Column("kommuner", "integer", nullable=False, description="how many kommuner have a figure that year, the doubtful ones not counted"),
         Column("table_updated", description="when SSB last changed the table"),
+        Column("quarters", "json", nullable=False, description="SSB's four quarters the figure for `year` is the average of, such as 2025K4 to 2026K3; empty for a figure of a whole year"),
+        Column("period", description="the same four quarters in words; empty for a figure of a whole year"),
     ))
 TOPIC_FIGURE_SIZE = Table(
     name="topic_figure_size", sources=(COSTS,),
@@ -83,7 +93,7 @@ TOPIC_FIGURE_KOMMUNE = Table(
         Column("place", description="lowest, low, middle, high or highest among kommuner of its size; no judgement"),
         Column("place_before", description="the same for the year before"),
         Column("years", "json", nullable=False, description="year to figure, as SSB has them"),
-        Column("numbers_then", "json", nullable=False, description="year to the kommune's old number, for the years SSB has the figure under that; empty when all are under today's number"),
+        Column("numbers_then", "json", nullable=False, description="year to the kommune's old number, for the years SSB has the figure under that; empty when all are under today's number. For a figure by quarter the key is the quarter, such as 2023K4"),
     ))
 TABLES = (TOPIC, TOPIC_FIGURE, TOPIC_FIGURE_SIZE, TOPIC_FIGURE_KOMMUNE)
 
@@ -112,6 +122,31 @@ def _latest(years: Mapping[str, Mapping[str, float]]) -> str | None:
     return max((year for year, v in years.items() if len(v) * 2 >= most), default=None) if most else None
 
 
+def quarter_before(quarter: str, n: int) -> str:
+    """The quarter ``n`` quarters before ``quarter``, in SSB's code."""
+    at = int(quarter[:4]) * 4 + int(quarter[5]) - 1 - n
+    return f"{at // 4}K{at % 4 + 1}"
+
+
+def windows(last: str, years: int = YEARS) -> dict[str, list[str]]:
+    """Year to the four quarters its figure is the average of: the four that end in ``last``, and the four that end in the same quarter each year before."""
+    ends = [quarter_before(last, 4 * n) for n in range(years)]
+    return {end[:4]: [quarter_before(end, n) for n in (3, 2, 1, 0)] for end in reversed(ends)}
+
+
+def averaged(given: Mapping[str, float], of: Mapping[str, Sequence[str]], decimals: int) -> dict[str, float]:
+    """The average of the four quarters of each year, for the years all four have a figure. None is made of three."""
+    return {year: round(sum(given[q] for q in quarters) / len(quarters), decimals) for year, quarters in of.items() if all(given.get(q) is not None for q in quarters)}
+
+
+def in_words(quarters: Sequence[str]) -> str:
+    """``["2025K4", ..., "2026K3"]`` as a reader says it: 4. kvartal 2025 til 3. kvartal 2026."""
+    first, last = quarters[0], quarters[-1]
+    if first[:4] == last[:4]:
+        return f"{first[5]}. til {last[5]}. kvartal {last[:4]}"
+    return f"{first[5]}. kvartal {first[:4]} til {last[5]}. kvartal {last[:4]}"
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     kommuner = {k["region_code"]: k for k in _lines(build.input(COSTS).path)}
     if not any(k.get("topics") for k in kommuner.values()):
@@ -130,7 +165,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             spent[r["region_code"]][r["function"]] = r
     figures, sizes, rows, without = [], [], [], []
 
-    def add(figure: dict[str, Any], values: dict[str, dict[str, float]], possible, country: Mapping[str, float], cell: str | None = None) -> None:
+    def add(figure: dict[str, Any], values: dict[str, dict[str, float]], possible, country: Mapping[str, float], cell: str | None = None, quarters: Mapping[str, Sequence[str]] | None = None) -> None:
         by_year: dict[str, dict[str, float]] = defaultdict(dict)
         for code, years in values.items():
             for year, value in years.items():
@@ -149,13 +184,15 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         def place(code: str, y: str) -> str | None:
             value, found = by_year.get(y, {}).get(code), limits[y].get(size.get(code, -1))
             return place_of(value, found) if value is not None and found and possible(value) else None
-        figures.append({**figure, "ordinal": len(figures), "year": year, "country": country.get(year), "country_years": dict(sorted(country.items())), "kommuner": sum(possible(v) for v in by_year[year].values())})
+        of_year = list((quarters or {}).get(year, ()))
+        figures.append({**figure, "ordinal": len(figures), "year": year, "country": country.get(year), "country_years": dict(sorted(country.items())), "kommuner": sum(possible(v) for v in by_year[year].values()),
+                        "quarters": of_year, "period": in_words(of_year) if of_year else None})
         for code, kommune in sorted(kommuner.items()):
             value, own = by_year[year].get(code), dict(sorted(values.get(code, {}).items()))
             under = ((kommune.get("topics") or {}).get("read_under") or {}).get(cell) or {}
             rows.append({"figure_id": figure["id"], "topic_id": figure["topic_id"], "region_code": code, "region_name": kommune["region_name"], "value": value,
                          "doubtful": value is not None and not possible(value), "place": place(code, year), "place_before": place(code, str(int(year) - 1)), "years": own,
-                         "numbers_then": {y: under[y] for y in own if y in under}})
+                         "numbers_then": {q: under[q] for y in own for q in (quarters[y] if quarters else (y,)) if q in under}})
 
     for f in load_figures():
         values, country = {}, dict(first["country"].get(f.cell) or {})
@@ -166,13 +203,19 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 values[code] = share(values[code], (kommune["topics"]["figures"] if kommune.get("topics") else {}).get(f.share_of) or {}, f.decimals)
         if f.share_of:
             country = share(country, first["country"].get(f.share_of) or {}, f.decimals)
+        quarters = None
+        if any(QUARTER.match(q) for given in values.values() for q in given):
+            last = _latest({q: {c: v[q] for c, v in values.items() if q in v} for q in {q for v in values.values() for q in v}})
+            quarters = windows(last) if last else {}
+            values = {code: averaged(given, quarters, f.decimals) for code, given in values.items()}
+            country = averaged(country, quarters, f.decimals)
         if f.per_residents:   # only the latest year: the build has the residents of one year
             last = _latest({y: {c: v[y] for c, v in values.items() if y in v} for y in {y for v in values.values() for y in v}})
             everyone = sum(residents.values())
             values = {code: {last: round(v[last] / residents[code] * f.per_residents, f.decimals)} for code, v in values.items() if last in v and residents.get(code)}
             country = {last: round(country[last] / everyone * f.per_residents, f.decimals)} if last in country and everyone else {}
         add({"id": f.id, "topic_id": f.topic, "label": f.label, "unit": f.unit, "decimals": f.decimals, "table_number": f.table, "contents_code": ",".join(f.contents), "choice": [f"{name}={','.join(values)}" for name, values in f.choices.items()],
-             "own_arithmetic": bool(f.per_residents or f.share_of), "divided_by": "residents" if f.per_residents else "whole" if f.share_of else None, "table_updated": first["tables_updated"].get(f.table)}, values, f.possible, country, f.cell)
+             "own_arithmetic": bool(f.per_residents or f.share_of or quarters is not None), "divided_by": "residents" if f.per_residents else "whole" if f.share_of else None, "table_updated": first["tables_updated"].get(f.table)}, values, f.possible, country, f.cell, quarters)
     for t in topics:
         if not t.functions or t.id in FEES or not spent:
             continue
