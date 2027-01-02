@@ -11,12 +11,13 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | Issue | State | Task |
 |---|---|---|
 | 1099 | free, take this FIRST: you were told on 31 December to wait for #1483, which changed the same file. It was merged the same day, so the wait is over. One new branch; change only the lines this task names | Kommune summaries: write "80 år og eldre", not "over 80 år" |
+| 1593 | free | Form owners: write the company form as Enhetsregisteret does («Avinor AS», not «Avinor as»); after 3 Jan |
+| 1638 | free | Citizen's workbench: show who decides the complaint (#996, point 1) |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
-| 1629 | free | Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1) |
-| 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
+| 1639 | free | Check that the 21 faults in the ready-made analyses are mended (#1556) |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
-| 1491 | free: the 19 rows that are left, on a new branch agent/1491-last-rows from the newest main | Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet |
+| 1491 | taken: the last rows are in pull request #1637 | Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet |
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
@@ -36,6 +37,40 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 
 **Choice made:** change the drafts and the portal's own words where SSB's group is meant. Use `edited_on` with the day you do it. Start from the newest main, since others add lines to `model_drafts.jsonl`; change only the lines that hold the words.
 
+## 1593: Form owners: write the company form as Enhetsregisteret does («Avinor AS», not «Avinor as»); after 3 Jan
+
+Some owner names of forms on /tvilling/ are written with the company form in lower case, such as «Avinor as» and «Enova sf». Enhetsregisteret writes «Avinor AS» and «Enova SF». Found by the builder of #1562 / PR #1588.
+
+The names are written in `tvilling/lists.py`. That file is reserved for the owner's machine until 3 Jan 2027, so this issue waits until then.
+
+**Done when:**
+- The company form at the end of an owner's name (AS, ASA, SF, HF, IKS, KF and the like) is written as Enhetsregisteret writes it.
+- A test holds this, using a real name from the data.
+
+**Choices made:** the names come from the forms' register in capitals, and `_from_capitals` with `SMALL_WORDS` in `core/publish/ogl_publish/tvilling/lists.py` writes them. Small words inside a name («og», «for») stay small. A company form is written large only as the last word of the name, and «as» elsewhere is left alone. Ask no outside source. The file is reserved for the owner's machine (Day Zero) until 3 January, so this task is that machine's first.
+
+`pytest -q` and `scripts/docs_lint.py` pass.
+
+## 1638: Citizen's workbench: show who decides the complaint (#996, point 1)
+
+Point 1 of #996, which waited for #984. That is merged: the build now says, per service, who decides a complaint, how long you have and where to send it (`/v1/service-types/{id}/appeal`, `data/service_appeals.json`).
+
+**What is wrong.** The citizen's workbench never names who decides the complaint. For økonomisk stønad, `#arbeidsbenk/innbygger/service_type:oekonomisk-stoenad` says «klageinstansen», while the service's own page names the body with its section. The two pages should give the same answer.
+
+**Choice made:** show the block the service's page already has, `appealBlock(id)` in `site/portal/src/appeals.js`, on the workbench when the reader has chosen to complain. Write no new rule and no new words on the law. Keep the letter's «Til:» line as it is: the complaint goes to the one who made the decision. Where the build has no answer, show nothing new. Services in `CITIZEN_ELSEWHERE` are left alone.
+
+`workbench_citizen.js` belongs to a part of the page that is fetched later, and `services.js` does not. Check where `appeals.js` stands in `site/portal/src/page.html` before you call it.
+
+**Done when**
+- the workbench for økonomisk stønad names who decides, with the section and the AI mark the block has
+- a service without an answer in the build looks as before
+- a lost request says so and can be tried again, as on the service's page
+- a test holds these, and fails without the change
+- it is looked at in a browser at 375 px
+- `pytest -q` and `scripts/docs_lint.py` pass
+
+It needs no source from outside the repository.
+
 ## 1547: The accessibility check reads text on a bar as 1:1
 
 **Do only point 2.** Point 1 is delivered (#1601).
@@ -44,36 +79,17 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 
 **Done when** the check gives about 9.5:1 for those labels, or says «not measured» instead of a fault, with a test on a small page that has such a bar. A real fault on a plain background is still found, held by a test.
 
-## 1629: Another country: the portal's name and addresses in one file, first for the build's own code (#786, step 1)
+## 1639: Check that the 21 faults in the ready-made analyses are mended (#1556)
 
-Step 1 of #786, on its own. Steps 2 and 3 stay there.
+#1556 lists 21 faults found in a reading of the 96 ready-made analyses under «Analyser». Several pull requests have mended them since (`git log --grep=1556`), but nobody has gone through the list to see that all are gone.
 
-**What is wrong.** Someone in another country who takes this over must find and change the portal's name, its address (`forvaltningstvilling.no`) and the repository's address (`yazzamanz/opengovernancelab`) in many files. `git grep -lE "forvaltningstvilling\.no|yazzamanz/opengovernancelab"` lists them.
+**What to do.** Take the 21 faults one by one. For each, read the code that makes the figure now (`site/tvilling/src/analyse*.js`) and, where you can, open the figure on https://forvaltningstvilling.no/tvilling/. Write one row per fault in `docs/lab/<date>-ready-made-analyses-checked-again.md`: mended, partly mended or still there, with the words the page shows now and the commit that changed it.
 
-**Choice made:** `core/publish/ogl_publish/address.py` already holds the portal's address. Let it read one small JSON file beside it with three fields: the portal's name, its address and the repository's address. Begin with the Python code in `core/publish/ogl_publish/`: everything there that writes one of the three reads it from the file. The pages keep their text in this pull request. Do not touch `netlify/functions/`, `netlify.toml`, `.github/workflows/`, `scripts/netlify_build.sh`, AGENTS.md, CLAUDE.md or CONTRIBUTING.md. Leave addresses in comments, tests and documents as they are. If an address is the name of a program in a request to another site (User-Agent), it reads the file too.
+**Choice made:** change no figure and no code in this task. What is still there becomes a list at the end of the note, with what to change. #1556 is then closed or cut down to that list by the operations agent.
 
-**Done when**
-- no Python file under `core/publish/ogl_publish/` writes one of the three itself, and a test holds that
-- a test builds with another name and address in the file and finds them in what is written, and none of ours
-- what the build writes today is unchanged, byte for byte, with our own file
-- `docs/adopt` says which file to change, and the contract names it if an export file is concerned
-- `pytest -q` and `scripts/docs_lint.py` pass
+Only check what the list names. Do not read all 96 again. If the live site stops your browser, work from the code and say so in the note; do not go around it.
 
-It needs no source from outside the repository.
-
-## 1525: Analyser: sick leave, centrality and value creation per kommune
-
-Analyser for the kommuner (PR 1521 and the pull requests after it) lacks three kinds of figures that would help people see what is going on. They were left out because they do not fit the connectors as they are.
-
-1. **Sick leave per kommune.** SSB table 12451 has it by quarter. The kommune topics in `core/connectors/ssb_pxweb/ssb_pxweb/topics.py` read whole years only. Needed: a way to read quarters and show the average of the last four, said in words.
-2. **How central a kommune is.** SSB's classification 128 in Klass. When it was looked up on 31 December 2026, its correspondence to kommuner went only to 2025, so the kommune numbers of today need a checked link first.
-3. **Value creation per kommune.** No open figure per kommune was found. SSB's regional accounts are by county. The theme says so today.
-
-**Done when:** each figure is in the build with its source and year, a kommune without a figure stays empty and never nought, and it can be chosen as an axis and a colour in Analyser. Each of the three can be a pull request of its own.
-
-## For whoever takes this
-
-**Take point 1 only**, sick leave. **Choice made:** the average of the last four quarters, said in words with the quarters it covers. Ask SSB slowly, one question at a time, and keep the answer as the other topics do. Points 2 and 3 stay with the project.
+**Done when** the note has 21 rows, each with its evidence, and `scripts/docs_lint.py` passes.
 
 ## 784: Another country: let the law graph take a law's address from another publisher than Lovdata
 
@@ -113,16 +129,3 @@ Written by an AI agent (Claude Opus 5.6).
 ## For whoever takes this
 
 **Choice made:** do it in this order, each as a commit: the tables that may be absent in the API and the export (`_has_table` is the pattern), then the packs optional in `build`. The first alone is a useful pull request. Say «Dette er ikke lest i denne utgaven.» on the page.
-
-## 1491: Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet
-
-Your first 25 rows are merged in #1627. Nine of your sentences were mended there after the sources were read: three said more than the source did. Look at the diff of #1627 before you begin.
-
-**What to do.** The rows are named in `LEFT_FOR_LATER` in `tests/test_kommune_brief_author.py`. Read each hit in `core/publish/drafts/model_drafts.jsonl`. Where it is our own or the model's words for a lower figure, write «kutt», «reduksjon», «lavere utgifter» or «mindre tid på …», with the amount and the year where the row has them. Words from a source stay in «» with their link. Change only the lines that hold the words, and no number, link or `passages`.
-
-**Choices made**
-- Give each changed row `edited_on` with the day you do it. Check that the table and the mark of each kind of row show it («endret av KI»), as #1627 did for the simulator. If a table has no such column, add it in the same way: the column, the mark, the hard check, the contract and a test.
-- Never say more than the source. If the row rests on a source you cannot open, keep the meaning of the sentence as it was and name the row under "not tested".
-- Take each id out of `LEFT_FOR_LATER` as you mend it. The list ends empty and is then removed.
-
-**Done when** the list is gone, the check covers every kind of row, and `pytest -q` and `scripts/docs_lint.py` pass.
