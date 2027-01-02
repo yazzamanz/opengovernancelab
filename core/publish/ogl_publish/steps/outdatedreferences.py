@@ -52,6 +52,7 @@ from lxml import html as lxml_html
 
 from law_graph_agent.kept import Kept
 
+from ..address import REPOSITORY
 from ..build import Build
 from ..tables import Column, Table
 from .euacts import _members
@@ -108,7 +109,7 @@ OUTDATED_REFERENCE_CHECK = Table(
     ))
 
 TABLES = (OUTDATED_REFERENCE, OUTDATED_REFERENCE_CHECK)
-_REPORT = re.compile(r"https://github\.com/yazzamanz/opengovernancelab/issues/\d+")
+_REPORT = re.compile(re.escape(REPOSITORY) + r"/issues/\d+")
 _CHECK_FIELDS = {"reference_id", "section_id", "cited_document_id", "answer", "source", "source_says", "report", "checked_on"}
 
 # What stands in these is not the text in force: notes, footnotes, the text of an amendment, text for later, a consolidation's own words.

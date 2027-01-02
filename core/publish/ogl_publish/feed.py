@@ -26,14 +26,15 @@ from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
-from .address import feed_site
+from .address import NAME, REPOSITORY, feed_site
 from .api import section_head
 
 ENTRIES = 200
 # A tag URI (RFC 4151) for entry ids: this project's repository on GitHub and the day the feed was first made.
-TAG = "tag:github.com,2026-12-20:yazzamanz/opengovernancelab"
-TITLE = "Forvaltningstvilling Norge: sist endrede lover og forskrifter"
-TITLE_WITH_FORMS = "Forvaltningstvilling Norge: endrede lover og forskrifter som skjemaer hviler på"
+_HOST, _, _PATH = REPOSITORY.partition("://")[2].partition("/")
+TAG = f"tag:{_HOST},2026-12-20:{_PATH}"
+TITLE = f"{NAME}: sist endrede lover og forskrifter"
+TITLE_WITH_FORMS = f"{NAME}: endrede lover og forskrifter som skjemaer hviler på"
 KIND = {"law": "Lov", "forskrift": "Forskrift"}
 
 
@@ -101,7 +102,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         f"  <link rel=\"self\" type=\"application/atom+xml\" href={quoteattr(f'{site}/feed/{name}')}/>",
         f"  <link rel=\"alternate\" type=\"text/html\" href={quoteattr(f'{site}/#changes')}/>",
         f"  <updated>{newest}T00:00:00Z</updated>",
-        "  <author><name>Forvaltningstvilling Norge</name></author>",
+        f"  <author><name>{escape(NAME)}</name></author>",
         "  <rights>" + escape("Lovdata: Norsk lisens for offentlige data (NLOD 2.0)."
                               + (" Brønnøysundregistrene, Oppgaveregisteret: åpne dokumenter fra et offentlig organ (offentleglova § 7)." if with_forms else "")) + "</rights>",
     ]

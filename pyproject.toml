@@ -57,6 +57,7 @@ where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core
 include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "lexifina*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "udir*", "bufdir*", "domstol*", "kudos*", "eurlex*", "altinn_resources*", "kor*", "kartverket*", "hazard_map*", "tvilling_pack*", "kommune_outlook*", "reference_series*", "ogl_ontology*", "ogl_publish*"]
 
 [tool.setuptools.package-data]
+ogl_publish = ["address.json"]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 lexifina = ["*.json"]
 public_services = ["reference/*.json", "reference/*.ttl"]

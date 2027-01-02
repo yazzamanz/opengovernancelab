@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import english
+from ..address import NAME
 from ..portal import served, split
 from . import bodies, country, demands, kommuner, lifeevents, lists, maps, marks, money, occupations, rules, simpler, texts, topics
 from .common import Files, Source, TvillingError
@@ -100,7 +101,7 @@ def write(out: Path, site: Path, portal_site: Path, pack_folder: Path | None = N
     demands.write(files, source)
     missing = pack.missing()
     if not simpler.write(files, source):
-        missing.append({"file": simpler.FILE, "what": "Forenkling: hvor reglene kan bli enklere", "source": "Forvaltningstvilling Norge", "why": None})
+        missing.append({"file": simpler.FILE, "what": "Forenkling: hvor reglene kan bli enklere", "source": NAME, "why": None})
     if not country.write(files, source):
         missing.append({"file": country.FILE, "what": "Landet: hvordan det går med folk, penger, natur og tjenester, år for år", "source": "SSB", "why": None})
     if not maps.write_map(files, source, bydeler.get("shapes", {})):

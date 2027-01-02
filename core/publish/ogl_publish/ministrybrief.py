@@ -12,13 +12,14 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from typing import Any
 
 from . import ssbexact
+from .address import NAME
 from .kommunebrief import NBSP, STATBANK, Figure, amount, number
 from .ministry import LINES, MAIN, RIGHT, landing_of
 
 KIND = "ministry_brief"
 MORE = ("ideas",)
 FEWEST_IDEAS = 2
-OWN = "Forvaltningstvilling Norge"
+OWN = NAME
 BUDGET = "statsbudsjettet"   # a chapter and the sum of them all are one source
 AHEAD = "14740"   # SSB's projection of the residents by age
 
