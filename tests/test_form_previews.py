@@ -177,6 +177,8 @@ def test_the_route_the_files_and_the_reader_give_the_same(tmp_path: Path):
     assert json.loads((dist / "data/form_preview/altinn-app-nfk-klage.json").read_text("utf-8")) == one["data"]
     assert json.loads((dist / "data/build.json").read_text("utf-8"))["has_form_previews"] is True
     assert "X-Frame-Options: SAMEORIGIN" in (dist / "_headers").read_text("utf-8")   # the pop-up shows a demo of this site in a frame, and no other site may
+    [policy] = [line for line in (dist / "_headers").read_text("utf-8").splitlines() if line.startswith("  Content-Security-Policy: ")]
+    assert "script-src 'self' 'unsafe-inline';" in policy and "object-src 'none'" in policy and "*" not in policy   # no script from, and no request to, a site nobody has named
     assert api.answer("GET", "/v1/form-previews/altinn-app:nfk:annen", "")[0] == 404
     if NODE is None:
         pytest.skip("node is not here: the reader is not run")

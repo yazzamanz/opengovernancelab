@@ -163,7 +163,15 @@ WORD = re.compile(r"\w+", re.UNICODE)
 # would be most of the index. The page says so when such a word is searched for.
 TOO_COMMON = 12_000
 
-HEADERS = """/*
+# What a page may load and where it may send (Content-Security-Policy). The pages are single files with their scripts and styles inside, so those must be
+# allowed; what is refused is a script from another site and a request to one. RUM is where Netlify's own speed measurement, which the owner has on, sends.
+RUM = "https://ingesteer.services-prod.nsvcs.net"
+POLICY = "; ".join((
+    "default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",
+    f"connect-src 'self' {RUM}", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"))
+HEADERS = f"""/*
+  Content-Security-Policy: {POLICY}
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: SAMEORIGIN

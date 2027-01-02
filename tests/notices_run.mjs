@@ -27,7 +27,7 @@ function world() {
   w.record = async () => (await w.store.get(keyOf(await w.token())))?.value;
   w.report = async (more, notices = async () => w) => {
     const sent = [], request = new Request(SITE + "/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "forslag", message: "Vis planene våre også.", ...more }) });
-    const answer = await feedback(request, { GITHUB_FEEDBACK_TOKEN: "t" }, async (url, init) => { sent.push(init.body); return { ok: true, status: 201, json: async () => ({ number: 7, html_url: "https://github.com/o/r/issues/7" }) }; }, notices);
+    const answer = await feedback(request, { GITHUB_FEEDBACK_TOKEN: "t" }, async (url, init) => { if (!init.method) return { ok: true, status: 200, json: async () => [] }; sent.push(init.body); return { ok: true, status: 201, json: async () => ({ number: 7, html_url: "https://github.com/o/r/issues/7" }) }; }, notices);
     return { status: answer.status, body: await answer.json(), sent };
   };
   w.page = async (fields, token) => {

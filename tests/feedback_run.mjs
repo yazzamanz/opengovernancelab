@@ -7,6 +7,11 @@ import { handle, issueFor } from "../netlify/functions/feedback.mjs";
 for (const one of JSON.parse(readFileSync(process.argv[2], "utf8"))) {
   const sent = [];
   const github = async (url, init) => {
+    if (!init.method) {   // the function looks at the newest reports before it writes one
+      if (one.github === "down") throw new Error("down");
+      const at = new Date(Date.now() - (one.minutesAgo ?? 5) * 60000).toISOString();
+      return { ok: one.github !== "refuses", status: one.github === "refuses" ? 403 : 200, json: async () => Array.from({ length: one.newest ?? 0 }, () => ({ created_at: at })) };
+    }
     sent.push({ url, authorization: init.headers.authorization, body: JSON.parse(init.body) });
     if (one.github === "down") throw new Error("down");
     if (one.github === "refuses") return { ok: false, status: 403, json: async () => ({ message: "secret detail from GitHub" }) };
