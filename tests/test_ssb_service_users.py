@@ -39,11 +39,12 @@ class FakeSsb:
         table = parsed.path.split("/tables/")[1].split("/")[0]
         query = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
         five = table in ("12143", "12051", "11906", "12905", *topics.TABLES)
-        assert query["Tid"] in (("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and "*" in (query.get(users.REGION), query.get("Region"))
+        quarters = topics.QUARTERLY.get(table)   # a table by quarter answers with quarters
+        assert query["Tid"] in ((f"top({quarters})",) if quarters else ("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and "*" in (query.get(users.REGION), query.get("Region"))
         region = users.REGION if users.REGION in query else "Region"   # what the tables outside KOSTRA call it
         other_names = [n for n in query if n not in (region, "ContentsCode", "Tid")]
         dims = {region: [topics.region_of(table)[1] if r == users.NATIONAL else r for r in self.regions] if region == "Region" else self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
-                "ContentsCode": query["ContentsCode"].split(","), "Tid": ["2024", "2025"] if query["Tid"] == "top(5)" else ["2025"]}
+                "ContentsCode": query["ContentsCode"].split(","), "Tid": [f"{y}K{q}" for y in (2024, 2025, 2026) for q in (1, 2, 3, 4)][:-1] if quarters else ["2024", "2025"] if query["Tid"] == "top(5)" else ["2025"]}
         names = list(dims)
         values, status = [], {}
         for position, key in enumerate(product(*dims.values())):

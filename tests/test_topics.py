@@ -110,7 +110,7 @@ class InUse(FakeSsb):
         region, _ = connector.region_of(table)
         for position, (codes, _) in enumerate(pxweb.cells(answer)):
             cell = dict(zip(answer["id"], codes))
-            if (cell[region], cell["Tid"]) in (("3101", "2024"), ("0101", "2025")):
+            if (cell[region], cell["Tid"][:4]) in (("3101", "2024"), ("0101", "2025")):   # a quarter, 2024K3, is of its year
                 answer["value"][position] = 0 if table == "06445" else None
         return answer
 
@@ -128,7 +128,7 @@ def test_the_years_before_a_new_number_are_read_under_the_old_one_and_a_zero_for
 @pytest.mark.parametrize("how", ["split", "merger"])
 def test_a_kommune_that_came_of_a_split_or_a_merger_has_no_figure_from_before_and_no_zero(how: str):
     _, halden = connector.read(KOMMUNER, InUse(), "x", {"3101": [{**HALDEN[0], "how": how}]})[0]
-    assert halden["read_under"] == {} and all(set(years) == {"2025"} for years in halden["figures"].values()) and set(halden["figures"]) == connector.expected()
+    assert halden["read_under"] == {} and all(min(years) >= "2025" for years in halden["figures"].values()) and set(halden["figures"]) == connector.expected()
 
 
 def test_a_real_zero_under_the_number_in_use_is_kept():
@@ -412,3 +412,71 @@ def test_no_theme_is_said_to_have_the_most_when_others_have_as_many():
                     + "const at = (...n) => mostWords(n.map((n, i) => ({ t: { label: 'T' + i }, n })));\nconsole.log(JSON.stringify([at(), at(2, 1), at(1, 1, 1, 1), at(3, 2, 1, 1), at(5, 4, 3, 1), at(3, 3, 1, 1, 1)]));")
     assert done.returncode == 0, done.stderr[-500:]
     assert json.loads(done.stdout) == ["", "Det gjelder t0 (2) og t1 (1). ", "De er spredt på 4 temaer. ", "Flest gjelder t0 (3) og t1 (2). ", "Flest gjelder t0 (5), t1 (4) og t2 (3). ", "Flest gjelder t0 (3) og t1 (3). "]
+
+
+# --- sick leave, by quarter (issue #1525) ------------------------------------------------------------------------
+
+SICK = "12451:Sykefraversprosent:0"
+EIGHT = [f"{y}K{q}" for y in (2023, 2024, 2025) for q in (1, 2, 3, 4)][3:11]   # 2023K4 to 2025K3
+
+
+def test_the_four_quarters_of_a_year_end_in_the_last_quarter_ssb_has_and_are_said_in_words():
+    assert topics.windows("2026K3", 2) == {"2025": ["2024K4", "2025K1", "2025K2", "2025K3"], "2026": ["2025K4", "2026K1", "2026K2", "2026K3"]}
+    assert topics.windows("2026K4", 1) == {"2026": ["2026K1", "2026K2", "2026K3", "2026K4"]}
+    assert topics.in_words(["2025K4", "2026K1", "2026K2", "2026K3"]) == "4. kvartal 2025 til 3. kvartal 2026"
+    assert topics.in_words(["2026K1", "2026K2", "2026K3", "2026K4"]) == "1. til 4. kvartal 2026"
+
+
+def test_an_average_needs_all_four_quarters_and_is_never_made_of_three():
+    quarters = topics.windows("2025K3", 2)
+    given = {q: 5.0 + i for i, q in enumerate(EIGHT)}
+    assert topics.averaged(given, quarters, 1) == {"2024": 6.5, "2025": 10.5}
+    assert topics.averaged({**given, "2025K2": None}, quarters, 1) == {"2024": 6.5} == topics.averaged({q: v for q, v in given.items() if q != "2025K2"}, quarters, 1)
+
+
+def sick_records(without: dict[int, str] | None = None) -> list[dict]:
+    """The thirteen, each with sick leave for eight quarters: kommune n has n per cent in each. ``without`` takes one quarter from a kommune."""
+    records = [record(n) for n in range(1, 14)]
+    for n, r in enumerate(records, 1):
+        r["topics"]["figures"][SICK] = {q: float(n) for q in EIGHT if (without or {}).get(n) != q}
+    return records
+
+
+def test_sick_leave_is_the_average_of_four_quarters_said_in_words_and_a_kommune_without_one_of_them_has_none(tmp_path: Path):
+    build = made(tmp_path, records=sick_records({4: "2025K2"}))
+    assert all(c["passed"] for c in build.checks), [c for c in build.checks if not c["passed"]]
+    figure = next(f for f in build.rows("topic_figure") if f["id"] == "sykefravaer")
+    assert (figure["year"], figure["quarters"], figure["period"]) == ("2025", ["2024K4", "2025K1", "2025K2", "2025K3"], "4. kvartal 2024 til 3. kvartal 2025")
+    assert figure["own_arithmetic"] and figure["country"] is None and figure["kommuner"] == 12
+    sick = rows(build, "sykefravaer")
+    assert sick["Prøve 7"]["value"] == 7.0 and sick["Prøve 7"]["years"] == {"2024": 7.0, "2025": 7.0}
+    assert sick["Prøve 4"]["value"] is None and sick["Prøve 4"]["years"] == {"2024": 4.0} and sick["Prøve 4"]["place"] is None   # empty, never nought
+    assert all(f["quarters"] == [] and f["period"] is None for f in build.rows("topic_figure") if f["id"] != "sykefravaer")
+
+
+@pytest.mark.parametrize("quarter, passes", [("2023K4", True), ("2024K1", False)])
+def test_a_quarter_read_under_an_old_number_is_named_by_the_quarter_and_one_after_the_change_stops_the_build(tmp_path: Path, quarter: str, passes: bool):
+    """Fyresdal got its number on 1 January 2024: 2023K4 may be read under the old one, 2024K1 may not."""
+    records = renumbered()
+    for r in records:
+        r["topics"]["figures"][SICK] = {q: 6.0 for q in EIGHT}
+    next(r for r in records if r["region_code"] == "4032")["topics"]["read_under"][SICK] = {quarter: "3823"}
+    build = made(tmp_path, records=records)
+    failed = [c for c in build.checks if not c["passed"]]
+    if passes:
+        assert failed == [] and next(r for r in build.rows("topic_figure_kommune") if r["figure_id"] == "sykefravaer" and r["region_code"] == "4032")["numbers_then"] == {quarter: "3823"}
+    else:
+        assert [c["check"] for c in failed] == ["topics: a figure from an old number is from before the change, and the kommune only changed its number"] and f"sykefravaer 4032 {quarter}" in str(failed)
+
+
+def test_the_link_to_ssb_asks_for_the_four_quarters_and_analyser_says_which_they_are():
+    from ogl_publish import ssbexact
+    from ogl_publish.tvilling.topics import quarters_note
+
+    quarters = ["2025K4", "2026K1", "2026K2", "2026K3"]
+    link = ssbexact.topic_figure("3101", "12451", "Sykefraversprosent", {"Kjonn": ["0"]}, quarters)
+    assert link["label"] == "De fire kvartalene 2025K4 til 2026K3" and link["rows"] == 4 and link["url"].endswith("valueCodes%5BTid%5D=2025K4,2026K1,2026K2,2026K3")
+    assert ssbexact.topic_figure("3101", "11791", "KOSVREGLekkVann0000", {}, ["2024", "2025"])["label"] == "Tallet de siste årene, til 2025"
+    note = quarters_note({"year": "2026", "quarters": quarters, "period": "4. kvartal 2025 til 3. kvartal 2026"})
+    assert note.startswith("Snittet av fire kvartaler") and "2026: 4. kvartal 2025 til 3. kvartal 2026." in note and "til og med 3. kvartal det året" in note
+    assert quarters_note({"year": "2025", "quarters": [], "period": None}) is None

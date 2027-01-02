@@ -492,6 +492,7 @@ function moreMeas(b2) {
         unit: f[5] || (/tusen/i.test(f[1] + f[2]) ? "" : /kr/.test(f[1]) || /kroner/i.test(f[2]) ? "kr" : ""),
         dec: f[6],
         src: ["SSB, tabell " + f[8], "https://www.ssb.no/statbank/table/" + f[8]],
+        note: f[10] || "",
         part: "fig",
         level: "k",
       },

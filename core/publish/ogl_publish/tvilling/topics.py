@@ -24,7 +24,7 @@ SHORT = {
     "startlan": "Startlån per 1 000", "introdeltakere": "Introduksjonsstønad per 1 000", "etter-introprogram": "I jobb eller skole etter introprogram",
     "introkroner": "Introordning, tusen kr per mottaker", "byggesak-tolv-uker": "Byggesak med tolvukersfrist", "byggesak-tre-uker": "Byggesak med treukersfrist",
     "dispensasjoner": "Byggesaker med dispensasjon", "planforslag": "Tid for planforslag", "byggesaksgebyr": "Gebyr for enebolig", "sysselsatte": "I arbeid, 15–74 år",
-    "arbeidsplasser": "Arbeidsplasser per 100 i arbeid", "pendling": "Reiser til jobb i en annen kommune", "privat-sektor": "Jobber i privat sektor", "nye-foretak": "Nye foretak per 1 000", "veikroner": "Vei, kr per kilometer",
+    "arbeidsplasser": "Arbeidsplasser per 100 i arbeid", "pendling": "Reiser til jobb i en annen kommune", "privat-sektor": "Jobber i privat sektor", "nye-foretak": "Nye foretak per 1 000", "sykefravaer": "Sykefravær, fire kvartaler", "veikroner": "Vei, kr per kilometer",
     "veivedlikehold": "Veipenger til vedlikehold", "sykkelvei": "Veier for syklende", "lekkasje": "Drikkevann som lekker", "vannror": "Vannrør fornyet i året",
     "avlopsror": "Avløpsrør fornyet i året", "rensekrav": "Bor med rensing under kravet", "vanngebyr": "Vanngebyr", "avlopsgebyr": "Avløpsgebyr", "avfallsgebyr": "Avfallsgebyr",
     "gjenvinning": "Avfall som gjenvinnes", "dyrka-jord": "Dyrka jord omdisponert", "planer-natur": "Nye planer for natur og klima", "byggesak-vern": "Ja til bygging i vernede områder",
@@ -62,7 +62,7 @@ SPREAD = ("tenth", "quarter", "median", "three_quarters", "nine_tenths", "kommun
 
 
 def _group(topic_id: str, figure: dict[str, Any]) -> str:
-    if topic_id == "befolkning-og-levekar" or figure["id"] == "sysselsatte":
+    if topic_id == "befolkning-og-levekar" or figure["id"] in ("sysselsatte", "sykefravaer"):
         return "Demografi"
     return "Økonomi" if figure["unit"] in ("kroner", "tusen kroner") or topic_id in ("okonomi", "arbeidsgiver") else "Tjenester"
 
@@ -112,6 +112,14 @@ def duty_counts(ministries: dict[str, Any], rules: dict[str, int]) -> tuple[dict
     return duty, [counted(first), None if more is None else counted(second), None if more is None else counted(by_model)]
 
 
+def quarters_note(f: dict[str, Any]) -> str | None:
+    """What a figure by quarter is, in words beside it: which four quarters each year's figure is the average of (issue #1525). None for a figure of a year."""
+    if not f.get("quarters"):
+        return None
+    return (f"Snittet av fire kvartaler, regnet ut her fra SSBs tall for hvert kvartal. {f['year']}: {f['period']}. Årene før: de fire kvartalene til og med "
+            f"{f['quarters'][-1][5]}. kvartal det året. En kommune som mangler tall for ett av kvartalene, har ikke noe snitt.")
+
+
 def write_table(files: Files, k: Kommuner, folk: dict[str, Any] | None) -> None:
     source = k.source
     figures_of = {code: source.read(f"kommune_topics/{code}.json")["figures"] for code in k.codes}
@@ -120,7 +128,7 @@ def write_table(files: Files, k: Kommuner, folk: dict[str, Any] | None) -> None:
         topics.append([topic["label"], [source.rules[law["id"]] for law in topic["laws"] if law["id"] in source.rules]])
         for f in topic["figures"]:
             figures.append([f["id"], SHORT.get(f["id"]) or topic["label"] + ", kr per innb.", f["label"], topic["label"], _group(topic["id"], f), UNITS.get(f["unit"], ""), f["decimals"], f["year"],
-                            f["table_number"], f["exact"].startswith("https://data.ssb.no")])
+                            f["table_number"], f["exact"].startswith("https://data.ssb.no"), quarters_note(f)])
             values.append([(figures_of[code].get(f["id"]) or {}).get("value") for code in k.codes])
     services: dict[str, tuple[int, str]] = {}
     number = lambda service_id, label: services.setdefault(service_id, (len(services), label))[0]  # noqa: E731

@@ -129,11 +129,15 @@ def topic_figure(region: str, table: str, contents: str, choice: Mapping[str, Se
     """One key figure of a topic for the last five of ``years``, the years SSB has it for: SSB answers 400 to a year the table does not have (issue #801).
     ``choice`` is the values of the table's own variables. A share has two rows a year, the part and the whole. No value is given: the reader sees several years."""
     asked = sorted(years)[-5:]
+    if all(re.match(r"^\d{4}K[1-4]$", y) for y in asked):   # the four quarters of an average (issue #1525)
+        label = f"De fire kvartalene {asked[0]} til {asked[-1]}"
+    else:
+        label = f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}"
     where = "KOKkommuneregion0000" if topic_country(contents) == COUNTRY_OF_KOMMUNER else "Region"
     cells = len(contents.split(","))
     for values in choice.values():
         cells *= len(values)
-    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked) * cells,
+    return {"label": label, "value": None, "rows": len(asked) * cells,
             "url": _address(table, [(f"valueCodes[{where}]", region), *((f"valueCodes[{name}]", ",".join(values)) for name, values in choice.items()), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
 
 
