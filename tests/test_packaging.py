@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import fnmatch
+import re
 import tomllib
+from importlib.metadata import PackageNotFoundError, requires
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,30 @@ FIND = CONFIG["tool"]["setuptools"]["packages"]["find"]
 
 def packages_in(folder: str) -> list[str]:
     return sorted(p.name for p in (ROOT / folder).iterdir() if (p / "__init__.py").is_file())
+
+
+def bare(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def test_every_package_the_build_and_the_tests_install_has_one_exact_version():
+    """Also those the named ones bring with them: otherwise a new version of one of them would be run by the next build, read by nobody."""
+    from packaging.requirements import Requirement
+
+    project = CONFIG["project"]
+    for extra in ("conformance", "dev"):
+        named = [Requirement(line) for line in project["dependencies"] + project["optional-dependencies"][extra]]
+        assert [str(one) for one in named if [s.operator for s in one.specifier] != ["=="]] == []
+        pinned, todo, unnamed = {bare(one.name) for one in named}, [(one.name, one.extras) for one in named], set()
+        while todo:
+            name, extras = todo.pop()
+            try:
+                wanted = [Requirement(line) for line in requires(name) or []]
+            except PackageNotFoundError:   # of an extra that is not installed here
+                continue
+            unnamed |= {bare(one.name) for one in wanted if (not one.marker or any(one.marker.evaluate({"extra": e}) for e in ("", *extras)))} - pinned
+        assert unnamed == set(), extra
+    assert all("==" in line for line in CONFIG["build-system"]["requires"])
 
 
 def test_every_package_in_a_where_folder_is_included():
