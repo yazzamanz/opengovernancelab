@@ -53,6 +53,38 @@ def test_a_readers_words_and_words_that_go_stale_are_left_out():
     assert found == {} and [line.split(":")[0] for line in left_out] == ["#1", "#2", "#4", "#5", "#6", "#7"]
 
 
+WISH = "Why\n\n### Ønske\n**Kart**\nFinn kommunen i et kart.\n"
+
+
+def test_a_wish_is_a_ready_issue_in_our_words_that_no_open_pull_request_names():
+    ready = {"labels": ["agent-ready"], "body": WISH}
+    rows, left_out = on_the_way.wishes(
+        [issue(1, **ready), issue(2, **ready), issue(3, **ready), issue(4, labels=["agent-ready", "priority:1-now"], body=WISH), issue(5, labels=["agent-ready", "feedback:ide"], body=WISH),
+         issue(6, labels=["agent-ready"]), issue(7, **{**ready, "labels": ["ux"]}), issue(8, author_association="NONE", **ready), issue(9, state="closed", **ready)],
+        [pull("Taken (#2)", author_association="NONE", draft=True), pull("Given up (#3)", state="closed")])
+    assert [row["issue"] for row in rows] == [4, 3, 1] and rows[0] == {"issue": 4, "title": "Kart", "text": "Finn kommunen i et kart."}
+    assert [line.split(":")[0] for line in left_out] == ["wish #5", "wish #6", "wish #8"]
+
+
+def test_the_ways_to_give_are_in_the_file_only_when_the_switch_has_an_address(tmp_path, monkeypatch):
+    out, ready = tmp_path / "on_the_way.json", [issue(1, labels=["agent-ready"], body=WISH)]
+    made = lambda: json.loads(out.read_text("utf-8")).get("giving")  # noqa: E731
+    monkeypatch.setattr(on_the_way, "SPONSORS", "")
+    on_the_way.read(out, "", answers(ready, []), NOW)
+    assert made() is None
+    monkeypatch.setattr(on_the_way, "SPONSORS", "https://github.com/sponsors/x")
+    on_the_way.read(out, "", answers(ready, []), NOW)
+    live = json.loads(out.read_text("utf-8"))
+    assert made() == {"sponsors": "https://github.com/sponsors/x", "wishes": [{"issue": 1, "title": "Kart", "text": "Finn kommunen i et kart."}]}
+    on_the_way.read(out, "https://live", answers(None, None, live), NOW)
+    assert made() == live["giving"]   # GitHub does not answer: the wishes of the live site are kept
+    on_the_way.read(out, "https://live", answers(None, None, {**live, "giving": {"wishes": [{"issue": "x"}]}}), NOW)
+    assert made()["wishes"] == []
+    monkeypatch.setattr(on_the_way, "SPONSORS", "")
+    on_the_way.read(out, "https://live", answers(None, None, live), NOW)
+    assert made() is None   # closed here is closed, whatever the live site has
+
+
 def answers(issues, pulls, live=None):
     def get(url):
         if url.startswith("https://live"):

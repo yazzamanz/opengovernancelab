@@ -199,9 +199,26 @@ function omBody(t) {
       areaAll(),
       p("Tekst KI har skrevet i verktøyene, er merket der den står. Du bestemmer hva som blir med."),
     ];
-  if (t === "bidra")
+  if (t === "bidra") {
+    // The two ways to give AI capacity (issue #1531): shown when the file from the build has them, and the whole of it stands on the page #bidra
+    const give = el("div", { hidden: "" });
+    askFile("../data/on_the_way.json").then(
+      (f) => {
+        if (!f.giving) return;
+        give.append(
+          h("Gi KI-kraft"),
+          p("Velg et ønske, og la din egen KI gjøre jobben på abonnementet ditt. Ikke del innlogging eller API-nøkkel med oss. Vi spør aldri om det."),
+          h("Gi penger til KI-kraft"),
+          p("Støtt prosjektet én gang eller hver måned. En gave kan løfte et ønske i køen, men endrer aldri fakta, funn eller konklusjoner."),
+          el("div", { class: "acts" }, out("../#bidra", "Se ønskene"), out(f.giving.sponsors, "Støtt på GitHub Sponsors")),
+        );
+        give.hidden = false;
+      },
+      () => {}, // without the file there is nothing to show, and the rest of the window stands
+    );
     return [
       p("Prosjektet blir bedre når flere bruker det, stiller spørsmål og retter opp. Du trenger ikke kunne programmere for å bidra."),
+      give,
       h("Meld fra"),
       p(
         "Har du funnet en feil, eller har du et forslag? ",
@@ -233,6 +250,7 @@ function omBody(t) {
       h("Bruk det selv"),
       p("Koden kan brukes, endres og deles, også i egne produkter, under lisensen ", out(REPO2 + "/blob/main/LICENSE", "Apache 2.0"), "."),
     ];
+  }
   return [
     p("Ta gjerne kontakt om samarbeid, foredrag, pilotprosjekter eller spørsmål om innholdet."),
     el(

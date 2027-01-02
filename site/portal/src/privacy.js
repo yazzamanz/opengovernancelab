@@ -61,6 +61,11 @@ async function privacyView() {
       "En kode laget av adressen lagres i omtrent et døgn, så ingen kan bruke skjemaet til å sende deg mange e-poster.",
       "Sier du ja til spørsmål, får den offentlige saken en etikett som viser det. Svarer du på et spørsmål, blir svaret offentlig i saken."]));
   mail.hidden = true;
+  const support = part("Hvis du gir penger",
+    el("p", {}, "Du gir på GitHub Sponsors, ikke her. GitHub tar imot betalingen etter sine egne vilkår. Vi får ikke kortnummeret ditt. Den ansvarlige for nettstedet kan se GitHub-brukernavnet ditt og beløpet hos GitHub."),
+    el("p", {}, "Du velger hos GitHub hvem andre som kan se at du gir. Vi viser bare summer, og nevner deg ikke uten at du har sagt ja."));
+  support.hidden = true;
+  onTheWayFile().then(list => { support.hidden = !(list && list.giving); });   // shown when the page "Bidra" has the way to give (issue #1531)
   // Shown only where the form offers it (issue #609): the form has the choice, and the host says that it can send mail.
   if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
@@ -100,7 +105,7 @@ async function privacyView() {
       el("p", {}, "Virker ikke skjemaet, får du en lenke som åpner meldingen din på GitHub. Lenken har teksten din i adressen. Sender du den inn der, eller bruker du et av skjemaene på GitHub, står GitHub-brukernavnet ditt offentlig i saken, og GitHubs egne vilkår gjelder."),
       el("p", {}, "Vi bruker KI-verktøy, blant annet Claude fra Anthropic, når vi leser og følger opp saker."),
       el("p", {}, "Saken blir liggende til vi sletter den. Det er ingen fast frist. Andre kan ha kopiert den før det.")),
-    mail,
+    mail, support,
     part("Slik får du noe slettet",
       items(["Det som ligger i nettleseren, sletter du selv med knappen over.",
         ["En melding: skriv i ", el("a", { href: "#feedback" }, "«Si fra»"), " hvilket saksnummer det gjelder, og at du vil ha den slettet. Er den sendt med skjemaet her på siden, kan vi ikke se hvem som sendte den. Ikke gjenta det du vil ha bort, for den nye meldingen blir også offentlig."],

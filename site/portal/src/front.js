@@ -136,10 +136,13 @@ const NOW = [
 // GitHub when the portal is built (scripts/on_the_way.py). Nothing about progress is written here, since it goes out of date.
 const ON_THE_WAY = { waiting: ["tag draft", "Venter på kontroll"], partly: ["tag draft", "Delvis lagt ut"], planned: ["tag", "Ikke bygget ennå"] };
 const issueLink = (number, words) => el("a", { href: ISSUES + number, rel: "noopener" }, words);
+async function onTheWayFile() {   // null when it could not be fetched
+  try { const r = await fetch("data/on_the_way.json"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) return await r.json(); } catch (error) { /* the page that asked says so */ }
+  return null;
+}
 async function onTheWay(place) {
   const all = el("a", { href: REPO + "/issues", rel: "noopener" }, "alle sakene på GitHub");
-  let list = null;
-  try { const r = await fetch("data/on_the_way.json"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) list = await r.json(); } catch (error) { /* said below */ }
+  const list = await onTheWayFile();
   if (!list || !list.cards.length) return place.replaceChildren(el("p", {}, "Listen kunne ikke hentes nå. Se ", all, "."));
   const live = list.cards.filter(c => c.state === "live");
   place.replaceChildren(
