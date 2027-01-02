@@ -1,0 +1,127 @@
+/* The window about the project: the sentence it rests on, and the loop it is built around (om-sloyfe.js) */
+.omb blockquote {
+  margin: 12px 0;
+  padding: 4px 0 4px 14px;
+  border-left: 3px solid var(--l3);
+  font-size: var(--t4);
+  max-width: 62ch;
+}
+.oml h4 {
+  margin: 0;
+  font-size: var(--t3);
+  font-weight: 600;
+}
+#omd .oml > ol {
+  list-style: none;
+  counter-reset: steg;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#omd .oml > ol > li {
+  counter-increment: steg;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--stage);
+  font-size: var(--t2);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+.oml li p {
+  margin: 7px 0 0;
+}
+.olh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.olh svg {
+  color: var(--l3);
+  flex: none;
+}
+.olh h4::before {
+  content: counter(steg) ". ";
+}
+.olh::after {
+  content: "→" / "";
+  margin-left: auto;
+  color: var(--soft);
+}
+.oml li:last-child .olh::after {
+  content: none;
+}
+.oml .olf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.olf::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border: 1.5px solid var(--l3);
+  border-radius: 50%;
+}
+.olf[data-far="0"]::before {
+  content: none;
+}
+.olf[data-far="1"]::before {
+  background: conic-gradient(var(--l3) 25%, transparent 0);
+}
+.olf[data-far="2"]::before {
+  background: conic-gradient(var(--l3) 50%, transparent 0);
+}
+.oml .olw {
+  margin-top: auto;
+  padding-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.oml .olr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: none;
+  margin: 10px 0;
+  padding: 7px;
+  border: 1.5px dashed var(--l3);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.olt {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tint);
+  margin-bottom: 10px;
+}
+.olt p {
+  font-size: var(--t2);
+  margin: 5px 0 0;
+}
+.olg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+.olg svg {
+  color: var(--l3);
+}
+@media (max-width: 560px) {
+  #omd .oml > ol,
+  .olg {
+    grid-template-columns: 1fr;
+  }
+  .olh::after {
+    content: "↓" / "";
+  }
+}

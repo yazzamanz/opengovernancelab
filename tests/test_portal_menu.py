@@ -71,10 +71,30 @@ def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_
                   "Også der har KI valgt ut, koblet sammen og oppsummert. KIs egne tekster og vurderinger skal være merket."):
         assert words in page and words in plain, words
     told = plain[plain.index("def _project("):].split("\n\n\n", 1)[0]
-    assert '". Ikke validert. ' in page and "29.12.2026). Ikke validert. " in told   # AGENTS.md, rule 4 (issue #844)
+    assert '". Ikke validert. ' in page and "1.1.2027). Ikke validert. " in told   # AGENTS.md, rule 4 (issue #844)
     # The owner, 26 Dec 2026: the model and the day belong in the AI mark, and nowhere else, since it reads like marketing.
     for text, mark in ((page, 'model: "Claude Opus 5.6"'), (told, "Skrevet av KI (Claude Opus 5.6, ")):
         assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
+
+
+def test_the_view_the_project_rests_on_is_said_alike_in_all_three_places():
+    """The owner, 1 Jan 2027: society owes everyone a floor, how it is built is logistics, and how high it is, is decided together."""
+    texts = [(ROOT / f).read_text("utf-8") for f in ("site/portal/src/about.js", "core/publish/ogl_publish/plainpages.py", "site/tvilling/src/om.js")]
+    for words in ("At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen.",
+                  "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om."):
+        assert all(words in text for text in texts), words
+
+
+def test_every_step_of_the_loop_says_what_there_is_what_is_missing_and_leads_somewhere():
+    loop = (ROOT / "site" / "tvilling" / "src" / "om-sloyfe.js").read_text("utf-8")
+    steps = loop[loop.index('      step(\n'):loop.index('{ class: "olr" }')].split("      step(\n")[1:]
+    assert [re.findall(r'"([^"]+)"', s)[1] for s in steps] == ["Foreslå", "Simulere", "Involvere", "Beslutte", "Iverksette", "Måle"]
+    surfaces = "".join(f.read_text("utf-8") for f in (ROOT / "site" / "tvilling" / "src").glob("*.js"))
+    for s in steps:
+        ways = re.findall(r'here\("(\w+)"', s)
+        assert ways or "out(" in s
+        assert all(f'id: "{w}"' in surfaces or f'= "{w}"' in surfaces for w in ways), ways
+    assert "er KIs vurdering." in loop   # how far each step has come is a judgement, and is said to be one
 
 
 def test_about_the_project_opens_with_open_source_in_all_three_places():

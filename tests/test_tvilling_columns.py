@@ -180,9 +180,10 @@ YEARS = {
     # the month of KS Digital's own list, and the day AI wrote the bases to build from, said until om.json is read (issue #1421)
     "vindu-innhold.js": {'"27. desember 2026"', '"22. desember 2026"',
                          '". Kilden er KS Digitals oversikt fra august 2026. Der står hva kommunen har oppgitt for opplysninger fra Skatteetaten, ikke alle systemene den har."'},
-    # what the owner has said of the project's plan, the name of a document, and when AI wrote the part about privacy
+    "om-sloyfe.js": set(),
+    # what the owner has said of the project's plan, the year of a report, the name of a document, and when AI wrote the part about privacy
     "om.js": {
-        '"31. desember 2026"', '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
+        '"1. januar 2027"', '" (2024, side 17 og 18, på engelsk)."', '"31. desember 2026"', '"28. desember 2026"', '"http://www.w3.org/2000/svg"', '"Forslaget til Digdir, mars 2026 (PDF)"',
         '"Dette er en betaversjon. Ingen jurist har kontrollert innholdet, og løsningen er ikke prøvd ut med kommuner og departementer ennå. En ferdig versjon er planlagt til andre halvår 2027."',
     },
     "lovstabel.js": {'"http://www.w3.org/2000/svg"'},

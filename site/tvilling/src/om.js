@@ -21,6 +21,40 @@ function omBody(t) {
       p(
         "Beslutninger i det offentlige treffer på tvers av fag, sektorer og forvaltningsnivåer. Oversikten er spredt på mange kilder, og få har tid til å lese alle. Kunstig intelligens gjør det mulig å lese dem samlet. Prosjektet viser hvordan teknologien kan gi folkevalgte, forvaltning og innbyggere et bedre grunnlag for å diskutere og bestemme.",
       ),
+      h("Et gulv for alle"),
+      p(
+        "Vi mener at et samfunn har ansvar for at alle har det de trenger for å leve: helse, mat, tak over hodet, energi og grunnleggende infrastruktur. Vi kaller det gulvet. Teknologi bør brukes til å sikre det på en god og effektiv måte.",
+      ),
+      el(
+        "blockquote",
+        {},
+        "At alle skal ha et gulv, er samfunnets ansvar. Hvordan vi bygger det, er logistikk og teknologi. Hvor høyt det skal være, bestemmer vi sammen.",
+      ),
+      p(
+        "Hva vi bygger oppå gulvet, og hva et godt liv er, blir vi aldri ferdige med å snakke om. Det er i den samtalen vi finner ut hvilket samfunn vi vil ha. Derfor skal alle kunne foreslå, og alle skal kunne prøve ut egne framtider i ",
+        out(old("simnorge/gulvet"), "SIM Norge"),
+        ".",
+      ),
+      h("Hva tallene ikke kan si"),
+      ul([
+        [
+          b("Modellene kan ta feil. "),
+          "De bygger på det vi vet i dag, og på antakelser. Framtiden kan bli annerledes. Derfor kan du se og endre antakelsene i SIM Norge. Modellene må stadig bli bedre, og svakhetene skal stå tydelig.",
+        ],
+        [
+          b("Hvordan folk har det, teller også. "),
+          "Vi bruker ",
+          out("https://www.ssb.no/sosiale-forhold-og-kriminalitet/levekar/statistikk/livskvalitet", "SSBs undersøkelse om livskvalitet"),
+          ", blant annet om hvor fornøyde folk er med livet, om psykisk helse og om ensomhet. Tallene gjelder grupper, aldri enkeltpersoner.",
+        ],
+        [
+          b("Folk må si selv hva de vil. "),
+          "Tall om hva folk gjør, viser ikke hva de ønsker seg. Demokrati er mer enn å levere tjenester. Det er også å diskutere hvilke mål vi skal ha. Det skriver også filosofen Daniel Innerarity i ",
+          out("https://cadmus.eui.eu/entities/publication/71c5f007-527b-52a7-af2c-f07ab7295773", "en rapport utgitt av UNESCO"),
+          " (2024, side 17 og 18, på engelsk).",
+        ],
+      ]),
+      omLoop(),
       h("Prinsipper"),
       ul([
         [b("Mennesker bestemmer. "), "KI analyserer, stiller spørsmål og foreslår. Den avgjør ingenting."],
@@ -301,7 +335,7 @@ function omOpen(t = "prosjekt") {
       ),
     ),
     box,
-    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.", t === "personvern" ? "31. desember 2026" : undefined)),
+    t === "kontakt" ? "" : el("footer", {}, kib("KI har skrevet teksten på oppdrag fra prosjekteieren.", { personvern: "31. desember 2026", prosjekt: "1. januar 2027" }[t])),
   );
   D.setAttribute("aria-labelledby", "omh");
   if (!D.open) D.showModal();
