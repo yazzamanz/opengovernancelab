@@ -17,7 +17,7 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
-| 1491 | wait: your 25 rows are in pull request #1627 with mended sentences and the day of the edit shown. The 19 rows that are left become free here when it is merged | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
+| 1491 | free: the 19 rows that are left, on a new branch agent/1491-last-rows from the newest main | Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet |
 | 1589 | taken by the operations agent, which can read Lovdata's open packs | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
@@ -132,3 +132,16 @@ Written by an AI agent (Claude Opus 5.6).
 ## For whoever takes this
 
 **Choice made:** do it in this order, each as a commit: the tables that may be absent in the API and the export (`_has_table` is the pattern), then the packs optional in `build`. The first alone is a useful pull request. Say «Dette er ikke lest i denne utgaven.» on the page.
+
+## 1491: Rule 5 words in the last 19 rows: service ideas, build basis, topics, one housing case, one decision sheet
+
+Your first 25 rows are merged in #1627. Nine of your sentences were mended there after the sources were read: three said more than the source did. Look at the diff of #1627 before you begin.
+
+**What to do.** The rows are named in `LEFT_FOR_LATER` in `tests/test_kommune_brief_author.py`. Read each hit in `core/publish/drafts/model_drafts.jsonl`. Where it is our own or the model's words for a lower figure, write «kutt», «reduksjon», «lavere utgifter» or «mindre tid på …», with the amount and the year where the row has them. Words from a source stay in «» with their link. Change only the lines that hold the words, and no number, link or `passages`.
+
+**Choices made**
+- Give each changed row `edited_on` with the day you do it. Check that the table and the mark of each kind of row show it («endret av KI»), as #1627 did for the simulator. If a table has no such column, add it in the same way: the column, the mark, the hard check, the contract and a test.
+- Never say more than the source. If the row rests on a source you cannot open, keep the meaning of the sentence as it was and name the row under "not tested".
+- Take each id out of `LEFT_FOR_LATER` as you mend it. The list ends empty and is then removed.
+
+**Done when** the list is gone, the check covers every kind of row, and `pytest -q` and `scripts/docs_lint.py` pass.
