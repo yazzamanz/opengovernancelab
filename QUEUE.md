@@ -10,25 +10,13 @@ If a task cannot be done as written, push a branch with one note, `docs/lab/<dat
 
 | Issue | State | Task |
 |---|---|---|
-| 1491 | free, take this FIRST: mend five sentences on the branch you have, agent/1491-rule5-simulator-state-demands | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
-| 1099 | free | Kommune summaries: write "80 år og eldre", not "over 80 år" |
-| 1589 | free | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
+| 1099 | free, take this FIRST: you were told on 31 December to wait for #1483, which changed the same file. It was merged the same day, so the wait is over. One new branch; change only the lines this task names | Kommune summaries: write "80 år og eldre", not "over 80 år" |
 | 1547 | free: point 2 only, on a new branch agent/1547-contrast-on-a-bar | The accessibility check reads text on a bar as 1:1 |
 | 1525 | free | Analyser: sick leave, centrality and value creation per kommune |
 | 784 | free | Another country: let the law graph take a law's address from another publisher than Lovdata |
 | 785 | free | Another country: open the portal and write the plain files from a build that has only the law graph |
-
-## 1491: Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands`
-
-Your branch is read and is good: no figure is changed and the check is wider. Before it becomes a pull request, mend these. **Work on the same branch** (bring `main` in by merge, no force-push), change only these sentences in `core/publish/drafts/model_drafts.jsonl`, and push. Two change what the sentence says, and three can be read two ways.
-
-1. `simulator-apen-kildekode`, value 0, `how`. «Danske kommuner kuttet 25 prosent av lisensene» says that a fourth of the licences went. The source (Digitaliseringsstyrelsen, case 09, page 28) says «25% besparelse på licenser», and the aim was 25 per cent of the «licensomkostninger». So it is the cost: «Danske kommuner fikk 25 prosent lavere lisenskostnader da de fikk felles systemer, …».
-2. `simulator-kart-hendelse-kontorfolk`, `shape/ways/2/title`. «skattlegg det de kutter» taxes the jobs that went. Write «La bedriftene kutte, og skattlegg gevinsten». The same row already says «Gevinsten følger folkene».
-3. `simulator-kart-tiltak-school`, known 3. «de bruker rundt to timer mindre i uken med KI» can be read as less time with AI. Write «I Estland sier lærerne at KI gjør at de bruker rundt to timer mindre på arbeidet i uken.»
-4. `simulator-kart-tiltak-office`, known 2. Write «De meldte selv at de brukte 26 minutter mindre på arbeidet om dagen i snitt.»
-5. `simulator-hendelse-priser`, `text`. Write «Lån, det som settes av i det offentlige, og verdien av oljefondet er ikke med her.»
-
-**Done when** the five stand so, the rule 5 tests and the simulator tests pass, and the branch is pushed. The other files of the issue (service ideas, build basis, proposals, decision sheets) come later, as a new task.
+| 1491 | wait: your 25 rows are in pull request #1627 with mended sentences and the day of the edit shown. The 19 rows that are left become free here when it is merged | Five sentences to mend on your branch `agent/1491-rule5-simulator-state-demands` |
+| 1589 | taken by the operations agent, which can read Lovdata's open packs | A law repealed on 1 January is still found by name: read the laws in force from the build's own pack |
 
 ## 1099: Kommune summaries: write "80 år og eldre", not "over 80 år"
 
@@ -47,21 +35,6 @@ The summaries say «over 80 år» where SSB's group is «80 år og eldre», and 
 - **Fix and test:** Change to «på 80 år og eldre» where SSB's figure is meant, with edited_on. A drafts test: no text with {pop:80+…} or {per80…} says «over 80 år».
 
 **Choice made:** change the drafts and the portal's own words where SSB's group is meant. Use `edited_on` with the day you do it. Start from the newest main, since others add lines to `model_drafts.jsonl`; change only the lines that hold the words.
-
-## 1589: A law repealed on 1 January is still found by name: read the laws in force from the build's own pack
-
-`public_services/reference/no_current_laws.json` and `no_current_regulations.json` are lists of December 2026 (781 laws). Lovdata's edition of 1 January 2027 has 739. So a repealed law, for example petroleumsskatteloven (law:1975-06-13-35), is still called current where the lists are used. #1580 mended this for the forms and the service links, which now read the laws from the pack. Two places are left:
-
-- `core/ontology/ogl_ontology/ids/resolve_legal_ref.py`, which finds a law by its name
-- `core/connectors/public_services/public_services/sources/fdk.py` (`in_current_laws`), for the public service descriptions
-
-**Choice made:** let both take the laws from Lovdata's pack when the caller has it, as `PackSectionIndex.laws` in `core/ontology/ogl_ontology/links/asserted.py` does, and use the list in the repository only when there is no pack. Then rebuild both lists with `core/connectors/public_services/lab/build_law_reference.py` from the packs at api.lovdata.no (open data; do not ask lovdata.no's pages).
-
-**Done when**
-- a law that is in the list and not in the pack is not called current, with a test that fails without the change
-- a law that is in the pack and not in the list is found by its name
-- the pull request says how many citations change, before and after
-- the contract says where the laws in force come from
 
 ## 1547: The accessibility check reads text on a bar as 1:1
 
